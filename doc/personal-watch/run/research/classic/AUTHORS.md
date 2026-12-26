@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 20:0x · r576 · 20:00 时窗）**：作者 **2796** 人（编号最大 **2796**，本轮 **+3**：`#1323 SPP-net` → 0 新（既有 **Kaiming He #24 / Xiangyu Zhang #1634 / Shaoqing Ren #491 / Jian Sun #1635** 增补 #1323 代表作）；`#1324 MixMatch` → **Nicolas Papernot #2794 / Avital Oliver #2795**（2；论文时 Google Research〔PDF 首页〕；只建档；既有 **David Berthelot #1918 / Nicholas Carlini #1754 / Ian Goodfellow #98 / Colin Raffel #88** 增补 #1324 代表作）；`#1325 ByT5` → **Sharan Narang #2796**（1；论文时 Google Research〔PDF 首页〕；只建档；既有 **Linting Xue #1923 / Aditya Barua #1927 / Noah Constant #1924 / Rami Al-Rfou #1668 / Mihir Sanjay Kale #1925（本论文署名 Mihir Kale）/ Adam Roberts #1758 / Colin Raffel #88** 增补 #1325 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 19:0x · r575 · 19:00 时窗）**：作者 **2793** 人（编号最大 **2793**，本轮 **+20**：`#1320 DeepNet` → **Hongyu Wang #2774 / Dongdong Zhang #2775**（2；论文时 Microsoft Research / UCAS〔PDF 首页；OpenAlex〕；只建档；既有 **Shuming Ma #140 / Li Dong #485 / Shaohan Huang #2680 / Furu Wei #139** 增补 #1320 代表作）；`#1321 BYOL` → **Jean-Bastien Grill #2776 / Florent Altché #2777 / Corentin Tallec #2778 / Pierre H. Richemond #2779 / Elena Buchatskaya #2780 / Carl Doersch #2781 / Bernardo Avila Pires #2782 / Zhaohan Daniel Guo #2783 / Mohammad Gheshlaghi Azar #2784 / Bilal Piot #2785 / Rémi Munos #2786 / Michal Valko #2787**（12；论文时 DeepMind / Imperial College London〔PDF 首页；OpenAlex〕；只建档；既有 **Florian Strub #2559 / Koray Kavukcuoglu #31** 增补 #1321 代表作）；`#1322 LLMCompiler` → **Sehoon Kim #2788 / Suhong Moon #2789 / Ryan Tabrizi #2790 / Nicholas Lee #2791 / Michael W. Mahoney #2792 / Amir Gholami #2793**（6；论文时 UC Berkeley / ICSI / LBNL〔PDF 首页；OpenAlex〕；只建档；既有 **Kurt Keutzer #753** 增补 #1322 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 18:0x · r574 · 18:00 时窗）**：作者 **2773** 人（编号最大 **2773**，本轮 **+27**：`#1317 KAN` → **Ziming Liu #2747 / Yixuan Wang #2748 / Sachin Vaidya #2749 / Fabian Ruehle #2750 / James Halverson #2751 / Marin Soljačić #2752 / Thomas Y. Hou #2753 / Max Tegmark #2754**（8；论文时 MIT / Caltech / Northeastern / NSF AI Institute〔PDF 首页〕；只建档）；`#1318 GLM-130B` → **Zhengxiao Du #2755 / Zihan Wang #2756 / Hanyu Lai #2757 / Zhuoyi Yang #2758 / Yifan Xu #2759 / Wendi Zheng #2760 / Xiao Xia #2761 / Weng Lam Tam #2762 / Zixuan Ma #2763 / Yufei Xue #2764 / Jidong Zhai #2765 / Wenguang Chen #2766 / Peng Zhang #2767**（13；论文时 Tsinghua University / Zhipu.AI〔PDF 首页〕；只建档；既有 **Aohan Zeng #546 / Xiao Liu #2633 / Ming Ding #547 / Yuxiao Dong #2637 / Jie Tang #304・#414** 增补 #1318 代表作）；`#1319 LeanDojo` → **Kaiyu Yang #2768 / Aidan M. Swope #2769 / Rahul Chalamala #2770 / Peiyang Song #2771 / Shixing Yu #2772 / Saad Godil #2773**（6；论文时 Caltech / NVIDIA / MIT / UC Santa Barbara / UT Austin〔PDF 首页〕；只建档；既有 **Alex Gu #177・#2431 / Ryan Prenger #646 / Anima Anandkumar #129** 增补 #1319 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 17:0x · r573 · 17:00 时窗）**：作者 **2746** 人（编号最大 **2746**，本轮 **+41**：`#1314 Eureka` → **Yecheng Jason Ma #2706 / William Liang #2707 / Osbert Bastani #2708 / Dinesh Jayaraman #2709**（4；论文时 NVIDIA / UPenn / Caltech / UT Austin〔PDF 首页〕；只建档；既有 **Guanzhi Wang #2625 / De-An Huang #2631 / Yuke Zhu #1827 / Linxi “Jim” Fan #104 / Anima Anandkumar #129** 增补 #1314 代表作）；`#1315 Red Teaming Language Models with Language Models` → **Saffron Huang #2710 / Francis Song #2711 / Trevor Cai #2712 / Roman Ring #2713 / John Aslanides #2714 / Amelia Glaese #2715 / Nat McAleese #2716**（7；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Geoffrey Irving #484** 增补 #1315 代表作）；`#1316 FOLIO` → **Simeng Han #2717 / Yilun Zhao #2718 / Zhenting Qi #2719 / Martin Riddell #2720 / Wenfei Zhou #2721 / James Coady #2722 / David Peng #2723 / Yujie Qiao #2724 / Luke Benson #2725 / Lucy Sun #2726 / Alex Wardle-Solano #2727 / Hannah Szabo #2728 / Ekaterina Zubova #2729 / Matthew Burtell #2730 / Jonathan Fan #2731 / Yixin Liu #2732 / Brian Wong #2733 / Malcolm Sailor #2734 / Ansong Ni #2735 / Linyong Nan #2736 / Jungo Kasai #2737 / Tao Yu #2738 / Rui Zhang #2739 / Alexander R. Fabbri #2740 / Wojciech Kryscinski #2741 / Semih Yavuz #2742 / Ye Liu #2743 / Xi Victoria Lin #2744 / Arman Cohan #2745 / Dragomir Radev #2746**（30；论文时 Yale / Harvard / NVIDIA / Iowa City West High School / University of Washington / University of Hong Kong / Penn State / Meta AI / Salesforce Research〔PDF 首页〕；只建档；既有 **Hailey Schoelkopf #212・#368 / Shafiq Joty #457 / Yingbo Zhou #2372 / Caiming Xiong #312 / Rex (Zhitao) Ying #448** 增补 #1316 代表作；⚠️ Tao Yu #2738〔HKU，ORCID 0009-0009-8381-6104〕与既有 **Tao Yu #1874**〔Spider，Yale→HKU，ORCID 0000-0003-2550-5008〕同名不同 ORCID、Rui Zhang #2739〔Penn State，ORCID 0000-0001-8258-3585〕与既有 **Rui Zhang #1875**〔Spider，Yale，ORCID 0000-0002-8132-6250〕同名不同 ORCID，均未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -809,7 +810,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -1660,7 +1661,7 @@
 |:--|:--|
 | 姓名 | Colin Raffel（按英文写） |
 | 机构 | University of Toronto（Associate Professor）· Vector Institute（Associate Research Director）· Hugging Face（Faculty Researcher） |
-| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** · FixMatch（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020）· mT5（**#1141**，末位；arXiv:2010.11934v3 / NAACL-HLT 2021） · Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297**，末位；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 代表论文 | T5（arXiv `1910.10683`，B 轨 #81，一作）· **Extracting Training Data from Large Language Models（#1105，末位；arXiv:2012.07805v2 / USENIX Security 2021）** · FixMatch（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020）· mT5（**#1141**，末位；arXiv:2010.11934v3 / NAACL-HLT 2021） · Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297**，末位；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） · **MixMatch: A Holistic Approach to Semi-Supervised Learning（#1324 末位；NeurIPS 2019，arXiv:1905.02249v2；论文时 Google Research）** · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 末位；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | **未找到**（主页 `colinraffel.com` 实测 `HTTP 200` / 2,635 B，**无 `mailto:`**；`cv.html` 经代理 `200` / 121,811 B，页内亦无邮箱 ⇒ 按纪律不猜 `first.last@utoronto.ca`） |
 | 主页 | <https://colinraffel.com>（实测 `HTTP 200`；直连偶发超时，代理 `200`） |
 | X 账号 | **未找到 X**（`x.com/colinraffel` 实测 **`404`**；主页无 X 链接 ⇒ 不查不猜） |
@@ -1802,7 +1803,7 @@
 |:--|:--|
 | 姓名 | Ian J. Goodfellow（英文写信） |
 | 机构 | **Aisle**（AI 安全研究实验室，本人 X bio 自述 `Co-founder of stealth startup`；论文时期为 **Université de Montréal**，OpenAlex authorships） |
-| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Improved Techniques for Training GANs**（#1269 二作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
+| 代表论文 | Generative Adversarial Networks（arXiv `1406.2661`，**一作**，B 轨 **#102**）· Deep Learning with Differential Privacy（**#955**，CCS '16 pp. 308–318，2016，三作，共 7 作者；论文时 Google / 脚注 OpenAI，work done while at Google）· Explaining and Harnessing Adversarial Examples（**#1042**，一作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google）· Intriguing properties of neural networks（**#1116**，六作，arXiv `1312.6199v4`，ICLR 2014；论文时 Université de Montréal） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十二作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Improved Techniques for Training GANs**（#1269 二作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） · **MixMatch: A Holistic Approach to Semi-Supervised Learning（#1324 三作；NeurIPS 2019，arXiv:1905.02249v2；论文时 Google Research）** |
 | 邮箱 | **未找到**（无公开个人主页 / CV；未擅自用论文 PDF 上的旧地址） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **@goodfellow_ian**（核验：`x.com/goodfellow_ian` `HTTP 200`，`og:title` = `Ian Goodfellow (@goodfellow_ian) on X`，bio = `Co-founder of stealth startup. Inventor of GANs…` ⇒ 身份自证） |
@@ -7163,7 +7164,7 @@
 |:--|:--|
 | 姓名 | Shaoqing Ren（拼音姓名可还原中文名；不臆造汉字写法） |
 | 机构 | **论文时 Microsoft Research**（Identity Mappings 三作 / Faster R-CNN 一作；现职未逐字核 ⇒ 不臆造） |
-| 代表论文 | **Identity Mappings in Deep Residual Networks**（arXiv `1603.05027`，B 轨 **#524**，**三作**）· **Faster R-CNN**（一作）· Delving Deep into Rectifiers（**#1052**，三作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research） |
+| 代表论文 | **Identity Mappings in Deep Residual Networks**（arXiv `1603.05027`，B 轨 **#524**，**三作**）· **Faster R-CNN**（一作）· Delving Deep into Rectifiers（**#1052**，三作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 三作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
 | 邮箱 | **未找到当前明文邮箱**（本人主页 <https://shaoqingren.github.io/> `HTTP 200` / 21,379 B 无明文 / 无 `mailto:`）⇒ 不发信、不猜地址 |
 | 主页 | <https://shaoqingren.github.io/>（`HTTP 200`；TITLE 逐字 `Shaoqing Ren`） |
 | X 账号 | **`@ShaoqingRen`**（代理抓 `x.com/ShaoqingRen` `HTTP 200`，`og:title`=`Shaoqing Ren (@ShaoqingRen) / X` ⇒ 核验；本人主页佐证） |
@@ -22059,7 +22060,7 @@
 |:--|:--|
 | 姓名 | Xiangyu Zhang（`语言=中文(判据=拼音姓名可还原中文名 + 中国 Xi'an Jiaotong University〔辅〕；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页）；OpenAlex 另记 Xi'an Jiaotong University（合作/双重机构，如实标） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 二作（共同一作）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 二作（共同一作）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 二作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22073,7 +22074,7 @@
 |:--|:--|
 | 姓名 | Jian Sun（`语言=中文(判据=拼音姓名华人姓名信号〔主〕 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） · **YOLOX: Exceeding YOLO Series in 2021**（**#1280** 五作（末位）；arXiv:2107.08430v1 / 2021 预印本；论文时 Megvii Technology） |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） · **YOLOX: Exceeding YOLO Series in 2021**（**#1280** 五作（末位）；arXiv:2107.08430v1 / 2021 预印本；论文时 Megvii Technology） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 四作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22534,7 +22535,7 @@
 |:--|:--|
 | 姓名 | Rami Al-Rfou（`语言=英文(判据=论文时美国 Stony Brook University；未发信)`） |
 | 机构 | 论文时 **Stony Brook University, Department of Computer Science**〔PDF 首页〕 |
-| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 二作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 五作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 代表论文 | DeepWalk: Online Learning of Social Representations（**#1075** 二作；KDD 2014 pp.701–710，DOI `10.1145/2623330.2623732`）· mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 五作；NAACL-HLT 2021，arXiv:2010.11934v3） · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 共同一作 ∗；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | PDF 首页明文 `{bperozzi, ralrfou, skiena}@cs.stonybrook.edu`（2014 旧邮箱，未核现行）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23692,7 +23693,7 @@
 |:--|:--|
 | 姓名 | Nicholas Carlini（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020）· Towards Evaluating the Robustness of Neural Networks（**#1266** 一作；arXiv:1608.04644v2 / IEEE S&P 2017） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020）· Towards Evaluating the Robustness of Neural Networks（**#1266** 一作；arXiv:1608.04644v2 / IEEE S&P 2017） · **MixMatch: A Holistic Approach to Semi-Supervised Learning（#1324 二作；NeurIPS 2019，arXiv:1905.02249v2；论文时 Google Research）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23744,7 +23745,7 @@
 |:--|:--|
 | 姓名 | Adam Roberts（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 七作；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25826,7 +25827,7 @@
 |:--|:--|
 | 姓名 | David Berthelot（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Google Research 机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 二作 / 共同一作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 二作 / 共同一作；NeurIPS 2020，arXiv:2001.07685v2） · **MixMatch: A Holistic Approach to Semi-Supervised Learning（#1324 一作；NeurIPS 2019，arXiv:1905.02249v2；论文时 Google Research）** |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `dberth@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25891,7 +25892,7 @@
 |:--|:--|
 | 姓名 | Linting Xue（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 一作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 一作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3） · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 共同一作 ∗；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | PDF 首页明文 2020/2021 旧邮箱 `lintingx@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25904,7 +25905,7 @@
 |:--|:--|
 | 姓名 | Noah Constant（`语言=英文(判据=英文姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 二作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 二作 / 共同一作；NAACL-HLT 2021，arXiv:2010.11934v3） · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 共同一作 ∗；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | PDF 首页明文 2020/2021 旧邮箱 `nconstant@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25917,7 +25918,7 @@
 |:--|:--|
 | 姓名 | Mihir Sanjay Kale（`语言=英文(判据=印度姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 四作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 四作；NAACL-HLT 2021，arXiv:2010.11934v3） · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 六作，本论文署名 Mihir Kale；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25943,7 +25944,7 @@
 |:--|:--|
 | 姓名 | Aditya Barua（`语言=英文(判据=印度/孟加拉姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 七作；NAACL-HLT 2021，arXiv:2010.11934v3） |
+| 代表论文 | mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer（**#1141** 七作；NAACL-HLT 2021，arXiv:2010.11934v3） · **ByT5: Towards a token-free future with pre-trained byte-to-byte models（#1325 共同一作 ∗；TACL 2022，arXiv:2105.13626v3；论文时 Google Research）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37344,3 +37345,42 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：LLMCompiler 通讯/七作 → serves **harness / zhulong / designflow**；未发信：PDF 明文邮箱为 2023/2024 地址且无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2794. Nicolas Papernot（待跟踪（只建档）· MixMatch: A Holistic Approach to Semi-Supervised Learning 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Papernot（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MixMatch: A Holistic Approach to Semi-Supervised Learning（**#1324** 四作；NeurIPS 2019，arXiv:1905.02249v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `papernot@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 差分隐私 / 对抗鲁棒** → serves **data / vision / harness / zhulong / pretrain / posttrain**；未发信：PDF 明文为 2019 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1905.02249v1` 404）⇒ 只建档。 |
+
+### 2795. Avital Oliver（待跟踪（只建档）· MixMatch: A Holistic Approach to Semi-Supervised Learning 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Avital Oliver（`语言=英文(判据=希伯来/以色列姓名族属 + 美国 Google Research 机构；非表内语言→英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MixMatch: A Holistic Approach to Semi-Supervised Learning（**#1324** 五作；NeurIPS 2019，arXiv:1905.02249v2） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `avitalo@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**半监督学习 / 数据增强** → serves **data / vision / pretrain / zhulong**；未发信：PDF 明文为 2019 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1905.02249v1` 404）⇒ 只建档。 |
+
+### 2796. Sharan Narang（待跟踪（只建档）· ByT5: Towards a token-free future with pre-trained byte-to-byte models 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sharan Narang（`语言=英文(判据=印度/南亚姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | ByT5: Towards a token-free future with pre-trained byte-to-byte models（**#1325** 五作；TACL 2022，arXiv:2105.13626v3） |
+| 邮箱 | PDF 首页明文 2021/2022 旧邮箱 `sharannarang@google.com`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**token-free 字节级预训练 / 多语 / 大模型训练** → serves **pretrain / data / SLM / zhulong / harness**；未发信：PDF 明文为 2021/2022 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2105.13626v1` 404）⇒ 只建档。 |
