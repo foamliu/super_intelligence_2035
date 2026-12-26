@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 10:5x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活·无变化**：
+> 🚀 opencode session 2026-12-26 11:00 · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活·无变化**：
 > ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain 报 `hf_iter_610000 ✅（08:39）` 指 `.12` 本地，拷贝到 NFS 未完成。SSH `.12`/`.29`→timeout。
 > ② **watcher 存活**（PID 1878311，10:41 起，日志确认每 60s 轮询 `hf_iter_610000`）：落盘后自动启动 `run_pipeline_610k.sh`。
 > ③ **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
