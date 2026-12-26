@@ -1,7 +1,7 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 11:4x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活·SSH .12 超时·无新令**：
-> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY 11:30 心跳：iter=611250/700k，`hf_iter_610000 ✅`（在 .12 本地 `nemo_experiments/`），L1 610k DONE Avg=60.12%，L2 gsm8k DONE 4.0% math [49/100] 进行中。**ckpt 尚未从 .12 拷贝到 NFS 路径**。watcher PID 1878311 存活（~1h，每 60s 轮询 `hf_iter_610000`），落盘后自动启动 `run_pipeline_610k.sh`。SSH .12 超时（11:4x 复测仍 timeout），无法触发拷贝。
+> 🚀 opencode session 2026-12-26 12:0x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活·SSH .12 超时·无新令**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY 11:00 心跳：iter=611080/700k，`hf_iter_610000 ✅`（在 .12 本地 `nemo_experiments/`），L1 610k DONE Avg=60.12%，L2 610k 进行中（gsm8k DONE 4.0%·math [57/100]）。**ckpt 尚未从 .12 拷贝到 NFS 路径**。watcher PID 1878311 存活（~1.3h，每 60s 轮询 `hf_iter_610000`），落盘后自动启动 `run_pipeline_610k.sh`。SSH .12 超时（12:0x 复测仍 timeout），无法触发拷贝。
 > ② **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
 > ③ 无新 inbox 令（RUN_ID 372 已处理）；research 12-26 已阅（CADFlow Circuits&PCB / S4D LRA 图像 / KV Cache 长视频——均为输入参考，无紧急项）。GPU7 空闲，GPU4-6=posttrain SFT/RL。**WAITING: 0**。
 
