@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Noto Sans CJK SC,52,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,3,0,2,80,80,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.20,0:00:04.72,Default,,0,0,0,,让 AI 交一套能开工的工程图纸，
+Dialogue: 0,0:00:04.72,0:00:06.38,Default,,0,0,0,,现在最强行不行？
+Dialogue: 0,0:00:06.80,0:00:09.15,Default,,0,0,0,,新基准 CADFlow：
+Dialogue: 0,0:00:09.15,0:00:12.08,Default,,0,0,0,,一百三十个专业 CAD 作业，
+Dialogue: 0,0:00:12.08,0:00:16.18,Default,,0,0,0,,覆盖机械、建筑、土木、电路与厂站等五领域。
+Dialogue: 0,0:00:16.60,0:00:21.91,Default,,0,0,0,,每个作业都给简报、图纸、规格和现成原生项目。
+Dialogue: 0,0:00:22.33,0:00:24.12,Default,,0,0,0,,考的不是画零件，
+Dialogue: 0,0:00:24.12,0:00:27.69,Default,,0,0,0,,而是在真实工具里完成多阶段流程，
+Dialogue: 0,0:00:27.69,0:00:29.48,Default,,0,0,0,,最后交完整设计。
+Dialogue: 0,0:00:30.53,0:00:31.33,Default,,0,0,0,,关键点：
+Dialogue: 0,0:00:31.33,0:00:34.15,Default,,0,0,0,,把 CAD 当成真实工作流，
+Dialogue: 0,0:00:34.15,0:00:35.76,Default,,0,0,0,,而不是孤立操作。
+Dialogue: 0,0:00:36.18,0:00:39.67,Default,,0,0,0,,选手在 FreeCAD 或 KiCad 里，
+Dialogue: 0,0:00:39.67,0:00:43.15,Default,,0,0,0,,用 MCP 工具和 Python 代码设计、
+Dialogue: 0,0:00:43.15,0:00:43.63,Default,,0,0,0,,修改、
+Dialogue: 0,0:00:43.63,0:00:44.10,Default,,0,0,0,,装配。
+Dialogue: 0,0:00:44.52,0:00:47.55,Default,,0,0,0,,每题配专家审核的检查清单；
+Dialogue: 0,0:00:47.55,0:00:48.72,Default,,0,0,0,,评分双轨：
+Dialogue: 0,0:00:48.72,0:00:51.05,Default,,0,0,0,,程序化检查明确约束，
+Dialogue: 0,0:00:51.05,0:00:53.38,Default,,0,0,0,,再加独立智能体检查。
+Dialogue: 0,0:00:53.80,0:00:54.95,Default,,0,0,0,,三个分项：
+Dialogue: 0,0:00:54.95,0:00:58.40,Default,,0,0,0,,功能正确、工程质量、视觉质量；
+Dialogue: 0,0:00:58.40,0:01:00.01,Default,,0,0,0,,关键项不通过，
+Dialogue: 0,0:01:00.01,0:01:02.77,Default,,0,0,0,,该类分数直接封顶六十分。
+Dialogue: 0,0:01:03.19,0:01:06.70,Default,,0,0,0,,最后再把三个分项合成一个总分。
+Dialogue: 0,0:01:07.75,0:01:09.13,Default,,0,0,0,,题目按领域、
+Dialogue: 0,0:01:09.13,0:01:09.83,Default,,0,0,0,,语言、
+Dialogue: 0,0:01:09.83,0:01:10.52,Default,,0,0,0,,格式、
+Dialogue: 0,0:01:10.52,0:01:11.22,Default,,0,0,0,,操作、
+Dialogue: 0,0:01:11.22,0:01:13.53,Default,,0,0,0,,输入的设计矩阵采样，
+Dialogue: 0,0:01:13.53,0:01:14.68,Default,,0,0,0,,避免同质。
+Dialogue: 0,0:01:15.10,0:01:18.02,Default,,0,0,0,,每题围绕一个核心设计改动，
+Dialogue: 0,0:01:18.02,0:01:20.04,Default,,0,0,0,,上游决定约束下游，
+Dialogue: 0,0:01:20.04,0:01:22.28,Default,,0,0,0,,专家逐条修订防捷径。
+Dialogue: 0,0:01:22.70,0:01:26.22,Default,,0,0,0,,十位 CAD 专家复核一百件产物，
+Dialogue: 0,0:01:26.22,0:01:30.36,Default,,0,0,0,,双轨评分与专家判断的相关系数达零点七四。
+Dialogue: 0,0:01:30.78,0:01:31.46,Default,,0,0,0,,细项：
+Dialogue: 0,0:01:31.46,0:01:34.21,Default,,0,0,0,,几何与布局通过率八成多，
+Dialogue: 0,0:01:34.21,0:01:36.27,Default,,0,0,0,,装配连接不到六成，
+Dialogue: 0,0:01:36.27,0:01:38.79,Default,,0,0,0,,项目文件导出约五成五。
+Dialogue: 0,0:01:39.84,0:01:40.41,Default,,0,0,0,,结果：
+Dialogue: 0,0:01:40.41,0:01:42.13,Default,,0,0,0,,十二个前沿模型里，
+Dialogue: 0,0:01:42.13,0:01:47.28,Default,,0,0,0,,最强的 GPT-6 Astra 也只有七十一点九三分。
+Dialogue: 0,0:01:47.70,0:01:49.99,Default,,0,0,0,,十二个里有八个不到五十分；
+Dialogue: 0,0:01:49.99,0:01:54.40,Default,,0,0,0,,最低的 Seed2.1 Pro 只有十一点六七分。
+Dialogue: 0,0:01:54.82,0:01:56.84,Default,,0,0,0,,但耗得多不等于做得好：
+Dialogue: 0,0:01:56.84,0:02:01.06,Default,,0,0,0,,Opus 5.5 用四千四百多万 token，
+Dialogue: 0,0:02:01.06,0:02:03.07,Default,,0,0,0,,仍比最强低五点八二分。
+Dialogue: 0,0:02:03.49,0:02:08.79,Default,,0,0,0,,DeepSeek V4.1 Flash 平均两百九十六点九轮、
+Dialogue: 0,0:02:08.79,0:02:10.66,Default,,0,0,0,,三百一十八点二次调用，
+Dialogue: 0,0:02:10.66,0:02:12.54,Default,,0,0,0,,总分只有三十七点六零。
+Dialogue: 0,0:02:12.96,0:02:17.05,Default,,0,0,0,,而 GPT-6 Astra 平均八十八点四轮、
+Dialogue: 0,0:02:17.05,0:02:19.36,Default,,0,0,0,,九百一十二万 token、
+Dialogue: 0,0:02:19.36,0:02:20.95,Default,,0,0,0,,九十九点四次调用。
+Dialogue: 0,0:02:22.00,0:02:22.71,Default,,0,0,0,,结论：
+Dialogue: 0,0:02:22.71,0:02:25.28,Default,,0,0,0,,模型能画出像样的几何，
+Dialogue: 0,0:02:25.28,0:02:29.50,Default,,0,0,0,,但长流程保持一致、满足装配制造要求，
+Dialogue: 0,0:02:29.50,0:02:30.67,Default,,0,0,0,,仍是瓶颈。
+Dialogue: 0,0:02:31.09,0:02:32.51,Default,,0,0,0,,作者还发现：
+Dialogue: 0,0:02:32.51,0:02:36.06,Default,,0,0,0,,给中间原生项目能改善后续完成，
+Dialogue: 0,0:02:36.06,0:02:38.67,Default,,0,0,0,,说明长程连贯性是难点。
+Dialogue: 0,0:02:39.09,0:02:41.21,Default,,0,0,0,,对设计流与工具框架：
+Dialogue: 0,0:02:41.21,0:02:44.18,Default,,0,0,0,,评测要跑原生工具、分项判分，
+Dialogue: 0,0:02:44.18,0:02:48.00,Default,,0,0,0,,轮数、token、工具调用一起记账。
+Dialogue: 0,0:02:48.42,0:02:49.06,Default,,0,0,0,,边界：
+Dialogue: 0,0:02:49.06,0:02:50.79,Default,,0,0,0,,作者自报未复现；
+Dialogue: 0,0:02:50.79,0:02:57.06,Default,,0,0,0,,GPT-6 Astra 当裁判可能有自我偏好。链接在简介。

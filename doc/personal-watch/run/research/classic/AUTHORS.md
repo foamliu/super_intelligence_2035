@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 18:0x · r574 · 18:00 时窗）**：作者 **2773** 人（编号最大 **2773**，本轮 **+27**：`#1317 KAN` → **Ziming Liu #2747 / Yixuan Wang #2748 / Sachin Vaidya #2749 / Fabian Ruehle #2750 / James Halverson #2751 / Marin Soljačić #2752 / Thomas Y. Hou #2753 / Max Tegmark #2754**（8；论文时 MIT / Caltech / Northeastern / NSF AI Institute〔PDF 首页〕；只建档）；`#1318 GLM-130B` → **Zhengxiao Du #2755 / Zihan Wang #2756 / Hanyu Lai #2757 / Zhuoyi Yang #2758 / Yifan Xu #2759 / Wendi Zheng #2760 / Xiao Xia #2761 / Weng Lam Tam #2762 / Zixuan Ma #2763 / Yufei Xue #2764 / Jidong Zhai #2765 / Wenguang Chen #2766 / Peng Zhang #2767**（13；论文时 Tsinghua University / Zhipu.AI〔PDF 首页〕；只建档；既有 **Aohan Zeng #546 / Xiao Liu #2633 / Ming Ding #547 / Yuxiao Dong #2637 / Jie Tang #304・#414** 增补 #1318 代表作）；`#1319 LeanDojo` → **Kaiyu Yang #2768 / Aidan M. Swope #2769 / Rahul Chalamala #2770 / Peiyang Song #2771 / Shixing Yu #2772 / Saad Godil #2773**（6；论文时 Caltech / NVIDIA / MIT / UC Santa Barbara / UT Austin〔PDF 首页〕；只建档；既有 **Alex Gu #177・#2431 / Ryan Prenger #646 / Anima Anandkumar #129** 增补 #1319 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 17:0x · r573 · 17:00 时窗）**：作者 **2746** 人（编号最大 **2746**，本轮 **+41**：`#1314 Eureka` → **Yecheng Jason Ma #2706 / William Liang #2707 / Osbert Bastani #2708 / Dinesh Jayaraman #2709**（4；论文时 NVIDIA / UPenn / Caltech / UT Austin〔PDF 首页〕；只建档；既有 **Guanzhi Wang #2625 / De-An Huang #2631 / Yuke Zhu #1827 / Linxi “Jim” Fan #104 / Anima Anandkumar #129** 增补 #1314 代表作）；`#1315 Red Teaming Language Models with Language Models` → **Saffron Huang #2710 / Francis Song #2711 / Trevor Cai #2712 / Roman Ring #2713 / John Aslanides #2714 / Amelia Glaese #2715 / Nat McAleese #2716**（7；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Geoffrey Irving #484** 增补 #1315 代表作）；`#1316 FOLIO` → **Simeng Han #2717 / Yilun Zhao #2718 / Zhenting Qi #2719 / Martin Riddell #2720 / Wenfei Zhou #2721 / James Coady #2722 / David Peng #2723 / Yujie Qiao #2724 / Luke Benson #2725 / Lucy Sun #2726 / Alex Wardle-Solano #2727 / Hannah Szabo #2728 / Ekaterina Zubova #2729 / Matthew Burtell #2730 / Jonathan Fan #2731 / Yixin Liu #2732 / Brian Wong #2733 / Malcolm Sailor #2734 / Ansong Ni #2735 / Linyong Nan #2736 / Jungo Kasai #2737 / Tao Yu #2738 / Rui Zhang #2739 / Alexander R. Fabbri #2740 / Wojciech Kryscinski #2741 / Semih Yavuz #2742 / Ye Liu #2743 / Xi Victoria Lin #2744 / Arman Cohan #2745 / Dragomir Radev #2746**（30；论文时 Yale / Harvard / NVIDIA / Iowa City West High School / University of Washington / University of Hong Kong / Penn State / Meta AI / Salesforce Research〔PDF 首页〕；只建档；既有 **Hailey Schoelkopf #212・#368 / Shafiq Joty #457 / Yingbo Zhou #2372 / Caiming Xiong #312 / Rex (Zhitao) Ying #448** 增补 #1316 代表作；⚠️ Tao Yu #2738〔HKU，ORCID 0009-0009-8381-6104〕与既有 **Tao Yu #1874**〔Spider，Yale→HKU，ORCID 0000-0003-2550-5008〕同名不同 ORCID、Rui Zhang #2739〔Penn State，ORCID 0000-0001-8258-3585〕与既有 **Rui Zhang #1875**〔Spider，Yale，ORCID 0000-0002-8132-6250〕同名不同 ORCID，均未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 16:0x · r572 · 16:00 时窗）**：作者 **2705** 人（编号最大 **2705**，本轮 **+12**：`#1311 FastSpeech` → **Yangjun Ruan #2694 / Xu Tan #2695 / Tao Qin #2696 / Zhou Zhao #2697**（4；论文时 Zhejiang University / Microsoft Research / Microsoft STC Asia〔PDF 首页〕；只建档；既有 **Yi Ren #642 / Sheng Zhao #2679 / Tie-Yan Liu #1310** 增补 #1311 代表作）；`#1312 VQ-VAE-2` → 0 新（既有 **Ali Razavi #2358 / Aäron van den Oord #391 / Oriol Vinyals #36** 增补 #1312 代表作）；`#1313 Muse` → **Jarred Barber #2698 / AJ Maschinot #2699 / Jose Lezama #2700 / Ming-Hsuan Yang #2701 / Kevin Murphy #2702 / Michael Rubinstein #2703 / Yuanzhen Li #2704 / Dilip Krishnan #2705**（8；论文时 Google Research〔PDF 首页〕；只建档；既有 **Huiwen Chang #2452 / Han Zhang #581 / Lu Jiang #2453 / William T. Freeman #2455** 增补 #1313 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -2488,7 +2489,7 @@
 |:--|:--|
 | 姓名 | Anima Anandkumar（印度裔美国人 ⇒ 发信按**英文**） |
 | 机构 | **Caltech**（Bren Professor of Computing + Mathematical Sciences）· 兼 NVIDIA |
-| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） |
+| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 末位；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
 | 邮箱 | **未找到**（`caltech.edu/people/anima-anandkumar` `404`、`caltech.edu/people/anima` `404`、`cms.caltech.edu/people/anima` `200` 但无 `mailto`；个人站 `anima-anandkumar.com` 直连与代理均 `000`）⇒ **不猜地址，本轮不发信** |
 | 主页 | <https://www.cms.caltech.edu/people/anima>（`200` / 196,451 B） |
 | X 账号 | **@AnimaAnandkumar**（核验：`x.com/AnimaAnandkumar` `200` / 179,246 B，`og:title` = `Prof. Anima Anandkumar (@AnimaAnandkumar) on X`，bio 含 `Bren Professor @caltech`） |
@@ -3120,7 +3121,7 @@
 |:--|:--|
 | 姓名 | Alex Gu（拼音姓氏 `Gu` ⇒ 华人可能性高，但**未见中文主页 / 中文机构** ⇒ 语言按「判据不足」兜底英文，**不据此断言母语**） |
 | 机构 | **MIT**（LiveCodeBench 作者；PDF 首页邮箱块 `gua@mit.edu`；另列 MIT CSAIL） |
-| 代表论文 | **LiveCodeBench**（arXiv `2403.07974`，B 轨 #194） |
+| 代表论文 | **LiveCodeBench**（arXiv `2403.07974`，B 轨 #194） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 三作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
 | 邮箱 | **`gua@mit.edu`**（来源：PDF 首页邮箱块逐字；非猜测） |
 | 主页 | **未核到**（`alexgu.xyz` / `www.alexgu.dev` 实测 `000`（TLS 失败），不作主页） |
 | X 账号 | **未找到 X** |
@@ -4716,7 +4717,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -6157,7 +6158,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰，中文姓名 ⇒ `语言=中文`，判据=华人姓名族属 + 清华大学机构） |
 | 机构 | **清华大学** 计算机科学与技术系教授 · KEG（Knowledge Engineering Group） |
-| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） |
 | 邮箱 | **`jietang@tsinghua.edu.cn`**（本人主页 <https://keg.cs.tsinghua.edu.cn/jietang/> `HTTP 200` / 217,568 B 页内可见 `E-Mail:&nbsp; jietang at tsinghua . edu . cn` ⇒ 还原；**A 级**） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,568 B） |
 | X 账号 | **`@jietang`**（本人主页 `href` 外链 `twitter.com/jietang` + 代理抓 `x.com/jietang` `200` / 182,716 B，`og:title` = `jietang (@jietang) on X` ⇒ **双源**） |
@@ -7877,7 +7878,7 @@
 |:--|:--|
 | 姓名 | Aohan Zeng 曾奥涵（`语言=中文(判据=拼音姓名「Aohan Zeng」可还原中文名 + 华裔族属；机构 Tsinghua/Zhipu)`） |
 | 机构 | **Tsinghua University（KEG）+ Zhipu.AI**（论文时） |
-| 代表论文 | AgentTuning: Enabling Generalized Agent Abilities for LLMs（arXiv `2310.12823`，B 轨 **#580**，**一作**，Findings of ACL 2024；共 7 位，通讯 Jie Tang） |
+| 代表论文 | AgentTuning: Enabling Generalized Agent Abilities for LLMs（arXiv `2310.12823`，B 轨 **#580**，**一作**，Findings of ACL 2024；共 7 位，通讯 Jie Tang） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 一作（共同一作）；ICLR 2023，arXiv:2210.02414v2） |
 | 邮箱 | **B 级** `zah22@mails.tsinghua.edu.cn`（arXiv `2310.12823` PDF 首页明文 `Email: {zah22,liu-md20,lu-r21}@mails.tsinghua.edu.cn`；2026-12-03 复核 PDF `200` / 3,213,656 B / `%PDF-` / `pdftotext`；论文内地址、非现行主页 ⇒ B 级） |
 | 主页 | 未定位可信公开主页（`zengao.github.io` / `aohanzeng.github.io` 均 `404`） |
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
@@ -7890,7 +7891,7 @@
 |:--|:--|
 | 姓名 | Ming Ding 丁铭（`语言=中文(判据=拼音姓名「Ming Ding」可还原中文名 + 华裔族属；机构 Zhipu/Tsinghua)`） |
 | 机构 | **Zhipu AI**（CogVLM 通讯作者；合著含 Tsinghua / Beihang） |
-| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） |
 | 邮箱 | **A/B 级** `ming.ding@zhipuai.cn`（arXiv `2311.03079` PDF 首页脚注 `Correspondence to: Ming Ding <ming.ding@zhipuai.cn>, Jie Tang <jietang@tsinghua.edu.cn>`；2026-12-03 复核 PDF `200` / 13,620,269 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未定位可信公开主页 |
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
@@ -9179,7 +9180,7 @@
 |:--|:--|
 | 姓名 | Ryan Prenger（`语言=英文(判据=英语姓名族属 + 美国机构 NVIDIA)`） |
 | 机构 | **NVIDIA Corporation**（WaveGlow 论文时；PDF 首页机构） |
-| 代表论文 | **WaveGlow: A Flow-based Generative Network for Speech Synthesis**（`1811.00002`，B 轨 #683，一作，ICASSP 2019，被引 1,423） |
+| 代表论文 | **WaveGlow: A Flow-based Generative Network for Speech Synthesis**（`1811.00002`，B 轨 #683，一作，ICASSP 2019，被引 1,423） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 八作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
 | 邮箱 | 论文未公开邮箱（未找到；不猜） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32628,7 +32629,7 @@
 |:--|:--|
 | 姓名 | Alex Gu（`语言=英文(判据=英文名 Alex + 姓氏族属歧义 Gu + 美国 MIT 机构；英文兜底)；未发信`） |
 | 机构 | 论文时 MIT〔PDF 首页〕；现况未核 |
-| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十二作；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十二作；arXiv:2406.15877v5 / ICLR 2025） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 三作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
 | 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35255,7 +35256,7 @@
 |:--|:--|
 | 姓名 | Xiao Liu（`语言=中文(判据=华人/拼音姓名族属 + 清华/智谱机构)`；未发信） |
 | 机构 | 论文时 Tsinghua University / Zhipu AI (China)〔PDF 首页 + OpenAlex〕；现况未核 |
-| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 二作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 二作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 二作（共同一作）；ICLR 2023，arXiv:2210.02414v2） |
 | 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35307,7 +35308,7 @@
 |:--|:--|
 | 姓名 | Yuxiao Dong（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
 | 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
-| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 八作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 八作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十七作 / 团队负责人；ICLR 2023，arXiv:2210.02414v2） |
 | 邮箱 | PDF 明文 `yuxiaod@tsinghua.edu.cn`（通讯；2023 旧邮箱仅记录、未核现行、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36732,3 +36733,355 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2747. Ziming Liu（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 一作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziming Liu（`语言=中文(判据=华人/拼音姓名族属 + 美国 MIT 机构)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 一作 / 通讯；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2748. Yixuan Wang（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yixuan Wang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Caltech 机构)；未发信`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 二作；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2749. Sachin Vaidya（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sachin Vaidya（`语言=英文(判据=印度姓名族属 + 美国 MIT 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 三作；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2750. Fabian Ruehle（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fabian Ruehle（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Northeastern 机构)；未发信`） |
+| 机构 | 论文时 Northeastern University / The NSF Institute for Artificial Intelligence and Fundamental Interactions〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 四作；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2751. James Halverson（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Halverson（`语言=英文(判据=英语姓名族属 + 美国 Northeastern 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Northeastern University / The NSF Institute for Artificial Intelligence and Fundamental Interactions〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 五作；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2752. Marin Soljačić（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marin Soljačić（`语言=英文(判据=克罗地亚姓名族属 + 美国 MIT 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology / The NSF Institute for Artificial Intelligence and Fundamental Interactions〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 六作；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2753. Thomas Y. Hou（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Y. Hou（`语言=中文(判据=华人/拼音姓名族属「Hou」+ 美国 Caltech 机构)；未发信`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 七作；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2754. Max Tegmark（待跟踪（只建档）· KAN: Kolmogorov-Arnold Networks 八作 / 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Max Tegmark（`语言=瑞典文称谓问候+英文正文(判据=瑞典姓名族属 + 美国 MIT 机构)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology / The NSF Institute for Artificial Intelligence and Fundamental Interactions〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | KAN: Kolmogorov-Arnold Networks（**#1317** 八作 / 末位；ICLR 2025，arXiv:2404.19756v5） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KAN 边上可学习 B 样条激活替代 MLP 线性权重（k=3 / grid G / α=k+1=4；Jacobi 椭圆最小 7.29e−3、最佳 1.33e−4 vs MLP 6.48e−4） → serves **pretrain / SLM / zhulong / designflow / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2404.19756v1`、`v5` 404 已核）⇒ 只建档。 |
+
+### 2755. Zhengxiao Du（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengxiao Du（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 三作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2756. Zihan Wang（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zihan Wang（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 四作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2757. Hanyu Lai（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanyu Lai（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 五作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2758. Zhuoyi Yang（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhuoyi Yang（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 七作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2759. Yifan Xu（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yifan Xu（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 八作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2760. Wendi Zheng（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wendi Zheng（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 九作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2761. Xiao Xia（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiao Xia（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2762. Weng Lam Tam（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weng Lam Tam（`语言=中文(判据=华人/粤语拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十一作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2763. Zixuan Ma（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zixuan Ma（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十二作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2764. Yufei Xue（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yufei Xue（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十三作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2765. Jidong Zhai（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jidong Zhai（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua University 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十四作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2766. Wenguang Chen（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenguang Chen（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua University 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十五作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2767. Peng Zhang（待跟踪（只建档）· GLM-130B: An Open Bilingual Pre-trained Model 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Zhang（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十六作；ICLR 2023，arXiv:2210.02414v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLM-130B 130B 中英双语 GLM（70 层/12,288/96 头；400B tokens；DeepNorm+EGS α=0.1；MMLU 44.75/44.71/44.80；INT4 无后训练 70GB） → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02414v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2768. Kaiyu Yang（待跟踪（只建档）· LeanDojo: Theorem Proving with Retrieval-Augmented Language Models 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaiyu Yang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Caltech 机构)；未发信`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 一作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2769. Aidan M. Swope（待跟踪（只建档）· LeanDojo: Theorem Proving with Retrieval-Augmented Language Models 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aidan M. Swope（`语言=英文(判据=英语姓名族属 + 美国 NVIDIA 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 二作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2770. Rahul Chalamala（待跟踪（只建档）· LeanDojo: Theorem Proving with Retrieval-Augmented Language Models 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rahul Chalamala（`语言=英文(判据=印度姓名族属 + 美国 NVIDIA 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 四作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2771. Peiyang Song（待跟踪（只建档）· LeanDojo: Theorem Proving with Retrieval-Augmented Language Models 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peiyang Song（`语言=中文(判据=华人/拼音姓名族属 + 美国 UC Santa Barbara 机构)；未发信`） |
+| 机构 | 论文时 University of California, Santa Barbara〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 五作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2772. Shixing Yu（待跟踪（只建档）· LeanDojo: Theorem Proving with Retrieval-Augmented Language Models 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shixing Yu（`语言=中文(判据=华人/拼音姓名族属 + 美国 UT Austin 机构)；未发信`） |
+| 机构 | 论文时 The University of Texas at Austin〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 六作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2773. Saad Godil（待跟踪（只建档）· LeanDojo: Theorem Proving with Retrieval-Augmented Language Models 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saad Godil（`语言=英文(判据=南亚姓名族属 + 美国 NVIDIA 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 NVIDIA（研究完成于 NVIDIA）〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 七作；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+
