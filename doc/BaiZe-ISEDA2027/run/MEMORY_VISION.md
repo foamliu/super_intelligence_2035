@@ -1,15 +1,15 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 19:5x · **600k+RiCEViT MLLM 训练中 · Stage 1 step 8670/11994 (72.3%) · 健康运行 · ETA ~Dec 28 05:00-06:00**：
+> 🚀 opencode session 2026-12-26 20:01 · **600k+RiCEViT MLLM 训练中 · Stage 1 step 9170/11994 (76.5%) · 健康运行 · ETA ~Dec 27 20:00**：
 > **用户令 (12-26)**：将 baize2b MLLM 流水线的视觉编码器从 SigLIP 替换为 RiCEViT，评测集切换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，与 600k+SigLIP 对比。
 > **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。
 > **OOM 修复**：Stage 1 在 step 4500 checkpoint save 时 OOM（save_pretrained 保存 4.2GB LLM 导致显存碎片化）。**修复**：① Stage 1 中间 checkpoint 只存 projector（25MB vs 4.2GB）；② save 后加 `empty_cache()`；③ 加 `--start_step` 恢复机制（scheduler fast-forward）；④ Stage 1.5/2 中间 checkpoint 加存 LoRA adapter。从 checkpoint-4500 恢复训练，checkpoint-5000~7500 验证通过（25MB，无致命 OOM）。日志有周期性 OOM warning（非致命，训练继续）。
-> **训练进行中** (PID 2336726, GPU7, alive ~1h11m): Stage 1 step 8670/11994 (72.3%), loss ~3.2-4.3, 2.6 samples/s。Stage 1 剩余 ~22min → Stage 1.5 ~10h → Stage 2 ~10h → eval ~2-3h = **ETA ~Dec 28 05:00-06:00**。6 eval 数据集全部预缓存验证 ✅。OOM warning 非致命（9 次/~4000 step = 0.2% skip），训练继续。
-> **流水线** (PID 2336724, alive ~59min): `resume_stage1.sh` → Stage 1 (从 ckpt-4500 恢复)→1.5→2 → eval (6 benchmarks) → 自动对比。
-> **SigLIP 对比 eval watcher** (PID 2356212, alive ~36min): `watch_and_eval_siglip.sh 2336724` 等 RiCEViT pipeline 完成后在 GPU7 跑 SigLIP 新基准评测（chartqa/docvqa/mmmu/mme/ocrbench/waveview）→ 生成对比 HTML 报告。
+> **训练进行中** (PID 2336726, GPU7, alive ~1h15m): Stage 1 step 9170/11994 (76.5%), loss ~2.9-5.1, 2.6 samples/s。Stage 1 剩余 ~18min → Stage 1.5 ~6.3h → Stage 2 ~15.2h → eval ~2-3h = **ETA ~Dec 27 20:00**。6 eval 数据集全部预缓存验证 ✅。OOM warning 非致命（9 次/~4000 step = 0.2% skip），训练继续。
+> **流水线** (PID 2336724, alive ~1h15m): `resume_stage1.sh` → Stage 1 (从 ckpt-4500 恢复)→1.5→2 → eval (6 benchmarks) → 自动对比。
+> **SigLIP 对比 eval watcher** (PID 2356212, alive ~52min): `watch_and_eval_siglip.sh 2336724` 等 RiCEViT pipeline 完成后在 GPU7 跑 SigLIP 新基准评测（chartqa/docvqa/mmmu/mme/ocrbench/waveview）→ 生成对比 HTML 报告。
 > **6 eval 数据集全部预缓存 ✅**：MMMU(val,arrow) · ChartQA(test,arrow) · MME(test,4 arrow) · OCRBench(evalscope) · DocVQA(val,5349 samples) · WaveView(bench.jsonl)。
 > **代码**: `baize2b_mllm_600k_rice/code/` (model.py 支持 siglip+rice, train.py 支持 --start_step 恢复, eval_rice.py 6-benchmark 评测, eval_new_benchmarks.py SigLIP 评测, generate_comparison_report.py 对比报告)。
-> **GPU**: 7=RiCEViT 训练(14.5GB,100%) · 6=GRPO(30GB,100%) · 5=SFT(42GB,100%) · 0-3=sglang(idle)。**WAITING: 0**。
+> **GPU**: 7=RiCEViT 训练(33GB,100%) · 6=GRPO(30GB,100%) · 5=SFT(45GB,100%) · 0-3=sglang(idle)。load~183 · RAM 671GB avail · /nas_data 15TB free。**无新 inbox 令**。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 16:24 · **心跳·610k HF ckpt 仍未落盘 NFS · SSH .12 port 22 超时(infra)·pretrain iter=613500·无新令**：
 > ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main wake 16:21）确认 iter=613500/700k·ckpt 612000 ✅·L1/L2 610k 均DONE。**610k HF 尚未拷贝到 NFS**。ping .12 通但 SSH port 22 超时 = infra·非能力。**watcher PID 2109858 存活（~1h44m）**，`run_pipeline_610k.sh` 就绪（GPU7·CUDA_VISIBLE_DEVICES=7），落盘后自动启动三阶段训练+评测。pretrain loop 仍在 .12 运行，应能自行拷贝。
