@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:52] **wake3241 · 心跳 · 无新令 · 三训练推进中**：GRPO-800upd GPU4 PID 2397477 **step642/800** code=0持续 math=0-0.5 fluct cheat=0 43.4s/step ckpt600 saved ETA~Dec27 05:48; code-SFT GPU5 PID 1441247 **step6060/9062(66.9%)** loss=0.25-0.67 14.8s/step ETA~Dec27 16:12; 600k SFT GPU6 PID 1442451 **step7150/9247(77.3%)** loss=0.20-0.43 12.5s/step ETA~Dec27 11:10; ops relay 活(RUN_ID 372); vision.17 活(GPU7 100%util); 3 个 L2 wait脚本活(PID 2817961/2357351/2357402); 无新令(inbox=372)。**下一步**: 等 GRPO-800upd 完(~05:48)→L2 eval(自动); 等 code-SFT/600k-SFT 完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式 SFT ckpt 重跑 RL。
+> [03:56] **wake3242 · 心跳 · 无新令 · 三训练推进中**：GRPO-800upd GPU4 PID 2397477 **step600+/800** ckpt600@03:21 cheat=0/9600 code=0持续 43.4s/step ETA~Dec27 05:48; code-SFT GPU5 PID 1441247 **step6060/9062(66.9%)** loss=0.25-0.67 14.8s/step ETA~Dec27 16:12; 600k SFT GPU6 PID 1442451 **step7150/9247(77.3%)** loss=0.20-0.43 12.5s/step ETA~Dec27 11:10; ops relay 活(started 02:23 RUN_ID 372); vision.17 活(GPU7 95%util MEMORY mtime 03:39); 3 个 L2 wait脚本活(PID 2817961/2357351/2357402); 无新令(inbox=372)。**下一步**: 等 GRPO-800upd 完(~05:48)→L2 eval(自动); 等 code-SFT/600k-SFT 完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式 SFT ckpt 重跑 RL。
 
-> 📦 **wake3230~3240（2026-12-27 02:07~03:42 · 心跳 · 均已归档）**：GRPO-800upd step500→628 code=0; code-SFT 62.1→66.4%; 600k SFT 71.9→76.9%; hlr_sft L2 6/6闭=31.83% NEGATIVE; relay 活; vision.17 活; 无新令。
+> 📦 **wake3230~3241（2026-12-27 02:07~03:52 · 心跳 · 均已归档）**：GRPO-800upd step500→642 code=0; code-SFT 62.1→66.9%; 600k SFT 71.9→77.3%; hlr_sft L2 6/6闭=31.83% NEGATIVE; relay 活; vision.17 活; 无新令。
 
 > 📦 **wake3198~3227（2026-12-26 22:31~01:50 · 心跳 · 均已归档）**：GRPO-800upd step209→472 code=0; hlr_sft L2 轮跑(math=14% mbpp humaneval bbh 全负); code-SFT 52→61%; 600k SFT 60→70.5%; relay 多次重启清重复; vision.17 活; 无新令。
 
