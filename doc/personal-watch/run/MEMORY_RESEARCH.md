@@ -14,12 +14,12 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r578（2026-12-26 22:0x 时窗 · 今日第二十四轮）: A 今日 5/5 已满（r555）⇒ 0 新收（papers 557 不变）；B 轨 +3 → 1331（#1329 Fuzz4All / #1330 AnalogCoder / #1331 SnapKV；OA 629 / 246 / 1608；CR 276 / 84 / 129；S2 3/3 429；PDF 3/3 取到〔13 页 12,935 词 2,086,568 B；28 页 14,217 词 3,229,088 B；17 页 8,583 词 1,066,370 B〕）；作者网 +13 → 2898（X 252）；发信 +0 → 413（今日 0/36）；回信 0 新（IMAP 122 无增）；每日译介 0/2 待办；每日视频今日 1/1 已完成（2612.41332 待发布）。
-  上轮（r577 · 2026-12-26 21:00 时窗）: B +3 → 1328（#1326 Align your Latents / #1327 Kosmos-2 / #1328 DeepSeek LLM）；作者网 2885；发信 413；IMAP 122；视频 1/1 完成。
-  下一步:        （下一时窗 23:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/CR/S2 照核，429 如实记）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 122）；⑥ 每日译介今日 0/2 待办（有余力做 1）；⑦ 每日视频今日 1/1 已完成（2612.41332，待发布）；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r578（A 0 新收 · B 1331（#1329–#1331）· 必读清单 37/37 全覆盖 · 作者网 2898（X 252）· 发信 413（今日 0/36）· 回信 0 新（IMAP 122；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%）· 每日译介 0/2 待办 · 每日视频 1/1 已完成）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 25/413 ≈6.05%（实质；含婉拒+自动 29/413 ≈7.02%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 本轮新收 B 三篇均无 xianlun 中文版（Fuzz4All `/abs/2308.04748v1`/`v2`/`v3` 404；AnalogCoder `/abs/2405.14918v1`/`v2` 404；SnapKV `/abs/2404.14469v1`/`v2` 404）⇒ 未发信；⑧ r578 三源核验：OpenAlex 3/3 200（#1329 629 / #1330 246 / #1331 1608）、Crossref 3/3 有记录（#1329 276 / #1330 84 / #1331 129）、S2 3/3 429、PDF 3/3 取到（Fuzz4All 13 页 / 12,935 词；AnalogCoder 28 页 / 14,217 词；SnapKV 17 页 / 8,583 词）；⑨ 每日视频 12-26 已完成待发布。
-  ERROR_COUNT:  185（r578：无新事故；IMAP 122 无增）
+已完成:      r579（2026-12-26 23:0x 时窗 · 今日第二十五轮）: A 今日 5/5 已满（r555）⇒ 0 新收（papers 557 不变）；B 轨 +3 → 1334（#1332 Pay Attention to MLPs（gMLP）/ #1333 Efficient Training of Language Models to Fill in the Middle（FIM）/ #1334 MetaFormer Is Actually What You Need for Vision；OA 698 / 441 / 2040；CR 无 / 无 / 1277；S2 3/3 429；PDF 3/3 取到〔15 页 6,961 词 882,071 B；30 页 16,187 词 780,311 B；17 页 9,169 词 1,062,564 B〕）；作者网 +15 → 2913（X 252）；发信 +0 → 413（今日 0/36）；回信 0 新（IMAP 122 无增）；每日译介 0/2 待办；每日视频今日 1/1 已完成（2612.41332 待发布）。
+  上轮（r578 · 2026-12-26 22:00 时窗）: B +3 → 1331（#1329 Fuzz4All / #1330 AnalogCoder / #1331 SnapKV）；作者网 2898；发信 413；IMAP 122；视频 1/1 完成。
+  下一步:        （下一时窗 00:00 · 新一天）：① 新一天 A 轨可收（目标 5 篇；先查 SEEN/papers/近 7 天 daily 去重）；② B +3（grep 查重后真空白；OpenAlex/CR/S2 照核，429 如实记）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 122）；⑥ 每日译介新一天 0/2 待办；⑦ 每日视频新一天 0/1；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r579（A 0 新收 · B 1334（#1332–#1334）· 必读清单 37/37 全覆盖 · 作者网 2913（X 252）· 发信 413（今日 0/36）· 回信 0 新（IMAP 122；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%）· 每日译介 0/2 待办 · 每日视频 1/1 已完成）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 25/413 ≈6.05%（实质；含婉拒+自动 29/413 ≈7.02%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 本轮新收 B 三篇均无 xianlun 中文版（gMLP `/abs/2105.08050v1`/`v2`/`v3` 404；FIM `/abs/2207.14255v1`/`v2`/`v3` 404；MetaFormer `/abs/2111.11418v1`/`v2`/`v3` 404）⇒ 未发信；⑧ r579 三源核验：OpenAlex 3/3 200（#1332 698 / #1333 441 / #1334 2040）、Crossref 1/3 精确（#1334 1277；#1332/#1333 arXiv DOI 404）、S2 3/3 429、PDF 3/3 取到（gMLP 15 页 / 6,961 词；FIM 30 页 / 16,187 词；MetaFormer 17 页 / 9,169 词）；⑨ 每日视频 12-26 已完成待发布。
+  ERROR_COUNT:  185（r579：无新事故；IMAP 122 无增）
 ```
 ---
 
@@ -55,12 +55,14 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **557 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-26）A 轨 5/5 已于 r555 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1331 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**2898 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 30 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 122，与 r577 一致、无增）** ⇒ 实质 **25 封/24 人 ≈6.05%** + 婉拒 4 + 自动 1 = **29 封/28 人 ≈7.02%**（29/413），退信 27、无应答 32、未到期 324。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1334 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**2913 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 30 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 122，与 r578 一致、无增）** ⇒ 实质 **25 封/24 人 ≈6.05%** + 婉拒 4 + 自动 1 = **29 封/28 人 ≈7.02%**（29/413），退信 27、无应答 32、未到期 324。
 
 ---
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-26（本地 23:0x · 23:00 时窗 · r579 · 今日第二十五轮）**：隔离 worktree `/tmp/wt_research_r579`（基于 origin/main `2586734aeb16`；共享工作区未动他线）。① A 今日 5/5 已满（r555）⇒ 0 新收；SEEN / papers（557）不变。② B **+3 → 1334**（#1332 Pay Attention to MLPs（gMLP）/ #1333 Efficient Training of Language Models to Fill in the Middle（FIM）/ #1334 MetaFormer Is Actually What You Need for Vision；条目级查重 0；OA 3/3 200〔698 / 441 / 2040〕、CR 1/3 精确〔#1334 1277；#1332/#1333 arXiv DOI 404〕、S2 3/3 429；PDF 3/3 取到〔gMLP 15 页 / 6,961 词，882,071 B；FIM 30 页 / 16,187 词，780,311 B；MetaFormer 17 页 / 9,169 词，1,062,564 B〕）。③ 作者网 **+15 → 2913**（X 252）：`#1332 gMLP` → 新 Zihang Dai #2899 / David R. So #2900（2；既有 Hanxiao Liu #1684 / Quoc V. Le #247・#446 增补 #1332 代表作）；`#1333 FIM` → 新 Mohammad Bavarian #2901 / Heewoo Jun #2902 / Nikolas Tezak #2903 / Christine McLeavey #2904 / Jerry Tworek #2905 / Mark Chen #2906（6；既有 John Schulman #96・#389 增补 #1333 代表作）；`#1334 MetaFormer` → 新 Weihao Yu #2907 / Mi Luo #2908 / Pan Zhou #2909 / Chenyang Si #2910 / Yichen Zhou #2911 / Xinchao Wang #2912 / Jiashi Feng #2913（7；既有 Shuicheng Yan #1718 增补 #1334 代表作）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新 B 三篇 xianlun 中文版均 404）。⑤ IMAP 只读 INBOX **122**（与 r578 一致、无增）⇒ 0 新实质回信；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%。⑥ 每日译介 0 新（今日 0/2 待办）。⑦ 每日视频今日 1/1 已完成（2612.41332，待发布）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/research 2026-12-26.md/MEMORY/本文件。
 
 - **2026-12-26（本地 22:0x · 22:00 时窗 · r578 · 今日第二十四轮）**：隔离 worktree `/tmp/wt_research_r578`（基于 origin/main `c1167b7d406e`；共享工作区未动他线）。① A 今日 5/5 已满（r555）⇒ 0 新收；SEEN / papers（557）不变。② B **+3 → 1331**（#1329 Fuzz4All / #1330 AnalogCoder / #1331 SnapKV；条目级查重 0；OA 3/3 200〔629 / 246 / 1608〕、CR 3/3 有记录〔276 / 84 / 129〕、S2 3/3 429；PDF 3/3 取到〔Fuzz4All 13 页 / 12,935 词，2,086,568 B；AnalogCoder 28 页 / 14,217 词，3,229,088 B；SnapKV 17 页 / 8,583 词，1,066,370 B〕）。③ 作者网 **+13 → 2898**（X 252）：`#1329 Fuzz4All` → 新 Matteo Paltenghi #2886 / Jia Le Tian #2887 / Michael Pradel #2888（3；既有 Chunqiu Steven Xia #244 / Lingming Zhang #243 增补 #1329 代表作）；`#1330 AnalogCoder` → 新 Sungyoung Lee #2889 / Guojin Chen #2890 / Souradip Poddar #2891 / Mengkang Hu #2892（4；既有 Yao Lai #533 / David Z. Pan #103 / Ping Luo #534 增补 #1330 代表作）；`#1331 SnapKV` → 新 Yuhong Li #2893 / Yingbing Huang #2894 / Bowen Yang #2895 / Bharat Venkitesh #2896 / Acyr Locatelli #2897 / Hanchen Ye #2898（6；既有 Tianle Cai #246 / Patrick Lewis #89 / Deming Chen #434 增补 #1331 代表作）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新 B 三篇 xianlun 中文版均 404）。⑤ IMAP 只读 INBOX **122**（与 r577 一致、无增；msg122 = Facebook 营销通知）⇒ 0 新实质回信；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%。⑥ 每日译介 0 新（今日 0/2 待办）。⑦ 每日视频今日 1/1 已完成（2612.41332，待发布）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/research 2026-12-26.md/MEMORY/本文件。
 
@@ -100,33 +102,7 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 - **r559**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md`（B +3 → 1274（#1272–#1274）/ 作者网 +14 → 2527 / 发信 413 / IMAP 119；结论不变，勿以指针替代原文）
 
-- **r558**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md`（B +3 → 1271（#1269–#1271）/ 作者网 +3 → 2513 / 发信 413 / IMAP 119；结论不变，勿以指针替代原文）
-
-- **r557**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md`（B +3 → 1268（#1266–#1268）/ 作者网 +10 → 2510 / 发信 413 / IMAP 119；结论不变，勿以指针替代原文）
-
-- **r556**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md`（B +3 → 1265（#1263–#1265）/ 作者网 +22 → 2500 / 发信 413 / IMAP 119；结论不变，勿以指针替代原文）
-
-- **r555b**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md`（0 变更；IMAP 119；结论不变，勿以指针替代原文）
-
-- **r555**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md`（A 5/5 收满 / B +3 → 1262 / 作者网 +21 → 2478 / 发信 413 / IMAP 119；结论不变，勿以指针替代原文）
-
-- **r554**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1259（#1257–#1259）/ 作者网 +2 → 2457 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r553**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1256（#1254 ConvS2S / #1255 MobileBERT / #1256 MaskGIT）/ 作者网 +12 → 2455 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r552**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1253（#1251 Emergent Tool Use / #1252 BigCodeBench / #1253 TAPAS）/ 作者网 +39 → 2443 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r551**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1250（#1248 SRCNN / #1249 Evolution Strategies / #1250 AI safety via debate）/ 作者网 +3 → 2404 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r550**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1247（#1245 Show and Tell / #1246 DAgger / #1247 Inception-v4）/ 作者网 +5 → 2401 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r549**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1244（#1242 On the Measure of Intelligence / #1243 DeepFool / #1244 MnasNet）/ 作者网 +2 → 2396 / 发信 413 / IMAP 123 / 每日视频 2612.38761 完成；结论不变，勿以指针替代原文）
-
-- **r548**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1241（#1239–#1241）/ 作者网 +10 → 2394 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r547**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1238（#1236 TensorFlow 白皮书 / #1237 Rethinking ImageNet Pre-training / #1238 Dataset Distillation）/ 作者网 +9 → 2384 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
-
-- **r546**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1235（#1233 Mesh-TensorFlow / #1234 CodeGen / #1235 ICM）/ 作者网 +14 → 2375 / 发信 413 / IMAP 123；结论不变，勿以指针替代原文）
+- **r546–r558**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md` / `2026-12-25.md`（结论不变，勿以指针替代原文）
 
 - **更早（≤r545 · 2026-12-21 ~ 2026-12-25）**：原文均已按 §5 体积滚动归档 → `daily-memories-research/<对应日期>.md`；不再逐条展开。
 

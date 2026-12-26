@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 23:0x · r579 · 23:00 时窗）**：作者 **2913** 人（编号最大 **2913**，本轮 **+15**：`#1332 Pay Attention to MLPs（gMLP）` → 新 **Zihang Dai #2899 / David R. So #2900**（2；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Hanxiao Liu #1684 / Quoc V. Le #247・#446** 增补 #1332 代表作）；`#1333 Efficient Training of Language Models to Fill in the Middle（FIM）` → 新 **Mohammad Bavarian #2901 / Heewoo Jun #2902 / Nikolas Tezak #2903 / Christine McLeavey #2904 / Jerry Tworek #2905 / Mark Chen #2906**（6；论文时 OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96・#389** 增补 #1333 代表作）；`#1334 MetaFormer Is Actually What You Need for Vision` → 新 **Weihao Yu #2907 / Mi Luo #2908 / Pan Zhou #2909 / Chenyang Si #2910 / Yichen Zhou #2911 / Xinchao Wang #2912 / Jiashi Feng #2913**（7；论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；只建档；既有 **Shuicheng Yan #1718** 增补 #1334 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 22:0x · r578 · 22:00 时窗）**：作者 **2898** 人（编号最大 **2898**，本轮 **+13**：`#1329 Fuzz4All` → 新 **Matteo Paltenghi #2886 / Jia Le Tian #2887 / Michael Pradel #2888**（3；University of Stuttgart / UIUC；只建档；既有 **Chunqiu Steven Xia #244 / Lingming Zhang #243** 增补 #1329 代表作）；`#1330 AnalogCoder` → 新 **Sungyoung Lee #2889 / Guojin Chen #2890 / Souradip Poddar #2891 / Mengkang Hu #2892**（4；UT Austin / CUHK / HKU；只建档；既有 **Yao Lai #533 / David Z. Pan #103 / Ping Luo #534** 增补 #1330 代表作）；`#1331 SnapKV` → 新 **Yuhong Li #2893 / Yingbing Huang #2894 / Bowen Yang #2895 / Bharat Venkitesh #2896 / Acyr Locatelli #2897 / Hanchen Ye #2898**（6；UIUC / Cohere；只建档；既有 **Tianle Cai #246 / Patrick Lewis #89 / Deming Chen #434** 增补 #1331 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 21:0x · r577 · 21:00 时窗）**：作者 **2885** 人（编号最大 **2885**，本轮 **+89**：`#1326 Align your Latents（Video LDM）` → 新 **Huan Ling #2797 / Seung Wook Kim #2798 / Sanja Fidler #2799 / Karsten Kreis #2800**（4；NVIDIA / Vector Institute / University of Toronto；只建档；既有 **Andreas Blattmann #2615 / Robin Rombach #443 / Tim Dockhorn #2616** 增补 #1326 代表作）；`#1327 Kosmos-2` → 新 **Zhiliang Peng #2801**（1；Microsoft Research；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Yaru Hao #2681 / Shaohan Huang #2680 / Shuming Ma #140 / Furu Wei #139** 增补 #1327 代表作）；`#1328 DeepSeek LLM` → 新 **Xiao Bi #2802 … Yuheng Zou #2885**（84；DeepSeek-AI；只建档；既有 **Daya Guo #240 / Peiyi Wang #241** 增补 #1328 代表作；⚠️ Xiaodong Liu #2833 与 #1905〔UniLM/Microsoft〕、Yao Zhao #2881 与 #2557〔PEGASUS/Google〕同名不同人，未合并）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-26 20:0x · r576 · 20:00 时窗）**：作者 **2796** 人（编号最大 **2796**，本轮 **+3**：`#1323 SPP-net` → 0 新（既有 **Kaiming He #24 / Xiangyu Zhang #1634 / Shaoqing Ren #491 / Jian Sun #1635** 增补 #1323 代表作）；`#1324 MixMatch` → **Nicolas Papernot #2794 / Avital Oliver #2795**（2；论文时 Google Research〔PDF 首页〕；只建档；既有 **David Berthelot #1918 / Nicholas Carlini #1754 / Ian Goodfellow #98 / Colin Raffel #88** 增补 #1324 代表作）；`#1325 ByT5` → **Sharan Narang #2796**（1；论文时 Google Research〔PDF 首页〕；只建档；既有 **Linting Xue #1923 / Aditya Barua #1927 / Noah Constant #1924 / Rami Al-Rfou #1668 / Mihir Sanjay Kale #1925（本论文署名 Mihir Kale）/ Adam Roberts #1758 / Colin Raffel #88** 增补 #1325 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1775,7 +1776,7 @@
 |:--|:--|
 | 姓名 | John Schulman（按英文写） |
 | 机构 | **Thinking Machines**（X bio 自述 `@thinkymachines`；主页 `joschu.net` 顶部亦链接 `thinkingmachines.ai`；此前 OpenAI 联合创始人 / 伯克利博士） |
-| 代表论文 | Proximal Policy Optimization Algorithms（arXiv `1707.06347`，B 轨 **#92**，**一作**）· Trust Region Policy Optimization（TRPO）· **InfoGAN（#1191，四作；arXiv:1606.03657v1 / NIPS 2016）** |
+| 代表论文 | Proximal Policy Optimization Algorithms（arXiv `1707.06347`，B 轨 **#92**，**一作**）· Trust Region Policy Optimization（TRPO）· **InfoGAN（#1191，四作；arXiv:1606.03657v1 / NIPS 2016）** · **Efficient Training of Language Models to Fill in the Middle（FIM；#1333 四作；arXiv:2207.14255v1，OpenAI）** |
 | 邮箱 | **未找到**（主页 `http://joschu.net` 实测 `HTTP 200` / 5,889 B，页内**无 mailto / 邮箱**；`https://joschu.net` 直连 `000` ⇒ 按纪律**不写猜测邮箱**） |
 | 主页 | <http://joschu.net>（实测 `HTTP 200` / 5,889 B） |
 | X 账号 | **@johnschulman2**（核验：`x.com/johnschulman2` `HTTP 200`，`og:title` = `John Schulman (@johnschulman2) / X`；bio = `@thinkymachines. Interested in reinforcement learning, alignment, birds, jazz music`；主页同时链到 thinkingmachines.ai ⇒ 身份一致） |
@@ -4039,7 +4040,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）**
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5837,7 +5838,7 @@
 |:--|:--|
 | 姓名 | John Schulman（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
 | 机构 | **OpenAI**（TRPO 发表时为 UC Berkeley；现 OpenAI） |
-| 代表论文 | **Trust Region Policy Optimization**（`1502.05477`，B 轨 #420，一作；ICML 2015） |
+| 代表论文 | **Trust Region Policy Optimization**（`1502.05477`，B 轨 #420，一作；ICML 2015） · **Efficient Training of Language Models to Fill in the Middle（FIM；#1333 四作；arXiv:2207.14255v1，OpenAI）** |
 | 邮箱 | **未找到**（`http://joschu.net/` 可 `200` / 5,889 B 但页内无明文邮箱；`https://` 多次 `000`、代理亦 `000`，2026-11-26 ⇒ 🚫 不猜、不发信） |
 | 主页 | <http://joschu.net/>（`200` / 5,889 B，内容较简） |
 | X 账号 | **未找到 X**（主页无 X 外链；`x.com/Joschu` 实测 `og:title` = `Joann Schuster (@Joschu) on X` ⇒ 为另一人，**不登记**） |
@@ -6580,7 +6581,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）**
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -22760,7 +22761,7 @@
 |:--|:--|
 | 姓名 | Hanxiao Liu（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
 | 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
-| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） · **Mixture-of-Experts with Expert Choice Routing（#1197，三作；arXiv:2202.09368v2 / NeurIPS 2022）** |
+| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） · **Mixture-of-Experts with Expert Choice Routing（#1197，三作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Pay Attention to MLPs（gMLP；#1332 一作；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | PDF 首页明文 `hanxiaol@cs.cmu.com`〔疑似笔误；2018 旧邮箱，未核现行主页〕⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23227,7 +23228,7 @@
 |:--|:--|
 | 姓名 | Shuicheng Yan（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构；未发信)`） |
 | 机构 | 论文时 Department of Electronic & Computer Engineering, National University of Singapore〔PDF 首页〕；现况未核 |
-| 代表论文 | Network In Network（**#1094** 三作；arXiv:1312.4400v3，2013-12-16） |
+| 代表论文 | Network In Network（**#1094** 三作；arXiv:1312.4400v3，2013-12-16） · **MetaFormer Is Actually What You Need for Vision（#1334 末位/通讯；CVPR 2022，arXiv:2111.11418v3）** |
 | 邮箱 | 未核现行（PDF 2013 旧邮箱 `eleyans@nus.edu.sg`，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38712,3 +38713,198 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**SnapKV** → serves **harness / pretrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2404.14469v1`、`v2` 404）⇒ 只建档。 |
+
+### 2899. Zihang Dai（待跟踪（只建档）· Pay Attention to MLPs（gMLP）#1332 第 2 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zihang Dai（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | Pay Attention to MLPs（**#1332** 第 2 位共作（共 4 位）；NeurIPS 2021，arXiv:2105.08050v2） |
+| 邮箱 | `zihangd@google.com` / B（PDF 首页分组写法 `{hanxiaol, zihangd, davidso, qvl}@google.com`，按用户名确定性还原；2021 旧邮箱，未核现行） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**gMLP** → serves **pretrain / vision / harness / zhulong / SLM / data**；未发信：PDF 分组明文邮箱（B 级，旧）+ 无 xianlun 中文版（`/abs/2105.08050v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2900. David R. So（待跟踪（只建档）· Pay Attention to MLPs（gMLP）#1332 第 3 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David R. So（`语言=英文(判据=英文名 David + 姓氏 So 族属不确定；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | Pay Attention to MLPs（**#1332** 第 3 位共作（共 4 位）；NeurIPS 2021，arXiv:2105.08050v2） |
+| 邮箱 | `davidso@google.com` / B（PDF 首页分组写法 `{hanxiaol, zihangd, davidso, qvl}@google.com`，按用户名确定性还原；2021 旧邮箱，未核现行） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**gMLP** → serves **pretrain / vision / harness / zhulong / SLM / data**；未发信：PDF 分组明文邮箱（B 级，旧）+ 无 xianlun 中文版（`/abs/2105.08050v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2901. Mohammad Bavarian（待跟踪（只建档）· Efficient Training of Language Models to Fill in the Middle（FIM）#1333 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Bavarian（`语言=英文(判据=波斯/伊朗姓名族属；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 共同一作 ∗（共 7 位；order randomized）；arXiv:2207.14255v1，OpenAI） |
+| 邮箱 | `mobav@openai.com` / A（PDF 首页明文，通讯） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FIM** → serves **data / pretrain / harness / zhulong / posttrain / SLM**；未发信：PDF 明文通讯邮箱（A 级）+ 无 xianlun 中文版（`/abs/2207.14255v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2902. Heewoo Jun（待跟踪（只建档）· Efficient Training of Language Models to Fill in the Middle（FIM）#1333 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Heewoo Jun（`语言=韩文(判据=韩文姓名族属 + 美国 OpenAI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 共同一作 ∗（共 7 位；order randomized）；arXiv:2207.14255v1，OpenAI） |
+| 邮箱 | `heewoo@openai.com` / A（PDF 首页明文，通讯） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FIM** → serves **data / pretrain / harness / zhulong / posttrain / SLM**；未发信：PDF 明文通讯邮箱（A 级）+ 无 xianlun 中文版（`/abs/2207.14255v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2903. Nikolas Tezak（待跟踪（只建档）· Efficient Training of Language Models to Fill in the Middle（FIM）#1333 第 3 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikolas Tezak（`语言=英文(判据=中东欧/斯拉夫姓名族属；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 3 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） |
+| 邮箱 | 未找到个人邮箱（PDF 首页仅列通讯 `mobav@openai.com` / `heewoo@openai.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FIM** → serves **data / pretrain / harness / zhulong / posttrain / SLM**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2207.14255v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2904. Christine McLeavey（待跟踪（只建档）· Efficient Training of Language Models to Fill in the Middle（FIM）#1333 第 5 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christine McLeavey（`语言=英文(判据=英语/爱尔兰姓名族属)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 5 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） |
+| 邮箱 | 未找到个人邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FIM** → serves **data / pretrain / harness / zhulong / posttrain / SLM**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2207.14255v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2905. Jerry Tworek（待跟踪（只建档）· Efficient Training of Language Models to Fill in the Middle（FIM）#1333 第 6 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jerry Tworek（`语言=英文(判据=波兰姓名族属；非表内语言→英文兜底)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 6 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） |
+| 邮箱 | 未找到个人邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FIM** → serves **data / pretrain / harness / zhulong / posttrain / SLM**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2207.14255v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2906. Mark Chen（待跟踪（只建档）· Efficient Training of Language Models to Fill in the Middle（FIM）#1333 第 7 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Chen（`语言=中文(判据=中文姓名族属 + 美国 OpenAI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 7 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） |
+| 邮箱 | 未找到个人邮箱（PDF 首页仅列通讯；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**FIM** → serves **data / pretrain / harness / zhulong / posttrain / SLM**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2207.14255v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2907. Weihao Yu（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weihao Yu（`语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab / NUS 机构)；未发信`） |
+| 机构 | 论文时 Sea AI Lab / National University of Singapore〔PDF 首页；internship at Sea AI Lab ∗〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 一作（共 8 位）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `weihaoyu6@gmail.com` / A（PDF 首页明文） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 明文邮箱（A 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2908. Mi Luo（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 第 2 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mi Luo（`语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 第 2 位共作（共 8 位）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `luomi@sea.com` / B（PDF 首页分组写法 `{luomi, zhoupan, sicy, zhouyc, fengjs, yansc}@sea.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 分组明文邮箱（B 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2909. Pan Zhou（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 第 3 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pan Zhou（`语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 第 3 位共作（共 8 位）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `zhoupan@sea.com` / B（PDF 首页分组写法 `{luomi, zhoupan, sicy, zhouyc, fengjs, yansc}@sea.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 分组明文邮箱（B 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2910. Chenyang Si（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 第 4 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenyang Si（`语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 第 4 位共作（共 8 位）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `sicy@sea.com` / B（PDF 首页分组写法 `{luomi, zhoupan, sicy, zhouyc, fengjs, yansc}@sea.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 分组明文邮箱（B 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2911. Yichen Zhou（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 第 5 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yichen Zhou（`语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab / NUS 机构)；未发信`） |
+| 机构 | 论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 第 5 位共作（共 8 位）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `zhouyc@sea.com` / B（PDF 首页分组写法 `{luomi, zhoupan, sicy, zhouyc, fengjs, yansc}@sea.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 分组明文邮箱（B 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2912. Xinchao Wang（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 第 6 位共作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinchao Wang（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构)；未发信`） |
+| 机构 | 论文时 National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 第 6 位共作（共 8 位，通讯 †）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `xinchao@nus.edu.sg` / A（PDF 首页明文，通讯） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 明文通讯邮箱（A 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
+
+### 2913. Jiashi Feng（待跟踪（只建档）· MetaFormer Is Actually What You Need for Vision #1334 第 7 位共作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiashi Feng（`语言=中文(判据=拼音姓名族属 + 新加坡 Sea AI Lab 机构)；未发信`） |
+| 机构 | 论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | MetaFormer Is Actually What You Need for Vision（**#1334** 第 7 位共作（共 8 位）；CVPR 2022，arXiv:2111.11418v3） |
+| 邮箱 | `fengjs@sea.com` / B（PDF 首页分组写法 `{luomi, zhoupan, sicy, zhouyc, fengjs, yansc}@sea.com`，按用户名确定性还原） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**MetaFormer / PoolFormer** → serves **vision / pretrain / data / zhulong / harness / SLM**；未发信：PDF 分组明文邮箱（B 级）+ 无 xianlun 中文版（`/abs/2111.11418v1`、`v2`、`v3` 404）⇒ 只建档。 |
