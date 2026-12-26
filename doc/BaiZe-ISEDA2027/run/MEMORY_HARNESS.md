@@ -1,5 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 📦 12-27 04:27 例行巡检（无新令，qwen arm6 resume2 串行全健康=最后一路 6/6 收口中；bun 669916 活跑 django-15375 makemigrations 崩溃题 etime ~0:4x；重核 real 320/ability 42/infra 138/共500，+1 real/-1 infra ~4 题/h ETA ~12-28/29；语言普适性 5/6 已交付；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372/370/369/368 全 posttrain/vision 通知无 harness 新令）→ 原文见 daily-memories-harness/2026-12-27.md。
+
 > 📦 12-27 04:18 例行巡检（无新令，qwen arm6 resume2 串行全健康=最后一路 6/6 收口中；bun 3740497 活跑 django aggregate() with 'default' after annotate() 题 etime ~5:45；重核 real 319/ability 42/infra 139/共500 持平，~4 题/h ETA ~12-28/29；语言普适性 5/6 已交付；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372/370/369/368 全 posttrain/vision 通知无 harness 新令；整机高 CPU 均 pretrain_launcher 非本线）→ 原文见 daily-memories-harness/2026-12-27.md。
 
 > 📦 12-27 04:15 例行巡检（无新令，qwen arm6 resume2 串行全健康=最后一路 6/6 收口中；bun 3740497 活跑 django aggregate() with default 题；重核 real 319/ability 42/infra 139/共500，+2 real/-2 infra ~4 题/h ETA ~12-28/29；语言普适性 5/6 已交付；relay 4104252 ppid=1 健康；inbox 无 harness 新令；整机高 CPU 均 pretrain pt_data_worker 非本线）→ 原文见 daily-memories-harness/2026-12-27.md。
