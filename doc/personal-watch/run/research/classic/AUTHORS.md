@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 16:0x · r572 · 16:00 时窗）**：作者 **2705** 人（编号最大 **2705**，本轮 **+12**：`#1311 FastSpeech` → **Yangjun Ruan #2694 / Xu Tan #2695 / Tao Qin #2696 / Zhou Zhao #2697**（4；论文时 Zhejiang University / Microsoft Research / Microsoft STC Asia〔PDF 首页〕；只建档；既有 **Yi Ren #642 / Sheng Zhao #2679 / Tie-Yan Liu #1310** 增补 #1311 代表作）；`#1312 VQ-VAE-2` → 0 新（既有 **Ali Razavi #2358 / Aäron van den Oord #391 / Oriol Vinyals #36** 增补 #1312 代表作）；`#1313 Muse` → **Jarred Barber #2698 / AJ Maschinot #2699 / Jose Lezama #2700 / Ming-Hsuan Yang #2701 / Kevin Murphy #2702 / Michael Rubinstein #2703 / Yuanzhen Li #2704 / Dilip Krishnan #2705**（8；论文时 Google Research〔PDF 首页〕；只建档；既有 **Huiwen Chang #2452 / Han Zhang #581 / Lu Jiang #2453 / William T. Freeman #2455** 增补 #1313 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-26 15:0x · r571 · 15:00 时窗）**：作者 **2693** 人（编号最大 **2693**，本轮 **+1**：`#1308 Glow` → 0 新（既有 **Diederik P. Kingma #99 / Prafulla Dhariwal #379** 增补 #1308 代表作）；`#1309 Progressive Distillation` → 0 新（既有 **Tim Salimans #604 / Jonathan Ho #2404** 增补 #1309 代表作）；`#1310 Quo Vadis（I3D）` → **João Carreira #2693**（1；论文时 DeepMind / University of Oxford〔PDF 首页〕；只建档；既有 **Andrew Zisserman #405** 增补 #1310 代表作）；X **252** 不变〔新作者未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-26 14:0x · r570 · 14:00 时窗）**：作者 **2692** 人（编号最大 **2692**，本轮 **+24**：`#1305 Density estimation using Real NVP` → **Laurent Dinh #2669 / Jascha Sohl-Dickstein #2670**（2；论文时 MILA, University of Montreal / Google Brain〔PDF 首页〕；只建档；既有 **Samy Bengio #486** 增补 #1305 代表作）；`#1306 VALL-E` → **Chengyi Wang #2671 / Sanyuan Chen #2672 / Yu Wu #2673 / Ziqiang Zhang #2674 / Zhuo Chen #2675 / Yanqing Liu #2676 / Jinyu Li #2677 / Lei He #2678 / Sheng Zhao #2679**（9；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Long Zhou #163 / Shujie Liu #1892 / Huaming Wang #1478 / Furu Wei #139** 增补 #1306 代表作）；`#1307 Kosmos-1` → **Shaohan Huang #2680 / Yaru Hao #2681 / Saksham Singhal #2682 / Tengchao Lv #2683 / Lei Cui #2684 / Owais Khan Mohammed #2685 / Barun Patra #2686 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Zewen Chi #2689 / Johan Bjorck #2690 / Subhojit Som #2691 / Xia Song #2692**（13；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Li Dong #485 / Wenhui Wang #354 / Shuming Ma #140 / Vishrav Chaudhary #1979 / Furu Wei #139** 增补 #1307 代表作；⚠️ Qiang Liu #2687〔Microsoft〕与既有 **Qiang Liu #399**〔UT Austin〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -964,7 +966,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）**
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -5855,7 +5857,7 @@
 |:--|:--|
 | 姓名 | Aäron van den Oord（`语言=英文(判据=荷兰语姓名族属 + 英国 DeepMind 机构；如需发信按「荷兰语称谓 + 英文正文」，当前无邮箱不发)`） |
 | 机构 | **Google DeepMind**（X bio 自述 GenMedia lead；WaveNet / PixelRNN 发表时 DeepMind） |
-| 代表论文 | **WaveNet: A Generative Model for Raw Audio**（`1609.03499`，B 轨 #424，一作）· **Pixel Recurrent Neural Networks**（`1601.06759`，B 轨 #425，一作） | · **Conditional Image Generation with PixelCNN Decoders（#1239，一作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
+| 代表论文 | **WaveNet: A Generative Model for Raw Audio**（`1609.03499`，B 轨 #424，一作）· **Pixel Recurrent Neural Networks**（`1601.06759`，B 轨 #425，一作） | · **Conditional Image Generation with PixelCNN Decoders（#1239，一作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 二作（共同一作 ∗）；NeurIPS 2019，arXiv:1906.00446v1） |
 | 邮箱 | **未找到**（无本人主页；未定位可核明文地址 ⇒ 🚫 不猜、不发信） |
 | 主页 | **未找到** |
 | X 账号 | **`@avdnoord`**（代理抓 `x.com/avdnoord` `200` / 183,301 B，`og:title` = `Aäron van den Oord (@avdnoord) on X`、`og:description` = `GenMedia lead at DeepMind: Gemini Omni, Veo, Genie, Nano Banana.` ⇒ **单源**（无本人主页外链二次核）⇒ **不计入已核验**，仅登记待核） |
@@ -8329,7 +8331,7 @@
 |:--|:--|
 | 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 美国机构 Rutgers/Google；具体汉字未逐字核，不臆造)`） |
 | 机构 | **Rutgers University · Google Brain**（SAGAN `1805.08318` 一作；PDF 首页「Department of Computer Science, Rutgers University / Google Research, Brain Team」逐字） |
-| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） |
+| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 二作（共同一作 ∗）；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
 | 邮箱 | **A 级** `zhanghan@google.com`（SAGAN PDF 首页明文；2026-12-04 21:0x 复核 PDF `200` / 6,338,711 B / `%PDF-` / `pdftotext` 5,369 词） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（同名人多、未定位强绑定本人 handle ⇒ 不猜） |
@@ -9124,7 +9126,7 @@
 |:--|:--|
 | 姓名 | Yi Ren（`语言=中文(判据=拼音姓名族属〔华人〕+ 浙江大学)`） |
 | 机构 | **浙江大学**（FastSpeech 2 一作；PDF 首页机构） |
-| 代表论文 | **FastSpeech 2: Fast and High-Quality End-to-End Text to Speech**（`2006.04558`，B 轨 #679，一作，ICLR 2021，被引 1,961） |
+| 代表论文 | **FastSpeech 2: Fast and High-Quality End-to-End Text to Speech**（`2006.04558`，B 轨 #679，一作，ICLR 2021，被引 1,961） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 一作（共同一作 ∗）；NeurIPS 2019，arXiv:1905.09263v5） |
 | 邮箱 | **`rayeren613@gmail.com`**（A 级：本人主页 `rayeren.github.io` 页内明文，2026-12-07 实测；PDF 首页另有 `rayeren@zju.edu.cn`） |
 | 主页 | <https://rayeren.github.io/>（`HTTP 200` / 39,968 B） |
 | X 账号 | 未找到 X（不猜） |
@@ -17809,7 +17811,7 @@
 |:--|:--|
 | 姓名 | Tie-Yan Liu（`语言=待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
-| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） |
 | 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `tie-yan.liu@microsoft.com`；MSRA 人物页 `https://www.microsoft.com/en-us/research/people/tyliu/` `HTTP 200` / 202,211 B 无明文邮箱）⇒ 只建档、不猜 |
 | 主页 | <https://www.microsoft.com/en-us/research/people/tyliu/>（`HTTP 200` / 202,211 B，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -31676,7 +31678,7 @@
 |:--|:--|
 | 姓名 | Ali Razavi（`语言=英文(判据=伊朗/波斯姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Population Based Training of Neural Networks（**#1232** 六作；arXiv:1711.09846v2） |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 六作；arXiv:1711.09846v2） · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 一作（共同一作 ∗）；NeurIPS 2019，arXiv:1906.00446v1） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32898,7 +32900,7 @@
 |:--|:--|
 | 姓名 | Huiwen Chang（`语言=中文(判据=拼音姓名族属 Huiwen Chang + Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 一作；arXiv:2202.04200v1 / CVPR 2022） |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 一作；arXiv:2202.04200v1 / CVPR 2022） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 一作（共同一作 ∗）；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32911,7 +32913,7 @@
 |:--|:--|
 | 姓名 | Lu Jiang（`语言=中文(判据=拼音姓名族属 Lu Jiang + Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 三作；arXiv:2202.04200v1 / CVPR 2022） |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 三作；arXiv:2202.04200v1 / CVPR 2022） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 六作；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32937,7 +32939,7 @@
 |:--|:--|
 | 姓名 | William T. Freeman（`语言=英文(判据=英文姓名族属 William T. Freeman + Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 末位；arXiv:2202.04200v1 / CVPR 2022） |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 末位；arXiv:2202.04200v1 / CVPR 2022） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 九作；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35850,7 +35852,7 @@
 |:--|:--|
 | 姓名 | Sheng Zhao（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十二作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十二作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 五作；NeurIPS 2019，arXiv:1905.09263v5） |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36039,3 +36041,160 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Kinetics-400 + I3D 2D→3D 膨胀 + 双流视频识别 → serves **vision / data / pretrain / posttrain / harness / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1705.07750v1、v3` 404 已核）⇒ 只建档。 |
+
+
+### 2694. Yangjun Ruan（待跟踪（只建档）· FastSpeech: Fast, Robust and Controllable Text to Speech 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yangjun Ruan（`语言=中文(判据=华人/拼音姓名族属 + 浙江大学机构；未发信)`） |
+| 机构 | 论文时 浙江大学〔PDF 首页〕；现况未核 |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 共同一作 ∗；NeurIPS 2019，arXiv:1905.09263v5） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `ruanyj3107@zju.edu.cn`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FastSpeech 共同一作 / FFT + duration predictor + length regulator → serves **posttrain / data / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1905.09263v1、v5` 404 已核）⇒ 只建档。 |
+
+### 2695. Xu Tan（待跟踪（只建档）· FastSpeech: Fast, Robust and Controllable Text to Speech 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Tan（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 三作；NeurIPS 2019，arXiv:1905.09263v5） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `xuta@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FastSpeech / 非自回归 TTS + 知识蒸馏 → serves **posttrain / data / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1905.09263v1、v5` 404 已核）⇒ 只建档。 |
+
+### 2696. Tao Qin（待跟踪（只建档）· FastSpeech: Fast, Robust and Controllable Text to Speech 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Qin（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `taoqin@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FastSpeech / 非自回归 TTS 与序列级蒸馏 → serves **posttrain / data / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1905.09263v1、v5` 404 已核）⇒ 只建档。 |
+
+### 2697. Zhou Zhao（待跟踪（只建档）· FastSpeech: Fast, Robust and Controllable Text to Speech 通讯作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhou Zhao（`语言=中文(判据=华人/拼音姓名族属 + 浙江大学机构；未发信)`） |
+| 机构 | 论文时 浙江大学〔PDF 首页〕；现况未核 |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 六作 / 通讯 †；NeurIPS 2019，arXiv:1905.09263v5） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `zhaozhou@zju.edu.cn`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FastSpeech 通讯 / 非自回归 TTS 与知识蒸馏 → serves **posttrain / data / harness / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1905.09263v1、v5` 404 已核）⇒ 只建档。 |
+
+### 2698. Jarred Barber（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 核心贡献）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jarred Barber（`语言=英文(判据=英文姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 核心贡献 †；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse 掩码生成 T2I + 并行解码 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2699. AJ Maschinot（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 核心贡献）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | AJ Maschinot（`语言=英文(判据=英文/欧洲姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 核心贡献 †；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse T2I + 掩码生成与采样 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2700. Jose Lezama（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jose Lezama（`语言=英文(判据=西语姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 五作；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse 掩码生成 T2I 与并行解码 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2701. Ming-Hsuan Yang（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming-Hsuan Yang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 七作；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse T2I / 视觉生成 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2702. Kevin Murphy（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Murphy（`语言=英文(判据=爱尔兰/英文姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 八作；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse T2I + 生成式建模 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2703. Michael Rubinstein（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 核心贡献）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Rubinstein（`语言=英文(判据=英文/犹太姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 核心贡献 †；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse 生成与视频/图像编辑 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2704. Yuanzhen Li（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 核心贡献）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuanzhen Li（`语言=中文(判据=华人/拼音姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 核心贡献 †；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse T2I + 掩码建模与评测 → serves **vision / pretrain / harness / zhulong / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2705. Dilip Krishnan（待跟踪（只建档）· Muse: Text-To-Image Generation via Masked Generative Transformers 通讯 / 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dilip Krishnan（`语言=英文(判据=印度姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Muse: Text-To-Image Generation via Masked Generative Transformers（**#1313** 末位 / 通讯 †；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 邮箱 | PDF 脚注 2023 通讯明文 `dilipkay@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Muse T2I / 掩码生成 Transformer → serves **vision / pretrain / harness / zhulong / data / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
