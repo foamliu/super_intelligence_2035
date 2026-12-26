@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 17:0x · r573 · 17:00 时窗）**：作者 **2746** 人（编号最大 **2746**，本轮 **+41**：`#1314 Eureka` → **Yecheng Jason Ma #2706 / William Liang #2707 / Osbert Bastani #2708 / Dinesh Jayaraman #2709**（4；论文时 NVIDIA / UPenn / Caltech / UT Austin〔PDF 首页〕；只建档；既有 **Guanzhi Wang #2625 / De-An Huang #2631 / Yuke Zhu #1827 / Linxi “Jim” Fan #104 / Anima Anandkumar #129** 增补 #1314 代表作）；`#1315 Red Teaming Language Models with Language Models` → **Saffron Huang #2710 / Francis Song #2711 / Trevor Cai #2712 / Roman Ring #2713 / John Aslanides #2714 / Amelia Glaese #2715 / Nat McAleese #2716**（7；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Geoffrey Irving #484** 增补 #1315 代表作）；`#1316 FOLIO` → **Simeng Han #2717 / Yilun Zhao #2718 / Zhenting Qi #2719 / Martin Riddell #2720 / Wenfei Zhou #2721 / James Coady #2722 / David Peng #2723 / Yujie Qiao #2724 / Luke Benson #2725 / Lucy Sun #2726 / Alex Wardle-Solano #2727 / Hannah Szabo #2728 / Ekaterina Zubova #2729 / Matthew Burtell #2730 / Jonathan Fan #2731 / Yixin Liu #2732 / Brian Wong #2733 / Malcolm Sailor #2734 / Ansong Ni #2735 / Linyong Nan #2736 / Jungo Kasai #2737 / Tao Yu #2738 / Rui Zhang #2739 / Alexander R. Fabbri #2740 / Wojciech Kryscinski #2741 / Semih Yavuz #2742 / Ye Liu #2743 / Xi Victoria Lin #2744 / Arman Cohan #2745 / Dragomir Radev #2746**（30；论文时 Yale / Harvard / NVIDIA / Iowa City West High School / University of Washington / University of Hong Kong / Penn State / Meta AI / Salesforce Research〔PDF 首页〕；只建档；既有 **Hailey Schoelkopf #212・#368 / Shafiq Joty #457 / Yingbo Zhou #2372 / Caiming Xiong #312 / Rex (Zhitao) Ying #448** 增补 #1316 代表作；⚠️ Tao Yu #2738〔HKU，ORCID 0009-0009-8381-6104〕与既有 **Tao Yu #1874**〔Spider，Yale→HKU，ORCID 0000-0003-2550-5008〕同名不同 ORCID、Rui Zhang #2739〔Penn State，ORCID 0000-0001-8258-3585〕与既有 **Rui Zhang #1875**〔Spider，Yale，ORCID 0000-0002-8132-6250〕同名不同 ORCID，均未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 16:0x · r572 · 16:00 时窗）**：作者 **2705** 人（编号最大 **2705**，本轮 **+12**：`#1311 FastSpeech` → **Yangjun Ruan #2694 / Xu Tan #2695 / Tao Qin #2696 / Zhou Zhao #2697**（4；论文时 Zhejiang University / Microsoft Research / Microsoft STC Asia〔PDF 首页〕；只建档；既有 **Yi Ren #642 / Sheng Zhao #2679 / Tie-Yan Liu #1310** 增补 #1311 代表作）；`#1312 VQ-VAE-2` → 0 新（既有 **Ali Razavi #2358 / Aäron van den Oord #391 / Oriol Vinyals #36** 增补 #1312 代表作）；`#1313 Muse` → **Jarred Barber #2698 / AJ Maschinot #2699 / Jose Lezama #2700 / Ming-Hsuan Yang #2701 / Kevin Murphy #2702 / Michael Rubinstein #2703 / Yuanzhen Li #2704 / Dilip Krishnan #2705**（8；论文时 Google Research〔PDF 首页〕；只建档；既有 **Huiwen Chang #2452 / Han Zhang #581 / Lu Jiang #2453 / William T. Freeman #2455** 增补 #1313 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-26 15:0x · r571 · 15:00 时窗）**：作者 **2693** 人（编号最大 **2693**，本轮 **+1**：`#1308 Glow` → 0 新（既有 **Diederik P. Kingma #99 / Prafulla Dhariwal #379** 增补 #1308 代表作）；`#1309 Progressive Distillation` → 0 新（既有 **Tim Salimans #604 / Jonathan Ho #2404** 增补 #1309 代表作）；`#1310 Quo Vadis（I3D）` → **João Carreira #2693**（1；论文时 DeepMind / University of Oxford〔PDF 首页〕；只建档；既有 **Andrew Zisserman #405** 增补 #1310 代表作）；X **252** 不变〔新作者未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1889,7 +1890,7 @@
 |:--|:--|
 | 姓名 | Jim Fan（arXiv 署名 `Linxi Fan`） |
 | 机构 | **NVIDIA**（X bio：`NVIDIA Director of Robotics & Distinguished Scientist. Co-Lead of GEAR lab. Solving Physical AGI`） |
-| 代表论文 | Voyager: An Open-Ended Embodied Agent with Large Language Models（arXiv `2305.16291`，**第 7 作者**；本轮只核了 arXiv `id_list` 元数据，未收进 B 轨清单） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，一作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 代表论文 | Voyager: An Open-Ended Embodied Agent with Large Language Models（arXiv `2305.16291`，**第 7 作者**；本轮只核了 arXiv `id_list` 元数据，未收进 B 轨清单） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，一作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 八作 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） |
 | 邮箱 | **未找到**（无公开个人主页邮箱） |
 | 主页 | **未找到现行个人主页**（仅 X） |
 | X 账号 | **@DrJimFan**（核验：`x.com/DrJimFan` `HTTP 200`，`og:title` = `Jim Fan (@DrJimFan) on X`，bio 与 NVIDIA 职务一致） |
@@ -2487,7 +2488,7 @@
 |:--|:--|
 | 姓名 | Anima Anandkumar（印度裔美国人 ⇒ 发信按**英文**） |
 | 机构 | **Caltech**（Bren Professor of Computing + Mathematical Sciences）· 兼 NVIDIA |
-| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） |
 | 邮箱 | **未找到**（`caltech.edu/people/anima-anandkumar` `404`、`caltech.edu/people/anima` `404`、`cms.caltech.edu/people/anima` `200` 但无 `mailto`；个人站 `anima-anandkumar.com` 直连与代理均 `000`）⇒ **不猜地址，本轮不发信** |
 | 主页 | <https://www.cms.caltech.edu/people/anima>（`200` / 196,451 B） |
 | X 账号 | **@AnimaAnandkumar**（核验：`x.com/AnimaAnandkumar` `200` / 179,246 B，`og:title` = `Prof. Anima Anandkumar (@AnimaAnandkumar) on X`，bio 含 `Bren Professor @caltech`） |
@@ -3575,7 +3576,7 @@
 |:--|:--|
 | 姓名 | Hailey Schoelkopf（英语姓名 ⇒ 英文信 ≤200 词） |
 | 机构 | **EleutherAI**（Pythia 二作，B 轨 #231；亦参与 The Pile / GPT-NeoX 线） |
-| 代表论文 | **Pythia**（`2304.01373`，ICML 2023，B 轨 #231）· GPT-NeoX-20B（`2204.06745`，本表未单列） |
+| 代表论文 | **Pythia**（`2304.01373`，ICML 2023，B 轨 #231）· GPT-NeoX-20B（`2204.06745`，本表未单列） · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
 | 邮箱 | **`hailey@eleuther.ai`**（来源：**Pythia PDF 首页明文**，2023 年论文；⚠️ 现行性未核 ⇒ 发信前须先核主页/机构页） |
 | 主页 | <https://haileyschoelkopf.github.io/>（本轮 `200` / 23,354 B；⚠️ 页内**无 `mailto:`、无 X 链接**） |
 | X 账号 | **未找到**（`x.com/haileyschoelkopf` 本轮 **`404`**；🚫 不猜近似 handle） |
@@ -4822,7 +4823,7 @@
 |:--|:--|
 | 姓名 | Caiming Xiong（拼音姓名族属 Xiong = 熊；机构为美国 Salesforce ⇒ 按「姓名族属优先」判中文；本窗未发信故未定稿语言） |
 | 机构 | **Salesforce Research**（BLIP 署名时）；X bio 现自述 **Recursive SI** 联合创始人、前 Salesforce AI Research SVP |
-| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** |
+| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
 | 邮箱 | **未找到**（`caimingxiong.github.io` `404`、`www.caimingxiong.com` `000`、Recursive 团队页 `recursive.com/team` `404` / `recursive.ai/team` `000` ⇒ 🚫 不猜地址、不发信） |
 | 主页 | **未找到**（以 X 页为公开身份页） |
 | X 账号 | **@CaimingXiong**（`x.com/CaimingXiong` 经代理 `200`；`og:title` = `Caiming Xiong (@CaimingXiong) on X`；`og:description` = `Co-founder of @Recursive_SI.  ex-SVP of Salesforce AI Research | ex-MetaMind (Opinions are personal.)` ⇒ 双源核验） |
@@ -5557,7 +5558,7 @@
 |:--|:--|
 | 姓名 | Hailey Schoelkopf（`语言=英文(判据=姓名族属英语系 + 美国机构)`） |
 | 机构 | **Anthropic**（X bio：`hillclimbing towards generality @anthropicai`）· 前 **EleutherAI**（`prev @AiEleuther`）· Llemma 二作 |
-| 代表论文 | **Llemma: An Open Language Model For Mathematics**（`2310.10631`，B 轨 #400，二作） |
+| 代表论文 | **Llemma: An Open Language Model For Mathematics**（`2310.10631`，B 轨 #400，二作） · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
 | 邮箱 | **`hailey.ruth.schoelkopf@gmail.com`**（本人主页 `https://haileyschoelkopf.github.io/` `HTTP 200` / 23,354 B，页内 percent-encoded `mailto:` 按 URL 解码还原；当前公开地址；**未发信**） |
 | 主页 | <https://haileyschoelkopf.github.io/>（`HTTP 200` / 23,354 B） |
 | X 账号 | **@haileysch__**（主页外链 `twitter.com/haileysch__` + 代理抓 `x.com/haileysch__` `HTTP 200` / 187,591 B，`og:title` = `Hailey Schoelkopf (@haileysch__) on X`、`og:description` = `hillclimbing towards generality @anthropicai \| prev @AiEleuther \| views my own` ⇒ 双源） |
@@ -6600,7 +6601,7 @@
 |:--|:--|
 | 姓名 | Rex (Zhitao) Ying（拼音姓名族属「Ying」= 中文姓氏；机构美国 Yale ⇒ **姓名族属优先 ⇒ 中文**） |
 | 机构 | **Yale University**（Computer Science 助理教授；PhD Stanford，导师 Jure Leskovec；共同创办 ChronoSense AI） |
-| 代表论文 | **Inductive Representation Learning on Large Graphs（GraphSAGE）**（NIPS 2017，**一作**，B 轨 **#480**，arXiv `1706.02216`）· PinSAGE / GNNExplainer 等图算法作者 |
+| 代表论文 | **Inductive Representation Learning on Large Graphs（GraphSAGE）**（NIPS 2017，**一作**，B 轨 **#480**，arXiv `1706.02216`）· PinSAGE / GNNExplainer 等图算法作者 · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十三作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
 | 邮箱 | **A 级** `rex.ying@yale.edu`（Yale 官方个人页 <https://www.cs.yale.edu/homes/ying-rex/> `HTTP 200` / 67,522 B，页内明文邮箱，2026-11-29 06:0x 当场复核） |
 | 主页 | <https://www.cs.yale.edu/homes/ying-rex/>（`200` / 67,522 B；`rexying.github.io` 实测 `404`） |
 | X 账号 | **`@RexYing0923`**（本人主页外链 `twitter.com/RexYing0923`；单源，未再抓 x.com `og:title` 二次确认 ⇒ 可跟踪、**不计入双源已核**） |
@@ -6717,7 +6718,7 @@
 |:--|:--|
 | 姓名 | Shafiq Joty（孟加拉/英语姓名族属；孟加拉语不在需母语清单 ⇒ 英文兜底） |
 | 机构 | **Nanyang Technological University（NTU）** · **Salesforce Research**（论文 PDF 第 1 页逐字：`Nanyang Technological University, Singapore, Salesforce Research`） |
-| 代表论文 | **ChartQA**（2022，B 轨 **#490**，arXiv `2203.10244`，资深作者；ACL 2022 Findings） |
+| 代表论文 | **ChartQA**（2022，B 轨 **#490**，arXiv `2203.10244`，资深作者；ACL 2022 Findings） · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
 | 邮箱 | **B 级** `srjoty@ntu.edu.sg`（论文 PDF 第 1 页作者邮箱行 `{xuanlong001@e.ntu, C190022@e.ntu, srjoty@ntu}.edu.sg` 中 `srjoty@ntu` **单源**） |
 | 主页 | **未定位**（`shafiqjoty.github.io` `404` / 9,115 B；`personal.ntu.edu.sg/sjoty/` 与 `asjoty/` 均 `404` / 1,294 B；NTU 目录页 `404`） |
 | X 账号 | **未找到 X**（未定位本人主页，无可核外链；🚫 不猜 handle） |
@@ -7069,7 +7070,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Irving |
 | 机构 | **DeepMind（论文时）→ 现 Resolution / 前 AISI、OpenAI、Google Brain**（X bio 自述 + Sparrow PDF 首页邮箱域 `deepmind.com`；Sparrow 资深作者） |
-| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **AI safety via debate（#1250 一作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** |
+| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **AI safety via debate（#1250 一作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** · Red Teaming Language Models with Language Models（**#1315** 末位 / 九作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
 | 邮箱 | **B 级** `geoffreyi@deepmind.com`（Sparrow PDF 首页通讯邮箱行逐字；单源、2022 旧域名、其已离开 DeepMind ⇒ 时效存疑，不发信） |
 | 主页 | **未定位**（`geoffreyirving.com` `HTTP 000`；🚫 不臆造） |
 | X 账号 | **`@geoffreyirving`**（`x.com/geoffreyirving` `HTTP 200` / 173,676 B，`og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution. Alignment will be solved ... Previously AISI, DeepMind, OpenAI, Google Brain` ⇒ **双源已核**，bio 明确 DeepMind 经历与 Sparrow 作者身份一致） |
@@ -24640,7 +24641,7 @@
 |:--|:--|
 | 姓名 | Yuke Zhu（`语言=中文(判据=拼音姓名族属 + 美国 Stanford 机构；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，九作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，九作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 七作；ICLR 2024，arXiv:2310.12931v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29327,8 +29328,8 @@
 |:--|:--|
 | 姓名 | Ethan Perez（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） |
-| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） · Red Teaming Language Models with Language Models（**#1315** 一作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） · Red Teaming Language Models with Language Models PDF 首页 2022 明文 `perez@nyu.edu`（仅记录、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -31860,7 +31861,7 @@
 |:--|:--|
 | 姓名 | Yingbo Zhou（`语言=中文(判据=华人姓名族属 Zhou Yingbo + 美国 Salesforce Research 机构，族属优先；未发信)`） |
 | 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
-| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 六作；ICLR 2023，arXiv:2203.13474v5） |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 六作；ICLR 2023，arXiv:2203.13474v5） · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十一作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
 | 邮箱 | PDF 首页通讯明文 `yingbo.zhou@salesforce.com`（2023 旧邮箱，仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35150,7 +35151,7 @@
 |:--|:--|
 | 姓名 | Guanzhi Wang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Caltech 机构)；未发信`） |
 | 机构 | 论文时 Caltech (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 二作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 二作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 三作；ICLR 2024，arXiv:2310.12931v2） |
 | 邮箱 | 2022 通讯邮箱 `guanzhi@caltech.edu`（PDF 末页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35228,7 +35229,7 @@
 |:--|:--|
 | 姓名 | De-An Huang（`语言=中文(判据=华人/拼音姓名族属 + 美国 NVIDIA 机构)；未发信`） |
 | 机构 | 论文时 NVIDIA (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 八作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 八作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 四作；ICLR 2024，arXiv:2310.12931v2） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36198,3 +36199,536 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Muse T2I / 掩码生成 Transformer → serves **vision / pretrain / harness / zhulong / data / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 只建档。 |
+
+### 2706. Yecheng Jason Ma（待跟踪（只建档）· Eureka: Human-Level Reward Design via Coding Large Language Models 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yecheng Jason Ma（`语言=中文(判据=华人/拼音姓名族属 + 美国 NVIDIA/UPenn 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA / University of Pennsylvania〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 一作；ICLR 2024，arXiv:2310.12931v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Eureka LLM 奖励设计（environment-as-context + 进化搜索 + reward reflection；29 环境 / 83% 超人类 / 平均 +52%） → serves **harness / posttrain / zhulong / designflow / pretrain / data / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.12931v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2707. William Liang（待跟踪（只建档）· Eureka: Human-Level Reward Design via Coding Large Language Models 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Liang（`语言=中文(判据=华人/拼音姓氏族属「Liang」+ 美国 UPenn 机构；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 二作；ICLR 2024，arXiv:2310.12931v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Eureka LLM 奖励设计（environment-as-context + 进化搜索 + reward reflection；29 环境 / 83% 超人类 / 平均 +52%） → serves **harness / posttrain / zhulong / designflow / pretrain / data / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.12931v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2708. Osbert Bastani（待跟踪（只建档）· Eureka: Human-Level Reward Design via Coding Large Language Models 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Osbert Bastani（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 UPenn 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 五作；ICLR 2024，arXiv:2310.12931v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Eureka LLM 奖励设计（environment-as-context + 进化搜索 + reward reflection；29 环境 / 83% 超人类 / 平均 +52%） → serves **harness / posttrain / zhulong / designflow / pretrain / data / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.12931v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2709. Dinesh Jayaraman（待跟踪（只建档）· Eureka: Human-Level Reward Design via Coding Large Language Models 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dinesh Jayaraman（`语言=英文(判据=印度姓名族属 + 美国 UPenn 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 六作；ICLR 2024，arXiv:2310.12931v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Eureka LLM 奖励设计（environment-as-context + 进化搜索 + reward reflection；29 环境 / 83% 超人类 / 平均 +52%） → serves **harness / posttrain / zhulong / designflow / pretrain / data / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.12931v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2710. Saffron Huang（待跟踪（只建档）· Red Teaming Language Models with Language Models 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saffron Huang（`语言=中文(判据=华人/拼音姓氏族属「Huang」+ 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 二作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2711. Francis Song（待跟踪（只建档）· Red Teaming Language Models with Language Models 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Francis Song（`语言=英文(判据=英文名 Francis + 姓氏 Song 族属不确定〔华/韩可能〕+ 英国 DeepMind 机构；暂按英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 三作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2712. Trevor Cai（待跟踪（只建档）· Red Teaming Language Models with Language Models 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Trevor Cai（`语言=中文(判据=华人/拼音姓氏族属「Cai」+ 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 四作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2713. Roman Ring（待跟踪（只建档）· Red Teaming Language Models with Language Models 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Roman Ring（`语言=英文(判据=德/英文姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 五作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2714. John Aslanides（待跟踪（只建档）· Red Teaming Language Models with Language Models 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Aslanides（`语言=英文(判据=希腊姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 六作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2715. Amelia Glaese（待跟踪（只建档）· Red Teaming Language Models with Language Models 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amelia Glaese（`语言=英文(判据=德/英文姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 七作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2716. Nat McAleese（待跟踪（只建档）· Red Teaming Language Models with Language Models 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nat McAleese（`语言=英文(判据=爱尔兰姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 八作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LM 自动红队（0.5M zero-shot / 18,444 失败 / RL >40% / 13-gram 泄漏 1,709 条） → serves **harness / data / posttrain / pretrain / SLM / zhulong / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2202.03286v1` 404 已核）⇒ 只建档。 |
+
+### 2717. Simeng Han（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simeng Han（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 一作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2718. Yilun Zhao（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yilun Zhao（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2719. Zhenting Qi（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenting Qi（`语言=中文(判据=华人/拼音姓名族属 + 美国 Harvard 机构；未发信)`） |
+| 机构 | 论文时 Harvard University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 四作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2720. Martin Riddell（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Riddell（`语言=英文(判据=英语姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 五作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2721. Wenfei Zhou（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenfei Zhou（`语言=中文(判据=华人/拼音姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 六作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2722. James Coady（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Coady（`语言=英文(判据=英语姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 七作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2723. David Peng（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Peng（`语言=中文(判据=华人/拼音姓氏族属「Peng」+ 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 八作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2724. Yujie Qiao（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yujie Qiao（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 九作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2725. Luke Benson（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luke Benson（`语言=英文(判据=英语姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2726. Lucy Sun（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucy Sun（`语言=中文(判据=华人/拼音姓氏族属「Sun」+ 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十一作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2727. Alex Wardle-Solano（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Wardle-Solano（`语言=英文(判据=英文/西语姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2728. Hannah Szabo（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hannah Szabo（`语言=英文(判据=英文/匈牙利姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十三作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2729. Ekaterina Zubova（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ekaterina Zubova（`语言=英文(判据=俄语姓名族属 + 美国 Yale 机构；英文兜底；如需发信按「俄语称谓+英文正文」；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十四作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2730. Matthew Burtell（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Burtell（`语言=英文(判据=英语姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十五作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2731. Jonathan Fan（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Fan（`语言=中文(判据=华人/拼音姓氏族属「Fan」+ 美国 Iowa City West High School；未发信)`） |
+| 机构 | 论文时 Iowa City West High School〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十六作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2732. Yixin Liu（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yixin Liu（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale/Salesforce 机构；未发信)`） |
+| 机构 | 论文时 Yale University / Salesforce Research〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十七作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2733. Brian Wong（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian Wong（`语言=中文(判据=华人/拼音姓氏族属「Wong」+ 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十八作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2734. Malcolm Sailor（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Malcolm Sailor（`语言=英文(判据=英语姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 十九作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2735. Ansong Ni（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ansong Ni（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2736. Linyong Nan（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linyong Nan（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale 机构；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十一作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2737. Jungo Kasai（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jungo Kasai（`语言=日本語(判据=日文姓名族属「Kasai Jungo」+ 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2738. Tao Yu（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Yu（`语言=中文(判据=华人/拼音姓名族属 + 中国香港大学机构；未发信)`） |
+| 机构 | 论文时 University of Hong Kong〔PDF 首页；OpenAlex〕；现况未核；⚠️ 与既有 Tao Yu #1874（Spider，Yale→HKU，ORCID 0000-0003-2550-5008）同名；OpenAlex 作者 ID 不同（A5115597138 / ORCID 0009-0009-8381-6104）⇒ 未合并 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十三作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2739. Rui Zhang（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Zhang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Penn State 机构；未发信)`） |
+| 机构 | 论文时 Pennsylvania State University〔PDF 首页；OpenAlex〕；现况未核；⚠️ 与既有 Rui Zhang #1875（Spider，Yale，ORCID 0000-0002-8132-6250）同名；OpenAlex 作者 ID 不同（A5100421963 / ORCID 0000-0001-8258-3585）⇒ 未合并 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十四作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2740. Alexander R. Fabbri（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander R. Fabbri（`语言=英文(判据=意大利/英文姓名族属 + 美国 Salesforce Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十五作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2741. Wojciech Kryscinski（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wojciech Kryscinski（`语言=英文(判据=波兰姓名族属 + 美国 Salesforce Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十六作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2742. Semih Yavuz（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Semih Yavuz（`语言=英文(判据=土耳其姓名族属 + 美国 Salesforce Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十七作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2743. Ye Liu（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ye Liu（`语言=中文(判据=华人/拼音姓名族属 + 美国 Yale/Salesforce 机构；未发信)`） |
+| 机构 | 论文时 Yale University / Salesforce Research〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十八作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2744. Xi Victoria Lin（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 二十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xi Victoria Lin（`语言=中文(判据=华人/拼音姓名族属 + 美国 Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 二十九作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2745. Arman Cohan（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 三十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arman Cohan（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 Yale 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十四作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2746. Dragomir Radev（待跟踪（只建档）· FOLIO: Natural Language Reasoning with First-Order Logic 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dragomir Radev（`语言=英文(判据=保加利亚/斯拉夫姓名族属 + 美国 Yale/Salesforce 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Yale University / Salesforce Research〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 末位；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FOL 逻辑推理数据集（1,430 examples / 487 premise sets / 76 AST / True-False-Unknown） → serves **harness / zhulong / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.00840v1`、`v3` 404 已核）⇒ 只建档。 |
