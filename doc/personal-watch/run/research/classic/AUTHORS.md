@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 14:0x · r570 · 14:00 时窗）**：作者 **2692** 人（编号最大 **2692**，本轮 **+24**：`#1305 Density estimation using Real NVP` → **Laurent Dinh #2669 / Jascha Sohl-Dickstein #2670**（2；论文时 MILA, University of Montreal / Google Brain〔PDF 首页〕；只建档；既有 **Samy Bengio #486** 增补 #1305 代表作）；`#1306 VALL-E` → **Chengyi Wang #2671 / Sanyuan Chen #2672 / Yu Wu #2673 / Ziqiang Zhang #2674 / Zhuo Chen #2675 / Yanqing Liu #2676 / Jinyu Li #2677 / Lei He #2678 / Sheng Zhao #2679**（9；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Long Zhou #163 / Shujie Liu #1892 / Huaming Wang #1478 / Furu Wei #139** 增补 #1306 代表作）；`#1307 Kosmos-1` → **Shaohan Huang #2680 / Yaru Hao #2681 / Saksham Singhal #2682 / Tengchao Lv #2683 / Lei Cui #2684 / Owais Khan Mohammed #2685 / Barun Patra #2686 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Zewen Chi #2689 / Johan Bjorck #2690 / Subhojit Som #2691 / Xia Song #2692**（13；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Li Dong #485 / Wenhui Wang #354 / Shuming Ma #140 / Vishrav Chaudhary #1979 / Furu Wei #139** 增补 #1307 代表作；⚠️ Qiang Liu #2687〔Microsoft〕与既有 **Qiang Liu #399**〔UT Austin〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 13:0x · r569 · 13:00 时窗）**：作者 **2668** 人（编号最大 **2668**，本轮 **+16**：`#1302 Learning to learn by gradient descent by gradient descent` → **Marcin Andrychowicz #2653 / Misha Denil #2654 / Sergio Gómez Colmenarejo #2655 / Matthew W. Hoffman #2656 / David Pfau #2657 / Brendan Shillingford #2658**（6；论文时 Google DeepMind / University of Oxford / Canadian Institute for Advanced Research〔PDF 首页〕；只建档；既有 **Tom Schaul #380 / Nando de Freitas #480** 增补 #1302 代表作）；`#1303 Imagen Video` → **Jay Whang #2659 / Ruiqi Gao #2660 / David J. Fleet #2661**（3；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Jonathan Ho #2404 / William Chan #2062 / Chitwan Saharia #366 / Alexey Gritsenko #343 / Diederik P. Kingma #99 / Ben Poole #426 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1303 代表作）；`#1304 An Image is Worth One Word（Textual Inversion）` → **Rinon Gal #2662 / Yuval Alaluf #2663 / Yuval Atzmon #2664 / Or Patashnik #2665 / Amit H. Bermano #2666 / Gal Chechik #2667 / Daniel Cohen-Or #2668**（7；论文时 Tel-Aviv University / NVIDIA〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
 > **当前计数（2026-12-26 12:0x · r568 · 12:00 时窗）**：作者 **2652** 人（编号最大 **2652**，本轮 **+21**：`#1299 ImageReward` → **Jiazheng Xu #2632 / Xiao Liu #2633 / Yuchen Wu #2634 / Yuxuan Tong #2635 / Qinkai Li #2636 / Yuxiao Dong #2637**（6；论文时 Tsinghua University / Zhipu AI / BUPT〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Jie Tang #304・#414** 增补 #1299 代表作）；`#1300 HPS v2` → **Xiaoshi Wu #2638 / Yiming Hao #2639 / Keqiang Sun #2640 / Yixiong Chen #2641 / Feng Zhu #2642 / Rui Zhao #2643**（6；论文时 CUHK / CUHK-SZ SRIBD / SenseTime Research / SJTU 清源研究院 / CPII〔PDF 首页〕；只建档；既有 **Hongsheng Li #2275** 增补 #1300 代表作）；`#1301 PixArt-α` → **Junsong Chen #2644 / Jincheng Yu #2645 / Chongjian Ge #2646 / Lewei Yao #2647 / Yue Wu #2648 / Zhongdao Wang #2649 / James Kwok #2650 / Huchuan Lu #2651 / Zhenguo Li #2652**（9；论文时 Huawei Noah's Ark Lab / DLUT / HKU / HKUST〔PDF 首页〕；只建档；既有 **Enze Xie #632 / Ping Luo #534** 增补 #1301 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -2613,7 +2614,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -2626,7 +2627,7 @@
 |:--|:--|
 | 姓名 | Shuming Ma（中文姓名族属 ⇒ 若发信应用中文） |
 | 机构 | **Microsoft Research**（BitNet b1.58 一作；论文脚注：S. Ma 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**一作**，B 轨 #144） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**一作**，B 轨 #144） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 六作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
 | 邮箱 | **未找到**（个人站 `shumingma.com` 实测 `HTTP 200` / 9,464 B，页内无 `mailto:`、无明文邮箱 ⇒ **不猜地址**；论文 PDF 亦无作者邮箱） |
 | 主页 | <https://shumingma.com/>（`200` / 9,464 B） |
 | X 账号 | **未找到 X**（`x.com/shumingma` 虽 `200`，但 `og:title` = `Shu Ming Ma (@shumingma)`、`og:description` = **6 followers · 538 following · Oakland, CA**，与论文作者身份不符 ⇒ **不登记**，与「不猜 handle」纪律一致） |
@@ -2930,7 +2931,7 @@
 |:--|:--|
 | 姓名 | Long Zhou（拼音姓名，按中文处理） |
 | 机构 | **Microsoft Research Asia（MSRA）**（本人主页自述 `Microsoft` / `MSRA` / `Research Asia`；SpeechT5 署名单位） |
-| 代表论文 | SpeechT5（arXiv `2110.07205`，**共同一作**，B 轨 #172）· GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 七作；ICLR 2021，arXiv:2009.08366v4）· 语音翻译 / 语音理解系列 |
+| 代表论文 | SpeechT5（arXiv `2110.07205`，**共同一作**，B 轨 #172）· GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 七作；ICLR 2021，arXiv:2009.08366v4）· 语音翻译 / 语音理解系列 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 五作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
 | 邮箱 | **`wszlong@gmail.com`**（本人主页 <https://long-zhou.github.io/> 明文；2026-11-16 实测 `200` / 18,505 B） |
 | 主页 | <https://long-zhou.github.io/> |
 | X 账号 | **未找到 X**（主页无 X 链接；`x.com/longzhou` 的 `og:title` = `Long Jiu Zhou Kaskus` ⇒ 他人账号，🚫 不登记） |
@@ -5369,7 +5370,7 @@
 |:--|:--|
 | 姓名 | Wenhui Wang 王文辉（`语言=中文(判据=拼音姓名族属可还原中文名 + 中文教育 / 机构背景；🚫 未因论文英文、微软美国机构判英文)`） |
 | 机构 | **Microsoft Research**（论文署名；MSR 官方人员页 `https://www.microsoft.com/en-us/research/people/wenwan/` `HTTP 200` / 170,385 B 当前在册） |
-| 代表论文 | **MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers**（`2002.10957`，B 轨 #388，一作）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 三作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） |
+| 代表论文 | **MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers**（`2002.10957`，B 轨 #388，一作）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 三作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 三作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
 | 邮箱 | **wenwan@microsoft.com**（来源 ① MSR 官方人员页 `200` / 170,385 B，页内 `mailto:` 为十六进制实体 `&#119;e&#110;w&#097;n&#064;microsoft.com` ⇒ 解码 `wenwan@microsoft.com`；来源 ② ar5iv 全文 `200` / 319,259 B 首页作者块明文 `{wenwan,fuwei,lidong1,t-habao,nanya,mingzhou}@microsoft.com`。**两源一致，2026-11-24 18:0x 复核**） |
 | 主页 | <https://www.microsoft.com/en-us/research/people/wenwan/>（`HTTP 200` / 170,385 B） |
 | X 账号 | **未找到**（MSR 人员页与论文页均无 x.com / twitter.com 外链；不猜 handle） |
@@ -7077,7 +7078,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -7090,7 +7091,7 @@
 |:--|:--|
 | 姓名 | Samy Bengio |
 | 机构 | **Google Research（论文时）**（Scheduled Sampling PDF 首页作者块逐字 `Google Research, Mountain View, CA, USA`；**现职未逐字核，不臆造**；Scheduled Sampling 一作） |
-| 代表论文 | **Scheduled Sampling for Sequence Prediction with RNNs**（NIPS 2015，B 轨 **#519**，arXiv `1506.03099`，**一作**）· 序列生成 / 暴露偏差 | · **Show and Tell: A Neural Image Caption Generator（#1245，三作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）**
+| 代表论文 | **Scheduled Sampling for Sequence Prediction with RNNs**（NIPS 2015，B 轨 **#519**，arXiv `1506.03099`，**一作**）· 序列生成 / 暴露偏差 | · **Show and Tell: A Neural Image Caption Generator（#1245，三作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **Density estimation using Real NVP（#1305，三作；arXiv:1605.08803v3；ICLR 2017；论文时 Google Brain）** |
 | 邮箱 | **B 级** `bengio@google.com`（Scheduled Sampling PDF 首页作者邮箱行逐字 `{bengio,vinyals,ndjaitly,noam}@google.com`；单源、2015 旧地址、时效存疑 ⇒ 不发信） |
 | 主页 | **未定位**（本轮未找到稳定本人主页；🚫 不臆造） |
 | X 账号 | **未找到 X**（候选 `x.com/samybengio` `HTTP 404` / `og:title`=`User Profile Not Found`；不猜） |
@@ -19991,7 +19992,7 @@
 |:--|:--|
 | 姓名 | Huaming Wang（`语言=英文(判据=华人拼音姓名族属 + 美国机构 Microsoft；SPEC §2 本应中文，但同论文已发/无 xianlun 中文版 ⇒ 未发信登记；若后续发信按中文)`） |
 | 机构 | Microsoft（论文时）〔论文 PDF 首页〕 |
-| 代表论文 | CLAP: Learning Audio Concepts From Natural Language Supervision（**#1006**，arXiv:2206.04769v1，ICASSP 2023，四作） |
+| 代表论文 | CLAP: Learning Audio Concepts From Natural Language Supervision（**#1006**，arXiv:2206.04769v1，ICASSP 2023，四作） | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 九作；IEEE TASLP 2025，arXiv:2301.02111v1） |
 | 邮箱 | `huawang@microsoft.com`（**A 级**：论文 PDF 首页明文） |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25480,7 +25481,7 @@
 |:--|:--|
 | 姓名 | Shujie Liu（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 六作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 六作；ICLR 2021，arXiv:2009.08366v4） | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 六作；IEEE TASLP 2025，arXiv:2301.02111v1） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26611,7 +26612,7 @@
 |:--|:--|
 | 姓名 | Vishrav Chaudhary（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook AI〔PDF 首页〕；现况未核 |
-| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 四作；LREC 2020，arXiv:1911.00359v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 四作；ACL 2020，arXiv:1911.02116v2） |
+| 代表论文 | CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data（**#1154** 四作；LREC 2020，arXiv:1911.00359v2） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 四作；ACL 2020，arXiv:1911.02116v2） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十五作；NeurIPS 2023，arXiv:2302.14045v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `vishrav@fb.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35710,3 +35711,315 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Textual Inversion / 图形与生成 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2669. Laurent Dinh（待跟踪（只建档）· Density estimation using Real NVP 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Laurent Dinh（`语言=英文(判据=加拿大 MILA / University of Montreal 机构 + 法语/越南姓名族属；英文兜底；未发信)`） |
+| 机构 | 论文时 Montreal Institute for Learning Algorithms (MILA) / University of Montreal〔PDF 首页〕；现况未核 |
+| 代表论文 | Density estimation using Real NVP（**#1305** 一作；ICLR 2017，arXiv:1605.08803v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：仿射耦合层 + 多尺度归一化流 → serves **pretrain / vision / zhulong / SLM / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1605.08803v1、v2、v3` 404 已核）⇒ 只建档。 |
+
+### 2670. Jascha Sohl-Dickstein（待跟踪（只建档）· Density estimation using Real NVP 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jascha Sohl-Dickstein（`语言=英文(判据=英文/德语姓名族属 + 美国 Google Brain；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Density estimation using Real NVP（**#1305** 二作；ICLR 2017，arXiv:1605.08803v3） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：仿射耦合层 + 多尺度归一化流 → serves **pretrain / vision / zhulong / SLM / harness / data**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1605.08803v1、v2、v3` 404 已核）⇒ 只建档。 |
+
+### 2671. Chengyi Wang（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengyi Wang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 一作/共同一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2672. Sanyuan Chen（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanyuan Chen（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 二作/共同一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2673. Yu Wu（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 三作/共同一作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Wu（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 三作/共同一作（通讯）；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2674. Ziqiang Zhang（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziqiang Zhang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 四作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2675. Zhuo Chen（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhuo Chen（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 七作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2676. Yanqing Liu（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanqing Liu（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 八作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2677. Jinyu Li（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinyu Li（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2678. Lei He（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei He（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2679. Sheng Zhao（待跟踪（只建档）· Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sheng Zhao（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十二作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VALL-E 离散 codec LM（AR+NAR）+ 60K h 语音零样本 TTS → serves **pretrain / posttrain / data / harness / vision / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2301.02111v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2680. Shaohan Huang（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shaohan Huang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 一作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2681. Yaru Hao（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaru Hao（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 四作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2682. Saksham Singhal（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 五作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saksham Singhal（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 五作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2683. Tengchao Lv（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tengchao Lv（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 七作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2684. Lei Cui（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Cui（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 八作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2685. Owais Khan Mohammed（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Owais Khan Mohammed（`语言=英文(判据=印度/阿拉伯姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 九作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2686. Barun Patra（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Barun Patra（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2687. Qiang Liu（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十一作（与既有 UT Austin Qiang Liu #399 同名不同人，未合并））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiang Liu（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十一作（与既有 UT Austin Qiang Liu #399 同名不同人，未合并）；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2688. Kriti Aggarwal（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kriti Aggarwal（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十二作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2689. Zewen Chi（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zewen Chi（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十三作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2690. Johan Bjorck（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Johan Bjorck（`语言=英文(判据=北欧/英文姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十四作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2691. Subhojit Som（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Subhojit Som（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十六作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+### 2692. Xia Song（待跟踪（只建档）· Language Is Not All You Need: Aligning Perception with Language Models 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xia Song（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十七作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
