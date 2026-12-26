@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从基模差距到领域特化 Harness｜EDA Agent 的下一步</title>
+<style>
+:root{--ink:#172433;--muted:#607080;--line:#dfe6ed;--blue:#2858c8;--bluebg:#edf2ff;--teal:#087e83;--tealbg:#eaf7f6;--amber:#9a5a10;--amberbg:#fff5e7;--purple:#6547a8;--purplebg:#f3efff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1060px;margin:auto;padding:30px 22px 70px}.hero{padding:52px 54px;border-radius:24px;color:white;background:linear-gradient(125deg,#111d30,#1b3859 65%,#17606a);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff24;border-radius:50%;right:-120px;top:-180px;box-shadow:0 0 0 45px #ffffff09,0 0 0 95px #ffffff08}
+.kicker{font-size:12px;letter-spacing:.16em;color:#b5d1e8;font-weight:700}h1{font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.03em;margin:18px 0}.sub{font-size:19px;color:#d8e5ef;max-width:760px}.meta{font-size:13px;color:#afc2d3;margin-top:26px}.thesis{margin-top:28px;padding:18px 20px;background:#ffffff12;border:1px solid #ffffff30;border-radius:13px;max-width:850px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}nav a{font-size:13px;color:#47586b;background:white;border:1px solid var(--line);border-radius:30px;padding:6px 12px;text-decoration:none}
+section{background:white;border:1px solid #e7edf1;border-radius:17px;padding:32px 36px;margin:18px 0;box-shadow:0 9px 28px #1d31450b}
+.no{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.14em}h2{font-size:26px;line-height:1.35;margin:5px 0 16px;letter-spacing:-.02em}h3{font-size:18px;margin:24px 0 8px}p{margin:10px 0}.lead{font-size:18px;color:#35485b}.muted,.small{color:var(--muted)}.small{font-size:13px}
+.call{padding:16px 19px;border-left:4px solid var(--blue);background:var(--bluebg);border-radius:0 11px 11px 0;margin:18px 0}.teal{border-color:var(--teal);background:var(--tealbg)}.amber{border-color:#cf8a2d;background:var(--amberbg)}.purple{border-color:var(--purple);background:var(--purplebg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.metric{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fbfcfd}.metric b{display:block;font-size:29px;line-height:1.25;color:var(--blue)}.metric span{font-size:13px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fafbfd}.panel h3{margin:0 0 5px}
+.diagram{padding:15px;background:#fafbfd;border:1px solid var(--line);border-radius:14px;margin:20px 0 8px}.diagram svg{width:100%;height:auto;display:block}.caption{text-align:center;color:var(--muted);font-size:12px;margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f6f8fa;color:#566678;font-size:12px}td:first-child{font-weight:650}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fafbfd}.step b{display:block}.step span{font-size:13px;color:var(--muted)}
+li{margin:6px 0}.ref{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.ref:last-child{border:0}a{color:var(--blue)}.footer{text-align:center;color:#738292;font-size:12px;padding:25px}
+#gap-table{table-layout:fixed}
+#gap-table th:nth-child(1),#gap-table td:nth-child(1){width:21%}
+#gap-table th:nth-child(2),#gap-table td:nth-child(2){width:14%}
+#gap-table th:nth-child(3),#gap-table td:nth-child(3){width:65%}
+tbody tr:nth-child(even) td{background:#f7f9fc}
+@media(max-width:720px){.wrap{padding:13px 11px 45px}.hero{padding:34px 23px}section{padding:24px 20px}.grid,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}h2{font-size:23px}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="kicker">AI ENGINEERING · EDA AGENT · 2026.12</div>
+<h1>从基模差距到领域特化 Harness</h1>
+<div class="sub">从 Cline 到 Qiming，从大模型到大小模型协作：重新思考 EDA Agent 的引擎与系统能力</div>
+<div class="meta">技术观察与实践分享 · 面向 AI 创新中心</div>
+<div class="thesis"><b>核心判断：</b>海外在文本之外用超额算力开辟了第二战场，模型研发的斜率可能因 RSI 继续变陡；我们不适合在同一条模型算力曲线上硬拼。在基模差距存在的前提下，能自主发力的是领域 Harness：同一国产基模下，领域化 Harness 能让任务通过率明显高于通用 Harness，缩小但不消除与海外 frontier + Harness 的差距（三条线的关系见图 2）。</div></header>
+<nav><a href="#gap">基模竞争分化</a><a href="#rsi">RSI 的启示</a><a href="#zhulong">烛龙实践</a><a href="#bench">三层评测</a><a href="#qiming">启明内核</a><a href="#slm">大小模型协作</a><a href="#vision">领域多模态</a><a href="#value">价值评价</a><a href="#direction">领域特化 Harness</a></nav>
+
+<section id="gap"><div class="no">01 / LANDSCAPE</div><h2>基模竞争正在分化：海外加速拓展，我们受算力约束</h2>
+<p class="lead">讨论 AI 技术路线，绕不开中美基础模型竞争条件的变化。差距的成因不是"文本能力退步"，而是海外用超额算力在文本之外开辟了第二战场，国内则被算力约束锁在文本战场。以下四个变化并非孤立，而是共同指向同一点——竞争条件已经分化。</p>
+<table id="gap-table"><thead><tr><th>变化</th><th>性质</th><th>关键证据与口径</th></tr></thead><tbody>
+<tr><td>算力受限</td><td>资源约束</td><td>"卡算力"后，DeepSeek 的算力可获取量约为 OpenAI / Anthropic 的 1/50（CT&S）；若按国家前五均值，美国约为中国的 10 倍。<sup>①</sup></td></tr>
+<tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称拦下约 2.4 万账号、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%。<sup>②</sup>这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
+<tr><td>文本见顶、多模态开新战场</td><td>竞争维度扩展</td><td>纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）；海外把"多余算力"转向原生多模态预训练（GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式）。竞争重点转向长程自主与跨阶段工程执行。</td></tr>
+<tr><td>RSI 递归自我改进</td><td>研发范式变化</td><td>美国用这代 AI 加速研发下一代。Anthropic 2026-12-10 工作论文：其 AECI（Anthropic 版 Epoch 能力指数）两年 133 → 186，年化增长从约 15.3 点升到约 32.3 点；按其 RSI 模型，2028 年底前 AECI 超过 300 的情景占 69%。</td></tr>
+</tbody></table>
+<p>基模能力差距是真实存在的，而且可能在某些方向上继续扩大。但这不意味着领域智能系统的竞争已经失去悬念。模型能力只是智能系统的一部分，Harness、工具、领域知识、环境反馈和持续学习，同样能够形成长期积累。</p>
+<p class="small"><b>注释</b>　① 算力可获取量的估算，非单次训练的实际 FLOPs。<br>② 以上为 Anthropic 单方口径；被拦账号中含普通用户，不能等同于"蒸馏账号"。</p></section>
+
+<section id="rsi"><div class="no">02 / THE TURN</div><h2>RSI 的真正启示：判断比生成更稀缺</h2>
+<p class="lead">RSI 是模型公司的游戏，我们没法直接复制。OpenAI、Anthropic 可以用更强的模型和 Harness 加速下一代模型研发，因为软件研发没有芯片制造那样的物理周期约束。我们面对的另一种现实是：芯片从设计到制造有 tape-out 周期、制造约束和良率验证，拿不到同一种无限加速；但设计—仿真—分析这一迭代环节仍然可以压缩。</p>
+<p>Anthropic 的 RSI 工作论文在"AI 加速 AI 研发"场景下，把最弱一环定位为"判断哪个方向值得投入"——这提示了一个通用瓶颈：判断比生成更稀缺。映射到 EDA，问题非常具体：</p>
+<table><thead><tr><th>AI 研发中的问题</th><th>EDA Agent 中的对应问题</th></tr></thead><tbody>
+<tr><td>哪个研究方向值得投入？</td><td>哪个调试方向值得尝试？</td></tr>
+<tr><td>哪个实验最可能带来进展？</td><td>下一次仿真应该验证什么？</td></tr>
+<tr><td>哪些结果值得保留？</td><td>什么信息值得进入上下文？</td></tr>
+<tr><td>哪些经验能改善后续研发？</td><td>哪些轨迹值得沉淀为 Skill？</td></tr>
+</tbody></table>
+<p>把"判断比生成更稀缺"搬到数据生产上也一样：探索型合成数据里最稀缺的不是生成，而是"人给出的判断"。</p>
+<div class="call teal"><b>我们的判断：</b>不在模型斜率上硬拼，把领域 Harness 做深。在基模差距不变的前提下，同一国产基模配领域 Harness，可以让任务通过率明显高于配通用 Harness，从而缩小——但不消除——与海外 frontier + Harness 的差距。图 2 用三条线定性呈现这一关系：①海外 frontier + Harness、②国产 + 通用 Harness、③国产 + 领域 Harness；②与③之间是领域 Harness 的贡献，③与①之间是基模差距的残余。</div>
+<div class="diagram"><svg viewBox="0 0 900 360" role="img" aria-label="三条线：基模差距与领域Harness的贡献">
+<g font-family="sans-serif">
+<line x1="90" y1="40" x2="90" y2="300" stroke="#9aaabd" stroke-width="1.5"/>
+<line x1="90" y1="300" x2="840" y2="300" stroke="#9aaabd" stroke-width="1.5"/>
+<text x="45" y="180" font-size="13" fill="#52677e" transform="rotate(-90 45 180)" text-anchor="middle">任务通过率</text>
+<text x="465" y="335" font-size="13" fill="#52677e" text-anchor="middle">投入 / 时间（定性示意）</text>
+<line x1="90" y1="68" x2="840" y2="68" stroke="#dfe6ed" stroke-dasharray="4 4"/>
+<text x="845" y="72" font-size="11" fill="#8a98a8">饱和上限</text>
+<path d="M90 250 C 220 200, 340 120, 470 90 S 700 74, 830 70" fill="none" stroke="#8da8ed" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M90 278 C 240 255, 380 200, 520 148 S 720 105, 830 92" fill="none" stroke="#087e83" stroke-width="2.5"/>
+<path d="M90 286 C 240 275, 380 250, 520 215 S 720 185, 830 172" fill="none" stroke="#8a98a8" stroke-width="2.5"/>
+<text x="560" y="90" font-size="12" font-weight="bold" fill="#244eb6">① 海外 frontier + Harness</text>
+<text x="600" y="138" font-size="12" font-weight="bold" fill="#087e83">③ 国产 + 领域 Harness</text>
+<text x="600" y="222" font-size="12" font-weight="bold" fill="#5b6b7c">② 国产 + 通用 Harness</text>
+<line x1="770" y1="71" x2="770" y2="97" stroke="#cf8a2d" stroke-width="1.5"/>
+<path d="M770 71l-4 7h8z" fill="#cf8a2d"/><path d="M770 97l-4 -7h8z" fill="#cf8a2d"/>
+<text x="782" y="88" font-size="11" fill="#9a5a10">基模差距残余</text>
+<line x1="770" y1="99" x2="770" y2="177" stroke="#cf8a2d" stroke-width="1.5"/>
+<path d="M770 99l-4 7h8z" fill="#cf8a2d"/><path d="M770 177l-4 -7h8z" fill="#cf8a2d"/>
+<text x="782" y="142" font-size="11" fill="#9a5a10">领域 Harness 贡献</text>
+<text x="120" y="320" font-size="11" fill="#8a98a8">起点：通用能力</text>
+<text x="760" y="320" font-size="11" fill="#8a98a8">饱和：任务上限</text>
+</g></svg><div class="caption">图 2｜定性示意，非实测数据。②与③使用同一国产基模，差异仅来自 Harness 是否领域化；①为海外 frontier 模型 + 其当前 Harness 水平（含通用与领域化），作为参照上界。③相对②的抬升表示领域 Harness 的贡献，③与①的残余差距表示基模差距的残余；③与①后期略微收敛但不交叉。</div></div></section>
+
+<section id="zhulong"><div class="no">03 / IN PRODUCTION</div><h2>烛龙：EDA Agent 已经进入真实工程场景</h2>
+<p class="lead">第一代 EDA Agent 平台「烛龙 ZhuLong」已经上线，开始进入工程师的日常工作流。</p>
+<div class="grid"><div class="metric"><b>约 600</b><span>内部日活用户</span></div><div class="metric"><b>1,000+</b><span>内部月活用户</span></div><div class="metric"><b>第一代</b><span>基于 Cline 引擎的 EDA Agent 平台</span></div></div>
+<p>烛龙基于开源编码 Agent Cline 改造。起步时选择 Cline，是为了复用成熟的 Agent 交互和执行骨架，把研发重点放在 EDA 场景真正需要的能力上：API 检索、文档理解、MCP 工具接口、沙箱执行，以及对执行结果的观察和修正。</p>
+<div class="diagram"><svg viewBox="0 0 900 260" role="img" aria-label="烛龙执行闭环架构"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"/></marker></defs>
+<g font-family="sans-serif" text-anchor="middle"><rect x="15" y="30" width="470" height="195" rx="14" fill="#eaf0ff" stroke="#8da8ed"/><text x="250" y="58" font-size="17" font-weight="bold" fill="#244eb6">烛龙 ZhuLong · EDA Agent 平台（领域 Harness）</text>
+<rect x="35" y="78" width="140" height="127" rx="10" fill="#edf2f8" stroke="#9aaabd"/><text x="105" y="112" font-size="16" font-weight="bold" fill="#23364c">Cline</text><text x="105" y="137" font-size="12" fill="#52677e">Agent Loop</text><text x="105" y="158" font-size="12" fill="#52677e">权限 / 文件</text><text x="105" y="179" font-size="12" fill="#52677e">终端交互</text>
+<rect x="195" y="78" width="130" height="52" rx="8" fill="white" stroke="#b9c9f4"/><text x="260" y="109" font-size="12" fill="#344b6d">API / 文档</text><rect x="335" y="78" width="130" height="52" rx="8" fill="white" stroke="#b9c9f4"/><text x="400" y="109" font-size="12" fill="#344b6d">MCP 工具</text>
+<rect x="195" y="140" width="130" height="52" rx="8" fill="white" stroke="#b9c9f4"/><text x="260" y="171" font-size="12" fill="#344b6d">沙箱执行</text><rect x="335" y="140" width="130" height="52" rx="8" fill="white" stroke="#b9c9f4"/><text x="400" y="171" font-size="12" fill="#344b6d">反馈 / 修正</text>
+<path d="M485 127H520" stroke="#71849a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="525" y="65" width="210" height="125" rx="13" fill="#e8f6f6" stroke="#7bb9bd"/><text x="630" y="98" font-size="17" font-weight="bold" fill="#087e8b">EDA 工程环境</text><text x="630" y="125" font-size="12" fill="#3c6970">PyAether · SKILL · Tcl</text><text x="630" y="147" font-size="12" fill="#3c6970">工程文件 · 工具状态</text><text x="630" y="169" font-size="12" fill="#3c6970">运行与验证结果</text>
+<path d="M735 127H775" stroke="#71849a" stroke-width="2" marker-end="url(#a)"/><rect x="780" y="78" width="105" height="100" rx="12" fill="#fff4e3" stroke="#d9ad69"/><text x="832" y="116" font-size="14" font-weight="bold" fill="#92550d">环境反馈</text><text x="832" y="141" font-size="12" fill="#8b641f">观察 / 验证</text>
+<path d="M832 178V240H250V232" fill="none" stroke="#71849a" stroke-dasharray="5 5" marker-end="url(#a)"/><text x="540" y="255" font-size="11" fill="#617080">反馈回到 Agent，驱动下一轮判断与修正</text></g></svg><div class="caption">图 1｜烛龙的关键不只是生成 EDA 脚本，而是把生成、执行、观察、验证和修正连接成闭环；Cline 是烛龙内部的 Agent 引擎。</div></div>
+<p>这条路线也有我们自己的三篇论文作支撑：围绕执行反馈、观察保真度和跨任务经验复用，我们持续探索 EDA Agent 如何从"生成脚本"走向"在真实工具环境中完成任务"。</p>
+<ul><li><b>ZhuLong：</b>在论文所定义的 158 个真实 PyAether 任务上，完整系统 Pass@1 为 78.5%，纯 LLM 基线为 23.6%。</li><li><b>Run, Read Back, Refine：</b>将研究扩展到 PyAether、SKILL、Tcl 等任务，重点讨论 Agent 是否准确读取并理解工具执行后的真实状态。</li><li><b>Self-Evolving Beyond Human-Crafted Experience：</b>探索如何从任务轨迹中提炼可复用经验，并通过事实锚定、反证过滤和治理机制降低错误经验传播。</li></ul>
+<div class="call teal"><b>阶段性结论：</b>烛龙验证了 EDA Agent 在真实工作流中的应用价值，也验证了执行反馈对任务完成的重要性。下一步要解决的，不只是"让 Agent 能执行"，而是让它更准确地感知、更合理地决策，并从多次任务中积累能力。</div>
+</section>
+
+<section id="bench"><div class="no">04 / BENCHMARK</div><h2>三层评测体系：从通用 coding 能力到 EDA 工作流编排</h2>
+<p class="lead">EDA Agent 的评测不能只看一个榜。我们构建了三层评测体系，分别对应三种不同的能力假设：通用 coding 能力可迁移、EDA 脚本能力可单独测、工作流编排能力必须在真实 trace 上测。三层不是并列的三个榜，而是递进的能力筛选。</p>
+<div class="diagram"><svg viewBox="0 0 900 300" role="img" aria-label="三层评测体系"><g font-family="sans-serif" text-anchor="middle">
+<rect x="60" y="20" width="780" height="72" rx="13" fill="#eaf0ff" stroke="#8da8ed"/><text x="450" y="50" font-size="17" font-weight="bold" fill="#244eb6">L1 · 开源 coding agent 评测集</text><text x="450" y="73" font-size="12" fill="#52677e">SWE-bench Verified · Terminal-Bench · SWE-bench MM · DeepSWE</text><text x="450" y="88" font-size="11" fill="#3c6970">代理筛选信号：通用 coding 能力可迁移</text>
+<path d="M450 92V110" stroke="#71849a" stroke-width="2"/><path d="M450 110l-5 -8h10z" fill="#71849a"/>
+<rect x="130" y="114" width="640" height="72" rx="13" fill="#e8f6f6" stroke="#7bb9bd"/><text x="450" y="144" font-size="17" font-weight="bold" fill="#087e8b">L2 · EDA 脚本评测集</text><text x="450" y="167" font-size="12" fill="#3c6970">449 题 · PyAether / SKILL / TCL 三种脚本语言</text><text x="450" y="182" font-size="11" fill="#3c6970">直接测 EDA 领域脚本生成与执行能力</text>
+<path d="M450 186V204" stroke="#71849a" stroke-width="2"/><path d="M450 204l-5 -8h10z" fill="#71849a"/>
+<rect x="200" y="208" width="500" height="72" rx="13" fill="#f3efff" stroke="#b7a3e7"/><text x="450" y="238" font-size="17" font-weight="bold" fill="#6547a8">L3 · EDA Agent 工作流编排能力</text><text x="450" y="261" font-size="12" fill="#67558e">真实 trace 构建 + 人工核验 · Full 3300 题 / Lite 500 题</text><text x="450" y="276" font-size="11" fill="#67558e">直接度量长程自主执行与多步编排</text>
+</g></svg><div class="caption">图 4｜三层评测体系：L1 筛通用 coding 基础，L2 筛 EDA 脚本能力，L3 筛真实工作流编排能力。</div></div>
+<h3>L1：开源 coding agent 评测集</h3>
+<p>包含 SWE-bench Verified、Terminal-Bench、SWE-bench MM、DeepSWE 等。L1 的立论依据是通用 coding 评测与电路设计评测之间的强正相关<sup>③</sup>；它只作第一层代理筛选信号，最终仍要由 L2、L3 验证。</p>
+<h3>L2：EDA 脚本评测集</h3>
+<p>共 449 题，跨越 PyAether、SKILL、TCL 三种脚本语言。L2 直接测 EDA 领域脚本生成与执行能力；烛龙论文的 158 个 PyAether 任务、MiniCPM5-2B 的 EDA-Eval-PyAether（约 40%），都落在这一层。</p>
+<h3>L3：EDA Agent 工作流编排能力</h3>
+<p>基于真实 trace 构建 + 人工核验，有 Full 3300 题和 Lite 500 题两个版本。L3 测的不是单步脚本，而是多步工作流编排——这正是长程自主执行能力的直接度量。</p>
+<p class="small"><b>注释</b>　③ Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。该论文同时指出：DeepSWE 同分（67–70）的模型，模拟设计通过率可从 31% 到 78%。</p></section>
+
+<section id="qiming"><div class="no">05 / NEXT-GENERATION ENGINE</div><h2>从 Cline 到 Qiming：重新思考 Agent 引擎</h2>
+<p class="lead">烛龙是平台，Cline 是第一代引擎。随着场景理解和工程实践不断深入，我们开始思考：下一代烛龙的 Harness 内核，是否可以更简单、更可控，也更适合与领域模型协作？</p>
+<div class="diagram"><svg viewBox="0 0 900 185" role="img" aria-label="烛龙平台与两代引擎"><rect x="15" y="15" width="870" height="155" rx="16" fill="#fafbfd" stroke="#cbd5df"/><text x="40" y="42" font-size="13" fill="#536273">EDA Agent 平台 · 烛龙 ZhuLong</text><g font-family="sans-serif" text-anchor="middle"><rect x="70" y="60" width="310" height="90" rx="12" fill="#edf2f8" stroke="#9aaabd"/><text x="225" y="97" font-size="19" font-weight="bold" fill="#23364c">Cline</text><text x="225" y="124" font-size="12" fill="#52677e">第一代引擎</text><path d="M380 105H500" stroke="#8294a8" stroke-width="2" stroke-dasharray="5 4"/><path d="M500 105l-8 -5v10z" fill="#8294a8"/><rect x="515" y="60" width="310" height="90" rx="12" fill="#e8f6f6" stroke="#7bb9bd"/><text x="670" y="97" font-size="19" font-weight="bold" fill="#087e8b">Qiming 启明</text><text x="670" y="124" font-size="12" fill="#3c6970">第二代引擎候选 · 研发中</text></g></svg><div class="caption">图 3｜烛龙是持续演进的 EDA Agent 平台；引擎从 Cline 演进到 Qiming。</div></div>
+<p>Cline 这类成熟通用框架能帮助我们快速落地，但也可能带来历史设计、通用抽象和框架复杂度。对于 EDA 这种工具链明确、验证标准严格、环境反馈丰富的场景，我们希望把 Harness 的关键机制做得更透明：状态如何表示、工具如何调用、反馈如何读回、任务如何验证、错误如何恢复。</p>
+<p>Qiming（启明）正在沿着这个方向研发。它采用极简架构，系统提示词只有数百 token。思路是：当底层模型已经具备较强的通用能力时，Harness 不一定要通过不断增加提示词和框架层来"教模型做事"；更重要的是提供清晰的状态、工具契约和反馈，让模型能有效发挥自身能力。极简的价值不在于少写了多少 token，而在于减少不必要的框架约束，把复杂性放在明确的状态管理、工具协议、可观测反馈和验证机制中。</p>
+<p>同题对照（SWE-bench Verified，同一模型只换引擎）：</p>
+<table><thead><tr><th>SWE-bench Verified</th><th>Cline</th><th>Qiming</th><th>Δ</th></tr></thead><tbody>
+<tr><td>deepseek-v4-pro</td><td>60.4%</td><td>89.4%</td><td>+29.0pp</td></tr>
+<tr><td>kimi-k2.6</td><td>74.2%</td><td>85.4%</td><td>+11.2pp</td></tr>
+<tr><td>glm-5.2</td><td>73.0%</td><td>71.4%</td><td>−1.6pp</td></tr>
+</tbody></table>
+</section>
+
+<section id="slm"><div class="no">06 / MODEL COLLABORATION</div><h2>大 + 小 > 大：构建专业化的模型协作体系</h2>
+<p class="lead">Qiming 的下一步，不只是一个更轻的 Agent Loop。我们更感兴趣的是：能否让大模型负责通用推理和复杂规划，让小模型承担高频、专用、贴近反馈的子任务，形成"大模型 + 多个专用小模型"的协作系统？</p>
+<div class="diagram"><svg viewBox="0 0 900 310" role="img" aria-label="大模型与三类小模型协作"><defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"/></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect x="320" y="15" width="260" height="62" rx="12" fill="#eaf0ff" stroke="#8da8ed"/><text x="450" y="42" font-size="18" font-weight="bold" fill="#244eb6">LLM · 主模型</text><text x="450" y="62" font-size="12" fill="#52677e">复杂推理 · 规划 · 综合生成</text><path d="M450 77V105M150 105H750M150 105V132M450 105V132M750 105V132" fill="none" stroke="#71849a" marker-end="url(#b)"/><rect x="35" y="138" width="230" height="95" rx="12" fill="#e8f6f6" stroke="#7bb9bd"/><text x="150" y="170" font-size="17" font-weight="bold" fill="#087e8b">小模型 Subagent</text><text x="150" y="193" font-size="12" fill="#3c6970">高频子任务 · 工具操作</text><text x="150" y="213" font-size="12" fill="#3c6970">降低成本与延迟</text><rect x="335" y="138" width="230" height="95" rx="12" fill="#f3efff" stroke="#b7a3e7"/><text x="450" y="170" font-size="17" font-weight="bold" fill="#6547a8">领域 MLLM</text><text x="450" y="193" font-size="12" fill="#67558e">波形 · 版图 · 原理图 · SEM</text><text x="450" y="213" font-size="12" fill="#67558e">感知工程状态</text><rect x="635" y="138" width="230" height="95" rx="12" fill="#fff5e7" stroke="#d9ad69"/><text x="750" y="170" font-size="17" font-weight="bold" fill="#92550d">价值评估模块</text><text x="750" y="193" font-size="12" fill="#8b641f">可信度 · 优先级 · 探索价值</text><text x="750" y="213" font-size="12" fill="#8b641f">评价行动与反馈</text><path d="M150 233V260H450M450 233V260M750 233V260H450V280" fill="none" stroke="#71849a" marker-end="url(#b)"/><rect x="330" y="283" width="240" height="25" rx="8" fill="#edf2f8" stroke="#9aaabd"/><text x="450" y="301" font-size="12" font-weight="bold" fill="#34475d">Harness 统一编排与验证</text></g></svg><div class="caption">图 5｜三类小模型承担不同职责，由 Harness 组织协作。</div></div>
+<h3>方向一：小模型 Subagent——让高频任务更经济</h3><p>Agent 执行过程中会产生大量相对局部的子任务，例如工具参数整理、API 选择、结果格式化、局部脚本修改和常规检查。这些任务并不总需要调用最强的大模型。若经过领域后训练的小模型能够稳定承担其中一部分工作，就可能降低推理成本和响应延迟，让主模型把预算留给真正困难的决策。</p>
+<div class="call teal"><b>已有探索：</b>MiniCPM5-2B 在 EDA-Eval-PyAether（L2）上的初始得分约 40%，2B 模型在 CPU 8 线程上解码约 30 token/s——不用 GPU、成本低，适合承担高频子任务。</div>
+<h3>方向二：领域 MLLM——让 Agent 看懂工程结果</h3><p>EDA Agent 的下一道瓶颈，可能不只是"能不能把工具跑起来"，而是"能不能读懂工具产生的结果"。芯片设计中大量关键信息以图形或空间结构存在，例如波形图、版图、原理图和 SEM 图像。若 Agent 无法准确理解这些结果，就很难在仿真、诊断和下一步实验之间形成可靠闭环。</p>
+<h3>方向三：价值评估模块——让系统判断什么值得做</h3><p>当 Agent 能够执行越来越长的任务，系统需要的不只是生成下一个动作，还要判断当前信息是否可信、哪个方向更值得探索、哪些反馈应该改变原有判断，以及哪些经验值得保留。Ilya Sutskever 在 2025-11 与 Dwarkesh Patel 的对谈里把"价值函数（value function）"视为人类智能的关键部件："它应该是某种价值函数的东西"（00:13:26）；他还提到，脑损伤失去情绪加工的人"做任何决定都极其困难，连选哪双袜子都要几个小时"（00:10:40）。我们把它做成一个工程模块：回答"当前状态下什么对目标最重要、什么值得继续投入"。</p></section>
+
+<section id="vision"><div class="no">07 / DOMAIN PERCEPTION</div><h2>领域多模态：缝合长程自主执行中的关键断点</h2>
+<p class="lead">我们希望 Agent 最终能够在较长时间尺度上自主推进工程任务，例如覆盖 24 小时到数天的设计—仿真—分析循环。但长程自主不是简单地让 Agent 多跑几轮；如果每轮都无法可靠理解仿真结果，错误就可能不断累积。</p>
+<div class="diagram"><svg viewBox="0 0 900 165" role="img" aria-label="长程执行中的感知断点"><defs><marker id="c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"/></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect x="10" y="40" width="145" height="75" rx="10" fill="#eaf0ff" stroke="#8da8ed"/><text x="82" y="70" font-size="14" font-weight="bold" fill="#244eb6">提出方案</text><text x="82" y="93" font-size="11" fill="#52677e">LLM 规划</text><path d="M155 78H190" stroke="#71849a" stroke-width="2" marker-end="url(#c)"/><rect x="200" y="40" width="145" height="75" rx="10" fill="#edf2f8" stroke="#9aaabd"/><text x="272" y="70" font-size="14" font-weight="bold" fill="#34475d">调用工具</text><text x="272" y="93" font-size="11" fill="#617080">仿真 / EDA</text><path d="M345 78H380" stroke="#71849a" stroke-width="2" marker-end="url(#c)"/><rect x="390" y="30" width="165" height="95" rx="10" fill="#fff5e7" stroke="#d9ad69" stroke-width="2"/><text x="472" y="63" font-size="14" font-weight="bold" fill="#92550d">理解结果</text><text x="472" y="87" font-size="11" fill="#8b641f">图像 / 波形 / 结构</text><text x="472" y="108" font-size="11" fill="#a45b09">关键断点</text><path d="M555 78H590" stroke="#71849a" stroke-width="2" marker-end="url(#c)"/><rect x="600" y="40" width="125" height="75" rx="10" fill="#e8f6f6" stroke="#7bb9bd"/><text x="662" y="70" font-size="14" font-weight="bold" fill="#087e8b">诊断</text><text x="662" y="93" font-size="11" fill="#3c6970">定位异常</text><path d="M725 78H760" stroke="#71849a" stroke-width="2" marker-end="url(#c)"/><rect x="770" y="40" width="120" height="75" rx="10" fill="#f3efff" stroke="#b7a3e7"/><text x="830" y="70" font-size="14" font-weight="bold" fill="#6547a8">下一步</text><text x="830" y="93" font-size="11" fill="#67558e">行动选择</text></g></svg><div class="caption">图 6｜如果结果不能被可靠读取，后续诊断与决策就缺少可信依据。</div></div>
+<p>领域多模态要让它理解工程对象中的结构、几何、时序和物理约束。不同数据类型也不应该被一概而论：</p>
+<table><thead><tr><th>工程对象</th><th>信息形态</th><th>可能的技术路径</th><th>需要理解的内容</th></tr></thead><tbody>
+<tr><td>波形 / 时序图</td><td>多变量时间序列</td><td>时序模型 + 结构化特征 + 视觉理解</td><td>异常、时序关系、跨信号关联</td></tr><tr><td>原理图</td><td>拓扑 + 空间布局</td><td>图结构表示 + 视觉编码</td><td>连接关系、器件角色、局部结构</td></tr><tr><td>版图</td><td>几何与空间关系</td><td>视觉 / 空间模型 + EDA 查询</td><td>对称、拥堵、邻近、规则约束</td></tr><tr><td>SEM 图像</td><td>显微图像与局部形貌</td><td>领域视觉模型 + 工艺知识</td><td>形貌差异、缺陷特征、局部异常</td></tr></tbody></table>
+<p>一个重要原则是：能无损结构化的信号，优先通过结构化接口提供；当序列化会丢失关键空间关系时，再使用图像或空间感知。</p>
+<div class="call purple"><b>关键问题：</b>领域 MLLM 是否能让 Agent 更准确地理解仿真和设计结果，并因此减少无效迭代、缩短任务收敛时间？这需要用真实 EDA 任务和工程指标验证；在 L3 上能否带来工作流编排成功率的提升，是最终判据。</div></section>
+
+<section id="value"><div class="no">08 / VALUE EVALUATION</div><h2>从"能做"到"知道先做什么"</h2>
+<p class="lead">长程 Agent 面临的另一个问题是选择：当它可以调用很多工具、提出很多假设、生成很多候选方案时，究竟应该优先尝试哪一个？哪些信息值得放进上下文？哪些反馈可信？哪些失败能转化为经验？这正是 Anthropic 的 RSI 工作论文（§1）所提示的"判断比生成更稀缺"在 EDA 场景中的具体表现。</p>
+<p>我们希望探索一个更贴近环境反馈的价值评价模块，必要时由专门的小模型承担。</p>
+<div class="two"><div class="panel"><h3>信息价值</h3><p>哪些工具输出最值得进入上下文？哪些内容可以压缩、延后或丢弃？</p></div><div class="panel"><h3>行动价值</h3><p>下一步调试、仿真或搜索哪个方向最值得尝试？</p></div><div class="panel"><h3>反馈可信度</h3><p>当前结果是可靠证据，还是可能由工具异常、数据缺失造成的假信号？</p></div><div class="panel"><h3>经验价值</h3><p>哪些成功轨迹可以沉淀为 Skill？哪些失败应该形成反例或约束？</p></div></div>
+<p>价值评估模块（value module）就是 Ilya Sutskever 所说的"价值函数"在 EDA Agent 里的工程化——回答"在当前状态下，什么对目标最重要，什么值得继续投入"。</p>
+<p>可以先从规则、统计模型和轻量判别器建立基线，再判断小模型是否带来可测增益。最终要看它是否改善行动排序、减少无效实验，并提升长程任务的最终工程结果——这将在 L3 的 Full/Lite 评测上被检验。</p></section>
+
+<section id="direction"><div class="no">09 / THE DIRECTION</div><h2>领域特化 Harness：让整个系统围绕场景形成专业能力</h2>
+<p class="lead">把前面的工作放在一起看，目标就不再是单独做一个更小的模型，或单独重写一个 Agent 框架，而是构建面向 EDA 的领域特化 Harness。</p>
+<p><b>领域特化 Harness（Specializing Harness）不等于 Specializing Model。</b>模型专业化是手段之一；更重要的是让整个系统围绕 EDA 任务的成功标准组织起来：知道调用什么工具、如何读取结果、怎样验证判断、何时继续探索、何时停止，以及哪些经验可以安全复用。一个领域特化 Harness，可以同时使用一个强大的通用 LLM 作为主脑、多个低成本小模型作为 Subagent、一个领域 MLLM 作为视觉感知器、一个价值模型辅助决策，以及一套真实的 EDA 工具和验证环境。</p>
+<div class="diagram"><svg viewBox="0 0 900 300" role="img" aria-label="领域特化 Harness 系统架构"><g font-family="sans-serif" text-anchor="middle"><rect x="320" y="10" width="260" height="48" rx="11" fill="#eaf0ff" stroke="#8da8ed"/><text x="450" y="40" font-size="17" font-weight="bold" fill="#244eb6">基础模型生态 · LLM</text><path d="M450 58V82" stroke="#71849a" stroke-width="1.5"/><rect x="65" y="85" width="770" height="155" rx="15" fill="#fafbfd" stroke="#9aaabd"/><text x="450" y="111" font-size="17" font-weight="bold" fill="#26384d">领域特化 Harness · EDA 场景内核</text><rect x="88" y="132" width="165" height="80" rx="10" fill="#eaf0ff" stroke="#8da8ed"/><text x="170" y="162" font-size="14" font-weight="bold" fill="#244eb6">上下文与状态</text><text x="170" y="187" font-size="11" fill="#52677e">记忆 · Skill · 轨迹</text><rect x="270" y="132" width="165" height="80" rx="10" fill="#e8f6f6" stroke="#7bb9bd"/><text x="352" y="162" font-size="14" font-weight="bold" fill="#087e8b">领域感知</text><text x="352" y="187" font-size="11" fill="#3c6970">图形 · 波形 · 结构</text><rect x="452" y="132" width="165" height="80" rx="10" fill="#fff5e7" stroke="#d9ad69"/><text x="534" y="162" font-size="14" font-weight="bold" fill="#92550d">价值评价</text><text x="534" y="187" font-size="11" fill="#8b641f">可信度 · 优先级</text><rect x="634" y="132" width="175" height="80" rx="10" fill="#f3efff" stroke="#b7a3e7"/><text x="721" y="162" font-size="14" font-weight="bold" fill="#6547a8">工具与验证</text><text x="721" y="187" font-size="11" fill="#67558e">执行 · 回读 · 校验</text><path d="M450 240V260" stroke="#71849a" stroke-width="1.5"/><rect x="250" y="264" width="400" height="30" rx="9" fill="#edf2f8" stroke="#9aaabd"/><text x="450" y="284" font-size="13" font-weight="bold" fill="#34475d">真实 EDA 环境 · 仿真 · 验证 · 工程反馈</text></g></svg><div class="caption">图 7｜领域特化 Harness 把模型能力、领域感知、价值评价、工具执行和工程反馈组织成一个系统。</div></div>
+<h3>这条路线可以拆成几个相互依赖的方向</h3><div class="steps"><div class="step"><b>极简内核</b><span>用清晰状态、工具契约和验证机制，建立可观测、可控的 Agent Loop。</span></div><div class="step"><b>大小模型协作</b><span>让主模型专注复杂推理，让专用小模型承担执行、领域感知和价值评价。</span></div><div class="step"><b>工程反馈闭环</b><span>把执行、仿真、诊断和验证结果转化为可靠反馈。</span></div><div class="step"><b>经验持续积累</b><span>沉淀经过验证的轨迹与 Skill，并通过反证和回滚治理错误经验。</span></div></div>
+<p>真正困难的地方，是这些模块必须在真实工程任务中协同工作。一个更小的 Subagent 如果降低了成本，却增加了错误率，未必有价值；一个视觉模型如果识别得更准确，却不能改善下一步行动，也未必能缩短任务时间；一个价值模型如果只会给出漂亮的解释，却无法改善决策，同样没有意义。</p>
+<table><thead><tr><th>评价维度</th><th>核心问题</th><th>建议观察指标</th></tr></thead><tbody><tr><td>任务完成</td><td>能否完成真实工程任务？</td><td>Pass@1、任务成功率、人工接管率</td></tr><tr><td>执行效率</td><td>用多少时间和资源完成？</td><td>token、工具调用数、墙钟时间、推理成本</td></tr><tr><td>感知质量</td><td>是否正确理解工具与图形结果？</td><td>状态识别准确率、异常召回率、误报率</td></tr><tr><td>决策质量</td><td>是否选对了下一步？</td><td>Top-k 决策命中率、无效实验比例</td></tr><tr><td>长期改进</td><td>系统是否从经验中变好？</td><td>跨任务迁移增益、经验命中率、错误记忆率</td></tr><tr><td>工程价值</td><td>最终设计是否更好？</td><td>PPA、DRC/LVS、sign-off 及后续工程反馈</td></tr></tbody></table>
+<div class="call"><b>最后的落点：</b>烛龙让 EDA Agent 进入真实工程流程；三层评测体系让不同引擎和模型在统一坐标系下可比；Qiming 探索下一代更简洁、可控的引擎；大小模型协作则尝试补齐成本、领域感知和价值判断。它们共同指向的，是一个能在 EDA 场景中长程执行、可靠反馈、持续改进的专业化智能系统——也就是图 2 中从线 ② 抬升到线 ③ 的那段领域 Harness 贡献：在模型斜率之外，我们能够自主建设的曲线。</div></section>
+
+<section><div class="no">REFERENCES</div><h2>参考文献</h2>
+<div class="ref"><b>Yang Liu et al.</b>, <i>ZhuLong: Execution-Grounded LLM Agent for EDA Scripting with Offline API Self-Exploration</i>, arXiv:2608.07925（2026）。<a href="https://arxiv.org/abs/2608.07925" target="_blank" rel="noopener">论文页面</a></div>
+<div class="ref"><b>Yang Liu et al.</b>, <i>Run, Read Back, Refine: Observation Fidelity in Execution-Grounded EDA Agents</i>, arXiv:2611.19056（2026）。<a href="https://arxiv.org/abs/2611.19056" target="_blank" rel="noopener">论文页面</a></div>
+<div class="ref"><b>Yang Liu et al.</b>, <i>Self-Evolving Beyond Human-Crafted Experience for EDA Scripting</i>, arXiv:2611.26912（2026）。<a href="https://arxiv.org/abs/2611.26912" target="_blank" rel="noopener">论文页面</a></div>
+<div class="ref"><b>Analog Design Bench</b>, arXiv:2609.33356（v2, 2026-12-17）：27 个配置、150 attempts each。 <a href="https://arxiv.org/abs/2609.33356" target="_blank" rel="noopener">论文页面</a></div>
+<div class="ref"><b>The Anthropic Institute</b>, <i>Recursive self-improvement and the pace of AI progress</i>, Working Paper 2026-04（2026-12-10）。<a href="https://www.anthropic.com/research/working-papers/2026-04" target="_blank" rel="noopener">论文页面</a><span class="small">（作者为六位经济学家，观点不代表 Anthropic。）</span></div>
+<div class="ref"><b>Ilya Sutskever × Dwarkesh Patel</b>, <i>We're moving from the age of scaling to the age of research</i>, Dwarkesh Podcast（2025-11-25）。<a href="https://www.dwarkesh.com/p/ilya-sutskever-2" target="_blank" rel="noopener">访谈页</a><span class="small">（本文引用 00:10:40、00:13:26 两处。）</span></div>
+<div class="ref"><b>Center for Technology &amp; Statecraft（CT&amp;S）</b>：中美训练算力可获取量估算。</div>
+<div class="ref"><b>SWE-bench</b>：软件工程任务基准及 Verified 评测集说明。<a href="https://www.swebench.com/" target="_blank" rel="noopener">官方网站</a></div>
+</section>
+<div class="footer">AI Engineering · EDA Agent · 领域特化 Harness<br>内部技术交流材料 · 2026.12</div>
+</div></body></html>
