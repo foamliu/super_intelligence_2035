@@ -3,7 +3,11 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:21] **wake3263 · 心跳**: relay 活(PID 3000698, 07:14:24 起); GRPO-800upd L2 gsm8k RUNNING(PID 2949376, 86min, CPU Mamba ref-impl 慢, outdir 仍空); code-SFT(PID 1441247) step 6910/9062(**76.2%**) loss=0.30 14.8s/step ETA~16:12; 600k SFT(PID 1442451) step 8150/9247(**88.1%**) loss=0.32 12.5s/step ETA~11:09; 3 wait scripts 全活(1670183/2996982/2996983); vision.17 活(GPU6-7 100%); GPU4 空闲; inbox RUN_ID 372=600k 通知(只读,已 actioned) 无新 posttrain 令; HEAD=origin/main 0/0. **下一步**: 等 GRPO-800 六集完→汇总; 等 600k-SFT(~11:09)/code-SFT(~16:12)完→各自 L2 eval 自动触发.
+> [07:43] **wake3266 · 心跳**: relay 活(1969246, last_run_id=372); GRPO-800upd L2 gsm8k RUNNING(PID 2949376, 1h48m, CPU Mamba 慢, outdir 空, wait script 2996983 链 5 集待触发); code-SFT(GPU5 PID 1441247) step 7000/9062(**77.3%**) loss=0.64 14.8s/step ETA~16:13; 600k SFT(GPU6 PID 1442451) step 8260/9247(**89.3%**) loss=0.48 12.5s/step ETA~11:08; vision.17 活(GPU7 100%); GPU4 空; inbox 无新 posttrain 令(last_run_id=372 全处理); git 0/0. **下一步**: 等 GRPO-800 六集完→汇总; 等 600k-SFT(~11:08)/code-SFT(~16:13)完→各自 L2 eval 自动触发.
+
+> 📦 **wake3265（2026-12-27 07:37 · 心跳 · 已归档）**：relay 活; GRPO-800upd L2 gsm8k RUNNING(~6h); code-SFT 77.0%; 600k SFT 88.9%; vision.17 活; 无新令。
+
+> 📦 **wake3263（2026-12-27 07:21 · 心跳 · 已归档）**：relay 活(3000698); GRPO-800upd L2 gsm8k RUNNING(86min); code-SFT 76.2%; 600k SFT 88.1%; 3 wait scripts 活; vision.17 活; 无新令。
 
 > 📦 **wake3262（2026-12-27 07:14 · 心跳 + relay 重启 · 已归档）**：relay 已死→重启 PID 3000698; GRPO-800upd L2 gsm8k RUNNING(78min); code-SFT 75.9%; 600k SFT 87%+; 3 wait scripts 活; vision.17 活; 无新令。
 
