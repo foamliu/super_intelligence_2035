@@ -1,5 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 📦 **12-26 15:3x · 例行巡检（无新令）**：qwen arm6 resume 串行（PID 1169401 ppid=1 `--lang en` 9161，已跑 8h13m，清单 220 题，当前 django-14007 15:10 出，~3.6 题/h ⇒ ETA ~12-28/29）；flash arm6 resume 串行（PID 3097163 ppid=1 `--lang en` 9164，已跑 4h46m，清单 62 题=58 infra+4 missing，首题 astropy-14096 跑中）。0 卡死 0 runaway（4 进程 RSS 35-56MB，bun 各恰 1 活）。relay 4104252 唯一 ppid=1；inbox 无 harness 新令。语言普适性 4/6 已交付（TB/deepseek/kimi/glm），剩 qwen+flash 两路收口中。无新交付。ERROR=0。WAITING=1。
+
 > 🎯 **12-26 15:2x · flash arm6 首轮收口（500/500）→ resume 已起（第 5/6 路收口在望）**：**flash arm6 首轮 DONE 15:16:57**（500/500 全跑完，merged 496 predictions；python 重核判据=空 patch 且 usage.total_tokens 0/None⇒infra：**real 419 / ability 19 / infra 58 / missing 4**）。**resume 已起**（PID 3097163 ppid=1 `--lang en` 9164，bun 3097725 活，resume 清单 62 = 58 infra + 4 missing，`manifests/resume_flash_arm6_en_20261226.txt`，首题 astropy-14096）。qwen arm6 resume 继续串行（PID 1169401 ppid=1 `--lang en` 9161，bun 1966949 活）。0 卡死 0 runaway。relay 4104252 唯一 ppid=1；inbox 顶部 RUN 372/370/369/368 全 posttrain/vision 通知，无 harness 新令。语言普适性 4/6 已交付（TB/deepseek/kimi/glm），剩 qwen（resume 串行 ~3.6 题/h ETA ~12-28/29）+ flash（resume 62 题刚起，串行 ~3-4 题/h ⇒ ETA ~12-28 前后）。无新交付。ERROR=0。WAITING=1。
 
 > 📦 12-26 14:45~15:05 例行巡检 ×4（无新令，两路全健康，qwen resume real 269→271 / flash 首轮 490→494/500）→ 原文见 daily-memories-harness/2026-12-26.md。
@@ -56,8 +58,8 @@ ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html +
 
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) + 🔴🔴 arm6 六路独立收口进行中(TB✅12-24 · kimi✅12-26 02:57 · deepseek✅12-26 04:45 · glm✅12-26 09:05 · qwen/flash predict 跑中) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-           当前动作:   12-26 15:2x · flash arm6 首轮收口(500/500，real419/ability19/infra58/missing4) → resume 已起(PID 3097163 ppid=1 --lang en 9164，62 题=58 infra+4 missing)。qwen arm6 resume 继续串行(PID 1169401 ppid=1 --lang en 9161，real 272/ability 38/infra 190，~3.6 题/h)。语言普适性 4/6 显著(TB/deepseek/kimi/glm 已交付)。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
-           下一步:   flash resume 62 题收口(~3-4 题/h 串行，ETA ~12-28 前后)→ eval_qiming_arm6_en.sh deepseek-v4-flash 1222_deepseekv4flash6x500_arm6_en → gen_report_arm6_vs_arm5.py 出单路报告。qwen resume 收口(剩 ~190 infra 串行 ~3.6 题/h，ETA ~12-28/29)→ eval → 单路报告。两路收口后六路总表(可选)。RSI 仍等 H200。⚠️ qwen 收口 eval 前清 stray `predictions_qiming.json`(astropy-12907 副本，eval glob qiming__*.json 不受扰)。
+           当前动作:   12-26 15:3x · flash arm6 resume 串行(PID 3097163 ppid=1 --lang en 9164，62 题，首题 astropy-14096 跑中)；qwen arm6 resume 串行(PID 1169401 ppid=1 --lang en 9161，220 题，django-14007 15:10 出，~3.6 题/h)。语言普适性 4/6 显著(TB/deepseek/kimi/glm 已交付)。relay 4104252 健康；inbox 无 harness 新令。ERROR=0。
+           下一步:   flash resume 62 题收口(~3-4 题/h 串行，ETA ~12-28 前后)→ eval_qiming_arm6_en.sh deepseek-v4-flash 1222_deepseekv4flash6x500_arm6_en → gen_report_arm6_vs_arm5.py 出单路报告。qwen resume 收口(220 题串行 ~3.6 题/h，ETA ~12-28/29)→ eval → 单路报告。两路收口后六路总表(可选)。RSI 仍等 H200。⚠️ qwen/flash 收口 eval 前清 stray `predictions_qiming.json`(非 qiming__*.json 前缀，eval glob 不受扰)。
                阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② arm6 flash/qwen 白天 429 配额风险(flash resume 62 题含 58 infra 0-token，串行错峰可缓解)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
 ```
