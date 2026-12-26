@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 13:0x · r569 · 13:00 时窗）**：作者 **2668** 人（编号最大 **2668**，本轮 **+16**：`#1302 Learning to learn by gradient descent by gradient descent` → **Marcin Andrychowicz #2653 / Misha Denil #2654 / Sergio Gómez Colmenarejo #2655 / Matthew W. Hoffman #2656 / David Pfau #2657 / Brendan Shillingford #2658**（6；论文时 Google DeepMind / University of Oxford / Canadian Institute for Advanced Research〔PDF 首页〕；只建档；既有 **Tom Schaul #380 / Nando de Freitas #480** 增补 #1302 代表作）；`#1303 Imagen Video` → **Jay Whang #2659 / Ruiqi Gao #2660 / David J. Fleet #2661**（3；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Jonathan Ho #2404 / William Chan #2062 / Chitwan Saharia #366 / Alexey Gritsenko #343 / Diederik P. Kingma #99 / Ben Poole #426 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1303 代表作）；`#1304 An Image is Worth One Word（Textual Inversion）` → **Rinon Gal #2662 / Yuval Alaluf #2663 / Yuval Atzmon #2664 / Or Patashnik #2665 / Amit H. Bermano #2666 / Gal Chechik #2667 / Daniel Cohen-Or #2668**（7；论文时 Tel-Aviv University / NVIDIA〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-26 12:0x · r568 · 12:00 时窗）**：作者 **2652** 人（编号最大 **2652**，本轮 **+21**：`#1299 ImageReward` → **Jiazheng Xu #2632 / Xiao Liu #2633 / Yuchen Wu #2634 / Yuxuan Tong #2635 / Qinkai Li #2636 / Yuxiao Dong #2637**（6；论文时 Tsinghua University / Zhipu AI / BUPT〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Jie Tang #304・#414** 增补 #1299 代表作）；`#1300 HPS v2` → **Xiaoshi Wu #2638 / Yiming Hao #2639 / Keqiang Sun #2640 / Yixiong Chen #2641 / Feng Zhu #2642 / Rui Zhao #2643**（6；论文时 CUHK / CUHK-SZ SRIBD / SenseTime Research / SJTU 清源研究院 / CPII〔PDF 首页〕；只建档；既有 **Hongsheng Li #2275** 增补 #1300 代表作）；`#1301 PixArt-α` → **Junsong Chen #2644 / Jincheng Yu #2645 / Chongjian Ge #2646 / Lewei Yao #2647 / Yue Wu #2648 / Zhongdao Wang #2649 / James Kwok #2650 / Huchuan Lu #2651 / Zhenguo Li #2652**（9；论文时 Huawei Noah's Ark Lab / DLUT / HKU / HKUST〔PDF 首页〕；只建档；既有 **Enze Xie #632 / Ping Luo #534** 增补 #1301 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 11:0x · r567 · 11:00 时窗）**：作者 **2631** 人（编号最大 **2631**，本轮 **+20**：`#1296 SDXL` → **Dustin Podell #2612 / Zion English #2613 / Kyle Lacey #2614 / Andreas Blattmann #2615 / Tim Dockhorn #2616 / Jonas Müller #2617 / Joe Penna #2618**（7；论文时 Stability AI, Applied Research〔PDF 首页〕；只建档；既有 **Robin Rombach #105** 增补 #1296 代表作）；`#1297 Few-Shot Parameter-Efficient Fine-Tuning (IA)^3` → **Haokun Liu #2619 / Derek Tam #2620 / Mohammed Muqeeth #2621 / Jay Mohta #2622 / Tenghao Huang #2623 / Mohit Bansal #2624**（6；论文时 UNC Chapel Hill〔PDF 首页〕；只建档；既有 **Colin Raffel #88** 增补 #1297 代表作）；`#1298 MineDojo` → **Guanzhi Wang #2625 / Yunfan Jiang #2626 / Ajay Mandlekar #2627 / Yuncong Yang #2628 / Haoyi Zhu #2629 / Andrew Tang #2630 / De-An Huang #2631**（7；论文时 NVIDIA / Caltech / Stanford / Columbia / SJTU / UT Austin〔PDF 首页〕；只建档；既有 **Linxi Fan #104 / Yuke Zhu #1827 / Anima Anandkumar #129** 增补 #1298 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 10:0x · r566 · 10:00 时窗）**：作者 **2611** 人（编号最大 **2611**，本轮 **+21**：`#1293 Make-A-Video` → **Uriel Singer #2591 / Adam Polyak #2592 / Thomas Hayes #2593 / Xi Yin #2594 / Jie An #2595 / Songyang Zhang #2596 / Qiyuan Hu #2597 / Harry Yang #2598 / Oron Ashual #2599 / Oran Gafni #2600 / Sonal Gupta #2601 / Yaniv Taigman #2602**（12；论文时 Meta AI / University of Rochester〔PDF 首页〕；只建档；既有 **Devi Parikh #620** 增补 #1293 代表作）；`#1294 Atlas` → **Maria Lomeli #2603 / Fabio Petroni #2604**（2；论文时 Meta AI Research / ENS-PSL / Inria / UCL〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Patrick Lewis #89 / Lucas Hosseini #2551 / Timo Schick #90 / Jane Dwivedi-Yu #475 / Armand Joulin #1678 / Sebastian Riedel #133 / Edouard Grave #1844** 增补 #1294 代表作）；`#1295 xLSTM` → **Maximilian Beck #2605 / Korbinian Pöppel #2606 / Markus Spanring #2607 / Andreas Auer #2608 / Oleksandra Prudnikova #2609 / Michael Kopp #2610 / Johannes Brandstetter #2611**（7；论文时 JKU Linz / NXAI〔PDF 首页〕；只建档；既有 **Günter Klambauer #633 / Sepp Hochreiter #630** 增补 #1295 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1807,7 +1809,7 @@
 |:--|:--|
 | 姓名 | Diederik P. Kingma（英文写信） |
 | 机构 | OpenAlex authorships 记为 **OpenAI (United States) · University of Amsterdam**（论文时期机构；**现职本轮未核**，不写猜测） |
-| 代表论文 | Adam: A Method for Stochastic Optimization（arXiv `1412.6980`，**一作**，B 轨 **#100**） |
+| 代表论文 | Adam: A Method for Stochastic Optimization（arXiv `1412.6980`，**一作**，B 轨 **#100**） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 七作；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | **未找到**（`https://www.diederikkingma.com/` 实测 `000`（DNS 不通）⇒ 无可用公开邮箱） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（`@diederikkingma` 页面 `og:title` = `diederik (@diederikkingma) on X`，但 **bio 为空、17 followers** ⇒ 无身份信息，按纪律**不登记**） |
@@ -5223,7 +5225,7 @@
 |:--|:--|
 | 姓名 | Alexey Gritsenko（`语言=英文(判据=斯拉夫姓名族属，不在中/日/韩；机构美国/英国 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（论文署名时；本轮**未独立核验当前人员页**） |
-| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，二作） |
+| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，二作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 六作；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | `agritsenko@google.com`（同上 ar5iv 首页明文 **2** 处；**单源旧地址 ⇒ 发信前须再核**） |
 | 主页 | **未找到**（本轮未检索到可核验个人主页） |
 | X 账号 | **未找到**（无可访问主页可核；不猜 handle） |
@@ -5524,7 +5526,7 @@
 |:--|:--|
 | 姓名 | Chitwan Saharia（`语言=英文(判据=姓名族属非中/日/韩 + 印度 IIT Bombay 教育背景 + 美国机构)`） |
 | 机构 | **Ideogram AI**（联合创始人兼研究员；本人主页自述 `I am co-founder and researcher at Ideogram AI`）· 前 **Google Brain, Toronto**（Senior Research Scientist）· IIT Bombay 本科 |
-| 代表论文 | **Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding（Imagen）**（`2205.11487`，B 轨 #399，一作） |
+| 代表论文 | **Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding（Imagen）**（`2205.11487`，B 轨 #399，一作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（三作）；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | **`chitwaniit@gmail.com`**（本人主页 `https://chitwansaharia.github.io/` `HTTP 200` / 24,324 B，页内 `mailto:` 明文；当前公开地址；**已发信**） |
 | 主页 | <https://chitwansaharia.github.io/>（`HTTP 200` / 24,324 B；2026-11-25 06:0x 复核） |
 | X 账号 | **@Chitwan_Saharia**（主页外链 `twitter.com/Chitwan_Saharia` + 代理抓 `x.com/Chitwan_Saharia` `HTTP 200` / 187,768 B，`og:title` = `Chitwan Saharia (@Chitwan_Saharia) on X`、`og:description` = `Past: Sr. Research Scientist @GoogleAI \|\| B. Tech, CSE, @IITBombay` ⇒ 双源；⚠️ 同名 `@ChitwanSaharia` 无主页外链 ⇒ 不采用） |
@@ -5707,7 +5709,7 @@
 |:--|:--|
 | 姓名 | Tom Schaul（`语言=英文(判据=德式姓名族属，但机构 Google DeepMind 在英美 ⇒ 判据冲突，英文兜底)`） |
 | 机构 | **Google DeepMind** · Prioritized Experience Replay 一作 |
-| 代表论文 | **Prioritized Experience Replay**（`1511.05952`，B 轨 #413，一作） |
+| 代表论文 | **Prioritized Experience Replay**（`1511.05952`，B 轨 #413，一作） | · **Learning to learn by gradient descent by gradient descent**（**#1302** 六作；NeurIPS 2016，arXiv:1606.04474v2） |
 | 邮箱 | **未找到**（无当前可核个人主页 / 无明文地址 ⇒ 🚫 不猜、不发信） |
 | 主页 | **未找到**（`schaul.net` 经代理 `200` 但实为德国酒庄站点、非本人；`tomschaul.com` 连接失败；`people.csail.mit.edu/tomschaul/` `403`。均不采用） |
 | X 账号 | **@tom_schaul**（代理抓 `x.com/tom_schaul` `200`，`og:title` = `Tom Schaul (@tom_schaul) on X` ⇒ 姓名双源；`x.com/schaul` 为 `404`） |
@@ -6293,7 +6295,7 @@
 |:--|:--|
 | 姓名 | Mohammad Norouzi |
 | 机构 | **Google DeepMind**（论文发表时为 Google Brain Toronto）；X bio 现为 **Ideogram** Founder & CEO |
-| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） |
+| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | **未找到**（本人主页 <https://norouzi.github.io/> `200` / 23,647 B 无明文邮箱；按纪律不猜） |
 | 主页 | <https://norouzi.github.io/>（`200` / 23,647 B） |
 | X 账号 | **@mo_norouzi**（本人主页外链 `twitter.com/mo_norouzi` + 代理抓 `x.com/mo_norouzi` `200` / 198,504 B，`og:title` = `Mohammad Norouzi (@mo_norouzi) on X`、bio = `Founder and CEO at Ideogram` ⇒ 双源；⚠️ 身份已从学界转业界，当前机构以 bio 为准） |
@@ -6306,7 +6308,7 @@
 |:--|:--|
 | 姓名 | Ben Poole（英文姓名 ⇒ 信按英文写） |
 | 机构 | **Google DeepMind**（research scientist，lead the GenMedia 3D team，San Francisco）；PhD Stanford（导师 Surya Ganguli）；曾任职 Google Brain / Intel Research Pittsburgh / NYU CNS |
-| 代表论文 | **Categorical Reparameterization with Gumbel-Softmax**（`1611.01144`，B 轨 2026-11-28 收录，三作） · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 一作；ICLR 2023，arXiv:2209.14988v1）** |
+| 代表论文 | **Categorical Reparameterization with Gumbel-Softmax**（`1611.01144`，B 轨 2026-11-28 收录，三作） · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 一作；ICLR 2023，arXiv:2209.14988v1）** | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 八作；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | **A 级** `benmpoole@gmail.com`（本人 Stanford 主页 <https://cs.stanford.edu/~poole/> `200` / 63,366 B 页内 `Email` 明文） |
 | 主页 | <https://cs.stanford.edu/~poole/>（`200` / 63,366 B；页内自述 `research scientist at Google DeepMind`、`GenMedia 3D team`、`PhD at Stanford`） |
 | X 账号 | **@poolio**（本人主页外链 `twitter.com/poolio` + 代理抓 `x.com/poolio` `200` / 199,993 B，`og:title` = `Ben Poole (@poolio) / X` ⇒ 双源） |
@@ -7010,7 +7012,7 @@
 |:--|:--|
 | 姓名 | Nando de Freitas（葡萄牙/巴西姓名族属 + 英国机构 ⇒ 英文信；本轮仅建档、不发） |
 | 机构 | **University of Oxford**（Department of Computer Science 教授）· Google DeepMind（论文时；未逐字核当前头衔） |
-| 代表论文 | **Dueling Network Architectures for Deep Reinforcement Learning**（2016，B 轨 **#513**，arXiv `1511.06581`，**末位作者**；ICML 2016）· 深度 RL / 概率模型系列 |
+| 代表论文 | **Dueling Network Architectures for Deep Reinforcement Learning**（2016，B 轨 **#513**，arXiv `1511.06581`，**末位作者**；ICML 2016）· 深度 RL / 概率模型系列 | · **Learning to learn by gradient descent by gradient descent**（**#1302** 末位（八作）；NeurIPS 2016，arXiv:1606.04474v2） |
 | 邮箱 | **未公开**（牛津官方页 <https://www.cs.ox.ac.uk/people/nando.defreitas/> `HTTP 200` / 35,586 B，仅院系通用邮箱 `enquiries@cs.ox.ac.uk`，**非本人**；🚫 不臆造） |
 | 主页 | <https://www.cs.ox.ac.uk/people/nando.defreitas/>（`200` / 35,586 B；2026-11-30 15:0x） |
 | X 账号 | **`@NandoDF`**（本人牛津页外链 `twitter.com/NandoDF` + 代理抓 `x.com/NandoDF` `200` / 205,566 B，`og:title`=`Nando de Freitas (@NandoDF) on X`、bio=`I seek to understand intelligence & agency and build AI aligned with compassion...` ⇒ **双源、已核验**） |
@@ -8624,7 +8626,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -27688,7 +27690,7 @@
 |:--|:--|
 | 姓名 | William Chan（`语言=中文(判据=华人姓氏族属 Chan + 美国机构 CMU / Google Brain；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） |
+| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（二作）；2022 预印本，arXiv:2210.02303v1；⚠️ 同名同人待核：LAS 的 CMU/Google Brain 与本文 Google Research 均 Google 系，未另建档） |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `williamchan@cmu.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32269,7 +32271,7 @@
 |:--|:--|
 | 姓名 | Jonathan Ho（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） |
+| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35500,3 +35502,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PixArt-α 末位（高效 DiT 训练 / 项目负责） → serves **pretrain / vision / data / SLM / zhulong / posttrain / harness / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2310.00426v1、/abs/2310.00426v2、/abs/2310.00426v4` 404 已核）⇒ 只建档。 |
+
+### 2653. Marcin Andrychowicz（待跟踪（只建档）· Learning to learn by gradient descent by gradient descent 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marcin Andrychowicz（`语言=英文(判据=英文/波兰姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford / Canadian Institute for Advanced Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 一作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `marcin.andrychowicz@gmail.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：learned optimizer（坐标级 2 层 LSTM×20 hidden）+ truncated BPTT → serves **pretrain / zhulong / SLM / harness / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1606.04474v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2654. Misha Denil（待跟踪（只建档）· Learning to learn by gradient descent by gradient descent 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Misha Denil（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 二作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `mdenil@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：learned optimizer / meta-learning → serves **pretrain / zhulong / SLM / harness / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1606.04474v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2655. Sergio Gómez Colmenarejo（待跟踪（只建档）· Learning to learn by gradient descent by gradient descent 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergio Gómez Colmenarejo（`语言=英文(判据=西语姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 三作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `sergomez@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：learned optimizer / meta-learning → serves **pretrain / zhulong / SLM / harness / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1606.04474v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2656. Matthew W. Hoffman（待跟踪（只建档）· Learning to learn by gradient descent by gradient descent 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew W. Hoffman（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 四作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `mwhoffman@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：learned optimizer / meta-learning / probabilistic RL → serves **pretrain / zhulong / SLM / harness / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1606.04474v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2657. David Pfau（待跟踪（只建档）· Learning to learn by gradient descent by gradient descent 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Pfau（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 五作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `pfau@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：learned optimizer / meta-learning / 物理启发生成模型 → serves **pretrain / zhulong / SLM / harness / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1606.04474v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2658. Brendan Shillingford（待跟踪（只建档）· Learning to learn by gradient descent by gradient descent 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brendan Shillingford（`语言=英文(判据=英文姓名族属 + Google DeepMind / University of Oxford 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 七作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `brendan.shillingford@cs.ox.ac.uk`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：learned optimizer / meta-learning / 语音与序列模型 → serves **pretrain / zhulong / SLM / harness / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1606.04474v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2659. Jay Whang（待跟踪（只建档）· Imagen Video: High Definition Video Generation with Diffusion Models 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jay Whang（`语言=英文(判据=英文/韩语拼音姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 四作；2022 预印本，arXiv:2210.02303v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `jwhang@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：级联视频扩散 / SSR / 蒸馏 → serves **vision / pretrain / posttrain / data / harness / designflow / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02303v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2660. Ruiqi Gao（待跟踪（只建档）· Imagen Video: High Definition Video Generation with Diffusion Models 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruiqi Gao（`语言=中文(判据=华人/拼音姓名族属 高瑞琪 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 五作；2022 预印本，arXiv:2210.02303v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `ruiqig@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：级联视频扩散 / 生成模型 → serves **vision / pretrain / posttrain / data / harness / designflow / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02303v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2661. David J. Fleet（待跟踪（只建档）· Imagen Video: High Definition Video Generation with Diffusion Models 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David J. Fleet（`语言=英文(判据=英文姓名族属 + 加拿大/美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 十作；2022 预印本，arXiv:2210.02303v1） |
+| 邮箱 | PDF 首页明文 2022 旧邮箱 `davidfleet@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视频扩散 / 视觉表征 → serves **vision / pretrain / posttrain / data / harness / designflow / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2210.02303v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2662. Rinon Gal（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rinon Gal（`语言=英文(判据=英文/希伯来姓名族属 + 以色列 Tel-Aviv University / NVIDIA；未发信)`） |
+| 机构 | 论文时 Tel-Aviv University / NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 一作；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion 单伪词嵌入 / T2I 个性化 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2663. Yuval Alaluf（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuval Alaluf（`语言=英文(判据=英文/希伯来姓名族属 + 以色列 Tel-Aviv University；未发信)`） |
+| 机构 | 论文时 Tel-Aviv University〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 二作；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion / T2I 个性化 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2664. Yuval Atzmon（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuval Atzmon（`语言=英文(判据=英文/希伯来姓名族属 + 以色列 Tel-Aviv University / NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 三作；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion / 概念学习 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2665. Or Patashnik（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Or Patashnik（`语言=英文(判据=英文/希伯来姓名族属 + 以色列 Tel-Aviv University；未发信)`） |
+| 机构 | 论文时 Tel-Aviv University〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 四作；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion / 图像编辑 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2666. Amit H. Bermano（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amit H. Bermano（`语言=英文(判据=英文/希伯来姓名族属 + 以色列 Tel-Aviv University；未发信)`） |
+| 机构 | 论文时 Tel-Aviv University〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 五作；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion / 几何与生成 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2667. Gal Chechik（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gal Chechik（`语言=英文(判据=英文/希伯来姓名族属 + 以色列/美国 NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 六作；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion / 视觉语言 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
+
+### 2668. Daniel Cohen-Or（待跟踪（只建档）· An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Cohen-Or（`语言=英文(判据=英文/希伯来姓名族属 + 以色列 Tel-Aviv University；未发信)`） |
+| 机构 | 论文时 Tel-Aviv University〔PDF 首页〕；现况未核 |
+| 代表论文 | An Image is Worth One Word: Personalizing Text-to-Image Generation using Textual Inversion（**#1304** 末位（七作）；ICLR 2023，arXiv:2208.01618v1） |
+| 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Textual Inversion / 图形与生成 → serves **vision / posttrain / data / harness / designflow / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.01618v1、v2、v3、v4` 404 已核）⇒ 只建档。 |
