@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 21:30 · **600k+RiCEViT MLLM 训练中 · Stage 1 step 10390/11994 (86.6%) · 健康运行 · ETA ~Dec 27 20:00**：
+> 🚀 opencode session 2026-12-26 20:29 · **600k+RiCEViT MLLM 训练中 · Stage 1 step 11410/11994 (95.1%) · 健康运行 · Stage 1 ~7min 完成 · ETA ~Dec 27 21:00**：
 > **用户令 (12-26)**：将 baize2b MLLM 流水线的视觉编码器从 SigLIP 替换为 RiCEViT，评测集切换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，与 600k+SigLIP 对比。
 > **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。
 > **OOM 修复**：Stage 1 在 step 4500 checkpoint save 时 OOM（save_pretrained 保存 4.2GB LLM 导致显存碎片化）。**修复**：① Stage 1 中间 checkpoint 只存 projector（25MB vs 4.2GB）；② save 后加 `empty_cache()`；③ 加 `--start_step` 恢复机制（scheduler fast-forward）；④ Stage 1.5/2 中间 checkpoint 加存 LoRA adapter。从 checkpoint-4500 恢复训练，checkpoint-5000~10000 验证通过（25MB，无致命 OOM）。日志有周期性 OOM warning（非致命，训练继续）。
@@ -146,13 +146,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-26 用户令执行中 · 600k+RiCEViT MLLM 训练 Stage 1 (83.2%) · ETA ~Dec 27 20:00** |
+| PHASE | **12-26 用户令执行中 · 600k+RiCEViT MLLM 训练 Stage 1 (95.1%) · ETA ~Dec 27 21:00** |
 | WAITING | 0 |
 | 已完成 | **600k MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM 三阶段+评测+对比报告 ✅** · **480k MLLM 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 12-26 用户令：600k+RiCEViT 三阶段训练（Stage 1 step 9980/11994, 83.2%）→ 新 5 benchmark 评测 → 与 600k+SigLIP 对比。Pipeline PID 2336724 自治运行，watcher PID 2356212 等 SigLIP 对比 eval。 |
+| 当前动作 | 12-26 用户令：600k+RiCEViT 三阶段训练（Stage 1 step 11410/11994, 95.1%）→ 新 5 benchmark 评测 → 与 600k+SigLIP 对比。Pipeline PID 2336724 自治运行，watcher PID 2356212 等 SigLIP 对比 eval。 |
 | 下一步 | Pipeline 自治完成训练+评测+报告。下轮唤醒检查进度 / 处理异常。 |
 | 阻塞 | 无。OOM warning 非致命（0.2% skip rate）。GQA 已从评测集移除（12-26 用户令换为 ChartQA/DocVQA/MMMU/MME/OCRBench）。 |
-| 更新 | **2026-12-26 20:11**：心跳。Stage 1 step 9980/11994 (83.2%), loss ~3.2-4.9, 2.6 samples/s。RiCEViT+600k pipeline + SigLIP 对比 watcher 全部就绪自治运行。5 新 benchmark 数据集全部预缓存 ✅。 |
+| 更新 | **2026-12-26 20:29**：心跳。Stage 1 step 11410/11994 (95.1%), loss ~2.6-4.0, 2.6 samples/s, ~7min 完成。RiCEViT+600k pipeline + SigLIP 对比 watcher 全部就绪自治运行。5 新 benchmark 数据集全部预缓存 ✅。GPU7=26.9GB/100% · load~194 · RAM 672GB avail · /nas_data 15TB free。无新 inbox 令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
