@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 02:0x · r582 · 02:00 时窗）**：作者 **2953** 人（编号最大 **2953**，本轮 **+14**：`#1341 Pix2Struct` → 新 **Iulia Turc #2940 / Hexiang Hu #2941 / Julian Eisenschlos #2942**（3；论文时 Google Research / succinctly.ai / University of Cambridge〔PDF 首页〕；只建档；既有 **Kenton Lee #1867 / Mandar Joshi #2553 / Urvashi Khandelwal #2277 / Peter Shaw #2552 / Kristina Toutanova #1868 / Fangyu Liu #549 / Ming-Wei Chang #86** 增补 #1341 代表作）；`#1342 Donut` → 新 **Geewook Kim #2943 / Teakgyu Hong #2944 / Moonbin Yim #2945 / Jeongyeon Nam #2946 / Jinyoung Park #2947 / Jinyeong Yim #2948 / Wonseok Hwang #2949 / Dongyoon Han #2950 / Seunghyun Park #2951**（9；论文时 NAVER CLOVA / Upstage / NAVER Search / NAVER AI Lab / Google / Tmax / LBox〔PDF 首页〕；只建档；既有 **Sangdoo Yun #601** 增补 #1342 代表作）；`#1343 CLIPort` → 新 **Lucas Manuelli #2952 / Dieter Fox #2953**（2；论文时 University of Washington / NVIDIA〔PDF 首页〕；只建档；既有 **Mohit Shridhar #1438** 增补 #1343 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
 > **当前计数（2026-12-27 01:0x · r581 · 01:00 时窗）**：作者 **2939** 人（编号最大 **2939**，本轮 **+8**：`#1338 Conceptual Captions` → 新 **Piyush Sharma #2932 / Nan Ding #2933 / Sebastian Goodman #2934 / Radu Soricut #2935**（4）；`#1339 WinoGrande` → 新 **Keisuke Sakaguchi #2936 / Ronan Le Bras #2937 / Chandra Bhagavatula #2938 / Yejin Choi #2939**（4）；`#1340 NASNet` → 0 新（既有 **Barret Zoph #445・#622 / Vijay Vasudevan #1167 / Jonathon Shlens #605 / Quoc V. Le #247・#446** 增补 #1340 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
 > **当前计数（2026-12-27 00:0x · r580 · 00:00 时窗）**：作者 **2931** 人（编号最大 **2931**，本轮 **+18**：`#1335 SimMIM` → 新 **Zhenda Xie #2914 / Zheng Zhang #2915 / Yue Cao #2916 / Yutong Lin #2917 / Jianmin Bao #2918 / Zhuliang Yao #2919 / Qi Dai #2920**（7；论文时 Tsinghua / MSRA / Xi'an Jiaotong〔PDF 首页〕；只建档；既有 **Han Hu #2093** 增补 #1335 代表作；⚠️ Zhenda Xie #2914 与 #2862〔DeepSeek LLM〕同名且 OpenAlex ID 不同，未合并）；`#1336 Progressive Neural Networks` → 新 **Andrei A. Rusu #2921 / Neil C. Rabinowitz #2922 / Guillaume Desjardins #2923 / Hubert Soyer #2924 / Raia Hadsell #2925**（5；论文时 Google DeepMind London〔PDF 首页〕；只建档；既有 **James Kirkpatrick #675 / Koray Kavukcuoglu #31 / Razvan Pascanu #677** 增补 #1336 代表作）；`#1337 VideoMAE V2` → 新 **Bingkun Huang #2926 / Zhiyu Zhao #2927 / Zhan Tong #2928 / Yinan He #2929 / Yi Wang #2930 / Yali Wang #2931**（6；论文时 Nanjing University / Shanghai AI Lab / SIAT CAS〔PDF 首页〕；只建档；既有 **Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1337 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 23:0x · r579 · 23:00 时窗）**：作者 **2913** 人（编号最大 **2913**，本轮 **+15**：`#1332 Pay Attention to MLPs（gMLP）` → 新 **Zihang Dai #2899 / David R. So #2900**（2；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Hanxiao Liu #1684 / Quoc V. Le #247・#446** 增补 #1332 代表作）；`#1333 Efficient Training of Language Models to Fill in the Middle（FIM）` → 新 **Mohammad Bavarian #2901 / Heewoo Jun #2902 / Nikolas Tezak #2903 / Christine McLeavey #2904 / Jerry Tworek #2905 / Mark Chen #2906**（6；论文时 OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96・#389** 增补 #1333 代表作）；`#1334 MetaFormer Is Actually What You Need for Vision` → 新 **Weihao Yu #2907 / Mi Luo #2908 / Pan Zhou #2909 / Chenyang Si #2910 / Yichen Zhou #2911 / Xinchao Wang #2912 / Jiashi Feng #2913**（7；论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；只建档；既有 **Shuicheng Yan #1718** 增补 #1334 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1639,7 +1640,7 @@
 |:--|:--|
 | 姓名 | Ming-Wei Chang（按英文写；中文汉字写法**未核实 ⇒ 不写**） |
 | 机构 | BERT 发表时为 Google AI Language（**当前机构本轮未核**） |
-| 代表论文 | BERT（arXiv `1810.04805`，NAACL 2019，B 轨 #76，二作）· Natural Questions（**#1134** 十四作；TACL 7:453–466，2019） |
+| 代表论文 | BERT（arXiv `1810.04805`，NAACL 2019，B 轨 #76，二作）· Natural Questions（**#1134** 十四作；TACL 7:453–466，2019）· Pix2Struct（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | **未找到**（`www.mingweichang.com` 直连 `000`、代理未取到有效页 ⇒ 不作为邮箱来源） |
 | 主页 | 未找到（同上） |
 | X 账号 | **未找到**（`x.com/mingweichang` 实测 `200`，bio 仅 `4 followers · 22 following`、**0 推文** ⇒ 不登记） |
@@ -7924,7 +7925,7 @@
 |:--|:--|
 | 姓名 | Fangyu Liu 刘方宇（`语言=中文(判据=本人主页标题「fangyu liu 刘方宇」明文中文名 + 华裔族属)`） |
 | 机构 | **Meta TBD Lab**（X bio 自述现职；论文时 **Google DeepMind** + University of Cambridge PhD） |
-| 代表论文 | MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering（arXiv `2212.09662`，B 轨 **#583**，**一作**，ACL 2023；共 9 位） |
+| 代表论文 | MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering（arXiv `2212.09662`，B 轨 **#583**，**一作**，ACL 2023；共 9 位）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | **B 级** `fl399@cam.ac.uk`（arXiv `2212.09662` PDF 首页明文 `For questions paper please contact fl399@cam.ac.uk`；⚠️ 2023 年 Cambridge 地址，本人现转 Meta，**现行邮箱未公开** ⇒ 本窗不发信） |
 | 主页 | <https://fangyuliu.me/>（`HTTP 200` / 2,413 B；`<title>`=`fangyu liu 刘方宇`；`about.html` `200` 自述 `staff research scientist at Google DeepMind … Gemini pretraining`，现 X bio 已转 Meta） |
 | X 账号 | **`@hardy_qr`**（双源：本人主页外链 `twitter.com/hardy_qr` + 代理抓 `x.com/hardy_qr` `200`，`og:title`=`Fangyu Liu (@hardy_qr) on X`、bio=`@meta tbd lab. prev @googledeepmind gemini pretrain. From 成都`） |
@@ -8601,7 +8602,7 @@
 |:--|:--|
 | 姓名 | Sangdoo Yun（윤상두；韩文姓名族属 ⇒ 发信用 **한국어**） |
 | 机构 | **NAVER**（Clova AI Research）；CutMix 发表时亦关联 Korea University |
-| 代表论文 | **CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features**（`1905.04899`，B 轨 **#638**，一作，ICCV 2019 oral） |
+| 代表论文 | **CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features**（`1905.04899`，B 轨 **#638**，一作，ICCV 2019 oral）· OCR-free Document Understanding Transformer（Donut，**#1342** 共作；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
 | 邮箱 | **oodgnas@gmail.com**（A 级：本人主页 <https://sangdooyun.github.io/> `200` / 10,115 B，页内明文 `mailto:oodgnas@gmail.com`，2026-12-05 核验） |
 | 主页 | <https://sangdooyun.github.io/>（`200`） |
 | X 账号 | 未找到 X（主页无 X 外链；不猜） |
@@ -19485,7 +19486,7 @@
 |:--|:--|
 | 姓名 | Mohit Shridhar（`语言=英文(判据=印度裔姓名族属 + 美国/加拿大机构；未发信)`） |
 | 机构 | 论文时：University of Washington（PDF 首页）；现主页 `https://mohitshridhar.com/` 记为 Research Scientist at Google DeepMind（200 / 5,183 B，JS 单页） |
-| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，一作） |
+| 代表论文 | ALFWorld: Aligning Text and Embodied Environments for Interactive Learning（**#995**，ICLR 2021，一作）· CLIPort: What and Where Pathways for Robotic Manipulation（**#1343** 一作；CoRL 2021，arXiv:2109.12098v1） |
 | 邮箱 | 主页本轮 `200` 未见明文邮箱（未取 A 级）⇒ 只建档 |
 | 主页 | `https://mohitshridhar.com/`（`HTTP 200`） |
 | X 账号 | 主页外链 `twitter.com/mohito1905`（单源，未获 X og 核验，不计已核验） |
@@ -25169,7 +25170,7 @@
 |:--|:--|
 | 姓名 | Kenton Lee（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十作；TACL 7:453–466，2019） |
+| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十作；TACL 7:453–466，2019）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共同一作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | PDF 首页仅项目邮箱 `natural-questions@google.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25182,7 +25183,7 @@
 |:--|:--|
 | 姓名 | Kristina Toutanova（`语言=英文(判据=斯拉夫姓名族属 + 美国 Google 机构；判据不明确 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十一作；TACL 7:453–466，2019） |
+| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十一作；TACL 7:453–466，2019）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | PDF 首页仅项目邮箱 `natural-questions@google.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30634,7 +30635,7 @@
 |:--|:--|
 | 姓名 | Urvashi Khandelwal（`语言=英文(判据=印度姓名族属 + 美国 Stanford University 机构；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Generalization through Memorization: Nearest Neighbor Language Models（**#1215** 一作；ICLR 2020，arXiv:1911.00172v2） |
+| 代表论文 | Generalization through Memorization: Nearest Neighbor Language Models（**#1215** 一作；ICLR 2020，arXiv:1911.00172v2）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | PDF 首页明文 `urvashik@stanford.edu`（2020；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34210,7 +34211,7 @@
 |:--|:--|
 | 姓名 | Peter Shaw（`语言=英文(判据=Peter Shaw 英文姓名族属 + Google 美国机构；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Self-Attention with Relative Position Representations（**#1284** 一作；NAACL 2018 pp.464–468，DOI `10.18653/v1/N18-2074`，arXiv:1803.02155v2） |
+| 代表论文 | Self-Attention with Relative Position Representations（**#1284** 一作；NAACL 2018 pp.464–468，DOI `10.18653/v1/N18-2074`，arXiv:1803.02155v2）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2018 旧邮箱 `petershaw@google.com` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34223,7 +34224,7 @@
 |:--|:--|
 | 姓名 | Mandar Joshi（`语言=英文(判据=Joshi 南亚姓名族属→英文兜底 + 美国 AI2/UW 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（**#1285** 一作；ACL 2017 pp.1601–1611，DOI `10.18653/v1/P17-1147`，arXiv:1705.03551v2） |
+| 代表论文 | TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（**#1285** 一作；ACL 2017 pp.1601–1611，DOI `10.18653/v1/P17-1147`，arXiv:1705.03551v2）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共同一作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `mandar90@cs.washington.edu` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39248,3 +39249,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**WinoGrande**（AFLite 去偏 + 12,282 题基准）+ 常识推理/基准去偏 → serves **harness / data / zhulong / posttrain / pretrain / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1907.10641v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2940. Iulia Turc（待跟踪（只建档）· Pix2Struct #1341 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Iulia Turc（`语言=英文(判据=罗马尼亚姓名族属；非表内语言→英文兜底 + succinctly.ai/Google 机构)；未发信`） |
+| 机构 | 论文时 succinctly.ai / Google Research〔PDF 首页/页脚〕；现况未核 |
+| 代表论文 | Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** **三作**（共 10 位）；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
+| 邮箱 | 论文仅列通讯邮箱（Kenton Lee / Mandar Joshi），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Pix2Struct**（截图解析预训练 + 可变分辨率 + 渲染提示）→ serves **vision / data / harness / designflow / pretrain / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2210.03347v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2941. Hexiang Hu（待跟踪（只建档）· Pix2Struct #1341 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hexiang Hu（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** **四作**（共 10 位）；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
+| 邮箱 | 论文仅列通讯邮箱（Kenton Lee / Mandar Joshi），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Pix2Struct**（截图解析预训练 + 可变分辨率 + 渲染提示）→ serves **vision / data / harness / designflow / pretrain / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2210.03347v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2942. Julian Eisenschlos（待跟踪（只建档）· Pix2Struct #1341 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julian Eisenschlos（`语言=英文(判据=德裔姓名族属 + 美国 Google Research 机构；判据冲突→英文兜底)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** **五作**（共 10 位）；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
+| 邮箱 | 论文仅列通讯邮箱（Kenton Lee / Mandar Joshi），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Pix2Struct**（截图解析预训练 + 可变分辨率 + 渲染提示）→ serves **vision / data / harness / designflow / pretrain / zhulong / SLM**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版（`/abs/2210.03347v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2943. Geewook Kim（待跟踪（只建档）· Donut #1342 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geewook Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER 机构)；未发信`） |
+| 机构 | 论文时 NAVER CLOVA〔PDF 首页〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **一作**（共 10 位；通讯）；ECCV 2022 pp.498–517，DOI `10.1007/978-3-031-19815-1_29`，arXiv:2111.15664v5） |
+| 邮箱 | PDF 通讯明文 `gwkim.rsrch@gmail.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据 + 143M 轻量）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：PDF 有旧通讯邮箱 + 无 xianlun 中文版（`/abs/2111.15664v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 2944. Teakgyu Hong（待跟踪（只建档）· Donut #1342 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Teakgyu Hong（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER CLOVA/Upstage 机构)；未发信`） |
+| 机构 | 论文时 NAVER CLOVA / Upstage〔PDF 首页；† 标注工作于 NAVER CLOVA 期间完成〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **二作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2945. Moonbin Yim（待跟踪（只建档）· Donut #1342 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Moonbin Yim（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER Search 机构)；未发信`） |
+| 机构 | 论文时 NAVER Search〔PDF 首页〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **三作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2946. Jeongyeon Nam（待跟踪（只建档）· Donut #1342 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeongyeon Nam（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER CLOVA 机构)；未发信`） |
+| 机构 | 论文时 NAVER CLOVA〔PDF 首页〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **四作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2947. Jinyoung Park（待跟踪（只建档）· Donut #1342 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinyoung Park（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER/Google 机构)；未发信`） |
+| 机构 | 论文时 Google〔PDF 首页；† 标注工作于 NAVER CLOVA 期间完成〕；现况未核；⚠️ 与同名作者未做合并（不同人） |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **五作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2948. Jinyeong Yim（待跟踪（只建档）· Donut #1342 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinyeong Yim（`语言=韩文(判据=韩文姓名族属 + 韩国 Tmax 机构)；未发信`） |
+| 机构 | 论文时 Tmax〔PDF 首页；† 标注工作于 NAVER CLOVA 期间完成〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **六作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2949. Wonseok Hwang（待跟踪（只建档）· Donut #1342 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wonseok Hwang（`语言=韩文(判据=韩文姓名族属 + 韩国 LBox 机构)；未发信`） |
+| 机构 | 论文时 LBox〔PDF 首页；† 标注工作于 NAVER CLOVA 期间完成〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **七作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2950. Dongyoon Han（待跟踪（只建档）· Donut #1342 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dongyoon Han（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER AI Lab 机构)；未发信`） |
+| 机构 | 论文时 NAVER AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **九作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2951. Seunghyun Park（待跟踪（只建档）· Donut #1342 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seunghyun Park（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER CLOVA 机构)；未发信`） |
+| 机构 | 论文时 NAVER CLOVA〔PDF 首页〕；现况未核 |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **十作/末位**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Donut**（OCR-free 文档理解 + SynthDoG 合成数据）→ serves **vision / data / harness / designflow / pretrain / SLM / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+### 2952. Lucas Manuelli（待跟踪（只建档）· CLIPort #1343 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucas Manuelli（`语言=英文(判据=意大利姓氏族属 + 美国 NVIDIA 机构；判据冲突→英文兜底)；未发信`） |
+| 机构 | 论文时 NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | CLIPort: What and Where Pathways for Robotic Manipulation（**#1343** **二作**（共 3 位）；CoRL 2021，arXiv:2109.12098v1） |
+| 邮箱 | PDF 首页明文 `lmanuelli@nvidia.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CLIPort**（语义-空间双流 + 语言条件操作）→ serves **harness / vision / data / pretrain / zhulong / designflow / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2109.12098v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 2953. Dieter Fox（待跟踪（只建档）· CLIPort #1343 三作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dieter Fox（`语言=英文(判据=德文姓名族属 + 美国 UW/NVIDIA 机构；判据冲突→英文兜底)；未发信`） |
+| 机构 | 论文时 University of Washington / NVIDIA〔PDF 首页〕；现况未核 |
+| 代表论文 | CLIPort: What and Where Pathways for Robotic Manipulation（**#1343** **三作/末位**（共 3 位）；CoRL 2021，arXiv:2109.12098v1） |
+| 邮箱 | PDF 首页明文 `fox@cs.washington.edu`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CLIPort**（语义-空间双流 + 语言条件操作）→ serves **harness / vision / data / pretrain / zhulong / designflow / posttrain / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2109.12098v1`–`v5` 404 已核）⇒ 只建档。 |
