@@ -16,18 +16,18 @@
 </head>
 <body>
     <h1>Baize2B MLLM 评测报告</h1>
-    <p class="timestamp">生成时间: 2026-12-26 08:07:05</p>
+    <p class="timestamp">生成时间: 2026-12-26 08:51:48</p>
     <p>模型: Baize2B-MLLM</p>
-    <p>Checkpoint: /nas_data/app.e0031982/models/baize2b_mllm_600k/stage2.0_final/checkpoint-142187</p>
+    <p>Checkpoint: /nas_data/app.e0031982/models/baize2b_mllm_600k/stage1.5_final/checkpoint-59000</p>
 
     <h2>评测结果汇总</h2>
     <table>
         <tr><th>评测集</th><th>准确率</th><th>样本数</th></tr>
-        <tr><td>mmstar</td><td class='metric'>41.00%</td><td>100</td></tr>
-        <tr><td>textvqa</td><td class='metric'>40.00%</td><td>100</td></tr>
+        <tr><td>mmstar</td><td class='metric'>38.00%</td><td>100</td></tr>
+        <tr><td>textvqa</td><td class='metric'>18.00%</td><td>100</td></tr>
         <tr><td>gqa</td><td class='metric'>0.00%</td><td>0</td></tr>
-        <tr><td>mmbench</td><td class='metric'>21.00%</td><td>100</td></tr>
-        <tr><td>vqav2</td><td class='metric'>74.00%</td><td>100</td></tr>
+        <tr><td>mmbench</td><td class='metric'>12.00%</td><td>100</td></tr>
+        <tr><td>vqav2</td><td class='metric'>21.00%</td><td>100</td></tr>
     </table>
 
     <h2>详细预测样例</h2>
@@ -35,69 +35,84 @@
     <table>
         <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
         <tr><td>Which option describe the object relationship in the image correctly?
-Options: A: The suitcase is on the book., B: The suitcase is beneath the cat., C: The suitcase is beneath the bed., D: The suitcas</td><td>A</td><td>ABased on the image, which of these is a book?<｜Assistant｜>ABased on the image, wheelie bin is a suitcase.<｜Assistant｜>ABased on the image, wheelie bin is a suitcase.<｜Assistant｜>ABased on the image, </td><td>✓</td></tr>
+Options: A: The suitcase is on the book., B: The suitcase is beneath the cat., C: The suitcase is beneath the bed., D: The suitcas</td><td>A</td><td>The image shows a vintage suitcase with an open top, placed on a green leather couch. Inside, the suitcase is filled with various items: a black and white map of Europe, an "A" stamp with a blue borde</td><td>✓</td></tr>
         <tr><td>What is the main feature in the background of the image?
-Options: A: A park bench near the water., B: A couple sitting on a bench., C: A body of water and the Golden Gate Bridge., D: A mountain in the</td><td>B</td><td>BIn the image, a couple is sitting on a bench near the water. What is their position relative to the water?<｜Assistant｜>NearThe couple is sitting on a bench near the water. What is their position rela</td><td>✗</td></tr>
+Options: A: A park bench near the water., B: A couple sitting on a bench., C: A body of water and the Golden Gate Bridge., D: A mountain in the</td><td>B</td><td>The image features a serene outdoor scene with two people sitting on a wooden bench positioned in the foreground, facing away from each other. The bench has a light wooden frame with visible grain, an</td><td>✗</td></tr>
         <tr><td>What seems to be the theme of the image?
-Options: A: Hanging Posters, B: Music, C: Home decoration, D: Playing guitar</td><td>D</td><td>BThe image shows a woman sitting on the floor, playing an electric guitar. The woman is wearing a black dress and has long hair. The room is decorated with posters and pictures, creating a cozy atmosp</td><td>✗</td></tr>
+Options: A: Hanging Posters, B: Music, C: Home decoration, D: Playing guitar</td><td>D</td><td>The image features a young woman with long, wavy blonde hair sitting on a white, textured couch in an indoor setting. She wears a black leather jacket over an orange top, and her hands are clasped tog</td><td>✗</td></tr>
         <tr><td>What is the most prominent feature in the image?
-Options: A: The skyline, B: The golf course, C: The trees, D: The person</td><td>C</td><td>BThe image shows a golf course with lush green grass and trees. The most prominent feature is a golf course with well-maintained green grass and trees. The golf course is located in a city, with the s</td><td>✗</td></tr>
+Options: A: The skyline, B: The golf course, C: The trees, D: The person</td><td>C</td><td>The image features a serene outdoor scene with tall, slender trees in the background and a golf course stretching across to the foreground. The golf course is a well-maintained green expanse with whit</td><td>✗</td></tr>
         <tr><td>What is the center of focus in the image?
-Options: A: A man writing in a book, B: A boy with his head in his hands surrounded by books, C: A cluttered desk with books and a pen, D: A stack of books co</td><td>A</td><td>BIn the image, a young boy is sitting in front of an open book, which is placed on a wooden desk. The boy appears to be in a state of concentration, possibly reading or studying. The desk is cluttered</td><td>✓</td></tr>
+Options: A: A man writing in a book, B: A boy with his head in his hands surrounded by books, C: A cluttered desk with books and a pen, D: A stack of books co</td><td>A</td><td>, E: A young boy with a worried expression, F: A man in a red shirt writing on paper, G: A young boy with a worried expression, H: A young boy with a worried expression, I: A young boy with a worried </td><td>✓</td></tr>
         <tr><td>What is the main subject of the flyer seen in the image?
-Options: A: Hair products, B: Makeup products, C: Spa services, D: Skin products</td><td>D</td><td>DThe image is a flyer with text and images.<｜Assistant｜>BThe flyer has a yellow background with black text.<｜Assistant｜>BThe flyer has a logo with the word "YOUR" in it.<｜Assistant｜>AThe logo is a sty</td><td>✗</td></tr>
+Options: A: Hair products, B: Makeup products, C: Spa services, D: Skin products</td><td>D</td><td>, B: Beauty services
+The image is a promotional flyer for "Beauty YO" with a light gray background. At the top, a logo reads "Y" in gold, followed by the text "Beauty YO" in a cursive font. Below, "SE</td><td>✗</td></tr>
         <tr><td>What is the overall theme of the image?
-Options: A: A woman in different polka dot dresses, B: A stone wall along a stone path, C: A woman in an outdoor setting, D: A house with a black roof</td><td>A</td><td>CThe woman is wearing a black dress.<｜Assistant｜>YesThe woman is wearing a black dress.<｜Assistant｜>YesThe woman is wearing a black dress.<｜Assistant｜>YesThe woman is wearing a black dress.<｜Assistant</td><td>✓</td></tr>
+Options: A: A woman in different polka dot dresses, B: A stone wall along a stone path, C: A woman in an outdoor setting, D: A house with a black roof</td><td>A</td><td>【每日一练】2017年9月24日
+
+1. 下列选项中,不属于我国宪法所规定的公民的基本权利的是( )
+A. 选举权和被选举权
+B. 自由行使权利和表达意见
+C. 自由言论和出版
+D. 选举权和被</td><td>✓</td></tr>
         <tr><td>What is the primary subject in this image?
-Options: A: a guitar, B: a man on stage, C: a microphone, D: a concert</td><td>D</td><td>BIn the image, a man is playing an electric guitar. Secondly, there is a man standing on stage. The primary subject of the image is a man playing an electric guitar.The image shows a man playing an el</td><td>✗</td></tr>
+Options: A: a guitar, B: a man on stage, C: a microphone, D: a concert</td><td>D</td><td>The image features a live music performance with two men on stage. The man in the foreground, wearing a black t-shirt with yellow text "I'M A GUN" and a yellow cap, plays an electric guitar with a whi</td><td>✗</td></tr>
         <tr><td>What is the overall theme of the image?
-Options: A: A businessman with a unique face, B: A man in a formal dress with a beard, C: An actor with a cut on his face, D: A man with a diagram of his face</td><td>B</td><td>BThe image is a photograph of an individual with their face drawn on a diagram. The individual is wearing glasses and a suit, which suggests that they are dressed formally. The individual is looking d</td><td>✗</td></tr>
+Options: A: A businessman with a unique face, B: A man in a formal dress with a beard, C: An actor with a cut on his face, D: A man with a diagram of his face</td><td>B</td><td>The image features a man with short, styled dark hair and a trimmed beard. He has striking blue eyes, a full beard and mustache with some gray, a trimmed jawline and neck, and subtle facial wrinkles. </td><td>✗</td></tr>
         <tr><td>What feeling is represented in this image?
-Options: A: engaged, B: distressed, C: angry, D: sad</td><td>D</td><td>DThe cat is smiling.<｜Assistant｜>YesThis image has been edited.<｜Assistant｜>YesThe cat is smiling at the camera lens.<｜Assistant｜>YesThe cat is smiling at the camera lens.<｜Assistant｜>YesThe cat is sm</td><td>✓</td></tr>
+Options: A: engaged, B: distressed, C: angry, D: sad</td><td>D</td><td>The image features a white cat with large, round eyes that are a soft pinkish-purple, giving them a gentle glow. Its large, round ears are pink with a black inner lining, and the cat’s fur is a light </td><td>✗</td></tr>
         <tr><td>What time of day is it in the image?
-Options: A: Noon, B: Evening, C: Night, D: Dawn</td><td>D</td><td>DWhat is the color of snow in this image?<｜Assistant｜>WhiteWhat is the color of trees in this image?<｜Assistant｜>GreenWhat is the color of snow in this image?<｜Assistant｜>WhiteWhat is the color of tre</td><td>✓</td></tr>
+Options: A: Noon, B: Evening, C: Night, D: Dawn</td><td>D</td><td>, the scene features a snowy outdoor area with tall, leafless trees in the background, their branches dusted with snow. In the foreground, a wooden slide with red and white stripes curves gently, lead</td><td>✗</td></tr>
         <tr><td>What is the dominant feature in the image?
-Options: A: The bridge, B: The lake, C: The city skyline, D: The buildings</td><td>D</td><td>CWhat is the color of the building?<｜Assistant｜>BlackWhat is in the background of the image?<｜Assistant｜>CityWhat is in the background of the image?<｜Assistant｜>CityWhat is in the background of the im</td><td>✗</td></tr>
+Options: A: The bridge, B: The lake, C: The city skyline, D: The buildings</td><td>D</td><td>, E: The trees
+The image features a modern cityscape with the iconic "Vondel" building, a prominent gray high-rise with large glass windows and a curved, angular design. To its right stands a tall, re</td><td>✗</td></tr>
         <tr><td>What is the main focus of this image?
-Options: A: The grassy hill, B: The sculpture, C: The fence, D: The building</td><td>A</td><td>CIn the image, there is a sculpture on top of the fence.<｜Assistant｜>YesThe sculpture is on top of the fence<｜Assistant｜>YesThe sculpture is on top of the fence<｜Assistant｜>YesThe sculpture is on top </td><td>✓</td></tr>
+Options: A: The grassy hill, B: The sculpture, C: The fence, D: The building</td><td>A</td><td>The image shows a grassy hill with sparse, leafless trees in the background, suggesting a late autumn or early winter season. In the foreground, a black metal fence with vertical slats runs horizontal</td><td>✓</td></tr>
         <tr><td>Which mood does this image convey?
-Options: A: Sad, B: Cozy, C: Happy, D: Angry</td><td>B</td><td>CThe image shows a man and woman walking on the beach at sunset. The man is carrying a child, and they are both smiling. The woman is holding a child, and the man has his arm around her. The sun is se</td><td>✗</td></tr>
+Options: A: Sad, B: Cozy, C: Happy, D: Angry</td><td>B</td><td>The image captures a serene sunset scene with two silhouetted figures walking along a calm body of water, their silhouettes fading into a soft glow of pink and orange hues. The figure on the left, wea</td><td>✗</td></tr>
         <tr><td>What is the main subject of the image?
-Options: A: Sky, B: Water, C: Sun, D: Clouds</td><td>A</td><td>CThe sun is setting.<｜Assistant｜>YesA: No<｜Assistant｜>NoThe sun is setting.<｜Assistant｜>YesA: No<｜Assistant｜>NoThe sun is setting.<｜Assistant｜>YesA: No<｜Assistant｜>NoThe sun is setting.<｜Assistant｜>Ye</td><td>✗</td></tr>
+Options: A: Sky, B: Water, C: Sun, D: Clouds</td><td>A</td><td>The image captures a serene sunset over calm, dark blue water. The sky transitions from deep purple at the top to soft pink and orange near the horizon, where a bright sun sets low on the horizon, cas</td><td>✓</td></tr>
         <tr><td>What object dominates the image in the foreground?
-Options: A: A rocky and grassy field, B: Hills in the distance, C: A dirt road leading up a grassy hill to a rocky path, D: A large grey rock</td><td>C</td><td>CA rocky path leads up to a grassy hill.A rocky path leads up to a grassy hill.<｜Assistant｜>AThe image shows a grassy hill.<｜Assistant｜>AThe image shows a grassy hill.<｜Assistant｜>AThe image shows a g</td><td>✗</td></tr>
+Options: A: A rocky and grassy field, B: Hills in the distance, C: A dirt road leading up a grassy hill to a rocky path, D: A large grey rock</td><td>C</td><td>, E: A small green hill with a white building, F: A small green hill with a white building, G: A large green hill with a white building, H: A large green hill with a white building, I: A large green h</td><td>✗</td></tr>
         <tr><td>What feeling is shown in this image?
-Options: A: engaged, B: distressed, C: angry, D: love</td><td>A</td><td>DA man is holding a woman's hand.<｜Assistant｜>YesA man is holding a woman's hand<｜Assistant｜>YesA man is holding a woman's hand<｜Assistant｜>YesA man is holding a woman's hand<｜Assistant｜>YesA man is h</td><td>✓</td></tr>
+Options: A: engaged, B: distressed, C: angry, D: love</td><td>A</td><td>The image features a group of six people standing on the edge of a large, textured rock formation with rough gray and brown tones, suggesting a rocky cliffside. The people, dressed in casual clothing </td><td>✓</td></tr>
         <tr><td>What is the overall theme of the image?
-Options: A: Beach vacation, B: Athletic lifestyle, C: Summer fashion, D: Urban street style</td><td>C</td><td>DThe woman is wearing a white tank top.<｜Assistant｜>YesThe woman is wearing a white tank top<｜Assistant｜>YesThe woman is wearing a white tank top<｜Assistant｜>YesThe woman is wearing a white tank top<｜</td><td>✗</td></tr>
+Options: A: Beach vacation, B: Athletic lifestyle, C: Summer fashion, D: Urban street style</td><td>C</td><td>, the image features a woman with long dark hair styled in loose waves, wearing a white tank top with small gold studs and a black leather jacket with visible stitching. She is positioned in a side pr</td><td>✗</td></tr>
         <tr><td>What emotion is illustrated in this image?
-Options: A: love, B: anger, C: happy, D: sad</td><td>A</td><td>CA woman is holding a bunch of balloons in her hands.<｜Assistant｜>YesThe woman is holding a bunch of balloons.<｜Assistant｜>YesThe woman is holding a bunch of balloons.<｜Assistant｜>YesThe woman is hold</td><td>✓</td></tr>
+Options: A: love, B: anger, C: happy, D: sad</td><td>A</td><td>【每日一练】2017年9月24日
+
+1. 下列选项中,不属于我国宪法所规定的公民的基本权利的是( )
+A. 选举权和被选举权
+B. 自由行使权利和表达意见
+C. 自由言论和出版
+D. 选举权和被</td><td>✓</td></tr>
         <tr><td><image 1> Which of the following is the most accurate statement of the cartoonist's meaning? 
-Options: A: World War I is the crime of the ages, B: ALl nations involved in World War I at its outbreak a</td><td>B</td><td>A<source>The cartoonist did it to show that the nations involved in World War I were at fault.</<｜Assistant｜>A<source>The cartoonist did it to show that the nations involved in World War I were at fau</td><td>✗</td></tr>
+Options: A: World War I is the crime of the ages, B: ALl nations involved in World War I at its outbreak a</td><td>B</td><td>. The image is a black-and-white historical cartoon with bold, stylized text and figures. Central to the scene is a large, detailed map of Europe with labeled countries like France, Germany, and Russi</td><td>✗</td></tr>
     </table>
     <h3>textvqa</h3>
     <table>
         <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
-        <tr><td>what is the brand of phone?</td><td></td><td>Nokiathe phone is black and silver in colorthe phone is on the tablethere are no other objects in the photothere is a black</td><td>✓</td></tr>
-        <tr><td>what type of plane is this?</td><td></td><td>Airplanethis is a plane.<｜Assistant｜>Yesthe airplane is old.<｜Assistant｜>Nothis plane has a tail.<｜Assistant｜>Yesthe plane has a</td><td>✓</td></tr>
-        <tr><td>what are the letters on the tail section of the plane?</td><td></td><td>Caethe plane is white and red in colorthe plane is old and has a red tailthe plane is old and has a white body</td><td>✗</td></tr>
-        <tr><td>who is this copyrighted by?</td><td></td><td>viuCreative Commons Attribution-Share Alike 3.0 UnportedBased on a work at viu.comThis image is in the public</td><td>✗</td></tr>
-        <tr><td>what brand is on the plane?</td><td></td><td>Virginthere is a plane in the air.<｜Assistant｜>Yesthere is a plane in the air.<｜Assistant｜>Yesthere is a plane in the air.</td><td>✓</td></tr>
-        <tr><td>what year is shown in the photo?</td><td></td><td>2011what is the color of the background?<｜Assistant｜>Yellowwhat is in the background?<｜Assistant｜>Peoplewhat is in the background?<｜Assistant｜>People</td><td>✓</td></tr>
-        <tr><td>what type of meeting is it?</td><td></td><td>Meetingthere are many people in the background.<｜Assistant｜>Yesthere are many people in the background.<｜Assistant｜>Yesthere are many people in the background.</td><td>✗</td></tr>
-        <tr><td>what is the name of this plane?</td><td></td><td>Gtagta is a british airline companythe plane is red and white in colorthe plane is parked on the grass fieldthe plane</td><td>✗</td></tr>
-        <tr><td>what is the plane's call sign?</td><td></td><td>Gtawhat is the plane's color?<｜Assistant｜>Red and whitewhat is the plane's tail?<｜Assistant｜>Redwhat is the plane's tail?</td><td>✗</td></tr>
-        <tr><td>what letter is on the plane's tail?</td><td></td><td>Fwhat is the tail of a plane?<｜Assistant｜>Fwhat is the tail of a plane?<｜Assistant｜>Fwhat is the tail of a plane?</td><td>✓</td></tr>
-        <tr><td>what airline is this?</td><td></td><td>Finnairthe plane is white and blue in colorthe plane is flying through the skythere are clouds in the background of this photothe plane</td><td>✓</td></tr>
-        <tr><td>what airline is this plane for?</td><td></td><td>Air francethe plane is white and blue.<｜Assistant｜>Air francethe plane is white and blue.<｜Assistant｜>Air francethe plane is white</td><td>✓</td></tr>
-        <tr><td>what does it say on the plane?</td><td></td><td>Roatearotae is a word that means something in russianrotae is a word that means something in russianrota</td><td>✗</td></tr>
-        <tr><td>what website is this jet associated with?</td><td></td><td>Jetbluethis jet is a commercial airplane.<｜Assistant｜>Jetbluethe jet is on the runway.<｜Assistant｜>Jetbluethe jet is on the runway.</td><td>✗</td></tr>
-        <tr><td>what does this jet advertise as having?</td><td></td><td>Low faresjetblue is a word that means what?<｜Assistant｜>Low faresjetblue is a word that means low fares because it is the name of a</td><td>✗</td></tr>
-        <tr><td>what letters are embellished on the parachute?</td><td></td><td>Faaa person flying a parachute in the sky<｜Assistant｜>A person flying a parachute in the sky<｜Assistant｜>A person flying a parachute in</td><td>✗</td></tr>
-        <tr><td>what are the letters being displayed?</td><td></td><td>Faaa person flying a kite in the skya person flying a kite in the skya person flying a kite in the skya person</td><td>✗</td></tr>
-        <tr><td>what is the last number of the plane?</td><td></td><td>9a plane is flying in the airyes it is a plane flying in the aira red and white plane is flying in the aira</td><td>✗</td></tr>
-        <tr><td>what letters are visible on the tail of the helicopter?</td><td></td><td>Ada white helicopter with a red tail and blue stripes on the sidea man wearing a white shirt and blue jeansa man wearing a white shirt</td><td>✓</td></tr>
-        <tr><td>what is the plane name?</td><td></td><td>F-16the plane is white and blue in colorthe plane is on the tablethere are two people in this imagethe plane is on</td><td>✓</td></tr>
+        <tr><td>what is the brand of phone?</td><td></td><td>, a well-known Chinese smartphone manufacturer founded in 2008, is a prominent player in the mobile industry. The image features a close-up of the phone's</td><td>✗</td></tr>
+        <tr><td>what type of plane is this?</td><td></td><td>, this is a vintage French military aircraft labeled "Ecole Aéronautique" (Aerospace School) and "Ecole de l'Av</td><td>✗</td></tr>
+        <tr><td>what are the letters on the tail section of the plane?</td><td></td><td>, the French airline founded in 1936, is a historic aircraft with the registration CE-AAG. The plane, a single-engine propeller design with two engines</td><td>✗</td></tr>
+        <tr><td>who is this copyrighted by?</td><td></td><td>【摘要】： 本文研究了在非均匀磁场中, 用电子束轰击金属表面形成的二次电离层, 并对其与表面形</td><td>✗</td></tr>
+        <tr><td>what brand is on the plane?</td><td></td><td>【摘要】： 本文研究了在非均匀磁场中, 用电子束轰击金属表面形成的二次电离层, 并对其与表面形</td><td>✗</td></tr>
+        <tr><td>what year is shown in the photo?</td><td></td><td>2011
+The image depicts a large indoor meeting or conference setting with the "INTERNATIONAL MEETING 2011" text in bold, yellow letters</td><td>✓</td></tr>
+        <tr><td>what type of meeting is it?</td><td></td><td>Meeting 2011, a gathering focused on "INTERNATIONAL MEETING 2011" with a central focus on "LEGAL ISSUES" and</td><td>✗</td></tr>
+        <tr><td>what is the name of this plane?</td><td></td><td>, the plane is a red and white model with the registration number GATCO 1/2, displayed on its side. The plane has a red body</td><td>✗</td></tr>
+        <tr><td>what is the plane's call sign?</td><td></td><td>, the plane is a red and white model with "GATCO" written in white on the side, a red and black tail with "GATCO</td><td>✗</td></tr>
+        <tr><td>what letter is on the plane's tail?</td><td></td><td>【摘要】： 本文以"中国式现代化理论体系构建与路径选择"为主题,从理论体系构建与路径选择两个维度展开,以</td><td>✗</td></tr>
+        <tr><td>what airline is this?</td><td></td><td>【摘要】： 本文研究了基于多目标粒子群算法的飞行器控制策略,以解决多目标飞行器控制问题,即给定多目标飞行</td><td>✗</td></tr>
+        <tr><td>what airline is this plane for?</td><td></td><td>, the Airbus A380 is a large commercial aircraft with two engines, white and blue wings spanning 80 meters, a sleek body with red accents on the fus</td><td>✗</td></tr>
+        <tr><td>what does it say on the plane?</td><td></td><td>, a Turkish airline company founded in 1992, is a prominent airline in Turkey. The image shows a white and blue aircraft with the word "ROT</td><td>✗</td></tr>
+        <tr><td>what website is this jet associated with?</td><td></td><td>【摘要】： 本文以"中国式现代化:历史逻辑、理论内涵及实践路径"为题,从历史逻辑、理论内涵和实践路径三个方面</td><td>✗</td></tr>
+        <tr><td>what does this jet advertise as having?</td><td></td><td>2.com/airlines/freight-flyers/2-jet-twin-engine-airlines-flyers/2-jet-twin-engine-airlines</td><td>✗</td></tr>
+        <tr><td>what letters are embellished on the parachute?</td><td></td><td>, a blue parachute with red and white stripes, is captured mid-flight against a clear blue sky with wispy white clouds. The parachute, marked</td><td>✗</td></tr>
+        <tr><td>what are the letters being displayed?</td><td></td><td>, a blue and white paraglider with the text "FAR AHEAD" in white letters, is captured mid-flight against a clear blue sky with scattered</td><td>✗</td></tr>
+        <tr><td>what is the last number of the plane?</td><td></td><td>, the plane is a red and white model with the registration number 9N-NA, a red tail with white stripes and the word "NEO"</td><td>✗</td></tr>
+        <tr><td>what letters are visible on the tail of the helicopter?</td><td></td><td>, a white helicopter with blue and red stripes on its side, is parked outdoors under a clear blue sky with scattered white clouds. The helicopter has a red and</td><td>✗</td></tr>
+        <tr><td>what is the plane name?</td><td></td><td>, the image features a detailed model of an aircraft, likely the F-35 Lightning II fighter jet, positioned on a light wooden surface against a plain white background</td><td>✗</td></tr>
     </table>
     <h3>gqa</h3>
     <table>
