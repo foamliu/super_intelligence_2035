@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 05:0x · r585 · 05:00 时窗）**：作者 **2996** 人（编号最大 **2996**，本轮 **+14**：`#1350 Offline RL with Implicit Q-Learning` → 新 **Ilya Kostrikov #2983 / Ashvin Nair #2984**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1350 代表作）；`#1351 Align before Fuse（ALBEF）` → 新 **Junnan Li #2985 / Ramprasaath R. Selvaraju #2986 / Akhilesh Deepak Gotmare #2987 / Steven Hoi #2988**（4；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Shafiq Joty #457 / Caiming Xiong #312** 增补 #1351 代表作）；`#1352 OBELICS` → 新 **Hugo Laurençon #2989 / Lucile Saulnier #2990 / Léo Tronchon #2991 / Stas Bekman #2992 / Thomas Wang #2993 / Siddharth Karamcheti #2994 / Douwe Kiela #2995 / Matthieu Cord #2996**（8；论文时 Hugging Face / Sorbonne Université / Stanford University〔PDF 首页〕；只建档；既有 **Amanpreet Singh #340・#543 / Anton Lozhkov #200 / Alexander M. Rush #1936 / Victor Sanh #337** 增补 #1352 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 04:0x · r584 · 04:00 时窗）**：作者 **2982** 人（编号最大 **2982**，本轮 **+17**：`#1347 CogView` → 新 **Wenyi Hong #2966 / Chang Zhou #2967 / Da Yin #2968 / Xu Zou #2969 / Zhou Shao #2970 / Hongxia Yang #2971**（6；论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Zhuoyi Yang #2758 / Wendi Zheng #2760 / Junyang Lin #135 / Jie Tang #304・#414** 增补 #1347 代表作）；`#1348 Offline RL as One Big Sequence Modeling Problem` → 新 **Michael Janner #2972 / Qiyang Li #2973**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1348 代表作）；`#1349 AppAgent` → 新 **Chi Zhang #2974 / Zhao Yang #2975 / Jiaxuan Liu #2976 / Yanda Li #2977 / Yucheng Han #2978 / Xin Chen #2979 / Zebiao Huang #2980 / Bin Fu #2981 / Gang Yu #2982**（9；论文时 Tencent〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 03:0x · r583 · 03:00 时窗）**：作者 **2965** 人（编号最大 **2965**，本轮 **+12**：`#1344 FlowNet` → 新 **Philipp Fischer #2954 / Alexey Dosovitskiy #2955 / Eddy Ilg #2956 / Philip Häusser #2957 / Caner Hazırbaş #2958 / Vladimir Golkov #2959 / Patrick van der Smagt #2960 / Daniel Cremers #2961 / Thomas Brox #2962**（9；论文时 University of Freiburg / Technical University of Munich〔PDF 首页〕；只建档）；`#1345 CornerNet` → 新 **Hei Law #2963**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1345 代表作）；`#1346 Stacked Denoising Autoencoders` → 新 **Isabelle Lajoie #2964 / Pierre-Antoine Manzagol #2965**（2；论文时 Université de Montréal / University of Toronto〔PDF 首页〕；只建档；既有 **Pascal Vincent #1053 / Hugo Larochelle #1609 / Yoshua Bengio #110** 增补 #1346 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 02:0x · r582 · 02:00 时窗）**：作者 **2953** 人（编号最大 **2953**，本轮 **+14**：`#1341 Pix2Struct` → 新 **Iulia Turc #2940 / Hexiang Hu #2941 / Julian Eisenschlos #2942**（3；论文时 Google Research / succinctly.ai / University of Cambridge〔PDF 首页〕；只建档；既有 **Kenton Lee #1867 / Mandar Joshi #2553 / Urvashi Khandelwal #2277 / Peter Shaw #2552 / Kristina Toutanova #1868 / Fangyu Liu #549 / Ming-Wei Chang #86** 增补 #1341 代表作）；`#1342 Donut` → 新 **Geewook Kim #2943 / Teakgyu Hong #2944 / Moonbin Yim #2945 / Jeongyeon Nam #2946 / Jinyoung Park #2947 / Jinyeong Yim #2948 / Wonseok Hwang #2949 / Dongyoon Han #2950 / Seunghyun Park #2951**（9；论文时 NAVER CLOVA / Upstage / NAVER Search / NAVER AI Lab / Google / Tmax / LBox〔PDF 首页〕；只建档；既有 **Sangdoo Yun #601** 增补 #1342 代表作）；`#1343 CLIPort` → 新 **Lucas Manuelli #2952 / Dieter Fox #2953**（2；论文时 University of Washington / NVIDIA〔PDF 首页〕；只建档；既有 **Mohit Shridhar #1438** 增补 #1343 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
@@ -991,7 +992,7 @@
 |:--|:--|
 | 姓名 | Sergey Levine |
 | 机构 | **UC Berkeley**（EECS 副教授）· **Physical Intelligence** 联合创始人 |
-| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 16 位，arXiv API 18 人全量核对）· RT 系列 / 机器人学习 · **Offline Reinforcement Learning as One Big Sequence Modeling Problem（#1348 末位；NeurIPS 2021 spotlight，arXiv:2106.02039v4）** |
+| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 16 位，arXiv API 18 人全量核对）· RT 系列 / 机器人学习 · **Offline Reinforcement Learning as One Big Sequence Modeling Problem（#1348 末位；NeurIPS 2021 spotlight，arXiv:2106.02039v4）** · **Offline Reinforcement Learning with Implicit Q-Learning（#1350 末位；ICLR 2022，arXiv:2110.06169v1）** |
 | 邮箱 | **未找到**（个人页 `people.eecs.berkeley.edu/~svlevine/` 实测 `200` / 12,481 B，`Email:` 后是 `toggle_vis('email')` 的**招生说明**，无实际地址；页面不公开邮箱） |
 | 主页 | <https://people.eecs.berkeley.edu/~svlevine/>（实测 `200`） |
 | X 账号 | **@svlevine**（`200`；bio = `Associate Professor at UC Berkeley / Co-founder, Physical Intelligence`，与身份一致） |
@@ -3429,7 +3430,7 @@
 |:--|:--|
 | 姓名 | Anton Lozhkov（斯拉夫语族姓名 ⇒ 英文信） |
 | 机构 | **Hugging Face**（StarCoder 2 一作，B 轨 #217；BigCode 协作） |
-| 代表论文 | **StarCoder 2 and The Stack v2: The Next Generation**（arXiv `2402.19173`）· StarCoder / The Stack 数据治理系列 |
+| 代表论文 | **StarCoder 2 and The Stack v2: The Next Generation**（arXiv `2402.19173`）· StarCoder / The Stack 数据治理系列 · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 六作；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
 | 邮箱 | **未找到公开邮箱**（StarCoder 2 PDF 全文只出现 `contact@bigcode-project.org`，属项目分发列表 ⇒ 按惯例不发，只建档） |
 | 主页 | <https://huggingface.co/anton-l>（⚠️ 本轮实测连接超时 `000`，未能核验页内内容） |
 | X 账号 | **未找到**（不猜；本轮 X 不可达，后续可补核） |
@@ -4834,7 +4835,7 @@
 |:--|:--|
 | 姓名 | Caiming Xiong（拼音姓名族属 Xiong = 熊；机构为美国 Salesforce ⇒ 按「姓名族属优先」判中文；本窗未发信故未定稿语言） |
 | 机构 | **Salesforce Research**（BLIP 署名时）；X bio 现自述 **Recursive SI** 联合创始人、前 Salesforce AI Research SVP |
-| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） · **Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（#1351 五作；NeurIPS 2021，arXiv:2107.07651v2）** |
 | 邮箱 | **未找到**（`caimingxiong.github.io` `404`、`www.caimingxiong.com` `000`、Recursive 团队页 `recursive.com/team` `404` / `recursive.ai/team` `000` ⇒ 🚫 不猜地址、不发信） |
 | 主页 | **未找到**（以 X 页为公开身份页） |
 | X 账号 | **@CaimingXiong**（`x.com/CaimingXiong` 经代理 `200`；`og:title` = `Caiming Xiong (@CaimingXiong) on X`；`og:description` = `Co-founder of @Recursive_SI.  ex-SVP of Salesforce AI Research | ex-MetaMind (Opinions are personal.)` ⇒ 双源核验） |
@@ -5164,7 +5165,7 @@
 |:--|:--|
 | 姓名 | Victor Sanh（`语言=英文(判据=姓名族属越南/法国不确定 + 现机构 Beaker 美国；判据冲突 ⇒ 英文兜底)`） |
 | 机构 | **Beaker**（X 主页自述 `Beaker (@withbeaker) - continuous improvement for production agents | Prev. early crew @huggingface`）；论文署名时为 **Hugging Face** |
-| 代表论文 | **Multitask Prompted Training Enables Zero-Shot Task Generalization**（`2110.08207`，B 轨 #370，一作） |
+| 代表论文 | **Multitask Prompted Training Enables Zero-Shot Task Generalization**（`2110.08207`，B 轨 #370，一作） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 十二作/末位；共同一作 * + 资深 †；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
 | 邮箱 | **victor@huggingface.co**（来源：ar5iv 全文 `2110.08207` `200` / 309,166 B 首页明文；⚠️ 该地址是 **2021 年论文期**地址，X 自述已离开 Hugging Face ⇒ 记为**旧机构地址，未独立核验当前可用，不用于发信**） |
 | 主页 | **未找到**（`victorsanh.com` 实测 `000` / 无响应 ⇒ 不采用） |
 | X 账号 | **@VictorSanh**（核验：`x.com/VictorSanh` 经代理 `200` / 163,390 B，`og:title` = `Victor Sanh (@VictorSanh) on X`，`og:description` = `Beaker ... Prev. early crew @huggingface | AI x NYC` ⇒ 身份可对上） |
@@ -5204,7 +5205,7 @@
 |:--|:--|
 | 姓名 | Amanpreet Singh（`语言=英文(判据=姓名族属南亚/旁遮普，不属中/日/韩；机构美国 ⇒ 英文)`） |
 | 机构 | **Meta AI (FAIR)**（论文署名时；本轮**未独立核验当前人员页**） |
-| 代表论文 | **FLAVA: A Foundational Language And Vision Alignment Model**（`2112.04482`，B 轨 #373，一作） |
+| 代表论文 | **FLAVA: A Foundational Language And Vision Alignment Model**（`2112.04482`，B 轨 #373，一作） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 五作/共同一作 *；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
 | 邮箱 | **未找到**（ar5iv 全文 `2112.04482` `200` / 296,786 B 内无明文邮箱；`amanpreetsingh.github.io` 实测 **`000`** ⇒ 不猜地址） |
 | 主页 | **未找到**（`amanpreetsingh.github.io` 无响应） |
 | X 账号 | **未找到**（无可访问主页可核 X；不猜 handle） |
@@ -6729,7 +6730,7 @@
 |:--|:--|
 | 姓名 | Shafiq Joty（孟加拉/英语姓名族属；孟加拉语不在需母语清单 ⇒ 英文兜底） |
 | 机构 | **Nanyang Technological University（NTU）** · **Salesforce Research**（论文 PDF 第 1 页逐字：`Nanyang Technological University, Singapore, Salesforce Research`） |
-| 代表论文 | **ChartQA**（2022，B 轨 **#490**，arXiv `2203.10244`，资深作者；ACL 2022 Findings） · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） |
+| 代表论文 | **ChartQA**（2022，B 轨 **#490**，arXiv `2203.10244`，资深作者；ACL 2022 Findings） · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） · **Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（#1351 四作；NeurIPS 2021，arXiv:2107.07651v2）** |
 | 邮箱 | **B 级** `srjoty@ntu.edu.sg`（论文 PDF 第 1 页作者邮箱行 `{xuanlong001@e.ntu, C190022@e.ntu, srjoty@ntu}.edu.sg` 中 `srjoty@ntu` **单源**） |
 | 主页 | **未定位**（`shafiqjoty.github.io` `404` / 9,115 B；`personal.ntu.edu.sg/sjoty/` 与 `asjoty/` 均 `404` / 1,294 B；NTU 目录页 `404`） |
 | X 账号 | **未找到 X**（未定位本人主页，无可核外链；🚫 不猜 handle） |
@@ -7849,7 +7850,7 @@
 |:--|:--|
 | 姓名 | Amanpreet Singh（`语言=英文(判据=姓名族属非中/日/韩 + 印度姓名族属 + 美国机构)`） |
 | 机构 | 论文时 **Facebook AI Research**；现个人主页记 ex-**Contextual AI** / **Hugging Face** / **Meta AI Research** |
-| 代表论文 | Towards VQA Models That Can Read（TextVQA）（arXiv `1904.08920`，B 轨 **#577**，**一作**，CVPR 2019；共 8 位） |
+| 代表论文 | Towards VQA Models That Can Read（TextVQA）（arXiv `1904.08920`，B 轨 **#577**，**一作**，CVPR 2019；共 8 位） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 五作/共同一作 *；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
 | 邮箱 | **A 级** `me@apsdehal.in`（本人主页 <https://apsdehal.github.io/> 的 Email 链接；2026-12-03 主页实测 `200`） |
 | 主页 | <https://apsdehal.github.io/>（2026-12-03 实测 `200`） |
 | X 账号 | **待核**（主页有 Twitter 链接，但本轮未取到强绑定 handle ⇒ 不猜） |
@@ -26069,7 +26070,7 @@
 |:--|:--|
 | 姓名 | Alexander M. Rush（`语言=英文(判据=英语姓名族属 + 美国 Harvard 机构；未发信)`） |
 | 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；现况未核 |
-| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 二作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） |
+| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 二作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 九作/资深 †；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `srush@seas.harvard.edu`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39810,3 +39811,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2983. Ilya Kostrikov（待跟踪（只建档）· Offline RL with Implicit Q-Learning #1350 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilya Kostrikov（`语言=俄语称谓问候+英文正文(判据=东斯拉夫姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 Department of Electrical Engineering and Computer Science, University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Offline Reinforcement Learning with Implicit Q-Learning（**#1350** 一作（共 3 位）；ICLR 2022，arXiv:2110.06169v1） |
+| 邮箱 | PDF 首页明文 `kostrikov@berkeley.edu`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**IQL**（expectile 回归 + 数据集动作内 Q 学习 + AWR 策略提取）→ serves **posttrain / harness / zhulong / data / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2110.06169v1` 404 已核）⇒ 只建档。 |
+
+### 2984. Ashvin Nair（待跟踪（只建档）· Offline RL with Implicit Q-Learning #1350 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashvin Nair（`语言=英文(判据=南亚姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 Department of Electrical Engineering and Computer Science, University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Offline Reinforcement Learning with Implicit Q-Learning（**#1350** 二作（共 3 位）；ICLR 2022，arXiv:2110.06169v1） |
+| 邮箱 | PDF 首页明文 `anair17@berkeley.edu`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**IQL**（expectile 回归 + 数据集动作内 Q 学习 + AWR 策略提取）→ serves **posttrain / harness / zhulong / data / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2110.06169v1` 404 已核）⇒ 只建档。 |
+
+### 2985. Junnan Li（待跟踪（只建档）· ALBEF #1351 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junnan Li（`语言=中文(判据=拼音姓名族属 + 华人研究者；不因英文论文/美国 Salesforce 机构判英文)；未发信`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 一作（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） |
+| 邮箱 | PDF 首页明文 `junnan.li@salesforce.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜；⚠️ 既有 2026-11-22 核验 `@JunnanLi` 为无关微博用户，非本人 ⇒ 不记） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ALBEF**（ITC 先对齐 + 跨模态融合 + 对比硬负例 + 动量蒸馏）→ serves **pretrain / vision / data / zhulong / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2107.07651v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2986. Ramprasaath R. Selvaraju（待跟踪（只建档）· ALBEF #1351 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ramprasaath R. Selvaraju（`语言=英文(判据=南亚姓名族属 + Salesforce Research)；未发信`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 二作（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） |
+| 邮箱 | PDF 首页明文 `rselvaraju@salesforce.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ALBEF**（ITC 先对齐 + 跨模态融合 + 对比硬负例 + 动量蒸馏）→ serves **pretrain / vision / data / zhulong / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2107.07651v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2987. Akhilesh Deepak Gotmare（待跟踪（只建档）· ALBEF #1351 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Akhilesh Deepak Gotmare（`语言=英文(判据=南亚姓名族属 + Salesforce Research)；未发信`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 三作（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） |
+| 邮箱 | PDF 首页明文 `akhilesh.gotmare@salesforce.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ALBEF**（ITC 先对齐 + 跨模态融合 + 对比硬负例 + 动量蒸馏）→ serves **pretrain / vision / data / zhulong / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2107.07651v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2988. Steven Hoi（待跟踪（只建档）· ALBEF #1351 六作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Hoi（`语言=中文(判据=中文姓名族属 Hoi + 华人研究者；不因英文论文/美国 Salesforce 机构判英文)；未发信`） |
+| 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 六作/末位（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） |
+| 邮箱 | PDF 首页明文 `shoi@salesforce.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**ALBEF**（ITC 先对齐 + 跨模态融合 + 对比硬负例 + 动量蒸馏）→ serves **pretrain / vision / data / zhulong / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2107.07651v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2989. Hugo Laurençon（待跟踪（只建档）· OBELICS #1352 一作/共同一作 *）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hugo Laurençon（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + Hugging Face/Sorbonne 法国机构)；未发信`） |
+| 机构 | 论文时 Hugging Face / Sorbonne Université〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 一作/共同一作 *（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页明文 `hugo@huggingface.co`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2990. Lucile Saulnier（待跟踪（只建档）· OBELICS #1352 二作/共同一作 *）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucile Saulnier（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + Hugging Face 法国机构)；未发信`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 二作/共同一作 *（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2991. Léo Tronchon（待跟踪（只建档）· OBELICS #1352 三作/共同一作 *）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Léo Tronchon（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + Hugging Face 法国机构)；未发信`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 三作/共同一作 *（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2992. Stas Bekman（待跟踪（只建档）· OBELICS #1352 四作/共同一作 *）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stas Bekman（`语言=俄语称谓问候+英文正文(判据=斯拉夫姓名族属 Stanislav «Stas» Bekman + Hugging Face)；未发信`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 四作/共同一作 *（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2993. Thomas Wang（待跟踪（只建档）· OBELICS #1352 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Wang（`语言=中文(判据=中文姓氏 Wang + 华人姓名族属；不因英文论文/美国 Hugging Face 机构判英文)；未发信`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 七作（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2994. Siddharth Karamcheti（待跟踪（只建档）· OBELICS #1352 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddharth Karamcheti（`语言=英文(判据=南亚姓名族属 + Stanford/Hugging Face 机构)；未发信`） |
+| 机构 | 论文时 Hugging Face / Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 八作（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2995. Douwe Kiela（待跟踪（只建档）· OBELICS #1352 十作/资深 †）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Douwe Kiela（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 Douwe Kiela + 荷兰/美国机构)；未发信`） |
+| 机构 | 论文时 Hugging Face / Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 十作/资深 †（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2996. Matthieu Cord（待跟踪（只建档）· OBELICS #1352 十一作/资深 †）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthieu Cord（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + Sorbonne Université 法国机构)；未发信`） |
+| 机构 | 论文时 Sorbonne Université〔PDF 首页〕；现况未核 |
+| 代表论文 | OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（**#1352** 十一作/资深 †（共 12 位）；NeurIPS 2023 pp.71683–71702，DOI 10.52202/075280-3138，arXiv:2306.16527v2） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
