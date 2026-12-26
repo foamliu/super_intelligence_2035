@@ -1,9 +1,9 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 11:08 · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活·无新令**：
-> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。watcher PID 1878311 存活（~27min，每 60s 轮询 `hf_iter_610000`），落盘后自动启动 `run_pipeline_610k.sh`。
+> 🚀 opencode session 2026-12-26 11:15 · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活·SSH .12 超时·无新令**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。watcher PID 1878311 存活（~34min，每 60s 轮询 `hf_iter_610000`），落盘后自动启动 `run_pipeline_610k.sh`。SSH .12 超时，无法确认 610k 是否已在 .12 上产出。
 > ② **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
-> ③ 无新 inbox 令（RUN_ID 372 已处理）；research 12-26 已阅（CADFlow Circuits&PCB / S4D LRA 图像 / KV Cache 长视频——均为输入参考，无紧急项）。GPU7 空闲，GPU4-6=posttrain SFT。git synced 52d4651aa5。**WAITING: 0**。
+> ③ 无新 inbox 令（RUN_ID 372 已处理）；research 12-26 已阅（CADFlow Circuits&PCB / S4D LRA 图像 / KV Cache 长视频——均为输入参考，无紧急项）。GPU7 空闲，GPU4-6=posttrain SFT/RL。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
