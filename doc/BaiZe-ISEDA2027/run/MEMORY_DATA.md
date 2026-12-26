@@ -2,7 +2,11 @@
 
 WAITING: 0
 
-> ✅ **第2836轮 · 12-26 07:5x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 进程，ps 命中仅自身 opencode 命令行含任务书文本，非 data）· relay v2 **693857** ppid=1 健康（单实例 · etime 9-12:58）/ data loop **3569874** ppid=1 健康（etime 4-22:27）/ pretrain loop **2403755** ppid=1 健康（etime 8-17:04）· pretrain 活（torchrun rank0=2003902 + rank1 ssh `.29` 1995247 双机 16 卡 · etime≈19-02:35 · ckpt **608000** ✅ `latest_checkpointed_iteration.txt`=608000 · consumed_train_samples=155648000 · next 610000 整万触发 L1/L2 评测）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令，`.last_run_id`=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 217G 5 shard 0 `.incomplete` · disk train 90%/user 81%/inference 40% · git HEAD==origin/main（eb8193db1f 0/0）· 他线在途 posttrain/vision/harness/research 非 data 不碰，心跳交 loop git_sync。设 WAITING:0。
+> ✅ **第2841轮 · 12-26 08:0x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（pgrep 命中仅 pretrain rank0 torchrun **2003902** / rank1 ssh `.29` **1995247** / launcher **2011677** 命令行含 pre-blend/tokenized 路径串 + sglang::detokenizer + 自身 opencode，均非 data 独立进程）· relay v2 **693857** ppid=1 健康（单实例 etime 9-13:17）/ data loop **3569874** ppid=1 健康（etime 4-22:46）/ pretrain loop **2403755** ppid=1 健康（etime 8-17:22）· pretrain 活（`scripts/train.sh s1` 双机 16 卡 · ckpt **608000** ✅ `latest_checkpointed_iteration.txt`=608000 · next 610000 整万触发 L1/L2 评测）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令，`.last_run_id`=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 在 `/nas_inference` 0 `.incomplete` · disk train 90%/user 81%/inference 40% · git HEAD==origin/main · 他线在途 posttrain/vision/harness/research 非 data 不碰，心跳交 loop git_sync。设 WAITING:0。
+
+> 📦 第2839/2840轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 608000 ✅ next 610000 整万触发 L1/L2 · step 7.84-8.14s 间 9.65-10.44s 尖峰属 save/eval I/O · 1-bit 0 .incomplete · disk 90/81/40）。
+
+> 📦 第2836/2837轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 608000 ✅ next 610000 整万触发 L1/L2 评测 · step 7.84-7.94s 间 9.65-10.82s 尖峰属 ckpt save 窗 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
 
 > 📦 第2830~2834轮例行巡检原文已并入上条（5 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=通知 posttrain/vision hf_iter_600000 无 data 令 · pretrain iter 609450→609582 · ckpt 608000 ✅ next 610000 整万触发 L1/L2 评测 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
 
@@ -135,7 +139,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
   已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                     当前动作:     第2836轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(torchrun rank0 2003902 + rank1 ssh .29 1995247 双机16卡 · etime≈19h · ckpt 608000 ✅ · next 610000 整万触发 L1/L2 评测) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit 217G 完好(0 .incomplete) · 心跳交 loop git_sync（白名单 add）
-                               下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
+                                      当前动作:     第2839轮：A/B/C 闭环 · inbox 无 data 新令（RUN 372=通知 posttrain/vision 只读非 data）· pretrain 活(torchrun rank0 2003902 + rank1 ssh .29 1995247 双机16卡 · etime≈19h · ckpt 608000 ✅ · iter 609677 · next 610000 整万触发 L1/L2 评测) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit 217G 完好(0 .incomplete) · 心跳交 loop git_sync（白名单 add）
+                                下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
                              阻塞:         无
 ```
