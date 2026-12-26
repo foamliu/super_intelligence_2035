@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-27 00:30 · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 训练中 step 22900/59000 (38.8%) · 2.2 samples/s · loss ~1.4-2.6 · checkpoint-22000 已存 · 偶发 OOM warning 非致命 · pipeline 自主运行 · ETA ~Dec 28 03:00**：
+> 🚀 opencode session 2026-12-26 23:56 · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 训练中 step 23550/59000 (39.9%) · 2.2 samples/s · loss ~1.4-2.6 · checkpoint-22000 已存 · next 24000 · 偶发 OOM warning 非致命 · pipeline 自主运行 · ETA ~Dec 28 03:00**：
 > **用户令 (12-26)**：将 baize2b MLLM 流水线的视觉编码器从 SigLIP 替换为 RiCEViT，评测集切换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，与 600k+SigLIP 对比。
 > **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。RiCEViT 更多 token → 训练速度 ~2.2 samples/s（vs SigLIP ~3.8）。
 > **Stage 1 ✅ 完成**：11994 steps, avg loss 3.8950, 5694s (~1.6h)。ckpt: `stage1.0_final/checkpoint-11994/projector.pt`。
-> **Stage 1.5 训练中** (PID 2438769, since 20:36): step 22300/59000 (37.8%), loss ~1.4-2.0, 2.2 samples/s, checkpoint-22000 已存(23:44), next checkpoint-24000。log 无 OOM/Error（之前偶发 OOM warning 已消失）。**ETA**：Stage 1.5 剩余 (59000-22300)/2.2 ≈ 4.6h → Dec 27 04:24 · Stage 2 ~142K/2.2 ≈ 17.9h → Dec 27 22:18 · eval ~3h + SigLIP eval ~1.5h → **Dec 28 03:00**。
-> **流水线** (PID 2336724, etime 5h): `resume_stage1.sh` → Stage 1 ✅ → Stage 1.5 (进行中) → Stage 2 → eval 6 benchmarks → 自动对比。
-> **SigLIP 对比 eval watcher** (PID 2356212, etime 4.5h): `watch_and_eval_siglip.sh 2336724` 等 RiCEViT pipeline 完成后跑 SigLIP 新基准评测 → `generate_comparison_report.py` 对比 HTML 报告。
+> **Stage 1.5 训练中** (PID 2438769, since 20:36, etime 3h20m): step 23550/59000 (39.9%), loss ~1.4-2.6, 2.2 samples/s, checkpoint-22000 已存, next checkpoint-24000。偶发 OOM warning（非致命，训练继续）。**ETA**：Stage 1.5 剩余 (59000-23550)/2.2 ≈ 4.5h → Dec 27 04:24 · Stage 2 ~142K/2.2 ≈ 17.9h → Dec 27 22:18 · eval ~3h + SigLIP eval ~1.5h → **Dec 28 03:00**。
+> **流水线** (PID 2336724, etime 5h10m): `resume_stage1.sh` → Stage 1 ✅ → Stage 1.5 (进行中) → Stage 2 → eval 6 benchmarks → 自动对比。
+> **SigLIP 对比 eval watcher** (PID 2356212, etime 4h47m): `watch_and_eval_siglip.sh 2336724` 等 RiCEViT pipeline 完成后跑 SigLIP 新基准评测 → `generate_comparison_report.py` 对比 HTML 报告。
 > **6 eval 数据集全部预缓存 ✅**：MMMU(val,arrow 348MB) · ChartQA(test,arrow) · MME(modelscope cache) · OCRBench(evalscope cache) · DocVQA(modelscope cache, val 7 splits) · WaveView(bench.jsonl)。
 > **代码**: `baize2b_mllm_600k_rice/code/` (model.py 支持 siglip+rice, train.py 支持 --start_step 恢复, eval_rice.py 6-benchmark 评测, eval_new_benchmarks.py SigLIP 评测, generate_comparison_report.py 对比报告)。报告将自动复制到 `reports/report_baize2b_mllm_600k_rice_vs_siglip_zh.html`。
 > **磁盘**: 15TB free。**GPU**: GPU7=RiCEViT 训练(29GB,100%) · GPU6=posttrain(30GB,100%) · GPU4-5=posttrain(100%) · GPU0-3=sglang(idle,45GB each)。**无新 inbox 令**（RUN_ID 372 已处理）。research 日报 12-26 vision 建议（CADFlow 多模态 eval / KV cache / S4D LRA）= 输入参考非新令。**WAITING: 0**。
