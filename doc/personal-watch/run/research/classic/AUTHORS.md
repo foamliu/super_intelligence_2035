@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 15:0x · r571 · 15:00 时窗）**：作者 **2693** 人（编号最大 **2693**，本轮 **+1**：`#1308 Glow` → 0 新（既有 **Diederik P. Kingma #99 / Prafulla Dhariwal #379** 增补 #1308 代表作）；`#1309 Progressive Distillation` → 0 新（既有 **Tim Salimans #604 / Jonathan Ho #2404** 增补 #1309 代表作）；`#1310 Quo Vadis（I3D）` → **João Carreira #2693**（1；论文时 DeepMind / University of Oxford〔PDF 首页〕；只建档；既有 **Andrew Zisserman #405** 增补 #1310 代表作）；X **252** 不变〔新作者未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
+
 > **当前计数（2026-12-26 14:0x · r570 · 14:00 时窗）**：作者 **2692** 人（编号最大 **2692**，本轮 **+24**：`#1305 Density estimation using Real NVP` → **Laurent Dinh #2669 / Jascha Sohl-Dickstein #2670**（2；论文时 MILA, University of Montreal / Google Brain〔PDF 首页〕；只建档；既有 **Samy Bengio #486** 增补 #1305 代表作）；`#1306 VALL-E` → **Chengyi Wang #2671 / Sanyuan Chen #2672 / Yu Wu #2673 / Ziqiang Zhang #2674 / Zhuo Chen #2675 / Yanqing Liu #2676 / Jinyu Li #2677 / Lei He #2678 / Sheng Zhao #2679**（9；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Long Zhou #163 / Shujie Liu #1892 / Huaming Wang #1478 / Furu Wei #139** 增补 #1306 代表作）；`#1307 Kosmos-1` → **Shaohan Huang #2680 / Yaru Hao #2681 / Saksham Singhal #2682 / Tengchao Lv #2683 / Lei Cui #2684 / Owais Khan Mohammed #2685 / Barun Patra #2686 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Zewen Chi #2689 / Johan Bjorck #2690 / Subhojit Som #2691 / Xia Song #2692**（13；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Li Dong #485 / Wenhui Wang #354 / Shuming Ma #140 / Vishrav Chaudhary #1979 / Furu Wei #139** 增补 #1307 代表作；⚠️ Qiang Liu #2687〔Microsoft〕与既有 **Qiang Liu #399**〔UT Austin〕同名不同人，未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 13:0x · r569 · 13:00 时窗）**：作者 **2668** 人（编号最大 **2668**，本轮 **+16**：`#1302 Learning to learn by gradient descent by gradient descent` → **Marcin Andrychowicz #2653 / Misha Denil #2654 / Sergio Gómez Colmenarejo #2655 / Matthew W. Hoffman #2656 / David Pfau #2657 / Brendan Shillingford #2658**（6；论文时 Google DeepMind / University of Oxford / Canadian Institute for Advanced Research〔PDF 首页〕；只建档；既有 **Tom Schaul #380 / Nando de Freitas #480** 增补 #1302 代表作）；`#1303 Imagen Video` → **Jay Whang #2659 / Ruiqi Gao #2660 / David J. Fleet #2661**（3；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Jonathan Ho #2404 / William Chan #2062 / Chitwan Saharia #366 / Alexey Gritsenko #343 / Diederik P. Kingma #99 / Ben Poole #426 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1303 代表作）；`#1304 An Image is Worth One Word（Textual Inversion）` → **Rinon Gal #2662 / Yuval Alaluf #2663 / Yuval Atzmon #2664 / Or Patashnik #2665 / Amit H. Bermano #2666 / Gal Chechik #2667 / Daniel Cohen-Or #2668**（7；论文时 Tel-Aviv University / NVIDIA〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 
@@ -1810,7 +1812,7 @@
 |:--|:--|
 | 姓名 | Diederik P. Kingma（英文写信） |
 | 机构 | OpenAlex authorships 记为 **OpenAI (United States) · University of Amsterdam**（论文时期机构；**现职本轮未核**，不写猜测） |
-| 代表论文 | Adam: A Method for Stochastic Optimization（arXiv `1412.6980`，**一作**，B 轨 **#100**） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 七作；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | Adam: A Method for Stochastic Optimization（arXiv `1412.6980`，**一作**，B 轨 **#100**） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 七作；2022 预印本，arXiv:2210.02303v1） | · **Glow: Generative Flow with Invertible 1x1 Convolutions**（**#1308** 共同一作（一作）；NeurIPS 2018，arXiv:1807.03039v2） |
 | 邮箱 | **未找到**（`https://www.diederikkingma.com/` 实测 `000`（DNS 不通）⇒ 无可用公开邮箱） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（`@diederikkingma` 页面 `og:title` = `diederik (@diederikkingma) on X`，但 **bio 为空、17 followers** ⇒ 无身份信息，按纪律**不登记**） |
@@ -5697,7 +5699,7 @@
 |:--|:--|
 | 姓名 | Prafulla Dhariwal（`语言=英文(判据=印度裔姓名族属 + 美国机构 OpenAI)`） |
 | 机构 | **OpenAI** · Diffusion Models Beat GANs 一作 |
-| 代表论文 | **Diffusion Models Beat GANs on Image Synthesis**（`2105.05233`，B 轨 #412，一作）· **Improved Denoising Diffusion Probabilistic Models**（`2102.09672`，B 轨 **#1228**，二作共同一作；ICML 2021，PMLR 139:8162–8171；论文时 OpenAI） |
+| 代表论文 | **Diffusion Models Beat GANs on Image Synthesis**（`2105.05233`，B 轨 #412，一作）· **Improved Denoising Diffusion Probabilistic Models**（`2102.09672`，B 轨 **#1228**，二作共同一作；ICML 2021，PMLR 139:8162–8171；论文时 OpenAI） | · **Glow: Generative Flow with Invertible 1x1 Convolutions**（**#1308** 共同一作（二作）；NeurIPS 2018，arXiv:1807.03039v2） |
 | 邮箱 | **未找到**（本人站点 <https://prafulladhariwal.com/> 无明文邮箱 ⇒ 🚫 不猜、不发信） |
 | 主页 | <https://prafulladhariwal.com/>（`HTTP 200` / 38,647 B；2026-11-26 复核） |
 | X 账号 | **@prafdhar**（本人站点 `twitter:creator` 字段 + 代理抓 `x.com/prafdhar` `200`，`og:title` = `Prafulla Dhariwal (@prafdhar) on X` ⇒ 双源） |
@@ -6035,7 +6037,7 @@
 |:--|:--|
 | 姓名 | Andrew Zisserman（英国姓名 + 英国机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford**（Professor of Computer Vision Engineering；Royal Society Research Professor；Visual Geometry Group 负责人；主页自述） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，二作）；**Spatial Transformer Networks**（**#1203** 三作；NIPS 2015，arXiv:1506.02025v3）；另著教科书《Multiple View Geometry in Computer Vision》 |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，二作）；**Spatial Transformer Networks**（**#1203** 三作；NIPS 2015，arXiv:1506.02025v3）；另著教科书《Multiple View Geometry in Computer Vision》 | · **Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset**（**#1310** 二作；CVPR 2017，DOI 10.1109/CVPR.2017.502，arXiv:1705.07750v3） |
 | 邮箱 | **`az@robots.ox.ac.uk`**（VGG 人员页 <https://www.robots.ox.ac.uk/~vgg/people.html> `HTTP 200`，`mailto:removethisifyouarehuman-az@robots.ox.ac.uk` 去反爬前缀 `removethisifyouarehuman-` 还原；**A 级**） |
 | 主页 | <https://www.robots.ox.ac.uk/~az/>（`200` / **1,314 B**；title = `Andrew Zisserman, University of Oxford`） |
 | X 账号 | **未找到 X**（本人主页与 VGG 人员页均无本人 handle 外链；不猜） |
@@ -8627,7 +8629,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -32272,7 +32274,7 @@
 |:--|:--|
 | 姓名 | Jonathan Ho（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 二作；ICLR 2022，arXiv:2202.00512v2） |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36023,3 +36025,17 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Kosmos-1 1.6B MLLM + 交错图文 + Raven IQ → serves **pretrain / vision / posttrain / data / harness / zhulong / SLM / designflow**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2302.14045v1、v2` 404 已核）⇒ 只建档。 |
+
+
+### 2693. João Carreira（待跟踪（只建档）· Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | João Carreira（`语言=英文(判据=葡萄牙/英文姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
+| 代表论文 | Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset（**#1310** 一作；CVPR 2017，DOI 10.1109/CVPR.2017.502，arXiv:1705.07750v3） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `joaoluis@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Kinetics-400 + I3D 2D→3D 膨胀 + 双流视频识别 → serves **vision / data / pretrain / posttrain / harness / zhulong / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/1705.07750v1、v3` 404 已核）⇒ 只建档。 |
