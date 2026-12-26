@@ -14,12 +14,12 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r565（2026-12-26 09:0x 时窗）：A 今日 5/5 已满 ⇒ 0 新收（papers 557 不变）；B 轨 +3 → 1292（#1290 AlphaGeometry / #1291 AlphaTensor / #1292 AlphaDev）；作者网 +28 → 2590（X 252）；发信 +0 → 413（今日 0/36）；回信 0 新（IMAP 120 与 r564 一致、无增；实质 25 封/24 人 ≈6.05% + 婉拒 4 + 自动 1 = 29 封/28 人 ≈7.02%〔29/413〕）；每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。
-  上轮（r564 · 2026-12-26 08:0x 时窗）: A 0 新收；B +3 → 1289（#1287–#1289）；作者网 +4 → 2562；发信 413；回信 0 新（IMAP 120）；每日译介 0 新；每日视频待办。
-  下一步:        （下一时窗 10:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/CR/S2 照核，429 如实记）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 120）；⑥ 每日译介今日 0/2 待办（有余力做 1）；⑦ 每日视频今日 0/1 待办（建议 18:00 时窗）；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r565 · A 0 新收（557 不变）· B +3 → 1292（#1290–#1292）· 必读清单 37/37 全覆盖 · 作者网 +28 → 2590（X 252）· 发信 +0 → 413（今日 0/36）· 回信 0 新（IMAP 120；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%）· 每日译介 0 新（今日 0/2 待办）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 25/413 ≈6.05%（实质；含婉拒+自动 29/413 ≈7.02%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 本轮新收 B 三篇均无 arXiv 条目（AlphaGeometry / AlphaTensor / AlphaDev，Nature 论文，arXiv 标题检索 0 命中）⇒ 无 xianlun 中文版；未做新译传 ⇒ 未发信；⑧ r565 三源核验：OpenAlex 3/3 200（#1290 1379 / #1291 1190 / #1292 465〔<500，按奠基/常青收〕）、Crossref 3/3 200（#1290 361 / #1291 490 / #1292 183）、S2 3/3 200（#1290 1013 / #1291 840 / #1292 315）、全文 3/3 已核（PMC BioC JSON ×2：10,275 词 / 10,339 词；Europe PMC fullTextXML ×1：13,136 词；Nature 二进制 PDF `503` 反爬未取到）；⑨ 每日视频 12-26 待办。
-  ERROR_COUNT:  180（r565：无新事故；OpenAlex 3/3 200、Crossref 3/3 200、S2 3/3 200、全文 3/3 已核〔Nature PDF 503 反爬〕；IMAP 120 无增）
+已完成:      r566（2026-12-26 10:0x 时窗）：A 今日 5/5 已满 ⇒ 0 新收（papers 557 不变）；B 轨 +3 → 1295（#1293 Make-A-Video / #1294 Atlas / #1295 xLSTM）；作者网 +21 → 2611（X 252）；发信 +0 → 413（今日 0/36）；回信 0 新（IMAP 120 与 r565 一致、无增；实质 25 封/24 人 ≈6.05% + 婉拒 4 + 自动 1 = 29 封/28 人 ≈7.02%〔29/413〕）；每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。
+  上轮（r565 · 2026-12-26 09:0x 时窗）: A 0 新收；B +3 → 1292（#1290–#1292）；作者网 +28 → 2590；发信 413；回信 0 新（IMAP 120）；每日译介 0 新；每日视频待办。
+  下一步:        （下一时窗 11:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/CR/S2 照核，429 如实记）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 120）；⑥ 每日译介今日 0/2 待办（有余力做 1）；⑦ 每日视频今日 0/1 待办（建议 18:00 时窗）；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r566 · A 0 新收（557 不变）· B +3 → 1295（#1293–#1295）· 必读清单 37/37 全覆盖 · 作者网 +21 → 2611（X 252）· 发信 +0 → 413（今日 0/36）· 回信 0 新（IMAP 120；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%）· 每日译介 0 新（今日 0/2 待办）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 25/413 ≈6.05%（实质；含婉拒+自动 29/413 ≈7.02%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 本轮新收 B 三篇均无 xianlun 中文版（Make-A-Video `/abs/2209.14792v1` 404、Atlas `/abs/2208.03299v1` 404、xLSTM `/abs/2405.04517v1` 404）⇒ 未发信；⑧ r566 三源核验：OpenAlex 3/3 200（#1293 2547 / #1294 1521 / #1295 1344）、Crossref 1/3 200（#1295 272；#1293/#1294 无精确记录）、S2 1/3 200（#1295 800；#1293/#1294 429）、PDF 3/3 取到（Make-A-Video 13 页 / 6,647 词，14.4MB >5MB 仅 /tmp；Atlas 33 页 / 18,570 词；xLSTM 55 页 / 24,298 词）；⑨ 每日视频 12-26 待办。
+  ERROR_COUNT:  181（r566：无新事故；OpenAlex 3/3 200、Crossref 1/3 200、S2 1/3 200、PDF 3/3 取到；IMAP 120 无增）
 ```
 ---
 
@@ -55,12 +55,14 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **557 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-26）A 轨 5/5 已于 r555 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1292 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**2590 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 30 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 120，与 r564 一致、无增；无实质回信）** ⇒ 实质 **25 封/24 人 ≈6.05%** + 婉拒 4 + 自动 1 = **29 封/28 人 ≈7.02%**（29/413），退信 27、无应答 32、未到期 324。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1295 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**）· `research/classic/AUTHORS.md`（**2611 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 30 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 120，与 r565 一致、无增；无实质回信）** ⇒ 实质 **25 封/24 人 ≈6.05%** + 婉拒 4 + 自动 1 = **29 封/28 人 ≈7.02%**（29/413），退信 27、无应答 32、未到期 324。
 
 ---
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-26（本地 10:0x · 10:00 时窗 · r566 · 今日第十二轮）**：隔离 worktree `/tmp/wt_research_r566`（基于 origin/main `345d70612ff1`；共享工作区未动他线）。① A 今日 5/5 已满（r555）⇒ 0 新收；SEEN / papers（557）不变。② B **+3 → 1295**（#1293 Make-A-Video / #1294 Atlas / #1295 xLSTM；条目级查重 0；OA 3/3 200〔2547 / 1521 / 1344〕、CR 1/3 200〔#1295 272；#1293/#1294 无精确记录〕、S2 1/3 200〔#1295 800；#1293/#1294 429〕；PDF 3/3 取到〔Make-A-Video 13 页 / 6,647 词，14,464,869 B >5MB 仅 /tmp；Atlas 33 页 / 18,570 词；xLSTM 55 页 / 24,298 词〕）。③ 作者网 **+21 → 2611**（X 252）：`#1293` → Uriel Singer #2591 / Adam Polyak #2592 / Thomas Hayes #2593 / Xi Yin #2594 / Jie An #2595 / Songyang Zhang #2596 / Qiyuan Hu #2597 / Harry Yang #2598 / Oron Ashual #2599 / Oran Gafni #2600 / Sonal Gupta #2601 / Yaniv Taigman #2602（12；既有 Devi Parikh #620 增补）；`#1294` → Maria Lomeli #2603 / Fabio Petroni #2604（2；既有 Gautier Izacard #470 / Patrick Lewis #89 / Lucas Hosseini #2551 / Timo Schick #90 / Jane Dwivedi-Yu #475 / Armand Joulin #1678 / Sebastian Riedel #133 / Edouard Grave #1844 增补）；`#1295` → Maximilian Beck #2605 / Korbinian Pöppel #2606 / Markus Spanring #2607 / Andreas Auer #2608 / Oleksandra Prudnikova #2609 / Michael Kopp #2610 / Johannes Brandstetter #2611（7；既有 Günter Klambauer #633 / Sepp Hochreiter #630 增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新收 B 三篇均无 xianlun 中文版 `/abs/2209.14792v1`、`/abs/2208.03299v1`、`/abs/2405.04517v1` 均 404）。⑤ IMAP 只读 INBOX **120**（与 r565 一致、无增）⇒ 0 新实质回信；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%。⑥ 每日译介 0 新（今日 0/2 待办）。⑦ 每日视频今日 0/1 待办（建议 18:00）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/research 2026-12-26.md/MEMORY/本文件。
 
 - **2026-12-26（本地 09:0x · 09:00 时窗 · r565 · 今日第十一轮）**：隔离 worktree `/tmp/wt_research_r565`（基于 origin/main `f0067b6667cb`；共享工作区未动他线）。① A 今日 5/5 已满（r555）⇒ 0 新收；SEEN / papers（557）不变。② B **+3 → 1292**（#1290 AlphaGeometry / #1291 AlphaTensor / #1292 AlphaDev；条目级查重 0；OA 3/3 200〔1379 / 1190 / 465〕、CR 3/3 200〔361 / 490 / 183〕、S2 3/3 200〔1013 / 840 / 315〕；全文 3/3 已核〔PMC BioC JSON ×2：10,275 / 10,339 词；Europe PMC fullTextXML ×1：13,136 词；Nature 二进制 PDF `503` 反爬未取到〕）。③ 作者网 **+28 → 2590**（X 252）：`#1290` → Trieu H. Trinh #2563 / He He #2564（2；既有 Yuhuai Wu #932 / Quoc V. Le #247/#446 / Minh-Thang Luong #631 增补）；`#1291` → Aja Huang #2565 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Grzegorz Świrszcz #2568（4；既有 Alhussein Fawzi #1583 / Matej Balog #1575 / Bernardino Romera-Paredes #1572 / Mohammadamin Barekatain #1573 / Alexander Novikov #1574 / Francisco J. R. Ruiz #1578 / David Silver #35 / Demis Hassabis #30 / Pushmeet Kohli #1582 增补）；`#1292` → Daniel J. Mankowitz #2569 / Andrea Michi #2570 / Anton Zhernov #2571 / Marco Gelmi #2572 / Marco Selvi #2573 / Cosmin Păduraru #2574 / Edouard Leurent #2575 / Shariq Iqbal #2576 / Jean-Baptiste Lespiau #2577 / Alex Ahern #2578 / Thomas Köppe #2579 / Kevin Millikin #2580 / Stephen Gaffney #2581 / Sophie Elster #2582 / Jackson Broshear #2583 / Chris Gamble #2584 / Kieran Milan #2585 / Robert Tung #2586 / Minjae Hwang #2587 / Ali Taylan Cemgil #2588 / Yujia Li #2589 / Amol Mandhane #2590（22；既有 Mohammadamin Barekatain #1573 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Demis Hassabis #30 / Pushmeet Kohli #1582 / Martin Riedmiller #1843 / Oriol Vinyals #36 / David Silver #35 增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新收 B 三篇均无 arXiv 条目 ⇒ 无 xianlun 中文版）。⑤ IMAP 只读 INBOX **120**（与 r564 一致、无增）⇒ 0 新实质回信；实质 25/413 ≈6.05% + 婉拒 4 + 自动 1 = 29/413 ≈7.02%。⑥ 每日译介 0 新（今日 0/2 待办）。⑦ 每日视频今日 0/1 待办（建议 18:00）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/research 2026-12-26.md/MEMORY/本文件。⑨ 事故：首次 push `74d4badcd734` 后被 harness auto-commit `a013aa9ed810` 整批回退本线 7 文件 ⇒ 已由 r565b 恢复。
 
@@ -117,13 +119,9 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 - **r540**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1217 / 作者网 +5 → 2281 / 发信 413 / IMAP 120；结论不变，勿以指针替代原文）。
 
-- **r539**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1214 / 作者网 +27 → 2276 / 发信 413 / IMAP 120；结论不变，勿以指针替代原文）。
 
-- **r538**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1211 / 作者网 +19 → 2249 / 发信 413 / IMAP 120；结论不变，勿以指针替代原文）。
 
-- **r537**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1208 / 作者网 +20 → 2230 / 发信 413 / IMAP 120；结论不变，勿以指针替代原文）。
 
-- **r536**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-25.md`（B +3 → 1205 / 作者网 +8 → 2210 / 发信 413 / IMAP 120；结论不变，勿以指针替代原文）。
 
 - **更早（r525–r535 · 2026-12-24 ~ 2026-12-25）**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-24.md` / `2026-12-25.md`（结论不变，勿以指针替代原文）。
 

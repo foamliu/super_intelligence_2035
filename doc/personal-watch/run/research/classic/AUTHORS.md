@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 10:0x · r566 · 10:00 时窗）**：作者 **2611** 人（编号最大 **2611**，本轮 **+21**：`#1293 Make-A-Video` → **Uriel Singer #2591 / Adam Polyak #2592 / Thomas Hayes #2593 / Xi Yin #2594 / Jie An #2595 / Songyang Zhang #2596 / Qiyuan Hu #2597 / Harry Yang #2598 / Oron Ashual #2599 / Oran Gafni #2600 / Sonal Gupta #2601 / Yaniv Taigman #2602**（12；论文时 Meta AI / University of Rochester〔PDF 首页〕；只建档；既有 **Devi Parikh #620** 增补 #1293 代表作）；`#1294 Atlas` → **Maria Lomeli #2603 / Fabio Petroni #2604**（2；论文时 Meta AI Research / ENS-PSL / Inria / UCL〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Patrick Lewis #89 / Lucas Hosseini #2551 / Timo Schick #90 / Jane Dwivedi-Yu #475 / Armand Joulin #1678 / Sebastian Riedel #133 / Edouard Grave #1844** 增补 #1294 代表作）；`#1295 xLSTM` → **Maximilian Beck #2605 / Korbinian Pöppel #2606 / Markus Spanring #2607 / Andreas Auer #2608 / Oleksandra Prudnikova #2609 / Michael Kopp #2610 / Johannes Brandstetter #2611**（7；论文时 JKU Linz / NXAI〔PDF 首页〕；只建档；既有 **Günter Klambauer #633 / Sepp Hochreiter #630** 增补 #1295 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 09:0x · r565 · 09:00 时窗）**：作者 **2590** 人（编号最大 **2590**，本轮 **+28**：`#1290 AlphaGeometry` → **Trieu H. Trinh #2563 / He He #2564**（2；论文时 Google (United States) / New York University〔OpenAlex + PMC BioC 全文〕；只建档；既有 **Yuhuai Wu #932 / Quoc V. Le #247/#446 / Minh-Thang Luong #631** 增补 #1290 代表作）；`#1291 AlphaTensor` → **Aja Huang #2565 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Grzegorz Świrszcz #2568**（4；论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；只建档；既有 **Alhussein Fawzi #1583 / Matej Balog #1575 / Bernardino Romera-Paredes #1572 / Mohammadamin Barekatain #1573 / Alexander Novikov #1574 / Francisco J. R. Ruiz #1578 / David Silver #35 / Demis Hassabis #30 / Pushmeet Kohli #1582** 增补 #1291 代表作）；`#1292 AlphaDev` → **Daniel J. Mankowitz #2569 / Andrea Michi #2570 / Anton Zhernov #2571 / Marco Gelmi #2572 / Marco Selvi #2573 / Cosmin Păduraru #2574 / Edouard Leurent #2575 / Shariq Iqbal #2576 / Jean-Baptiste Lespiau #2577 / Alex Ahern #2578 / Thomas Köppe #2579 / Kevin Millikin #2580 / Stephen Gaffney #2581 / Sophie Elster #2582 / Jackson Broshear #2583 / Chris Gamble #2584 / Kieran Milan #2585 / Robert Tung #2586 / Minjae Hwang #2587 / Ali Taylan Cemgil #2588 / Yujia Li #2589 / Amol Mandhane #2590**（22；论文时 Google DeepMind (United Kingdom) / Google (United States)〔OpenAlex〕；只建档；既有 **Mohammadamin Barekatain #1573 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Demis Hassabis #30 / Pushmeet Kohli #1582 / Martin Riedmiller #1843 / Oriol Vinyals #36 / David Silver #35** 增补 #1292 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 08:0x · r564 · 08:00 时窗）**：作者 **2562** 人（编号最大 **2562**，本轮 **+4**：`#1287 FiLM` → **Florian Strub #2559**（1；论文时 Univ. Lille / CNRS / Inria + MILA〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Harm de Vries #2437 / Vincent Dumoulin #1965 / Aaron C. Courville #420** 增补 #1287 代表作）；`#1288 CIDEr` → **Ramakrishna Vedantam #2560**（1；论文时 Virginia Tech〔PDF 首页〕；只建档；既有 **C. Lawrence Zitnick #1649 / Devi Parikh #620** 增补 #1288 代表作）；`#1289 METEOR` → **Satanjeev Banerjee #2561 / Alon Lavie #2562**（2；论文时 Carnegie Mellon University LTI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 07:2x · r563 · 07:00 时窗后补）**：作者 **2558** 人（编号最大 **2558**，本轮 **+7**：`#1284 Self-Attention with Relative Position Representations` → **Peter Shaw #2552**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Ashish Vaswani #3 / Jakob Uszkoreit #1872** 增补 #1284 代表作）；`#1285 TriviaQA` → **Mandar Joshi #2553 / Eunsol Choi #2554 / Daniel S. Weld #2555**（3；论文时 Allen Institute for AI / University of Washington〔PDF 首页〕；只建档；既有 **Luke Zettlemoyer #228** 增补 #1285 代表作）；`#1286 PEGASUS` → **Jingqing Zhang #2556 / Yao Zhao #2557 / Mohammad Saleh #2558**（3；论文时 Imperial College London / Google Research〔PDF 首页〕；只建档；既有 **Peter J. Liu #292** 增补 #1286 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1660,7 +1661,7 @@
 |:--|:--|
 | 姓名 | Patrick Lewis（按英文写） |
 | 机构 | Cohere（lead RAG, tool-use and agents）· 曾任 Meta AI / FAIR、UCL |
-| 代表论文 | RAG（arXiv `2005.11401`，B 轨 #82，一作） |
+| 代表论文 | RAG（arXiv `2005.11401`，B 轨 #82，一作） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 共同一作；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | **未找到**（主页 `patricklewis.io` 实测 `HTTP 200` / 26,895 B，邮箱为**模板占位** `hello.[first].[last] [at] gmail.com` ⇒ **不给具体地址、不猜、不发信**） |
 | 主页 | <https://patricklewis.io>（实测 `HTTP 200` / 26,895 B） |
 | X 账号 | **@PSH_Lewis**（双重核验：本人主页 `href="https://twitter.com/PSH_Lewis"` + X 页 bio `London-based AI/NLP Research Scientist. I lead RAG, Tool-use and Agents at Cohere...`） |
@@ -1673,7 +1674,7 @@
 |:--|:--|
 | 姓名 | Timo Schick（按英文写） |
 | 机构 | Meta AI（FAIR，Toolformer 发表时；个人页未写当前机构 ⇒ **不代填**） |
-| 代表论文 | Toolformer（arXiv `2302.04761`，B 轨 #83，一作） |
+| 代表论文 | Toolformer（arXiv `2302.04761`，B 轨 #83，一作） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 六作；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | **未找到**（个人主页 `timoschick.com` 实测 `HTTP 200` / 7,311 B，**无 `mailto:` / 无邮箱文本** ⇒ 不猜） |
 | 主页 | <https://timoschick.com>（实测 `HTTP 200` / 7,311 B） |
 | X 账号 | **@timo_schick**（双重核验：本人主页 `href="https://twitter.com/timo_schick"` + X 页存在且 bio 为 `NLP Researcher`；⚠️ bio 泛化，故同时记录主页链接作为身份证据） |
@@ -2529,7 +2530,7 @@
 |:--|:--|
 | 姓名 | Sebastian Riedel（德语姓名族属 ⇒ 母语德文；按规则**德文称谓问候 + 英文正文**，不全文德文） |
 | 机构 | **University College London**（计算机系教授，UCL NLP）· 兼 **Google DeepMind** |
-| 代表论文 | RETRO（arXiv `2112.04426`，末位 / 资深作者，B 轨 #136）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 四作；TMLR 08/2022，arXiv:2112.09118v4）· 更早的 relation extraction / 事实核验系列 |
+| 代表论文 | RETRO（arXiv `2112.04426`，末位 / 资深作者，B 轨 #136）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 四作；TMLR 08/2022，arXiv:2112.09118v4）· 更早的 relation extraction / 事实核验系列 · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 九作；arXiv:2208.03299v3，2022，Meta AI / UCL） |
 | 邮箱 | **sebastian.riedel@gmail.com**（来源：本人主页 `riedelcastro.github.io` → `riedelcastro.org`（`200` / 3,525 B）所挂 CV `sr_cv.pdf`（`HTTP 200` / 337,875 B），`pdftotext` 首页明文；**UCL 个人页 `ucl.ac.uk/~ucsasr/` 返回 `403` ⇒ 未采用**） |
 | 主页 | <http://www.riedelcastro.org/>（`200` / 3,525 B） |
 | X 账号 | **@riedelcastro**（`x.com/riedelcastro` `200` / 181,474 B，`og:title` = `Sebastian Riedel (@riedelcastro@sigmoid.social) (@riedelcastro) on X`，`og:description` = `Researcher in NLP/ML @deepmind, @ucl_nlp, …`；主页 `href` 亦指向 `twitter.com/riedelcastro` ⇒ 双源一致） |
@@ -6877,7 +6878,7 @@
 |:--|:--|
 | 姓名 | Gautier Izacard（法语姓名族属 ⇒ 法语称谓问候 + 英文正文，若有 A 级邮箱） |
 | 机构 | **Microsoft AI**（X bio `@MicrosoftAI`，2026 当前）；论文时 **Facebook AI Research Paris / ENS / Inria** |
-| 代表论文 | **Leveraging Passage Retrieval with Generative Models for Open Domain QA（FiD）**（2020，B 轨 **#503**，arXiv `2007.01282`，**一作**；EACL 2021）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 一作；TMLR 08/2022，arXiv:2112.09118v4） |
+| 代表论文 | **Leveraging Passage Retrieval with Generative Models for Open Domain QA（FiD）**（2020，B 轨 **#503**，arXiv `2007.01282`，**一作**；EACL 2021）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 一作；TMLR 08/2022，arXiv:2112.09118v4） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 共同一作；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | **未公开 A 级**（论文 PDF 仅有 2020 旧地址 `gizacard@fb.com`〔B 级、时效存疑〕；🚫 不臆造现机构邮箱） |
 | 主页 | **未定位**（`gizacard.github.io` `404`、`gizacard.com` 不可达；🚫 不臆造） |
 | X 账号 | **`@gizacard`**（`x.com/gizacard` `HTTP 200`；`og:title`=`Gautier Izacard (@gizacard) on X`，姓名逐字；`description`=`@MicrosoftAI` ⇒ 与其现机构一致，**双源核验**） |
@@ -6942,7 +6943,7 @@
 |:--|:--|
 | 姓名 | Jane Dwivedi-Yu（Dwivedi 南亚 + Yu 东亚，族属不单一 + 美国 Meta 机构 ⇒ 英文兜底） |
 | 机构 | **Meta AI Research**（论文时；未臆造当前头衔） |
-| 代表论文 | **Toolformer: Language Models Can Teach Themselves to Use Tools**（2023，B 轨 **#509**，arXiv `2302.04761`，**二作**；NeurIPS 2023） |
+| 代表论文 | **Toolformer: Language Models Can Teach Themselves to Use Tools**（2023，B 轨 **#509**，arXiv `2302.04761`，**二作**；NeurIPS 2023） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 七作；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（候选 `janedwivedi.github.io` / `jane-dwivedi-yu.github.io` / CMU 页均 `404`；🚫 不臆造） |
 | X 账号 | **未找到 X**（候选 `@janedwivedi` / `@JaneDwivediYu` / `@janedwivediyu` / `@jdwivediyu` 均 `404`；不猜） |
@@ -8829,7 +8830,7 @@
 |:--|:--|
 | 姓名 | Devi Parikh（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology（Associate Professor）× Yutori AI（Co-CEO）**（Grad-CAM `1610.02391` 共同作者，PDF 上标 Georgia Tech；X bio 自述现 Yutori） |
-| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；视觉问答 / 视觉归因方向 |
+| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；**Make-A-Video: Text-to-Video Generation without Text-Video Data**（`2209.14792`，B 轨 **#1293**，十一作；ICLR 2023，论文时 Meta AI）；视觉问答 / 视觉归因方向 |
 | 邮箱 | **deviparikh.dp@gmail.com**（A 级：本人主页 <https://deviparikh.com/> `mailto:` 明文，2026-12-06 实测） |
 | 主页 | <https://deviparikh.com/>（`200`） |
 | X 账号 | **@deviparikh**（三重：本人主页外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`，bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.`） |
@@ -8959,7 +8960,7 @@
 |:--|:--|
 | 姓名 | Sepp Hochreiter（`语言=德文问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)`） |
 | 机构 | **Johannes Kepler University Linz（教授 · LIT AI Lab / Institute of Bioinformatics）**（FID / TTUR `1706.08500` 末位资深作者；B 轨 #667；LSTM 共同提出者） |
-| 代表论文 | **GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium（FID/TTUR）**（`1706.08500`，B 轨 #667，末位资深，NeurIPS 2017） |
+| 代表论文 | **GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium（FID/TTUR）**（`1706.08500`，B 轨 #667，末位资深，NeurIPS 2017） · **xLSTM: Extended Long Short-Term Memory**（**#1295** 末位 / 资深作者；arXiv:2405.04517v2，NeurIPS 2024，DOI `10.52202/079017-3417`） |
 | 邮箱 | **hochreit@bioinf.jku.at**（A 级：论文 PDF 首页作者块明文 `{mhe,ramsauer,unterthiner,nessler,hochreit}@bioinf.jku.at`，2026-12-06 实测；一作 Martin Heusel `mhe@bioinf.jku.at` 亦 A 级） |
 | 主页 | 未可靠定位（JKU 学院页本轮 `404`，不猜） |
 | X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
@@ -8998,7 +8999,7 @@
 |:--|:--|
 | 姓名 | Günter Klambauer（`语言=德文问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)`） |
 | 机构 | **Johannes Kepler University Linz（SELU 一作；Institute for Machine Learning / LIT AI Lab）**；是否兼 Novartis 需核 |
-| 代表论文 | **Self-Normalizing Neural Networks（SELU）**（`1706.02515`，B 轨 #669，一作，NeurIPS 2017） |
+| 代表论文 | **Self-Normalizing Neural Networks（SELU）**（`1706.02515`，B 轨 #669，一作，NeurIPS 2017） · **xLSTM: Extended Long Short-Term Memory**（**#1295** 七作；arXiv:2405.04517v2，NeurIPS 2024，DOI `10.52202/079017-3417`） |
 | 邮箱 | 未找到（SELU PDF 无明文邮箱；JKU 团队页本轮 `404`，不猜） |
 | 主页 | 未可靠定位（JKU 学院页本轮 `404`，不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22661,7 +22662,7 @@
 |:--|:--|
 | 姓名 | Armand Joulin（`语言=法文(判据=姓名族属；未发信)`） |
 | 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 一作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 六作；TMLR 08/2022，arXiv:2112.09118v4） |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 六作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Unsupervised Learning of Visual Features by Contrasting Cluster Assignments (SwAV)**（**#1127** 末位；NeurIPS 2020 33:9912–9924，arXiv:2006.09882v5）· **Bag of Tricks for Efficient Text Classification**（**#1129** 一作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`）· Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 六作；TMLR 08/2022，arXiv:2112.09118v4） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 八作；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24851,7 +24852,7 @@
 |:--|:--|
 | 姓名 | Edouard Grave（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Facebook AI Research；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 七作；ACL 2020，arXiv:1911.02116v2） · Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 七作；TMLR 08/2022，arXiv:2112.09118v4） |
+| 代表论文 | Bag of Tricks for Efficient Text Classification（**#1129** 二作；EACL 2017 pp.427–431，DOI `10.18653/v1/E17-2068`，arXiv:1607.01759v1） · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 七作；ACL 2020，arXiv:1911.02116v2） · Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 七作；TMLR 08/2022，arXiv:2112.09118v4） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 末位；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `egrave@fb.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34178,7 +34179,7 @@
 |:--|:--|
 | 姓名 | Lucas Hosseini（`语言=英文(判据=Hosseini 波斯姓名族属、非中/日/韩；机构 Meta AI Research / Inria 法国 ⇒ 姓名族属无法唯一对应欧洲语言，按英文兜底；未发信)`） |
 | 机构 | 论文时 Meta AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 三作；TMLR 08/2022，arXiv:2112.09118v4） |
+| 代表论文 | Unsupervised Dense Information Retrieval with Contrastive Learning（Contriever；**#1283** 三作；TMLR 08/2022，arXiv:2112.09118v4） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 四作；arXiv:2208.03299v3，2022，Meta AI） |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2022 旧邮箱 `hoss@fb.com` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34691,3 +34692,276 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：AlphaDev 二十三作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
+
+### 2591. Uriel Singer（待跟踪（只建档）· Make-A-Video #1293 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Uriel Singer（`语言=英文(判据=希伯来姓名族属 + 美国 Meta AI 机构→英文兜底)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 一作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | 2022 通讯作者旧邮箱 `urielsinger@meta.com`（仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 一作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2592. Adam Polyak（待跟踪（只建档）· Make-A-Video #1293 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Polyak（`语言=英文(判据=希伯来姓名族属 + 美国 Meta AI 机构→英文兜底)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 二作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 二作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2593. Thomas Hayes（待跟踪（只建档）· Make-A-Video #1293 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Hayes（`语言=英文(判据=英文姓名族属 + 美国 Meta AI 机构)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 三作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 三作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2594. Xi Yin（待跟踪（只建档）· Make-A-Video #1293 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xi Yin（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构，按姓名族属优先)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 四作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 四作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2595. Jie An（待跟踪（只建档）· Make-A-Video #1293 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie An（`语言=中文(判据=拼音姓名族属 + University of Rochester / Meta AI 美国机构，按姓名族属优先)；未发信`） |
+| 机构 | 论文时 University of Rochester（实习期间于 Meta AI）〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 五作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 五作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2596. Songyang Zhang（待跟踪（只建档）· Make-A-Video #1293 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Songyang Zhang（`语言=中文(判据=拼音姓名族属 + University of Rochester / Meta AI 美国机构，按姓名族属优先)；未发信`） |
+| 机构 | 论文时 University of Rochester（实习期间于 Meta AI）〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 六作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 六作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2597. Qiyuan Hu（待跟踪（只建档）· Make-A-Video #1293 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiyuan Hu（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构，按姓名族属优先)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 七作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 七作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2598. Harry Yang（待跟踪（只建档）· Make-A-Video #1293 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harry Yang（`语言=中文(判据=Yang 中文姓氏族属 + 美国 Meta AI 机构，按姓名族属优先)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 八作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 八作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2599. Oron Ashual（待跟踪（只建档）· Make-A-Video #1293 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oron Ashual（`语言=英文(判据=希伯来姓名族属 + 美国 Meta AI 机构→英文兜底)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 九作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 九作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2600. Oran Gafni（待跟踪（只建档）· Make-A-Video #1293 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oran Gafni（`语言=英文(判据=希伯来姓名族属 + 美国 Meta AI 机构→英文兜底)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 十作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 十作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2601. Sonal Gupta（待跟踪（只建档）· Make-A-Video #1293 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sonal Gupta（`语言=英文(判据=南亚姓名族属 + 美国 Meta AI 机构→英文兜底)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 十二作；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 十二作 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2602. Yaniv Taigman（待跟踪（只建档）· Make-A-Video #1293 十三作 / 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaniv Taigman（`语言=英文(判据=希伯来姓名族属 + 美国 Meta AI 机构→英文兜底)；未发信`） |
+| 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 十三作 / 末位；ICLR 2023，arXiv:2209.14792v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Make-A-Video 十三作 / 末位 → serves **vision / data / pretrain / posttrain / zhulong / harness**；未发信：仅 2022 通讯作者旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2209.14792v1` 404）⇒ 不发信。 |
+
+### 2603. Maria Lomeli（待跟踪（只建档）· Atlas #1294 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maria Lomeli（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + 美国 Meta AI 机构)；未发信`） |
+| 机构 | 论文时 Meta AI Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Atlas: Few-shot Learning with Retrieval Augmented Language Models（**#1294** 三作；arXiv preprint 2022，arXiv:2208.03299v3） |
+| 邮箱 | 2022 旧邮箱 `marialomeli@fb.com`（仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Atlas 三作 → serves **data / harness / pretrain / posttrain / zhulong / SLM**；未发信：仅 2022 旧 `@fb.com` 邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.03299v1` 404）⇒ 不发信。 |
+
+### 2604. Fabio Petroni（待跟踪（只建档）· Atlas #1294 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fabio Petroni（`语言=意大利文称谓问候+英文正文(判据=意大利语姓名族属 + 美国 Meta AI 机构)；未发信`） |
+| 机构 | 论文时 Meta AI Research (United States)〔PDF 首页〕；现况未核 |
+| 代表论文 | Atlas: Few-shot Learning with Retrieval Augmented Language Models（**#1294** 五作；arXiv preprint 2022，arXiv:2208.03299v3） |
+| 邮箱 | 2022 旧邮箱 `fabiopetroni@fb.com`（仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Atlas 五作 → serves **data / harness / pretrain / posttrain / zhulong / SLM**；未发信：仅 2022 旧 `@fb.com` 邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2208.03299v1` 404）⇒ 不发信。 |
+
+### 2605. Maximilian Beck（待跟踪（只建档）· xLSTM #1295 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maximilian Beck（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 ELLIS Unit / LIT AI Lab / Institute for Machine Learning, JKU Linz；NXAI Lab / NXAI GmbH (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 一作（共同一作）；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 一作（共同一作） → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2606. Korbinian Pöppel（待跟踪（只建档）· xLSTM #1295 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Korbinian Pöppel（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 二作（共同一作）；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 二作（共同一作） → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2607. Markus Spanring（待跟踪（只建档）· xLSTM #1295 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Markus Spanring（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 三作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 三作 → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2608. Andreas Auer（待跟踪（只建档）· xLSTM #1295 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Auer（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 四作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 四作 → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2609. Oleksandra Prudnikova（待跟踪（只建档）· xLSTM #1295 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oleksandra Prudnikova（`语言=俄文称谓问候+英文正文(判据=斯拉夫/俄语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 五作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 五作 → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2610. Michael Kopp（待跟踪（只建档）· xLSTM #1295 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Kopp（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 六作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 六作 → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
+
+### 2611. Johannes Brandstetter（待跟踪（只建档）· xLSTM #1295 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Johannes Brandstetter（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
+| 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 八作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：xLSTM 八作 → serves **pretrain / SLM / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2405.04517v1` 404）⇒ 不发信。 |
