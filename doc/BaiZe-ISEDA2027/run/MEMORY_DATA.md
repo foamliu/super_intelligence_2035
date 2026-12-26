@@ -2,7 +2,9 @@
 
 WAITING: 0
 
-> ✅ **第2850轮 · 12-26 08:4x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O · relay v2 **693857** ppid=1 健康（9-13:51:31 单实例）/ data loop **3569874** ppid=1 健康（4-23:20:30）/ pretrain loop **2403755** ppid=1 健康（8-17:57:19）· pretrain 活（双机 16 卡 · ckpt **610000** ✅ `latest_checkpointed_iteration.txt`=610000 mtime 12-26 08:36 · next **612000** 非整万无评测）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令，`.last_run_id`=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 0 .incomplete 完好（227.5GB）· disk train 90%/user 81%/inference 40% · git main==origin/main（HEAD 7c7f7963fa 0/0）· 他线在途非 data 不碰。设 WAITING:0。
+> ✅ **第2851轮 · 12-26 08:4x · 例行巡检（无 data 新令）**：A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 sglang::detokenizer 非 data）· relay v2 **693857** ppid=1 健康（9-13:55:02 单实例）/ data loop **3569874** ppid=1 健康（4-23:24:01）/ pretrain loop **2403755** ppid=1 健康（8-18:00:50）· pretrain 活（双机 16 卡 · ckpt **610000** ✅ 已落盘 08:36 · L1/L2 600k 61.13%/22.33% · step ~7.9s · next **612000** 非整万无评测）· inbox 顶部 RUN 372=只读通知 posttrain/vision hf_iter_600000（无 data 令，`.last_run_id`=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 5 shard 0 .incomplete 完好（217G）· disk train 90%/user 81%/inference 40% · git main==origin/main（HEAD d4b7aa3068 0/0）· 他线在途非 data 不碰。设 WAITING:0。
+
+> 📦 第2850轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=只读通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 610000 ✅ next 612000 非整万无评测 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
 
 > 📦 第2842~2849轮例行巡检原文已并入上条（状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox RUN 372=通知 posttrain/vision hf_iter_600000 无 data 令 · ckpt 608000→610000 ✅ next 整万触发 L1/L2 · 1-bit 5 shard 0 .incomplete · disk 90/81/40）。
 
