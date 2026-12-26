@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 04:0x · r584 · 04:00 时窗）**：作者 **2982** 人（编号最大 **2982**，本轮 **+17**：`#1347 CogView` → 新 **Wenyi Hong #2966 / Chang Zhou #2967 / Da Yin #2968 / Xu Zou #2969 / Zhou Shao #2970 / Hongxia Yang #2971**（6；论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Zhuoyi Yang #2758 / Wendi Zheng #2760 / Junyang Lin #135 / Jie Tang #304・#414** 增补 #1347 代表作）；`#1348 Offline RL as One Big Sequence Modeling Problem` → 新 **Michael Janner #2972 / Qiyang Li #2973**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1348 代表作）；`#1349 AppAgent` → 新 **Chi Zhang #2974 / Zhao Yang #2975 / Jiaxuan Liu #2976 / Yanda Li #2977 / Yucheng Han #2978 / Xin Chen #2979 / Zebiao Huang #2980 / Bin Fu #2981 / Gang Yu #2982**（9；论文时 Tencent〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 03:0x · r583 · 03:00 时窗）**：作者 **2965** 人（编号最大 **2965**，本轮 **+12**：`#1344 FlowNet` → 新 **Philipp Fischer #2954 / Alexey Dosovitskiy #2955 / Eddy Ilg #2956 / Philip Häusser #2957 / Caner Hazırbaş #2958 / Vladimir Golkov #2959 / Patrick van der Smagt #2960 / Daniel Cremers #2961 / Thomas Brox #2962**（9；论文时 University of Freiburg / Technical University of Munich〔PDF 首页〕；只建档）；`#1345 CornerNet` → 新 **Hei Law #2963**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1345 代表作）；`#1346 Stacked Denoising Autoencoders` → 新 **Isabelle Lajoie #2964 / Pierre-Antoine Manzagol #2965**（2；论文时 Université de Montréal / University of Toronto〔PDF 首页〕；只建档；既有 **Pascal Vincent #1053 / Hugo Larochelle #1609 / Yoshua Bengio #110** 增补 #1346 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 02:0x · r582 · 02:00 时窗）**：作者 **2953** 人（编号最大 **2953**，本轮 **+14**：`#1341 Pix2Struct` → 新 **Iulia Turc #2940 / Hexiang Hu #2941 / Julian Eisenschlos #2942**（3；论文时 Google Research / succinctly.ai / University of Cambridge〔PDF 首页〕；只建档；既有 **Kenton Lee #1867 / Mandar Joshi #2553 / Urvashi Khandelwal #2277 / Peter Shaw #2552 / Kristina Toutanova #1868 / Fangyu Liu #549 / Ming-Wei Chang #86** 增补 #1341 代表作）；`#1342 Donut` → 新 **Geewook Kim #2943 / Teakgyu Hong #2944 / Moonbin Yim #2945 / Jeongyeon Nam #2946 / Jinyoung Park #2947 / Jinyeong Yim #2948 / Wonseok Hwang #2949 / Dongyoon Han #2950 / Seunghyun Park #2951**（9；论文时 NAVER CLOVA / Upstage / NAVER Search / NAVER AI Lab / Google / Tmax / LBox〔PDF 首页〕；只建档；既有 **Sangdoo Yun #601** 增补 #1342 代表作）；`#1343 CLIPort` → 新 **Lucas Manuelli #2952 / Dieter Fox #2953**（2；论文时 University of Washington / NVIDIA〔PDF 首页〕；只建档；既有 **Mohit Shridhar #1438** 增补 #1343 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
 > **当前计数（2026-12-27 01:0x · r581 · 01:00 时窗）**：作者 **2939** 人（编号最大 **2939**，本轮 **+8**：`#1338 Conceptual Captions` → 新 **Piyush Sharma #2932 / Nan Ding #2933 / Sebastian Goodman #2934 / Radu Soricut #2935**（4）；`#1339 WinoGrande` → 新 **Keisuke Sakaguchi #2936 / Ronan Le Bras #2937 / Chandra Bhagavatula #2938 / Yejin Choi #2939**（4）；`#1340 NASNet` → 0 新（既有 **Barret Zoph #445・#622 / Vijay Vasudevan #1167 / Jonathon Shlens #605 / Quoc V. Le #247・#446** 增补 #1340 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
@@ -990,7 +991,7 @@
 |:--|:--|
 | 姓名 | Sergey Levine |
 | 机构 | **UC Berkeley**（EECS 副教授）· **Physical Intelligence** 联合创始人 |
-| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 16 位，arXiv API 18 人全量核对）· RT 系列 / 机器人学习 |
+| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 16 位，arXiv API 18 人全量核对）· RT 系列 / 机器人学习 · **Offline Reinforcement Learning as One Big Sequence Modeling Problem（#1348 末位；NeurIPS 2021 spotlight，arXiv:2106.02039v4）** |
 | 邮箱 | **未找到**（个人页 `people.eecs.berkeley.edu/~svlevine/` 实测 `200` / 12,481 B，`Email:` 后是 `toggle_vis('email')` 的**招生说明**，无实际地址；页面不公开邮箱） |
 | 主页 | <https://people.eecs.berkeley.edu/~svlevine/>（实测 `200`） |
 | X 账号 | **@svlevine**（`200`；bio = `Associate Professor at UC Berkeley / Co-founder, Physical Intelligence`，与身份一致） |
@@ -2576,7 +2577,7 @@
 |:--|:--|
 | 姓名 | Junyang Lin（林俊旸；中文拼音姓名族属 ⇒ 若发信应用**中文**） |
 | 机构 | 原 **Alibaba Group / Qwen Team**（Qwen 技术报告作者之一，通义千问方向）· 现 X bio 自述 `building p7k @pragmatik_labs` |
-| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） |
+| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** |
 | 邮箱 | **未找到**（`junyanglin.github.io` `404`；`jasonlin.tech` 返回 GitHub Pages `Site not found` ⇒ **不猜地址，本轮不发信**） |
 | 主页 | 未找到（以 Qwen 技术报告与 X 为准） |
 | X 账号 | **@JustinLin610**（`x.com/JustinLin610` `200` / 157,251 B，`og:title` = `Junyang Lin (@JustinLin610) on X`，`og:description` = `building p7k @pragmatik_labs …`） |
@@ -4726,7 +4727,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -6167,7 +6168,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰，中文姓名 ⇒ `语言=中文`，判据=华人姓名族属 + 清华大学机构） |
 | 机构 | **清华大学** 计算机科学与技术系教授 · KEG（Knowledge Engineering Group） |
-| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** |
 | 邮箱 | **`jietang@tsinghua.edu.cn`**（本人主页 <https://keg.cs.tsinghua.edu.cn/jietang/> `HTTP 200` / 217,568 B 页内可见 `E-Mail:&nbsp; jietang at tsinghua . edu . cn` ⇒ 还原；**A 级**） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,568 B） |
 | X 账号 | **`@jietang`**（本人主页 `href` 外链 `twitter.com/jietang` + 代理抓 `x.com/jietang` `200` / 182,716 B，`og:title` = `jietang (@jietang) on X` ⇒ **双源**） |
@@ -7900,7 +7901,7 @@
 |:--|:--|
 | 姓名 | Ming Ding 丁铭（`语言=中文(判据=拼音姓名「Ming Ding」可还原中文名 + 华裔族属；机构 Zhipu/Tsinghua)`） |
 | 机构 | **Zhipu AI**（CogVLM 通讯作者；合著含 Tsinghua / Beihang） |
-| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 一作；NeurIPS 2021，arXiv:2105.13290v3）** |
 | 邮箱 | **A/B 级** `ming.ding@zhipuai.cn`（arXiv `2311.03079` PDF 首页脚注 `Correspondence to: Ming Ding <ming.ding@zhipuai.cn>, Jie Tang <jietang@tsinghua.edu.cn>`；2026-12-03 复核 PDF `200` / 13,620,269 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未定位可信公开主页 |
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
@@ -36892,7 +36893,7 @@
 |:--|:--|
 | 姓名 | Zhuoyi Yang（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 七作；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 七作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 二作；NeurIPS 2021，arXiv:2105.13290v3）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36918,7 +36919,7 @@
 |:--|:--|
 | 姓名 | Wendi Zheng（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 九作；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 九作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 四作；NeurIPS 2021，arXiv:2105.13290v3）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39588,3 +39589,224 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**Stacked Denoising Autoencoders**（去噪准则 + 逐层堆叠预训练）→ serves **pretrain / data / zhulong / SLM / posttrain / harness / vision**；未发信：PDF 有旧明文邮箱 + 无 arXiv/xianlun 中文版 ⇒ 只建档。 |
+
+### 2966. Wenyi Hong（待跟踪（只建档）· CogView #1347 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenyi Hong（`语言=中文(判据=拼音姓名族属 + 清华大学/阿里 DAMO/智源机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 三作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CogView**（4B 自回归文生图 + VQ tokenizer + PB-relax/Sandwich-LN 稳训练）→ serves **pretrain / data / vision / zhulong / posttrain / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2105.13290v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2967. Chang Zhou（待跟踪（只建档）· CogView #1347 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chang Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO/清华机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 五作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CogView**（4B 自回归文生图 + VQ tokenizer + PB-relax/Sandwich-LN 稳训练）→ serves **pretrain / data / vision / zhulong / posttrain / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2105.13290v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2968. Da Yin（待跟踪（只建档）· CogView #1347 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Da Yin（`语言=中文(判据=拼音姓名族属 + 清华机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 六作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CogView**（4B 自回归文生图 + VQ tokenizer + PB-relax/Sandwich-LN 稳训练）→ serves **pretrain / data / vision / zhulong / posttrain / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2105.13290v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2969. Xu Zou（待跟踪（只建档）· CogView #1347 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Zou（`语言=中文(判据=拼音姓名族属 + 清华机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 八作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CogView**（4B 自回归文生图 + VQ tokenizer + PB-relax/Sandwich-LN 稳训练）→ serves **pretrain / data / vision / zhulong / posttrain / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2105.13290v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2970. Zhou Shao（待跟踪（只建档）· CogView #1347 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhou Shao（`语言=中文(判据=拼音姓名族属 + 智源/商汤机构)；未发信`） |
+| 机构 | 论文时 BAAI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 九作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CogView**（4B 自回归文生图 + VQ tokenizer + PB-relax/Sandwich-LN 稳训练）→ serves **pretrain / data / vision / zhulong / posttrain / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2105.13290v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2971. Hongxia Yang（待跟踪（只建档）· CogView #1347 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongxia Yang（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 十作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CogView**（4B 自回归文生图 + VQ tokenizer + PB-relax/Sandwich-LN 稳训练）→ serves **pretrain / data / vision / zhulong / posttrain / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2105.13290v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2972. Michael Janner（待跟踪（只建档）· Offline RL as One Big Sequence Modeling Problem #1348 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Janner（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California at Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Offline Reinforcement Learning as One Big Sequence Modeling Problem（**#1348** 一作（共 3 位）；NeurIPS 2021 spotlight，arXiv:2106.02039v4） |
+| 邮箱 | PDF 首页明文 `janner@berkeley.edu`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Trajectory Transformer**（轨迹 token 化 + beam search 规划 + Q 引导）→ serves **posttrain / harness / zhulong / pretrain / data / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2106.02039v1`、`v4` 404 已核）⇒ 只建档。 |
+
+### 2973. Qiyang Li（待跟踪（只建档）· Offline RL as One Big Sequence Modeling Problem #1348 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiyang Li（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California at Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Offline Reinforcement Learning as One Big Sequence Modeling Problem（**#1348** 二作（共 3 位）；NeurIPS 2021 spotlight，arXiv:2106.02039v4） |
+| 邮箱 | PDF 首页明文 `qcli@berkeley.edu`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Trajectory Transformer**（轨迹 token 化 + beam search 规划 + Q 引导）→ serves **posttrain / harness / zhulong / pretrain / data / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2106.02039v1`、`v4` 404 已核）⇒ 只建档。 |
+
+### 2974. Chi Zhang（待跟踪（只建档）· AppAgent #1349 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chi Zhang（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 一作（共同一作，共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `johnczhang@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2975. Zhao Yang（待跟踪（只建档）· AppAgent #1349 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhao Yang（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 二作（共同一作，共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `jayzyang@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2976. Jiaxuan Liu（待跟踪（只建档）· AppAgent #1349 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaxuan Liu（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 三作（共同一作，共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `jiaxuanliu@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2977. Yanda Li（待跟踪（只建档）· AppAgent #1349 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanda Li（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 四作（共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2978. Yucheng Han（待跟踪（只建档）· AppAgent #1349 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yucheng Han（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 五作（共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `yuchenghan@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2979. Xin Chen（待跟踪（只建档）· AppAgent #1349 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Chen（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 六作（共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `shingxchen@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2980. Zebiao Huang（待跟踪（只建档）· AppAgent #1349 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zebiao Huang（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 七作（共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `zebiaohuang@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2981. Bin Fu（待跟踪（只建档）· AppAgent #1349 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bin Fu（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 八作（共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `brianfu@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 2982. Gang Yu（待跟踪（只建档）· AppAgent #1349 九作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gang Yu（`语言=中文(判据=拼音姓名族属 + 腾讯机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF 首页〕；现况未核 |
+| 代表论文 | AppAgent: Multimodal Agents as Smartphone Users（**#1349** 九作/末位（共 9 位）；CHI 2025 pp.1–20，DOI `10.1145/3706598.3713600`，arXiv:2312.13771v3） |
+| 邮箱 | PDF 首页明文 `skicyyu@tencent.com`（论文邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**AppAgent**（简化 GUI 动作空间 + 截图/XML 元素编号 + 探索/演示经验文档）→ serves **harness / zhulong / data / posttrain / vision / designflow / SLM**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2312.13771v1`、`v3` 404 已核）⇒ 只建档。 |
