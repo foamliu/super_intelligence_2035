@@ -1,0 +1,27 @@
+{
+  "model": "baize2b_grpo_g8_on_sft_gsm8k_math_400upd/global_step_400",
+  "base_model": "baize2b_sft_balanced_295k/final (on hf_iter_480000)",
+  "harness": "HF transformers direct (CPU-only, CUDA_VISIBLE_DEVICES=\"\", nice 19)",
+  "limit": 100,
+  "thinking": false,
+  "timestamp": "2026-12-26 21:36",
+  "l2_results": {
+    "gsm8k": 0.40,
+    "math": 0.21,
+    "humaneval": 0.27,
+    "mbpp": 0.17,
+    "bbh_boolean_expressions": 0.70,
+    "mmlu": 0.25
+  },
+  "l2_avg": 0.3333,
+  "best_so_far": "balanced_code 33.67%",
+  "verdict": "NOT new best (33.33% < 33.67%). NEGATIVE — GRPO on gsm8k_math does not improve L2 avg over balanced_code SFT.",
+  "result_paths": {
+    "gsm8k": "l2_eval_20261216/results/grpo_gsm8k_math_400upd_gsm8k/results.json",
+    "math": "l2_eval_20261216/results/grpo_gsm8k_math_400upd_math/results.json",
+    "humaneval": "l2_eval_20261216/results/grpo_gsm8k_math_400upd_humaneval/results.json",
+    "mbpp": "l2_eval_20261216/results/grpo_gsm8k_math_400upd_mbpp/results.json",
+    "bbh": "l2_eval_20261216/results/grpo_gsm8k_math_400upd_bbh/results.json",
+    "mmlu": "l2_eval_20261216/results/grpo_gsm8k_math_400upd_mmlu/results.json"
+  }
+}
