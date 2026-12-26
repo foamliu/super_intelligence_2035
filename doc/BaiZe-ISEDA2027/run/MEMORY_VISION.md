@@ -1,9 +1,9 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 15:09 · **心跳·610k HF ckpt 仍未落盘 NFS · SSH .12/.29 均超时(infra)·pretrain 确认 L2 610k COMPLETE·无新令**：
-> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main, 15:0x）确认 iter≈612860/700k·ckpt 612000 ✅·**hf_iter 610000 ✅ 已发布**·**L1 610k DONE Avg=60.12%**·**L2 610k COMPLETE Avg=13.67%**（gsm8k 4%/math 5%/humaneval 33%/mbpp 0%）·**610k HF 尚未拷贝到 NFS**。watcher PID 2109858 存活（~28min），`run_pipeline_610k.sh` 就绪（GPU7·CUDA_VISIBLE_DEVICES=7），落盘后自动启动三阶段训练+评测。**SSH .12 + .29 均超时**（port 22 timeout = infra·非能力），无法触发拷贝。pretrain loop 仍在 .12 运行，应能自行拷贝。
+> 🚀 opencode session 2026-12-26 15:57 · **心跳·610k HF ckpt 仍未落盘 NFS · SSH .12/.29 均超时(infra)·pretrain iter=613250·无新令**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main, 15:59）确认 iter=613250/700k·ckpt 612000 ✅·**hf_iter 610000 ✅ 已发布**·**L1 610k DONE Avg=60.13%**·**L2 610k COMPLETE Avg=13.67%**·下一 ckpt 614000（~17:25 后）。**610k HF 尚未拷贝到 NFS**。ping .12/.29 通（3.4ms）但 SSH port 22 超时 = infra·非能力。watcher PID 2109858 存活（~77min），`run_pipeline_610k.sh` 就绪（GPU7·CUDA_VISIBLE_DEVICES=7），落盘后自动启动三阶段训练+评测。pretrain loop 仍在 .12 运行，应能自行拷贝。
 > ② **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
-> ③ 无新 inbox 令（RUN_ID 372 已处理）；GPU7 空闲(0MiB)，GPU4-6=posttrain SFT(100%)，GPU0-3=sglang idle。load~181 · RAM 687GB avail · /nas_data 15TB free。research 日报 12-26 vision 建议 3 条（CADFlow 多模态 eval / KV cache / S4D LRA）= 输入参考非新令。**WAITING: 0**。
+> ③ 无新 inbox 令（RUN_ID 372 已处理）；GPU7 空闲(4MiB)，GPU4-6=posttrain SFT/RL(100%)，GPU0-3=sglang idle(0%)。load~181 · RAM 687GB avail · /nas_data 15TB free。research 日报 12-26 vision 建议 3 条（CADFlow 多模态 eval / KV cache / S4D LRA）= 输入参考非新令。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
