@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:34] **wake3146 · 心跳 · 四臂全健康 · GRPO-gsm8k_math step287/400(72%) reward=0.31 math=0.31 code=0 cheat=0/4000 · balanced_code L2 humaneval RUNNING(47min) · code-SFT 25.8% · 600k SFT 29.7% · relay 活(1969246) · vision 活 · 无新令**：① **GRPO-gsm8k_math_400upd** GPU4 PID 1776263 step287/400(72% ~43s/step) reward=0.31 math=0.31 code=0 cheat=0/4000 ckpt50+100+150+200+250 saved ETA~13:54。watcher活。② **grpo_balanced_code_400upd** DONE→L2 eval: gsm8k=39% DONE, math=22% DONE, humaneval RUNNING(PID 1942169 47min CPU mamba ref impl slow), 3/6 pending(mbpp/bbh/mmlu)。③ **code-enhanced-290k SFT** GPU5 PID 1441247 step2340/9062(25.8%) loss=0.47-0.79 ~14.8s/step ETA~Dec27 16:00。④ **600k SFT** GPU6 PID 1442451 step2750/9247(29.7%) loss=0.31-0.57 ~12.6s/step ETA~Dec27 11:00。⑤ relay PID 1969246(ppid=1, 20min)活, ops inbox 无新令(RUN_ID372=通知)。⑥ vision loop 活(PID 1848345)+watcher 活(PID 790764)。⑦ GPU: 0-3 root(idle), 4=GRPO 100%, 5=code-SFT 100%, 6=600k-SFT 100%, 7=idle。⑧ **L2总表**: best=grpo_g8_on_sft_200upd 33.67%, base=23.5%, 目标MiniCPM5-2B=58.5%。**下一步**: 等balanced_code L2 6/6完→算l2_avg; 等GRPO-gsm8k_math跑完→watcher自动L2; SFT两臂Dec27完→watcher自动L2; 持续找能突破33.67%的方法。
+> [12:42] **wake3147 · 心跳 · 四臂全健康 · GRPO-gsm8k_math step296/400(74%) reward=0.31 math=0.31 code=0 cheat=0/4000 · balanced_code L2 humaneval RUNNING(50min) · code-SFT 26.1% · 600k SFT 30.1% · relay 重启(12:38) · vision 活 · 无新令**：① **GRPO-gsm8k_math_400upd** GPU4 PID 1776263 step296/400(74% ~43.5s/step) reward≈0.31 math≈0.31 code=0 cheat=0/4000 ckpt50+100+150+200+250 saved ETA~13:55。② **grpo_balanced_code_400upd** DONE→L2 eval: gsm8k=39% DONE, math=22% DONE, humaneval RUNNING(PID 1942169 50min CPU mamba ref impl slow), 3/6 pending(mbpp/bbh/mmlu)。③ **code-enhanced-290k SFT** GPU5 PID 1441247 step2370/9062(26.1%) loss=0.30-0.79 ~14.8s/step ETA~Dec27 16:00。④ **600k SFT(balanced_295k_600k)** GPU6 PID 1442451 step2780/9247(30.1%) loss=0.31-1.02 ~12.6s/step ETA~Dec27 11:00。⑤ relay 死→重启(12:38 PID 1969246), ops inbox 无新令(RUN_ID372=通知)。⑥ vision loop 活(PID 1848345)+watcher 活(PID 790764)。⑦ GPU: 0-3 root(idle), 4=GRPO 76%, 5=code-SFT 100%, 6=600k-SFT 100%, 7=idle。⑧ **L2总表**: best=grpo_g8_on_sft_200upd 33.67%, base=23.5%, 目标MiniCPM5-2B=58.5%。**下一步**: 等balanced_code L2 6/6完→算l2_avg; 等GRPO-gsm8k_math跑完(~75min)→watcher自动L2; SFT两臂Dec27完→watcher自动L2; 持续找能突破33.67%的方法。
 
-> 📦 **wake3143~3145（2026-12-26 12:15~12:28 · 心跳 · 均已归档）**：GRPO step262→287; balanced_code L2 gsm8k=39% math=22% DONE humaneval RUNNING; code-SFT 24.5→25.8%; 600k-SFT 27.7→29.7%; relay 重启(12:14)→清重复(保留1969246); 无新令。
+> 📦 **wake3143~3146（2026-12-26 12:15~12:34 · 心跳 · 均已归档）**：GRPO step262→296; balanced_code L2 gsm8k=39% math=22% DONE humaneval RUNNING; code-SFT 24.5→26.1%; 600k-SFT 27.7→30.1%; relay 重启×2; 无新令。
 
 > 📦 **wake3140~3142（2026-12-26 11:41~12:03 · 心跳 · 均已归档）**：GRPO step216→262; balanced_code L2 gsm8k=39% math=22% DONE humaneval RUNNING; code-SFT 23.5→24.5%; 600k-SFT 27.0→27.7%; relay 活→死→重启; 无新令。
 
@@ -127,9 +127,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **GRPO-gsm8k_math** (PID 1776263): balanced_295k SFT base, GSM8K+MATH 14989题, G=8, 400 steps. step233/400(58%) ckpt50+100+150+200 saved ~43.4s/step ETA~14:00 code=0 cheat=0/3200. watcher(1777211) auto L2 | ✅ 训练中 |
-| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step2180/9062(24.1%) ~14.8s/step ETA~Dec27 16:15. watcher(1672257) auto L2 | ✅ 训练中 |
-| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step2560/9247(27.7%) ~12.6s/step ETA~Dec27 11:15. watcher(1672242) auto L2 | ✅ 训练中 |
+| 4 | **GRPO-gsm8k_math** (PID 1776263): balanced_295k SFT base, GSM8K+MATH 14989题, G=8, 400 steps. step296/400(74%) ckpt50+100+150+200+250 saved ~43.5s/step ETA~13:55 code=0 cheat=0/4000. | ✅ 训练中 |
+| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step2370/9062(26.1%) ~14.8s/step ETA~Dec27 16:00 | ✅ 训练中 |
+| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step2780/9247(30.1%) ~12.6s/step ETA~Dec27 11:00 | ✅ 训练中 |
 | 7 | vision MLLM 600k pipeline COMPLETE (09:15) | idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
