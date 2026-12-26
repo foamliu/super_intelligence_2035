@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 06:0x · r586 · 06:00 时窗）**：作者 **3000** 人（编号最大 **3000**，本轮 **+4**：`#1353 Two-Stream Convolutional Networks` → 0 新（既有 **Karen Simonyan #406 / Andrew Zisserman #405** 增补 #1353 代表作）；`#1354 PixelCNN++` → 新 **Andrej Karpathy #2997**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Diederik P. Kingma #99** 增补 #1354 代表作）；`#1355 Swin Transformer V2` → 新 **Yixuan Wei #2998 / Jia Ning #2999 / Baining Guo #3000**（3；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Ze Liu #161 / Han Hu #2093 / Yutong Lin #2917 / Zhuliang Yao #2919 / Zhenda Xie #2914 / Yue Cao #2916 / Zheng Zhang #2915 / Li Dong #485 / Furu Wei #139** 增补 #1355 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 05:0x · r585 · 05:00 时窗）**：作者 **2996** 人（编号最大 **2996**，本轮 **+14**：`#1350 Offline RL with Implicit Q-Learning` → 新 **Ilya Kostrikov #2983 / Ashvin Nair #2984**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1350 代表作）；`#1351 Align before Fuse（ALBEF）` → 新 **Junnan Li #2985 / Ramprasaath R. Selvaraju #2986 / Akhilesh Deepak Gotmare #2987 / Steven Hoi #2988**（4；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Shafiq Joty #457 / Caiming Xiong #312** 增补 #1351 代表作）；`#1352 OBELICS` → 新 **Hugo Laurençon #2989 / Lucile Saulnier #2990 / Léo Tronchon #2991 / Stas Bekman #2992 / Thomas Wang #2993 / Siddharth Karamcheti #2994 / Douwe Kiela #2995 / Matthieu Cord #2996**（8；论文时 Hugging Face / Sorbonne Université / Stanford University〔PDF 首页〕；只建档；既有 **Amanpreet Singh #340・#543 / Anton Lozhkov #200 / Alexander M. Rush #1936 / Victor Sanh #337** 增补 #1352 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 04:0x · r584 · 04:00 时窗）**：作者 **2982** 人（编号最大 **2982**，本轮 **+17**：`#1347 CogView` → 新 **Wenyi Hong #2966 / Chang Zhou #2967 / Da Yin #2968 / Xu Zou #2969 / Zhou Shao #2970 / Hongxia Yang #2971**（6；论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；只建档；既有 **Ming Ding #547 / Zhuoyi Yang #2758 / Wendi Zheng #2760 / Junyang Lin #135 / Jie Tang #304・#414** 增补 #1347 代表作）；`#1348 Offline RL as One Big Sequence Modeling Problem` → 新 **Michael Janner #2972 / Qiyang Li #2973**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1348 代表作）；`#1349 AppAgent` → 新 **Chi Zhang #2974 / Zhao Yang #2975 / Jiaxuan Liu #2976 / Yanda Li #2977 / Yucheng Han #2978 / Xin Chen #2979 / Zebiao Huang #2980 / Bin Fu #2981 / Gang Yu #2982**（9；论文时 Tencent〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 03:0x · r583 · 03:00 时窗）**：作者 **2965** 人（编号最大 **2965**，本轮 **+12**：`#1344 FlowNet` → 新 **Philipp Fischer #2954 / Alexey Dosovitskiy #2955 / Eddy Ilg #2956 / Philip Häusser #2957 / Caner Hazırbaş #2958 / Vladimir Golkov #2959 / Patrick van der Smagt #2960 / Daniel Cremers #2961 / Thomas Brox #2962**（9；论文时 University of Freiburg / Technical University of Munich〔PDF 首页〕；只建档）；`#1345 CornerNet` → 新 **Hei Law #2963**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1345 代表作）；`#1346 Stacked Denoising Autoencoders` → 新 **Isabelle Lajoie #2964 / Pierre-Antoine Manzagol #2965**（2；论文时 Université de Montréal / University of Toronto〔PDF 首页〕；只建档；既有 **Pascal Vincent #1053 / Hugo Larochelle #1609 / Yoshua Bengio #110** 增补 #1346 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1827,7 +1828,7 @@
 |:--|:--|
 | 姓名 | Diederik P. Kingma（英文写信） |
 | 机构 | OpenAlex authorships 记为 **OpenAI (United States) · University of Amsterdam**（论文时期机构；**现职本轮未核**，不写猜测） |
-| 代表论文 | Adam: A Method for Stochastic Optimization（arXiv `1412.6980`，**一作**，B 轨 **#100**） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 七作；2022 预印本，arXiv:2210.02303v1） | · **Glow: Generative Flow with Invertible 1x1 Convolutions**（**#1308** 共同一作（一作）；NeurIPS 2018，arXiv:1807.03039v2） |
+| 代表论文 | Adam: A Method for Stochastic Optimization（arXiv `1412.6980`，**一作**，B 轨 **#100**） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 七作；2022 预印本，arXiv:2210.02303v1） | · **Glow: Generative Flow with Invertible 1x1 Convolutions**（**#1308** 共同一作（一作）；NeurIPS 2018，arXiv:1807.03039v2） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 四作；ICLR 2017，arXiv:1701.05517v1） |
 | 邮箱 | **未找到**（`https://www.diederikkingma.com/` 实测 `000`（DNS 不通）⇒ 无可用公开邮箱） |
 | 主页 | **未找到现行个人主页** |
 | X 账号 | **未找到 X**（`@diederikkingma` 页面 `og:title` = `diederik (@diederikkingma) on X`，但 **bio 为空、17 followers** ⇒ 无身份信息，按纪律**不登记**） |
@@ -2631,7 +2632,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -2922,7 +2923,7 @@
 |:--|:--|
 | 姓名 | Ze Liu（刘泽；本人主页 `<title>` = `Ze Liu (刘泽)`） |
 | 机构 | **xAI**（本人 X bio 自述 `@xAI (Grok Video Gen, Grok Vision, Grok Voice Mode, Grok3)`；论文署名机构为 USTC / MSRA） |
-| 代表论文 | Swin Transformer（arXiv `2103.14030`，**一作**，B 轨 #171）· Swin Transformer V2（arXiv `2111.09883`） |
+| 代表论文 | Swin Transformer（arXiv `2103.14030`，**一作**，B 轨 #171）· Swin Transformer V2（arXiv `2111.09883`） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 共同一作；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2）** |
 | 邮箱 | **`liuzeeeee@gmail.com`**（本人主页 <https://zeliu98.github.io/> 的 `mailto:` 明文；2026-11-16 实测 `200` / 27,094 B） |
 | 主页 | <https://zeliu98.github.io/> |
 | X 账号 | **`@zeliu_`**（本人主页 `href` 指向 `x.com/zeliu_`；X 页 `200` / 189,651 B，`og:title` = `Ze Liu (@zeliu_) on X`，`og:description` = `@xAI (Grok Video Gen, Grok Vision, Grok Voice Mode, Grok3). ICCV 21 Marr Prize.` ⇒ 双源一致） |
@@ -6052,7 +6053,7 @@
 |:--|:--|
 | 姓名 | Andrew Zisserman（英国姓名 + 英国机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford**（Professor of Computer Vision Engineering；Royal Society Research Professor；Visual Geometry Group 负责人；主页自述） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，二作）；**Spatial Transformer Networks**（**#1203** 三作；NIPS 2015，arXiv:1506.02025v3）；另著教科书《Multiple View Geometry in Computer Vision》 | · **Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset**（**#1310** 二作；CVPR 2017，DOI 10.1109/CVPR.2017.502，arXiv:1705.07750v3） |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，二作）；**Spatial Transformer Networks**（**#1203** 三作；NIPS 2015，arXiv:1506.02025v3）；另著教科书《Multiple View Geometry in Computer Vision》 | · **Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset**（**#1310** 二作；CVPR 2017，DOI 10.1109/CVPR.2017.502，arXiv:1705.07750v3） · **Two-Stream Convolutional Networks for Action Recognition in Videos**（**#1353** 二作；NeurIPS 2014，arXiv:1406.2199v2） |
 | 邮箱 | **`az@robots.ox.ac.uk`**（VGG 人员页 <https://www.robots.ox.ac.uk/~vgg/people.html> `HTTP 200`，`mailto:removethisifyouarehuman-az@robots.ox.ac.uk` 去反爬前缀 `removethisifyouarehuman-` 还原；**A 级**） |
 | 主页 | <https://www.robots.ox.ac.uk/~az/>（`200` / **1,314 B**；title = `Andrew Zisserman, University of Oxford`） |
 | X 账号 | **未找到 X**（本人主页与 VGG 人员页均无本人 handle 外链；不猜） |
@@ -6065,7 +6066,7 @@
 |:--|:--|
 | 姓名 | Karen Simonyan（亚美尼亚裔姓名 + 英/美机构 ⇒ `语言=英文`） |
 | 机构 | **University of Oxford / Visual Geometry Group**（VGG 论文发表时，2014；据论文署名） |
-| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**Spatial Transformer Networks**（**#1203** 二作；NIPS 2015，arXiv:1506.02025v3）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） · **Population Based Training of Neural Networks（#1232，十作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | **Very Deep Convolutional Networks for Large-Scale Image Recognition**（VGG，`1409.1556`，B 轨 #438，一作）；**Spatial Transformer Networks**（**#1203** 二作；NIPS 2015，arXiv:1506.02025v3）；**DARTS: Differentiable Architecture Search**（arXiv:1806.09055，ICLR 2019，B 轨 **#1083**，二作） · **Population Based Training of Neural Networks（#1232，十作；arXiv:1711.09846v2；论文时 DeepMind）** · **Two-Stream Convolutional Networks for Action Recognition in Videos**（**#1353** 一作；NeurIPS 2014，arXiv:1406.2199v2） |
 | 邮箱 | **未找到**（未定位可核的当前个人主页 / 公开邮箱 ⇒ 按红线不猜地址） |
 | 主页 | **未找到**（未定位当前个人主页） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -7095,7 +7096,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -8644,7 +8645,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 一作；ICLR 2017，arXiv:1701.05517v1） |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -28111,7 +28112,7 @@
 |:--|:--|
 | 姓名 | Han Hu（`语言=中文(判据=拼音姓名族属 Han Hu + 中国/微软亚洲研究院机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） · **SimMIM: A Simple Framework for Masked Image Modeling（#1335 八作〔末位；PDF 首页星标〕；CVPR 2022 pp.9643–9653，arXiv:2111.09886v2）** |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） · **SimMIM: A Simple Framework for Masked Image Modeling（#1335 八作〔末位；PDF 首页星标〕；CVPR 2022 pp.9643–9653，arXiv:2111.09886v2）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 共同一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `hanhu@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28422,7 +28423,7 @@
 |:--|:--|
 | 姓名 | Xi Chen（`语言=中文(判据=拼音姓名族属 Xi Chen + 美国 UC Berkeley / OpenAI 机构；未发信)`） |
 | 机构 | UC Berkeley EECS / OpenAI（论文时） |
-| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 三作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI；与 InfoGAN 同名同机构〔OpenAI〕归并） · **Improved Techniques for Training GANs**（#1269 六作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
+| 代表论文 | InfoGAN: Interpretable Representation Learning by Information Maximizing Generative Adversarial Nets（**#1191** 一作；arXiv:1606.03657v1 / NIPS 2016）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 三作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI；与 InfoGAN 同名同机构〔OpenAI〕归并） · **Improved Techniques for Training GANs**（#1269 六作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 三作；ICLR 2017，arXiv:1701.05517v1；论文时 OpenAI，与既有 OpenAI 同名条目归并） |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38921,7 +38922,7 @@
 |:--|:--|
 | 姓名 | Zhenda Xie（`语言=中文(判据=拼音姓名族属 + 中国清华/美国 MSRA 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 1 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 1 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 五作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | `t-zhxie@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38934,7 +38935,7 @@
 |:--|:--|
 | 姓名 | Zheng Zhang（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 九作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | `zhez@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38947,7 +38948,7 @@
 |:--|:--|
 | 姓名 | Yue Cao（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 3 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 3 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 八作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | `yuecao@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38960,7 +38961,7 @@
 |:--|:--|
 | 姓名 | Yutong Lin（`语言=中文(判据=拼音姓名族属 + 中国西安交大机构)；未发信`） |
 | 机构 | 论文时 Xi'an Jiaotong University〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 4 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 4 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 三作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | `t-yutonglin@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38986,7 +38987,7 @@
 |:--|:--|
 | 姓名 | Zhuliang Yao（`语言=中文(判据=拼音姓名族属 + 中国清华机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 6 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 6 位共作（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 四作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
 | 邮箱 | `t-zhuyao@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39993,3 +39994,54 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**OBELICS**（141M 多模态网页/353M 图/115B token 过滤流水线 + IDEFICS 验证）→ serves **data / pretrain / vision / zhulong / harness / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2306.16527v1`、`v2` 404 已核）⇒ 只建档。 |
+### 2997. Andrej Karpathy（待跟踪（只建档）· PixelCNN++ #1354 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrej Karpathy（`语言=英文(判据=斯拉夫姓名族属 + 美国 OpenAI 机构；无中文/日文/韩文信号，按 §2 英文兜底)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications（**#1354** 二作（共 4 位）；ICLR 2017，arXiv:1701.05517v1） |
+| 邮箱 | PDF 首页明文 `karpathy@openai.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**PixelCNN++**（离散化 logistic 混合似然 + 整像素条件化 + 下采样/跳连 + dropout）→ serves **vision / pretrain / SLM / zhulong / data / harness**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1701.05517v1` 404 已核）⇒ 只建档。 |
+
+### 2998. Yixuan Wei（待跟踪（只建档）· Swin Transformer V2 #1355 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yixuan Wei（`语言=中文(判据=拼音姓名族属 + 中国清华/MSRA 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia（PDF 脚注：MSRA 长期实习生；OpenAlex 记 Tsinghua University）；现况未核 |
+| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 六作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） |
+| 邮箱 | PDF 首页明文 `t-yixuanwei@microsoft.com`（2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Swin Transformer V2**（res-post-norm + scaled cosine attention + Log-CPB + SimMIM + 3B/1,536²）→ serves **vision / pretrain / zhulong / data / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2111.09883v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2999. Jia Ning（待跟踪（只建档）· Swin Transformer V2 #1355 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jia Ning（`语言=中文(判据=拼音姓名族属 + 中国 HUST/MSRA 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia（PDF 脚注：MSRA 长期实习生；OpenAlex 记 Huazhong University of Science and Technology）；现况未核 |
+| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 七作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） |
+| 邮箱 | PDF 首页明文 `v-jianing@microsoft.com`（2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Swin Transformer V2**（res-post-norm + scaled cosine attention + Log-CPB + SimMIM + 3B/1,536²）→ serves **vision / pretrain / zhulong / data / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2111.09883v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 3000. Baining Guo（待跟踪（只建档）· Swin Transformer V2 #1355 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baining Guo（`语言=中文(判据=拼音姓名族属 + 中国/微软亚洲研究院机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 末作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） |
+| 邮箱 | PDF 首页明文 `bainguo@microsoft.com`（2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Swin Transformer V2**（res-post-norm + scaled cosine attention + Log-CPB + SimMIM + 3B/1,536²）→ serves **vision / pretrain / zhulong / data / harness / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2111.09883v1`、`v2` 404 已核）⇒ 只建档。 |
