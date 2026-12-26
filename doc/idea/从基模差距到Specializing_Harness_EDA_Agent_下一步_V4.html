@@ -29,19 +29,19 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <h1>从基模差距到领域特化 Harness</h1>
 <div class="sub">从 Cline 到 Qiming，从大模型到大小模型协作：重新思考 EDA Agent 的引擎与系统能力</div>
 <div class="meta">技术观察与实践分享 · 面向 AI 创新中心</div>
-<div class="thesis"><b>核心判断：</b>海外在文本之外用超额算力开辟了第二战场，模型研发的斜率可能因 RSI 继续变陡；我们不适合在同一条模型算力曲线上硬拼。在基模差距存在的前提下，能自主发力的是领域 Harness：同一国产基模下，领域化 Harness 能让任务通过率明显高于通用 Harness，缩小但不消除与海外 frontier + Harness 的差距（三条线的关系见图 2）。</div></header>
+<div class="thesis"><b>核心判断：</b>海外在文本之外用超额算力开辟了第二战场，模型研发的斜率可能因 RSI 继续变陡；我们不适合在同一条模型算力曲线上硬拼。在基模差距存在的前提下，能自主发力的是领域 Harness：同一国产基模下，领域化 Harness 能让任务通过率明显高于通用 Harness，从而缩小与海外 frontier + Harness 的差距（三条线的关系见图 2）。</div></header>
 <nav><a href="#gap">基模竞争分化</a><a href="#rsi">RSI 的启示</a><a href="#zhulong">烛龙实践</a><a href="#bench">三层评测</a><a href="#qiming">启明内核</a><a href="#slm">大小模型协作</a><a href="#vision">领域多模态</a><a href="#value">价值评价</a><a href="#direction">领域特化 Harness</a></nav>
 
 <section id="gap"><div class="no">01 / LANDSCAPE</div><h2>基模竞争正在分化：海外加速拓展，我们受算力约束</h2>
 <p class="lead">讨论 AI 技术路线，绕不开中美基础模型竞争条件的变化。差距的成因不是"文本能力退步"，而是海外用超额算力在文本之外开辟了第二战场，国内则被算力约束锁在文本战场。以下四个变化并非孤立，而是共同指向同一点——竞争条件已经分化。</p>
 <table id="gap-table"><thead><tr><th>变化</th><th>性质</th><th>关键证据与口径</th></tr></thead><tbody>
-<tr><td>算力受限</td><td>资源约束</td><td>"卡算力"后，DeepSeek 的算力可获取量约为 OpenAI / Anthropic 的 1/50（CT&S）；若按国家前五均值，美国约为中国的 10 倍。<sup>①</sup></td></tr>
-<tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称拦下约 2.4 万账号、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%。<sup>②</sup>这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
+<tr><td>算力受限</td><td>资源约束</td><td>"卡算力"后，DeepSeek 的算力可获取量约为 OpenAI / Anthropic 的 1/50（CT&S）；若按国家前五均值，美国约为中国的 10 倍。</td></tr>
+<tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称拦下约 2.4 万账号、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%。这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
 <tr><td>文本见顶、多模态开新战场</td><td>竞争维度扩展</td><td>纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）；海外把"多余算力"转向原生多模态预训练（GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式）。竞争重点转向长程自主与跨阶段工程执行。</td></tr>
 <tr><td>RSI 递归自我改进</td><td>研发范式变化</td><td>美国用这代 AI 加速研发下一代。Anthropic 2026-12-10 工作论文：其 AECI（Anthropic 版 Epoch 能力指数）两年 133 → 186，年化增长从约 15.3 点升到约 32.3 点；按其 RSI 模型，2028 年底前 AECI 超过 300 的情景占 69%。</td></tr>
 </tbody></table>
 <p>基模能力差距是真实存在的，而且可能在某些方向上继续扩大。但这不意味着领域智能系统的竞争已经失去悬念。模型能力只是智能系统的一部分，Harness、工具、领域知识、环境反馈和持续学习，同样能够形成长期积累。</p>
-<p class="small"><b>注释</b>　① 算力可获取量的估算，非单次训练的实际 FLOPs。<br>② 以上为 Anthropic 单方口径；被拦账号中含普通用户，不能等同于"蒸馏账号"。</p></section>
+<p class="small"><b>注释</b>　算力可获取量的估算，非单次训练的实际 FLOPs。<br>以上为 Anthropic 单方口径；被拦账号中含普通用户，不能等同于"蒸馏账号"。</p></section>
 
 <section id="rsi"><div class="no">02 / THE TURN</div><h2>RSI 的真正启示：判断比生成更稀缺</h2>
 <p class="lead">RSI 是模型公司的游戏，我们没法直接复制。OpenAI、Anthropic 可以用更强的模型和 Harness 加速下一代模型研发，因为软件研发没有芯片制造那样的物理周期约束。我们面对的另一种现实是：芯片从设计到制造有 tape-out 周期、制造约束和良率验证，拿不到同一种无限加速；但设计—仿真—分析这一迭代环节仍然可以压缩。</p>
@@ -53,7 +53,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <tr><td>哪些经验能改善后续研发？</td><td>哪些轨迹值得沉淀为 Skill？</td></tr>
 </tbody></table>
 <p>把"判断比生成更稀缺"搬到数据生产上也一样：探索型合成数据里最稀缺的不是生成，而是"人给出的判断"。</p>
-<div class="call teal"><b>我们的判断：</b>不在模型斜率上硬拼，把领域 Harness 做深。在基模差距不变的前提下，同一国产基模配领域 Harness，可以让任务通过率明显高于配通用 Harness，从而缩小——但不消除——与海外 frontier + Harness 的差距。图 2 用三条线定性呈现这一关系：①海外 frontier + Harness、②国产 + 通用 Harness、③国产 + 领域 Harness；②与③之间是领域 Harness 的贡献，③与①之间是基模差距的残余。</div>
+<div class="call teal"><b>我们的判断：</b>不在模型斜率上硬拼，把领域 Harness 做深。在基模差距不变的前提下，同一国产基模配领域 Harness，可以让任务通过率明显高于配通用 Harness，从而缩小与海外 frontier + Harness 的差距。图 2 用三条线定性呈现这一关系：①海外 frontier + Harness、②国产 + 通用 Harness、③国产 + 领域 Harness；②与③之间是领域 Harness 的贡献，③与①之间是基模差距的残余。</div>
 <div class="diagram"><svg viewBox="0 0 900 360" role="img" aria-label="三条线：基模差距与领域Harness的贡献">
 <g font-family="sans-serif">
 <line x1="90" y1="40" x2="90" y2="300" stroke="#9aaabd" stroke-width="1.5"/>
@@ -106,12 +106,12 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <rect x="200" y="208" width="500" height="72" rx="13" fill="#f3efff" stroke="#b7a3e7"/><text x="450" y="238" font-size="17" font-weight="bold" fill="#6547a8">L3 · EDA Agent 工作流编排能力</text><text x="450" y="261" font-size="12" fill="#67558e">真实 trace 构建 + 人工核验 · Full 3300 题 / Lite 500 题</text><text x="450" y="276" font-size="11" fill="#67558e">直接度量长程自主执行与多步编排</text>
 </g></svg><div class="caption">图 4｜三层评测体系：L1 筛通用 coding 基础，L2 筛 EDA 脚本能力，L3 筛真实工作流编排能力。</div></div>
 <h3>L1：开源 coding agent 评测集</h3>
-<p>包含 SWE-bench Verified、Terminal-Bench、SWE-bench MM、DeepSWE 等。L1 的立论依据是通用 coding 评测与电路设计评测之间的强正相关<sup>③</sup>；它只作第一层代理筛选信号，最终仍要由 L2、L3 验证。</p>
+<p>包含 SWE-bench Verified、Terminal-Bench、SWE-bench MM、DeepSWE 等。L1 的立论依据是通用 coding 评测与电路设计评测之间的强正相关；它只作第一层代理筛选信号，最终仍要由 L2、L3 验证。</p>
 <h3>L2：EDA 脚本评测集</h3>
 <p>共 449 题，跨越 PyAether、SKILL、TCL 三种脚本语言。L2 直接测 EDA 领域脚本生成与执行能力；烛龙论文的 158 个 PyAether 任务、MiniCPM5-2B 的 EDA-Eval-PyAether（约 40%），都落在这一层。</p>
 <h3>L3：EDA Agent 工作流编排能力</h3>
 <p>基于真实 trace 构建 + 人工核验，有 Full 3300 题和 Lite 500 题两个版本。L3 测的不是单步脚本，而是多步工作流编排——这正是长程自主执行能力的直接度量。</p>
-<p class="small"><b>注释</b>　③ Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。该论文同时指出：DeepSWE 同分（67–70）的模型，模拟设计通过率可从 31% 到 78%。</p></section>
+<p class="small"><b>注释</b>　Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。该论文同时指出：DeepSWE 同分（67–70）的模型，模拟设计通过率可从 31% 到 78%。</p></section>
 
 <section id="qiming"><div class="no">05 / NEXT-GENERATION ENGINE</div><h2>从 Cline 到 Qiming：重新思考 Agent 引擎</h2>
 <p class="lead">烛龙是平台，Cline 是第一代引擎。随着场景理解和工程实践不断深入，我们开始思考：下一代烛龙的 Harness 内核，是否可以更简单、更可控，也更适合与领域模型协作？</p>
@@ -129,10 +129,12 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <section id="slm"><div class="no">06 / MODEL COLLABORATION</div><h2>大 + 小 > 大：构建专业化的模型协作体系</h2>
 <p class="lead">Qiming 的下一步，不只是一个更轻的 Agent Loop。我们更感兴趣的是：能否让大模型负责通用推理和复杂规划，让小模型承担高频、专用、贴近反馈的子任务，形成"大模型 + 多个专用小模型"的协作系统？</p>
 <div class="diagram"><svg viewBox="0 0 900 310" role="img" aria-label="大模型与三类小模型协作"><defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"/></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect x="320" y="15" width="260" height="62" rx="12" fill="#eaf0ff" stroke="#8da8ed"/><text x="450" y="42" font-size="18" font-weight="bold" fill="#244eb6">LLM · 主模型</text><text x="450" y="62" font-size="12" fill="#52677e">复杂推理 · 规划 · 综合生成</text><path d="M450 77V105M150 105H750M150 105V132M450 105V132M750 105V132" fill="none" stroke="#71849a" marker-end="url(#b)"/><rect x="35" y="138" width="230" height="95" rx="12" fill="#e8f6f6" stroke="#7bb9bd"/><text x="150" y="170" font-size="17" font-weight="bold" fill="#087e8b">小模型 Subagent</text><text x="150" y="193" font-size="12" fill="#3c6970">高频子任务 · 工具操作</text><text x="150" y="213" font-size="12" fill="#3c6970">降低成本与延迟</text><rect x="335" y="138" width="230" height="95" rx="12" fill="#f3efff" stroke="#b7a3e7"/><text x="450" y="170" font-size="17" font-weight="bold" fill="#6547a8">领域 MLLM</text><text x="450" y="193" font-size="12" fill="#67558e">波形 · 版图 · 原理图 · SEM</text><text x="450" y="213" font-size="12" fill="#67558e">感知工程状态</text><rect x="635" y="138" width="230" height="95" rx="12" fill="#fff5e7" stroke="#d9ad69"/><text x="750" y="170" font-size="17" font-weight="bold" fill="#92550d">价值评估模块</text><text x="750" y="193" font-size="12" fill="#8b641f">可信度 · 优先级 · 探索价值</text><text x="750" y="213" font-size="12" fill="#8b641f">评价行动与反馈</text><path d="M150 233V260H450M450 233V260M750 233V260H450V280" fill="none" stroke="#71849a" marker-end="url(#b)"/><rect x="330" y="283" width="240" height="25" rx="8" fill="#edf2f8" stroke="#9aaabd"/><text x="450" y="301" font-size="12" font-weight="bold" fill="#34475d">Harness 统一编排与验证</text></g></svg><div class="caption">图 5｜三类小模型承担不同职责，由 Harness 组织协作。</div></div>
-<h3>方向一：小模型 Subagent——让高频任务更经济</h3><p>Agent 执行过程中会产生大量相对局部的子任务，例如工具参数整理、API 选择、结果格式化、局部脚本修改和常规检查。这些任务并不总需要调用最强的大模型。若经过领域后训练的小模型能够稳定承担其中一部分工作，就可能降低推理成本和响应延迟，让主模型把预算留给真正困难的决策。</p>
-<div class="call teal"><b>已有探索：</b>MiniCPM5-2B 在 EDA-Eval-PyAether（L2）上的初始得分约 40%，2B 模型在 CPU 8 线程上解码约 30 token/s——不用 GPU、成本低，适合承担高频子任务。</div>
-<h3>方向二：领域 MLLM——让 Agent 看懂工程结果</h3><p>EDA Agent 的下一道瓶颈，可能不只是"能不能把工具跑起来"，而是"能不能读懂工具产生的结果"。芯片设计中大量关键信息以图形或空间结构存在，例如波形图、版图、原理图和 SEM 图像。若 Agent 无法准确理解这些结果，就很难在仿真、诊断和下一步实验之间形成可靠闭环。</p>
-<h3>方向三：价值评估模块——让系统判断什么值得做</h3><p>当 Agent 能够执行越来越长的任务，系统需要的不只是生成下一个动作，还要判断当前信息是否可信、哪个方向更值得探索、哪些反馈应该改变原有判断，以及哪些经验值得保留。Ilya Sutskever 在 2025-11 与 Dwarkesh Patel 的对谈里把"价值函数（value function）"视为人类智能的关键部件："它应该是某种价值函数的东西"（00:13:26）；他还提到，脑损伤失去情绪加工的人"做任何决定都极其困难，连选哪双袜子都要几个小时"（00:10:40）。我们把它做成一个工程模块：回答"当前状态下什么对目标最重要、什么值得继续投入"。</p></section>
+<h3>方向一：小模型 Subagent——让高频任务准确又经济</h3><p>一个 EDA 软件配一个 Subagent，长期驻守，像“器灵”：熟悉该软件的 API、报错与状态语义，在范围内判断先试哪个参数、报错是真问题还是工具异常。API 知识库按软件隔离——Skipper 与 WaveView 虽都用 Tcl，但各是一个 Subagent。可行是因为 2B 训练便宜：每个软件各训一个，过拟合也没关系，它只需专精于这一个软件；后续还可以用该软件的新轨迹持续更新参数。</p>
+<p class="small"><b>注释</b>　MiniCPM5-2B 在 EDA-Eval-PyAether（L2）上初始得分约 40%，2B 模型 CPU 8 线程解码约 30 token/s。</p>
+<h3>方向二：领域 MLLM——补上"看懂结果"这一环</h3><p>芯片设计的关键信息常以图形或图像存在（波形、版图、原理图、SEM 图像），难点不是"看不看得见"，而是"看出来的东西能不能用于下一步判断"。纯文本基模在多模态任务中会直接忽略视觉输入，即便带视觉能力也不能依赖模型自觉，应由 Harness 在读回的结果是图、或信息缺失时触发；一种现实做法是把"眼"和"脑"分开：主模型推理，按需调用专精的多模态工具做测量、识别并返回结构化事实，判断留给主模型与领域知识。一体化的原生多模态基模是方向，但在当前可用的国产基模条件下，把感知做成可按需调用的专业工具更可控。</p>
+<p class="small"><b>注释</b>　DeepSeek 官方在 ApexBench 测评中记录了这一点：文本模型 DeepSeek-V4-Flash 会跳过其中的多模态元素；加入视觉模块后 ApexBench Pass@1 从 26.2 跳到 36.5。</p>
+<h3>方向三：价值评估模块——让系统判断什么值得做</h3><p>长程 Agent 每步都面临选择：先试哪个参数、哪条报错值得追、哪个结果可信、哪条轨迹值得沉淀，目前靠主模型"顺手"做。Ilya Sutskever 把"价值函数"视为人类智能的关键部件，并提到失去情绪加工的人连选袜子都要几小时。我们在想，借用情绪的两个维度——唤醒、效价——把这两个维度落实为可计算的量，能否给排序提供一个独立于主模型临场判断的信号。一个切入点是长期记忆检索：给每条 API 记忆带上唤醒值，召回时按"相关性 × 唤醒"排序，而非纯相关性；先验证唤醒排序是否比纯相关性召回更有用。</p>
+<p class="small"><b>注释</b>　Ilya Sutskever 与 Dwarkesh Patel 对谈（2025-11-26）：价值函数"告诉你任何决策的最终奖励应该是什么"；情绪中枢受损者"决定穿哪双袜子要花他几个小时"。<br>唤醒值随成功预测衰减、随意外升高；效价维度后加。</p></section>
 
 <section id="vision"><div class="no">07 / DOMAIN PERCEPTION</div><h2>领域多模态：缝合长程自主执行中的关键断点</h2>
 <p class="lead">我们希望 Agent 最终能够在较长时间尺度上自主推进工程任务，例如覆盖 24 小时到数天的设计—仿真—分析循环。但长程自主不是简单地让 Agent 多跑几轮；如果每轮都无法可靠理解仿真结果，错误就可能不断累积。</p>
