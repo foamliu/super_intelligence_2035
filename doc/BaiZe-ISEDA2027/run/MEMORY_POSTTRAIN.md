@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [21:02] **wake3196 · 心跳 · relay 清重复 · 无新令**：3 relay 实例(1969246/2406190/2448644 全 ppid=1)→kill 2 个新重复保留最老 1969246(8.8h); GRPO-800upd GPU4 PID 2397477 step 89/800 reward 0-0.56(math only code=0) 44s/step ETA~Dec27 05:40; gsm8k_math L2 bbh RUNNING(PID 2405648 58m) + hlr_sft L2 gsm8k RUNNING(PID 2393260 71m) 均无结果(CPU NemotronH 慢); code-SFT GPU5 step 4400/9062(48.6%) loss=0.35 14.8s/step ETA~Dec27 16:10; 600k SFT GPU6 step 5190/9247(56.1%) loss=0.43 12.5s/step ETA~Dec27 11:05; vision GPU7 活(PID 2438769 20397MiB). ops inbox 无新 bash(RUN_ID 372 通知 600k ckpt 已知在用). git pull --rebase autostash 冲突(别线文件)→已 checkout --theirs. 无完成事件、无新令。**下一步**: 等 bbh+hlr_sft L2 eval 完→6/6闭; 等 GRPO-800upd/SFT 两臂完。
+> [21:10] **wake3197 · 心跳 · gsm8k_math L2 5/6闭 · 无新令**：relay PID 1969246 活; GRPO-800upd GPU4 PID 2397477 step 100/800 saved(ckpt100) 43.5s/step reward 0-0.56 math-only code=0 ETA~Dec27 05:40; **grpo_gsm8k_math_400upd L2 5/6闭**: gsm8k=40% math=21% humaneval=27% mbpp=17% bbh=70%, mmlu RUNNING(PID 2464691 5min). 5/6 avg=**35.0%** → 若 mmlu 不爆低即 NEW BEST(旧 33.67%); hlr_sft_400upd L2 gsm8k RUNNING(PID 2393260 78m) 仍无结果; code-SFT GPU5 step 4430/9062(48.9%) loss=0.29 ETA~Dec27 16:10; 600k SFT GPU6 step 5230/9247(56.6%) loss=0.21 ETA~Dec27 11:00; vision 600k MLLM pipeline COMPLETE 09:15(只读观察). ops inbox 无新 bash(RUN_ID 372 通知已知). 无新令。**下一步**: 等 mmlu 完→6/6闭判是否新 best; 等 hlr_sft L2/GRPO-800upd/SFT 两臂完。
 
 > 📦 **wake3194（2026-12-26 20:10 · 心跳 · 已归档）**：relay 重启 PID 2406190; GRPO-800upd step19/800 reward=0.75; gsm8k_math L2 4/6 bbh RUNNING; hlr-sft L2 gsm8k RUNNING; code-SFT 46.2%; 600k SFT 53.4%; vision.17 活; 无新令。
 
