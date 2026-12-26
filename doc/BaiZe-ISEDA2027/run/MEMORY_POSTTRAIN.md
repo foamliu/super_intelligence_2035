@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:05] **wake3229 · 心跳 · 无新令 · 全线运行中**：hlr_sft L2 eval gsm8k=32% math=14% humaneval=33% mbpp=22% bbh=RUNNING(01:38起 PID 2727481 CPU mamba fallback 慢 ~1.5h) mmlu=PENDING; GRPO-800upd GPU4 PID 2397477 **step491/800** reward=0-0.625 math有信号 code=0持续 cheat=0/6400 ckpt400saved 43.3s/step ETA~Dec27 05:45; code-SFT GPU5 PID 1441247 **step5600/9062(61.8%)** 14.8s/step ETA~Dec27 17:15; 600k SFT GPU6 PID 1442451 **step6610/9247(71.5%)** 12.5s/step ETA~Dec27 11:15; ops relay 活 PID 1969246 RUN_ID 372(23:15起); vision.17 活(GPU7 33GB 98% util); git autostash冲突(别线文件UU)已清理恢复至HEAD+posttrain daily, 0 behind, 无新令(inbox=372=600k ckpt通知 已知)。**下一步**: 等 hlr_sft L2 bbh+mmlu 完→汇总 6/6; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式 SFT ckpt 重跑 RL。
+> [02:07] **wake3230 · 心跳 · 无新令 · 全线运行中**：hlr_sft L2 eval gsm8k=32% math=14% humaneval=33% mbpp=22% bbh=RUNNING(PID 2727481 CPU mamba fallback 慢 ~1.5h) mmlu=PENDING; GRPO-800upd GPU4 PID 2397477 **step500/800** saving ckpt500 reward=0.4375 math有信号 code=0持续 cheat=0/6400 43.3s/step ETA~Dec27 05:45; code-SFT GPU5 PID 1441247 **step5630/9062(62.1%)** 14.8s/step ETA~Dec27 16:00; 600k SFT GPU6 PID 1442451 **step6650/9247(71.9%)** 12.5s/step ETA~Dec27 11:00; ops relay 活 PID 1969246 RUN_ID 372; vision.17 活(GPU7 100% util); git 0 behind 无新令(inbox=372=600k ckpt通知 已知)。**下一步**: 等 hlr_sft L2 bbh+mmlu 完→汇总 6/6; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式 SFT ckpt 重跑 RL。
 
-> 📦 **wake3228（2026-12-27 02:00 · 心跳 · 已归档）**：hlr_sft bbh RUNNING; GRPO-800upd step479 code=0; code-SFT 61.5%; 600k SFT 71.0%; relay 活 RUN_ID 372; vision.17 活; 无新令。
+> 📦 **wake3229（2026-12-27 02:05 · 心跳 · 已归档）**：hlr_sft bbh RUNNING; GRPO-800upd step491 code=0; code-SFT 61.8%; 600k SFT 71.5%; relay 活 RUN_ID 372; vision.17 活; 无新令。
 
 > 📦 **wake3227（2026-12-27 01:50 · 心跳 · 已归档）**：hlr_sft bbh RUNNING; GRPO-800upd step472 code=0; code-SFT 61.0%; 600k SFT 70.5%; relay 活 RUN_ID 372; vision.17 活; 无新令。
 
