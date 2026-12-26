@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-way 消融实验报告（500 cases · deepseek-v4-flash · arm0-5 + arm6=Qiming 英文）</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+       max-width: 1400px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
+h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.85em; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: center; }
+th { background: #1a3a5c; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f7fa; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+.obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+.selfcheck { background: #e3f2fd; border: 2px solid #1976d2; padding: 12px 16px; margin: 12px 0; font-size: 0.95em; }
+</style></head><body>
+<h1>7-way 消融实验报告（500 cases · deepseek-v4-flash · arm0-5 + arm6=Qiming 英文）</h1>
+
+<div class="meta">
+生成时间：2026-12-27 07:37 ｜ 模型：deepseek-v4-flash ｜ Run Tag：1214_deepseekv4flash6x500（arm0-5） / 1222_deepseekv4flash6x500_arm6_en（arm6） ｜ 固定 ablation set N=500 ｜ 清单 sha256：a6b0fd7c8c2969a0...<br>
+arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；arm5 = Qiming 中文基线；<b>arm6 = Qiming 英文</b>。
+唯一自变量 = harness / policy / thinking；arm6 相对 arm5 的唯一自变量增量 = system prompt 语言（en 逐字等价翻译，commit 08a3ec3）。
+</div>
+
+<div class="selfcheck"><strong>Policy 配置动态校验（防再犯机制①）</strong>：arm0=<b>OK (no audit, no policy)</b>; arm1=<b>OK (no audit, no policy)</b>; arm2=<b>OK (ready=505 deny=1594)</b>; arm3=<b>OK (ready=498 deny=1587)</b>; arm4=<b>INVALID (36 audit on no-policy arm)</b>; arm5=<b>OK (no audit, no policy)</b>; arm6=<b>OK (no audit, no policy)</b>;</div>
+
+<h2>核心结论</h2>
+<div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
+<p><strong>1. Policy 引擎</strong>：有 policy 评分比无 policy 高 +1.6pp，token 用量省 -1.4%。</p>
+<p><strong>2. Thinking</strong>：medium 评分比 low 高 -2.6pp，token 增 16.6%。</p>
+<p><strong>3. cline-patched 基线（arm4）</strong>：评分比 zhulong 最强臂 arm3 高 +3.8pp，token 用量省 40.1%。</p>
+<p><strong>4. Qiming 基线（arm5，中文）</strong>：评分比 arm3 高 -22.6pp，token 用量省 -5.3%。</p>
+<p><strong>5. 语言（arm6 英文 vs arm5 中文）</strong>：英文评分比中文 +30.2pp（41.0%→71.2%），救回率 61.7%（182/295，中文 fail→英文 pass），退化 31，McNemar 配对 b=182/c=31 p=0.0 ⇒ 显著。</p>
+</div>
+
+<h2>主表：7 臂 Pass@1 + Token 成本（1214_deepseekv4flash6x500 + 1222_deepseekv4flash6x500_arm6_en，500 cases，去重后）</h2>
+<table>
+<thead><tr><th rowspan="2">臂</th><th rowspan="2">配置</th><th rowspan="2">n</th>
+<th colspan="2">Pass@1</th>
+<th rowspan="2">ERROR</th><th rowspan="2">ABSENT</th><th rowspan="2">空patch(infra)</th><th rowspan="2">Token 覆盖</th>
+<th colspan="5">Token 使用（去重后）</th>
+<th colspan="2">每 case token</th></tr>
+<tr><th>resolved</th><th>Pass@1</th>
+<th>Input tok</th><th>Output tok</th><th>Total tok</th><th>API calls</th><th>tok/解题</th>
+<th>Mean</th><th>Median</th></tr></thead>
+<tbody><tr><td>arm6</td><td>qiming/none/none（英文）</td><td>500</td><td>356/500</td><td><strong>71.2%</strong></td><td>0</td><td>0</td><td>22(0)</td><td>500/500</td><td>1.51B</td><td>35.6M</td><td>1.55B</td><td>39,220</td><td>4.4M</td><td>3.1M</td><td>1.9M</td></tr>
+<tr><td>arm4</td><td>cline-patched/none/medium</td><td>500</td><td>337/500</td><td><strong>67.4%</strong></td><td>0</td><td>0</td><td>9(0)</td><td>500/500</td><td>1.12B</td><td>29.5M</td><td>1.14B</td><td>34,878</td><td>3.4M</td><td>2.3M</td><td>953.9K</td></tr>
+<tr><td>arm2</td><td>zhulong/policy/low</td><td>500</td><td>328/500</td><td><strong>65.6%</strong></td><td>0</td><td>0</td><td>15(0)</td><td>497/500</td><td>2.13B</td><td>31.9M</td><td>2.16B</td><td>38,776</td><td>6.6M</td><td>4.3M</td><td>2.7M</td></tr>
+<tr><td>arm0</td><td>zhulong/none/low</td><td>500</td><td>323/500</td><td><strong>64.6%</strong></td><td>0</td><td>0</td><td>16(0)</td><td>499/500</td><td>1.53B</td><td>47.0M</td><td>1.57B</td><td>47,674</td><td>4.9M</td><td>3.1M</td><td>1.4M</td></tr>
+<tr><td>arm3</td><td>zhulong/policy/medium</td><td>500</td><td>318/500</td><td><strong>63.6%</strong></td><td>0</td><td>0</td><td>22(0)</td><td>495/500</td><td>1.89B</td><td>27.5M</td><td>1.91B</td><td>35,353</td><td>6.0M</td><td>3.8M</td><td>2.4M</td></tr>
+<tr><td>arm1</td><td>zhulong/none/medium</td><td>500</td><td>307/500</td><td><strong>61.4%</strong></td><td>0</td><td>0</td><td>37(0)</td><td>500/500</td><td>2.38B</td><td>64.3M</td><td>2.45B</td><td>68,970</td><td>8.0M</td><td>4.9M</td><td>1.8M</td></tr>
+<tr><td>arm5</td><td>qiming/none/none（中文）</td><td>500</td><td>205/500</td><td><strong>41.0%</strong></td><td>0</td><td>0</td><td>72(0)</td><td>500/500</td><td>1.97B</td><td>44.1M</td><td>2.01B</td><td>46,217</td><td>9.8M</td><td>4.0M</td><td>2.6M</td></tr>
+</tbody></table>
+<div class="meta">
+ERROR = eval 容器基础设施失败数（eval JSON infra_or_quota）；ABSENT = 缺失 prediction 文件数（n - 实际文件数）；空patch(infra) = prediction 存在但 patch 为空（其中 infra = total_tokens=0 的子集）。<br>
+tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/中位数（含 0-token case）。arm6 的 ERROR/ABSENT/空patch/token 与 arm0-5 同口径（eval_ablate_arm6_* 的 infra_or_quota 计入 ERROR 列）。
+</div>
+
+<h2>归档信息</h2>
+
+<div class="note">
+<p><strong>打包 trace</strong>：<code>/nas_inference/app.e0031982/harness_traces/archive/traces_1214_deepseekv4flash6x500.tar.gz</code> （329.6 MB，SHA256 <code>e88e31f6ed1b8328b9c8f8ce482ab86632d75739f454fcd02d7a3fe11172af42</code>）</p>
+<p><strong>覆盖范围</strong>：run_tag=<code>1214_deepseekv4flash6x500</code>（arm0-5），
+arm=6，case 总数=2981，
+trace 总大小=6.0 GB。</p>
+<table class="table" style="width:100%;font-size:12px;">
+<tr><th>arm</th><th>trace 目录</th><th>case 数</th><th>大小</th></tr>
+<tr><td>arm0</td><td><code>cline_data_ablate_0_1214_deepseekv4flash6x500</code></td><td>489</td><td>1.0 GB</td></tr>
+<tr><td>arm1</td><td><code>cline_data_ablate_1_1214_deepseekv4flash6x500</code></td><td>494</td><td>1.5 GB</td></tr>
+<tr><td>arm2</td><td><code>cline_data_ablate_2_1214_deepseekv4flash6x500</code></td><td>498</td><td>1.5 GB</td></tr>
+<tr><td>arm3</td><td><code>cline_data_ablate_3_1214_deepseekv4flash6x500</code></td><td>500</td><td>1.3 GB</td></tr>
+<tr><td>arm4</td><td><code>cline_data_ablate_4_1214_deepseekv4flash6x500</code></td><td>500</td><td>331.1 MB</td></tr>
+<tr><td>arm5</td><td><code>qiming_arm5_sessions_1214_deepseekv4flash6x500</code></td><td>500</td><td>321.3 MB</td></tr>
+
+</table>
+<p>arm6（qiming 英文）trace 单独隔离：<code>qiming_arm6_sessions_1222_deepseekv4flash6x500_arm6_en</code>（NFS，按 run_tag 隔离）。</p>
+</div>
+<div class="note"><p>本次 7×500 评测的 agent 交互轨迹 / session / audit log 一律落 NFS 持久盘（用户令 2026-12-11）：<br>
+• <strong>cline/zhulong session data</strong>：<code>/nas_inference/app.e0031982/harness_traces/cline_data_ablate_&lt;id&gt;_1214_deepseekv4flash6x500/</code><br>
+• <strong>qiming（arm5 中文）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_1214_deepseekv4flash6x500/</code><br>
+• <strong>qiming（arm6 英文）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm6_sessions_1222_deepseekv4flash6x500_arm6_en/</code><br>
+• <strong>policy audit</strong>：<code>/tmp/zhulong_policy_*/policy_audit.ndjson</code>（arm2/3）、<code>/tmp/cline_policy_*/policy_audit.ndjson</code>（arm4 应为空）<br>
+• <strong>git workdir</strong>（可 re-clone，非留档）：<code>/dev/shm/harness_verified_full_ablate_&lt;id&gt;_1214_deepseekv4flash6x500/workdirs/</code><br>
+如需评测轨迹或 audit log 进行深入分析，请联系 Paul Liu。</p></div>
+
+</body></html>

@@ -1,0 +1,94 @@
+{
+  "model": "doubao-seed-2.0-pro-cloud",
+  "denom": 89,
+  "run_tag": "1219_doubao_tb6x89",
+  "arm6_run_tag": "1222_doubao_tb6x89_arm6_en",
+  "n_arms": 7,
+  "generated": "2026-12-27 07:40",
+  "rows": [
+    {
+      "arm": 0,
+      "disp": "zhulong-none-low",
+      "harness": "zhulong",
+      "policy": "none",
+      "thinking": "low",
+      "lang": "",
+      "pass": 23,
+      "fail": 60,
+      "infra": 6
+    },
+    {
+      "arm": 1,
+      "disp": "zhulong-none-medium",
+      "harness": "zhulong",
+      "policy": "none",
+      "thinking": "medium",
+      "lang": "",
+      "pass": 29,
+      "fail": 56,
+      "infra": 4
+    },
+    {
+      "arm": 2,
+      "disp": "zhulong-policy-low",
+      "harness": "zhulong",
+      "policy": "policy",
+      "thinking": "low",
+      "lang": "",
+      "pass": 21,
+      "fail": 62,
+      "infra": 6
+    },
+    {
+      "arm": 3,
+      "disp": "zhulong-policy-medium",
+      "harness": "zhulong",
+      "policy": "policy",
+      "thinking": "medium",
+      "lang": "",
+      "pass": 20,
+      "fail": 59,
+      "infra": 10
+    },
+    {
+      "arm": 4,
+      "disp": "cline-patched-medium",
+      "harness": "cline-patched",
+      "policy": "none",
+      "thinking": "medium",
+      "lang": "",
+      "pass": 31,
+      "fail": 50,
+      "infra": 8
+    },
+    {
+      "arm": 5,
+      "disp": "qiming",
+      "harness": "qiming",
+      "policy": "none",
+      "thinking": "none",
+      "lang": "zh",
+      "pass": 21,
+      "fail": 46,
+      "infra": 22
+    },
+    {
+      "arm": 6,
+      "disp": "qiming-en",
+      "harness": "qiming",
+      "policy": "none",
+      "thinking": "none",
+      "lang": "en",
+      "pass": 20,
+      "fail": 39,
+      "infra": 30
+    }
+  ],
+  "arm6_vs_arm5": {
+    "b_rescue": 6,
+    "c_degrade": 3,
+    "rescue_rate_pct": 16.2,
+    "mcnemar_p": 0.5078,
+    "verdict": "不显著"
+  }
+}

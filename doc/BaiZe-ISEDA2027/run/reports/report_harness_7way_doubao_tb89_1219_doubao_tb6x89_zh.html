@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-way 消融实验报告（Terminal-Bench 2.1 · 89 题 · doubao-seed-2.0-pro-cloud · arm0-5 + arm6=Qiming 英文）</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+       max-width: 1400px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
+h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.85em; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: center; }
+th { background: #1a3a5c; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f7fa; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+.obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+</style></head><body>
+<h1>7-way 消融实验报告（Terminal-Bench 2.1 · 89 题 · doubao-seed-2.0-pro-cloud · arm0-5 + arm6=Qiming 英文）</h1>
+
+<div class="meta">
+生成时间：2026-12-27 07:40 ｜ 模型：doubao-seed-2.0-pro-cloud ｜ Run Tag：1219_doubao_tb6x89（arm0-5） / 1222_doubao_tb6x89_arm6_en（arm6） ｜ 评测集：Terminal-Bench 2.1 官方 89 题<br>
+arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；arm5 = Qiming 中文基线；<b>arm6 = Qiming 英文</b>。
+唯一自变量 = harness / policy / thinking；arm6 相对 arm5 的唯一自变量增量 = system prompt 语言（en 逐字等价翻译）。
+</div>
+
+<h2>核心结论</h2>
+<div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
+<p><strong>1. 语言（arm6 英文 vs arm5 中文）</strong>：英文评分比中文 +2.6pp（31.3%→33.9%），
+救回率 16.2%（6/37，中文 fail→英文 pass），退化 3，
+McNemar 配对 b=6/c=3 p=0.5078 ⇒ 不显著。</p>
+<p><strong>2. 口径</strong>：harbor 判分 reward==1.0；exception_info⇒infra 单列（不计入能力 Pass@1，铁律 2）；只认最新 job 目录（全量轮）跨轮去重。</p>
+</div>
+
+<h2>主表：7 臂 Pass@1（1219_doubao_tb6x89 + 1222_doubao_tb6x89_arm6_en，89 题）</h2>
+<table>
+<thead><tr><th>臂</th><th>配置</th><th>n</th><th>Pass@1</th><th>通过率(89)</th>
+<th>非infra分母</th><th>通过率(非infra)</th><th>infra 异常数</th><th>标注</th></tr></thead>
+<tbody><tr><td>arm4</td><td>cline-patched/none/medium</td><td>89</td><td>31/89</td><td><strong>34.8%</strong></td><td>81</td><td>38.3%</td><td>8</td><td></td></tr>
+<tr><td>arm1</td><td>zhulong/none/medium</td><td>89</td><td>29/89</td><td><strong>32.6%</strong></td><td>85</td><td>34.1%</td><td>4</td><td><span style="color:#b7791f;font-weight:700">suspect/RCA</span></td></tr>
+<tr><td>arm0</td><td>zhulong/none/low</td><td>89</td><td>23/89</td><td><strong>25.8%</strong></td><td>83</td><td>27.7%</td><td>6</td><td><span style="color:#b7791f;font-weight:700">suspect/RCA</span></td></tr>
+<tr><td>arm2</td><td>zhulong/policy/low</td><td>89</td><td>21/89</td><td><strong>23.6%</strong></td><td>83</td><td>25.3%</td><td>6</td><td></td></tr>
+<tr><td>arm5</td><td>qiming/none/none（中文）</td><td>89</td><td>21/89</td><td><strong>23.6%</strong></td><td>67</td><td>31.3%</td><td>22</td><td></td></tr>
+<tr><td>arm3</td><td>zhulong/policy/medium</td><td>89</td><td>20/89</td><td><strong>22.5%</strong></td><td>79</td><td>25.3%</td><td>10</td><td></td></tr>
+<tr><td>arm6</td><td>qiming/none/none（英文）</td><td>89</td><td>20/89</td><td><strong>22.5%</strong></td><td>59</td><td>33.9%</td><td>30</td><td></td></tr>
+</tbody></table>
+<div class="meta">
+Pass@1 分母 = 官方 89 题（含 infra）；非infra口径 = 89−infra 异常数。<br>
+⚠️ zhulong-none-low / zhulong-none-medium 标记 suspect（RCA 2026-12-15：该两臂无命令执行工具，
+agent 的 shell 调用被逐条拒绝，属 harness 配置缺陷，非能力差异）。
+</div>
+
+<div class="note"><p><strong>归档信息</strong>：TB 2.1 走 harbor 框架，交互轨迹 / result.json 落 NFS：<br>
+• arm0-5：<code>terminalbench/jobs_arm&lt;id&gt;_1219_doubao_tb6x89/</code><br>
+• arm6（qiming 英文）：<code>terminalbench/jobs_arm6_1222_doubao_tb6x89_arm6_en/</code><br>
+官方题集：<code>~/terminal-bench/</code>（89 dirs）。如需评测轨迹请联系 Paul Liu。</p></div>
+
+</body></html>
