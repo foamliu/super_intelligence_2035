@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 01:0x · r581 · 01:00 时窗）**：作者 **2939** 人（编号最大 **2939**，本轮 **+8**：`#1338 Conceptual Captions` → 新 **Piyush Sharma #2932 / Nan Ding #2933 / Sebastian Goodman #2934 / Radu Soricut #2935**（4）；`#1339 WinoGrande` → 新 **Keisuke Sakaguchi #2936 / Ronan Le Bras #2937 / Chandra Bhagavatula #2938 / Yejin Choi #2939**（4）；`#1340 NASNet` → 0 新（既有 **Barret Zoph #445・#622 / Vijay Vasudevan #1167 / Jonathon Shlens #605 / Quoc V. Le #247・#446** 增补 #1340 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变）
 > **当前计数（2026-12-27 00:0x · r580 · 00:00 时窗）**：作者 **2931** 人（编号最大 **2931**，本轮 **+18**：`#1335 SimMIM` → 新 **Zhenda Xie #2914 / Zheng Zhang #2915 / Yue Cao #2916 / Yutong Lin #2917 / Jianmin Bao #2918 / Zhuliang Yao #2919 / Qi Dai #2920**（7；论文时 Tsinghua / MSRA / Xi'an Jiaotong〔PDF 首页〕；只建档；既有 **Han Hu #2093** 增补 #1335 代表作；⚠️ Zhenda Xie #2914 与 #2862〔DeepSeek LLM〕同名且 OpenAlex ID 不同，未合并）；`#1336 Progressive Neural Networks` → 新 **Andrei A. Rusu #2921 / Neil C. Rabinowitz #2922 / Guillaume Desjardins #2923 / Hubert Soyer #2924 / Raia Hadsell #2925**（5；论文时 Google DeepMind London〔PDF 首页〕；只建档；既有 **James Kirkpatrick #675 / Koray Kavukcuoglu #31 / Razvan Pascanu #677** 增补 #1336 代表作）；`#1337 VideoMAE V2` → 新 **Bingkun Huang #2926 / Zhiyu Zhao #2927 / Zhan Tong #2928 / Yinan He #2929 / Yi Wang #2930 / Yali Wang #2931**（6；论文时 Nanjing University / Shanghai AI Lab / SIAT CAS〔PDF 首页〕；只建档；既有 **Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1337 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 23:0x · r579 · 23:00 时窗）**：作者 **2913** 人（编号最大 **2913**，本轮 **+15**：`#1332 Pay Attention to MLPs（gMLP）` → 新 **Zihang Dai #2899 / David R. So #2900**（2；论文时 Google Research, Brain Team〔PDF 首页〕；只建档；既有 **Hanxiao Liu #1684 / Quoc V. Le #247・#446** 增补 #1332 代表作）；`#1333 Efficient Training of Language Models to Fill in the Middle（FIM）` → 新 **Mohammad Bavarian #2901 / Heewoo Jun #2902 / Nikolas Tezak #2903 / Christine McLeavey #2904 / Jerry Tworek #2905 / Mark Chen #2906**（6；论文时 OpenAI〔PDF 首页〕；只建档；既有 **John Schulman #96・#389** 增补 #1333 代表作）；`#1334 MetaFormer Is Actually What You Need for Vision` → 新 **Weihao Yu #2907 / Mi Luo #2908 / Pan Zhou #2909 / Chenyang Si #2910 / Yichen Zhou #2911 / Xinchao Wang #2912 / Jiashi Feng #2913**（7；论文时 Sea AI Lab / National University of Singapore〔PDF 首页〕；只建档；既有 **Shuicheng Yan #1718** 增补 #1334 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 22:0x · r578 · 22:00 时窗）**：作者 **2898** 人（编号最大 **2898**，本轮 **+13**：`#1329 Fuzz4All` → 新 **Matteo Paltenghi #2886 / Jia Le Tian #2887 / Michael Pradel #2888**（3；University of Stuttgart / UIUC；只建档；既有 **Chunqiu Steven Xia #244 / Lingming Zhang #243** 增补 #1329 代表作）；`#1330 AnalogCoder` → 新 **Sungyoung Lee #2889 / Guojin Chen #2890 / Souradip Poddar #2891 / Mengkang Hu #2892**（4；UT Austin / CUHK / HKU；只建档；既有 **Yao Lai #533 / David Z. Pan #103 / Ping Luo #534** 增补 #1330 代表作）；`#1331 SnapKV` → 新 **Yuhong Li #2893 / Yingbing Huang #2894 / Bowen Yang #2895 / Bharat Venkitesh #2896 / Acyr Locatelli #2897 / Hanchen Ye #2898**（6；UIUC / Cohere；只建档；既有 **Tianle Cai #246 / Patrick Lewis #89 / Deming Chen #434** 增补 #1331 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -4041,7 +4042,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6569,7 +6570,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Thinking Machines**（co-founder & CTO；曾任 OpenAI VP of Research (Post-Training)、Google Brain Staff Research Scientist） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
 | 邮箱 | **A 级** `barretzoph@gmail.com`（本人主页 <https://barretzoph.github.io/> 实测 `HTTP 200` / 27,657 B，页内 `mailto:` 明文；页面最后更新 2023-02 ⇒ 时效已标注） |
 | 主页 | <https://barretzoph.github.io/>（`200` / 27,657 B） |
 | X 账号 | **`@barret_zoph`**（双源：① 本人主页外链 `twitter.com/barret_zoph`；② 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X`） |
@@ -6582,7 +6583,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -8652,7 +8653,7 @@
 |:--|:--|
 | 姓名 | Jonathon Shlens（英文姓名族属 ⇒ 英文写信） |
 | 机构 | **Google DeepMind**（本人主页自述 senior director of research and distinguished scientist，视觉/语言/物理接地） |
-| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 第 3 位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
 | 邮箱 | **shlens@google.com**（A 级：论文 PDF 首页明文 2015；本人主页现署 Google DeepMind、域名一致 ⇒ 本轮据此发信） |
 | 主页 | <https://shlens.github.io/>（经代理 `200`，页面自述 Google DeepMind） |
 | X 账号 | **未找到 X**（`x.com/shlens` 返回 `200` 但无 `og:title` / bio，无法确认同一人 ⇒ 不认定、不猜其它 handle） |
@@ -8873,7 +8874,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph |
 | 机构 | **Thinking Machines（Co-founder & CTO）× 前 OpenAI（VP of Research, Post-Training）× 前 Google Brain**（AutoAugment `1805.09501` 共同一作 `*`；B 轨 #659） |
-| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 |
+| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
 | 邮箱 | **barretzoph@gmail.com**（A 级：本人主页 <https://barretzoph.github.io/> `mailto:` 明文，2026-12-06 实测；主页注 Last update Feb 2023） |
 | 主页 | <https://barretzoph.github.io/>（`200`） |
 | X 账号 | **@barret_zoph**（双源：本人主页外链 `twitter.com/barret_zoph` + `x.com/barret_zoph` `200`，`og:title`=`Barret Zoph (@barret_zoph) on X`） |
@@ -15960,7 +15961,7 @@
 |:--|:--|
 | 姓名 | Vijay Vasudevan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，四作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）**
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，四作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 第 2 位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4）
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39143,3 +39144,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**VideoMAE V2** → serves **vision / pretrain / data / zhulong / SLM / harness**；未发信：PDF 首页无明文邮箱 + 无 xianlun 中文版（`/abs/2303.16727v1`、`v2` 404 已核） ⇒ 只建档。 |
+
+### 2932. Piyush Sharma（待跟踪（只建档）· Conceptual Captions #1338 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Piyush Sharma（`语言=英文(判据=印度裔姓名族属 + 美国 Google AI 机构)；未发信`） |
+| 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **一作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 邮箱 | PDF 首页明文 `piyushsharma@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Conceptual Captions**（3.3M 图文对自动清洗 + 超名化）→ serves **vision / data / harness / pretrain / zhulong / SLM**；未发信：无 arXiv（无 xianlun 中文版）+ 仅旧明文邮箱 ⇒ 只建档。 |
+
+### 2933. Nan Ding（待跟踪（只建档）· Conceptual Captions #1338 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nan Ding（`语言=中文(判据=拼音姓名族属 + 美国 Google AI 机构)；未发信`） |
+| 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **二作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 邮箱 | PDF 首页明文 `dingnan@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Conceptual Captions**（3.3M 图文对自动清洗 + 超名化）→ serves **vision / data / harness / pretrain / zhulong / SLM**；未发信：无 arXiv（无 xianlun 中文版）+ 仅旧明文邮箱 ⇒ 只建档。 |
+
+### 2934. Sebastian Goodman（待跟踪（只建档）· Conceptual Captions #1338 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sebastian Goodman（`语言=英文(判据=英语姓名族属 + 美国 Google AI 机构)；未发信`） |
+| 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **三作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 邮箱 | PDF 首页明文 `seabass@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Conceptual Captions**（3.3M 图文对自动清洗 + 超名化）→ serves **vision / data / harness / pretrain / zhulong / SLM**；未发信：无 arXiv（无 xianlun 中文版）+ 仅旧明文邮箱 ⇒ 只建档。 |
+
+### 2935. Radu Soricut（待跟踪（只建档）· Conceptual Captions #1338 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Radu Soricut（`语言=英文(判据=罗马尼亚姓名族属；非表内语言→英文兜底 + 美国 Google AI 机构)；未发信`） |
+| 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **末位**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 邮箱 | PDF 首页明文 `rsoricut@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Conceptual Captions**（3.3M 图文对自动清洗 + 超名化）→ serves **vision / data / harness / pretrain / zhulong / SLM**；未发信：无 arXiv（无 xianlun 中文版）+ 仅旧明文邮箱 ⇒ 只建档。 |
+
+### 2936. Keisuke Sakaguchi（待跟踪（只建档）· WinoGrande #1339 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keisuke Sakaguchi（`语言=日文(判据=日文姓名族属 + 美国 AI2/UW 机构)；未发信`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **一作**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2） |
+| 邮箱 | PDF 首页明文 `keisukes@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**WinoGrande**（AFLite 去偏 + 12,282 题基准）→ serves **harness / data / zhulong / posttrain / pretrain / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1907.10641v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2937. Ronan Le Bras（待跟踪（只建档）· WinoGrande #1339 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronan Le Bras（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 AI2 机构)；未发信`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence〔PDF 首页〕；现况未核 |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **二作**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2） |
+| 邮箱 | PDF 首页明文 `ronanlb@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**WinoGrande**（AFLite 去偏 + 12,282 题基准）→ serves **harness / data / zhulong / posttrain / pretrain / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1907.10641v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2938. Chandra Bhagavatula（待跟踪（只建档）· WinoGrande #1339 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chandra Bhagavatula（`语言=英文(判据=印度裔姓名族属 + 美国 AI2 机构)；未发信`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence〔PDF 首页〕；现况未核 |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **三作**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2） |
+| 邮箱 | PDF 首页明文 `chandrab@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**WinoGrande**（AFLite 去偏 + 12,282 题基准）→ serves **harness / data / zhulong / posttrain / pretrain / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1907.10641v1`、`v2` 404 已核）⇒ 只建档。 |
+
+### 2939. Yejin Choi（待跟踪（只建档）· WinoGrande #1339 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yejin Choi（`语言=韩文(判据=韩文姓名族属 + 美国 UW/AI2 机构)；未发信`） |
+| 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2） |
+| 邮箱 | PDF 首页明文 `yejinc@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**WinoGrande**（AFLite 去偏 + 12,282 题基准）+ 常识推理/基准去偏 → serves **harness / data / zhulong / posttrain / pretrain / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1907.10641v1`、`v2` 404 已核）⇒ 只建档。 |
