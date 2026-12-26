@@ -2,7 +2,7 @@
 
 WAITING: 0
 
-> ✅ **第3137轮 · 12-27 02:32 · 例行巡检（无 data 新令）**：状态与 3136 一致——A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 pretrain 双机 torchrun/pretrain_launcher 命令行含 pre-blend/tokenized 路径串，均非 data 进程）· relay v2 **693857** ppid=1 / data loop **3569874** ppid=1 / pretrain loop **2403755** ppid=1 均健康 · inbox 无 data 新令（top RUN 372=posttrain/vision 通知非 data · `.last_run_id`=366 自 Dec12 起无 data 令 · inbox mtime 12-25 13:46 未变）· 1-bit UD-IQ1_S **5 shard 0 .incomplete** 完好（110.6G+49.1G+48.9G+24.4G+5.8M）· pretrain 活（ckpt 618000 ✅ 已落盘 `latest_checkpointed_iteration.txt`=618000 · next 620000 整万评测 · 0 NaN）· disk train 90%/user 81%/inference 40% · git HEAD cbedf70e54 == origin/main（已对齐，含 pretrain 02:30 + posttrain wake3233 心跳）· 他线脏文件不碰 · 设 WAITING:0。
+> ✅ **第3138轮 · 12-27 02:37 · 例行巡检（无 data 新令）**：状态与 3137 一致——A/B/C 报告闭环 · data 0 后台 I/O（ps 命中仅 pretrain 双机 torchrun/pretrain_launcher 命令行含 pre-blend/tokenized 路径串，均非 data 进程）· relay v2 **693857** ppid=1 / data loop **3569874** ppid=1 / pretrain loop **2403755** ppid=1 均健康 · inbox 无 data 新令（top RUN 372=posttrain/vision 通知非 data · inbox mtime 12-25 13:46 未变）· 1-bit UD-IQ1_S **5 shard 0 .incomplete** 完好（110.6G+49.1G+48.9G+24.4G+5.8M）· pretrain 活（ckpt 618000 ✅ `latest_checkpointed_iteration.txt`=618000 · next 620000 整万评测）· disk train 90%/user 81%/inference 40% · git HEAD feca2d28f9 == origin/main（0/0）· 他线脏文件不碰 · 设 WAITING:0。
 
 > 📦 第3073~3129轮例行巡检已并入归档（57 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令（RUN 372=posttrain/vision 通知非 data · .last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 217G 5 shard 0 .incomplete · pretrain 活 ckpt 616000 ✅ next 618000 · next 整万评测 620000 · disk 90/81/40）。
 
