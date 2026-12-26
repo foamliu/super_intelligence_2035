@@ -1,18 +1,41 @@
    WAITING: 0
+ 
+> 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
+> inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
+> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 done) · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
+> **Stage 1 ✅**: 11994 steps, avg loss 3.19, ~1.6h · **Stage 1.5 ✅**: 59000 steps, avg loss 1.6730, ~4.84h · **Stage 2 ✅**: 142187 steps, avg loss 1.1189, ~10.4h。
+> 
+> **600k vs 580k vs 480k Stage 2 对比**（100 samples/bench, max-samples=100）：
+> | Benchmark | 480k S2 | 580k S2 | 600k S2 |
+> |:--|:--|:--|:--|
+> | MMStar | 34% | 39% | **41%** ↑ |
+> | TextVQA | 47% | 21% | 40% |
+> | MMBench | 33% | 20% | 21% |
+> | VQAv2 | 67% | 59% | **74%** ↑ |
+> | WaveView (120) | 4.17% | 7.5% | 6.67% |
+> | GQA | N/A | 0%(infra) | 0%(infra) |
+>
+> **600k vs 580k vs 480k Stage 1.5 对比**：
+> | Benchmark | 480k S1.5 | 580k S1.5 | 600k S1.5 |
+> |:--|:--|:--|:--|
+> | MMStar | 39% | 39% | 38% |
+> | TextVQA | 31% | 15% | 18% |
+> | MMBench | N/A | 17% | 12% |
+> | VQAv2 | N/A | 24% | 21% |
+> | WaveView (120) | 10% | 10% | 4.17% |
+>
+> **关键发现**：① 600k Stage 2 在 MMStar (41%) 和 VQAv2 (74%) 上为三 ckpt 最优。② 600k TextVQA (40%) 从 580k 低谷 (21%) 回升但仍低于 480k (47%)。③ **600k Stage 2 WaveView 正迁移**（S1.5=4.17% → S2=6.67%, +2.5pp），与 480k (10%→4.17%) 和 580k (10%→7.5%) 的 Stage 2 负迁移趋势相反。④ 600k Stage 1.5 WaveView (4.17%) 显著低于 480k/580k (均 10%)。⑤ MMBench 从 480k (33%) 退化至 600k (21%)，与 580k (20%) 一致。⑥ GQA=0%(infra) 全线，数据集加载失败，非能力结论。
+>
+> **交付物**：
+> - `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` ✅ 三方对比报告
+> - `reports/baize2b_mllm_600k_vs_580k_vs_480k_summary.json` ✅ 全部原始数字
+> - Stage 2 ckpt: `baize2b_mllm_600k/stage2.0_final/checkpoint-142187/`
+> - Stage 1.5 ckpt: `baize2b_mllm_600k/stage1.5_final/checkpoint-59000/`
+>
+> **GPU**：0-3=sglang(idle) · 4-6=posttrain SFT(100%) · 7=空闲(eval done)。**无新 inbox 令**。**WAITING: 0**。
 
-> 🚀 opencode session 2026-12-26 07:5x · **🔴 600k MLLM pipeline · Stage 2 训练完成 ✅ · 5-benchmark eval 运行中（GPU7 7.2GB/42%）**：
-> inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练全部完成，eval 进行中。
-> **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 alive) · CUDA_VISIBLE_DEVICES=7 · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
-> **Stage 1 ✅ 完成**: 11994 steps, avg loss 3.19, 5892s (~1.6h), 4.1 smp/s。ckpt `stage1.0_final/checkpoint-11994`。
-> **Stage 1.5 ✅ 完成**: 59000 steps, avg loss 1.6730, 17430s (~4.84h), 3.4 smp/s。ckpt `stage1.5_final/checkpoint-59000`。
-> **Stage 2 ✅ 完成**: 142187 steps, avg loss 1.1189, 37347s (~10.4h), 3.8 smp/s。ckpt `stage2.0_final/checkpoint-142187`。
-> **Stage 2 5-benchmark eval 🔄 运行中**: PID 1722366, GPU7=7.2GB/42%, benchmarks=mmstar/textvqa/gqa/mmbench/vqav2, max_samples=100。ETA ~30-60min。
-> Pipeline 将自动完成: Stage2 eval → Stage2 WaveView → Stage1.5 eval → Stage1.5 WaveView → 三方对比报告生成。
-> **交付物**: `reports/report_baize2b_mllm_600k_vs_580k_vs_480k_zh.html` + `baize2b_mllm_600k_vs_580k_vs_480k_summary.json`。
-> GPU: 0-3=sglang(idle) · 4-6=posttrain SFT(100%) · 7=600k MLLM eval(7.2GB,42%)。vision loop PID 1848345 存活。无新 inbox 令。**WAITING: 0**。
-
-> 📦 12-25 08:05–12-26 06:00 的逐次心跳已归档（内容同上，无变化）。
-> **全部活跃令仍 ✅**：580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
+> 📦 12-25 08:05–12-26 09:00 的逐次心跳已归档（内容同上，无变化）。
+> **全部活跃令仍 ✅**：600k MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-25 05:4x · **🔴 580k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 4 组评测 + 对比报告交付**：
 > **任务**：用新 ckpt `hf_iter_580000` 重跑 3 阶段 MLLM 训练 + 全评测，与 480k 对比（inbox RUN_ID 370）。**全部完成**。
