@@ -1,6 +1,23 @@
 # WATCH_RESEARCH_TASK.md — 观察哨 · research agent 任务书
 
 
+> 🔴 **用户令 · 2026-12-27 — 阅读 `doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`，产出一份「可执行、可定位、不编造」的中文 HTML 改进建议报告**
+>
+> **用户原话**：「安排 research 和 data 各自阅读 doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html，善用 web search 工具，产出一份可执行、可定位、不编造的中文 HTML 改进建议报告」。
+>
+> **输入文档**：`C:\Users\liuyu\super_intelligence_2035\doc\idea\从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`（10,817 字纯文本 / 43,928 B）。**开工前先通读全文**（含其 10 节：基模竞争分化 / RSI / 烛龙 / 三层评测 / Qiming / 大小模型协作 / 领域多模态 / 价值评价 / 领域特化 Harness / 参考文献）。
+>
+> **你的角色（research 线）= 从论文与文献侧挑毛病、补证据、给改进**：你的报告聚焦 **学界/业界最新证据能不能支持或反驳 V4 的论断**，并且**只提 research 线自己能落地的改进**。
+>
+> **必须做（硬要求）**：
+> 1. **逐条对照 V4 的关键论断 → 给证据等级**：例如「Qiming vs Cline 同模型 SWE-bench Verified 差 +29.0/+11.2/−1.6pp」（V4 §05）、「Analog Design Bench 与 DeepSWE Spearman ρ=0.90」（V4 §04 注）、「AECI 两年 133→186、2028 底 >300 情景 69%」（§01）、「Anthropic 2026-02 拦 2.4 万账号/1600 万次交互」（§01）、「DeepSWE 与 Terminal-Bench 相关性」（§04）、「Ilya 价值函数」（§06/§08）、「DeepSeek-V4-Flash ApexBench 26.2→36.5」（§06 注）等。**每一条：原citation 是否找得到原文/原文口径是否一致/有无更强或相反证据**。
+> 2. **善用 web search**：arXiv / Semantic Scholar / OpenAlex / Crossref / Google Scholar / 官方博客 / 公司报告 都要查；**查不到就写 `TODO(BLOCKED: 原因)`，禁止编造**。每个引用带可点链接 + 日期 + 来源类型。
+> 3. **改进建议必须可执行、可定位**：每条建议给 `编号｜对应 V4 哪一节哪一句｜现状｜问题/缺口（带证据）｜建议改法（具体到可执行的 1 步）｜证据或出处｜优先级（P0/P1/P2）｜预期收益/风险`；**可定位 = 能指到 V4 的行/小节 + 能指到原文 citation**。
+> 4. **不编造**：数字必须带来源与口径；V4 没有的不要装作 V4 有；引文要能给 URL 或 arXiv 号；推断明确标「推断」。
+>
+> **交付**：一份中文 HTML 报告，落 `doc/personal-watch/run/research/reports/report_v4_improve_research_zh.html`（或 `doc/BaiZe-ISEDA2027/run/reports/report_v4_improve_research_zh.html`，两者取一，**报告头部写明路径**）；**自包含 HTML（内联 CSS，0 script/CDN/外链图片）**；含 ①文档摘要 ②论断×证据对照表 ③改进建议表（含优先级）④参考文献（可点）⑤自查清单（哪些查证过、哪些 BLOCKED）。
+> **WAITING: 0（与每日 5 篇/日报/译介并列，不挤掉它们；本轮内完成）**。
+
 > 🟢 **用户令 · 2026-12-19 — 每日调研论文「译成中文 → 上传先论空间」（最高优先 · 与每日 5 篇/日报并列）**
 >
 > **用户令**：「安排 research 每天调研的论文翻译上传给 xianlun；把本机的 `xianlun-paper-translate-upload` skill 拷贝给它」。
