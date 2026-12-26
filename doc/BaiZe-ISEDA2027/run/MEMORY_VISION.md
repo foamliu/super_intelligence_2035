@@ -1,10 +1,10 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 23:1x · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 训练中 step ~17150/59000 (29.1%) · 2.2 samples/s · checkpoint-16000 已存(22:59) · 偶发 OOM(4 次) 不影响训练 · ETA ~Dec 28 07:00**：
+> 🚀 opencode session 2026-12-26 23:12 · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 训练中 step 17700/59000 (30.0%) · 2.2 samples/s · loss ~1.55 · checkpoint-16000 已存(22:59) · 偶发 OOM(5 次) 不影响训练 · ETA ~Dec 28 04:30**：
 > **用户令 (12-26)**：将 baize2b MLLM 流水线的视觉编码器从 SigLIP 替换为 RiCEViT，评测集切换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，与 600k+SigLIP 对比。
-> **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。RiCEViT 更多 token → 训练速度 ~1.85 steps/s（vs SigLIP ~3.8）。
+> **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。RiCEViT 更多 token → 训练速度 ~2.2 samples/s（vs SigLIP ~3.8）。
 > **Stage 1 ✅ 完成**：11994 steps, avg loss 3.8950, 5694s (~1.6h)。ckpt: `stage1.0_final/checkpoint-11994/projector.pt`。
-> **Stage 1.5 训练中** (PID 2438769, since 20:36): step ~16000/59000 (27.1%), checkpoint-16000 已存(22:59)。偶发 OOM(4 次, 1.0-1.1GB alloc fail) 但训练持续推进（每 2000 步存 ckpt）。**ETA**：Stage 1.5 剩余 (59000-16000)/1.85 ≈ 6.5h → Dec 27 05:30 · Stage 2 ~142K/1.85 ≈ 21h → Dec 28 02:30 · eval ~3h + SigLIP eval ~1.5h → **Dec 28 07:00**。
+> **Stage 1.5 训练中** (PID 2438769, since 20:36): step 17700/59000 (30.0%), loss ~1.55, 2.2 samples/s, checkpoint-16000 已存(22:59)。偶发 OOM(5 次, 1.0-1.1GB alloc fail) 但训练持续推进（每 2000 步存 ckpt）。**ETA**：Stage 1.5 剩余 (59000-17700)/2.2 ≈ 5.2h → Dec 27 04:30 · Stage 2 ~142K/2.2 ≈ 18h → Dec 27 22:30 · eval ~3h + SigLIP eval ~1.5h → **Dec 28 04:30**。
 > **流水线** (PID 2336724): `resume_stage1.sh` → Stage 1 ✅ → Stage 1.5 (进行中) → Stage 2 → eval 6 benchmarks → 自动对比。
 > **SigLIP 对比 eval watcher** (PID 2356212): `watch_and_eval_siglip.sh 2336724` 等 RiCEViT pipeline 完成后跑 SigLIP 新基准评测 → `generate_comparison_report.py` 对比 HTML 报告。
 > **6 eval 数据集全部预缓存 ✅**：MMMU(val,arrow 348MB) · ChartQA(test,arrow) · MME(modelscope cache) · OCRBench(evalscope cache) · DocVQA(modelscope cache, val 7 splits) · WaveView(bench.jsonl)。
