@@ -1,9 +1,9 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 13:56 · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活(~3h15m)·SSH .12 超时·无新令**：
-> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（13:47）确认 iter≈**612330/700k**·ckpt **612000 ✅ 已落盘 .12(13:00)**·L1 610k DONE 60.12%·L2 610k 进行中（gsm8k 4%/math 5%/humaneval 33%/mbpp 0%/bbh 进行中 15.6%），**但 HF 转换后的 610k 尚未拷贝到 NFS**。watcher PID 1878311 存活（etime ~3h15m，每 60s 轮询），`run_pipeline_610k.sh` 就绪，落盘后自动启动。**SSH .12 超时**（infra·非能力），无法触发拷贝。
+> 🚀 opencode session 2026-12-26 14:07 · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活(~3h27m)·SSH .12/.29/.15 全超时(infra)·无新令**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY 确认 iter≈612330/700k·ckpt 612000 ✅ 已落盘 .12·L1 610k DONE 60.12%·L2 610k 进行中·**HF 转换后的 610k 尚未拷贝到 NFS**。watcher PID 1878311 存活（etime ~3h27m，每 60s 轮询），`run_pipeline_610k.sh` 就绪，落盘后自动启动。**SSH .12/.29/.15 全超时**（ping OK 但 port 22 timeout = infra·非能力），无法触发拷贝。pretrain loop 仍在 .12 运行（最新 commit 13:59），应能自行拷贝。
 > ② **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
-> ③ 无新 inbox 令（RUN_ID 372 已处理）；GPU7 空闲(0MiB)，GPU4-6=posttrain SFT(100%)，GPU0-3=sglang idle。load~184 · RAM 689GB avail · /nas_data 15TB free。research 日报 12-26 vision 建议 3 条（CADFlow 多模态评测 / KV 预算试验 / S4D LRA 消融）= 输入参考非新令。**WAITING: 0**。
+> ③ 无新 inbox 令（RUN_ID 372 已处理）；GPU7 空闲(0MiB)，GPU4-6=posttrain SFT(100%)，GPU0-3=sglang idle。load~183 · RAM 692GB avail · /nas_data 15TB free。research 日报 12-26 vision 建议 3 条（CADFlow 多模态评测 / KV 预算试验 / S4D LRA 消融）= 输入参考非新令。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
