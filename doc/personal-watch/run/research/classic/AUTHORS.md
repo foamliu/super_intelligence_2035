@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-26 19:0x · r575 · 19:00 时窗）**：作者 **2793** 人（编号最大 **2793**，本轮 **+20**：`#1320 DeepNet` → **Hongyu Wang #2774 / Dongdong Zhang #2775**（2；论文时 Microsoft Research / UCAS〔PDF 首页；OpenAlex〕；只建档；既有 **Shuming Ma #140 / Li Dong #485 / Shaohan Huang #2680 / Furu Wei #139** 增补 #1320 代表作）；`#1321 BYOL` → **Jean-Bastien Grill #2776 / Florent Altché #2777 / Corentin Tallec #2778 / Pierre H. Richemond #2779 / Elena Buchatskaya #2780 / Carl Doersch #2781 / Bernardo Avila Pires #2782 / Zhaohan Daniel Guo #2783 / Mohammad Gheshlaghi Azar #2784 / Bilal Piot #2785 / Rémi Munos #2786 / Michal Valko #2787**（12；论文时 DeepMind / Imperial College London〔PDF 首页；OpenAlex〕；只建档；既有 **Florian Strub #2559 / Koray Kavukcuoglu #31** 增补 #1321 代表作）；`#1322 LLMCompiler` → **Sehoon Kim #2788 / Suhong Moon #2789 / Ryan Tabrizi #2790 / Nicholas Lee #2791 / Michael W. Mahoney #2792 / Amir Gholami #2793**（6；论文时 UC Berkeley / ICSI / LBNL〔PDF 首页；OpenAlex〕；只建档；既有 **Kurt Keutzer #753** 增补 #1322 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 18:0x · r574 · 18:00 时窗）**：作者 **2773** 人（编号最大 **2773**，本轮 **+27**：`#1317 KAN` → **Ziming Liu #2747 / Yixuan Wang #2748 / Sachin Vaidya #2749 / Fabian Ruehle #2750 / James Halverson #2751 / Marin Soljačić #2752 / Thomas Y. Hou #2753 / Max Tegmark #2754**（8；论文时 MIT / Caltech / Northeastern / NSF AI Institute〔PDF 首页〕；只建档）；`#1318 GLM-130B` → **Zhengxiao Du #2755 / Zihan Wang #2756 / Hanyu Lai #2757 / Zhuoyi Yang #2758 / Yifan Xu #2759 / Wendi Zheng #2760 / Xiao Xia #2761 / Weng Lam Tam #2762 / Zixuan Ma #2763 / Yufei Xue #2764 / Jidong Zhai #2765 / Wenguang Chen #2766 / Peng Zhang #2767**（13；论文时 Tsinghua University / Zhipu.AI〔PDF 首页〕；只建档；既有 **Aohan Zeng #546 / Xiao Liu #2633 / Ming Ding #547 / Yuxiao Dong #2637 / Jie Tang #304・#414** 增补 #1318 代表作）；`#1319 LeanDojo` → **Kaiyu Yang #2768 / Aidan M. Swope #2769 / Rahul Chalamala #2770 / Peiyang Song #2771 / Shixing Yu #2772 / Saad Godil #2773**（6；论文时 Caltech / NVIDIA / MIT / UC Santa Barbara / UT Austin〔PDF 首页〕；只建档；既有 **Alex Gu #177・#2431 / Ryan Prenger #646 / Anima Anandkumar #129** 增补 #1319 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 17:0x · r573 · 17:00 时窗）**：作者 **2746** 人（编号最大 **2746**，本轮 **+41**：`#1314 Eureka` → **Yecheng Jason Ma #2706 / William Liang #2707 / Osbert Bastani #2708 / Dinesh Jayaraman #2709**（4；论文时 NVIDIA / UPenn / Caltech / UT Austin〔PDF 首页〕；只建档；既有 **Guanzhi Wang #2625 / De-An Huang #2631 / Yuke Zhu #1827 / Linxi “Jim” Fan #104 / Anima Anandkumar #129** 增补 #1314 代表作）；`#1315 Red Teaming Language Models with Language Models` → **Saffron Huang #2710 / Francis Song #2711 / Trevor Cai #2712 / Roman Ring #2713 / John Aslanides #2714 / Amelia Glaese #2715 / Nat McAleese #2716**（7；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Geoffrey Irving #484** 增补 #1315 代表作）；`#1316 FOLIO` → **Simeng Han #2717 / Yilun Zhao #2718 / Zhenting Qi #2719 / Martin Riddell #2720 / Wenfei Zhou #2721 / James Coady #2722 / David Peng #2723 / Yujie Qiao #2724 / Luke Benson #2725 / Lucy Sun #2726 / Alex Wardle-Solano #2727 / Hannah Szabo #2728 / Ekaterina Zubova #2729 / Matthew Burtell #2730 / Jonathan Fan #2731 / Yixin Liu #2732 / Brian Wong #2733 / Malcolm Sailor #2734 / Ansong Ni #2735 / Linyong Nan #2736 / Jungo Kasai #2737 / Tao Yu #2738 / Rui Zhang #2739 / Alexander R. Fabbri #2740 / Wojciech Kryscinski #2741 / Semih Yavuz #2742 / Ye Liu #2743 / Xi Victoria Lin #2744 / Arman Cohan #2745 / Dragomir Radev #2746**（30；论文时 Yale / Harvard / NVIDIA / Iowa City West High School / University of Washington / University of Hong Kong / Penn State / Meta AI / Salesforce Research〔PDF 首页〕；只建档；既有 **Hailey Schoelkopf #212・#368 / Shafiq Joty #457 / Yingbo Zhou #2372 / Caiming Xiong #312 / Rex (Zhitao) Ying #448** 增补 #1316 代表作；⚠️ Tao Yu #2738〔HKU，ORCID 0009-0009-8381-6104〕与既有 **Tao Yu #1874**〔Spider，Yale→HKU，ORCID 0000-0003-2550-5008〕同名不同 ORCID、Rui Zhang #2739〔Penn State，ORCID 0000-0001-8258-3585〕与既有 **Rui Zhang #1875**〔Spider，Yale，ORCID 0000-0002-8132-6250〕同名不同 ORCID，均未合并）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 16:0x · r572 · 16:00 时窗）**：作者 **2705** 人（编号最大 **2705**，本轮 **+12**：`#1311 FastSpeech` → **Yangjun Ruan #2694 / Xu Tan #2695 / Tao Qin #2696 / Zhou Zhao #2697**（4；论文时 Zhejiang University / Microsoft Research / Microsoft STC Asia〔PDF 首页〕；只建档；既有 **Yi Ren #642 / Sheng Zhao #2679 / Tie-Yan Liu #1310** 增补 #1311 代表作）；`#1312 VQ-VAE-2` → 0 新（既有 **Ali Razavi #2358 / Aäron van den Oord #391 / Oriol Vinyals #36** 增补 #1312 代表作）；`#1313 Muse` → **Jarred Barber #2698 / AJ Maschinot #2699 / Jose Lezama #2700 / Ming-Hsuan Yang #2701 / Kevin Murphy #2702 / Michael Rubinstein #2703 / Yuanzhen Li #2704 / Dilip Krishnan #2705**（8；论文时 Google Research〔PDF 首页〕；只建档；既有 **Huiwen Chang #2452 / Han Zhang #581 / Lu Jiang #2453 / William T. Freeman #2455** 增补 #1313 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -901,7 +902,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3）
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -2620,7 +2621,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -2633,7 +2634,7 @@
 |:--|:--|
 | 姓名 | Shuming Ma（中文姓名族属 ⇒ 若发信应用中文） |
 | 机构 | **Microsoft Research**（BitNet b1.58 一作；论文脚注：S. Ma 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**一作**，B 轨 #144） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 六作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**一作**，B 轨 #144） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 六作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 共同一作 ∗；TPAMI 2024，arXiv:2203.00555v1） |
 | 邮箱 | **未找到**（个人站 `shumingma.com` 实测 `HTTP 200` / 9,464 B，页内无 `mailto:`、无明文邮箱 ⇒ **不猜地址**；论文 PDF 亦无作者邮箱） |
 | 主页 | <https://shumingma.com/>（`200` / 9,464 B） |
 | X 账号 | **未找到 X**（`x.com/shumingma` 虽 `200`，但 `og:title` = `Shu Ming Ma (@shumingma)`、`og:description` = **6 followers · 538 following · Oakland, CA**，与论文作者身份不符 ⇒ **不登记**，与「不猜 handle」纪律一致） |
@@ -7084,7 +7085,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -10572,7 +10573,7 @@
 |:--|:--|
 | 姓名 | Kurt Keutzer |
 | 机构 | University of California, Berkeley, EECS（现）；AT&T Bell Laboratories（DAGON 1987 论文时） |
-| 代表论文 | DAGON: technology binding and local optimization by DAG matching（DAC 1987，#754；独著） |
+| 代表论文 | DAGON: technology binding and local optimization by DAG matching（DAC 1987，#754；独著） · An LLM Compiler for Parallel Function Calling（**#1322** 六作；ICML 2024，arXiv:2312.04511v3） |
 | 邮箱 | **`keutzer@berkeley.edu`**（UC Berkeley 官方教师主页 `www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html` 的 `mailto:` 明文，`HTTP 200` / 210,836 B，2026-12-10 实测；**A 级**） |
 | 主页 | https://www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html |
 | X 账号 | 未找到 X（不猜） |
@@ -34294,7 +34295,7 @@
 |:--|:--|
 | 姓名 | Florian Strub（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Univ. Lille/CNRS/Inria 法国机构，按 §2 欧洲语言规则)；未发信`） |
 | 机构 | 论文时 Univ. Lille, CNRS, Centrale Lille, Inria, UMR 9189 CRIStAL + MILA, Université de Montréal〔PDF 首页〕；现况未核 |
-| 代表论文 | FiLM: Visual Reasoning with a General Conditioning Layer（**#1287** 二作；AAAI 2018，arXiv:1709.07871v2） |
+| 代表论文 | FiLM: Visual Reasoning with a General Conditioning Layer（**#1287** 二作；AAAI 2018，arXiv:1709.07871v2） · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 共同一作 ∗；NeurIPS 2020，arXiv:2006.07733v3） |
 | 邮箱 | 仅记录 2017 旧邮箱 `florian.strub@inria.fr`〔不用于发信〕；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35867,7 +35868,7 @@
 |:--|:--|
 | 姓名 | Shaohan Huang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 一作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 一作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 四作；TPAMI 2024，arXiv:2203.00555v1） |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37084,4 +37085,262 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：LeanDojo 开源 Lean 证明环境 + 98,734 定理 / novel_premises 切分 + 129,243 带 premise 标注 + ReProver 检索增强 51.2% vs 无检索 47.6% → serves **harness / designflow / posttrain / data / pretrain / SLM / zhulong**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2306.15626v1`、`v2` 404 已核）⇒ 只建档。 |
+### 2774. Hongyu Wang（待跟踪（只建档）· DeepNet: Scaling Transformers to 1,000 Layers 一作/共同一作）
 
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongyu Wang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research / UCAS 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research（PDF 首页；OpenAlex 另记 University of Chinese Academy of Sciences；论文完成于 Hongyu 在 Microsoft Research 实习期间〔PDF 脚注〕）；现况未核 |
+| 代表论文 | DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 一作/共同一作 ∗；TPAMI 2024，arXiv:2203.00555v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DeepNet 一作/共同一作（DeepNorm 残差 α + 深度初始化 β）→ serves **pretrain / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2203.00555v1` 404）⇒ 不发信。 |
+
+### 2775. Dongdong Zhang（待跟踪（只建档）· DeepNet: Scaling Transformers to 1,000 Layers 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dongdong Zhang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research Asia 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Research (Asia)〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 五作；TPAMI 2024，arXiv:2203.00555v1） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DeepNet 五作 → serves **pretrain / zhulong / harness / data**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2203.00555v1` 404）⇒ 不发信。 |
+
+### 2776. Jean-Bastien Grill（待跟踪（只建档）· Bootstrap your own latent (BYOL) 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jean-Bastien Grill（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 一作/共同一作 ∗〔顺序随机〕；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | 2020 旧邮箱 `jbgrill@google.com`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 一作/共同一作（online 预测 target 投影 + EMA target）→ serves **vision / pretrain / zhulong / data / harness**；未发信：仅 2020 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2777. Florent Altché（待跟踪（只建档）· Bootstrap your own latent (BYOL) 三作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Florent Altché（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 三作/共同一作 ∗；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | 2020 旧邮箱 `altche@google.com`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 共同一作 → serves **vision / pretrain / zhulong / data / harness**；未发信：仅 2020 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2778. Corentin Tallec（待跟踪（只建档）· Bootstrap your own latent (BYOL) 四作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Corentin Tallec（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 四作/共同一作 ∗；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | 2020 旧邮箱 `corentint@google.com`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 共同一作 → serves **vision / pretrain / zhulong / data / harness**；未发信：仅 2020 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2779. Pierre H. Richemond（待跟踪（只建档）· Bootstrap your own latent (BYOL) 五作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pierre H. Richemond（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind / Imperial College 机构)；未发信`） |
+| 机构 | 论文时 DeepMind / Imperial College London（PDF 首页；OpenAlex）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 五作/共同一作 ∗；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | 2020 旧邮箱 `richemond@google.com`（PDF 首页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 共同一作 → serves **vision / pretrain / zhulong / data / harness**；未发信：仅 2020 旧邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2780. Elena Buchatskaya（待跟踪（只建档）· Bootstrap your own latent (BYOL) 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elena Buchatskaya（`语言=俄文称谓问候+英文正文(判据=俄语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 六作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 六作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2781. Carl Doersch（待跟踪（只建档）· Bootstrap your own latent (BYOL) 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carl Doersch（`语言=英文(判据=英文名 + 德国/英语姓族属与英国机构冲突→英文兜底)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 七作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 七作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2782. Bernardo Avila Pires（待跟踪（只建档）· Bootstrap your own latent (BYOL) 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernardo Avila Pires（`语言=葡文称谓问候+英文正文(判据=葡语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 八作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 八作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2783. Zhaohan Daniel Guo（待跟踪（只建档）· Bootstrap your own latent (BYOL) 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaohan Daniel Guo（`语言=中文(判据=华人/拼音姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 九作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 九作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2784. Mohammad Gheshlaghi Azar（待跟踪（只建档）· Bootstrap your own latent (BYOL) 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Gheshlaghi Azar（`语言=英文(判据=伊朗/波斯姓名族属 + 英国 DeepMind 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 十作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2785. Bilal Piot（待跟踪（只建档）· Bootstrap your own latent (BYOL) 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bilal Piot（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十一作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 十一作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2786. Rémi Munos（待跟踪（只建档）· Bootstrap your own latent (BYOL) 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rémi Munos（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十三作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 十三作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2787. Michal Valko（待跟踪（只建档）· Bootstrap your own latent (BYOL) 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michal Valko（`语言=英文(判据=斯洛伐克/捷克姓名族属 + 英国 DeepMind 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十四作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BYOL 十四作 → serves **vision / pretrain / zhulong / data / harness**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2788. Sehoon Kim（待跟踪（只建档）· An LLM Compiler for Parallel Function Calling 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sehoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 一作/共同一作 ∗；ICML 2024，arXiv:2312.04511v3） |
+| 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLMCompiler 一作/共同一作（Planner DAG + Task Fetching Unit + Executor 并行）→ serves **harness / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2789. Suhong Moon（待跟踪（只建档）· An LLM Compiler for Parallel Function Calling 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Suhong Moon（`语言=한국어(判据=韩文姓名族属 Moon + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 二作/共同一作 ∗；ICML 2024，arXiv:2312.04511v3） |
+| 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLMCompiler 共同一作 → serves **harness / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2790. Ryan Tabrizi（待跟踪（只建档）· An LLM Compiler for Parallel Function Calling 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Tabrizi（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 UC Berkeley 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 三作；ICML 2024，arXiv:2312.04511v3） |
+| 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLMCompiler 三作 → serves **harness / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2791. Nicholas Lee（待跟踪（只建档）· An LLM Compiler for Parallel Function Calling 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Lee（`语言=英文(判据=英文名 + 美国 UC Berkeley 机构；姓氏族属不确定→英文兜底)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 四作；ICML 2024，arXiv:2312.04511v3） |
+| 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLMCompiler 四作 → serves **harness / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2792. Michael W. Mahoney（待跟踪（只建档）· An LLM Compiler for Parallel Function Calling 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael W. Mahoney（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley / ICSI / LBNL 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley / International Computer Science Institute / Lawrence Berkeley National Laboratory〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 五作；ICML 2024，arXiv:2312.04511v3） |
+| 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLMCompiler 五作 → serves **harness / zhulong / designflow**；未发信：PDF 无明文邮箱、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
+
+### 2793. Amir Gholami（待跟踪（只建档）· An LLM Compiler for Parallel Function Calling 七作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amir Gholami（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 UC Berkeley / ICSI 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley / International Computer Science Institute〔PDF 首页；OpenAlex〕；现况未核 |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 七作/通讯 †；ICML 2024，arXiv:2312.04511v3） |
+| 邮箱 | PDF 明文通讯邮箱 `amirgh@berkeley.edu`（2023/2024；仅记录，现行未核）；无 A 级现行明文邮箱 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLMCompiler 通讯/七作 → serves **harness / zhulong / designflow**；未发信：PDF 明文邮箱为 2023/2024 地址且无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2312.04511v1`、`v3` 均 404）⇒ 不发信。 |
