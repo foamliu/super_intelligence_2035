@@ -1,9 +1,9 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-26 13:0x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活(~100min)·SSH .12 超时·无新令**：
-> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain 最新提交 b40d5061a5：iter=611660/700k，L1 610k Avg=60.12%，L2 humaneval 进行中。**ckpt 尚未从 .12 拷贝到 NFS**。watcher PID 1878311 存活（etime ~6016s≈100min，每 60s 轮询），落盘后自动启动 `run_pipeline_610k.sh`。SSH .12 仍 timeout，无法触发拷贝。
+> 🚀 opencode session 2026-12-26 13:1x · **心跳·610k HF ckpt 仍未落盘 NFS · watcher 存活(~116min)·SSH .12 超时·无新令**：
+> ① **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain 最新提交 aa31b95fc6：iter=611730/700k，L1 610k Avg=60.12%，L2 humaneval 46/100 pass@1=47.8% 进行中。pretrain 确认 `hf_iter_610000 ✅` 已在 .12 本地保存，**但尚未拷贝到 NFS**。watcher PID 1878311 存活（etime ~6963s≈116min，每 60s 轮询），落盘后自动启动 `run_pipeline_610k.sh`。SSH .12 仍 timeout，无法触发拷贝。
 > ② **GQA BLOCKED（infra·非能力）**：ModelScope 仅 challenge split 无 QA · HF/Stanford/GitHub 均不可达。pipeline 保留 GQA slot（graceful 0%infra）。
-> ③ 无新 inbox 令（RUN_ID 372 已处理）；research 12-26 已阅（CADFlow Circuits&PCB / S4D LRA 图像 / KV Cache 长视频——均为输入参考，无紧急项）。GPU7 空闲，GPU4-6=posttrain SFT/RL（util 77-100%），GPU0-3=sglang idle。**WAITING: 0**。
+> ③ 无新 inbox 令（RUN_ID 372 已处理）；research 12-26 已阅（CADFlow Circuits&PCB / S4D LRA 图像 / KV Cache 长视频——均为输入参考，无紧急项）。GPU7 空闲，GPU4=posttrain SFT(100%)，GPU5=posttrain(0%·41GB)，GPU6=posttrain SFT(100%)，GPU0-3=sglang idle。**WAITING: 0**。
 
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
@@ -141,7 +141,7 @@
 | 当前动作 | 无新 inbox 令。GPU7 空闲。等 pretrain 610k ckpt 落盘后自动启动 MLLM pipeline。 |
 | 下一步 | 610k ckpt 落盘 → 重跑 MLLM 三阶段训练+评测 → 四方对比报告 (610k vs 600k vs 580k vs 480k)。 |
 | 阻塞 | GQA val split 不可用（ModelScope 仅缓存 challenge split，val 下载超时）= infra 问题，非能力结论。 |
-| 更新 | **2026-12-26 11:4x**：心跳。610k ckpt 在 .12 本地已就绪但未落盘 NFS（SSH .12 超时）。watcher PID 1878311 存活，落盘后自动启动 610k MLLM pipeline。无新令。 |
+| 更新 | **2026-12-26 13:1x**：心跳。610k ckpt 在 .12 本地已就绪（iter=611730）但未落盘 NFS（SSH .12 超时）。watcher PID 1878311 存活(~116min)，落盘后自动启动 610k MLLM pipeline。无新令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
