@@ -6,7 +6,6 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
-> **当前计数（2026-12-26 09:0x · r565 · 09:00 时窗）**：作者 **2590** 人（编号最大 **2590**，本轮 **+28**：`#1290 AlphaGeometry` → **Trieu H. Trinh #2563 / He He #2564**（2；论文时 Google (United States) / New York University〔OpenAlex + PMC BioC 全文〕；只建档；既有 **Yuhuai Wu #932 / Quoc V. Le #247/#446 / Minh-Thang Luong #631** 增补 #1290 代表作）；`#1291 AlphaTensor` → **Aja Huang #2565 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Grzegorz Świrszcz #2568**（4；论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；只建档；既有 **Alhussein Fawzi #1583 / Matej Balog #1575 / Bernardino Romera-Paredes #1572 / Mohammadamin Barekatain #1573 / Alexander Novikov #1574 / Francisco J. R. Ruiz #1578 / David Silver #35 / Demis Hassabis #30 / Pushmeet Kohli #1582** 增补 #1291 代表作）；`#1292 AlphaDev` → **Daniel J. Mankowitz #2569 / Andrea Michi #2570 / Anton Zhernov #2571 / Marco Gelmi #2572 / Marco Selvi #2573 / Cosmin Păduraru #2574 / Edouard Leurent #2575 / Shariq Iqbal #2576 / Jean-Baptiste Lespiau #2577 / Alex Ahern #2578 / Thomas Köppe #2579 / Kevin Millikin #2580 / Stephen Gaffney #2581 / Sophie Elster #2582 / Jackson Broshear #2583 / Chris Gamble #2584 / Kieran Milan #2585 / Robert Tung #2586 / Minjae Hwang #2587 / Ali Taylan Cemgil #2588 / Yujia Li #2589 / Amol Mandhane #2590**（22；论文时 Google DeepMind (United Kingdom) / Google (United States)〔OpenAlex〕；只建档；既有 **Mohammadamin Barekatain #1573 / Thomas Hubert #2566 / Julian Schrittwieser #2567 / Demis Hassabis #30 / Pushmeet Kohli #1582 / Martin Riedmiller #1843 / Oriol Vinyals #36 / David Silver #35** 增补 #1292 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 08:0x · r564 · 08:00 时窗）**：作者 **2562** 人（编号最大 **2562**，本轮 **+4**：`#1287 FiLM` → **Florian Strub #2559**（1；论文时 Univ. Lille / CNRS / Inria + MILA〔PDF 首页〕；只建档；既有 **Ethan Perez #2184 / Harm de Vries #2437 / Vincent Dumoulin #1965 / Aaron C. Courville #420** 增补 #1287 代表作）；`#1288 CIDEr` → **Ramakrishna Vedantam #2560**（1；论文时 Virginia Tech〔PDF 首页〕；只建档；既有 **C. Lawrence Zitnick #1649 / Devi Parikh #620** 增补 #1288 代表作）；`#1289 METEOR` → **Satanjeev Banerjee #2561 / Alon Lavie #2562**（2；论文时 Carnegie Mellon University LTI〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 07:2x · r563 · 07:00 时窗后补）**：作者 **2558** 人（编号最大 **2558**，本轮 **+7**：`#1284 Self-Attention with Relative Position Representations` → **Peter Shaw #2552**（1；论文时 Google〔PDF 首页〕；只建档；既有 **Ashish Vaswani #3 / Jakob Uszkoreit #1872** 增补 #1284 代表作）；`#1285 TriviaQA` → **Mandar Joshi #2553 / Eunsol Choi #2554 / Daniel S. Weld #2555**（3；论文时 Allen Institute for AI / University of Washington〔PDF 首页〕；只建档；既有 **Luke Zettlemoyer #228** 增补 #1285 代表作）；`#1286 PEGASUS` → **Jingqing Zhang #2556 / Yao Zhao #2557 / Mohammad Saleh #2558**（3；论文时 Imperial College London / Google Research〔PDF 首页〕；只建档；既有 **Peter J. Liu #292** 增补 #1286 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-26 07:0x · r562 · 07:00 时窗）**：作者 **2551** 人（编号最大 **2551**，本轮 **+5**：`#1281 ZeRO-Infinity` → **Jeff Rasley #2547 / Shaden Smith #2548**（2；论文时 Microsoft〔PDF 首页〕；只建档；既有 **Samyam Rajbhandari #1734 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1281 代表作）；`#1282 Learning without Forgetting` → **Zhizhong Li #2549 / Derek Hoiem #2550**（2；论文时 University of Illinois at Urbana-Champaign〔PDF 首页〕；只建档）；`#1283 Contriever` → **Lucas Hosseini #2551**（1；论文时 Meta AI Research〔PDF 首页〕；只建档；既有 **Gautier Izacard #470 / Mathilde Caron #147/#347 / Sebastian Riedel #133 / Piotr Bojanowski #1839 / Armand Joulin #1678 / Edouard Grave #1844** 增补 #1283 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -876,7 +875,7 @@
 |:--|:--|
 | 姓名 | Demis Hassabis |
 | 机构 | **Google DeepMind**（联合创始人 & CEO；Alphabet 首席科学家；2024 诺贝尔化学奖） |
-| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** |
+| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） |
 | 邮箱 | **未找到**（无公开个人邮箱；DeepMind 站点只有公司级联系表单 ⇒ 按纪律不发信） |
 | 主页 | 未找到（无个人主页） |
 | X 账号 | **@demishassabis**（核验：X 页 `og:description` = `Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief...`，与作者身份一致；`HTTP 200`） |
@@ -943,7 +942,7 @@
 |:--|:--|
 | 姓名 | David Silver |
 | 机构 | **Google DeepMind**（AlphaGo / AlphaGo Zero 一作；DQN 三作） |
-| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** · **AlphaTensor（#1291 十一作；Nature 610(7930):47–53，2022）** · **AlphaDev（#1292 末位（三十作）；Nature 618(7964):257–263，2023）** |
+| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** |
 | 邮箱 | **未找到**（个人站 `https://www.davidsilver.uk/` 实测 `HTTP 200` / 96,600 B，页内无 `mailto:`；无当前机构个人页可核） |
 | 主页 | <https://www.davidsilver.uk/>（实测 `200`；只有博客/文章，无联系方式区块） |
 | X 账号 | **未找到 X**（个人站无 x/twitter 链接；🚫 未猜 `@davidsilver` 之类常见 handle） |
@@ -956,7 +955,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）**
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）**
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -4023,7 +4022,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）**
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain）
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6564,7 +6563,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）**
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain）
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -8972,7 +8971,7 @@
 |:--|:--|
 | 姓名 | Minh-Thang Luong（`语言=英文(判据=越南语姓名族属不在母语表 + 美国 Stanford 机构 ⇒ 英文兜底)`） |
 | 机构 | **Stanford University（论文时 · 计算机系）**；现职需另核（不据此宣称） |
-| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169**，二作；CVPR 2020） · **AlphaGeometry（#1290 末位（五作）；Nature 625(7995):476–482，2024）** |
+| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169**，二作；CVPR 2020） |
 | 邮箱 | **lmthang@stanford.edu**（A 级：论文 PDF 首页作者块明文 `{lmthang,hyhieu,manning}@stanford.edu`，2026-12-06 实测；⚠️ 论文时地址，现或已变更，发信前宜再核） |
 | 主页 | 未可靠定位（仅确认论文项目页 `nlp.stanford.edu/projects/nmt`；本人主页未确认，不猜） |
 | X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
@@ -12888,7 +12887,7 @@
 |:--|:--|
 | 姓名 | Yuhuai Wu（Tony Wu；拼音姓名族属 ⇒ 中文；汉字名未确认 ⇒ 不臆写） |
 | 机构 | 论文时 Stanford / Google Brain；主页标题 `Yuhuai(Tony) Wu's Home Page`（2026-12-13 `200` / 39,701 B），**现机构未逐字核 ⇒ 不猜** |
-| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，二作） · **Solving Quantitative Reasoning Problems with Language Models（Minerva，#1230，十一作；NeurIPS 2022，arXiv:2206.14858v2；论文时 Google Research）** · **AlphaGeometry（#1290 二作；Nature 625(7995):476–482，2024）** |
+| 代表论文 | STaR: Bootstrapping Reasoning With Reasoning（**#835**，二作） · **Solving Quantitative Reasoning Problems with Language Models（Minerva，#1230，十一作；NeurIPS 2022，arXiv:2206.14858v2；论文时 Google Research）** |
 | 邮箱 | `tonywu0206@gmail.com`（**A 级**：本人主页 `https://yuhuaiwu.github.io/` 页内明文，2026-12-13 `200` / 39,701 B；非 PDF 旧地址） |
 | 主页 | <https://yuhuaiwu.github.io/>（`200` / 39,701 B） |
 | X 账号 | **未找到**（主页 href 指向 `twitter.com/Yuhuai_ai_`，但经代理抓 `x.com/Yuhuai_ai_` 返回 **404 `User Profile Not Found`** ⇒ 不登记、不猜） |
@@ -21210,7 +21209,7 @@
 |:--|:--|
 | 姓名 | Bernardino Romera-Paredes（`语言=西班牙语(判据=西班牙语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 五作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
 | 邮箱 | OpenAlex raw affiliation 见 `brp@google.com`（论文时，未核现行主页；不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21223,7 +21222,7 @@
 |:--|:--|
 | 姓名 | Mohammadamin Barekatain（`语言=英文(判据=伊朗裔姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 六作；Nature 610(7930):47–53，2022） · AlphaDev（#1292 二十一作；Nature 618(7964):257–263，2023）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21236,7 +21235,7 @@
 |:--|:--|
 | 姓名 | Alexander Novikov（`语言=俄语(判据=俄语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 七作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21249,7 +21248,7 @@
 |:--|:--|
 | 姓名 | Matej Balog（`语言=英文(判据=姓名族属（非明确映射语言）+ 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 二作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21288,7 +21287,7 @@
 |:--|:--|
 | 姓名 | Francisco J. R. Ruiz（`语言=西班牙语(判据=西班牙语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 八作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21340,7 +21339,7 @@
 |:--|:--|
 | 姓名 | Pushmeet Kohli（`语言=英文(判据=印度裔姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 末位（十三作）；Nature 610(7930):47–53，2022） · AlphaDev（#1292 二十七作；Nature 618(7964):257–263，2023）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
 | 邮箱 | OpenAlex raw affiliation 见 `pushmeet@google.com`（论文时，未核现行主页；不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21353,7 +21352,7 @@
 |:--|:--|
 | 姓名 | Alhussein Fawzi（`语言=英文(判据=阿拉伯语系姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） | · **DeepFool: a simple and accurate method to fool deep neural networks（#1243，二作；arXiv:1511.04599v3；CVPR 2016；论文时 EPFL）** · **AlphaTensor（#1291 一作；Nature 610(7930):47–53，2022）**
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） | · **DeepFool: a simple and accurate method to fool deep neural networks（#1243，二作；arXiv:1511.04599v3；CVPR 2016；论文时 EPFL）**
 | 邮箱 | OpenAlex raw affiliation 见 `afawzi@google.com`（论文时，未核现行主页；不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24838,7 +24837,7 @@
 |:--|:--|
 | 姓名 | Martin Riedmiller（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 英国 DeepMind；未发信)`） |
 | 机构 | 论文时 DeepMind Technologies, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 六作；ICML 2014 / PMLR 32(1):387–395） · **AlphaDev（#1292 二十八作；Nature 618(7964):257–263，2023）** |
+| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 六作；ICML 2014 / PMLR 32(1):387–395） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34327,367 +34326,3 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：METEOR 二作 / 系统级相关 0.964 + 指标成分消融 → serves **harness / zhulong / posttrain / data**；未发信：仅 2005 旧邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2563. Trieu H. Trinh（待跟踪（只建档）· AlphaGeometry #1290 一作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Trieu H. Trinh（`语言=英文(判据=越南姓名族属→英文兜底 + Google/NYU 美国机构)；未发信`） |
-| 机构 | 论文时 Google (United States) / New York University〔OpenAlex + PMC BioC 全文〕；现况未核 |
-| 代表论文 | Solving olympiad geometry without human demonstrations（**#1290** 一作；Nature 625(7995):476–482，2024，DOI `10.1038/s41586-023-06747-5`） |
-| 邮箱 | 无 PDF/全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaGeometry 一作 / 神经符号 + 100M 合成数据 + IMO-AG-30 25/30 → serves **zhulong / harness / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2564. He He（待跟踪（只建档）· AlphaGeometry #1290 四作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | He He（`语言=中文(判据=拼音姓名族属 + Google/NYU 美国机构，按姓名族属优先)；未发信`） |
-| 机构 | 论文时 New York University / Google (United States)〔OpenAlex + PMC BioC 全文〕；现况未核 |
-| 代表论文 | Solving olympiad geometry without human demonstrations（**#1290** 四作；Nature 625(7995):476–482，2024，DOI `10.1038/s41586-023-06747-5`） |
-| 邮箱 | 无 PDF/全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaGeometry 四作 / 神经符号 + 100M 合成数据 → serves **zhulong / harness / designflow / data / pretrain / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2565. Aja Huang（待跟踪（只建档）· AlphaTensor #1291 三作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Aja Huang（`语言=中文(判据=拼音姓名族属 + Google DeepMind 英国机构，按姓名族属优先)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Discovering faster matrix multiplication algorithms with reinforcement learning（**#1291** 三作；Nature 610(7930):47–53，2022，DOI `10.1038/s41586-022-05172-4`） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaTensor 三作 / TensorGame + Sampled AlphaZero → serves **zhulong / harness / designflow / posttrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2566. Thomas Hubert（待跟踪（只建档）· AlphaTensor #1291 四作 · AlphaDev #1292 二十四作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Thomas Hubert（`语言=英文(判据=法/英姓名判据冲突 + Google DeepMind 英国机构→英文兜底)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Discovering faster matrix multiplication algorithms with reinforcement learning（**#1291** 四作；Nature 610(7930):47–53，2022）· Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 二十四作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaTensor 四作 + AlphaDev 二十四作（MCTS / RL 搜索）→ serves **zhulong / designflow / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2567. Julian Schrittwieser（待跟踪（只建档）· AlphaTensor #1291 九作 · AlphaDev #1292 二十五作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Julian Schrittwieser（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Discovering faster matrix multiplication algorithms with reinforcement learning（**#1291** 九作；Nature 610(7930):47–53，2022）· Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 二十五作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaTensor 九作 + AlphaDev 二十五作（MuZero/AlphaZero 系 RL）→ serves **zhulong / designflow / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2568. Grzegorz Świrszcz（待跟踪（只建档）· AlphaTensor #1291 十作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Grzegorz Świrszcz（`语言=波兰文称谓问候+英文正文(判据=波兰文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Discovering faster matrix multiplication algorithms with reinforcement learning（**#1291** 十作；Nature 610(7930):47–53，2022） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaTensor 十作 / TensorGame 搜索 → serves **zhulong / designflow / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2569. Daniel J. Mankowitz（待跟踪（只建档）· AlphaDev #1292 一作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Daniel J. Mankowitz（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 一作；Nature 618(7964):257–263，2023，DOI `10.1038/s41586-023-06004-9`） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 一作 / AssemblyGame + sort3/4/5 入 LLVM libc++ + 短序列 ~70% → serves **designflow / zhulong / harness / data / posttrain**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2570. Andrea Michi（待跟踪（只建档）· AlphaDev #1292 二作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Andrea Michi（`语言=意大利文称谓问候+英文正文(判据=意大利文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 二作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 二作 / AssemblyGame 汇编级 RL → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2571. Anton Zhernov（待跟踪（只建档）· AlphaDev #1292 三作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Anton Zhernov（`语言=俄文称谓问候+英文正文(判据=俄文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 三作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 三作 / AssemblyGame 汇编级 RL → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2572. Marco Gelmi（待跟踪（只建档）· AlphaDev #1292 四作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Marco Gelmi（`语言=意大利文称谓问候+英文正文(判据=意大利文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 四作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 四作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2573. Marco Selvi（待跟踪（只建档）· AlphaDev #1292 五作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Marco Selvi（`语言=意大利文称谓问候+英文正文(判据=意大利文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 五作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 五作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2574. Cosmin Păduraru（待跟踪（只建档）· AlphaDev #1292 六作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Cosmin Păduraru（`语言=英文(判据=罗马尼亚姓名族属→英文兜底 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 六作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 六作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2575. Edouard Leurent（待跟踪（只建档）· AlphaDev #1292 七作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Edouard Leurent（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 七作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 七作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2576. Shariq Iqbal（待跟踪（只建档）· AlphaDev #1292 八作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Shariq Iqbal（`语言=英文(判据=南亚/穆斯林姓名族属→英文兜底 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 八作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 八作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2577. Jean-Baptiste Lespiau（待跟踪（只建档）· AlphaDev #1292 九作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Jean-Baptiste Lespiau（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 九作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 九作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2578. Alex Ahern（待跟踪（只建档）· AlphaDev #1292 十作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Alex Ahern（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2579. Thomas Köppe（待跟踪（只建档）· AlphaDev #1292 十一作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Thomas Köppe（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 英国机构，按 §2 欧洲语言规则)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十一作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十一作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2580. Kevin Millikin（待跟踪（只建档）· AlphaDev #1292 十二作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Kevin Millikin（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十二作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十二作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2581. Stephen Gaffney（待跟踪（只建档）· AlphaDev #1292 十三作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Stephen Gaffney（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十三作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十三作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2582. Sophie Elster（待跟踪（只建档）· AlphaDev #1292 十四作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Sophie Elster（`语言=英文(判据=英/德姓名判据冲突→英文兜底 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十四作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十四作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2583. Jackson Broshear（待跟踪（只建档）· AlphaDev #1292 十五作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Jackson Broshear（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十五作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十五作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2584. Chris Gamble（待跟踪（只建档）· AlphaDev #1292 十六作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Chris Gamble（`语言=英文(判据=英文姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十六作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十六作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2585. Kieran Milan（待跟踪（只建档）· AlphaDev #1292 十七作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Kieran Milan（`语言=英文(判据=英文/爱尔兰姓名族属 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十七作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十七作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2586. Robert Tung（待跟踪（只建档）· AlphaDev #1292 十八作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Robert Tung（`语言=英文(判据=英文名 Robert + 中文姓 Tung 判据冲突→英文兜底 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十八作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十八作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2587. Minjae Hwang（待跟踪（只建档）· AlphaDev #1292 十九作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Minjae Hwang（`语言=한국어(判据=韩文姓名族属 + Google 美国机构，按姓名族属优先)；未发信`） |
-| 机构 | 论文时 Google (United States)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 十九作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 十九作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2588. Ali Taylan Cemgil（待跟踪（只建档）· AlphaDev #1292 二十作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Ali Taylan Cemgil（`语言=英文(判据=土耳其姓名族属→英文兜底 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 二十作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 二十作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2589. Yujia Li（待跟踪（只建档）· AlphaDev #1292 二十二作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Yujia Li（`语言=中文(判据=拼音姓名族属 + Google DeepMind 英国机构，按姓名族属优先)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 二十二作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 二十二作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
-
-### 2590. Amol Mandhane（待跟踪（只建档）· AlphaDev #1292 二十三作）
-
-| 字段 | 内容 |
-|:--|:--|
-| 姓名 | Amol Mandhane（`语言=英文(判据=南亚姓名族属→英文兜底 + Google DeepMind 英国机构)；未发信`） |
-| 机构 | 论文时 Google DeepMind (United Kingdom)〔OpenAlex〕；现况未核 |
-| 代表论文 | Faster sorting algorithms discovered using deep reinforcement learning（**#1292** 二十三作；Nature 618(7964):257–263，2023） |
-| 邮箱 | 无全文明文邮箱（不猜）；无 A 级现行明文邮箱 |
-| 主页 | 未找到可访问现行个人页（不猜） |
-| X 账号 | 未找到 X（不猜） |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaDev 二十三作 → serves **designflow / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（无 arXiv 条目）⇒ 不发信。 |
