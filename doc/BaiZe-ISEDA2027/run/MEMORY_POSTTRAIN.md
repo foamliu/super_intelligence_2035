@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:52] **wake3187 · 心跳 · GRPO-hlr-sft step344/400 · gsm8k_math L2 humaneval DONE=27%→mbpp RUNNING · balanced_code L2 6/6闭=33.67%(TIE best) · code-SFT 42.7% · 600k SFT 49.4% · relay 活 · 无新令**：① **GRPO-on-hlr-SFT** GPU4 PID 2088592 step344/400 reward=0.44 math=0.44 code=0.0(persistent) ~43s/step ETA~19:57 cheat=0 ckpt300 saved。② **grpo_balanced_code_400upd L2 6/6 DONE** l2_avg=33.67%(TIE best)。③ **GRPO-gsm8k_math_400upd L2** gsm8k=40%DONE math=21%DONE humaneval=27%DONE(NEW) mbpp RUNNING(PID 2337443) 2/6 pending(bbh/mmlu)。④ **code-enhanced-290k SFT** GPU5 PID 1441247 step3870/9062(42.7%) loss=0.27-0.83 14.8s/step ETA~Dec27 17:00。⑤ **600k SFT** GPU6 PID 1442451 step4570/9247(49.4%) loss=0.13-0.82 12.5s/step ETA~Dec27 11:30。⑥ relay 活(PID 1969246, RUN_ID=372), ops inbox 无新令。⑦ GPU: 0-3 root idle, 4=GRPO(80%), 5=code-SFT(100%), 6=600k-SFT(100%), 7=vision(0%)。⑧ **L2总表**: best=33.67%(balanced_code TIE), base=23.5%, 目标58.5%。⑨ gsm8k_math arm 3/6 done avg=29.3%(partial)。**下一步**: 等mbpp完→起bbh/mmlu; 等GRPO-hlr-sft完(~19:57)→起L2 eval; SFT两臂Dec27完→起L2 eval。
+> [19:06] **wake3188 · 心跳 · GRPO-hlr-sft step354/400 · gsm8k_math L2 mbpp RUNNING(3/6 done) · code-SFT 43.3% · 600k SFT 50.0% · 重启2个SFT watcher · relay 活 · vision.17 活 · 无新令**：① **GRPO-on-hlr-SFT** GPU4 PID 2088592 step354/400 reward=0-0.56 math=0.125-0.562 code=0.0(persistent) ~44s/step ETA~19:36 cheat=0/5600 ckpt350 saved。watcher活(PID 2095752)。② **grpo_balanced_code_400upd L2 6/6 DONE** l2_avg=33.67%(TIE best)。③ **GRPO-gsm8k_math_400upd L2** gsm8k=40%DONE math=21%DONE humaneval=27%DONE mbpp RUNNING(PID 2337443,16min, CPU mamba slow) bbh+mmlu pending。watcher活(PID 1776777)。④ **code-enhanced-290k SFT** GPU5 PID 1441247 step3920/9062(43.3%) loss=0.21-0.86 14.8s/step ETA~Dec27 16:10。watcher重启(PID 2357351)。⑤ **600k SFT** GPU6 PID 1442451 step4620/9247(50.0%) loss=0.14-0.82 12.5s/step ETA~Dec27 11:10。watcher重启(PID 2357402)。⑥ relay 活(PID 1969246, RUN_ID=372), ops inbox 无新令。⑦ GPU: 0-3 root sglang(idle), 4=GRPO(100%), 5=code-SFT(100%), 6=600k-SFT(100%), 7=vision MLLM stage1(100%)。⑧ **L2总表**: best=33.67%(balanced_code TIE), base=23.5%, 目标58.5%。⑨ vision.17 活(PID 2336726, MLLM 600k stage1, step4500/11994)。**下一步**: 等GRPO-hlr-sft完(~19:36)→watcher自动L2; 等mbpp完→bbh/mmlu自动; SFT两臂Dec27完→watcher自动L2。
+
+> 📦 **wake3187（2026-12-26 18:52 · 心跳 · 已归档）**：GRPO-hlr-sft step344/400; gsm8k_math L2 humaneval DONE=27%→mbpp RUNNING; balanced_code L2 6/6闭=33.67%; code-SFT 42.7%; 600k SFT 49.4%; relay 活; 无新令。
 
 > 📦 **wake3186（2026-12-26 18:48 · 心跳 · 已归档）**：GRPO-hlr-sft step338/400; gsm8k_math L2 humaneval RUNNING(1h27m); balanced_code L2 6/6闭=33.67%; code-SFT 42.4%; 600k SFT 49.2%; relay 活; 无新令。
 
@@ -80,49 +82,7 @@
 
 > 📦 **wake2844（2026-12-24 08:5x · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep L2 6/6 全闭=25.67%(3ep 过拟合<1ep 26.67%); combined 25.1%/code 8.0%/570k 16.0%; 3 watcher 活; relay 健康; 无新令。
 
-> [08:20] **wake2840 · 心跳 · 三 SFT 健康(combined 23.8%/code 6.6%/570k 14.5%) · distill_glm52_3ep L2 4/6 done 2/6 running(gsm8k+math ~2.6h) · relay 3990509 活 · vision.17 活 · 无新令 · git 0/0**：① distill_glm52_3ep L2 gsm8k(PID 2899142)+math(PID 2899143) 仍 running ~2.6h wall 99%CPU mamba ref impl slow 应近完成。4/6 DONE: mmlu=28.0%, bbh=59.0%, humaneval=34.0%, mbpp=5.0%。② GPU4 balanced_distill_combined step2300/9667(23.8%) loss~0.25-0.71 14.3s/step ETA~29h。③ GPU5 code-SFT step650/9800(6.6%) loss~0.33-0.61 14.3s/step ETA~36h。④ GPU6 570k SFT(restart2) step1340/9247(14.5%) loss~0.37-0.40 14.3s/step ETA~31h。⑤ 4 watcher 活(2740797/2740933/2741364/2743356)。⑥ relay PID 3990509 活(RUN_ID=368 已执行); ops inbox 无新令。⑦ GPU0-3 root idle, GPU4/5/6 100%, GPU7 idle。**下一步**: 等 gsm8k+math 完→出 3ep l2_avg；三 SFT 继续跑→完各自 L2 eval。
-> 📦 **wake2838（2026-12-24 08:03 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep L2 4/6 done 2/6 running; combined 23.1%; code-SFT 5.9%; 570k 13.8%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2837（2026-12-24 07:51 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep L2 2/6 done 4/6 running; combined 22.5%; code-SFT 5.4%; 570k 13.3%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2835（2026-12-24 07:29 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep L2 1/6 done(mmlu=28%) 5/6 running; combined 21.5%; code-SFT 4.5%; 570k 12.2%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2829–2834（2026-12-24 07:00~07:26 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep L2 1/6 done(mmlu=28%) 5/6 running; combined 20.3→21.5%; code-SFT 3.2→4.5%; 570k 10.9→12.2%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2825–2828（2026-12-24 06:07~06:55 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep L2 1/6 done 5/6 running; combined 18→20%; code-SFT 2.4→3.1%; 570k 8.5→10.8%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2823（2026-12-24 05:53 · 心跳 · 已归档）**：distill_glm52_3ep DONE→L2 running(~10min); code-SFT step20; combined 17.3%; 570k 7.8%; 4 watcher 活; relay 健康; vision.17 活着; 无新令。
-> 📦 **wake2822（2026-12-24 05:50 · 心跳 · 已归档）**：distill_glm52_3ep DONE→L2 running; code-SFT started; combined 17.2%; 570k 7.7%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2821（2026-12-24 05:45 · 心跳 · 已归档）**：distill_glm52_3ep DONE→L2 running; code-SFT started; combined 17.1%; 570k 7.5%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2819（2026-12-24 05:29 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep 95.2%; combined 16.5%; 570k 6.8%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2818（2026-12-24 05:1x · 心跳 · 已归档）**：三 SFT 健康; distill_glm52_3ep 92%→95%; combined 16%; 570k 6.4%; 4 watcher 活; relay 健康; 无新令。
-> 📦 **wake2793–2817（2026-12-24 03:1x~05:1x · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 6/6 全闭 l2_avg=26.67%(低于 best 33.0%); 杀重复 relay; 无新令。
-> 📦 **wake2788（2026-12-24 02:49 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 4/6 DONE(+humaneval=0.25+mbpp=0.03); relay 报健康(实际将死); 无新令。
-> 📦 **wake2787（2026-12-24 02:42 · 心跳 · 已归档）**：三 SFT 健康; distill_glm52 L2 2/6 DONE(mmlu=0.33,bbh=0.62) 4/6 CPU running; relay 健康; 无新令。
-> 📦 **wake2771–2784（2026-12-24 01:05~02:27 · 已归档）**：code distill DONE(427 verified)+combined dataset READY(313K)；distill_glm52 L2 mmlu=0.33+bbh=0.62 DONE(2/6); 3ep SFT GPU5 step20→430；570k step2180→2700；combined step330→850；relay 健康；code-SFT watcher 已起；wake2776 worktree 隔离提交；wake2777 stash 误回滚→手动修复；wake2778~2784 心跳无新令。
-> 📦 **wake2764–2768（2026-12-24 00:02~00:30 · 心跳 · 已归档）**：三 SFT 并行启动；distill_glm52 推进至 DONE；relay 健康；git 0/0。
-> 📦 **wake2704–2752（2026-12-23 17:39~22:47 · 心跳流水 · 均已归档）**：ck22 92.9→DONE→L2 6并跑→6/6闭=30.33%(2ep≈1ep); 蒸馏 24→99.5%; 570k 8.7→18.8%; hlr4 6/6闭=28.5%(lr7e-5平台); relay 健康 RUN_ID 368; git rebase 残留→merge 修复。
->
-> 📦 **wake2668（2026-12-23 11:42 · ck24 新 BEST 33.0% · 已归档）**：ck22 78.5%/ck23 80.2%; ck24 balanced_295k 6/6 全闭 l2_avg=33.0% NEW BEST; infra down; relay push FAILED; git 0/0。
->
-> 📦 **wake2666（2026-12-23 11:12 · 心跳 · 已归档）**：ck22 77.4%/ck23 77.9%; ck24 BBH=70% DONE; gsm8k+math running; infra down; relay 健康; git 0/0。
->
-> 📦 **wake2583–2665（2026-12-22 23:06 ~ 12-23 11:03 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-23.md`。要点：ck22 48.5→77.4%/ck23 17.5→76.8%/ck24 19.0→97.6%→DONE→L2 eval 起; ck24 BBH=70% DONE; magicoder 6/6闭(26.33%)/hlr3 6/6闭(28.33%); relay 健康; infra down 持续; git 多次 behind→0。
->
-> 🔬 **GLM-5.2 云蒸馏→SFT（DONE distill · SFT RUNNING GPU5 · PID 2191843）**：用 **GLM-5.2 cloud**（强模型 L2≈61%，非 MiniCPM5-2B）对 GSM8K train(7473)+MATH train(7500) 生成 CoT 解答→格式化为 SFT 数据→decontaminate→SFT BaiZe-2B。**理由**：当前 best=33.0%，gap=25.5pp；从同级 2B 蒸馏无意义，须用更强 teacher（用户令 RUN_ID 368 确认此路线）。**蒸馏 DONE**：`distill_cloud_strong.py` 产出 `sft_distill_glm52.jsonl`（13446 samples，22:51 完成）。**SFT RUNNING**：PID 2191843，GPU5，step20/420 loss~0.5 14s/step ETA~98min，完后 watcher 自动 L2 eval。pipeline `wait_distill_then_sft_l2.sh`。
->
-> 📦 **wake2578（2026-12-22 22:18 · 心跳 · 已归档）**：ck22 46.6%/ck23 13.6%/ck24 12.5%；hlr3 gsm8k=27%+bbh running+math rerun；magicoder gsm8k=19%+math running。
-
-> 📦 **wake2574（2026-12-22 20:50 · L2 并行化 · 已归档）**：12 proc 并行启动 / wait_l2.sh 改并行版 / mamba_ssm CPU-only 无效 / ck22 43% / ck23 5.7% / ck24 0.1%。
->
-> 📦 **wake2564–2572（2026-12-22 18:43~20:09 · 心跳 · 已归档）**：ck20 94.6→✅DONE/ck21 97.5→✅DONE→L2 gsm8k 起跑/ck22 38.1→42.5%/ck23 launched→step290；relay 健康(3990509)；git behind 4→0/0。
->
-> 📦 **wake2495–2563（2026-12-22 09:55~18:37 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-22.md`。要点：ck20 64.8→94.2%/ck21 55.2→97.0%/ck22 17.0→37.9%；ck18 L2 humaneval=33%→mbpp=12%→bbh=60%→mmlu 起跑；relay 3859513→3895556→3990509(重启×2)；wait_l2 wrappers 16:22 重启(通用版)；git 多次 behind→worktree→0/0。
->
-> 📦 **wake2449–2470（2026-12-22 03:35~06:36 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-22.md`。要点：ck18 L2 GSM8K DONE 17%→MATH DONE 9%→humaneval 起跑；causal_conv1d 崩→修 sys.modules block→rerun MATH+4 remaining；ck20 43.6-53.7%/ck21 24.8-39.4%/ck22 1.8-9.1%；relay 健康；git behind 多次→0。
->
-> 📦 **wake2304–2444（2026-12-21 02:46~12-22 02:54 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-21.md`。要点：ck19 6/6 闭 l2_avg=30.3% NEW BEST(combined_large lr=5e-5)；ck18 SFT 86%→100% DONE；ck20 23.7%→40.7%；ck21 8.3%→20.9%；relay DOWN→重启(3859513)；git 多次 behind→0/0；清 rebase-apply + index.lock 残留；summary JSON 补全。
-
-> 📦 **wake2264–2291（2026-12-20 20:1x~12-21 01:10 · 心跳 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-2{0,1}.md`。要点：ck16 6/6闭(l2_avg=26.2%)/ck17 6/6闭(l2_avg=22.3%)；ck18 step1360→3180/ck19 step960→2420；git 多次 behind→worktree 隔离提交。
-
-> 📦 **wake2199–2240（2026-12-20 05:43~16:30 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-20.md`。要点：Dolly+MetaMath SFT DONE→L2 gsm8k 起跑(ck17)；起 full MetaMath 393K SFT(ck18)+combined_large_hlr SFT(ck19)；Magicoder SFT DONE→L2 4/6→6/6 闭(22.2%)；MetaMath+Magicoder SFT DONE→L2 gsm8k 起跑；combined_large 6/6 闭(27.5%最佳)；14→16 ckpt L2 总表逐步补齐；git 修 broken rebase-apply ×2。
-
-> 📦 **wake2087–2198（2026-12-19 16:39~12-20 04:10 · 心跳 · 已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-19.md` + `2026-12-20.md`。要点：combined_large SFT DONE(01:10)+L2 gsm8k=18.0%DONE→math 起跑；Magicoder SFT 75→1475/3125；MetaMath+Magicoder SFT 起跑(OOM 恢复)；13 ckpt L2 总表全闭。
+> 📦 **wake2087~2840（2026-12-19~12-24 · 心跳流水 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{19..24}.md`。要点：distill_glm52 3ep L2=25.67%(过拟合)；三 SFT(combined/code/570k)训练 DONE→L2 eval；ck24 balanced_295k BEST 33.0%；GLM-5.2 云蒸馏 DONE→SFT；code-enhanced SFT 启动；600k SFT 启动。
 
 > 📦 **wake1794–2198（2026-12-16~20 · L2 六集铺设→多臂 SFT 探索 · 均已归档）**→ 原文迁 `daily-memories-posttrain/2026-12-{16..20}.md`。要点：base 六集 DONE(23.5%)；合成 SFT/RL 全负迁移；真实 math SFT 唯一正杠杆(+3-7pp)；combined_large 200K hlr(lr=5e-5) 30.3% NEW BEST；relay push 修好(PID 3859513)；vision 代查=活着。
 
@@ -155,7 +115,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake3184。**L2 六集对齐（用户令 12-16 最高优先）**：**L2 总表**（33+ ckpt 已闭，关键行）：base **23.5**(gsm8k=11% math=9% humaneval=28% mbpp=2% bbh=60% mmlu=31%) / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_combined_large_hlr(200K lr=2e-5) **30.3** / ck24 balanced_295k lr=5e-5 **33.0** / sft_balanced_distill_code_final **30.67** / **🏆 grpo_g8_on_sft_200upd(balanced_code_400upd): l2_avg=33.67% BEST** / grpo_math_on_balanced_200upd **32.67%** NEGATIVE / grpo_combined_on_balanced_200upd **32.50%** NEGATIVE / distill_glm52_3ep **25.67%** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实**：合成数据负迁移，真实 math SFT 正杠杆(+3-7pp)，GRPO-on-SFT 略有提升(33.0→33.67%)。**进行中**：① **GRPO-hlr-sft step313/400**(GPU4 PID 2088592, code=0 persistent, math reward 0-0.94, ETA~19:31)→watcher自动L2。② **grpo_gsm8k_math_400upd L2**: gsm8k=40% math=21% DONE humaneval RUNNING 3/6 pending, watcher活。③ **code-enhanced-290k SFT**(GPU5 step3780/9062 41.7% ETA~Dec27 16:10)。④ **600k SFT**(GPU6 step4460/9247 48.2% ETA~Dec27 11:00)。
+- PHASE: posttrain-wake3188。**L2 六集对齐（用户令 12-16 最高优先）**：**L2 总表**（33+ ckpt 已闭，关键行）：base **23.5**(gsm8k=11% math=9% humaneval=28% mbpp=2% bbh=60% mmlu=31%) / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / sft_combined_large_hlr(200K lr=2e-5) **30.3** / ck24 balanced_295k lr=5e-5 **33.0** / sft_balanced_distill_code_final **30.67** / **🏆 grpo_g8_on_sft_200upd(balanced_code_400upd): l2_avg=33.67% BEST** / grpo_math_on_balanced_200upd **32.67%** NEGATIVE / grpo_combined_on_balanced_200upd **32.50%** NEGATIVE / distill_glm52_3ep **25.67%** / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)。**改选更张坐实**：合成数据负迁移，真实 math SFT 正杠杆(+3-7pp)，GRPO-on-SFT 略有提升(33.0→33.67%)。**进行中**：① **GRPO-hlr-sft step354/400**(GPU4 PID 2088592, code=0 persistent, math reward 0-0.56, ETA~19:36)→watcher自动L2。② **grpo_gsm8k_math_400upd L2**: gsm8k=40% math=21% humaneval=27% DONE mbpp RUNNING 2/6 pending, watcher活。③ **code-enhanced-290k SFT**(GPU5 step3920/9062 43.3% ETA~Dec27 16:10) watcher重启。④ **600k SFT**(GPU6 step4620/9247 50.0% ETA~Dec27 11:10) watcher重启。
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈601k/700k ETA≈2027-01-02。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -166,10 +126,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **GRPO-hlr-sft** (PID 2088592): gsm8k_math_combined, G8, 400upd. step313/400 ~43s/step ETA~19:31 | ✅ 训练中 |
-| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step3780/9062(41.7%) ~14.8s/step ETA~Dec27 16:10 | ✅ 训练中 |
-| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step4460/9247(48.2%) ~12.5s/step ETA~Dec27 11:00 | ✅ 训练中 |
-| 7 | vision MLLM 600k rice stage1 training (PID 2244034) | ✅ 训练中 |
+| 4 | **GRPO-hlr-sft** (PID 2088592): gsm8k_math_combined, G8, 400upd. step354/400 ~44s/step ETA~19:36 | ✅ 训练中 |
+| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step3920/9062(43.3%) ~14.8s/step ETA~Dec27 16:10 | ✅ 训练中 |
+| 6 | **600k SFT** (PID 1442451): hf_iter_600000 + balanced_295k, lr=5e-5, 1epoch. step4620/9247(50.0%) ~12.5s/step ETA~Dec27 11:10 | ✅ 训练中 |
+| 7 | vision MLLM 600k rice stage1 training (PID 2336726, step4500/11994) | ✅ 训练中 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
