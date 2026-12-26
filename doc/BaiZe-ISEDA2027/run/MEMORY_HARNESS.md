@@ -1,6 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
-> 📦 12-27 04:55 例行巡检（无新令，qwen arm6 resume2 串行全健康=最后一路 6/6 收口中；bun 1926253 活跑 django ModelAdmin empty_label 题 etime ~12:28 推进中（1800s timeout 内偏慢题）；重核 real 322/ability 42/infra 136/共500 与 04:50 持平，~4 题/h ETA ~12-28/29；语言普适性 5/6 已交付；relay 4104252 ppid=1 健康；inbox RUN 372/370/369 全 posttrain/vision 通知无 harness 新令；git fetch 无新提交 HEAD=origin/main）→ 原文见 daily-memories-harness/2026-12-27.md。
+> 📦 12-27 05:00 例行巡检（无新令，qwen arm6 resume2 串行全健康=最后一路 6/6 收口中；bun 2887985 活跑 django CreateModel+AlterModelManagers 优化题 etime ~2:32；重核 real 323/ability 42/infra 135/共500，+1 real/-1 infra ~4 题/h ETA ~12-28/29；语言普适性 5/6 已交付；relay 4104252 ppid=1 健康；inbox RUN 372/370/369 全 posttrain/vision 通知无 harness 新令）→ 原文见 daily-memories-harness/2026-12-27.md。
 
 > 📦 12-27 04:50 例行巡检（无新令，qwen arm6 resume2 串行全健康=最后一路 6/6 收口中；bun 1926253 活跑 django ModelAdmin empty_label 题 etime ~6:14 推进中；重核 real 322/ability 42/infra 136/共500 与 04:45 持平，~4 题/h ETA ~12-28/29；语言普适性 5/6 已交付；relay 4104252 ppid=1 健康；inbox RUN 372/370/369 全 posttrain/vision 通知无 harness 新令；整机高 CPU/RSS 均 pretrain_launcher/pt_data_worker 非本线）→ 原文见 daily-memories-harness/2026-12-27.md。
 
