@@ -1,5 +1,49 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-27 — **语言普适性 ablation：把已完成的 5/6 路（TB / deepseek / kimi / glm / flash）合成 1 份 7-way 报告**
+>
+> **用户原话**：「交付类似 report_harness_6way_deepseek_v4_pro_500_1213_deepseek6x500_zh.html 格式的报告，只不过参考报告是 6way，新报告是 7way」。
+>
+> **解读**：参考报告 `run/reports/report_harness_6way_deepseek_v4_pro_500_1213_deepseek6x500_zh.html` 是「单模型 · arm0-5 共 6 臂」的 6-way 消融报告（主表：臂 / 配置 / n / resolved / Pass@1 / ERROR / ABSENT / 空patch(infra) / Token 覆盖 / Input·Output·Total tok / API calls / tok/解题 / Mean / Median；外加核心结论 + 归档信息 + selfcheck）。**新报告 = 同款格式的 7-way 版：在 arm0-5 基础上加入 arm6（qiming + 英文 system prompt）→ 共 7 臂**（arm0-6）。
+>
+> **范围**：语言普适性 ablation 已收口且已交付单路报告的 **5 路** —— TB 2.1（doubao，89 题）/ deepseek-v4-pro（1213）/ kimi-k2.6（1214）/ glm-5.2（1214）/ deepseek-v4-flash（1214）。**qwen3.8-27b 尚未收口（ETA ~12-28/29），本轮 7-way 报告不含 qwen**（待 qwen 收口后按同法补第 6 路）。
+>
+> **7 臂定义（同一批 500 题 / TB 89 题，与 6way 报告逐字对齐）**：
+> | arm | harness | policy | thinking | 说明 |
+> |:--:|:--|:--|:--|:--|
+> | arm0 | zhulong | none | low | — |
+> | arm1 | zhulong | none | medium | — |
+> | arm2 | zhulong | policy | low | — |
+> | arm3 | zhulong | policy | medium | — |
+> | arm4 | cline-patched | none | medium | — |
+> | arm5 | qiming | none | none | **qiming 中文（基线）** |
+> | **arm6** | **qiming** | **none** | **none** | **qiming 英文（`--lang en`，唯一自变量=system prompt 语言）** |
+>
+> **数据来源**：
+> - arm0-5 = 同组 6way 评测数据（`predictions_ablate_<arm>_<run_tag>/` + `eval_ablate_<arm>_<run_tag>_<harness>.json`），与 6way 报告同批；
+> - **arm6 = `predictions_ablate_arm6_<run_tag>_arm6_en/`（或 `..._merged.json`）+ `eval_ablate_arm6_<run_tag>_arm6_en.json`**（run_tag = `1222_<模型>6x500_arm6_en`；TB 组 = `1222_doubao_tb6x89_arm6_en`，走 harbor 框架）；
+> - arm6 的 harness 名 = `qiming`（predict 文件名前缀 `qiming__*.json`）。
+>
+> **做法（复用现有脚本，🚫 另起炉灶）**：
+> 1. 复制 `run/harness/gen_report_6way_doubao_pro_500.py` → **`run/harness/gen_report_7way.py`**（或同目录 `gen_report_7way_<model>.py`），把 `CONFIGS` 扩到 7 臂（补 arm6），`N_ARMS=7`；
+> 2. arm6 的 `pred_dir` 解析 = `predictions_ablate_arm6_{RUN_TAG}_arm6_en`（或读 `..._merged.json`）；`load_eval` 读 `eval_ablate_arm6_{RUN_TAG}_arm6_en.json`；`harness_name_for(arm6) = "qiming"`；
+> 3. **核心结论**加一条 arm6 vs arm5 的语言对比（Δpp + 救回率 + McNemar 配对，可从 `gen_report_arm6_vs_arm5.py` 复用 `mcnemar_exact`）；`all_mcnemar` 自然扩到 7 臂 21 对；
+> 4. 输出 = **`run/reports/report_harness_7way_<model>_500_<run_tag>_zh.html`**（5 份，每模型一份）+ 同名 summary JSON；TB 组用 89 题口径（`DENOM=89`，同 `report_harness_6way_doubao_pro_500_1211_doubao6x500_zh.html` 风格另出一份）；
+> 5. 报告头部标注：`7-way（arm0-5 + arm6=qiming 英文）· 唯一自变量增量=system prompt 语言`；数字带口径（模型 / run_tag / N / 语言）；
+> 6. 负结果照写；arm6 的 ERROR/ABSENT/空patch(infra)/token 覆盖等列与 arm0-5 同口径（`eval_ablate_arm6_*` 的 infra_or_quota 计入 ERROR 列）。
+>
+> **已确认数据现状（本地 doc 镜像）**：4 份 arm6 merged predictions（deepseek / flash / glm / kimi，各 500 条）已在 `run/harness/swebench_verified_full/predictions_ablate_arm6_*_merged.json`；**arm6 的 eval JSON 不在本地镜像**（仅 `.json.pre` 残留）→ 需在 `.17`/`.29` 现场重新生成/读取；TB 组数据同现网。
+>
+> **参照文件（格式基准，逐字对齐其版式/表头/列口径）**：
+> - `run/reports/report_harness_6way_deepseek_v4_pro_500_1213_deepseek6x500_zh.html`
+> - 生成器：`run/harness/gen_report_6way_doubao_pro_500.py`
+> - 单路中文对照：`run/reports/report_arm6_en_vs_arm5_1222_*_zh.html`（Δpp / 救回率 / McNemar / 逐题对照）
+> - 单路生成器：`run/harness/gen_report_arm6_vs_arm5.py`
+>
+> **交付**：5 份 7-way HTML（deepseek / kimi / glm / flash / TB-doubao）+ 同名 summary JSON，落 `run/reports/`；`MEMORY_HARNESS.md` 顶部更新 + daily 记录。
+>
+> **WAITING: 0（立即执行；不阻塞 qwen 收口）**。
+
 > ## 🔴 用户令 · 2026-12-23 — **arm6 六路独立收口：哪路先完成就自行 eval/报告，不互相等待**
 >
 > **要求**：arm6 共 6 路（SWE 五组 + TB 2.1 doubao）。**每一路 predict 收口后，立即对该路独立 eval + 出报告**（该路 arm6 vs 同组 arm5 中文基线的配对 McNemar + 救回率），🚫 **不需要等其他 5 路收口再统一出报告**。
