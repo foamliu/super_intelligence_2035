@@ -1,5 +1,11 @@
    WAITING: 0
  
+> 🚀 opencode session 2026-12-26 09:3x · **心跳·610k pipeline 预备 + GQA infra 排查 + 状态头修正**：
+> ① 修正 MEMORY 状态头（原标 Stage 2 训练中 → 实际已全部完成 ✅）。
+> ② **610k pipeline 预备完成**：`baize2b_mllm_610k/run_pipeline_610k.sh` + `generate_report_610k.py`（四方对比 610k vs 600k vs 580k vs 480k）已就绪。等 pretrain 610k ckpt 落盘即可启动（pretrain iter=608k/700k，ckpt 608k 已落盘，610k ETA ~2h）。
+> ③ **GQA infra 排查**：ModelScope `lmms-lab/GQA` 仅缓存 `challenge` split（1590 条无答案），`val`/`test`/`dev` split 均不可用；HF 不可达；ModelScope val 下载超时（>60s）。GQA=0%(infra) 持续 480k/580k/600k 三轮 = **infra 问题非能力结论**。暂记 BLOCKED，后续可尝试：a) 从 GQA 官网下载 questions+answers JSON（小文件）+ 图片子集；b) 换用其他 VLM benchmark 替代。
+> ④ GPU7 空闲，GPU6=posttrain SFT。无新 inbox 令。**WAITING: 0**。
+
 > 🚀 opencode session 2026-12-26 09:1x · **🔴 600k MLLM pipeline 全部完成 ✅ · 三阶段训练 + 6 组评测 + 三方对比报告交付**：
 > inbox RUN_ID 372（只读通知）：新 ckpt `hf_iter_600000` → 600k 三阶段训练 + 全评测 + 对比报告**全部完成**。
 > **Pipeline**: `baize2b_mllm_600k/run_pipeline_600k.sh` (PID 690019 done) · LLM=hf_iter_600000 · 数据复用 480k 的 stage{1,1.5,2} 数据集。
@@ -130,13 +136,13 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **🔴 600k MLLM pipeline Stage 2 训练中 · Stage 1+1.5 ✅ · 12-21 用户令·480k+580k MLLM 全部交付 ✅** |
+| PHASE | **全部活跃令 ✅ · 等 610k ckpt（pretrain iter 608k/700k, ETA ~2h）** |
 | WAITING | 0 |
-| 已完成 | **600k Stage 1+1.5 ✅** · **580k 三阶段+评测+对比报告 ✅** · **480k 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 600k MLLM pipeline Stage 2 训练中（step 114600/142187 80.6%）。无新 inbox 令。 |
-| 下一步 | 等 Stage 2 完成 → 评测 → 三方对比报告 (600k vs 580k vs 480k)。 |
-| 阻塞 | 无。 |
-| 更新 | **2026-12-26 05:46**：Stage 2 step 114600/142187 (80.6%), loss 0.02-3.7 正常, 3.8 smp/s, ckpt-114000 最新·ETA Dec26 ~08:46 (train+eval)·无新令。 |
+| 已完成 | **600k MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM 三阶段+评测+对比报告 ✅** · **480k MLLM 三阶段+评测 ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | 无新 inbox 令。GPU7 空闲。等 pretrain 610k ckpt 落盘后自动启动 MLLM pipeline。 |
+| 下一步 | 610k ckpt 落盘 → 重跑 MLLM 三阶段训练+评测 → 四方对比报告 (610k vs 600k vs 580k vs 480k)。 |
+| 阻塞 | GQA val split 不可用（ModelScope 仅缓存 challenge split，val 下载超时）= infra 问题，非能力结论。 |
+| 更新 | **2026-12-26 09:1x**：600k MLLM pipeline 全部完成 ✅。三方对比报告已交付。pretrain iter=608k/700k，下一 ckpt 610k ETA ~08:35（已过，待落盘）。无新令。 |
 > 🚀 wake#3462 2026-12-08 22:31 · **心跳·报告已交付确认**：`reports/report_vision_progress_20261208_zh.html` v34 完整（678行/13节/含Oracle分析）。用户令「把进展、卡点和计划写成中文 HTML 报告」已交付。全实验闭合·GPU6已释放。**WAITING: 0**。
 
 > 📦 wake#3860（2026-12-09 07:15·心跳·CUDA 死锁·报告 v45）已降级至 `daily-memories-vision/2026-12-09.md`。
