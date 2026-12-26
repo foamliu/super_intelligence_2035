@@ -1,24 +1,5 @@
 # BAIZE_DATA_TASK.md
 
-> 🔴 **用户令 · 2026-12-27 — 阅读 `doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`，产出一份「可执行、可定位、不编造」的中文 HTML 改进建议报告**
->
-> **用户原话**：「安排 research 和 data 各自阅读 doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html，善用 web search 工具，产出一份可执行、可定位、不编造的中文 HTML 改进建议报告」。
->
-> **输入文档**：`C:\Users\liuyu\super_intelligence_2035\doc\idea\从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`（10,817 字纯文本 / 43,928 B）。**开工前先通读全文**（10 节：基模竞争分化 / RSI / 烛龙 / 三层评测 / Qiming / 大小模型协作 / 领域多模态 / 价值评价 / 领域特化 Harness / 参考文献）。
->
-> **你的角色（data 线）= 从数据/训练数据侧挑毛病、给可落地的改动**：你的报告聚焦 **V4 里跟数据生产、数据配比、数据质量、合成数据、评测数据/污染隔离相关的论断**，并且**只提 data 线自己能落地的改进**（你有 ckpt 分析、数据盘点、S3 调研、ckpt_expA/B/C 等既有资产，能直接对账的要对账）。
->
-> **必须做（硬要求）**：
-> 1. **把 V4 的「数据侧」论断逐条拎出来 → 给证据等级**：例如 §01「公开文本月增量趋平、Common Crawl 多年基本持平」（有没有可引用的原始统计？）· §01「探索型合成数据里最稀缺的是人给出的判断」（有无数据支持？）· §02/§08「判断比生成更稀缺」「价值评价=价值函数工程化」· §06「2B 模型训练便宜，每个软件各训一个」「MiniCPM5-2B EDA-Eval-PyAether ≈40%」「CPU 8 线程 30 token/s」· §04「L2 449 题 / L3 Full 3300 / Lite 500」「L1 与电路设计强正相关（Spearman 0.90）」· §06 注「DeepSeek-V4-Flash ApexBench 26.2→36.5」· §07「能无损结构化的信号优先走结构化接口」· §09「评价维度表（Pass@1/成本/感知/决策/长期改进/PPA）」等。**每一条：V4 的原话口径是什么 / 数据侧能不能验证 / 有无更强或相反证据 / data 线已有资产能否对账（如 `data/ckpt_expA_structure.json`、`data/ckpt_expBC_summary.json`、S3 调研 `data/s3_inventory_*`）。**
-> 2. **善用 web search**（cimi MCP / arXiv / HuggingFace / Common Crawl 官方 / 论文引文 都要查）；**查不到就写 `TODO(BLOCKED: 原因)`，禁止编造**。每个引用带可点链接 + 日期 + 来源类型。
-> 3. **改进建议必须可执行、可定位**：每条给 `编号｜对应 V4 哪一节哪一句｜现状｜问题/缺口（带证据）｜建议改法（具体到可执行的 1 步）｜证据或出处｜优先级（P0/P1/P2）｜预期收益/风险｜data 线是否可立即做`。
-> 4. **不编造**：数字必须带来源与口径；V4 没有的不要装作 V4 有；推断明确标「推断」；**任何对 V4 数据的质疑，必须先把 V4 原句抄出来**（可定位）。
->
-> **交付**：一份中文 HTML 报告，落 `doc/BaiZe-ISEDA2027/run/reports/report_v4_improve_data_zh.html`（**报告头部写明路径**）；**自包含 HTML（内联 CSS，0 script/CDN/外链图片）**；含 ①文档摘要 ②V4 数据侧论断×证据对照表 ③改进建议表（含优先级）④参考文献（可点）⑤自查清单（哪些查证过、哪些 BLOCKED）。
-> **WAITING: 0（与 S2/S3 例行巡检并列，不阻塞 S2 I/O：本报告为只读调研，不跑重型 I/O）；不改训练数据/不启动下载。**
->
-> ---
-
 > 📦 **§用户令 · 2026-12-22（生成 ckpt 分析 A/B/C 中文 HTML 报告·内联 SVG）· ✅ 已交付（wake1758）** → 交付 `run/reports/report_ckpt_analysis_abc_zh.html`（23,879B · 3 内联 SVG · 0 script/CDN/外链/外图 · 数字全追 `ckpt_expA_structure.json`+`ckpt_expBC_summary.json` · 含「α 判据对 mamba2 仅同架构横向自比、不套 dense 绝对阈值」局限声明 · 纯 CPU 只读 JSON）。原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-22」。锚点：B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C 相邻窗 rel_delta 0.966→0.836 · cosine 0.489→0.624 / A 参数 mlp 939.5M·mamba 708.5M·emb+lm_head 530.1M·attention 41.9M。
 
 > 📦 **§用户令 · 2026-12-20（放行 ckpt 分析实验 A/B/C）· ✅ 已交付闭环** → 原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-20」。交付 `data/ckpt_analysis_experiments_20261220.md`(10950B) + `data/ckpt_expA_structure.json`(131204B·A=2.2203B/323 张量) + `data/ckpt_expBC_summary.json`(7643B·B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C base→latest rel_delta 1.95 EXTREME)。**锚点：A/B/C 已闭环 · 吞吐红线 step<8.0s 全程实测无三连>8.0s**。
