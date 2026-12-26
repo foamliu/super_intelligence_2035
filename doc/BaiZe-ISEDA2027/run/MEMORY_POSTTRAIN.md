@@ -3,11 +3,11 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:55] **wake3220 · 心跳 · 无新令 · 全线运行中**：hlr_sft L2 eval gsm8k=32% math=14% humaneval=33% DONE, mbpp=RUNNING(PID 2662799 ~23min 模型已加载推理中) bbh/mmlu PENDING(PID 2393255); GRPO-800upd GPU4 PID 2397477 **step401/800** reward=0.06-0.63 math有信号 code=0持续 cheat=0/6400 ckpt400 saved 44s/step ETA~Dec27 06:00; code-SFT GPU5 PID 1441247 **step5340/9062(58.9%)** loss=0.26 14.8s/step ETA~Dec27 16:30; 600k SFT GPU6 PID 1442451 **step6310/9247(68.2%)** loss=0.34 12.5s/step ETA~Dec27 11:00; ops relay 活 PID 1969246 RUN_ID 372(ppid=1); vision.17 活(GPU7 PID 2438769 32GB); git 0 behind, 无新令。**下一步**: 等 hlr_sft L2 6/6 完→汇总; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式 SFT ckpt 重跑 RL。
+> [01:04] **wake3221 · 心跳 · 无新令 · 全线运行中**：hlr_sft L2 eval gsm8k=32% math=14% humaneval=33% DONE, mbpp=RUNNING(PID 2662799 ~39min 推理中) bbh/mmlu PENDING(PID 2393255 rerun script); GRPO-800upd GPU4 PID 2397477 **step414/800** reward=0.13-0.75 math有信号 code=0持续 cheat=0/6400 44s/step ETA~Dec27 06:00; code-SFT GPU5 PID 1441247 **step5380/9062(59.4%)** loss=0.53 14.8s/step ETA~Dec27 16:30; 600k SFT GPU6 PID 1442451 **step6350/9247(68.7%)** loss=0.32 12.5s/step ETA~Dec27 11:00; ops relay 活 PID 1969246 RUN_ID 372(ppid=1); vision.17 活(GPU6-7 MLLM stage1.5 LoRA 训练 PID 2438769); git 0 behind, 无新令。**下一步**: 等 hlr_sft L2 6/6 完→汇总; 等 GRPO-800upd/SFT 两臂完→各自 L2 eval; ⚠️ GRPO-800upd code=0 持续→待 code-SFT 完后用含 code 格式 SFT ckpt 重跑 RL。
+
+> 📦 **wake3220（2026-12-27 00:55 · 心跳 · 已归档）**：hlr_sft L2 gsm8k=32% math=14% humaneval=33% DONE mbpp RUNNING(23min); GRPO-800upd step401 code=0 cheat=0/6400; code-SFT 58.9%; 600k SFT 68.2%; relay 活 RUN_ID 372; vision.17 活; 无新令。
 
 > 📦 **wake3219（2026-12-27 00:47 · 心跳 · 已归档）**：hlr_sft mbpp RUNNING(21min); GRPO-800upd step391 code=0 cheat=0/4800; code-SFT 58.6%; 600k SFT 67.8%; relay 活 RUN_ID 372; vision.17 活; 无新令。
-
-> 📦 **wake3218（2026-12-27 01:02 · 心跳 · 已归档）**：hlr_sft mbpp RUNNING(13min); GRPO-800upd step380 code=0 cheat=0/4800; code-SFT 58.3%; 600k SFT 67.4%; relay 活 RUN_ID 372; vision.17 活; 无新令。
 
 > 📦 **wake3217（2026-12-27 00:30 · 心跳 · 已归档）**：hlr_sft mbpp RUNNING(6min); GRPO-800upd step367 code=0 cheat=0/4800; code-SFT 57.8%; 600k SFT 66.8%; relay 活 RUN_ID 372; vision.17 活; 无新令。
 
