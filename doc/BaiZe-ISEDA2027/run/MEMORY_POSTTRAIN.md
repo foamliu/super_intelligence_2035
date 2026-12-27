@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:0x] **wake3296 · 心跳+relay重启+rebase-apply修复**: relay 死(PID 1969246 不在)→重启(PID 3272275); git rebase-apply 残留→rm -rf 修复; **GRPO-800upd L2 6/6闭=32.67% NEGATIVE**(已落盘); **600k SFT L2 eval**: gsm8k=37% DONE, math RUNNING(PID 3239446, ~54min, CPU Mamba slow); code-enhanced_290k SFT(GPU5 PID 1441247) step 8550/9062(**94.4%**) 14.8s/step ETA~2h; magicoder_245k SFT(GPU4 PID 3162685) step~728/7684(9.5%) 14.1s/step ETA~27h; openmath2_50k SFT(GPU6 PID 3162735) step~642/1559(41.2%) 16.0s/step ETA~4h; GPU4-6 全100%; vision.17 活(GPU7 PID 2875831); inbox 无新令(RUN_ID 372=600k通知,已知); 4个wait脚本活; **下一步**: 等 600k math完→600k 6/6闭; code-enhanced~2h完→wait script自动L2 eval; openmath2~4h完; magicoder~27h.
+> [14:2x] **wake3297 · 心跳+relay去重**: relay 2副本(1969246=26h + 3272275=10min)→kill新留旧(1969246); **600k SFT L2 eval**: gsm8k=37% DONE, math RUNNING(PID 3239446, ~68min, 329%CPU, Mamba slow, results dir 仍空); code-enhanced_290k SFT(GPU5 PID 1441247) step 8600/9062(**94.9%**) 14.8s/step ETA~1h54m; magicoder_245k SFT(GPU4 PID 3162685) step 750/7684(**9.8%**) 14.0s/step ETA~27h; openmath2_50k SFT(GPU6 PID 3162735) step 660/1559(**42.3%**) 16.0s/step ETA~4h; GPU4-6 全100%; vision.17 活(GPU7 PID 2875831, 600k MLLM stage2 训练中, 272%CPU); inbox 无新令(RUN_ID 372=600k通知,已知); 4个wait脚本活; **下一步**: 等 600k math完→600k 6/6闭; code-enhanced~2h完→wait script自动L2 eval; openmath2~4h完; magicoder~27h.
+
+> 📦 **wake3296（2026-12-27 14:0x · 心跳+relay重启+rebase-apply修复 · 已归档）**：relay 死(PID 1969246 不在)→重启(PID 3272275); git rebase-apply 残留→rm -rf 修复; GRPO-800upd L2 6/6闭=32.67% NEGATIVE; 600k gsm8k=37% DONE math RUNNING; code-SFT 94.4%; magicoder 728/7684; openmath2 642/1559; 无新令。
 
 > 📦 **wake3295（2026-12-27 13:2x · 心跳 · 已归档）**：relay 活(1969246); GRPO-800upd L2 6/6闭=32.67% NEGATIVE; 600k gsm8k=37% DONE math RUNNING; code-SFT 92.3%; magicoder 490/7684; openmath2 430/1559; 无新令。
 
