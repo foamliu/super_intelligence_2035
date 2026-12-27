@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:3x] **wake3366 · 心跳**: relay 活(PID3866572); **3 SFT 健康**: magicoder_245k GPU4 step4690/7684(61.0% 13.9s/step ETA~11.5h loss~0.34); combined_math_80k_600k GPU5 step1780/2524(70.5% 10.6s/step ETA~2.2h→~07:50 loss~0.25); math_heavy_300k_600k GPU6 step850/10507(8.1% 12.1s/step ETA~32.3h loss~0.39); **metamath_50k_600k 6/6 DONE**=33.67%; **openhermes_50k_600k 2/6**: gsm8k=25% math=19% humaneval RUNNING(PID3845034 ~1h11m) mbpp RUNNING(PID3874898 ~28m) bbh+mmlu PENDING; run_l2_missing.sh alive(PID3805938); **5 wait scripts alive**; **vision.17 活**(loop PID1848345, MEMORY mtime 05:04); inbox 无新 posttrain 令(latest=RUN_ID374→.29 harness); git 0/0。
+> [06:1x] **wake3367 · 心跳**: relay 死→重启(PID3916717 @06:09); **3 SFT 健康**: magicoder_245k GPU4 step4850/7684(63.1% 13.9s/step ETA~10.9h→~17:00 loss~0.30); combined_math_80k_600k GPU5 step1980/2524(78.4% 10.6s/step ETA~1.6h→~07:50 loss~0.24); math_heavy_300k_600k GPU6 step1020/10507(9.7% 12.1s/step ETA~31.9h loss~0.42); **metamath_50k_600k 6/6 DONE**=33.67%; **openhermes_50k_600k 2/6**: gsm8k=25% math=19% humaneval+mbpp RUNNING(bbh+mmlu PENDING); run_l2_missing.sh alive(PID3805938); **5 wait scripts alive**; **vision.17 活**(MEMORY mtime 05:04); inbox 无新 posttrain 令(latest=RUN_ID374→.29 harness); git 0/0。
 
-> 📦 **wake3355~3365（2026-12-28 03:4x~05:2x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→61.0%; combined_math 46.0%→70.5%; math_heavy 2.9%→8.1%; metamath 3/6→6/6(l2_avg=33.67%); openhermes 1/6→2/6(math=19%); vision.17 活; 无新令。
+> 📦 **wake3355~3366（2026-12-28 03:4x~06:0x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→63.1%; combined_math 46.0%→78.4%; math_heavy 2.9%→9.7%; metamath 3/6→6/6(l2_avg=33.67%); openhermes 1/6→2/6(math=19%); vision.17 活; 无新令。
 
 > 📦 **wake3350~3353（2026-12-28 02:4x~03:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 51.8%→54.5%; combined_math 33.7%→44.8%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
 
