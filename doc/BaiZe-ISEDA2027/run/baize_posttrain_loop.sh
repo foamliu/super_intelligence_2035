@@ -43,8 +43,10 @@ LLM_STATE="/tmp/baize_posttrain_llm_idx"
 # （bpt_zhulong_* = posttrain 对 zhulong run 的归因分析，非 zhulong 文件），无跨线重叠。
 _pt_in_whitelist() {
     case "$1" in
-        "$REL/MEMORY_POSTTRAIN.md"|"$REL/EXPERIMENTS_POSTTRAIN.md"|"$REL/BAIZE_POSTTRAIN_TASK.md"|"$REL/ARCHIVE_OPERATOR_POSTTRAIN.md") return 0;;
+        "$REL/MEMORY_POSTTRAIN.md"|"$REL/EXPERIMENTS_POSTTRAIN.md"|"$REL/ARCHIVE_OPERATOR_POSTTRAIN.md") return 0;;
+        # 2026-12-27 fix：BAIZE_POSTTRAIN_TASK.md 是用户资产（只读）→ 移出白名单，绝不提交（否则会把陈旧副本推回去删掉用户令）
         "$REL/daily-memories-posttrain"/*) return 0;;
+        "$REL/baize_*_loop.sh") return 1;;   # 2026-12-27 fix: loop 脚本自身不进白名单（否则陈旧副本把本次 fix 回滚——事故 38d70b5650）
         "$REL/baize_posttrain_"*) return 0;;
         "$REL/baseline_"*) return 0;;   # §E.2 deliverable baseline_<arm>_run<N>_pertask.json + interim (added wake651)
         "$REL/bpt_"*) return 0;;
@@ -81,6 +83,8 @@ git_sync_and_push() {
         echo "[push] fetch FAILED (network?) - skip this cycle."
         return
     fi
+    # 2026-12-27 fix：TASK 文件是用户资产——只对齐 origin 最新版（等价于「只 pull 这一个文件」），绝不提交
+    git checkout origin/main -- "$REL/BAIZE_POSTTRAIN_TASK.md" >/dev/null 2>&1 || true
 
     # 收集共享树里 changed+untracked 路径，与白名单求交
     local CHANGED P PATHS=()
