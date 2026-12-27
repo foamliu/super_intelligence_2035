@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 13:0x · r594 · 13:00 时窗）**：作者 **3069** 人（编号最大 **3069**，本轮 **+16**）：`#1374 Searching for Activation Functions（Swish）` → 新 **Prajit Ramachandran #3054**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446** 增补 #1374 代表作）；`#1375 Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）` → 新 **Du Tran #3055 / Lubomir Bourdev #3056 / Manohar Paluri #3057**（3；论文时 Facebook AI Research / Dartmouth College〔PDF 首页〕；只建档；既有 **Rob Fergus #1798 / Lorenzo Torresani #627** 增补 #1375 代表作）；`#1376 MS MARCO` → 新 **Payal Bajaj #3058 / Daniel Campos #3059 / Nick Craswell #3060 / Li Deng #3061 / Rangan Majumder #3062 / Andrew McNamara #3063 / Bhaskar Mitra #3064 / Tri Nguyen #3065 / Mir Rosenberg #3066 / Alina Stoica #3067 / Saurabh Tiwary #3068 / Tong Wang #3069**（12；论文时 Microsoft AI & Research〔PDF 首页〕；只建档；既有 **Jianfeng Gao #1907 / Xiaodong Liu #1905 / Xia Song #2692** 增补 #1376 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 12:0x · r592 · 12:00 时窗）**：作者 **3053** 人（编号最大 **3053**，本轮 **+2**）：`#1371 ViLBERT` → 新 **Stefan Lee #3052**（1；论文时 Oregon State University〔PDF 首页〕；只建档；既有 **Jiasen Lu #1648 / Dhruv Batra #621 / Devi Parikh #620** 增补 #1371 代表作）；`#1372 MaskFormer` → 0 新（既有 **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191** 增补 #1372 代表作）；`#1373 MPNet` → 新 **Jianfeng Lu #3053**（1；论文时 Nanjing University of Science and Technology〔PDF 首页〕；只建档；既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Tie-Yan Liu #1310** 增补 #1373 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 11:0x · r591 · 11:00 时窗）**：作者 **3051** 人（编号最大 **3051**，本轮 **+7**）：`#1368 Objects as Points` → 新 **Xingyi Zhou #3045 / Dequan Wang #3046 / Philipp Krähenbühl #3047**（3；论文时 UT Austin / UC Berkeley〔PDF 首页〕；只建档）；`#1369 Deep SORT` → 新 **Nicolai Wojke #3048 / Alex Bewley #3049 / Dietrich Paulus #3050**（3；论文时 University of Koblenz-Landau / Queensland University of Technology〔PDF 首页〕；只建档）；`#1370 Dilated Convolutions` → 新 **Fisher Yu #3051**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Vladlen Koltun #2529** 增补 #1370 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 10:0x · r590 · 10:00 时窗）**：作者 **3044** 人（编号最大 **3044**，本轮 **+21**：`#1365 CosFace` → 新 **Hao Wang #3024（⚠️ 与既有 #188 Hao Wang〔北京科技大学〕同名不同人，未合并）/ Yitong Wang #3025 / Zheng Zhou #3026 / Xing Ji #3027 / Dihong Gong #3028 / Jingchao Zhou #3029 / Zhifeng Li #3030 / Wei Liu #3031**（8；论文时 Tencent AI Lab〔PDF 首页〕；只建档）；`#1366 SRGAN` → 新 **Christian Ledig #3032 / Lucas Theis #3033 / Ferenc Huszár #3034 / Jose Caballero #3035 / Andrew Cunningham #3036 / Alejandro Acosta #3037 / Andrew Aitken #3038 / Alykhan Tejani #3039 / Johannes Totz #3040 / Zehan Wang #3041 / Wenzhe Shi #3042**（11；论文时 Twitter〔PDF 首页〕；只建档）；`#1367 GRU` → 新 **Junyoung Chung #3043 / Caglar Gulcehre #3044**（2；论文时 Université de Montréal / CIFAR〔PDF 首页〕；只建档；既有 **Kyunghyun Cho #361 / Yoshua Bengio #110** 增补 #1367 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -4053,7 +4054,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6581,7 +6582,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Thinking Machines**（co-founder & CTO；曾任 OpenAI VP of Research (Post-Training)、Google Brain Staff Research Scientist） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 二作（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
 | 邮箱 | **A 级** `barretzoph@gmail.com`（本人主页 <https://barretzoph.github.io/> 实测 `HTTP 200` / 27,657 B，页内 `mailto:` 明文；页面最后更新 2023-02 ⇒ 时效已标注） |
 | 主页 | <https://barretzoph.github.io/>（`200` / 27,657 B） |
 | X 账号 | **`@barret_zoph`**（双源：① 本人主页外链 `twitter.com/barret_zoph`；② 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X`） |
@@ -6594,7 +6595,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -8885,7 +8886,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph |
 | 机构 | **Thinking Machines（Co-founder & CTO）× 前 OpenAI（VP of Research, Post-Training）× 前 Google Brain**（AutoAugment `1805.09501` 共同一作 `*`；B 轨 #659） |
-| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） |
+| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 二作（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
 | 邮箱 | **barretzoph@gmail.com**（A 级：本人主页 <https://barretzoph.github.io/> `mailto:` 明文，2026-12-06 实测；主页注 Last update Feb 2023） |
 | 主页 | <https://barretzoph.github.io/>（`200`） |
 | X 账号 | **@barret_zoph**（双源：本人主页外链 `twitter.com/barret_zoph` + `x.com/barret_zoph` `200`，`og:title`=`Barret Zoph (@barret_zoph) on X`） |
@@ -8950,7 +8951,7 @@
 |:--|:--|
 | 姓名 | Lorenzo Torresani（`语言=英文(判据=意大利/英语姓名族属 + 美国机构)`） |
 | 机构 | **Dartmouth College（教授）· Meta AI**（TimeSformer `2102.05095` 资深作者 / 通讯机构；B 轨 #662） |
-| 代表论文 | **Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）**（`2102.05095`，B 轨 #662，资深作者，ICML 2021） |
+| 代表论文 | **Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）**（`2102.05095`，B 轨 #662，资深作者，ICML 2021） · **Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）**（**#1375** 四作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4；论文时 Dartmouth College / Facebook AI Research） |
 | 邮箱 | **未找到 A 级**（Dartmouth 主页 `cs.dartmouth.edu/~lorenzo/` 本窗 `000` 不可达；TimeSformer PDF 仅载一作 Bertasius 的 Correspondence `gberta@seas.upenn.edu` ⇒ 无本人明文邮箱，不猜） |
 | 主页 | <https://www.cs.dartmouth.edu/~lorenzo/>（本窗 `000` 不可达，待网络恢复复核） |
 | X 账号 | 未找到 X（主页不可达、未读到绑定外链，不猜） |
@@ -24282,7 +24283,7 @@
 |:--|:--|
 | 姓名 | Rob Fergus（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research, New York〔PDF 首页〕；现况未核 |
-| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015）· Intriguing properties of neural networks（**#1116** 末位；arXiv:1312.6199v4 / ICLR 2014；论文时 NYU / Facebook Inc.）· Visualizing and Understanding Convolutional Networks（**#1155** 末位；ECCV 2014，arXiv:1311.2901v3） |
+| 代表论文 | End-To-End Memory Networks（**#1114** 末位；arXiv:1503.08895v5 / NeurIPS 2015）· Intriguing properties of neural networks（**#1116** 末位；arXiv:1312.6199v4 / ICLR 2014；论文时 NYU / Facebook Inc.）· Visualizing and Understanding Convolutional Networks（**#1155** 末位；ECCV 2014，arXiv:1311.2901v3） · **Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）**（**#1375** 三作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4；论文时 Facebook AI Research） |
 | 邮箱 | PDF 2015 旧邮箱 `robfergus@fb.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25674,7 +25675,7 @@
 |:--|:--|
 | 姓名 | Xiaodong Liu（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 五作；NeurIPS 2019，arXiv:1905.03197v3） |
+| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 五作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 六作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `xiaodl@microsoft.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25700,7 +25701,7 @@
 |:--|:--|
 | 姓名 | Jianfeng Gao（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） |
+| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `jfgao@microsoft.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36041,7 +36042,7 @@
 |:--|:--|
 | 姓名 | Xia Song（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十七作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十七作；NeurIPS 2023，arXiv:2302.14045v2） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 十二作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40740,3 +40741,212 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**掩码+置换语言预训练 / 全句位置信息 / 预训练目标消融** → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：仅有 2020 旧明文邮箱 + 无 xianlun 中文版（`/abs/2004.09297v1`/`v2`/`v3` 404 已核）⇒ 只建档。 |
+
+
+### 3054. Prajit Ramachandran（待跟踪（只建档）· Searching for Activation Functions（Swish） #1374 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prajit Ramachandran（`语言=英文(判据=印度姓名族属 + 美国 Google Brain 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
+| 代表论文 | Searching for Activation Functions（**#1374** 一作（共 3 位）；arXiv:1710.05941v2，2017 预印本） |
+| 邮箱 | PDF 首页明文 2017 旧邮箱 `{prajit,barretzoph,qvl}@google.com`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**激活函数自动搜索 / Swish** → serves **pretrain / vision / SLM / harness / zhulong**；未发信：PDF 仅有 2017 旧明文邮箱 + 无 xianlun 中文版（`/abs/1710.05941v1`/`v2` 404 已核） ⇒ 只建档。 |
+
+### 3055. Du Tran（待跟踪（只建档）· Learning Spatiotemporal Features with 3D Convolutional Networks（C3D） #1375 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Du Tran（`语言=英文(判据=越南姓名族属 + 美国 Facebook AI Research / Dartmouth College 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Facebook AI Research / Dartmouth College〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）（**#1375** 一作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4） |
+| 邮箱 | PDF 首页明文旧邮箱 `{dutran,lorenzo}@cs.dartmouth.edu` / `{lubomir,robfergus,mano}@fb.com`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**3D 卷积视频表征 / C3D** → serves **vision / pretrain / data / harness / SLM / zhulong**；未发信：PDF 仅有 2014 旧明文邮箱 + 无 xianlun 中文版（`/abs/1412.0767v1`/`v4` 404 已核） ⇒ 只建档。 |
+
+### 3056. Lubomir Bourdev（待跟踪（只建档）· Learning Spatiotemporal Features with 3D Convolutional Networks（C3D） #1375 二作（共同一作 ‡））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lubomir Bourdev（`语言=英文(判据=保加利亚/东欧姓名族属 + 美国 Facebook AI Research 机构；SPEC 未列保加利亚语 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）（**#1375** 二作（共同一作 ‡）（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4） |
+| 邮箱 | PDF 首页明文旧邮箱 `{dutran,lorenzo}@cs.dartmouth.edu` / `{lubomir,robfergus,mano}@fb.com`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**3D 卷积视频表征 / C3D** → serves **vision / pretrain / data / harness / SLM / zhulong**；未发信：PDF 仅有 2014 旧明文邮箱 + 无 xianlun 中文版（`/abs/1412.0767v1`/`v4` 404 已核） ⇒ 只建档。 |
+
+### 3057. Manohar Paluri（待跟踪（只建档）· Learning Spatiotemporal Features with 3D Convolutional Networks（C3D） #1375 末作（五作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manohar Paluri（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI Research 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）（**#1375** 末作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4） |
+| 邮箱 | PDF 首页明文旧邮箱 `{dutran,lorenzo}@cs.dartmouth.edu` / `{lubomir,robfergus,mano}@fb.com`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**3D 卷积视频表征 / C3D** → serves **vision / pretrain / data / harness / SLM / zhulong**；未发信：PDF 仅有 2014 旧明文邮箱 + 无 xianlun 中文版（`/abs/1412.0767v1`/`v4` 404 已核） ⇒ 只建档。 |
+
+### 3058. Payal Bajaj（待跟踪（只建档）· MS MARCO #1376 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Payal Bajaj（`语言=英文(判据=印度姓名族属 + 美国 Microsoft AI & Research 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 一作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3059. Daniel Campos（待跟踪（只建档）· MS MARCO #1376 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Campos（`语言=英文(判据=西语系姓名族属 + 美国 Microsoft 机构；机构不在西语国家 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 二作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3060. Nick Craswell（待跟踪（只建档）· MS MARCO #1376 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nick Craswell（`语言=英文(判据=英语姓名族属 + 美国 Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 三作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3061. Li Deng（待跟踪（只建档）· MS MARCO #1376 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Deng（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；华人研究者)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 四作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3062. Rangan Majumder（待跟踪（只建档）· MS MARCO #1376 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rangan Majumder（`语言=英文(判据=印度姓名族属 + 美国 Microsoft 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 七作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3063. Andrew McNamara（待跟踪（只建档）· MS MARCO #1376 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew McNamara（`语言=英文(判据=英语/爱尔兰姓名族属 + 美国 Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 八作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3064. Bhaskar Mitra（待跟踪（只建档）· MS MARCO #1376 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bhaskar Mitra（`语言=英文(判据=印度姓名族属 + 美国 Microsoft 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 九作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3065. Tri Nguyen（待跟踪（只建档）· MS MARCO #1376 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tri Nguyen（`语言=英文(判据=越南姓名族属 + 美国 Microsoft 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 十作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3066. Mir Rosenberg（待跟踪（只建档）· MS MARCO #1376 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mir Rosenberg（`语言=英文(判据=英语/欧洲姓名族属 + 美国 Microsoft 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 十一作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3067. Alina Stoica（待跟踪（只建档）· MS MARCO #1376 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alina Stoica（`语言=英文(判据=罗马尼亚姓名族属 + 美国 Microsoft 机构；SPEC 未列罗马尼亚语 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 十三作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3068. Saurabh Tiwary（待跟踪（只建档）· MS MARCO #1376 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saurabh Tiwary（`语言=英文(判据=印度姓名族属 + 美国 Microsoft 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 十四作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3069. Tong Wang（待跟踪（只建档）· MS MARCO #1376 末作（十五作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tong Wang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；华人研究者)；未发信`） |
+| 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 末作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
