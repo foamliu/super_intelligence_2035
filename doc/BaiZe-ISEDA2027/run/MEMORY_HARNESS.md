@@ -1,5 +1,13 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 🔴 **【12:2x · 今早用户令第 2 轮（曾被 auto-commit 回滚，现已恢复）· 立即执行】** — 用户 12-27 08:12 的两条令已重新写回 `BAIZE_HARNESS_TASK.md` 顶部（54 行 + 防再覆盖注记）。**此前每轮巡检写的「无新令」= 没看到：该令 08:13（`2393d07fb1`）、10:16（`417afe843f`）两次被 harness auto-commit 删掉（`.29` 上 loop 的陈旧工作副本 `git add` 覆盖），现已第 2 次写回。**
+>
+> ① **10-way 扩 3 臂**：在 arm0-6 上加 **arm7=opencode / arm8=Pi / arm9=codex**（复用 `run/harness/run_harness.py` 现成 OpencodeDriver/PiDriver/CodexDriver，先 canary 1 题再全量；opencode 锁 v1.19.6）；SWE-bench Verified 4 组（deepseek 1213 / kimi / glm / flash 1214）→ `gen_report_10way.py` → 4 份 `run/reports/report_harness_10way_<model>_500_<run_tag>_zh.html` + 同名 summary JSON。
+>
+> ② **deepseek-v4-pro arm4（cline-patched）结果可疑 → trace 级 RCA**：arm4 Pass@1 60.4%（302/500）= deepseek 7 臂最低、空 patch 94（4 模型 arm4 最高）→ 空 patch 归因（ability vs infra）/ 跨臂跨模型对比 / harness 侧排查 / 结论+是否重跑；交付 `run/reports/report_harness_cline_deepseekv4pro_arm4_rca_zh.html`。**先做本排查。**
+>
+> ⚠️ 令原文见 `BAIZE_HARNESS_TASK.md` 顶部（若再被覆盖以 git 历史 `255ba00e3b` / `06fb06d6f3` 为准）；qwen arm6 收口不受影响。**WAITING: 0**。
+
 > 📦 12-27 12:10 例行巡检（无新令，7-way 报告 5/5 已交付 commit 3755aa5864 不变；qwen arm6 resume2 串行健康=最后一路 6/6 收口中，父 PID 1169401 ppid=1 `--lang en` 9161，bun 2986047 活跑 django runserver 0:8000 题（22min<1800s 内推进，最新写盘 django-16139 11:48）；python 重核 real 345/ability 47/infra 108/共500（~4 题/h ETA ~12-28/29）；目录 501=500 qiming__+1 stray predictions_qiming.json 待收口 eval 前清；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；git HEAD==origin/main 无分叉，本地未提交均他线不碰）→ 原文见 daily-memories-harness/2026-12-27.md。
 
 > 📦 12-27 12:06 例行巡检（无新令，7-way 报告 5/5 已交付 commit 3755aa5864 不变；qwen arm6 resume2 串行健康=最后一路 6/6 收口中，父 PID 1169401 ppid=1 `--lang en` 9161 etime 1-04:48，bun 2986047 活跑 django runserver 0:8000 题 <1800s 内推进；python 重核 real 345/ability 47/infra 108/共500（与 12:02 持平，~4 题/h ETA ~12-28/29）；目录 501=500 qiming__+1 stray predictions_qiming.json 待收口 eval 前清；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；git HEAD==origin/main 无分叉，本地未提交均他线不碰）→ 原文见 daily-memories-harness/2026-12-27.md。
