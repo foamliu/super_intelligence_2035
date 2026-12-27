@@ -1,5 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 📦 **12-27 13:58 例行巡检（无新令；10-way arm7/8/9 predict 健康推进 + codex arm9 全 quota 需重点观察 + qwen arm6 resume 健康）**：61 `run_single.py` 活跃；pred 落盘 arm7 ds 68/kimi 26/glm 86/flash 43、arm8 39/27/58/55、arm9 15/33/12/14（各 /500）；gw_proxy 12 端口（9170-9181）全 LISTEN；**codex arm9 继续 quota/rate 压顶**（deepseek 15 / glm 12 近停滞，单题 token 极重烧穿配额，空 patch 全 infra 待 resume）；qwen arm6 resume 父 1169401 ppid=1 串行健康（`--lang en` 9161）；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 无 harness 新令；整机 load 61.34 / mem avail 214G；0 卡死 0 runaway（top CPU 为 pretrain 别线进程，不碰）。
+
 > 📦 **12-27 13:54 例行巡检（无新令；10-way arm7/8/9 predict 健康推进 + codex arm9 全 quota 需重点观察 + qwen arm6 resume 健康）**：60 `run_single.py` 活跃（opencode 26 / pi 26 / codex 12 子进程）；pred 落盘 arm7 ds 59/kimi 24/glm 80/flash 37、arm8 38/26/54/49、arm9 16/29/12/13（各 /500）；gw_proxy 12 端口（9170-9181）全 LISTEN；**codex arm9 继续 quota/rate 压顶**（deepseek 16 / glm 12 近停滞，单题 token 极重烧穿配额，空 patch 全 infra 待 resume）；qwen arm6 resume 父 1169401 ppid=1 串行健康（`--lang en` 9161，etime 1d6h）；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；整机 load 61.62 / mem avail 216G；0 卡死 0 runaway。
 
 > 📦 **12-27 13:49 例行巡检（无新令；10-way arm7/8/9 predict 健康推进 + codex arm9 全 quota 需重点观察 + qwen arm6 resume 健康）**：57 `run_single.py` 活跃（opencode/pi/codex 混跑）；pred 落盘 arm7 ds 57/kimi 20/glm 71/flash 37、arm8 38/25/51/46、arm9 16/28/12/12（各 /500）；gw_proxy 12 端口（9170-9181）全 LISTEN；**codex arm9 现盘文件 100% 带 `_quota_blocked`+`_rate_limited`（4 组 16/28/12/12 全中）**：样本 astropy-12907 `model_patch=0` 但 `total_tokens=1,464,740`（1.46M tok/题）+ `_rerun_done=true` ⇒ 单题 token 极重烧穿配额、空 patch 全为 infra 待 resume（`adaptive_429_watcher` 5 run_tag 全活，active codex 9 进程：ds1/flash2/glm1/kimi5）；qwen arm6 resume 父 1169401 ppid=1 串行健康（`--lang en` 9161，目录 500 qiming__，bun 3519274 活跑 django FileField storage 题）；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；整机 load 56.50 / mem avail 214G；0 卡死 0 runaway。
@@ -76,7 +78,7 @@ ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html +
 
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告 + 🔴 qiming 语言消融 ✅ + arm6=qiming 英文 500×5 组 ✅(7×500，qwen resume 串行中) + 🔴🔴 **10-way 扩 3 臂(arm7=opencode/arm8=pi/arm9=codex) canary✅ 全量 4 组×3 臂=12 predict 已起(59 run_single 活跃)** + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                          当前动作:   12-27 13:54 · 10-way 扩 3 臂 predict 推进中(60 run_single；pred arm7 ds59/k24/g80/f37 · arm8 38/26/54/49 · arm9 16/29/12/13 各/500)；codex arm9 现盘 100% 带 quota/rate(空 patch infra 待 resume，单题 ~1.46M tok 烧配额，ds16/glm12 近停滞)。
+                          当前动作:   12-27 13:58 · 10-way 扩 3 臂 predict 推进中(61 run_single；pred arm7 ds68/k26/g86/f43 · arm8 39/27/58/55 · arm9 15/33/12/14 各/500)；codex arm9 继续 quota/rate 压顶(空 patch infra 待 resume，单题 token 极重烧配额，ds15/glm12 近停滞)。
                      下一步:   ① 10-way：等 12 路 predict 收口(含 infra/quota 空 patch resume)→ `eval_swebench_arm789_any_model.sh` 出 eval_ablate_arm<7|8|9>_* → `gen_report_10way.py` 出 4 份 report_harness_10way_<model>_500_<run_tag>_zh.html + summary JSON。② qwen arm6 resume 收口(real 353/500)→单路报告(第6/6路)→补 qwen 7-way。③ arm4 超时54题重跑(可选)。
                 阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU。② codex arm9 白天 429/quota 重(自适应回退已生效，infra 空 patch 待 resume；codex 单题 token 极重烧配额，收口时需重点 resume)。③ qwen arm6 白天 429 配额风险(串行错峰)。
     ERROR_COUNT:  0
