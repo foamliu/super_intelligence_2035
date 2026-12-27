@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 12:0x · r592 · 12:00 时窗）**：作者 **3053** 人（编号最大 **3053**，本轮 **+2**）：`#1371 ViLBERT` → 新 **Stefan Lee #3052**（1；论文时 Oregon State University〔PDF 首页〕；只建档；既有 **Jiasen Lu #1648 / Dhruv Batra #621 / Devi Parikh #620** 增补 #1371 代表作）；`#1372 MaskFormer` → 0 新（既有 **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191** 增补 #1372 代表作）；`#1373 MPNet` → 新 **Jianfeng Lu #3053**（1；论文时 Nanjing University of Science and Technology〔PDF 首页〕；只建档；既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Tie-Yan Liu #1310** 增补 #1373 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 11:0x · r591 · 11:00 时窗）**：作者 **3051** 人（编号最大 **3051**，本轮 **+7**）：`#1368 Objects as Points` → 新 **Xingyi Zhou #3045 / Dequan Wang #3046 / Philipp Krähenbühl #3047**（3；论文时 UT Austin / UC Berkeley〔PDF 首页〕；只建档）；`#1369 Deep SORT` → 新 **Nicolai Wojke #3048 / Alex Bewley #3049 / Dietrich Paulus #3050**（3；论文时 University of Koblenz-Landau / Queensland University of Technology〔PDF 首页〕；只建档）；`#1370 Dilated Convolutions` → 新 **Fisher Yu #3051**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Vladlen Koltun #2529** 增补 #1370 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 10:0x · r590 · 10:00 时窗）**：作者 **3044** 人（编号最大 **3044**，本轮 **+21**：`#1365 CosFace` → 新 **Hao Wang #3024（⚠️ 与既有 #188 Hao Wang〔北京科技大学〕同名不同人，未合并）/ Yitong Wang #3025 / Zheng Zhou #3026 / Xing Ji #3027 / Dihong Gong #3028 / Jingchao Zhou #3029 / Zhifeng Li #3030 / Wei Liu #3031**（8；论文时 Tencent AI Lab〔PDF 首页〕；只建档）；`#1366 SRGAN` → 新 **Christian Ledig #3032 / Lucas Theis #3033 / Ferenc Huszár #3034 / Jose Caballero #3035 / Andrew Cunningham #3036 / Alejandro Acosta #3037 / Andrew Aitken #3038 / Alykhan Tejani #3039 / Johannes Totz #3040 / Zehan Wang #3041 / Wenzhe Shi #3042**（11；论文时 Twitter〔PDF 首页〕；只建档）；`#1367 GRU` → 新 **Junyoung Chung #3043 / Caglar Gulcehre #3044**（2；论文时 Université de Montréal / CIFAR〔PDF 首页〕；只建档；既有 **Kyunghyun Cho #361 / Yoshua Bengio #110** 增补 #1367 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 09:0x · r589 · 09:00 时窗）**：作者 **3023** 人（编号最大 **3023**，本轮 **+5**：`#1362 Exploring the Limits of Language Modeling` → 0 新（既有 **Rafal Józefowicz #2346 / Oriol Vinyals #36 / Mike Schuster #2381 / Noam Shazeer #4 / Yonghui Wu #2308** 增补 #1362 代表作）；`#1363 Universal Transformers` → 新 **Stephan Gouws #3019**（1；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Mostafa Dehghani #338 / Oriol Vinyals #36 / Jakob Uszkoreit #1872 / Łukasz Kaiser #358** 增补 #1363 代表作）；`#1364 Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields` → 新 **Zhe Cao #3020 / Tomas Simon #3021 / Shih-En Wei #3022 / Yaser Sheikh #3023**（4；论文时 The Robotics Institute, Carnegie Mellon University〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -8858,7 +8859,7 @@
 |:--|:--|
 | 姓名 | Devi Parikh（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology（Associate Professor）× Yutori AI（Co-CEO）**（Grad-CAM `1610.02391` 共同作者，PDF 上标 Georgia Tech；X bio 自述现 Yutori） |
-| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；**Make-A-Video: Text-to-Video Generation without Text-Video Data**（`2209.14792`，B 轨 **#1293**，十一作；ICLR 2023，论文时 Meta AI）；视觉问答 / 视觉归因方向 |
+| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；**Make-A-Video: Text-to-Video Generation without Text-Video Data**（`2209.14792`，B 轨 **#1293**，十一作；ICLR 2023，论文时 Meta AI）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 三作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；视觉问答 / 视觉归因方向 |
 | 邮箱 | **deviparikh.dp@gmail.com**（A 级：本人主页 <https://deviparikh.com/> `mailto:` 明文，2026-12-06 实测） |
 | 主页 | <https://deviparikh.com/>（`200`） |
 | X 账号 | **@deviparikh**（三重：本人主页外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`，bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.`） |
@@ -8871,7 +8872,7 @@
 |:--|:--|
 | 姓名 | Dhruv Batra（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology × Yutori AI（Co-founder & Chief Scientist；前 Meta FAIR 具身 AI 负责人）**（Grad-CAM `1610.02391` 共同作者） |
-| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；视觉与语言 / 具身 agent 方向 |
+| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 二作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；视觉与语言 / 具身 agent 方向 |
 | 邮箱 | `dbatra@gatech.edu`（B 级：2016 论文 PDF 首页明文；现机构为 Yutori，**可能失效、不据此发信**；主页未列明文邮箱） |
 | 主页 | <https://dhruvbatra.com/>（`200`；`dhruvbatra.github.io` 302 跳同一页） |
 | X 账号 | **@DhruvBatra_**（双源：本人主页外链 `twitter.com/DhruvBatra_`〔另 `@DhruvBatraDB` 实测 `404`〕+ `x.com/DhruvBatra_` `200`，`og:title`=`Dhruv Batra (@DhruvBatra_) on X`，bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.`） |
@@ -17830,7 +17831,7 @@
 |:--|:--|
 | 姓名 | Tie-Yan Liu（`语言=待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
-| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 末作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） |
 | 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `tie-yan.liu@microsoft.com`；MSRA 人物页 `https://www.microsoft.com/en-us/research/people/tyliu/` `HTTP 200` / 202,211 B 无明文邮箱）⇒ 只建档、不猜 |
 | 主页 | <https://www.microsoft.com/en-us/research/people/tyliu/>（`HTTP 200` / 202,211 B，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -22271,7 +22272,7 @@
 |:--|:--|
 | 姓名 | Jiasen Lu（`语言=中文(判据=拼音姓名族属 Jiasen Lu + 论文时机构未列；未发信)`） |
 | 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
-| 代表论文 | VQA: Visual Question Answering（**#1058** 三作；arXiv v7 标注共同一作；ICCV 2015 pp.2425–2433） |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 三作；arXiv v7 标注共同一作；ICCV 2015 pp.2425–2433） · **ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 一作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research） |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29415,7 +29416,7 @@
 |:--|:--|
 | 姓名 | Bowen Cheng（`语言=中文(判据=拼音姓名族属 Bowen Cheng + FAIR/UIUC 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR) / University of Illinois at Urbana-Champaign (UIUC)〔PDF 首页〕；现况未核 |
-| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 一作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 一作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） · **Per-Pixel Classification is Not All You Need for Semantic Segmentation（MaskFormer）**（**#1372** 一作；NeurIPS 2021 pp.17864–17875，arXiv:2107.06278v2，论文时 Facebook AI Research / UIUC） |
 | 邮箱 | PDF 首页无个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29429,7 +29430,7 @@
 |:--|:--|
 | 姓名 | Alexander G. Schwing（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Alexander Schwing + UIUC 机构；未发信)`） |
 | 机构 | 论文时 University of Illinois at Urbana-Champaign (UIUC)〔PDF 首页〕；现况未核 |
-| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 三作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 三作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） · **Per-Pixel Classification is Not All You Need for Semantic Segmentation（MaskFormer）**（**#1372** 二作；NeurIPS 2021 pp.17864–17875，arXiv:2107.06278v2，论文时 UIUC） |
 | 邮箱 | PDF 首页无个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29443,7 +29444,7 @@
 |:--|:--|
 | 姓名 | Alexander Kirillov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Alexander Kirillov + FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 四作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 四作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） · **Per-Pixel Classification is Not All You Need for Semantic Segmentation（MaskFormer）**（**#1372** 三作 / 末作；NeurIPS 2021 pp.17864–17875，arXiv:2107.06278v2，论文时 Facebook AI Research） |
 | 邮箱 | PDF 首页无个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34051,7 +34052,7 @@
 |:--|:--|
 | 姓名 | Kaitao Song（`语言=中文(判据=拼音姓名族属 Kaitao Song + 中国机构；未发信)`） |
 | 机构 | 论文时 Nanjing University of Science and Technology〔PDF 首页〕；现况未核 |
-| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 五作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 五作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 一作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Nanjing University of Science and Technology） |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36081,7 +36082,7 @@
 |:--|:--|
 | 姓名 | Xu Tan（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 三作；NeurIPS 2019，arXiv:1905.09263v5） |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 三作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 二作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `xuta@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36094,7 +36095,7 @@
 |:--|:--|
 | 姓名 | Tao Qin（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 三作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `taoqin@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40713,3 +40714,29 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**膨胀卷积 / 稠密预测 / 感受野设计** → serves **vision / harness / data / pretrain / SLM / zhulong / designflow**；未发信：无明文邮箱 + 无 xianlun 中文版（`/abs/1511.07122v1`/`v2`/`v3` 404 已核）⇒ 只建档。 |
+
+### 3052. Stefan Lee（待跟踪（只建档）· ViLBERT #1371 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stefan Lee（`语言=英文(判据=英语姓名族属 + 美国 Oregon State University 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Oregon State University〔PDF 首页〕；现况未核 |
+| 代表论文 | ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks（**#1371** 末作（共 4 位）；NeurIPS 2019 pp.13–23，arXiv:1908.02265v1，论文时 Oregon State University） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视觉-语言预训练 / 双流 co-attention / 区域-文本对齐** → serves **pretrain / vision / posttrain / harness / data / SLM / zhulong / designflow**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1908.02265v1`/`v2`/`v3` 404 已核）⇒ 只建档。 |
+
+### 3053. Jianfeng Lu（待跟踪（只建档）· MPNet #1373 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianfeng Lu（`语言=中文(判据=拼音姓名族属 + 中国 Nanjing University of Science and Technology 机构；未发信)`） |
+| 机构 | 论文时 Nanjing University of Science and Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | MPNet: Masked and Permuted Pre-training for Language Understanding（**#1373** 四作（共 5 位）；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Nanjing University of Science and Technology） |
+| 邮箱 | PDF 首页明文 2020 旧邮箱 `{kt.song,lujf}@njust.edu.cn`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**掩码+置换语言预训练 / 全句位置信息 / 预训练目标消融** → serves **pretrain / posttrain / harness / data / SLM / zhulong**；未发信：仅有 2020 旧明文邮箱 + 无 xianlun 中文版（`/abs/2004.09297v1`/`v2`/`v3` 404 已核）⇒ 只建档。 |
