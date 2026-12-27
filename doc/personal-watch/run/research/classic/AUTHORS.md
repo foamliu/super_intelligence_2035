@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 09:0x · r589 · 09:00 时窗）**：作者 **3023** 人（编号最大 **3023**，本轮 **+5**：`#1362 Exploring the Limits of Language Modeling` → 0 新（既有 **Rafal Józefowicz #2346 / Oriol Vinyals #36 / Mike Schuster #2381 / Noam Shazeer #4 / Yonghui Wu #2308** 增补 #1362 代表作）；`#1363 Universal Transformers` → 新 **Stephan Gouws #3019**（1；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Mostafa Dehghani #338 / Oriol Vinyals #36 / Jakob Uszkoreit #1872 / Łukasz Kaiser #358** 增补 #1363 代表作）；`#1364 Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields` → 新 **Zhe Cao #3020 / Tomas Simon #3021 / Shih-En Wei #3022 / Yaser Sheikh #3023**（4；论文时 The Robotics Institute, Carnegie Mellon University〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 08:0x · r588 · 08:00 时窗）**：作者 **3018** 人（编号最大 **3018**，本轮 **+10**：`#1359 V-JEPA 2` → 新 **David Fan #3009 / Franziska Meier #3010**（2；论文时 FAIR at Meta / Mila〔PDF 首页〕；只建档；既有 **Mahmoud Assran #1855 / Adrien Bardes #1769 / Nicolas Ballas #1858 / Yann LeCun #109** 增补 #1359 代表作）；`#1360 SWE-Bench Pro` → 新 **Xiang Deng #3011 / Jeff Da #3012 / Edwin Pan #3013**（3；论文时 Scale AI〔PDF 首页〕；只建档）；`#1361 FrontierMath` → 新 **Elliot Glazer #3014 / Ege Erdil #3015 / Tamay Besiroglu #3016 / Evan Chen #3017 / Alex Gunning #3018**（5；论文时 Epoch AI / MIT / Harvard 等〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 07:0x · r587 · 07:00 时窗）**：作者 **3008** 人（编号最大 **3008**，本轮 **+8**：`#1356 DPT` → 新 **René Ranftl #3001**（1；论文时 Intel Labs〔PDF 首页〕；只建档；既有 **Alexey Bochkovskiy #2514 / Vladlen Koltun #2529** 增补 #1356 代表作）；`#1357 Informer` → 新 **Haoyi Zhou #3002 / Shanghang Zhang #3003 / Jieqi Peng #3004 / Shuai Zhang #3005 / Jianxin Li #3006 / Hui Xiong #3007 / Wancai Zhang #3008**（7；论文时 Beihang University / UC Berkeley / Rutgers University / SEDD Company〔PDF 首页〕；只建档）；`#1358 GQA` → 0 新（既有 **Drew A. Hudson #1746 / Christopher D. Manning #459** 增补 #1358 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 06:0x · r586 · 06:00 时窗）**：作者 **3000** 人（编号最大 **3000**，本轮 **+4**：`#1353 Two-Stream Convolutional Networks` → 0 新（既有 **Karen Simonyan #406 / Andrew Zisserman #405** 增补 #1353 代表作）；`#1354 PixelCNN++` → 新 **Andrej Karpathy #2997**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Diederik P. Kingma #99** 增补 #1354 代表作）；`#1355 Swin Transformer V2` → 新 **Yixuan Wei #2998 / Jia Ning #2999 / Baining Guo #3000**（3；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Ze Liu #161 / Han Hu #2093 / Yutong Lin #2917 / Zhuliang Yao #2919 / Zhenda Xie #2914 / Yue Cao #2916 / Zheng Zhang #2915 / Li Dong #485 / Furu Wei #139** 增补 #1355 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -562,7 +563,7 @@
 |:--|:--|
 | 姓名 | Noam Shazeer |
 | 机构 | Google DeepMind（OpenAlex 记为 Google，为论文发表时机构） |
-| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，一作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
+| 代表论文 | Attention Is All You Need（二作）· 后续 MoE / 稀疏专家系列 · **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 七作；arXiv:2202.08906v2） · **GSPMD（#1223 十二作；arXiv:2105.04663v2）** · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，一作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** · **Exploring the Limits of Language Modeling（#1362，四作；arXiv:1602.02410v2；论文时 Google Brain）** |
 | 邮箱 | **未找到**（无个人主页可取） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X** |
@@ -982,7 +983,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） · **Exploring the Limits of Language Modeling（#1362，二作；arXiv:1602.02410v2；论文时 Google Brain）** · **Universal Transformers（#1363，三作；ICLR 2019，arXiv:1807.03819v3；论文时 DeepMind）** |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -5181,7 +5182,7 @@
 |:--|:--|
 | 姓名 | Mostafa Dehghani（`语言=英文(判据=姓名族属波斯/伊朗，不属中/日/韩；机构 Google DeepMind ⇒ 英文)`） |
 | 机构 | **Google DeepMind**（论文署名时为 Google Research / Brain；本轮**未独立核验当前人员页**） |
-| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`）· **Long Range Arena: A Benchmark for Efficient Transformers**（**#1124** 二作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） |
+| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`）· **Long Range Arena: A Benchmark for Efficient Transformers**（**#1124** 二作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） · **Universal Transformers（#1363，一作〔共同一作 *〕；ICLR 2019，arXiv:1807.03819v3）** |
 | 邮箱 | **dehghani@google.com**（来源：ar5iv 全文 `2205.05131` `200` / 633,921 B 首页明文，出现 **6** 次；⚠️ **单源、2022 年论文页地址**，未找到独立主页二次核实 ⇒ 发信前须再核） |
 | 主页 | **未找到**（`mostafadehghani.com` 实测 `200` 但为**同名商业站**（`/business/`、`/contact/`），非研究者本人 ⇒ 不采用、不引用其 `contact@` 地址） |
 | X 账号 | **未找到**（`x.com/m_dehghani` 经代理 `200` 但 `og:description` = `1 followers · 3 following` ⇒ 判为他人账号；不记、不猜） |
@@ -5443,7 +5444,7 @@
 |:--|:--|
 | 姓名 | Łukasz Kaiser（`语言=英文(判据=波兰姓名族属无对应母语栏 + 美国 Google 机构；无中/日/韩信号 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（Reformer 论文期 Google Brain；Transformer 共同作者） |
-| 代表论文 | **Reformer: The Efficient Transformer**（`2001.04451`，B 轨 #390，二作）· **Attention Is All You Need**（`1706.03762`，B 轨表内）· Tensor2Tensor / Neural GPUs · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十八作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | **Reformer: The Efficient Transformer**（`2001.04451`，B 轨 #390，二作）· **Attention Is All You Need**（`1706.03762`，B 轨表内）· Tensor2Tensor / Neural GPUs · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十八作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Universal Transformers（#1363，末作〔共同一作 *〕；ICLR 2019，arXiv:1807.03819v3）** |
 | 邮箱 | **未找到当前明文**（`lukaszkaiser.com` 与 `www.lukaszkaiser.com` 均 `HTTP 200` / **114 B** 停放页；`research.google` 人员页本机 `000` ⇒ 不用论文旧地址、不猜） |
 | 主页 | **未找到**（上述域名仅停放页；无其他可核个人页） |
 | X 账号 | **单源未核**：`x.com/lukaszkaiser` 经代理 `200` / 174,299 B，`og:title` = `Lukasz Kaiser (@lukaszkaiser) on X`、`og:description` = `14273 followers · 99 following. San Francisco.`；但**无可核主页外链作第二源** ⇒ 🚫 不计入已核验、不 follow |
@@ -25241,7 +25242,7 @@
 |:--|:--|
 | 姓名 | Jakob Uszkoreit（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十六作；TACL 7:453–466，2019） · **Self-Attention with Relative Position Representations（#1284 二作；NAACL 2018，arXiv:1803.02155v2；论文时 Google Brain）** |
+| 代表论文 | Natural Questions: A Benchmark for Question Answering Research（**#1134** 十六作；TACL 7:453–466，2019） · **Self-Attention with Relative Position Representations（#1284 二作；NAACL 2018，arXiv:1803.02155v2；论文时 Google Brain）** · **Universal Transformers（#1363，四作；ICLR 2019，arXiv:1807.03819v3）** |
 | 邮箱 | PDF 首页仅项目邮箱 `natural-questions@google.com`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31044,7 +31045,7 @@
 |:--|:--|
 | 姓名 | Yonghui Wu（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 十五作；arXiv:2105.04663v2） |
+| 代表论文 | GSPMD: General and Scalable Parallelization for ML Computation Graphs（**#1223** 十五作；arXiv:2105.04663v2） · **Exploring the Limits of Language Modeling（#1362，末作；arXiv:1602.02410v2；论文时 Google Brain）** |
 | 邮箱 | PDF 首页未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31538,7 +31539,7 @@
 |:--|:--|
 | 姓名 | Rafal Józefowicz（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Exploring the Limits of Language Modeling（#1362，一作；arXiv:1602.02410v2；论文时 Google Brain）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31993,7 +31994,7 @@
 |:--|:--|
 | 姓名 | Mike Schuster（`语言=英文(判据=英语姓名族属 Schuster + 美国 Google Research 机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 二十六作；arXiv:1603.04467v2；2016 白皮书） |
+| 代表论文 | TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（**#1236** 二十六作；arXiv:1603.04467v2；2016 白皮书） · **Exploring the Limits of Language Modeling（#1362，三作；arXiv:1602.02410v2；论文时 Google Brain）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40281,3 +40282,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**原创数学难题 / 自动验证** → serves **harness / zhulong / data / pretrain / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2411.04872v1` 404 已核）⇒ 只建档。 |
+
+### 3019. Stephan Gouws（待跟踪（只建档）· Universal Transformers #1363 二作〔共同一作 *〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephan Gouws（`语言=英文(判据=南非/英语姓名族属 + 论文时 DeepMind；无中/日/韩信号 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Universal Transformers（**#1363** 二作（共 5 位；共同一作 *）；ICLR 2019，arXiv:1807.03819v3） |
+| 邮箱 | PDF 首页明文 `sgouws@google.com`（2019 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Universal Transformer / 深度权重共享 / ACT 动态停机** → serves **pretrain / posttrain / harness / data / SLM / zhulong / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1807.03819v1`/`v3` 404 已核）⇒ 只建档。 |
+
+### 3020. Zhe Cao（待跟踪（只建档）· Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields #1364 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhe Cao（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；华人研究者)；未发信`） |
+| 机构 | 论文时 The Robotics Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields（**#1364** 一作（共 4 位）；CVPR 2017 pp.1302–1310，DOI `10.1109/CVPR.2017.143`，arXiv:1611.08050v2） |
+| 邮箱 | PDF 首页明文 `zhecao@cmu.edu`（2017 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Part Affinity Fields / 双分支多阶段 CNN / 贪心二分匹配 / 多人 2D 姿态** → serves **vision / harness / data / pretrain / SLM / zhulong / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1611.08050v1`/`v2` 404 已核）⇒ 只建档。 |
+
+### 3021. Tomas Simon（待跟踪（只建档）· Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields #1364 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tomas Simon（`语言=英文(判据=欧美姓名族属 + 美国 CMU 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 The Robotics Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields（**#1364** 二作（共 4 位）；CVPR 2017 pp.1302–1310，DOI `10.1109/CVPR.2017.143`，arXiv:1611.08050v2） |
+| 邮箱 | PDF 首页明文 `tsimon@cs.cmu.edu`（2017 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Part Affinity Fields / 多人 2D 姿态 / 实时解析** → serves **vision / harness / data / pretrain / SLM / zhulong / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1611.08050v1`/`v2` 404 已核）⇒ 只建档。 |
+
+### 3022. Shih-En Wei（待跟踪（只建档）· Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields #1364 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shih-En Wei（`语言=中文(判据=拼音姓名族属 + 美国 CMU 机构；华人研究者)；未发信`） |
+| 机构 | 论文时 The Robotics Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields（**#1364** 三作（共 4 位）；CVPR 2017 pp.1302–1310，DOI `10.1109/CVPR.2017.143`，arXiv:1611.08050v2） |
+| 邮箱 | PDF 首页明文 `shihenw@cmu.edu`（2017 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Part Affinity Fields / 部件置信图与关联场** → serves **vision / harness / data / pretrain / SLM / zhulong / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1611.08050v1`/`v2` 404 已核）⇒ 只建档。 |
+
+### 3023. Yaser Sheikh（待跟踪（只建档）· Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields #1364 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaser Sheikh（`语言=英文(判据=中东/阿拉伯姓名族属 + 美国 CMU 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 The Robotics Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields（**#1364** 末作（共 4 位）；CVPR 2017 pp.1302–1310，DOI `10.1109/CVPR.2017.143`，arXiv:1611.08050v2） |
+| 邮箱 | PDF 首页明文 `yaser@cs.cmu.edu`（2017 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**多人 2D 姿态 / Part Affinity Fields / 实时系统** → serves **vision / harness / data / pretrain / SLM / zhulong / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/1611.08050v1`/`v2` 404 已核）⇒ 只建档。 |
