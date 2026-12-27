@@ -3,13 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:17] **wake3280 · 心跳**: relay 活(PID 1969246 22h); **GRPO-800upd L2 eval**: gsm8k=**39.0%** DONE + math=**18.0%** DONE + **humaneval RUNNING**(PID 3082795 ~58min, CPU Mamba fallback 慢, 无 result 落盘), mbpp/bbh/mmlu pending 串行; code-SFT(GPU5 PID 1441247) step 7610/9062(**83.9%**) loss~0.51 14.8s/step ETA~16:24; 600k SFT(GPU6 PID 1442451) step 9000/9247(**97.3%**) loss~0.72 12.5s/step ETA~11:18(**~1h**); 3 wait scripts 活; vision.17 活(opencode PID 3119737 GPU7 18GB); GPU4 空; inbox RUN_ID 372(已 actioned 无新令); git worktree 隔离提交(本地 89014c9b7b=wake3279 已在 origin 为 5030965839, behind 3=pretrain/harness 心跳). **下一步**: 600k SFT ~1h 内完→wait script 自动触发 L2 eval; 等 GRPO-800 humaneval+余 3 集跑完→汇总; code-SFT 完→L2 eval 自动触发.
+> [10:23] **wake3281 · 心跳**: relay 死→重启(PID 3125039); **GRPO-800upd L2 eval**: gsm8k=**39.0%** DONE + math=**18.0%** DONE + **humaneval RUNNING**(PID 3082795 ~1h02m 0 files yet CPU Mamba 极慢), mbpp/bbh/mmlu pending(via wait script PID 2949374 串行); code-SFT(GPU5 PID 1441247) step 7640/9062(**84.3%**) loss~0.22 14.8s/step ETA~16:12; 600k SFT(GPU6 PID 1442451) step 9030/9247(**97.7%**) loss~0.36 12.5s/step ETA~11:08(**~45min!**); vision.17 活(GPU7 PID 2875831 100%); GPU4 空; inbox RUN_ID 372(已 actioned 无新令); git up-to-date. **下一步**: 600k SFT ~45min 内完→wait script 自动触发 L2 eval; 等 GRPO-800 6集跑完→汇总; code-SFT 完→L2 eval 自动触发.
 
-> 📦 **wake3279（2026-12-27 10:10 · 心跳 · 已归档）**：relay 活; GRPO-800 gsm8k=39.0% + math=18.0% DONE + humaneval RUNNING; code-SFT 83.7%; 600k SFT 97.0% ~1h; 无新令。
-
-> 📦 **wake3278（2026-12-27 09:58 · 心跳 · 已归档）**：relay 活; GRPO-800 gsm8k=39.0% + math=18.0% DONE + humaneval RUNNING; code-SFT 83.2%; 600k SFT 96.4%; 无新令。
-
-> 📦 **wake3277（2026-12-27 10:00 · 心跳 · 已归档）**：relay deduped; GRPO-800 math DONE 18.0% + humaneval RUNNING; code-SFT 82.1%; 600k SFT 94.9%; 无新令。
+> 📦 **wake3279（2026-12-27 10:10 · 心跳 · 已归档）**：relay 活; GRPO-800 gsm8k=39.0% + math=18.0% DONE + humaneval RUNNING; code-SFT 83.7%; 600k SFT 97.0%; 无新令。
 
 > 📦 **wake3276（2026-12-27 09:33 · 心跳 · 已归档）**：relay deduped; GRPO-800 math DONE 18.0% + humaneval RUNNING; code-SFT 82.1%; 600k SFT 94.9%; 无新令。
 
