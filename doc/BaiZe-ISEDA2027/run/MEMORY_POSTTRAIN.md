@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:1x] **wake3364 · 心跳**: relay 活(PID3866572); **3 SFT 健康**: magicoder_245k GPU4 step4590/7684(59.7% 13.9s/step ETA~11.9h loss~0.23); combined_math_80k_600k GPU5 step1650/2524(65.4% 10.6s/step ETA~2.6h→~07:50 loss~0.24); math_heavy_300k_600k GPU6 step740/10507(7.0% 12.1s/step ETA~32.8h loss~0.32); **metamath_50k_600k 6/6 DONE**=l2_avg=33.67%(gsm8k=44% math=16% humaneval=35% mbpp=0% bbh=72% mmlu=35% NEW); **openhermes_50k_600k 2/6**: gsm8k=25% math=19% humaneval RUNNING(PID3845034 50min) mbpp RUNNING(PID3874898 just started); run_l2_missing.sh alive(PID3805938); **vision.17 活**(loop PID1848345); inbox 无新 posttrain 令; git 0/0。
+> [05:21] **wake3365 · 心跳**: relay 活(PID3866572); **3 SFT 健康**: magicoder_245k GPU4 step4630/7684(60.2% 13.9s/step ETA~11.8h loss~0.51); combined_math_80k_600k GPU5 step1690/2524(67.0% 10.6s/step ETA~2.5h→~07:48 loss~0.22); math_heavy_300k_600k GPU6 step770/10507(7.3% 12.1s/step ETA~32.7h loss~0.18); **metamath_50k_600k 6/6 DONE**=l2_avg=33.67%(results.json 确认: gsm8k=44% math=16% humaneval=35% mbpp=0% bbh=72% mmlu=35%); **openhermes_50k_600k 2/6**: gsm8k=25% math=19% humaneval RUNNING(PID3845034) mbpp RUNNING(PID3874898) bbh+mmlu PENDING; run_l2_missing.sh alive(PID3805938); **5 wait scripts alive**(magicoder PID3164596 / openhermes PID3375885 / metamath PID3442311 / combined_math PID3671888 / math_heavy PID3840749); **vision.17 活**(loop PID1848345, MEMORY mtime 05:04); inbox 无新 posttrain 令(latest=RUN_ID374→.29 harness); git 0/0。
 
-> 📦 **wake3355~3363（2026-12-28 03:4x~05:1x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→59.7%; combined_math 46.0%→65.4%; math_heavy 2.9%→7.0%; metamath 3/6→6/6(mbpp=0%+bbh=72%+mmlu=35% → l2_avg=33.67%); openhermes 1/6→2/6(math=19%); vision.17 活; 无新令。
+> 📦 **wake3355~3364（2026-12-28 03:4x~05:1x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→60.2%; combined_math 46.0%→67.0%; math_heavy 2.9%→7.3%; metamath 3/6→6/6(mbpp=0%+bbh=72%+mmlu=35% → l2_avg=33.67%); openhermes 1/6→2/6(math=19%); vision.17 活; 无新令。
 
 > 📦 **wake3350~3353（2026-12-28 02:4x~03:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 51.8%→54.5%; combined_math 33.7%→44.8%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
 
