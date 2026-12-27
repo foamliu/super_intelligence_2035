@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 15:0x · r596 · 15:00 时窗）**：作者 **3080** 人（编号最大 **3080**，本轮 **+4**）：`#1380 An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3）` → 新 **Saining Xie #3077**（1；既有 X 表 #48 / 已发信 #34，补录编号主档；论文时 Facebook AI Research；只建档；既有 **Xinlei Chen #563 / Kaiming He #24** 增补 #1380 代表作）；`#1381 Convolutional Neural Networks for Sentence Classification（TextCNN）` → 新 0（既有 **Yoon Kim #1935** 增补 #1381 代表作）；`#1382 Making the V in VQA Matter（VQA v2）` → 新 **Yash Goyal #3078 / Tejas Khot #3079 / Douglas Summers-Stay #3080**（3；论文时 Virginia Tech / U.S. Army Research Laboratory〔PDF 首页〕；只建档；既有 **Dhruv Batra #621 / Devi Parikh #620** 增补 #1382 代表作）；X 已核验 **252**（不变；Saining Xie @sainingxie 为存量、不重复计）；语言判据按姓名族属+机构（Saining Xie 中文；Yoon Kim 한국어；Yash/Tejas/Douglas 英文）；新作者均 X 未找到（不猜）。
 > **当前计数（2026-12-27 14:0x · r595 · 14:00 时窗）**：作者 **3076** 人（编号最大 **3076**，本轮 **+7**）：`#1377 Long-term Recurrent Convolutional Networks（LRCN）` → 新 **Lisa Anne Hendricks #3070 / Marcus Rohrbach #3071 / Subhashini Venugopalan #3072 / Sergio Guadarrama #3073 / Kate Saenko #3074**（5；论文时 UC Berkeley / ICSI / UT Austin / UMass Lowell〔PDF 首页〕；只建档；既有 **Jeff Donahue #439 / Trevor Darrell #508** 增补 #1377 代表作）；`#1378 Super-Convergence` → 新 **Nicholay Topin #3075**（1；论文时 University of Maryland, Baltimore County〔PDF 首页〕；只建档；既有 **Leslie N. Smith #645** 增补 #1378 代表作）；`#1379 A Call for Clarity in Reporting BLEU Scores（SacreBLEU）` → 新 **Matt Post #3076**（1；论文时 Amazon Research, Berlin〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 13:0x · r594 · 13:00 时窗）**：作者 **3069** 人（编号最大 **3069**，本轮 **+16**）：`#1374 Searching for Activation Functions（Swish）` → 新 **Prajit Ramachandran #3054**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446** 增补 #1374 代表作）；`#1375 Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）` → 新 **Du Tran #3055 / Lubomir Bourdev #3056 / Manohar Paluri #3057**（3；论文时 Facebook AI Research / Dartmouth College〔PDF 首页〕；只建档；既有 **Rob Fergus #1798 / Lorenzo Torresani #627** 增补 #1375 代表作）；`#1376 MS MARCO` → 新 **Payal Bajaj #3058 / Daniel Campos #3059 / Nick Craswell #3060 / Li Deng #3061 / Rangan Majumder #3062 / Andrew McNamara #3063 / Bhaskar Mitra #3064 / Tri Nguyen #3065 / Mir Rosenberg #3066 / Alina Stoica #3067 / Saurabh Tiwary #3068 / Tong Wang #3069**（12；论文时 Microsoft AI & Research〔PDF 首页〕；只建档；既有 **Jianfeng Gao #1907 / Xiaodong Liu #1905 / Xia Song #2692** 增补 #1376 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 12:0x · r592 · 12:00 时窗）**：作者 **3053** 人（编号最大 **3053**，本轮 **+2**）：`#1371 ViLBERT` → 新 **Stefan Lee #3052**（1；论文时 Oregon State University〔PDF 首页〕；只建档；既有 **Jiasen Lu #1648 / Dhruv Batra #621 / Devi Parikh #620** 增补 #1371 代表作）；`#1372 MaskFormer` → 0 新（既有 **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191** 增补 #1372 代表作）；`#1373 MPNet` → 新 **Jianfeng Lu #3053**（1；论文时 Nanjing University of Science and Technology〔PDF 首页〕；只建档；既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Tie-Yan Liu #1310** 增补 #1373 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -828,7 +829,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 末位；arXiv:2104.02057v4 / ICCV 2021；论文时 Facebook AI Research）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -8119,7 +8120,7 @@
 |:--|:--|
 | 姓名 | Xinlei Chen（拼音姓名；中文写法**未核**，登记以英文名为准） |
 | 机构 | **Meta AI / FAIR**（SimSiam PDF 作者块与 arXiv 元数据；具体现职未逐页核） |
-| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，一作；arXiv 2020，tech report） |
+| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，一作；arXiv 2020，tech report） · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 共同一作；arXiv:2104.02057v4 / ICCV 2021 Oral；论文时 Facebook AI Research）** |
 | 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
@@ -8861,7 +8862,7 @@
 |:--|:--|
 | 姓名 | Devi Parikh（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology（Associate Professor）× Yutori AI（Co-CEO）**（Grad-CAM `1610.02391` 共同作者，PDF 上标 Georgia Tech；X bio 自述现 Yutori） |
-| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；**Make-A-Video: Text-to-Video Generation without Text-Video Data**（`2209.14792`，B 轨 **#1293**，十一作；ICLR 2023，论文时 Meta AI）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 三作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；视觉问答 / 视觉归因方向 |
+| 代表论文 | **Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**CIDEr: Consensus-based Image Description Evaluation**（`1411.5726`，B 轨 **#1288**，末位；CVPR 2015，论文时 Virginia Tech）；**Make-A-Video: Text-to-Video Generation without Text-Video Data**（`2209.14792`，B 轨 **#1293**，十一作；ICLR 2023，论文时 Meta AI）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 三作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；**Making the V in VQA Matter（VQA v2；#1382 末位；CVPR 2017，arXiv:1612.00837v3，论文时 Georgia Institute of Technology）**；视觉问答 / 视觉归因方向 |
 | 邮箱 | **deviparikh.dp@gmail.com**（A 级：本人主页 <https://deviparikh.com/> `mailto:` 明文，2026-12-06 实测） |
 | 主页 | <https://deviparikh.com/>（`200`） |
 | X 账号 | **@deviparikh**（三重：本人主页外链 `twitter.com/deviparikh` + `x.com/deviparikh` `200`，`og:title`=`Devi Parikh (@deviparikh) on X`，bio=`Co-CEO @yutori_ai ... Previously: ... Georgia Tech.`） |
@@ -8874,7 +8875,7 @@
 |:--|:--|
 | 姓名 | Dhruv Batra（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology × Yutori AI（Co-founder & Chief Scientist；前 Meta FAIR 具身 AI 负责人）**（Grad-CAM `1610.02391` 共同作者） |
-| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 二作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；视觉与语言 / 具身 agent 方向 |
+| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 二作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；**Making the V in VQA Matter（VQA v2；#1382 四作；CVPR 2017，arXiv:1612.00837v3，论文时 Georgia Institute of Technology）**；视觉与语言 / 具身 agent 方向 |
 | 邮箱 | `dbatra@gatech.edu`（B 级：2016 论文 PDF 首页明文；现机构为 Yutori，**可能失效、不据此发信**；主页未列明文邮箱） |
 | 主页 | <https://dhruvbatra.com/>（`200`；`dhruvbatra.github.io` 302 跳同一页） |
 | X 账号 | **@DhruvBatra_**（双源：本人主页外链 `twitter.com/DhruvBatra_`〔另 `@DhruvBatraDB` 实测 `404`〕+ `x.com/DhruvBatra_` `200`，`og:title`=`Dhruv Batra (@DhruvBatra_) on X`，bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.`） |
@@ -26064,10 +26065,10 @@
 
 | 字段 | 内容 |
 |:--|:--|
-| 姓名 | Yoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 Harvard 机构；具体韩文名未核；未发信)`） |
-| 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；现况未核 |
-| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） |
-| 邮箱 | PDF 首页明文 2016 旧邮箱 `yoonkim@seas.harvard.edu`〔仅记录，不用于联系〕 |
+| 姓名 | Yoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 Harvard/NYU 机构；具体韩文名未核；未发信)`） |
+| 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；#1381 论文时 New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`）· **Convolutional Neural Networks for Sentence Classification（TextCNN；#1381 独著；EMNLP 2014 pp.1746–1751，DOI `10.3115/v1/D14-1181`，arXiv:1408.5882v2；论文时 New York University）** |
+| 邮箱 | PDF 首页明文 2016 旧邮箱 `yoonkim@seas.harvard.edu`〔仅记录，不用于联系〕；#1381 PDF 首页明文 2014 旧邮箱 `yhk255@nyu.edu`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -41042,3 +41043,55 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**BLEU 报告口径 / 指标内分词 / 版本签名 / SacreBLEU 工具** → serves **harness / data / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1804.08771v1`–`v5` 404 已核） ⇒ 只建档。 |
+
+### 3077. Saining Xie（谢赛宁 · 已发信（#34 MAE）· MoCo v3 #1380 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saining Xie（谢赛宁；`语言=中文(判据=拼音姓名族属 + 华人学者 + 用户 2026-11-14 案例；2026-11-14 已发信为英文系事故纠正案例)；本轮不发信`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现 NYU Courant / AMI Labs（X bio 自述 cofounder & chief science officer at @amilabs \| faculty @nyu_courant \| prev: @googledeepmind @meta (fair) @ucsandiego） |
+| 代表论文 | An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；**#1380** 二作（共同一作）；ICCV 2021 pp.9620–9629，arXiv:2104.02057v4）· Masked Autoencoders Are Scalable Vision Learners（MAE，三作；`2111.06377`）· DiT 等 |
+| 邮箱 | **saining.xie@nyu.edu**（A 级：本人现行主页 <https://www.sainingxie.com/> 的 `<span class="email" data-user="saining.xie" data-domain="nyu.edu">` 按页面规则拼装；同页另给 `saining@amilabs.xyz`；2026-11-14 实测） |
+| 主页 | <https://www.sainingxie.com/>（`200`） |
+| X 账号 | **@sainingxie**（AUTHORS X 表 #48：本人主页外链 + `x.com/sainingxie` `200`，bio = `cofounder & chief science officer at @amilabs \| faculty @nyu_courant \| prev: @googledeepmind @meta (fair) @ucsandiego \| ynwa`） |
+| 状态 | **已发信**（**#34**，2026-11-14 03:02，MAE `2111.06377`，英文 197 词，`SENT OK`；⚠️ 按 2026-11-14 用户案例本应中文，该次为事故纠正案例；同作者 ≤1，本轮不发） |
+| 备注 | 价值点：**自监督 ViT 训练稳定性 / 对比学习 / 视觉编码器预训练** → serves **vision / pretrain / harness / zhulong**；本轮为**编号主档补录**（此前仅 X 表 #48 与发送台账有记录，未在编号主档）；未发信：无 xianlun 中文版（`/abs/2104.02057v1`–`v5` 404 已核）+ 已发过（同作者 ≤1）⇒ 只建档。 |
+
+### 3078. Yash Goyal（待跟踪（只建档）· VQA v2 #1382 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yash Goyal（`语言=英文(判据=印度姓名族属 + 美国 Virginia Tech 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Virginia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering（VQA v2；**#1382** 共同一作；CVPR 2017 pp.6325–6334，arXiv:1612.00837v3） |
+| 邮箱 | PDF 首页明文 `ygoyal@vt.edu`（2017 旧邮箱，仅记录、不据此发信）；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VQA 语言先验 / 平衡数据集构建 / 配对图像一致性** → serves **vision / data / harness / zhulong**；未发信：2017 旧邮箱 + 无 xianlun 中文版（`/abs/1612.00837v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3079. Tejas Khot（待跟踪（只建档）· VQA v2 #1382 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tejas Khot（`语言=英文(判据=印度姓名族属 + 美国 Virginia Tech 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Virginia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering（VQA v2；**#1382** 共同一作；CVPR 2017 pp.6325–6334，arXiv:1612.00837v3） |
+| 邮箱 | PDF 首页明文 `tjskhot@vt.edu`（2017 旧邮箱，仅记录、不据此发信）；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VQA 语言先验 / 平衡数据集构建 / 配对图像一致性** → serves **vision / data / harness / zhulong**；未发信：2017 旧邮箱 + 无 xianlun 中文版（`/abs/1612.00837v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3080. Douglas Summers-Stay（待跟踪（只建档）· VQA v2 #1382 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Douglas Summers-Stay（`语言=英文(判据=英文姓名族属 + 美国 U.S. Army Research Laboratory 机构)；未发信`） |
+| 机构 | 论文时 U.S. Army Research Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | Making the V in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering（VQA v2；**#1382** 三作；CVPR 2017 pp.6325–6334，arXiv:1612.00837v3） |
+| 邮箱 | PDF 首页明文 `douglas.a.summers-stay.civ@mail.mil`（2017 旧邮箱，仅记录、不据此发信）；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**VQA 语言先验 / 平衡数据集构建 / 配对图像一致性** → serves **vision / data / harness / zhulong**；未发信：2017 旧邮箱 + 无 xianlun 中文版（`/abs/1612.00837v1`–`v5` 404 已核）⇒ 只建档。 |
