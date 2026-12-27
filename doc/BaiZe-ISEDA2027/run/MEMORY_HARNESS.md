@@ -69,7 +69,7 @@
 
 > - 📦 **12-24 18:25~23:59 例行巡检 ×~14（无新令，五路全活，原文流水→ daily-memories-harness/2026-12-24.md）**：arm6 SWE 五路 real 数（qiming__*.json /500）deepseek 376→390 / qwen 348→366 / kimi 375(resume 2531279) / glm 299→305(resume 185178) / flash 276→297。**里程碑 2 条**：① kimi 首轮 18:47 DONE → resume 2531279（pending=57 infra+126 nofile）；② glm 首轮 19:29 DONE → resume 185178（pending=32 infra+205 nofile）。五父 ppid=1 均 `--lang en`（3316226/3315942/2531279/185178/3316522）全程未变，bun 各恰 1 活无卡死无 runaway（RSS 48-69MB/父 53-113MB）。relay 4104252 唯一 ppid=1；inbox 无 harness 新令。TB 第 6 路已单路收口交付（`reports/report_tb_arm6_en_vs_arm5_zh.html` 08:30）。无 SWE 路到 500 可 eval。resume_infra 清单(52/217/57/32/38)已存 NFS 待收口后补。ERROR=0。
 
-WAITING: 1
+WAITING: 0
 ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html + summary JSON；arm5 中文基线 = deepseek 402/500、kimi 259/500、glm 228/500、flash 205/500、qwen 280/500、TB 21/89）。timeout 口径核实(1800s vs 2400s，结论保持 1800s)已归档 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-23」节。
 
 ```
