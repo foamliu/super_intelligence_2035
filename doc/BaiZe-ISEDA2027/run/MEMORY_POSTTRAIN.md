@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:00] **wake3277 · 心跳**: relay 活(PID 1969246 etimes~83ks); **GRPO-800upd L2 eval**: gsm8k=**39.0%** DONE + math=**18.0%** DONE + **humaneval RUNNING**(PID 3082795 自 09:19, ~2h50m in, State=R 6GB RSS 152 threads, dir 空=仍在生成, CPU-only ~50-60s/题), mbpp/bbh/mmlu pending(via wait 2949374 串行); code-SFT(GPU5 PID 1441247) step 7500/9062(**82.8%**) loss~0.40 14.8s/step ETA~16:15; 600k SFT(GPU6 PID 1442451) step 8860/9247(**95.8%**) loss~0.05-1.0 12.5s/step ETA~11:20; 3 wait scripts 活(2949374+2996982+3038932); vision.17 活(GPU7 100%); GPU4 空; inbox RUN_ID 372(已 actioned 无新令); git fetch 0/0(clean). **下一步**: 等 humaneval/mbpp/bbh/mmlu 跑完→GRPO-800 6集汇总; 600k-SFT~11:20完→wait script 自动触发 L2 eval(⚠ 将与 GRPO-800 CPU eval 竞争, 可能需调 nice/串行化); code-SFT~16:15完→L2 eval 自动触发.
+> [09:58] **wake3278 · 心跳**: relay 活(PID 1969246 etimes~21.7h); **GRPO-800upd L2 eval**: gsm8k=**39.0%** DONE + math=**18.0%** DONE + **humaneval RUNNING**(PID 3082795 38min in State=R 6.1GB RSS 152 threads 628%CPU dir空=生成中), mbpp/bbh/mmlu pending(via wait 2949374 串行); code-SFT(GPU5 PID 1441247) step 7540/9062(**83.2%**) loss~0.43 14.8s/step ETA~16:14; 600k SFT(GPU6 PID 1442451) step 8910/9247(**96.4%**) loss~0.36 12.5s/step ETA~11:08; 3 wait scripts 活; vision.17 活(loop 1848345 MEMORY mtime 09:43 GPU7 37GB); GPU4 空; inbox RUN_ID 372(已 actioned 无新令); git clean. **下一步**: 等 GRPO-800 4集跑完→汇总; 600k/code-SFT 完→各自 L2 eval 自动触发(128核 CPU 余量足).
+
+> 📦 **wake3277（2026-12-27 10:00 · 心跳 · 已归档）**：relay deduped; GRPO-800 math DONE 18.0% + humaneval RUNNING; code-SFT 82.1%; 600k SFT 94.9%; 无新令。
 
 > 📦 **wake3276（2026-12-27 09:33 · 心跳 · 已归档）**：relay deduped; GRPO-800 math DONE 18.0% + humaneval RUNNING; code-SFT 82.1%; 600k SFT 94.9%; 无新令。
 
