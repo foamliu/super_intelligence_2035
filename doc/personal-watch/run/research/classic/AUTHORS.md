@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 16:0x · r597 · 16:00 时窗）**：作者 **3081** 人（编号最大 **3081**，本轮 **+1**）：`#1383 A Neural Conversational Model（NCM）` → 新 0（既有 **Oriol Vinyals #36・#171・#468 / Quoc V. Le #247・#446** 增补 #1383 代表作）；`#1384 Massive Exploration of Neural Machine Translation Architectures` → 新 **Denny Britz #3081**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Anna Goldie #555 / Minh-Thang Luong #631 / Quoc V. Le #247・#446** 增补 #1384 代表作）；`#1385 Cascaded Diffusion Models for High Fidelity Image Generation（CDM）` → 新 0（既有 **Jonathan Ho #2404 / Chitwan Saharia #366 / William Chan #2062 / David J. Fleet #2661 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1385 代表作）；X 已核验 **252**（不变）；语言判据按姓名族属+机构（Denny Britz 英文；Oriol Vinyals 加泰罗尼亚/西班牙；Quoc V. Le 越南；其余见各条）；新作者 X 未找到（不猜）。
 > **当前计数（2026-12-27 15:0x · r596 · 15:00 时窗）**：作者 **3080** 人（编号最大 **3080**，本轮 **+4**）：`#1380 An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3）` → 新 **Saining Xie #3077**（1；既有 X 表 #48 / 已发信 #34，补录编号主档；论文时 Facebook AI Research；只建档；既有 **Xinlei Chen #563 / Kaiming He #24** 增补 #1380 代表作）；`#1381 Convolutional Neural Networks for Sentence Classification（TextCNN）` → 新 0（既有 **Yoon Kim #1935** 增补 #1381 代表作）；`#1382 Making the V in VQA Matter（VQA v2）` → 新 **Yash Goyal #3078 / Tejas Khot #3079 / Douglas Summers-Stay #3080**（3；论文时 Virginia Tech / U.S. Army Research Laboratory〔PDF 首页〕；只建档；既有 **Dhruv Batra #621 / Devi Parikh #620** 增补 #1382 代表作）；X 已核验 **252**（不变；Saining Xie @sainingxie 为存量、不重复计）；语言判据按姓名族属+机构（Saining Xie 中文；Yoon Kim 한국어；Yash/Tejas/Douglas 英文）；新作者均 X 未找到（不猜）。
 > **当前计数（2026-12-27 14:0x · r595 · 14:00 时窗）**：作者 **3076** 人（编号最大 **3076**，本轮 **+7**）：`#1377 Long-term Recurrent Convolutional Networks（LRCN）` → 新 **Lisa Anne Hendricks #3070 / Marcus Rohrbach #3071 / Subhashini Venugopalan #3072 / Sergio Guadarrama #3073 / Kate Saenko #3074**（5；论文时 UC Berkeley / ICSI / UT Austin / UMass Lowell〔PDF 首页〕；只建档；既有 **Jeff Donahue #439 / Trevor Darrell #508** 增补 #1377 代表作）；`#1378 Super-Convergence` → 新 **Nicholay Topin #3075**（1；论文时 University of Maryland, Baltimore County〔PDF 首页〕；只建档；既有 **Leslie N. Smith #645** 增补 #1378 代表作）；`#1379 A Call for Clarity in Reporting BLEU Scores（SacreBLEU）` → 新 **Matt Post #3076**（1；论文时 Amazon Research, Berlin〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 13:0x · r594 · 13:00 时窗）**：作者 **3069** 人（编号最大 **3069**，本轮 **+16**）：`#1374 Searching for Activation Functions（Swish）` → 新 **Prajit Ramachandran #3054**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446** 增补 #1374 代表作）；`#1375 Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）` → 新 **Du Tran #3055 / Lubomir Bourdev #3056 / Manohar Paluri #3057**（3；论文时 Facebook AI Research / Dartmouth College〔PDF 首页〕；只建档；既有 **Rob Fergus #1798 / Lorenzo Torresani #627** 增补 #1375 代表作）；`#1376 MS MARCO` → 新 **Payal Bajaj #3058 / Daniel Campos #3059 / Nick Craswell #3060 / Li Deng #3061 / Rangan Majumder #3062 / Andrew McNamara #3063 / Bhaskar Mitra #3064 / Tri Nguyen #3065 / Mir Rosenberg #3066 / Alina Stoica #3067 / Saurabh Tiwary #3068 / Tong Wang #3069**（12；论文时 Microsoft AI & Research〔PDF 首页〕；只建档；既有 **Jianfeng Gao #1907 / Xiaodong Liu #1905 / Xia Song #2692** 增补 #1376 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -989,7 +990,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） · **Exploring the Limits of Language Modeling（#1362，二作；arXiv:1602.02410v2；论文时 Google Brain）** · **Universal Transformers（#1363，三作；ICLR 2019，arXiv:1807.03819v3；论文时 DeepMind）** |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） · **Exploring the Limits of Language Modeling（#1362，二作；arXiv:1602.02410v2；论文时 Google Brain）** · **Universal Transformers（#1363，三作；ICLR 2019，arXiv:1807.03819v3；论文时 DeepMind）** · **A Neural Conversational Model（#1383 一作；2015，arXiv:1506.05869v3；ICML 2015 DL Workshop）** |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -3064,7 +3065,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚语姓名 ⇒ 西班牙语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind（VP / Distinguished Researcher）**（AlphaCode 末位作者，B 轨 #183；机构取自论文署名与 X bio 常述，本表未逐字核 bio） |
-| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）**
+| 代表论文 | **Competition-Level Code Generation with AlphaCode**（arXiv `2203.07814`，Science 2022，末位）· seq2seq / AlphaStar / Gemini 系列 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **A Neural Conversational Model（#1383 一作；2015，arXiv:1506.05869v3；ICML 2015 DL Workshop）**
 | 邮箱 | **未找到公开邮箱**（`oriolvinyals.com` 实测为**同名西班牙治疗师**站点 ⇒ 已丢弃，🚫 不据此建档） |
 | 主页 | 未找到（同名站点假阳性，见上） |
 | X 账号 | **`@OriolVinyalsML`**（**单源**：`x.com/OriolVinyalsML` `200` / 169,237 B，`og:title` = `Oriol Vinyals (@OriolVinyalsML) on X`；⚠️ 未取到 `og:description`/主页链接做第二源 ⇒ **不计入「X 已核验」计数**，🚫 不当作已 follow） |
@@ -4056,7 +4057,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5554,7 +5555,7 @@
 |:--|:--|
 | 姓名 | Chitwan Saharia（`语言=英文(判据=姓名族属非中/日/韩 + 印度 IIT Bombay 教育背景 + 美国机构)`） |
 | 机构 | **Ideogram AI**（联合创始人兼研究员；本人主页自述 `I am co-founder and researcher at Ideogram AI`）· 前 **Google Brain, Toronto**（Senior Research Scientist）· IIT Bombay 本科 |
-| 代表论文 | **Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding（Imagen）**（`2205.11487`，B 轨 #399，一作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（三作）；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | **Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding（Imagen）**（`2205.11487`，B 轨 #399，一作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（三作）；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 共同一作（二作）；2021 预印本，arXiv:2106.15282v3）** |
 | 邮箱 | **`chitwaniit@gmail.com`**（本人主页 `https://chitwansaharia.github.io/` `HTTP 200` / 24,324 B，页内 `mailto:` 明文；当前公开地址；**已发信**） |
 | 主页 | <https://chitwansaharia.github.io/>（`HTTP 200` / 24,324 B；2026-11-25 06:0x 复核） |
 | X 账号 | **@Chitwan_Saharia**（主页外链 `twitter.com/Chitwan_Saharia` + 代理抓 `x.com/Chitwan_Saharia` `HTTP 200` / 187,768 B，`og:title` = `Chitwan Saharia (@Chitwan_Saharia) on X`、`og:description` = `Past: Sr. Research Scientist @GoogleAI \|\| B. Tech, CSE, @IITBombay` ⇒ 双源；⚠️ 同名 `@ChitwanSaharia` 无主页外链 ⇒ 不采用） |
@@ -6323,7 +6324,7 @@
 |:--|:--|
 | 姓名 | Mohammad Norouzi |
 | 机构 | **Google DeepMind**（论文发表时为 Google Brain Toronto）；X bio 现为 **Ideogram** Founder & CEO |
-| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** |
 | 邮箱 | **未找到**（本人主页 <https://norouzi.github.io/> `200` / 23,647 B 无明文邮箱；按纪律不猜） |
 | 主页 | <https://norouzi.github.io/>（`200` / 23,647 B） |
 | X 账号 | **@mo_norouzi**（本人主页外链 `twitter.com/mo_norouzi` + 代理抓 `x.com/mo_norouzi` `200` / 198,504 B，`og:title` = `Mohammad Norouzi (@mo_norouzi) on X`、bio = `Founder and CEO at Ideogram` ⇒ 双源；⚠️ 身份已从学界转业界，当前机构以 bio 为准） |
@@ -6597,7 +6598,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -6884,7 +6885,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals（加泰罗尼亚/西班牙姓名族属 ⇒ 英文兜底） |
 | 机构 | **Google DeepMind**（论文 2015 时为 Google Brain；现职以 Google DeepMind 记，未臆造具体头衔） |
-| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）**
+| 代表论文 | **Pointer Networks**（2015，B 轨 **#502**，arXiv `1506.03134`，**一作**；NeurIPS 2015）· 亦为 **Sequence to Sequence Learning**（2014，arXiv `1409.3215`）合著者 · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，合著；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **A Neural Conversational Model（#1383 一作；2015，arXiv:1506.05869v3；ICML 2015 DL Workshop）**
 | 邮箱 | **未公开**（未取得 A/B 级明文地址；🚫 不臆造） |
 | 主页 | **未定位**（未找到其现行个人主页明文；🚫 不臆造） |
 | X 账号 | **`@OriolVinyalsML`**（`x.com/OriolVinyalsML` `HTTP 200`；`og:title`=`Oriol Vinyals (@OriolVinyalsML) on X`，姓名逐字精确匹配；⚠️ 未拿到 bio、亦无本人主页外链二次核 ⇒ **单源、待核**，不计入已核验） |
@@ -8016,7 +8017,7 @@
 |:--|:--|
 | 姓名 | Anna Goldie（`语言=英文(判据=英文姓名 Goldie + 美国机构 Google)`） |
 | 机构 | **Google**（Research / DeepMind；AlphaChip 一作之一，macros RL 布局方向） |
-| 代表论文 | Delving into Macro Placement with Reinforcement Learning（arXiv `2109.02587`，B 轨 **#591**，MLCAD 2021）· 另：A graph placement methodology for fast chip design（*Nature* 2021，AlphaChip） |
+| 代表论文 | Delving into Macro Placement with Reinforcement Learning（arXiv `2109.02587`，B 轨 **#591**，MLCAD 2021）· 另：A graph placement methodology for fast chip design（*Nature* 2021，AlphaChip） · **Massive Exploration of Neural Machine Translation Architectures（#1384 共同一作（二作）；EMNLP 2017，arXiv:1703.03906v2）** |
 | 邮箱 | **B 级** `agoldie@google.com`（2021 PDF 首页明文；年代较早，发信前须复验当前机构邮箱） |
 | 主页 | **未找到**（未发现稳定的个人主页；不臆造 URL） |
 | X 账号 | **`@AnnaGoldie`**（代理抓 `x.com/AnnaGoldie` `200`，`<title>`=`Anna Goldie (@AnnaGoldie) / X`；2026-12-03 复核。小写同域重定向到同一账号） |
@@ -8654,7 +8655,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 一作；ICLR 2017，arXiv:1701.05517v1） |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 一作；ICLR 2017，arXiv:1701.05517v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 末位（共同一作）；2021 预印本，arXiv:2106.15282v3）** |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -9005,7 +9006,7 @@
 |:--|:--|
 | 姓名 | Minh-Thang Luong（`语言=英文(判据=越南语姓名族属不在母语表 + 美国 Stanford 机构 ⇒ 英文兜底)`） |
 | 机构 | **Stanford University（论文时 · 计算机系）**；现职需另核（不据此宣称） |
-| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169**，二作；CVPR 2020） · **AlphaGeometry（#1290 末位（五作）；Nature 625(7995):476–482，2024）** |
+| 代表论文 | **Effective Approaches to Attention-based Neural Machine Translation（Luong attention）**（`1508.04025`，B 轨 #670，一作，EMNLP 2015）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169**，二作；CVPR 2020） · **AlphaGeometry（#1290 末位（五作）；Nature 625(7995):476–482，2024）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 三作；EMNLP 2017，arXiv:1703.03906v2）** |
 | 邮箱 | **lmthang@stanford.edu**（A 级：论文 PDF 首页作者块明文 `{lmthang,hyhieu,manning}@stanford.edu`，2026-12-06 实测；⚠️ 论文时地址，现或已变更，发信前宜再核） |
 | 主页 | 未可靠定位（仅确认论文项目页 `nlp.stanford.edu/projects/nmt`；本人主页未确认，不猜） |
 | X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
@@ -27718,7 +27719,7 @@
 |:--|:--|
 | 姓名 | William Chan（`语言=中文(判据=华人姓氏族属 Chan + 美国机构 CMU / Google Brain；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（二作）；2022 预印本，arXiv:2210.02303v1；⚠️ 同名同人待核：LAS 的 CMU/Google Brain 与本文 Google Research 均 Google 系，未另建档） |
+| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（二作）；2022 预印本，arXiv:2210.02303v1；⚠️ 同名同人待核：LAS 的 CMU/Google Brain 与本文 Google Research 均 Google 系，未另建档） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 三作；2021 预印本，arXiv:2106.15282v3）** |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `williamchan@cmu.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32299,7 +32300,7 @@
 |:--|:--|
 | 姓名 | Jonathan Ho（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 二作；ICLR 2022，arXiv:2202.00512v2） |
+| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 二作；ICLR 2022，arXiv:2202.00512v2） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 一作（共同一作）；2021 预印本，arXiv:2106.15282v3）** |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35641,7 +35642,7 @@
 |:--|:--|
 | 姓名 | David J. Fleet（`语言=英文(判据=英文姓名族属 + 加拿大/美国 Google Research 机构；未发信)`） |
 | 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
-| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 十作；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 十作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 四作；2021 预印本，arXiv:2106.15282v3）** |
 | 邮箱 | PDF 首页明文 2022 旧邮箱 `davidfleet@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41095,3 +41096,16 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**VQA 语言先验 / 平衡数据集构建 / 配对图像一致性** → serves **vision / data / harness / zhulong**；未发信：2017 旧邮箱 + 无 xianlun 中文版（`/abs/1612.00837v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3081. Denny Britz（待跟踪（只建档）· Massive Exploration of Neural Machine Translation Architectures #1384 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Denny Britz（`语言=英文(判据=德文姓名族属 + 美国 Google Brain 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Google Brain（Google Brain Residency；PDF 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | Massive Exploration of Neural Machine Translation Architectures（**#1384** 共同一作（一作）；EMNLP 2017 pp.1442–1451，arXiv:1703.03906v2） |
+| 邮箱 | PDF 首页明文 `dennybritz@google.com`（2017 旧邮箱，仅记录、不据此发信）；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大规模 NMT 超参消融 / 实验方法学（4 种子 mean±std）/ 开源框架 google/seq2seq** → serves **harness / zhulong / pretrain / data / posttrain / SLM**；未发信：2017 旧邮箱 + 无 xianlun 中文版（`/abs/1703.03906v1`–`v5` 404 已核）⇒ 只建档。 |
