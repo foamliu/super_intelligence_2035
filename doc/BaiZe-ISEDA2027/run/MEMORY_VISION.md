@@ -1,5 +1,13 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-28 03:55 · **心跳·全部活跃令 ✅ 已交付·610k watcher 存活(etime~2h57m)·610k HF ckpt 仍未落盘·无新令·GPU7 idle**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。TASK 12-26 令已标「已交付 ✅」。
+> ② **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。watcher PID 3701396 存活（etime 2h57m · `bash watch_610k_then_pipeline.sh`），/tmp/watch_610k.log 显示 00:58 起每 60s 轮询 `hf_iter_610000`，落盘后自动启动三阶段训练+评测。SSH .12/.29 port 22 超时=infra（pretrain loop 自身在 .12 运行，应能自行拷贝 ckpt 到 NFS）。
+> ③ **GPU**：0-3=sglang(idle,0%,~45GB resid) · 4-5=posttrain(100%) · 6=posttrain(100%,40GB) · 7=空闲(0MiB)。load~189 · RAM 687GB avail · /nas_data 15TB free。
+> ④ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> ⑤ research 日报 12-28 vision 建议（Uspace 流式双头 MLLM #2612.41456）= 输入参考非新令，与本管线无直接迁移，存档备查。
+> **WAITING: 1**（610k HF ckpt 待落盘 · watcher 自动接管）。
+
 > 🚀 opencode session 2026-12-28 02:1x · **心跳·全部活跃令 ✅ 已交付·610k watcher 存活（etime~80min）·无新令·GPU6-7 idle·TASK 12-26 标记已交付**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。TASK 文件 12-26 令 checkbox 已勾选 + 标「已交付 ✅」。
 > ② **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain iter≈628k（raw ckpt 628000 ✅ on .12 local disk）·SSH .12/.29 port 22 均超时=infra。watcher PID 3701396 存活（etime~80min · `watch_610k_then_pipeline.sh`），每 60s 轮询 `hf_iter_610000`，落盘后自动启动三阶段训练+评测。
