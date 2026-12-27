@@ -13571,7 +13571,7 @@ whag0pgpuap29
 
 ---
 
-## RUN_ID 374 · 2026-12-27 18:51:06 · host=whag0pgpuap29 · exit=0
+## RUN_ID 374 · 2026-12-27 18:51:22 · host=s0pgpuap12 · exit=0
 
 **Command**
 ```bash
@@ -13591,61 +13591,20 @@ echo "== git log -1 ==" ; timeout 40 git log -1 --format='%h %ad %s' --date=form
 **Output**
 ```
 == now ==
-2026-12-27 18:51:06
-112.99 108.27 106.37 33/9976 2621253
+2026-12-27 18:51:22
+190.32 186.31 183.76 18/9085 3455788
 == harness loop ==
-2004951    05:22:57 SNs  bash
-2560193       00:38 SN   timeout
-2560197       00:38 SNl  opencode
 == log ==
-12-27_18:50 /tmp/baize_harness_loop.log 4751607
-[loop] 2026-12-27 18:46:57 WAITING=0 (no blocker) → sleep 60s
-[loop] 2026-12-27 18:47:57 wake up, invoking opencode ...
-[0m
-> build · deepseek-v4-pro-cloud
-[0m
-[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待38分钟50秒后重试
-[loop] 2026-12-27 18:49:27 opencode returned (exit 1), checking git sync ...
-[loop] 2026-12-27 18:49:27 WAITING=0 (no blocker) → sleep 60s
-[loop] 2026-12-27 18:50:27 wake up, invoking opencode ...
-[0m
-> build · deepseek-v4-pro-cloud
-[0m
 == opencode/timeout ==
- 841558  841547       23:20 SNl  Sun Dec 27 18:27:46 2026
-1396462 1396003       15:59 SNl  Sun Dec 27 18:35:07 2026
-2165085 2163351       05:59 SNl  Sun Dec 27 18:45:07 2026
-2189471 2187911       05:38 SNl  Sun Dec 27 18:45:28 2026
 == ops relay ==
 == run_single ==
-count=28
+count=0
 == gw_proxy ports up ==
-12
+0
 == pred counts ==
-predictions_ablate_arm7_1213_deepseek6x500: 224
-predictions_ablate_arm7_1214_deepseekv4flash6x500: 217
-predictions_ablate_arm7_1214_glm526x500: 290
-predictions_ablate_arm7_1214_kimik266x500: 134
-predictions_ablate_arm8_1213_deepseek6x500: 139
-predictions_ablate_arm8_1214_deepseekv4flash6x500: 249
-predictions_ablate_arm8_1214_glm526x500: 220
-predictions_ablate_arm8_1214_kimik266x500: 132
-predictions_ablate_arm9_1213_deepseek6x500: 102
-predictions_ablate_arm9_1214_deepseekv4flash6x500: 59
-predictions_ablate_arm9_1214_glm526x500: 89
-predictions_ablate_arm9_1214_kimik266x500: 120
-predictions_ablate_arm9_doubao10x100: 101
-predictions_ablate_arm9_doubao10x500: 96
-predictions_ablate_arm9_qiming: 59
 == 近30min json ==
-123
+0
 == logs_multi ==
-12-27_18:51 doc/BaiZe-ISEDA2027/run/harness/logs_multi/1213_deepseek6x500/ablate_arm9_1213_deepseek6x500.log
-12-27_18:50 doc/BaiZe-ISEDA2027/run/harness/logs_multi/1214_glm526x500/ablate_arm7_1214_glm526x500.log
-12-27_18:50 doc/BaiZe-ISEDA2027/run/harness/logs_multi/1214_deepseekv4flash6x500/ablate_arm9_1214_deepseekv4flash6x500.log
-12-27_18:49 doc/BaiZe-ISEDA2027/run/harness/logs_multi/1214_deepseekv4flash6x500/ablate_arm8_1214_deepseekv4flash6x500.log
-12-27_18:49 doc/BaiZe-ISEDA2027/run/harness/logs_multi/1213_deepseek6x500/ablate_arm7_1213_deepseek6x500.log
-12-27_18:47 doc/BaiZe-ISEDA2027/run/harness/logs_multi/1214_deepseekv4flash6x500/ablate_arm7_1214_deepseekv4flash6x500.log
 == git log -1 ==
 040b99596c 12-27 18:51 Merge remote-tracking branch 'origin/main'
 ```
