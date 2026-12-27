@@ -1,5 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 📦 12-27 12:06 例行巡检（无新令，7-way 报告 5/5 已交付 commit 3755aa5864 不变；qwen arm6 resume2 串行健康=最后一路 6/6 收口中，父 PID 1169401 ppid=1 `--lang en` 9161 etime 1-04:48，bun 2986047 活跑 django runserver 0:8000 题 <1800s 内推进；python 重核 real 345/ability 47/infra 108/共500（与 12:02 持平，~4 题/h ETA ~12-28/29）；目录 501=500 qiming__+1 stray predictions_qiming.json 待收口 eval 前清；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；git HEAD==origin/main 无分叉，本地未提交均他线不碰）→ 原文见 daily-memories-harness/2026-12-27.md。
+
 > 📦 12-27 12:02 例行巡检（无新令，7-way 报告 5/5 已交付 commit 3755aa5864 不变；qwen arm6 resume2 串行健康=最后一路 6/6 收口中，父 PID 1169401 ppid=1 `--lang en` 9161，bun 2986047 活跑 django UserAdmin to_field 404 题 <1800s 内推进；python 重核 real 345/ability 47/infra 108/共500（与 11:57 持平，~4 题/h ETA ~12-28/29）；目录 500 qiming__+1 stray predictions_qiming.json 待收口 eval 前清；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；git HEAD==origin/main 无分叉，本地未提交均他线不碰）→ 原文见 daily-memories-harness/2026-12-27.md。
 
 > 📦 12-27 11:57 例行巡检（无新令，7-way 报告 5/5 已交付 commit 3755aa5864 不变；qwen arm6 resume2 串行健康=最后一路 6/6 收口中，父 PID 1169401 ppid=1 `--lang en` 9161 etime 1-04:44，bun 2986047 活跑 django runserver 0:8000 题 <1800s 内推进；python 重核 real 345/ability 47/infra 108/共500（与 11:52 持平，~4 题/h ETA ~12-28/29）；relay 4104252 ppid=1 健康；inbox 顶部 RUN 372/370/369 全 posttrain/vision 通知无 harness 新令；git HEAD==origin/main 无分叉，本地未提交均他线不碰）→ 原文见 daily-memories-harness/2026-12-27.md。
