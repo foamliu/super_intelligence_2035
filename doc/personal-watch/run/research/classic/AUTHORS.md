@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 20:0x · r601 · 20:00 时窗）**：作者 **3136** 人（编号最大 **3136**，本轮 **+24**）：`#1395 DPM-Solver` → 新 **Cheng Lu #3113 / Yuhao Zhou #3114 / Fan Bao #3115 / Jianfei Chen #3116 / Chongxuan Li #3117 / Jun Zhu #3118**（6；论文时 Tsinghua University / Renmin University of China〔PDF 首页〕；只建档）；`#1396 Large Language Models Are Human-Level Prompt Engineers（APE）` → 新 **Yongchao Zhou #3119 / Andrei Ioan Muresanu #3120 / Ziwen Han #3121 / Keiran Paster #3122 / Silviu Pitis #3123 / Harris Chan #3124**（6；论文时 University of Toronto / Vector Institute / University of Waterloo〔PDF 首页〕；只建档；既有 **Jimmy Ba #100** 增补 #1396 代表作）；`#1397 Hopfield Networks is All You Need` → 新 **Hubert Ramsauer #3125 / Bernhard Schäfl #3126 / Johannes Lehner #3127 / Philipp Seidl #3128 / Michael Widrich #3129 / Thomas Adler #3130 / Lukas Gruber #3131 / Markus Holzleitner #3132 / Milena Pavlović #3133 / Geir Kjetil Sandve #3134 / Victor Greiff #3135 / David Kreil #3136**（12；论文时 ELLIS Unit Linz / JKU Linz / IARAI / University of Oslo〔PDF 首页〕；只建档；既有 **Michael Kopp #2610 / Günter Klambauer #633 / Johannes Brandstetter #2611 / Sepp Hochreiter #630** 增补 #1397 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
 > **当前计数（2026-12-27 19:0x · r600 · 19:00 时窗）**：作者 **3112** 人（编号最大 **3112**，本轮 **+12**）：`#1392 RAFT` → 新 **Zachary Teed #3101**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1392 代表作）；`#1393 Video-LLaVA` → 新 **Bin Lin #3102 / Yang Ye #3103 / Bin Zhu #3104 / Jiaxi Cui #3105 / Munan Ning #3106 / Peng Jin #3107 / Li Yuan #3108**（7；论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI4S / PandaVilla Tech Limited〔PDF 首页〕；只建档）；`#1394 Logic-LM` → 新 **Liangming Pan #3109 / Alon Albalak #3110 / Xinyi Wang #3111 / William Yang Wang #3112**（4；论文时 University of California, Santa Barbara〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 18:0x · r599 · 18:00 时窗）**：作者 **3100** 人（编号最大 **3100**，本轮 **+9**）：`#1389 Video Diffusion Models` → 新 0（既有 **Jonathan Ho #2404 / Tim Salimans #604 / Alexey Gritsenko #343 / William Chan #2062 / Mohammad Norouzi #425 / David J. Fleet #2661** 增补 #1389 代表作）；`#1390 OFA` → 新 **Peng Wang #3092 / An Yang #3093 / Rui Men #3094 / Zhikang Li #3095 / Jianxin Ma #3096 / Jingren Zhou #3097**（6；论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；只建档；既有 **Junyang Lin #135 / Shuai Bai #152 / Chang Zhou #2967 / Hongxia Yang #2971** 增补 #1390 代表作）；`#1391 Large Language Models Can Self-Improve` → 新 **Jiaxin Huang #3098 / Shixiang Shane Gu #3099 / Yuexin Wu #3100**（3；论文时 University of Illinois Urbana-Champaign / Google〔PDF 首页〕；只建档；既有 **Le Hou #514 / Xuezhi Wang #16 / Hongkun Yu #2449 / Jiawei Han #1653** 增补 #1391 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 17:0x · r598 · 17:00 时窗）**：作者 **3091** 人（编号最大 **3091**，本轮 **+10**）：`#1386 Code as Policies` → 新 **Jacky Liang #3082 / Wenlong Huang #3083 / Fei Xia #3084 / Peng Xu #3085 / Karol Hausman #3086 / Andy Zeng #3087**（6；论文时 Robotics at Google〔PDF 首页〕；只建档；既有 **Brian Ichter #528 / Pete Florence #47** 增补 #1386 代表作）；`#1387 BEiT-3` → 新 **Hangbo Bao #3088**（1；论文时 Microsoft Corporation〔PDF 首页〕；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Johan Bjorck #2690 / Zhiliang Peng #2801 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Owais Khan Mohammed #2685 / Saksham Singhal #2682 / Subhojit Som #2691 / Furu Wei #139** 增补 #1387 代表作）；`#1388 HippoRAG` → 新 **Bernal Jiménez Gutiérrez #3089 / Yiheng Shu #3090 / Yu Gu #3091**（3；论文时 The Ohio State University / Stanford University〔PDF 首页〕；只建档；既有 **Michihiro Yasunaga #1773 / Yu Su #172** 增补 #1388 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1856,7 +1857,7 @@
 |:--|:--|
 | 姓名 | Jimmy Ba（arXiv 署名 `Jimmy Ba`；OpenAlex 记 `Jimmy Lei Ba`） |
 | 机构 | **University of Toronto**（OpenAlex authorships） |
-| 代表论文 | Adam（arXiv `1412.6980`，**二作**，B 轨 **#100**）· DreamerV3（arXiv `2301.04104`，**三作**，B 轨 **#98**） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 四作；NeurIPS 2019，arXiv:1907.08610v2） |
+| 代表论文 | Adam（arXiv `1412.6980`，**二作**，B 轨 **#100**）· DreamerV3（arXiv `2301.04104`，**三作**，B 轨 **#98**） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 四作；NeurIPS 2019，arXiv:1907.08610v2） · **Large Language Models Are Human-Level Prompt Engineers（APE，**#1396** 末作；ICLR 2023，arXiv:2211.01910v2）** |
 | 邮箱 | **未找到**（`cs.toronto.edu/~jba/` `HTTP 200` 但仅 486 B，是**跳转页** → `jimmylba.github.io` `HTTP 200` / 25,853 B，页内**无 mailto / 邮箱**） |
 | 主页 | <https://jimmylba.github.io>（实测 `HTTP 200` / 25,853 B） |
 | X 账号 | **未找到 X**（`x.com/jimmyba` 页面 `og:title` = `X`、无账号信息 ⇒ 不猜、不登记） |
@@ -8996,7 +8997,7 @@
 |:--|:--|
 | 姓名 | Sepp Hochreiter（`语言=德文问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)`） |
 | 机构 | **Johannes Kepler University Linz（教授 · LIT AI Lab / Institute of Bioinformatics）**（FID / TTUR `1706.08500` 末位资深作者；B 轨 #667；LSTM 共同提出者） |
-| 代表论文 | **GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium（FID/TTUR）**（`1706.08500`，B 轨 #667，末位资深，NeurIPS 2017） · **xLSTM: Extended Long Short-Term Memory**（**#1295** 末位 / 资深作者；arXiv:2405.04517v2，NeurIPS 2024，DOI `10.52202/079017-3417`） |
+| 代表论文 | **GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium（FID/TTUR）**（`1706.08500`，B 轨 #667，末位资深，NeurIPS 2017） · **xLSTM: Extended Long Short-Term Memory**（**#1295** 末位 / 资深作者；arXiv:2405.04517v2，NeurIPS 2024，DOI `10.52202/079017-3417`） · **Hopfield Networks is All You Need（**#1397** 末位 / 资深作者；ICLR 2021，arXiv:2008.02217v3）** |
 | 邮箱 | **hochreit@bioinf.jku.at**（A 级：论文 PDF 首页作者块明文 `{mhe,ramsauer,unterthiner,nessler,hochreit}@bioinf.jku.at`，2026-12-06 实测；一作 Martin Heusel `mhe@bioinf.jku.at` 亦 A 级） |
 | 主页 | 未可靠定位（JKU 学院页本轮 `404`，不猜） |
 | X 账号 | 未找到 X（未读到本人 X 外链，不猜） |
@@ -9035,7 +9036,7 @@
 |:--|:--|
 | 姓名 | Günter Klambauer（`语言=德文问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)`） |
 | 机构 | **Johannes Kepler University Linz（SELU 一作；Institute for Machine Learning / LIT AI Lab）**；是否兼 Novartis 需核 |
-| 代表论文 | **Self-Normalizing Neural Networks（SELU）**（`1706.02515`，B 轨 #669，一作，NeurIPS 2017） · **xLSTM: Extended Long Short-Term Memory**（**#1295** 七作；arXiv:2405.04517v2，NeurIPS 2024，DOI `10.52202/079017-3417`） |
+| 代表论文 | **Self-Normalizing Neural Networks（SELU）**（`1706.02515`，B 轨 #669，一作，NeurIPS 2017） · **xLSTM: Extended Long Short-Term Memory**（**#1295** 七作；arXiv:2405.04517v2，NeurIPS 2024，DOI `10.52202/079017-3417`） · **Hopfield Networks is All You Need（**#1397** 十四作；ICLR 2021，arXiv:2008.02217v3）** |
 | 邮箱 | 未找到（SELU PDF 无明文邮箱；JKU 团队页本轮 `404`，不猜） |
 | 主页 | 未可靠定位（JKU 学院页本轮 `404`，不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34982,7 +34983,7 @@
 |:--|:--|
 | 姓名 | Michael Kopp（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
 | 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
-| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 六作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 六作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） · Hopfield Networks is All You Need（**#1397** 十三作；ICLR 2021，arXiv:2008.02217v3） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34995,7 +34996,7 @@
 |:--|:--|
 | 姓名 | Johannes Brandstetter（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz)；未发信`） |
 | 机构 | 论文时 JKU Linz / NXAI Lab (Austria)〔PDF 首页〕；现况未核 |
-| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 八作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） |
+| 代表论文 | xLSTM: Extended Long Short-Term Memory（**#1295** 八作；NeurIPS 2024 pp.107547–107603，DOI `10.52202/079017-3417`，arXiv:2405.04517v2） · Hopfield Networks is All You Need（**#1397** 十五作；ICLR 2021，arXiv:2008.02217v3） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41517,3 +41518,315 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**Logic-LM 形式化 + 符号求解器 + self-refinement** → serves **designflow / harness / posttrain / data / zhulong / SLM / pretrain**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2305.12295v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3113. Cheng Lu（待跟踪（只建档）· DPM-Solver #1395 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cheng Lu（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University（Dept. of Comp. Sci. & Tech., Institute for AI, BNRist Center, THBI Lab）〔PDF 首页〕；现况未核 |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 一作；NeurIPS 2022 35:5775–5787，DOI `10.52202/068431-0418`，arXiv:2206.00927v3） |
+| 邮箱 | PDF 首页明文 `lucheng.lc15@gmail.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPM-Solver 扩散 ODE 高阶求解器**（指数加权积分 + 1/2/3 阶 + λ 均匀/自适应步长）→ serves **vision / zhulong / harness / SLM / pretrain / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2206.00927v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3114. Yuhao Zhou（待跟踪（只建档）· DPM-Solver #1395 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhao Zhou（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University（Dept. of Comp. Sci. & Tech., Institute for AI）〔PDF 首页〕；现况未核 |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 二作；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） |
+| 邮箱 | PDF 首页明文 `yuhaoz.cs@gmail.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPM-Solver 扩散 ODE 高阶求解器** → serves **vision / zhulong / harness / SLM / pretrain / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2206.00927v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3115. Fan Bao（待跟踪（只建档）· DPM-Solver #1395 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fan Bao（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University（Dept. of Comp. Sci. & Tech., Institute for AI）〔PDF 首页〕；现况未核 |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 三作；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） |
+| 邮箱 | PDF 首页明文 `bf19@mails.tsinghua.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPM-Solver 扩散 ODE 高阶求解器** → serves **vision / zhulong / harness / SLM / pretrain / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2206.00927v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3116. Jianfei Chen（待跟踪（只建档）· DPM-Solver #1395 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianfei Chen（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University（Dept. of Comp. Sci. & Tech.；通讯作者）〔PDF 首页〕；现况未核 |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 四作 / 通讯；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） |
+| 邮箱 | PDF 首页明文 `jianfeic@tsinghua.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPM-Solver 扩散 ODE 高阶求解器** → serves **vision / zhulong / harness / SLM / pretrain / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2206.00927v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3117. Chongxuan Li（待跟踪（只建档）· DPM-Solver #1395 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chongxuan Li（`语言=中文(判据=拼音姓名族属 + 中国 Renmin University of China 机构；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence / Beijing Key Laboratory of Big Data Management and Analysis Methods）〔PDF 首页〕；现况未核 |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 五作；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） |
+| 邮箱 | PDF 首页明文 `chongxuanli@ruc.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPM-Solver 扩散 ODE 高阶求解器** → serves **vision / zhulong / harness / SLM / pretrain / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2206.00927v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3118. Jun Zhu（待跟踪（只建档）· DPM-Solver #1395 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jun Zhu（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University（Dept. of Comp. Sci. & Tech., Institute for AI, THBI Lab；通讯作者）〔PDF 首页〕；现况未核 |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 末作 / 通讯；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） |
+| 邮箱 | PDF 首页明文 `dcszj@tsinghua.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**DPM-Solver 扩散 ODE 高阶求解器** → serves **vision / zhulong / harness / SLM / pretrain / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2206.00927v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3119. Yongchao Zhou（待跟踪（只建档）· APE #1396 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yongchao Zhou（`语言=中文(判据=拼音姓名族属 + 加拿大 University of Toronto / Vector Institute 机构；未发信)`） |
+| 机构 | 论文时 University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 一作 / 同等贡献；ICLR 2023，arXiv:2211.01910v2） |
+| 邮箱 | PDF 首页明文 `yczhou@cs.toronto.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**APE 指令自动搜索**（forward/reverse 提议 + 执行准确率/对数概率评分 + 多阶段过滤 + BBII/CoT）→ serves **posttrain / harness / zhulong / data / SLM / pretrain / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2211.01910v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3120. Andrei Ioan Muresanu（待跟踪（只建档）· APE #1396 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrei Ioan Muresanu（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意荷北欧俄母语表 + 加拿大 University of Waterloo / Vector 机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Vector Institute / University of Waterloo〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 二作 / 同等贡献；ICLR 2023，arXiv:2211.01910v2） |
+| 邮箱 | PDF 首页明文 `andrei.muresanu@uwaterloo.ca`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**APE 指令自动搜索** → serves **posttrain / harness / zhulong / data / SLM / pretrain / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2211.01910v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3121. Ziwen Han（待跟踪（只建档）· APE #1396 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziwen Han（`语言=中文(判据=拼音姓名族属 + 加拿大 University of Toronto / Vector Institute 机构；未发信)`） |
+| 机构 | 论文时 University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 三作 / 同等贡献；ICLR 2023，arXiv:2211.01910v2） |
+| 邮箱 | PDF 首页明文 `hanziwen@cs.toronto.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**APE 指令自动搜索** → serves **posttrain / harness / zhulong / data / SLM / pretrain / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2211.01910v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3122. Keiran Paster（待跟踪（只建档）· APE #1396 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keiran Paster（`语言=英文(判据=英语姓名族属 + 加拿大 University of Toronto / Vector Institute 机构；未发信)`） |
+| 机构 | 论文时 University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 四作；ICLR 2023，arXiv:2211.01910v2） |
+| 邮箱 | PDF 首页明文 `keirp@cs.toronto.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**APE 指令自动搜索** → serves **posttrain / harness / zhulong / data / SLM / pretrain / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2211.01910v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3123. Silviu Pitis（待跟踪（只建档）· APE #1396 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Silviu Pitis（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意荷北欧俄母语表 + 加拿大 University of Toronto 机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 五作；ICLR 2023，arXiv:2211.01910v2） |
+| 邮箱 | PDF 首页明文 `spitis@cs.toronto.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**APE 指令自动搜索** → serves **posttrain / harness / zhulong / data / SLM / pretrain / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2211.01910v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3124. Harris Chan（待跟踪（只建档）· APE #1396 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harris Chan（`语言=中文(判据=华人姓名族属 Chan + 加拿大 University of Toronto / Vector Institute 机构；未发信)`） |
+| 机构 | 论文时 University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 六作；ICLR 2023，arXiv:2211.01910v2） |
+| 邮箱 | PDF 首页明文 `hchan@cs.toronto.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**APE 指令自动搜索** → serves **posttrain / harness / zhulong / data / SLM / pretrain / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2211.01910v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3125. Hubert Ramsauer（待跟踪（只建档）· Hopfield Networks #1397 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hubert Ramsauer（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 一作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3126. Bernhard Schäfl（待跟踪（只建档）· Hopfield Networks #1397 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernhard Schäfl（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 二作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3127. Johannes Lehner（待跟踪（只建档）· Hopfield Networks #1397 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Johannes Lehner（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 三作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3128. Philipp Seidl（待跟踪（只建档）· Hopfield Networks #1397 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philipp Seidl（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 四作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3129. Michael Widrich（待跟踪（只建档）· Hopfield Networks #1397 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Widrich（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 五作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3130. Thomas Adler（待跟踪（只建档）· Hopfield Networks #1397 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Adler（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 六作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3131. Lukas Gruber（待跟踪（只建档）· Hopfield Networks #1397 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lukas Gruber（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 七作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3132. Markus Holzleitner（待跟踪（只建档）· Hopfield Networks #1397 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Markus Holzleitner（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 JKU Linz 机构)；未发信`） |
+| 机构 | 论文时 Johannes Kepler University Linz（ELLIS Unit Linz / LIT AI Lab, Institute for Machine Learning）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 八作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + MIL/UCI/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3133. Milena Pavlović（待跟踪（只建档）· Hopfield Networks #1397 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Milena Pavlović（`语言=英文(判据=塞尔维亚姓名族属不在中/日/韩/德法西意荷北欧俄母语表 + 挪威 University of Oslo 机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 University of Oslo（Dept. of Immunology / Dept. of Informatics）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 九作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + 免疫组库/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3134. Geir Kjetil Sandve（待跟踪（只建档）· Hopfield Networks #1397 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geir Kjetil Sandve（`语言=挪威语称谓问候+英文正文(判据=挪威姓名族属 + 挪威 University of Oslo 机构)；未发信`） |
+| 机构 | 论文时 University of Oslo（Dept. of Informatics）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 十作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + 免疫组库/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3135. Victor Greiff（待跟踪（只建档）· Hopfield Networks #1397 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Victor Greiff（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 挪威 University of Oslo 机构)；未发信`） |
+| 机构 | 论文时 University of Oslo（Dept. of Immunology）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 十一作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + 免疫组库/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3136. David Kreil（待跟踪（只建档）· Hopfield Networks #1397 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Kreil（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 奥地利 IARAI 机构)；未发信`） |
+| 机构 | 论文时 Institute of Advanced Research in Artificial Intelligence (IARAI)〔PDF 首页†〕；现况未核 |
+| 代表论文 | Hopfield Networks is All You Need（**#1397** 十二作；ICLR 2021，arXiv:2008.02217v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + 免疫组库/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
