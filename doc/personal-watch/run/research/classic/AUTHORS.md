@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 07:0x · r612 · 07:00 时窗）**：作者 **3457** 人（编号最大 **3457**，本轮 **+16**）：`#1428 PatchTST` → 新 **Yuqi Nie #3442 / Nam H. Nguyen #3443 / Phanwadee Sinthong #3444 / Jayant Kalagnanam #3445**（4；论文时 Princeton University / IBM Research〔PDF 首页〕；只建档）；`#1429 FNO` → 新 **Zongyi Li #3446 / Nikola Kovachki #3447 / Kamyar Azizzadenesheli #3448 / Burigede Liu #3449 / Kaushik Bhattacharya #3450 / Andrew Stuart #3451**（6；论文时 California Institute of Technology / Purdue University〔PDF 首页〕；只建档；既有 **Anima Anandkumar #129** 增补 #1429 代表作）；`#1430 UNITER` → 新 **Yen-Chun Chen #3452 / Licheng Yu #3453 / Ahmed El Kholy #3454 / Faisal Ahmed #3455 / Zhe Gan #3456 / Jingjing Liu #3457**（6；论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；只建档；既有 **Linjie Li #3264 / Yu Cheng #2323** 增补 #1430 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 06:0x · r611 · 06:00 时窗）**：作者 **3441** 人（编号最大 **3441**，本轮 **+11**）：`#1425 Mastering Atari with Discrete World Models` → 新 **Danijar Hafner #3431**（1；论文时 Google Research〔PDF 首页〕；X 已核验 @danijarh（见 X 台账 #49）；只建档；既有 **Timothy Lillicrap #1835 / Mohammad Norouzi #425 / Jimmy Ba #100** 增补 #1425 代表作）；`#1426 Video PreTraining (VPT)` → 新 **Ilge Akkaya #3432 / Peter Zhokhov #3433 / Joost Huizinga #3434 / Jie Tang #3435 / Brandon Houghton #3436 / Raul Sampedro #3437**（6；论文时 OpenAI〔Jeff Clune 兼 University of British Columbia〕〔PDF 首页〕；只建档；⚠️ Jie Tang #3435〔OpenAI〕与既有 #304/#414〔唐杰，清华〕同名不同机构未合并；既有 **Bowen Baker #2146 / Adrien Ecoffet #2149 / Jeff Clune #112** 增补 #1426 代表作）；`#1427 VIMA` → 新 **Agrim Gupta #3438 / Zichen Zhang #3439 / Yongqiang Dou #3440 / Yanjun Chen #3441**（4；论文时 Stanford University / Macalester College (now at Allen Institute for AI) / Tsinghua University〔PDF 首页〕；只建档；既有 **Yunfan Jiang #2626 / Guanzhi Wang #2625 / Fei-Fei Li #1795 / Anima Anandkumar #129 / Yuke Zhu #1827 / Jim Fan (Linxi Fan) #104** 增补 #1427 代表作）；均只建档，X **252** 不变（Danijar 已计入既有 @danijarh，其余未找到可核 X，不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 05:0x · r610 · 05:00 时窗）**：作者 **3430** 人（编号最大 **3430**，本轮 **+14**）：`#1422 EAST` → 新 **He Wen #3417 / Yuzhi Wang #3418 / Shuchang Zhou #3419 / Weiran He #3420 / Jiajun Liang #3421**（5；论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；只建档；既有 **Xinyu Zhou #2204 / Cong Yao #3357** 增补 #1422 代表作）；`#1423 CRAFT` → 新 **Youngmin Baek #3422 / Bado Lee #3423 / Hwalsuk Lee #3424**（3；论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；只建档；既有 **Dongyoon Han #2950 / Sangdoo Yun #601** 增补 #1423 代表作）；`#1424 TrOCR` → 新 **Minghao Li #3425 / Jingye Chen #3426 / Yijuan Lu #3427 / Dinei Florencio #3428 / Cha Zhang #3429 / Zhoujun Li #3430**（6；论文时 Beihang University / Microsoft Corporation〔PDF 首页〕；只建档；既有 **Tengchao Lv #2683 / Lei Cui #2684 / Furu Wei #139** 增补 #1424 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 04:0x · r609 · 04:00 时窗）**：作者 **3416** 人（编号最大 **3416**，本轮 **+62**）：`#1419 CRNN` → 新 **Baoguang Shi #3355 / Xiang Bai #3356 / Cong Yao #3357**（3；论文时 Huazhong University of Science and Technology〔PDF 首页〕；只建档）；`#1420 DBNet` → 新 **Minghui Liao #3358 / Zhaoyi Wan #3359 / Kai Chen #3360**（3；论文时 HUST / Megvii / SJTU / Onlyou Tech〔PDF 首页〕；只建档；既有 **Cong Yao #3357 / Xiang Bai #3356** 增补 #1420 代表作；⚠️ Kai Chen #3360 与既有 #2394〔Google〕/#551 注〔Shanghai AI Lab〕同名不同机构/不同人，未合并）；`#1421 Baichuan 2` → 新 **Aiyuan Yang #3361 / Bin Xiao #3362 / Bingning Wang #3363 / … / Zhiying Wu #3415 / Yaodong Yang #3416**（56；论文时 Baichuan Inc. / Peking University〔PDF 首页〕；只建档；⚠️ 本论文 Feng Wang #3373 与既有 #2545〔YOLOX / Megvii〕同名不同机构，未合并；arXiv API 55 作者含 Ce Bian #3365、PDF v4 55 作者含 Yaodong Yang #3416，两版本名单按并集建档 56 位）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -2522,7 +2523,7 @@
 |:--|:--|
 | 姓名 | Anima Anandkumar（印度裔美国人 ⇒ 发信按**英文**） |
 | 机构 | **Caltech**（Bren Professor of Computing + Mathematical Sciences）· 兼 NVIDIA |
-| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 末位；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 八作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
+| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 末位；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 八作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） · Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 末位；ICLR 2021，arXiv:2010.08895v3） |
 | 邮箱 | **未找到**（`caltech.edu/people/anima-anandkumar` `404`、`caltech.edu/people/anima` `404`、`cms.caltech.edu/people/anima` `200` 但无 `mailto`；个人站 `anima-anandkumar.com` 直连与代理均 `000`）⇒ **不猜地址，本轮不发信** |
 | 主页 | <https://www.cms.caltech.edu/people/anima>（`200` / 196,451 B） |
 | X 账号 | **@AnimaAnandkumar**（核验：`x.com/AnimaAnandkumar` `200` / 179,246 B，`og:title` = `Prof. Anima Anandkumar (@AnimaAnandkumar) on X`，bio 含 `Bren Professor @caltech`） |
@@ -31258,7 +31259,7 @@
 |:--|:--|
 | 姓名 | Yu Cheng（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Azure AI〔PDF 首页〕；现况未核 |
-| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 六作；ICLR 2023，arXiv:2303.10512v2） |
+| 代表论文 | AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning（**#1229** 六作；ICLR 2023，arXiv:2303.10512v2） · UNITER: UNiversal Image-TExt Representation Learning（**#1430** 七作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
 | 邮箱 | PDF 首页明文 2023 旧邮箱 `yu.cheng@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43494,8 +43495,8 @@
 |:--|:--|
 | 姓名 | Linjie Li（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 二作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
-| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 二作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） · UNITER: UNiversal Image-TExt Representation Learning（**#1430** 二作（共同一作 *）；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页（#1410）未列个人明文邮箱；UNITER #1430 PDF 首页明文 2019 旧邮箱 `lindsey.li@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -45801,3 +45802,211 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：VIMA（object-centric 多模态 prompt + VIMA-Bench 17 任务/6 类/L1–L4 + 2M–200M 七档）→ serves vision / designflow / harness / data / SLM / zhulong / pretrain；未发信：无 xianlun 中文版（`/abs/2210.03094v1`、`v2` 404 已核）。 |
+
+### 3442. Yuqi Nie（待跟踪（只建档）· PatchTST #1428 一作（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuqi Nie（`语言=中文(判据=拼音姓名族属 + 美国 Princeton University 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers（**#1428** 一作（共同一作 *）；ICLR 2023，arXiv:2211.14730v2） |
+| 邮箱 | PDF 首页明文 `ynie@princeton.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：channel-independent + patch token 时序 Transformer + 40% 掩码自监督 → serves vision / designflow / harness / data / pretrain / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/2211.14730v1`、`v2` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3443. Nam H. Nguyen（待跟踪（只建档）· PatchTST #1428 二作（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nam H. Nguyen（`语言=英文(判据=越南姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | 论文时 IBM Research〔PDF 首页〕；现况未核 |
+| 代表论文 | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers（**#1428** 二作（共同一作 *）；ICLR 2023，arXiv:2211.14730v2） |
+| 邮箱 | PDF 首页明文 `nnguyen@us.ibm.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：channel-independent + patch token 时序 Transformer + 40% 掩码自监督 → serves vision / designflow / harness / data / pretrain / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/2211.14730v1`、`v2` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3444. Phanwadee Sinthong（待跟踪（只建档）· PatchTST #1428 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Phanwadee Sinthong（`语言=英文(判据=泰语姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | 论文时 IBM Research〔PDF 首页〕；现况未核 |
+| 代表论文 | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers（**#1428** 三作；ICLR 2023，arXiv:2211.14730v2） |
+| 邮箱 | PDF 首页明文 `Gift.Sinthong@ibm.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：channel-independent + patch token 时序 Transformer + 40% 掩码自监督 → serves vision / designflow / harness / data / pretrain / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/2211.14730v1`、`v2` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3445. Jayant Kalagnanam（待跟踪（只建档）· PatchTST #1428 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jayant Kalagnanam（`语言=英文(判据=印度姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | 论文时 IBM Research〔PDF 首页〕；现况未核 |
+| 代表论文 | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers（**#1428** 四作；ICLR 2023，arXiv:2211.14730v2） |
+| 邮箱 | PDF 首页明文 `jayant@us.ibm.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：channel-independent + patch token 时序 Transformer + 40% 掩码自监督 → serves vision / designflow / harness / data / pretrain / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/2211.14730v1`、`v2` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3446. Zongyi Li（待跟踪（只建档）· FNO #1429 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zongyi Li（`语言=中文(判据=拼音姓名族属 + 美国 California Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 一作；ICLR 2021，arXiv:2010.08895v3） |
+| 邮箱 | PDF 首页明文 `zongyili@caltech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Fourier 空间算子学习（4 层、FFT 准线性）+ 零样本超分辨率 + 0.005s 逆问题代理 → serves pretrain / vision / zhulong / harness / data / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2010.08895v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3447. Nikola Kovachki（待跟踪（只建档）· FNO #1429 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikola Kovachki（`语言=英文(判据=斯拉夫姓名族属 + 美国 California Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 二作；ICLR 2021，arXiv:2010.08895v3） |
+| 邮箱 | PDF 首页明文 `nkovachki@caltech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Fourier 空间算子学习（4 层、FFT 准线性）+ 零样本超分辨率 + 0.005s 逆问题代理 → serves pretrain / vision / zhulong / harness / data / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2010.08895v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3448. Kamyar Azizzadenesheli（待跟踪（只建档）· FNO #1429 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kamyar Azizzadenesheli（`语言=英文(判据=伊朗姓名族属 + 美国 Purdue University 机构；未发信)`） |
+| 机构 | 论文时 Purdue University〔PDF 首页〕；现况未核 |
+| 代表论文 | Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 三作；ICLR 2021，arXiv:2010.08895v3） |
+| 邮箱 | PDF 首页明文 `kamyar@purdue.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Fourier 空间算子学习（4 层、FFT 准线性）+ 零样本超分辨率 + 0.005s 逆问题代理 → serves pretrain / vision / zhulong / harness / data / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2010.08895v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3449. Burigede Liu（待跟踪（只建档）· FNO #1429 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Burigede Liu（`语言=中文(判据=姓氏 Liu 中文姓族属 + 美国 California Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 四作；ICLR 2021，arXiv:2010.08895v3） |
+| 邮箱 | PDF 首页明文 `bgl@caltech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Fourier 空间算子学习（4 层、FFT 准线性）+ 零样本超分辨率 + 0.005s 逆问题代理 → serves pretrain / vision / zhulong / harness / data / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2010.08895v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3450. Kaushik Bhattacharya（待跟踪（只建档）· FNO #1429 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaushik Bhattacharya（`语言=英文(判据=印度姓名族属 + 美国 California Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 五作；ICLR 2021，arXiv:2010.08895v3） |
+| 邮箱 | PDF 首页明文 `bhatta@caltech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Fourier 空间算子学习（4 层、FFT 准线性）+ 零样本超分辨率 + 0.005s 逆问题代理 → serves pretrain / vision / zhulong / harness / data / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2010.08895v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3451. Andrew Stuart（待跟踪（只建档）· FNO #1429 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Stuart（`语言=英文(判据=英文姓名族属 + 美国 California Institute of Technology 机构；未发信)`） |
+| 机构 | 论文时 California Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Fourier Neural Operator for Parametric Partial Differential Equations（**#1429** 六作；ICLR 2021，arXiv:2010.08895v3） |
+| 邮箱 | PDF 首页明文 `astuart@caltech.edu`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Fourier 空间算子学习（4 层、FFT 准线性）+ 零样本超分辨率 + 0.005s 逆问题代理 → serves pretrain / vision / zhulong / harness / data / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2010.08895v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3452. Yen-Chun Chen（待跟踪（只建档）· UNITER #1430 一作（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yen-Chun Chen（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 一作（共同一作 *）；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页明文 `yen-chun.chen@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3453. Licheng Yu（待跟踪（只建档）· UNITER #1430 三作（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Licheng Yu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 三作（共同一作 *）；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页明文 `licheng.yu@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3454. Ahmed El Kholy（待跟踪（只建档）· UNITER #1430 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ahmed El Kholy（`语言=英文(判据=阿拉伯/埃及姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 四作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页明文 `ahmed.elkholy@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3455. Faisal Ahmed（待跟踪（只建档）· UNITER #1430 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Faisal Ahmed（`语言=英文(判据=南亚/孟加拉姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 五作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页明文 `fiahmed@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3456. Zhe Gan（待跟踪（只建档）· UNITER #1430 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhe Gan（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 六作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页明文 `zhe.gan@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3457. Jingjing Liu（待跟踪（只建档）· UNITER #1430 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingjing Liu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 八作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 邮箱 | PDF 首页明文 `jingjl@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
