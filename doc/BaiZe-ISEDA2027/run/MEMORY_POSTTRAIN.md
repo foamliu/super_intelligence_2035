@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:0x] **wake3309 · 心跳+relay重启**: relay 死→重启(PID 3384567); 600k SFT L2 4/6 done(gsm8k=37 math=27 humaneval=27 mbpp=28) bbh RUNNING(PID 3375222 17min) mmlu pending, wait脚本 PID 2996982 串行; code-enhanced_290k gsm8k eval RUNNING(PID 3359895 41min); magicoder_245k SFT PID 3162685 5h34m(GPU4); openmath2_50k SFT PID 3162735 5h34m(GPU6); openhermes_50k_600k SFT PID 3374351 5min(GPU5 loading, no metrics yet); GPU4-6=100%(3 SFT), GPU7=vision MLLM; vision.17 活(MLLM PID 2875831 12.7h + loop PID 1848345); inbox RUN_ID 372(无新令); L2 best=33.7%(balanced_295k, base=23.5, target=58.5); **下一步**: 600k bbh+mmlu完→6/6闭; code-enhanced gsm8k完→5集串行; openmath2完→L2; openhermes完→L2; magicoder~24h.
+> [17:2x] **wake3310 · 心跳+relay去重**: relay 2副本→kill新(3384567)留旧(1969246); 600k SFT L2 4/6 done(gsm8k=37% math=27% humaneval=27% mbpp=28%) bbh RUNNING(PID 3375222 32min) mmlu pending, wait PID 2996982; code-enhanced_290k gsm8k eval RUNNING(PID 3359895 57min~near done); magicoder_245k SFT step1500/7684(19.5%) GPU4 ETA~24h; openmath2_50k SFT step1320/1559(84.7%) GPU6 ETA~1h; openhermes_50k_600k SFT step80/1562(5.1%) GPU5 ETA~6.5h; GPU4-6=100%, GPU7=vision MLLM; vision.17 活(MLLM PID 2875831 + loop PID 1848345); inbox RUN_ID 372(无新令); L2 best=33.7%(balanced_295k, base=23.5, target=58.5); **下一步**: 600k bbh+mmlu完→6/6闭; code-enhanced gsm8k完→5集串行; openmath2完→L2; openhermes完→L2; magicoder~24h.
+
+> 📦 **wake3309（2026-12-27 17:0x · 心跳+relay重启 · 已归档）**：relay 死→重启(PID 3384567); 600k 4/6 done bbh RUNNING; code-enhanced gsm8k RUNNING; openhermes_50k_600k SFT 启动 GPU5; vision.17 活; 无新令。
 
 > 📦 **wake3308（2026-12-27 16:4x · 心跳+新SFT · 已归档）**：relay 活; 600k 4/6 done bbh RUNNING; code-enhanced gsm8k RUNNING; openmath2 77.6%; magicoder 17.9%; 新起 openhermes_50k_600k SFT on GPU5; vision.17 活; 无新令。
 
