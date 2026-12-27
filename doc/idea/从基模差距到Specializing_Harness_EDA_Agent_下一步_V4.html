@@ -21,6 +21,12 @@ li{margin:6px 0}.ref{padding:11px 0;border-bottom:1px solid var(--line);font-siz
 #gap-table th:nth-child(1),#gap-table td:nth-child(1){width:21%}
 #gap-table th:nth-child(2),#gap-table td:nth-child(2){width:14%}
 #gap-table th:nth-child(3),#gap-table td:nth-child(3){width:65%}
+#qiming-table{table-layout:fixed;font-size:13px}
+#qiming-table th,#qiming-table td{padding:9px 7px;text-align:center}
+#qiming-table th:nth-child(1),#qiming-table td:nth-child(1){width:16%;text-align:left;font-weight:650}
+#qiming-table th,#qiming-table td{white-space:nowrap}
+#qiming-table td:nth-child(1){white-space:normal}
+@media(max-width:720px){#qiming-table{display:block;table-layout:auto;overflow-x:auto;font-size:11px;-webkit-overflow-scrolling:touch}#qiming-table thead,#qiming-table tbody{display:table;width:100%;min-width:560px}#qiming-table th,#qiming-table td{padding:6px 5px;white-space:normal;word-break:keep-all}#qiming-table th:nth-child(1),#qiming-table td:nth-child(1){width:auto;min-width:74px}}
 tbody tr:nth-child(even) td{background:#f7f9fc}
 @media(max-width:720px){.wrap{padding:13px 11px 45px}.hero{padding:34px 23px}section{padding:24px 20px}.grid,.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}h2{font-size:23px}}
 @media(max-width:420px){.steps{grid-template-columns:1fr}}
@@ -36,12 +42,12 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <p class="lead">讨论 AI 技术路线，绕不开中美基础模型竞争条件的变化。差距的成因不是"文本能力退步"，而是海外用超额算力在文本之外开辟了第二战场，国内则被算力约束锁在文本战场。以下四个变化并非孤立，而是共同指向同一点——竞争条件已经分化。</p>
 <table id="gap-table"><thead><tr><th>变化</th><th>性质</th><th>关键证据与口径</th></tr></thead><tbody>
 <tr><td>算力受限</td><td>资源约束</td><td>"卡算力"后，DeepSeek 的算力可获取量约为 OpenAI / Anthropic 的 1/50（CT&S）；若按国家前五均值，美国约为中国的 10 倍。</td></tr>
-<tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称拦下约 2.4 万账号、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%。这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
+<tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称识别并归因约 2.4 万个欺诈账号（指向 DeepSeek / Moonshot / MiniMax）、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%。这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
 <tr><td>文本见顶、多模态开新战场</td><td>竞争维度扩展</td><td>纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）；海外把"多余算力"转向原生多模态预训练（GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式）。竞争重点转向长程自主与跨阶段工程执行。</td></tr>
 <tr><td>RSI 递归自我改进</td><td>研发范式变化</td><td>美国用这代 AI 加速研发下一代。Anthropic 2026-12-10 工作论文：其 AECI（Anthropic 版 Epoch 能力指数）两年 133 → 186，年化增长从约 15.3 点升到约 32.3 点；按其 RSI 模型，2028 年底前 AECI 超过 300 的情景占 69%。</td></tr>
 </tbody></table>
 <p>基模能力差距是真实存在的，而且可能在某些方向上继续扩大。但这不意味着领域智能系统的竞争已经失去悬念。模型能力只是智能系统的一部分，Harness、工具、领域知识、环境反馈和持续学习，同样能够形成长期积累。</p>
-<p class="small"><b>注释</b>　算力可获取量的估算，非单次训练的实际 FLOPs。<br>以上为 Anthropic 单方口径；被拦账号中含普通用户，不能等同于"蒸馏账号"。</p></section>
+<p class="small"><b>注释</b>　算力可获取量的估算，非单次训练的实际 FLOPs。<br>以上为 Anthropic 单方口径；账号/流量与普通用户存在交织风险，不能简单等同于"蒸馏账号"。</p></section>
 
 <section id="rsi"><div class="no">02 / THE TURN</div><h2>RSI 的真正启示：判断比生成更稀缺</h2>
 <p class="lead">RSI 是模型公司的游戏，我们没法直接复制。OpenAI、Anthropic 可以用更强的模型和 Harness 加速下一代模型研发，因为软件研发没有芯片制造那样的物理周期约束。我们面对的另一种现实是：芯片从设计到制造有 tape-out 周期、制造约束和良率验证，拿不到同一种无限加速；但设计—仿真—分析这一迭代环节仍然可以压缩。</p>
@@ -108,33 +114,37 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <h3>L1：开源 coding agent 评测集</h3>
 <p>包含 SWE-bench Verified、Terminal-Bench、SWE-bench MM、DeepSWE 等。L1 的立论依据是通用 coding 评测与电路设计评测之间的强正相关；它只作第一层代理筛选信号，最终仍要由 L2、L3 验证。</p>
 <h3>L2：EDA 脚本评测集</h3>
-<p>共 449 题，跨越 PyAether、SKILL、TCL 三种脚本语言。L2 直接测 EDA 领域脚本生成与执行能力；烛龙论文的 158 个 PyAether 任务、MiniCPM5-2B 的 EDA-Eval-PyAether（约 40%），都落在这一层。</p>
+<p>共 449 题，跨越 PyAether、SKILL、TCL 三种脚本语言。L2 直接测 EDA 领域脚本生成与执行能力；烛龙论文的 158 个 PyAether 任务、MiniCPM5-2B 的 EDA-Eval-PyAether（43.3% ± 3.9%，5-run），都落在这一层。</p>
 <h3>L3：EDA Agent 工作流编排能力</h3>
 <p>基于真实 trace 构建 + 人工核验，有 Full 3300 题和 Lite 500 题两个版本。L3 测的不是单步脚本，而是多步工作流编排——这正是长程自主执行能力的直接度量。</p>
-<p class="small"><b>注释</b>　Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。该论文同时指出：DeepSWE 同分（67–70）的模型，模拟设计通过率可从 31% 到 78%。</p></section>
+<p class="small"><b>注释</b>　Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。该论文同时指出：DeepSWE 同分（67–70）的模型，模拟设计通过率可从 32% 到 78%。</p></section>
 
 <section id="qiming"><div class="no">05 / NEXT-GENERATION ENGINE</div><h2>从 Cline 到 Qiming：重新思考 Agent 引擎</h2>
 <p class="lead">烛龙是平台，Cline 是第一代引擎。随着场景理解和工程实践不断深入，我们开始思考：下一代烛龙的 Harness 内核，是否可以更简单、更可控，也更适合与领域模型协作？</p>
 <div class="diagram"><svg viewBox="0 0 900 185" role="img" aria-label="烛龙平台与两代引擎"><rect x="15" y="15" width="870" height="155" rx="16" fill="#fafbfd" stroke="#cbd5df"/><text x="40" y="42" font-size="13" fill="#536273">EDA Agent 平台 · 烛龙 ZhuLong</text><g font-family="sans-serif" text-anchor="middle"><rect x="70" y="60" width="310" height="90" rx="12" fill="#edf2f8" stroke="#9aaabd"/><text x="225" y="97" font-size="19" font-weight="bold" fill="#23364c">Cline</text><text x="225" y="124" font-size="12" fill="#52677e">第一代引擎</text><path d="M380 105H500" stroke="#8294a8" stroke-width="2" stroke-dasharray="5 4"/><path d="M500 105l-8 -5v10z" fill="#8294a8"/><rect x="515" y="60" width="310" height="90" rx="12" fill="#e8f6f6" stroke="#7bb9bd"/><text x="670" y="97" font-size="19" font-weight="bold" fill="#087e8b">Qiming 启明</text><text x="670" y="124" font-size="12" fill="#3c6970">第二代引擎候选 · 研发中</text></g></svg><div class="caption">图 3｜烛龙是持续演进的 EDA Agent 平台；引擎从 Cline 演进到 Qiming。</div></div>
 <p>Cline 这类成熟通用框架能帮助我们快速落地，但也可能带来历史设计、通用抽象和框架复杂度。对于 EDA 这种工具链明确、验证标准严格、环境反馈丰富的场景，我们希望把 Harness 的关键机制做得更透明：状态如何表示、工具如何调用、反馈如何读回、任务如何验证、错误如何恢复。</p>
 <p>Qiming（启明）正在沿着这个方向研发。它采用极简架构，系统提示词只有数百 token。思路是：当底层模型已经具备较强的通用能力时，Harness 不一定要通过不断增加提示词和框架层来"教模型做事"；更重要的是提供清晰的状态、工具契约和反馈，让模型能有效发挥自身能力。极简的价值不在于少写了多少 token，而在于减少不必要的框架约束，把复杂性放在明确的状态管理、工具协议、可观测反馈和验证机制中。</p>
-<p>同题对照（SWE-bench Verified，同一模型只换引擎）：</p>
-<table><thead><tr><th>SWE-bench Verified</th><th>Cline</th><th>Qiming</th><th>Δ</th></tr></thead><tbody>
-<tr><td>deepseek-v4-pro</td><td>60.4%</td><td>89.4%</td><td>+29.0pp</td></tr>
-<tr><td>kimi-k2.6</td><td>74.2%</td><td>85.4%</td><td>+11.2pp</td></tr>
-<tr><td>glm-5.2</td><td>73.0%</td><td>71.4%</td><td>−1.6pp</td></tr>
+<p>同题对照（SWE-bench Verified，固定 500 cases，同一模型只换引擎；两边都是英文 prompt）：</p>
+<table id="qiming-table"><thead><tr><th rowspan="2">SWE-bench Verified<br>（N=500）</th><th colspan="2">Pass@1</th><th rowspan="2">Δ Pass@1</th><th colspan="2">平均 token / 任务</th><th rowspan="2">Δ</th><th colspan="2">平均 API calls / 任务</th><th rowspan="2">Δ</th></tr>
+<tr><th>Cline</th><th>Qiming</th><th>Cline</th><th>Qiming</th><th>Cline</th><th>Qiming</th></tr></thead><tbody>
+<tr><td>deepseek-v4-pro</td><td>60.4%</td><td>89.4%</td><td>+29.0pp</td><td>2.44M</td><td>4.56M</td><td>+87%</td><td>85.0</td><td>74.6</td><td>−12%</td></tr>
+<tr><td>kimi-k2.6</td><td>74.2%</td><td>85.4%</td><td>+11.2pp</td><td>4.16M</td><td>549.1K</td><td>−87%</td><td>119.6</td><td>31.9</td><td>−73%</td></tr>
+<tr><td>deepseek-v4-flash</td><td>67.4%</td><td>71.2%</td><td>+3.8pp</td><td>2.28M</td><td>3.10M</td><td>+36%</td><td>69.8</td><td>78.4</td><td>+12%</td></tr>
+<tr><td>glm-5.2</td><td>73.0%</td><td>71.4%</td><td>−1.6pp</td><td>4.92M</td><td>689.9K</td><td>−86%</td><td>119.1</td><td>41.7</td><td>−65%</td></tr>
 </tbody></table>
 </section>
 
 <section id="slm"><div class="no">06 / MODEL COLLABORATION</div><h2>大 + 小 > 大：构建专业化的模型协作体系</h2>
 <p class="lead">Qiming 的下一步，不只是一个更轻的 Agent Loop。我们更感兴趣的是：能否让大模型负责通用推理和复杂规划，让小模型承担高频、专用、贴近反馈的子任务，形成"大模型 + 多个专用小模型"的协作系统？</p>
 <div class="diagram"><svg viewBox="0 0 900 310" role="img" aria-label="大模型与三类小模型协作"><defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"/></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect x="320" y="15" width="260" height="62" rx="12" fill="#eaf0ff" stroke="#8da8ed"/><text x="450" y="42" font-size="18" font-weight="bold" fill="#244eb6">LLM · 主模型</text><text x="450" y="62" font-size="12" fill="#52677e">复杂推理 · 规划 · 综合生成</text><path d="M450 77V105M150 105H750M150 105V132M450 105V132M750 105V132" fill="none" stroke="#71849a" marker-end="url(#b)"/><rect x="35" y="138" width="230" height="95" rx="12" fill="#e8f6f6" stroke="#7bb9bd"/><text x="150" y="170" font-size="17" font-weight="bold" fill="#087e8b">小模型 Subagent</text><text x="150" y="193" font-size="12" fill="#3c6970">高频子任务 · 工具操作</text><text x="150" y="213" font-size="12" fill="#3c6970">降低成本与延迟</text><rect x="335" y="138" width="230" height="95" rx="12" fill="#f3efff" stroke="#b7a3e7"/><text x="450" y="170" font-size="17" font-weight="bold" fill="#6547a8">领域 MLLM</text><text x="450" y="193" font-size="12" fill="#67558e">波形 · 版图 · 原理图 · SEM</text><text x="450" y="213" font-size="12" fill="#67558e">感知工程状态</text><rect x="635" y="138" width="230" height="95" rx="12" fill="#fff5e7" stroke="#d9ad69"/><text x="750" y="170" font-size="17" font-weight="bold" fill="#92550d">价值评估模块</text><text x="750" y="193" font-size="12" fill="#8b641f">可信度 · 优先级 · 探索价值</text><text x="750" y="213" font-size="12" fill="#8b641f">评价行动与反馈</text><path d="M150 233V260H450M450 233V260M750 233V260H450V280" fill="none" stroke="#71849a" marker-end="url(#b)"/><rect x="330" y="283" width="240" height="25" rx="8" fill="#edf2f8" stroke="#9aaabd"/><text x="450" y="301" font-size="12" font-weight="bold" fill="#34475d">Harness 统一编排与验证</text></g></svg><div class="caption">图 5｜三类小模型承担不同职责，由 Harness 组织协作。</div></div>
-<h3>方向一：小模型 Subagent——让高频任务准确又经济</h3><p>一个 EDA 软件配一个 Subagent，长期驻守，像“器灵”：熟悉该软件的 API、报错与状态语义，在范围内判断先试哪个参数、报错是真问题还是工具异常。API 知识库按软件隔离——Skipper 与 WaveView 虽都用 Tcl，但各是一个 Subagent。可行是因为 2B 训练便宜：每个软件各训一个，过拟合也没关系，它只需专精于这一个软件；后续还可以用该软件的新轨迹持续更新参数。</p>
-<p class="small"><b>注释</b>　MiniCPM5-2B 在 EDA-Eval-PyAether（L2）上初始得分约 40%，2B 模型 CPU 8 线程解码约 30 token/s。</p>
+<h3>方向一：小模型 Subagent——让高频任务准确又经济</h3><p>一个 EDA 软件配一个 Subagent，长期驻守，像“器灵”：熟悉该软件的 API、报错与状态语义，在范围内判断先试哪个参数、报错是真问题还是工具异常。API 知识库按软件隔离——Skipper 与 WaveView 虽都用 Tcl，但各是一个 Subagent。可行是因为 2B 训练便宜：每个软件各训一个，在单软件范围内做到专精即可，不要求跨软件泛化；后续还可以用该软件的新轨迹持续更新参数。</p>
+<p class="small"><b>注释</b>　MiniCPM5-2B（base）在 EDA-Eval-PyAether 158 题上 Pass@1 = 43.3% ± 3.9%（5-run mean ± std）。2B 级模型 CPU 8 线程解码约 21 token/s（Baize-2B，llama.cpp F16 GGUF，llama-bench tg64）。</p>
 <h3>方向二：领域 MLLM——补上"看懂结果"这一环</h3><p>芯片设计的关键信息常以图形或图像存在（波形、版图、原理图、SEM 图像），难点不是"看不看得见"，而是"看出来的东西能不能用于下一步判断"。纯文本基模在多模态任务中会直接忽略视觉输入，即便带视觉能力也不能依赖模型自觉，应由 Harness 在读回的结果是图、或信息缺失时触发；一种现实做法是把"眼"和"脑"分开：主模型推理，按需调用专精的多模态工具做测量、识别并返回结构化事实，判断留给主模型与领域知识。一体化的原生多模态基模是方向，但在当前可用的国产基模条件下，把感知做成可按需调用的专业工具更可控。</p>
 <p class="small"><b>注释</b>　DeepSeek 官方在 ApexBench 测评中记录了这一点：文本模型 DeepSeek-V4-Flash 会跳过其中的多模态元素；加入视觉模块后 ApexBench Pass@1 从 26.2 跳到 36.5。</p>
-<h3>方向三：价值评估模块——让系统判断什么值得做</h3><p>长程 Agent 每步都面临选择：先试哪个参数、哪条报错值得追、哪个结果可信、哪条轨迹值得沉淀，目前靠主模型"顺手"做。Ilya Sutskever 把"价值函数"视为人类智能的关键部件，并提到失去情绪加工的人连选袜子都要几小时。我们在想，借用情绪的两个维度——唤醒、效价——把这两个维度落实为可计算的量，能否给排序提供一个独立于主模型临场判断的信号。一个切入点是长期记忆检索：给每条 API 记忆带上唤醒值，召回时按"相关性 × 唤醒"排序，而非纯相关性；先验证唤醒排序是否比纯相关性召回更有用。</p>
-<p class="small"><b>注释</b>　Ilya Sutskever 与 Dwarkesh Patel 对谈（2025-11-26）：价值函数"告诉你任何决策的最终奖励应该是什么"；情绪中枢受损者"决定穿哪双袜子要花他几个小时"。<br>唤醒值随成功预测衰减、随意外升高；效价维度后加。</p></section>
+<h3>方向三：价值评估模块——让系统判断什么值得做</h3><p>长程 Agent 每步都面临选择：先试哪个参数、哪条报错值得追、哪个结果可信、哪条轨迹值得沉淀，目前靠主模型"顺手"做。Ilya Sutskever 把这种能力叫做"价值函数"：它不等到终局才给分，而是在途中就告诉你这一步好不好——"我可能并不总是能立刻告诉你做得好还是不好，但有时可以提前提醒"。下棋丢子，你立刻知道自己犯了个错误，不用等到被将死；"解得数学题或编程题时，在思考了一千步之后，你意识到这个方向没有希望"——价值函数"能把'这条路径不行'的信号反向传播回 1000 步之前"。</p>
+<p>这句话对 EDA Agent 是直接的：设计—仿真—分析是 24 小时到数天的长循环，如果只有终局的 pass/fail，前面上千步的轨迹就学不到东西。而失去情绪加工的人，连"选哪双袜子"都要想几小时——说明这种"提前的评分"不是奢侈品，是可行行动者的基本部件。Ilya 自己说价值函数"目前还没有完全做到，但将来肯定会用到"——目前我们把注意力放在模型和 harness 的其它部件上，对它的投入还远不够。</p>
+<p>我们在想，借用情绪的两个维度——唤醒、效价——把这两个维度落实为可计算的量，能否给排序提供一个独立于主模型临场判断的信号。一个切入点是长期记忆检索：给每条 API 记忆带上唤醒值，召回时按"相关性 × 唤醒"排序，而非纯相关性；先验证唤醒排序是否比纯相关性召回更有用。为什么是这两个维度而不是更复杂的模型？Ilya 提到"复杂度和鲁棒性的权衡"：简单机制在非常广泛的情境下都能起作用——情绪"并不算特别复杂"，却"在与祖先完全不同的现代世界里，还能继续很好地服务我们"。</p>
+<p class="small"><b>注释</b>　Ilya Sutskever 与 Dwarkesh Patel 对谈（2025-11-25）：价值函数定义、下棋丢子、"一千步之后才意识到这个方向没有希望"、编程中先走错路再回头改、复杂度和鲁棒性的权衡，均在 00:13:26 前后段落及其后；情绪中枢受损者"决定穿哪双袜子要花他几个小时"在 00:10:40 前后。"目前还没有完全做到，但将来肯定会用到"为 Ilya 对价值函数的预期；"唤醒/效价"两维是我们对情绪的工程借用（唤醒值随成功预测衰减、随意外升高；效价维度后加），不是访谈原话。</p></section>
 
 <section id="vision"><div class="no">07 / DOMAIN PERCEPTION</div><h2>领域多模态：缝合长程自主执行中的关键断点</h2>
 <p class="lead">我们希望 Agent 最终能够在较长时间尺度上自主推进工程任务，例如覆盖 24 小时到数天的设计—仿真—分析循环。但长程自主不是简单地让 Agent 多跑几轮；如果每轮都无法可靠理解仿真结果，错误就可能不断累积。</p>
@@ -149,7 +159,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <p class="lead">长程 Agent 面临的另一个问题是选择：当它可以调用很多工具、提出很多假设、生成很多候选方案时，究竟应该优先尝试哪一个？哪些信息值得放进上下文？哪些反馈可信？哪些失败能转化为经验？这正是 Anthropic 的 RSI 工作论文（§1）所提示的"判断比生成更稀缺"在 EDA 场景中的具体表现。</p>
 <p>我们希望探索一个更贴近环境反馈的价值评价模块，必要时由专门的小模型承担。</p>
 <div class="two"><div class="panel"><h3>信息价值</h3><p>哪些工具输出最值得进入上下文？哪些内容可以压缩、延后或丢弃？</p></div><div class="panel"><h3>行动价值</h3><p>下一步调试、仿真或搜索哪个方向最值得尝试？</p></div><div class="panel"><h3>反馈可信度</h3><p>当前结果是可靠证据，还是可能由工具异常、数据缺失造成的假信号？</p></div><div class="panel"><h3>经验价值</h3><p>哪些成功轨迹可以沉淀为 Skill？哪些失败应该形成反例或约束？</p></div></div>
-<p>价值评估模块（value module）就是 Ilya Sutskever 所说的"价值函数"在 EDA Agent 里的工程化——回答"在当前状态下，什么对目标最重要，什么值得继续投入"。</p>
+<p>价值评估模块（value module）就是 Ilya Sutskever 所说的"价值函数"在 EDA Agent 里的工程化——回答"在当前状态下，什么对目标最重要，什么值得继续投入"。它的价值在于把信号"提前"：不等一次仿真跑完给出 pass/fail，而是在途中就判断哪条路值得继续、哪条应当回头。</p>
 <p>可以先从规则、统计模型和轻量判别器建立基线，再判断小模型是否带来可测增益。最终要看它是否改善行动排序、减少无效实验，并提升长程任务的最终工程结果——这将在 L3 的 Full/Lite 评测上被检验。</p></section>
 
 <section id="direction"><div class="no">09 / THE DIRECTION</div><h2>领域特化 Harness：让整个系统围绕场景形成专业能力</h2>
@@ -165,9 +175,9 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <div class="ref"><b>Analog Design Bench</b>, arXiv:2609.33356（v2, 2026-12-17）：27 个配置、150 attempts each。 <a href="https://arxiv.org/abs/2609.33356" target="_blank" rel="noopener">论文页面</a></div>
 <div class="ref"><b>Anthropic</b>, <i>Strengthening our defenses against distillation attacks</i>, Anthropic News（2026-10-12）。<a href="https://www.anthropic.com/news/distillation-defenses" target="_blank" rel="noopener">文章页</a><span class="small">（“约 90%–99%”为官方所称“早期证据”、单方口径。）</span></div>
 <div class="ref"><b>Artificial Analysis</b>, <i>Announcing Artificial Analysis Intelligence Index v5</i>（2026-10-27）。<a href="https://artificialanalysis.ai/zh/articles/artificial-analysis-intelligence-index-v5" target="_blank" rel="noopener">文章页</a><span class="small">（v5 起 60% 权重来自私有测试集或保留答案；知识工作/编程/科学/通用各 25%。）</span></div>
-<div class="ref"><b>Center for Technology &amp; Statecraft（CT&amp;S）</b>, <i>A US-China Net Assessment in AI Compute</i>（2026-12-03）。<a href="https://techstatecraft.org/compute" target="_blank" rel="noopener">报告页</a><span class="small">（“1/50”为公司对公司的算力可获取量估算，非单次训练 FLOPs 之比。）</span></div>
+<div class="ref"><b>Center for Technology &amp; Statecraft（CT&amp;S）</b>, <i>A US-China Net Assessment in AI Compute</i>（2026-12-17）。<a href="https://techstatecraft.org/compute" target="_blank" rel="noopener">报告页</a><span class="small">（“1/50”为公司对公司的算力可获取量估算，非单次训练 FLOPs 之比。）</span></div>
 <div class="ref"><b>DeepSWE</b>, <i>DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks</i>, arXiv:2607.07946（2026）。<a href="https://arxiv.org/abs/2607.07946" target="_blank" rel="noopener">论文页面</a><span class="small">（113 题、91 个仓库、5 种语言；Datacurve。）</span></div>
-<div class="ref"><b>Ilya Sutskever × Dwarkesh Patel</b>, <i>We're moving from the age of scaling to the age of research</i>, Dwarkesh Podcast（2025-11-25）。<a href="https://www.dwarkesh.com/p/ilya-sutskever-2" target="_blank" rel="noopener">访谈页</a><span class="small">（本文引用 00:10:40、00:13:26 两处。）</span></div>
+<div class="ref"><b>Ilya Sutskever × Dwarkesh Patel</b>, <i>We're moving from the age of scaling to the age of research</i>, Dwarkesh Podcast（2025-11-25）。<a href="https://www.dwarkesh.com/p/ilya-sutskever-2" target="_blank" rel="noopener">访谈页</a><span class="small">（本文引用约 00:10:40 的"袜子"一段、00:13 起的"价值函数"一段。）</span></div>
 <div class="ref"><b>OpenAI</b>, <i>Why we no longer evaluate SWE-bench Verified</i>（2026-02-23）。<a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" target="_blank" rel="noopener">文章页</a><span class="small">（审计 138 题中 59.4% 存在测试设计或题面缺陷；业界仍广泛引用该基准。）</span></div>
 <div class="ref"><b>SWE-bench</b>：软件工程任务基准及 Verified 评测集说明。<a href="https://www.swebench.com/" target="_blank" rel="noopener">官方网站</a></div>
 <div class="ref"><b>The Anthropic Institute</b>, <i>Recursive self-improvement and the pace of AI progress</i>, Working Paper 2026-04（2026-12-10）。<a href="https://www.anthropic.com/research/working-papers/2026-04" target="_blank" rel="noopener">论文页面</a><span class="small">（作者为六位经济学家，观点不代表 Anthropic。）</span></div>

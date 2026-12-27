@@ -1,5 +1,27 @@
 # BAIZE_DATA_TASK.md
 
+> 🔴 **用户令 · 2026-12-27 — 在 `.29` 机器上复测 Baize-2B 的 CPU 8 线程推理速度，写一份简单的中文 HTML 报告**
+>
+> **背景**：V4 文档 §06 注释原写「2B 模型 CPU 8 线程解码约 30 token/s」，但全库找不到任何实测记录（data 线自己的 v4 改进报告也把它标为「待实测核」）。目前唯一可溯源的 CPU 8 线程实测是 2026-11-04 #1355 的 `llama-bench: F16 CPU 8线程 pp128=82 / tg64=21 t/s`（Baize-2B，F16 GGUF）——已先写进 V4 注释。**本条令要求：在 `.29` 上把这个数字复测一遍，给出可复现的实测值与完整环境口径。**
+>
+> **用户原话**：「通过修改任务书，安排 data 在 .29 机器上复测一下 Baize-2B 的CPU8线程推理速度，写个简单的中文HTML报告」。
+>
+> **任务（可执行）**
+> 1. **机位**：`10.239.2.29`（SSH 可达；该机 8×H100 被 pretrain 700k 训练占用 —— 🚫 **不碰 GPU / 不 kill 任何训练进程**；本任务纯 CPU，用 `nice -n 19` 降权，`taskset`/`-t 8` 限 8 线程，避免抢占 pretrain 训练 CPU。跑前 `uptime` 记录 load，跑后复核 pretrain step time 未超阈值）。
+> 2. **被测模型**：Baize-2B checkpoint（按 run 目录里最新的 `iter_*` ckpt 或 `final`；**在报告里写清 ckpt 路径 + mtime + 参数口径**）。
+> 3. **后端**：llama.cpp（`llama-bench`）。若现成 GGUF 不在盘上，先做转换（F16 GGUF，与 #1355 同口径）；若因为 Mamba2 数值 bug（#1355 的根因）导致该 GGUF 不可用，要在报告里**如实写清**——然后退回用 HF transformers 的 CPU 路径测（标明“非 llama.cpp 口径、速度与前者不可比”）。
+> 4. **测速口径（必报全）**：`-t 8`（8 线程，与用户令一致）、`-n` / `-p` 用 llama-bench 的 tg64 / pp128（与 #1355 同参数，便于对比）、重复 ≥3 次给 mean ± std；同时把 CPU 型号、核数、内存、当时 load、`--threads`、context 长度、batch、量化格式、模型文件 SHA 记全。
+> 5. **对照/校准**：可同时补测 `-t 4` 与 `-t 16`（可选，看是否值得），或复跑一次 HF CPU 基线（#1355 记 ~3 t/s）——用于确认「本次测量 vs 历史 #1355」是否同量级。
+> 6. **不要编造**：数字必须来自本轮真实输出；跑不起来就写 `TODO(BLOCKED: 原因)` 并给出可复现命令，不要沿用「30 token/s」这个无出处的数。
+>
+> **交付**：`doc/BaiZe-ISEDA2027/run/reports/report_baize2b_cpu_8thread_speed_zh.html`（简单中文 HTML，自包含、内联 CSS、0 script / 0 CDN / 0 外链图片），含：① 一句话结论（8 线程 decode = ? t/s）② 实测表（mean±std、n、单次值）③ 环境口径（机器/CPU/内存/load/llama.cpp 版本/模型 ckpt+SHA/命令）④ 与历史 #1355 的 21 t/s 对照（同/不同口径）⑤ 局限性 ⑥ 复现命令。
+>
+> **完成后**：把结果数字同步到 `doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html` §06 注释（当前写的是「约 21 token/s（Baize-2B，llama.cpp F16 GGUF，llama-bench tg64）」——若本轮实测值与 21 有出入，以本轮为准并在 V4 注明）。**WAITING: 0（本条令非例行巡检，优先级高于常规轮询）**。
+>
+> ⚠️ 本令曾于 12-27 07:37 / 07:54 两次被 data-prep auto-commit 覆盖删除；若再被覆盖以 git 历史为准恢复。
+>
+> ---
+
 > 🔴 **用户令 · 2026-12-27 — 阅读 `doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`，产出一份「可执行、可定位、不编造」的中文 HTML 改进建议报告**
 >
 > **用户原话**：「安排 research 和 data 各自阅读 doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html，善用 web search 工具，产出一份可执行、可定位、不编造的中文 HTML 改进建议报告」。
