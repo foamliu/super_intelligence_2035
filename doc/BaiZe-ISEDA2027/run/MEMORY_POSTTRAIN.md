@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:12] **wake3305 · 心跳**: relay 活(1969246,28.1h); **600k SFT L2 eval**: gsm8k=37% math=27% humaneval=27% DONE(3/6), mbpp RUNNING(PID 3334028 自15:47,CPU Mamba slow,模型加载中), bbh+mmlu pending; code-enhanced_290k SFT step 9050/9062(**99.9%**) ETA~3min; magicoder_245k SFT step 1220/7684(**15.9%**) ETA~25h; openmath2_50k SFT step 1070/1559(**68.6%**) ETA~2.2h; 3 wait scripts 活(PID 3151809/3164596/3164599,误判死→实活→杀dup); GPU4-6 全100%; vision.17 活(GPU7 PID 2875831 MLLM stage2 600k rice, MEMORY mtime 15:52); git 0/0; inbox RUN_ID 372(600k ckpt就绪通知,只读); **下一步**: 等 code-enhanced~3min完→wait script自动L2 eval; 600k mbpp+bbh+mmlu完→6/6闭; openmath2~2.2h完; magicoder~25h.
+> [16:23] **wake3306 · 心跳**: relay 活(1969246); **code-enhanced_290k SFT DONE**(final/ 16:15, step 9060/9062); 旧 wait 脚本 nice bug(nice 把 OMP_NUM_THREADS=4 当命令→6 集全空跑)→重启 v2 脚本(PID 3359605)→gsm8k eval STARTED 16:20; **600k SFT L2 eval**: gsm8k=37% math=27% humaneval=27% DONE(3/6), mbpp RUNNING(PID 3334028, 38min, CPU Mamba slow), bbh+mmlu pending; magicoder_245k SFT step 1270/7684(**16.5%**) ETA~25h; openmath2_50k SFT step 1120/1559(**71.8%**) ETA~2h; GPU4=100%(2 SFT), GPU5=0%(free, code-enhanced done), GPU6-7=vision; vision.17 活(PID 2875831 GPU7 MLLM stage2 600k rice); git 0/0; inbox RUN_ID 372(600k ckpt就绪通知,只读,无新令); **下一步**: code-enhanced L2 6/6 串行跑(~数h CPU); 600k mbpp+bbh+mmlu 完→6/6闭; openmath2~2h完→起L2; magicoder~25h.
 
-> 📦 **wake3304（2026-12-27 16:03 · 心跳 · 已归档）**：relay 活; 600k gsm8k=37% math=27% humaneval=27% DONE(3/6) mbpp RUNNING; code-enhanced 99.4%; magicoder 15.4%; openmath2 66.7%; vision.17 活; 无新令。
+> 📦 **wake3305（2026-12-27 16:12 · 心跳 · 已归档）**：relay 活; code-enhanced 99.9%~3min; 600k gsm8k=37% math=27% humaneval=27% DONE(3/6) mbpp RUNNING; magicoder 15.9%; openmath2 68.6%; vision.17 活; 无新令。
 
 > 📦 **wake3302（2026-12-27 15:3x · 心跳+relay去重 · 已归档）**：relay 2副本→kill新留旧; 600k gsm8k=37% math=27% DONE humaneval RUNNING; code-enhanced 98.3%; magicoder 14.1%; openmath2 60.9%; vision.17 活; 无新令。
 
