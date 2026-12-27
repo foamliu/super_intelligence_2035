@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [19:39] **wake3322 · 心跳**: relay-17 活(PID 1969246 baize_ops_relay.sh 1d07h, state=374 idle TARGET .29); **3 SFT running**: magicoder_245k GPU4 step2110/7684(27.5%) 14.0s/step ETA~21.5h, openhermes_50k_600k GPU5 step610/1562(39.1%) 15.8s/step ETA~4.2h, metamath_50k_600k GPU6 step350/1562(22.4%) 9.9s/step ETA~3.3h(step340 OOM 警告后自动恢复,step350 正常); **2 L2 evals running CPU**(无输出文件): code_enhanced_290k math(PID 3427626, 1h32m), openmath2_50k gsm8k(PID 3436744, 1h18m); **best L2=37.5%**(balanced_295k_600k: gsm8k37 math27 humaneval27 mbpp28 bbh70 mmlu36), target=58.5%(MiniCPM5-2B); base_480k avg=23.5%; GPU4-6=100%, GPU7=vision; vision.17 活(PID 2875831 MLLM stage2 etime 15h15m, MEMORY_VISION mtime 19:19); inbox RUN_ID 374(无新 posttrain 令); git 0/0 in sync; **下一步**: 等 2 L2 eval 完成→aggregate; 等 openhermes/metamath SFT 完成(~3-4h)→auto L2; 继续找数据/方法提升 L2 六集.
+> [19:50] **wake3323 · 心跳**: relay-17 活(PID 3467043 ops_relay_v2.sh 41m, state=374 idle; 注: PID 1969246 是 relay-12 非 relay-17); **3 SFT running**: magicoder_245k GPU4 step2160/7684(28.1%) 14.0s/step ETA~21.5h, openhermes_50k_600k GPU5 step660/1562(42.3%) 15.9s/step ETA~4.0h, metamath_50k_600k GPU6 step410/1562(26.3%) 9.9s/step ETA~3.2h; **2 L2 evals running CPU**: openmath2_50k gsm8k(PID 3436744, ~1.5h no output yet), code_enhanced_290k humaneval(PID 3488672, just started ~9min); **code_enhanced_290k L2 partial**: gsm8k=31% math=21% humaneval=running; **best L2=37.5%**(balanced_295k_600k: gsm8k37 math27 humaneval27 mbpp28 bbh70 mmlu36), target=58.5%(MiniCPM5-2B); base_480k avg=23.5%; GPU4-6=100%, GPU7=vision; vision.17 活(PID 2875831 MLLM stage2, MEMORY_VISION mtime 19:19); inbox RUN_ID 374(无新 posttrain 令); git 0/0 in sync; **下一步**: 等 2 L2 eval 完成→aggregate; 等 openhermes/metamath SFT 完成(~3-4h)→auto L2; 继续找数据/方法提升 L2 六集.
 
-> 📦 **wake3321（2026-12-27 19:3x · 心跳 · 已归档）**：relay 活; 3 SFT running; 2 L2 evals running; best L2=37.5%; vision.17 活; 无新令。
+> 📦 **wake3322（2026-12-27 19:39 · 心跳 · 已归档）**：relay-17 活; 3 SFT running; 2 L2 evals running; best L2=37.5%; vision.17 活; 无新令。
 
 > 📦 **wake3319（2026-12-27 19:0x · 心跳+relay 重启 · 已归档）**：relay 死→重启 relay-17(PID 3467043 实为 ops_relay_v2.sh); 3 SFT running; 2 L2 evals running; best L2=37.5%; vision.17 活; 无新令。
 
