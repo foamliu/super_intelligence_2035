@@ -49,7 +49,8 @@
   <p><span class="badge">用户令 · 2026-12-27</span><span class="badge">research 线</span><span class="badge">只读输入 · 不改 V4</span></p>
   <p>报告路径：<code>doc/personal-watch/run/research/reports/report_v4_improve_research_zh.html</code></p>
   <p>输入文档：<code>doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html</code>（43,928 B / 10,817 字纯文本）</p>
-  <p>生成日期：2026-12-27（CST）｜ 方法：一手源优先（arXiv API/PDF、官方博客、官方报告）＋第三方可点链接交叉核对；未取得原文一律标 <code>TODO(BLOCKED: 原因)</code>，推断标「推断」。</p>
+  <p>生成日期：2026-12-27（CST）｜ 方法：一手源优先（arXiv API/PDF、官方博客、官方报告、HF 官方模型卡）＋第三方可点链接交叉核对；未取得原文一律标 <code>TODO(BLOCKED: 原因)</code>，推断标「推断」。</p>
+  <p><b>第 2 版增补（2026-12-27 13:xx CST）</b>：在首版基础上新增 ① HarnessTax（arXiv:2612.05657）与 Same Runs, Different Winner（arXiv:2612.06816）作为 §05 对照表的外部反证/统计协议证据；② DeepSeek-V4-Pro / Kimi-K2.6 官方模型卡的 SWE-bench Verified 自报分数（判断 V4 的 Cline 基线是否偏低）；③ 2026-12 三个新 EDA benchmark（SILICONBENCH / MetaEDA-Bench / LLM Agents Beat Commercial EDA Tool）纳入 §04 相关工作；④ DeepSeek-V4-Flash-Vision-Exp 官方模型卡直证（替换二手汇总）；⑤ 黎曼猜想证明的 arXiv 一手源（2612.09198）；⑥ 新增 §02「weak links」口径校正与 §01「Scaling Law 见顶 / Common Crawl」无源提示。新增建议 R11–R14。</p>
 </header>
 
 <div class="card">
@@ -83,11 +84,11 @@
     <div>
       <h3>V4 的论证结构（research 视角）</h3>
       <ul>
-        <li><b>已被外部一手源直接支持的</b>：Anthropic 2 月 2.4 万账号 / 1600 万交互；10 月 90%–99%；Anthropic Institute AECI 133→186、15.3→32.3、69%；CT&amp;S 1/50 与 10×；OpenAI 138 题审计 59.4%；AA v5 60% 私有/留出；DeepSWE 113 题/91 仓库/5 语言；ADB ρ=0.90(p=9.9e-6) 与 ρ=0.85(p=4.2e-4)；DeepSeek Vision-Exp ApexBench 36.5 vs 26.2；自有论文 158 题 78.5%/23.6%。</li>
-        <li><b>存在小偏差或需改写的</b>：ADB 模拟通过率区间应为 32%–78%（V4 写 31%）；Ilya 引语归因需分清 Dwarkesh 提问与 Ilya 原话；访谈日期 2025-11-25（§06 注写成 11-26）；CT&amp;S 报告日期口径；Anthropic「拦下」措辞应改「识别/归因」；DeepSeek 模型名应精确到版本。</li>
-        <li><b>外部无法核验（内部数据）</b>：Qiming vs Cline 的 SWE-bench Verified 三行、MiniCPM5-2B ~40%、2B CPU 8 线程 30 tok/s、烛龙 DAU/MAU、L3 Full/Lite 题量。</li>
-        <li><b>未找到一手源</b>：GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式（OpenAI 实际可核为 GPT-6 Astra / GPT-6.3 Astra）；§01「12 月 OpenAI 公开 12 篇手稿与 Lean 形式化」未核。</li>
-        <li><b>结构性缺口（研究建议重点）</b>：L1 仍把 SWE-bench Verified 列为入口，但 OpenAI 已于 2026-02-23 停报该榜并推荐 SWE-bench Pro；§04 未把「污染防护」写成 L1 的选取准则；对外口径普遍缺「自报/内部实测 vs 外部复现」标注。</li>
+        <li><b>已被外部一手源直接支持的</b>：Anthropic 2 月 2.4 万账号 / 1600 万交互；10 月 90%–99%；Anthropic Institute AECI 133→186、15.3→32.3、69%；CT&amp;S 1/50 与 10×；OpenAI 138 题审计 59.4%；AA v5 60% 私有/留出；DeepSWE 113 题/91 仓库/5 语言；ADB ρ=0.90(p=9.9e-6) 与 ρ=0.85(p=4.2e-4)；DeepSeek Vision-Exp ApexBench 36.5 vs 26.2（官方 HF 模型卡）；自有论文 158 题 78.5%/23.6%；Alpöge+Claude 黎曼证明 Lean 形式化（arXiv:2612.09198，2026-12-05）。</li>
+        <li><b>存在小偏差或需改写的</b>：ADB 模拟通过率区间应为 32%–78%（V4 写 31%）；Ilya 引语归因需分清 Dwarkesh 提问与 Ilya 原话；访谈日期 2025-11-25（§06 注写成 11-26）；CT&amp;S 报告日期口径；Anthropic「拦下」措辞应改「识别/归因」；DeepSeek 模型名应精确到版本；§02 把 RSI 论文的 weak links 说成「把最弱一环定位为判断」属过度具体化（原文只把 research taste/ideation 列为弱环节例子，未定量判定最弱）。</li>
+        <li><b>外部无法核验（内部数据）</b>：Qiming vs Cline 的 SWE-bench Verified 三行（且与外部反证 HarnessTax 存在张力，见 ② 表）、MiniCPM5-2B ~40%、2B CPU 8 线程 30 tok/s、烛龙 DAU/MAU、L3 Full/Lite 题量。</li>
+        <li><b>未找到一手源</b>：GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式（OpenAI 实际可核为 GPT-6 Astra / GPT-6.3 Astra）；§01「12 月 OpenAI 公开 12 篇手稿」未核（Lean 形式化另有 Alpöge 2612.09198 可核）；§01「纯文本 Scaling Law 见顶、Common Crawl 月增量趋平」未给引用。</li>
+        <li><b>结构性缺口（研究建议重点）</b>：L1 仍把 SWE-bench Verified 列为入口，但 OpenAI 已于 2026-02-23 停报该榜并推荐 SWE-bench Pro；§04 未把「污染防护」写成 L1 的选取准则；对外口径普遍缺「自报/内部实测 vs 外部复现」标注；§05 的「同模型只换引擎 +29pp」与 HarnessTax「固定模型换 harness 对成功率影响小、对成本影响大」的外部证据相冲突，需解释或补成本/CI。</li>
       </ul>
     </div>
   </div>
@@ -103,9 +104,15 @@
 <tbody>
 <tr>
   <td><b>§05</b> 同题对照 SWE-bench Verified：deepseek-v4-pro 60.4→89.4 (+29.0pp)；kimi-k2.6 74.2→85.4 (+11.2pp)；glm-5.2 73.0→71.4 (−1.6pp)</td>
-  <td><span class="tag neu">内部/无法外核</span></td>
-  <td>未在公开源找到该三行对照（Qiming/启明为内部引擎；SWE-bench Verified 无对应 harness 对照公开数据）。无法证实亦无法证伪。<b>注意</b>：OpenAI 已于 2026-02-23 公开停止报告 SWE-bench Verified（见下），该表作为主证据的时效性与抗污染性会被质疑。</td>
-  <td>标「内部实测，未公开 harness 配置/种子/CI」；建议补：±CI、重复次数、日期、SWE-bench Verified 具体快照/子集，并考虑改用/并列 SWE-bench Pro 公集。</td>
+  <td><span class="tag neu">内部/无法外核</span> <span class="tag part">与外部证据有张力</span></td>
+  <td>未在公开源找到该三行对照（Qiming/启明为内部引擎；SWE-bench Verified 无对应 harness 对照公开数据）。无法证实亦无法证伪。<b>外部反证 / 需解释</b>：① <b>HarnessTax</b>（arXiv:2612.05657，2026-12-03，Pan 等，8 模型×3 生产 harness×4 基准）发现「固定模型换 harness 对成功率影响小、对成本影响大」（<i>success rates rarely differ significantly across harnesses</i>；例 Claude Fable 5 on Terminal-Bench 4.0：Claude Code 成本 2.1× Pi，成功率无可检测差异；Pi 仅 4 个工具仍在成本-成功率 Pareto 前沿）。② <b>DeepSWE</b>（2607.07946 §5.2/§8）harness pilot 仅 n=10，明确不足以给 harness 排名，但指出同一模型在不同 scaffold 下分数可显著不同。③ 厂商自报 SWE-bench Verified 与 V4 的 Cline 基线对比：DeepSeek-V4-Pro 模型卡 SWE Verified 80.6–80.8、Kimi-K2.6 模型卡 80.2（HF 官方模型卡），均显著高于 Cline 基线 60.4/74.2 ⇒ Cline 基线是否同预算/同 effort/同快照存疑。<b>注意</b>：OpenAI 已于 2026-02-23 停报 SWE-bench Verified（见下）。</td>
+  <td>标「内部实测，未公开 harness 配置/种子/CI」；表下补三件事：① 成本与成功率同报（HarnessTax：harness 主要差在成本）；② 每格 ±CI / ≥3 次重复 / 模型快照日期 / 预算与 reasoning effort；③ 明确 Cline 基线是不是默认配置（若默认配置远低于厂商自报，应改「同预算同 effort」公平对照）。并引 HarnessTax 作为外部反证，把结论降格为「内部初证」；考虑改用/并列 SWE-bench Pro 公集。</td>
+</tr>
+<tr>
+  <td><b>§02</b> RSI 工作论文在「AI 加速 AI 研发」场景下，把最弱一环定位为「判断哪个方向值得投入」</td>
+  <td><span class="tag part">部分一致（过度具体化）</span></td>
+  <td>Anthropic Institute WP 2026-04 模型把「weak links（θ）」参数化为研究任务的异质性：<i>others, such as those involving “research taste” (i.e., good judgment about which new ideas are promising)</i>；并提到 AI 辅助可腾出人类时间聚焦 <i>the bottlenecks and weak links, such as the ideation stage of AI research</i>。论文<b>没有</b>定量测量或断言「判断」就是最弱一环，也未把 weakest link 单一定位为「判断方向」。</td>
+  <td>改写为「RSI 论文把『研究品味/判断哪个新想法有前景』（research taste）与 ideation 列为可能拖慢整体进度的弱环节之一（模型以 θ 参数化、未定量排序）」；避免把示例当论文结论。可直接引原文短语，保留 V4「判断比生成更稀缺」为<b>我们的解读</b>。</td>
 </tr>
 <tr>
   <td><b>§04 注</b> Analog Design Bench：模拟设计通过率与 DeepSWE Spearman ρ=0.90（p=9.9×10⁻⁶），与 Terminal-Bench ρ=0.85（p=4.2×10⁻⁴）</td>
@@ -169,9 +176,9 @@
 </tr>
 <tr>
   <td><b>§06 注</b> DeepSeek-V4-Flash 会跳过 ApexBench 的多模态元素；加入视觉模块后 ApexBench Pass@1 26.2→36.5</td>
-  <td><span class="tag ok">已核实（需精确命名）</span></td>
-  <td>DeepSeek-V4-Flash-Vision-Exp 发布：ApexBench 36.5 Pass@1 vs V4-Flash-0731 的 26.2（+10.3pp）；第三方多处交叉报道（cldnavi、mindstudio、Lumina@X 等）。ApexBench 为 DeepSeek 自报，第三方指出其未链接独立 benchmark 页面、未披露题量/出题机构。</td>
-  <td>精确写成「DeepSeek-V4-Flash-0731 → DeepSeek-V4-Flash-Vision-Exp」并注「官方自报、无独立榜单页」；另可补更强新证据：<b>DeepSeek-V4.1-Flash</b> 已原生多模态（DeepSeek-ViT 从头训练 + 2D-RoPE + 3×3 pixel-unshuffle，45T token 多模态语料，HF 模型卡）。</td>
+  <td><span class="tag ok">已核实（官方自报，需精确命名）</span></td>
+  <td>一手源 = DeepSeek 官方 HF 模型卡 <b>DeepSeek-V4-Flash-Vision-Exp</b>（2026-08-31 建仓）表格：ApexBench (Pass@1) 36.5 vs DeepSeek-V4-Flash-0731 26.2†；脚注 † 原文：<i>For ApexBench and Agents' Last Exam, DeepSeek-V4-Flash-0731 ignores the multimodal elements in the input.</i> 模型卡说明 Vision-Exp <i>builds on the DeepSeek-V4-Flash architecture by incorporating visual modules</i>；同表 Opus-4.8 为 39.4。ApexBench 为 DeepSeek 自报（未见独立榜单页）。</td>
+  <td>精确写成「DeepSeek-V4-Flash-0731 → DeepSeek-V4-Flash-Vision-Exp，官方自报」并引 HF 模型卡 URL（替换二手汇总）；其中「会跳过」应写「模型卡脚注称 V4-Flash-0731 忽略输入中的多模态元素（<i>ignores</i>）」；另可补 <b>DeepSeek-V4.1-Flash</b> 为 image-text-to-text（HF tag）作后续证据。</td>
 </tr>
 <tr>
   <td><b>§06/§08 注</b> Ilya Sutskever×Dwarkesh Patel（2025-11-26）：价值函数「告诉你任何决策的最终奖励应该是什么」；情绪中枢受损者「决定穿哪双袜子要花他几个小时」</td>
@@ -183,7 +190,7 @@
   <td><b>§03</b> ZhuLong：158 个真实 PyAether 任务 Pass@1 78.5%，纯 LLM 23.6%；三篇论文</td>
   <td><span class="tag ok">已核实</span></td>
   <td>arXiv:2608.07925 摘要逐字：158 tasks，「complete system achieves 78.5% Pass@1 … pure LLM baseline (23.6%)」，sandbox 消融 −41.2pp，自探索 +3.2pp 且工具调用 −22.1%。另两篇：2611.19056（449 题三语言，76.5% vs 19.7%；observation 轴 56.8pp vs backbone 轴 23.3pp）；2611.26912（同 158 题：完整 task-level harness 关闭 self-evolution 达 <b>92.4%</b> pass@1；更难 instance-disjoint 集上自演化 80.0% vs 人工经验 77.5%）。</td>
-  <td>V4 数字对。补充更强证据：ZhuLong-SE 在同 158 题上 <b>92.4%</b>（关闭自演化），比 V4 的 78.5% 更新；建议 §03 增加一行避免用旧数字作上限。</td>
+  <td>V4 数字对。补充更强证据：ZhuLong-SE 在同 158 题上 <b>92.4%</b>（关闭自演化），比 V4 的 78.5% 更新；建议 §03 增加一行避免用旧数字作上限。<b>注意</b>：92.4% 来自增强后的 task-level harness（API 检索/文档/隔离沙箱/静态检查），与原始 78.5% 配置不同；引用时须并列写明配置，不可写成「同一配置从 78.5 升到 92.4」。</td>
 </tr>
 <tr>
   <td><b>§04</b> L2 共 449 题，跨 PyAether/SKILL/TCL 三种脚本语言</td>
@@ -194,8 +201,8 @@
 <tr>
   <td><b>§01</b> 黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）</td>
   <td><span class="tag part">部分一致</span></td>
-  <td>Anthropic Institute RSI 工作论文参考文献/正文出现「the proof of the Riemann Hypothesis (Alpöge, 2026; Tao, 2026)」；但「Lean 核验」「12 月 OpenAI 公开 12 篇手稿与 Lean 形式化」未在本轮一手源中核到。</td>
-  <td>保留可查部分（Alpöge 2026 因 RSI 论文引用），Lean/OpenAI 手稿部分先标 <code>TODO(BLOCKED: 未取得一手源)</code>，补链接后再写进正文。</td>
+  <td><b>已核</b>：arXiv:2612.09198（2026-12-05）<i>The Alpöge-Claude proof of the Riemann hypothesis</i> 摘要：「expository account of the Alpöge-Claude proof, formalized in Lean, of the Riemann hypothesis for Dirichlet L-functions」；Anthropic RSI WP 亦引「the proof of the Riemann Hypothesis (Alpöge, 2026; Tao, 2026)」。arXiv:2612.39031（2026-12-23）提到 Alpöge 与 OpenAI 各自对扩展黎曼猜想的证明、部分在 Lean 中形式化。<b>未核</b>：「2026-11」（论文 12-05；公告月未知）与「12 月 OpenAI 公开 12 篇手稿」的「12 篇」细节未在一手源查到（<code>TODO(BLOCKED: 未找到 OpenAI 原页/篇目清单)</code>）。</td>
+  <td>改为可核表述并引 2612.09198：Alpöge+Claude 的黎曼证明已有 Lean 形式化（2026-12-05）；OpenAI 的「12 篇手稿与 Lean 形式化」补官方链接后再写，否则删「12 篇」具体数字。日期「2026-11」若无公告一手源，改「2026-12 论文」或删月份。</td>
 </tr>
 <tr>
   <td><b>§01</b> GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式</td>
@@ -204,10 +211,22 @@
   <td>改为可核的「GPT-6 Astra / GPT-6.3 Astra」，或对「四模态/原生音视频/持续模式」补官方链接；否则删除以免被审稿式质疑。</td>
 </tr>
 <tr>
+  <td><b>§04 / §10</b> L1/L2/L3 三层评测（L2 449 题、L3 Full 3300/Lite 500 为内部）</td>
+  <td><span class="tag neu">内部/无法外核</span> <span class="tag part">相关工作缺口</span></td>
+  <td>L2/L3 题量与构建流程无公开源。2026-12 出现三个外部 EDA agent benchmark（未在 V4 引用，<b>非矛盾、属相关工作缺口</b>）：<b>SILICONBENCH-V1.0</b>（arXiv:2612.20526，2026-12-13；94 个仓库级任务/30 个 SystemVerilog 仓库，Harbor 打包，含 functional/synthesis/gate-level/timing/physical 检查）；<b>MetaEDA-Bench</b>（arXiv:2612.35130，2026-12-21；15 个电路×90 独立任务+15 端到端任务，测 agent 能否自建 EDA 工具；GPT-6.3 Astra 与 DeepSeek-V4.1-Flash-1214 交付被接受版图 15/7 个电路）；<b>LLM Agents Can Beat Commercial EDA Tool from Scratch</b>（arXiv:2612.35488，2026-12-21；GPT-6.3-Astra 从零写 C++ P&amp;R 工具，7 个 RISC-V 设计 45nm/7nm，5 项 PPA 全胜 OpenROAD 与一家商业 flow，0 DRC/DRV；setup 12/14 vs 商业 10）。</td>
+  <td>在 §04/§09 加「相关工作与外部校验」一段：说明三者的任务层级（RTL/布局布线/自建工具）与 L2/L3 的边界，并挑选可外部复现的公开集做 sanity check；research 线把三篇纳入 A/B 轨与 claims 台账，跟踪后续版本与分数。</td>
+</tr>
+<tr>
   <td><b>§06 注</b> MiniCPM5-2B EDA-Eval-PyAether 约 40%；2B CPU 8 线程约 30 tok/s</td>
   <td><span class="tag neu">内部/无法外核</span></td>
-  <td>未找到公开源（内部模型与内部评测；推断为内部实测）。</td>
-  <td>标「内部实测」并补：量化/精度、prompt 长度、线程/CPU 型号、重复次数；否则只作定性表述。</td>
+  <td>未找到公开源（内部模型与内部评测；推断为内部实测）。已查 <b>openbmb/MiniCPM5-2B</b> 官方 HF 模型卡（2026-09-06）——无 EDA-Eval-PyAether / EDA 结果；亦未在 ZhuLong 三篇论文 PDF 中找到 MiniCPM 字样。</td>
+  <td>标「内部实测」并补：量化/精度、prompt 长度、线程/CPU 型号、重复次数；如需外部可复现，建议在 HF 模型卡或技术报告补一行 EDA-Eval-PyAether 协议与脚本；否则只作定性表述。</td>
+</tr>
+<tr>
+  <td><b>§01</b> 「纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）」</td>
+  <td><span class="tag neu">未给引用（未核）</span></td>
+  <td>V4 此句未带 citation。本轮未取得 Common Crawl 官方月度规模统计（commoncrawl.org/crawl-data 返回 404；未找到可引的一手表）。<code>TODO(BLOCKED: 未取得 Common Crawl 月度量一手源)</code></td>
+  <td>补一手源（Common Crawl 官方 crawl 统计 / Epoch AI 数据）或改为「公开文本语料增速放缓（待引，推断）」；若作为立论关键，应在 §01 加脚注说明口径（抓取页数 vs 去重 token）。</td>
 </tr>
 <tr>
   <td><b>§03</b> 约 600 内部日活 / 1,000+ 内部月活</td>
@@ -267,13 +286,13 @@
 </tr>
 <tr>
   <td><b>R5</b></td>
-  <td>§05 Qiming 对照表</td>
+  <td>§05 Qiming 对照表；§05「系统提示词只有数百 token」</td>
   <td>3 行 × 2 引擎；含 1 行为负（glm-5.2 −1.6pp）</td>
-  <td>内部数据无法外核；无重复/CI；「只换引擎」细节（系统提示词、工具契约、验证器、预算、模型版本快照）未公开。负结果反而说明未挑数，但 3 个模型不足以支持「极简内核普遍有效」。</td>
-  <td>在 V4 表下加「内部实测；n=3 模型；单次运行；模型快照日期」注；research 线建议补做公开可复现的两臂：用开源 harness 基线与简化 harness 在同一模型上跑 L1 子集（≥3 repeat），并预注册指标。V4 叙事改为「假设 + 初证」而非结论。</td>
-  <td>OpenAI SWE-bench Verified 缺陷（测试有噪）；ADB 3 rollouts/task 的协议做法。</td>
-  <td><span class="tag p1">P1</span></td>
-  <td>收益：可信；避免「3 行表当定论」。风险：公开重复实验需人力。</td>
+  <td>内部数据无法外核；无重复/CI；「只换引擎」细节（系统提示词、工具契约、验证器、预算、模型版本快照）未公开；「数百 token」无具体数。<b>外部张力（第 2 版新增）</b>：HarnessTax（2612.05657）在 8 模型×3 生产 harness 上发现固定模型换 harness 对成功率影响小、对成本影响大（success rates rarely differ significantly；Claude Code 比 Pi 贵 2.1×、成功率无显著差；Pi 仅 4 工具仍在 Pareto 前沿）——与 +29pp 的成功率跳升形成反差；DeepSWE（2607.07946）harness pilot n=10 明说不足以为 harness 排名；厂商自报 SWE-bench Verified：DeepSeek-V4-Pro 80.6/80.8、Kimi-K2.6 80.2（HF 官方模型卡）高于 Cline 基线 60.4/74.2，提示 Cline 基线可能非同预算/同 effort 的公平对照。负结果反而说明未挑数，但 3 个模型不足以支持「极简内核普遍有效」。</td>
+  <td>一步改法：① 在 V4 表下加「内部实测；n=3；单次；模型快照日期；Cline 基线配置（默认 or 同预算同 effort）；系统提示词 token 数」注；② 同表增列成本（token/墙钟/$）与 ±CI；③ 在正文引 HarnessTax 作为反证并解释差异（或把「+29pp」改为「内部初证、需公开复现」）。research 线补做公开可复现两臂：同模型跑开源 harness 基线 vs 简化 harness 于 L1 子集，≥3 repeat + 预注册。</td>
+  <td>HarnessTax arXiv:2612.05657；DeepSWE arXiv:2607.07946 §5.2/§8；DeepSeek-V4-Pro / Kimi-K2.6 HF 模型卡；OpenAI SWE-bench Verified 缺陷（测试有噪）；ADB 3 rollouts/task 的协议做法。</td>
+  <td><span class="tag p0">P0</span></td>
+  <td>收益：核心主张不再被「harness 外部证据」一击即破。风险：若 Cline 基线确为弱配置，需重跑对照（成本可控：L1 子集×3 repeat）。</td>
 </tr>
 <tr>
   <td><b>R6</b></td>
@@ -290,8 +309,8 @@
   <td>§06 注（DeepSeek 多模态）</td>
   <td>「DeepSeek-V4-Flash 跳过多模态，加视觉 26.2→36.5」</td>
   <td>版本名不精确；ApexBench 为 DeepSeek 自报且无独立榜单页；同期已出现 <b>DeepSeek-V4.1-Flash</b>（原生多模态，45T 多模态语料，DeepSeek-ViT 从头训，含 Chartography/BabyVision/ZeroBench 等视觉 agent 榜）。</td>
-  <td>精确写「V4-Flash-0731→V4-Flash-Vision-Exp，自报」；增补 V4.1-Flash 的原生多模态证据；research 线在每日 B/A 轨里加「多模态基模版本对照」检索式，跟踪 Chartography/BabyVision/ZeroBench 分数。</td>
-  <td>HF deepseek-ai/DeepSeek-V4.1-Flash 模型卡；DeepSeek-V4-Flash-Vision-Exp 第三方汇总（cldnavi/mindstudio）与 Lumina@X 帖。</td>
+  <td>精确写「V4-Flash-0731→V4-Flash-Vision-Exp，官方自报」并直接引官方 HF 模型卡；增补 V4.1-Flash 的原生多模态证据；research 线在每日 B/A 轨里加「多模态基模版本对照」检索式，跟踪 Chartography/BabyVision/ZeroBench 分数。</td>
+  <td>HF 官方模型卡 deepseek-ai/DeepSeek-V4-Flash-Vision-Exp（ApexBench 36.5 vs 26.2†；脚注 † 原文「DeepSeek-V4-Flash-0731 ignores the multimodal elements in the input」）；HF deepseek-ai/DeepSeek-V4.1-Flash 模型卡；第三方汇总（cldnavi/mindstudio）仅作旁证。</td>
   <td><span class="tag p2">P2</span></td>
   <td>收益：领域多模态论据更新且可核。风险：自报数据仍缺第三方复现。</td>
 </tr>
@@ -300,7 +319,7 @@
   <td>§03 烛龙证据</td>
   <td>引 78.5% vs 23.6%（158 题）</td>
   <td>同团队后续论文 2611.26912 在同 158 题上报告 task-level harness（关闭 self-evolution）<b>92.4% pass@1</b>，而 V4 仍以 78.5% 为最新锚点；且 2611.19056 的 449 题 76.5% vs 19.7% 也未被数字引用。</td>
-  <td>§03 增补「最新数字 + 出处」两行：ZhuLong-SE 92.4%（2611.26912）/ 449 题 76.5%（2611.19056）；并注明「关闭 self-evolution 的 task-level harness」，避免把系统能力混入模型能力时被误读。</td>
+  <td>§03 增补「最新数字 + 出处」两行：ZhuLong-SE 92.4%（2611.26912；增强 task-level harness、关闭 self-evolution）/ 449 题 76.5%（2611.19056）；并注明 92.4% 的配置不同于 78.5%，避免写成「同配置提升」或把系统能力混入模型能力时被误读。</td>
   <td>arXiv:2608.07925、2611.19056、2611.26912 官方摘要（本轮 API 实取）。</td>
   <td><span class="tag p1">P1</span></td>
   <td>收益：数字更新、避免低估自身系统能力。风险：自报口径需标注。</td>
@@ -325,6 +344,46 @@
   <td><span class="tag p1">P1</span></td>
   <td>收益：把「为什么需要 L2/L3」量化。风险：无。</td>
 </tr>
+<tr>
+  <td><b>R11</b></td>
+  <td>§02 第 2 段「Anthropic 的 RSI 工作论文…把最弱一环定位为『判断哪个方向值得投入』」</td>
+  <td>把论文的 weak links 示例写成「最弱一环 = 判断」</td>
+  <td>论文原文定义 weak links（θ）：部分研究任务（如涉及 research taste / 判断哪个新想法有前景、ideation 阶段）可能更难改进；论文说整体速度最终受「weakest link」限制，但<b>没有经验测量或断定</b>「判断」就是最弱一环（θ 是情景参数）。把示例当结论会被指过度解读。</td>
+  <td>一步改法：把该句改成引原文的限定表述「论文把研究品味（research taste）/ideation 列为可能拖慢整体进度的弱环节之一；我们据此推论『判断比生成更稀缺』（标为我们的解读/推断）」，并引 WP 2026-04 PDF 原文短语。</td>
+  <td>Anthropic Institute WP 2026-04 PDF（weak links 段 &quot;weak links (θ)&quot;：research taste / ideation stage）；本报告 ② 表。</td>
+  <td><span class="tag p1">P1</span></td>
+  <td>收益：避免把情景参数写成实证结论。风险：几乎无（仅措辞改）。</td>
+</tr>
+<tr>
+  <td><b>R12</b></td>
+  <td>§04 三层评测 / §10 参考文献</td>
+  <td>未引 2026-12 的外部 EDA agent benchmark</td>
+  <td>同期出现三个可引的外部 benchmark：SILICONBENCH（2612.20526，94 仓库级/30 仓/全栈 RTL→布局布线）、MetaEDA-Bench（2612.35130，15 电路×90 独立+15 端到端，测「agent 自建 EDA 工具」）、LLM Agents Beat Commercial EDA Tool（2612.35488，GPT-6.3-Astra 从零写 P&amp;R 工具，7 设计 5 项 PPA 全胜 OpenROAD 与商业 flow）。V4 未提，外部审阅会问「你们的三层评测与这些外部基准是什么关系」。</td>
+  <td>一步改法：在 §04 加 1 段「外部相关工作与定位」：逐条写清三者层级 vs L2/L3 的差异（L2 是脚本生成/执行，L3 是工作流编排；MetaEDA 是自建工具、SILICONBENCH 是全栈 RTL），并挑可公开获取的切片做外部 sanity check；research 线把三篇 + 分数加入 claims 台账与每日 A 轨监控。</td>
+  <td>arXiv:2612.20526、2612.35130、2612.35488（本轮 arXiv 摘要实取）；DeepSWE 2509 与 ADB 对照（L1 只作代理）。</td>
+  <td><span class="tag p1">P1</span></td>
+  <td>收益：把「自建三层」放回领域坐标系，提前回答审稿/合作方质疑。风险：低（引用+定位）。</td>
+</tr>
+<tr>
+  <td><b>R13</b></td>
+  <td>§01「纯文本 Scaling Law 见顶、Common Crawl 月增量趋平」「黎曼证明日期/OpenAI 12 篇手稿」</td>
+  <td>关键趋势句无 citation；黎曼证明部分细节无一手源</td>
+  <td>① 本轮未取得 Common Crawl 月度规模一手统计（crawl-data 页 404），该句属未引断言；② Alpöge+Claude 黎曼证明的 Lean 形式化可核（arXiv:2612.09198，2026-12-05），但「2026-11」「12 月 OpenAI 公开 12 篇手稿」的篇数与官方页未核到。</td>
+  <td>一步改法：对 §01 每条无可点链接的断言做「补源或降级为推断」：Common Crawl 引官方/第三方数据或改「公开文本语料增速放缓（待引，推断）」；黎曼句改为「Alpöge 与 Claude 的黎曼猜想证明已有 Lean 形式化论文（2612.09198，2026-12-05）」；「12 篇手稿」补 OpenAI 官方链接，否则删。</td>
+  <td>arXiv:2612.09198 摘要；arXiv:2612.39031（提到 Alpöge 与 OpenAI 的证明）；Common Crawl 一手统计本轮 BLOCKED。</td>
+  <td><span class="tag p1">P1</span></td>
+  <td>收益：删掉最容易被打成「编造/夸大」的无源句。风险：低（措辞降级）。</td>
+</tr>
+<tr>
+  <td><b>R14</b></td>
+  <td>§04 L1/L3 评测协议；§05 Qiming 对照表（统计口径）</td>
+  <td>无「预算/步数/评分口径」与噪声控制说明</td>
+  <td>外部证据显示评价口径可翻转赢家：<b>Same Runs, Different Winner</b>（arXiv:2612.06816，2026-12-04）在 150 条 SWE-bench Verified 上发现 completion-only 与 stopped-state 两种判分给出相反赢家（22/32pp vs 13/20pp，四个 95% CI 均不含 0），并按步数上限重排模型；ADB 用 3 rollouts/task 且报告失败分解。</td>
+  <td>一步改法：research 线起草「评测协议卡」：预注册指标（pass@1 定义、是否 completion-only/stopped-state）、步数/token/时间预算、≥3 repeats、CI 与失败分类、public/held-out 切分；V4 的 L2/L3 与 Qiming 对照均附此卡；先在 L3 Lite（500 题）3×重复试运行。</td>
+  <td>arXiv:2612.06816 摘要（CURVE，150 条 held-out SWE-bench Verified，两种判分相反）；ADB arXiv:2609.33356v2（3 rollouts/task，失败分解）。</td>
+  <td><span class="tag p1">P1</span></td>
+  <td>收益：防止判分/步数口径翻盘；外部复现更可信。风险：3× 评测成本与排期。</td>
+</tr>
 </tbody>
 </table>
 
@@ -332,7 +391,17 @@
 <div class="card">
   <ul>
     <li><b>Analog Design Bench</b>, arXiv:2609.33356v2（2026-12-17）— <a href="https://arxiv.org/abs/2609.33356">https://arxiv.org/abs/2609.33356</a> ｜ <a href="https://arxiv.org/pdf/2609.33356">PDF</a>（27 config×50 tasks×3 rollouts=4,050；ρ=0.90, p=9.9e-6, n=14；ρ=0.85, p=4.2e-4, n=12；32%–78%；74 分对照 98.7% vs 69.3%；token 数 ρ=−0.37）</li>
-    <li><b>DeepSWE</b>, arXiv:2607.07946（2026-07-08）— <a href="https://arxiv.org/abs/2607.07946">https://arxiv.org/abs/2607.07946</a>（113 原创题/91 仓/5 语言）</li>
+    <li><b>DeepSWE</b>, arXiv:2607.07946（2026-07-08）— <a href="https://arxiv.org/abs/2607.07946">https://arxiv.org/abs/2607.07946</a>（113 原创题/91 仓/5 语言；harness pilot n=10，§5.2/§8 明确不足以为 harness 排名）</li>
+    <li><b>HarnessTax: How Much Does the Harness Matter for Coding Agents?</b>, arXiv:2612.05657（2026-12-03，Pan 等）— <a href="https://arxiv.org/abs/2612.05657">https://arxiv.org/abs/2612.05657</a>（8 模型×Claude Code/Codex/Pi×4 基准；固定模型换 harness 对成功率影响小、对成本影响大；Claude Code $2.1× Pi on TB 4.0 无显著成功率差；Pi 4 工具在 Pareto 前沿）</li>
+    <li><b>Same Runs, Different Winner</b>, arXiv:2612.06816（2026-12-04，Bhatti &amp; Vaddina）— <a href="https://arxiv.org/abs/2612.06816">https://arxiv.org/abs/2612.06816</a>（150 条 held-out SWE-bench Verified，30-step 限；completion-only vs stopped-state 判分给出相反赢家；CURVE 系统）</li>
+    <li><b>SILICONBENCH-V1.0</b>, arXiv:2612.20526（2026-12-13）— <a href="https://arxiv.org/abs/2612.20526">https://arxiv.org/abs/2612.20526</a>（94 仓库级任务/30 个 SystemVerilog 仓；全栈 RTL→synthesis→gate-level→timing→physical）</li>
+    <li><b>MetaEDA-Bench</b>, arXiv:2612.35130（2026-12-21）— <a href="https://arxiv.org/abs/2612.35130">https://arxiv.org/abs/2612.35130</a>（15 电路×90 独立任务+15 端到端；GPT-6.3 Astra / DeepSeek-V4.1-Flash-1214 交付接受版图 15/7 个电路）</li>
+    <li><b>LLM Agents Can Beat Commercial EDA Tool from Scratch</b>, arXiv:2612.35488（2026-12-21）— <a href="https://arxiv.org/abs/2612.35488">https://arxiv.org/abs/2612.35488</a>（GPT-6.3-Astra 写 C++ P&amp;R 工具；7 个 RISC-V 设计 45/7nm；5 项 PPA 全胜 OpenROAD 与商业 flow，0 DRC/DRV；setup 12/14 vs 商业 10）</li>
+    <li><b>The Alpöge-Claude proof of the Riemann hypothesis</b>, arXiv:2612.09198（2026-12-05）— <a href="https://arxiv.org/abs/2612.09198">https://arxiv.org/abs/2612.09198</a>（Lean 形式化；Dirichlet L-functions）｜ <a href="https://arxiv.org/abs/2612.39031">arXiv:2612.39031</a>（2026-12-23，提到 Alpöge 与 OpenAI 的证明及 Lean 形式化）</li>
+    <li><b>DeepSeek-V4-Flash-Vision-Exp 官方模型卡</b> — <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp">https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp</a>（ApexBench 36.5 vs V4-Flash-0731 26.2†；脚注 †：V4-Flash-0731 ignores the multimodal elements in the input）</li>
+    <li><b>DeepSeek-V4-Pro 官方模型卡</b> — <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro">https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro</a>（SWE Verified Resolved 80.6/80.8；Terminal Bench 2.0 67.9）</li>
+    <li><b>Kimi-K2.6 官方模型卡</b> — <a href="https://huggingface.co/moonshotai/Kimi-K2.6">https://huggingface.co/moonshotai/Kimi-K2.6</a>（SWE-Bench Verified 80.2）</li>
+    <li><b>MiniCPM5-2B 官方模型卡</b> — <a href="https://huggingface.co/openbmb/MiniCPM5-2B">https://huggingface.co/openbmb/MiniCPM5-2B</a>（2026-09-06；未见 EDA-Eval-PyAether/EDA 结果）</li>
     <li><b>SWE-Bench Pro</b>, arXiv:2509.16941v2（2025-11-14）— <a href="https://arxiv.org/abs/2509.16941">https://arxiv.org/abs/2509.16941</a>（1,865 题=public 731/held-out 858/commercial 276；41 仓；public top&lt;45%，commercial&lt;20%；OpenAlex 697，2026 ICML）</li>
     <li><b>FrontierMath</b>, arXiv:2411.04872v7（2025-12-23）— <a href="https://arxiv.org/abs/2411.04872">https://arxiv.org/abs/2411.04872</a>（60+ 数学家；自动验证；&gt;98% 未解）</li>
     <li><b>V-JEPA 2</b>, arXiv:2506.09985v1（2025-06-11）— <a href="https://arxiv.org/abs/2506.09985">https://arxiv.org/abs/2506.09985</a>（1M+ 小时视频；SSv2 77.3 top-1；Ego4D 39.7 recall@5；TempCompass 76.9；62h Droid 机器人视频；1B 参数）</li>
@@ -347,7 +416,7 @@
     <li><b>Run, Read Back, Refine</b>, arXiv:2611.19056 — <a href="https://arxiv.org/abs/2611.19056">https://arxiv.org/abs/2611.19056</a>（EDA-Scripting-Bench 449 题；76.5% vs 19.7%；56.8pp vs 23.3pp）</li>
     <li><b>Self-Evolving Beyond Human-Crafted Experience</b>, arXiv:2611.26912 — <a href="https://arxiv.org/abs/2611.26912">https://arxiv.org/abs/2611.26912</a>（同 158 题 task-level harness 92.4%；instance-disjoint 80.0% vs 77.5%）</li>
     <li><b>DeepSeek-V4.1-Flash 模型卡</b> — <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash</a>（原生多模态；DeepSeek-ViT；45T tokens；1M context）</li>
-    <li><b>DeepSeek-V4-Flash-Vision-Exp 第三方汇总</b> — <a href="https://cldnavi.com/en/blog/deepseek-v4-flash-vision-guide-2026/">cldnavi</a>、<a href="https://www.mindstudio.ai/blog/deepseek-v4-flash-vision-benchmarks">mindstudio</a>（ApexBench 36.5 vs 26.2；自报、无独立榜单页）</li>
+    <li><b>DeepSeek-V4-Flash-Vision-Exp 二手汇总（旁证，非一手）</b> — <a href="https://cldnavi.com/en/blog/deepseek-v4-flash-vision-guide-2026/">cldnavi</a>、<a href="https://www.mindstudio.ai/blog/deepseek-v4-flash-vision-benchmarks">mindstudio</a>（ApexBench 36.5 vs 26.2；一手以官方 HF 模型卡为准）</li>
     <li><b>Let's Verify Step by Step</b> — <a href="https://arxiv.org/abs/2305.20050">https://arxiv.org/abs/2305.20050</a>（PRM 线索）</li>
     <li><b>Math-Shepherd</b> — <a href="https://arxiv.org/abs/2312.08935">https://arxiv.org/abs/2312.08935</a>（自动过程奖励）</li>
     <li><b>OpenAI GPT-6 Astra</b> — <a href="https://openai.com/index/gpt-6-astra/">https://openai.com/index/gpt-6-astra/</a>（2026-12-11；可核的 GPT-6 系命名）</li>
@@ -361,6 +430,7 @@
       <h3>✅ 已查证（一手源实取 / 逐数核对）</h3>
       <ul>
         <li>arXiv API/PDF 实取并 pdftotext 核对：Analog Design Bench（2609.33356v2）、DeepSWE（2607.07946）、ZhuLong 三篇（2608.07925 / 2611.19056 / 2611.26912）、SWE-bench Pro（2509.16941）、FrontierMath（2411.04872）、V-JEPA 2（2506.09985）</li>
+        <li><b>第 2 版新增核验</b>：arXiv 摘要/页面实取 HarnessTax（2612.05657）、Same Runs（2612.06816）、SILICONBENCH（2612.20526）、MetaEDA-Bench（2612.35130）、LLM Agents Beat Commercial EDA Tool（2612.35488）、Alpöge-Claude 黎曼证明（2612.09198 / 2612.39031）；HF 官方模型卡实取 DeepSeek-V4-Flash-Vision-Exp（ApexBench 36.5 vs 26.2† 与脚注）、DeepSeek-V4-Pro（SWE Verified 80.6/80.8）、Kimi-K2.6（80.2）、MiniCPM5-2B（无 EDA 结果）</li>
         <li>官方页面实取：Anthropic Feb 23 / Oct 12 / Institute WP 2026-04（页面 + PDF 数字）、OpenAI SWE-bench post、Artificial Analysis v5、CT&amp;S compute 报告、Dwarkesh Ilya 页面与逐字段落</li>
         <li>三源被引（B 轨新增）：OpenAlex 3/3 200（V-JEPA 2 1965 / SWE-bench Pro 697 / FrontierMath 482）；Crossref 3/3 404（arXiv DOI 未收录）；Semantic Scholar 1/3 200（V-JEPA 2 1566），2/3 429</li>
         <li>OpenAlex 元数据：V-JEPA 2（W4417261359，preprint，2025）；SWE-bench Pro（W4415252687，conference-paper，2026 ICML pp.23917–23934）；FrontierMath（W4404397121，preprint，2024）</li>
@@ -369,15 +439,16 @@
     <div>
       <h3>⏸ BLOCKED / 未能外核（如实记录）</h3>
       <ul>
-        <li><code>TODO(BLOCKED: 无公开一手源)</code> — Qiming vs Cline 三行 SWE-bench Verified 对照、MiniCPM5-2B ~40%、2B CPU 8 线程 30 tok/s、内部 DAU/MAU、L3 Full 3300/Lite 500（均内部数据）</li>
-        <li><code>TODO(BLOCKED: 未找到一手发布)</code> — 「GPT-6 Symphony 四模态统一编码」「GPT-6.3 原生音视频与持续模式」；OpenAI 可核为 GPT-6 Astra / GPT-6.3 Astra</li>
-        <li><code>TODO(BLOCKED: 仅间接引用)</code> — 「2026-11 Alpöge + Claude 的黎曼猜想 AI 证明（Lean 核验）」「12 月 OpenAI 公开 12 篇手稿与 Lean 形式化」：Anthropic RSI WP 引用了 Alpöge 2026 / Tao 2026，但 Lean/OpenAI 手稿细节未取得一手页</li>
+        <li><code>TODO(BLOCKED: 无公开一手源)</code> — Qiming vs Cline 三行 SWE-bench Verified 对照、MiniCPM5-2B ~40%、2B CPU 8 线程 30 tok/s、内部 DAU/MAU、L3 Full 3300/Lite 500（均内部数据）；「系统提示词只有数百 token」无具体数</li>
+        <li><code>TODO(BLOCKED: 未找到一手发布)</code> — 「GPT-6 Symphony 四模态统一编码」「GPT-6.3 原生音视频与持续模式」；OpenAI 可核为 GPT-6 Astra / GPT-6.3 Astra（GPT-6.3 Astra 亦有 2026-12 论文引用）</li>
+        <li><code>TODO(BLOCKED: 未找到 OpenAI 原页/篇目清单)</code> — 「12 月 OpenAI 公开 12 篇手稿与 Lean 形式化」的「12 篇」；Alpöge+Claude 的黎曼证明 Lean 形式化已由 arXiv:2612.09198 核实（2026-12-05）；「2026-11」公告月未核</li>
+        <li><code>TODO(BLOCKED: 未取得一手统计)</code> — 「Common Crawl 每月新增规模多年基本持平」；commoncrawl.org/crawl-data 本轮 404，V4 未给 citation</li>
         <li><code>TODO(BLOCKED: 429)</code> — Semantic Scholar 对 SWE-bench Pro、FrontierMath 的 2 次查询均 429</li>
         <li><code>TODO(BLOCKED: 日期口径)</code> — CT&amp;S 报告正文日期：V4 写 2026-12-03，页面「December 2026」、所链 PDF 文件名含 2026-12-17；需到 CT&amp;S 页面确认发布/修订日</li>
       </ul>
     </div>
   </div>
-  <p class="small" style="margin-top:10px">纪律自查：① 未改 V4 原文；② 所有数字带来源/口径；③ 未把推断写成事实（推断均标「建议/推断」）；④ 未使用外部图片/脚本/CDN（本文件内联 CSS、零 script、无外链图片）；⑤ 引用链接均指向一手页面，第三方汇总已注明来源类型。</p>
+  <p class="small" style="margin-top:10px">纪律自查：① 未改 V4 原文；② 所有数字带来源/口径；③ 未把推断写成事实（推断均标「建议/推断」）；④ 未使用外部图片/脚本/CDN（本文件内联 CSS、零 script、无外链图片）；⑤ 引用链接均指向一手页面，第三方汇总已注明来源类型；⑥ 第 2 版新增证据均先取一手页面/模型卡/arXiv 摘要，未取到项集中列入 BLOCKED。</p>
 </div>
 
 <footer>
