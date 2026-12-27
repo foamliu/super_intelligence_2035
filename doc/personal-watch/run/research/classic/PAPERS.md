@@ -22809,3 +22809,54 @@
 | 核验状态 | 条目级查重 0（`2406.06592` / `OmegaPRM` / `Automated Process Supervision` 在条目与标题级 0 命中）；arXiv API **`200`** + atom（published 2024-06-05T19:25:40Z / updated 2024-12-11T22:59:10Z；primary cs.CL；12 位作者；comment `17 pages, 5 figures, 2 table`）；abs 页 **`200`**；OpenAlex **`200`**（604；W4399597391）；Crossref **`404`**（arXiv DOI 未收录，题名无精确条目）；Semantic Scholar **`200`**（512 / influential 29）；PDF arXiv v2 **`200`**（1,015,731 B / 17 页 / 9,386 词；`%PDF-` + `pdftotext` 已核）；查询日 2026-12-28。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MCTS 自动过程监督 + 75× 数据效率 + PRM 加权自一致 → serves **posttrain / zhulong / harness / data**；语言：Liangchen Luo / Yinxiao Liu / Rosanne Liu / Meiqi Guo / Yunxuan Li / Lei Shu / Lei Meng / Jiao Sun 中文（判据=拼音姓名族属 + Google DeepMind / Google 机构）；Yun Zhu 既有 #2224 增补 #1409 代表作；其余英文兜底；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录。 |
+
+## 1410. The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（166 页定性探针 · 交错图文输入 · visual referring prompting · 多域读图能力地图；Microsoft）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision) |
+| 作者（前 3） | Zhengyuan Yang · Linjie Li · Kevin Lin 等 **7** 位（+ Jianfeng Wang · Chung-Ching Lin · Zicheng Liu · Lijuan Wang；Microsoft Corporation〔PDF 首页〕；前 5 位标 `*` Core Contributor，Lijuan Wang 标 `♠` Project Lead） |
+| 年份 | **2023**（arXiv:2309.17421v2，2023-09-29 / v2 2023-10-11，primary cs.CV；comment 空；PDF v2 166 页） |
+| 会议 / 期刊 | **arXiv 预印本 2023**（无会议；无会议 DOI；arXiv DOI `10.48550/arXiv.2309.17421`） |
+| 被引数 | OpenAlex **1318**（W4387294588；preprint；2023；arXiv；查询日 **2026-12-28**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-28**）/ Semantic Scholar **429**（限速；查询日 **2026-12-28**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2309.17421v2 ｜ <https://arxiv.org/abs/2309.17421> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2309.17421> ｜ PDF arXiv v2 `200`（45,669,728 B / **166 页** / **61,064 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：**166 页定性探针报告**，系统整理 GPT-4V(ision) 的输入模态（纯文本 / 单图文对 / 交错图文 / 多图）、工作模式与提示（指令跟随、视觉指点与 **visual referring prompting**、图文混合提示、in-context few-shot）与能力域（图像描述；定位/计数/密集描述；多模态知识与常识；场景文本/表格/图表/文档推理；多语言；视觉编程；时间与视频理解；抽象视觉推理/IQ；情绪理解）；观察结论：交错多模态输入 + 能力通用性使 GPT-4V 成为强通用多模态系统，图像上画标记/指点的 visual referring prompting 打开新的人机交互接口；**纯定性样本、无统一定量基准**，作者自述部分复杂案例仅在特定设计提示下成立。 |
+| 与我们工作的关系 | **vision（主 · 多模态输入/提示）**：交错图文输入 + visual referring prompting（图上标注/框选作提示）→ 动作：vision 线在 Baize-MLLM 评测加「图上标注/指向」提示模板对照（同一题分别纯文本 vs 标注图）。<br>**harness（主 · 读图评测）**：§4.4 表格/图表/文档/场景文本 + §4.6 视觉编程能力清单 → 动作：harness 线按域建读图回归集。<br>**designflow（主）**：图表/文档理解 + 视觉编程对应读图保真与出题。<br>**zhulong（辅）**：多模态提示形态消融。<br>**pretrain（辅）**：交错图文数据配比参照（与 #1352 OBELICS 联读）。<br>**data（辅）**：探针样本组织方式。 |
+| 首次收录 | **2026-12-28**（r606 · 01:00 时窗） |
+| 核验状态 | 条目级查重 0（`2309.17421` / `The Dawn of LMMs` 在条目与标题级 0 命中）；arXiv API **`200`** + atom（published 2023-09-29T17:34:51Z / updated 2023-10-11T05:07:37Z；primary cs.CV；7 位作者；comment 空）；abs 页 **`200`**；OpenAlex **`200`**（1318；W4387294588）；Crossref **`404`**（arXiv DOI 未收录）；Semantic Scholar **`429`**（限速）；PDF arXiv v2 **`200`**（45,669,728 B / 166 页 / 61,064 词；`%PDF-` + `pdftotext` 已核）；查询日 2026-12-28。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；语言：Zhengyuan Yang / Linjie Li / Kevin Lin / Jianfeng Wang / Chung-Ching Lin / Zicheng Liu / Lijuan Wang 中文（判据=拼音姓名族属 + Microsoft 机构）；未发信：无 xianlun 中文版（`/abs/2309.17421v1`、`v2` 404 已核）。 |
+
+## 1411. WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（真实网站端到端 web agent · 15 站点 300 任务 + GAIA 90 题 · GPT-4V 自动评测与人工一致 85.3% · 任务成功率 55.7%）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models |
+| 作者（前 3） | Hongliang He · Wenlin Yao · Kaixin Ma 等 **8** 位（+ Wenhao Yu · Yong Dai · Hongming Zhang · Zhenzhong Lan · Dong Yu；Zhejiang University / Tencent AI Lab / Westlake University〔PDF 首页〕；一作 He 兼 Zhejiang University 与 Westlake University） |
+| 年份 | **2024**（arXiv:2401.13919v2，2024-01-25 / v2 2024-06-06，primary cs.CL；comment `Accepted to ACL 2024 (main). Code and data is released at https://github.com/MinorJerry/WebVoyager`；PDF v2 24 页） |
+| 会议 / 期刊 | **ACL 2024**（Proceedings of the 62nd ACL, Volume 1: Long Papers, pp.6864–6890；DOI `10.18653/v1/2024.acl-long.371`；OpenAlex conference-paper 2024；Crossref proceedings-article 2024；arXiv DOI `10.48550/arXiv.2401.13919`） |
+| 被引数 | OpenAlex **985**（W4402671629；conference-paper；2024；ACL 2024；DOI `10.18653/v1/2024.acl-long.371`；查询日 **2026-12-28**）/ Crossref **106**（DOI `10.18653/v1/2024.acl-long.371`；proceedings-article；2024；查询日 **2026-12-28**）/ Semantic Scholar **429**（限速；查询日 **2026-12-28**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2401.13919v2 ｜ <https://arxiv.org/abs/2401.13919> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2401.13919> ｜ ACL DOI <https://doi.org/10.18653/v1/2024.acl-long.371> ｜ PDF arXiv v2 `200`（15,219,948 B / **24 页** / **10,028 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：**WebVoyager** = LMM 驱动的端到端真实网站 web agent：输入截图 + 文本（元素类型与内容），并参照 Set-of-Mark 在截图上标注可交互元素；基准 = self-instruct 生成 **15 个网站 × 20 任务 = 300** 个真实任务 + **GAIA Level 1/2 的 90 题**（共 390）；自动评测 = 用 **GPT-4V 看完整轨迹 + 最终答案**（与人工一致率 **85.3%**、κ=0.70；full-trajectory）；主结果 Task Success Rate **55.7%** vs **GPT-4 (All Tools) 32.7%** vs **WebVoyager text-only 39.0%**；分析：文本与视觉两者都必要（text-only 丢失视觉线索）。 |
+| 与我们工作的关系 | **harness（主 · 真实环境 web agent 评测）**：真实网站端到端任务 + GPT-4V 自动裁判（85.3% 一致 / κ=0.70）→ 动作：harness 线为 GUI/web agent 预注册「完整轨迹自动裁判」并报告与人工一致率。<br>**designflow（主 · 造题）**：self-instruct 20 iter 生成 + 人工核验（20 任务/网站=300）+ GAIA 90 题 → 动作：designflow 造题流水线参考该生成-核验流程。<br>**vision（主 · 读屏）**：截图 + SoM 标注 + 元素文本 → 动作：vision 线 GUI 评测加入截图标注提示对照。<br>**zhulong（辅）**：多模态动作格式与轨迹长度对成功率的影响。<br>**SLM（辅）**：text-only vs 多模态基线对照。<br>**pretrain（辅）**：无直接建议。 |
+| 首次收录 | **2026-12-28**（r606 · 01:00 时窗） |
+| 核验状态 | 条目级查重 0（`2401.13919` / `WebVoyager` 在条目与标题级 0 命中）；arXiv API **`200`** + atom（published 2024-01-25T03:33:18Z / updated 2024-06-06T18:37:34Z；primary cs.CL；8 位作者；comment `Accepted to ACL 2024 (main)...`）；abs 页 **`200`**；OpenAlex **`200`**（985；W4402671629）；Crossref **`200`**（106；DOI `10.18653/v1/2024.acl-long.371`）；Semantic Scholar **`429`**（限速）；PDF arXiv v2 **`200`**（15,219,948 B / 24 页 / 10,028 词；`%PDF-` + `pdftotext` 已核）；查询日 2026-12-28。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；语言：Hongliang He / Wenlin Yao / Kaixin Ma / Wenhao Yu / Yong Dai / Hongming Zhang / Zhenzhong Lan / Dong Yu 中文（判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学）；2024 旧邮箱（`hehongliang@westlake.edu.cn` / `wenlinyao@global.tencent.com`）仅记录、不据此发信；未发信：无 xianlun 中文版（`/abs/2401.13919v1`、`v2` 404 已核）。 |
+
+## 1412. CogAgent: A Visual Language Model for GUI Agents（18B GUI VLM · 224+1120 双分辨率 cross-module · CCS400K 预训练 · Mind2Web step SR 58.2 / AITW 76.88）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | CogAgent: A Visual Language Model for GUI Agents |
+| 作者（前 3） | Wenyi Hong · Weihan Wang · Qingsong Lv 等 **14** 位（+ Jiazheng Xu · Wenmeng Yu · Junhui Ji · Yan Wang · Zihan Wang · Yuxuan Zhang · Juanzi Li · Bin Xu · Yuxiao Dong · Ming Ding · Jie Tang；Tsinghua University / Zhipu AI〔PDF 首页〕；共同一作 `*`：Wenyi Hong / Weihan Wang / Jiazheng Xu / Zihan Wang / Yuxuan Zhang；通讯 Ming Ding `ming.ding@zhipuai.cn` / Jie Tang `jietang@tsinghua.edu.cn`；共同一作邮箱 `hwy22@mails.tsinghua.edu.cn`） |
+| 年份 | **2024**（arXiv:2312.08914v3，2023-12-14 / v3 2024-12-27，primary cs.CV；comment `CVPR 2024 (Highlight), 27 pages, 19 figures`；PDF v3 27 页） |
+| 会议 / 期刊 | **CVPR 2024 (Highlight)** pp.14281–14290（DOI `10.1109/CVPR52733.2024.01354`；OpenAlex conference-paper 2024；Crossref 2024-06-16；arXiv DOI `10.48550/arXiv.2312.08914`） |
+| 被引数 | OpenAlex **1193**（W4402753874；conference-paper；2024；CVPR 2024；DOI `10.1109/CVPR52733.2024.01354`；查询日 **2026-12-28**）/ Crossref **286**（DOI `10.1109/CVPR52733.2024.01354`；CVPR 2024；查询日 **2026-12-28**）/ Semantic Scholar **429**（限速；查询日 **2026-12-28**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2312.08914v3 ｜ <https://arxiv.org/abs/2312.08914> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2312.08914> ｜ CVPR DOI <https://doi.org/10.1109/CVPR52733.2024.01354> ｜ PDF arXiv v3 `200`（15,601,893 B / **27 页** / **10,247 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：**CogAgent** = 18B 参数 GUI 专用 VLM（CogVLM-17B + 高分辨率分支）：低分辨率 **EVA2-CLIP-E 224×224**（256 tokens）+ 高分辨率 **EVA2-CLIP-L 0.30B 1120×1120**（patch 14 → 6,400 tokens），每层 decoder 以 cross-attention 融合高分辨率特征（d_dec=128 / H_dec=32）；FLOPs：直接放大 CogVLM 到 1120 可高于 cross-module 版本 >10×；预训练：GUI/OCR 领域数据（**CCS400K** = Common Crawl Screenshot 400K；+ 80M 文本）+ 图像描述；对齐阶段 10k iter、batch 1024、lr 2e-5；结果：Table 1 VQAv2 83.7 / OKVQA 61.2 / OCRVQA 75.0 / TextVQA 76.1 / STVQA 80.5 / ChartQA 68.4 / InfoVQA 44.5 / DocVQA 81.6；MM-Vet 52.8（+16.5 vs LLaVA-1.5）/ POPE-adversarial 85.9；**Mind2Web** overall step SR **58.2**（cross-task 62.3 / cross-website 54.0 / cross-domain 59.4；vs CogVLM 23.9、LLaMA2-70B 54.4）；**AITW** overall **76.88**（vs Auto-UI 74.27）；消融：1120 高分辨率 cross-module 为 STVQA 78.2 / OCRVQA 75.9 / DocVQA 74.1 / Mind2Web 41.4；加 GUI/grounding 预训练（All）→ Mind2Web **54.2**；局限：输出坐标不精确、复杂 GUI 仍有错误。 |
+| 与我们工作的关系 | **harness（主 · GUI agent）**：Mind2Web/AITW 动作序列 + step SR 评测 → 动作：harness 线统一 GUI 动作表示与 step SR 口径。<br>**vision（主 · 高分辨率读屏）**：1120×1120 双分辨率 cross-module（6,400 tokens）+ 小元素/OCR → 动作：vision 线评估高分辨率视觉 token 预算。<br>**designflow（主 · 读图保真）**：小字/图标/DocVQA 能力 → 动作：designflow 造题加入高分辨率截图与小字元素。<br>**zhulong（辅）**：分辨率-算力（TFLOPs）权衡。<br>**pretrain（辅）**：GUI/OCR 预训练数据（CCS400K）。<br>**SLM（辅）**：18B 双分辨率 vs 新 9B 版本（CogAgent-9B-20241220）成本对照。 |
+| 首次收录 | **2026-12-28**（r606 · 01:00 时窗） |
+| 核验状态 | 条目级查重 0（`2312.08914` / `CogAgent` 在条目与标题级 0 命中）；arXiv API **`200`** + atom（published 2023-12-14T13:20:57Z / updated 2024-12-27T06:56:18Z；primary cs.CV；14 位作者；comment `CVPR 2024 (Highlight), 27 pages, 19 figures`）；abs 页 **`200`**；OpenAlex **`200`**（1193；W4402753874）；Crossref **`200`**（286；DOI `10.1109/CVPR52733.2024.01354`）；Semantic Scholar **`429`**（限速）；PDF arXiv v3 **`200`**（15,601,893 B / 27 页 / 10,247 词；`%PDF-` + `pdftotext` 已核）；查询日 2026-12-28。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 高分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；语言：全 14 位中文姓名（判据=拼音姓名族属 + 清华大学/智谱 AI）；2024 旧邮箱（`hwy22@mails.tsinghua.edu.cn` / `ming.ding@zhipuai.cn` / `jietang@tsinghua.edu.cn`）仅记录、不据此发信；未发信：无 xianlun 中文版（`/abs/2312.08914v1`、`v3` 404 已核）。 |

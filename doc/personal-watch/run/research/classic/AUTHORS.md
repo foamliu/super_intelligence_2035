@@ -4745,7 +4745,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -6186,7 +6186,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰，中文姓名 ⇒ `语言=中文`，判据=华人姓名族属 + 清华大学机构） |
 | 机构 | **清华大学** 计算机科学与技术系教授 · KEG（Knowledge Engineering Group） |
-| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** |
+| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | **`jietang@tsinghua.edu.cn`**（本人主页 <https://keg.cs.tsinghua.edu.cn/jietang/> `HTTP 200` / 217,568 B 页内可见 `E-Mail:&nbsp; jietang at tsinghua . edu . cn` ⇒ 还原；**A 级**） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,568 B） |
 | X 账号 | **`@jietang`**（本人主页 `href` 外链 `twitter.com/jietang` + 代理抓 `x.com/jietang` `200` / 182,716 B，`og:title` = `jietang (@jietang) on X` ⇒ **双源**） |
@@ -7919,7 +7919,7 @@
 |:--|:--|
 | 姓名 | Ming Ding 丁铭（`语言=中文(判据=拼音姓名「Ming Ding」可还原中文名 + 华裔族属；机构 Zhipu/Tsinghua)`） |
 | 机构 | **Zhipu AI**（CogVLM 通讯作者；合著含 Tsinghua / Beihang） |
-| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 一作；NeurIPS 2021，arXiv:2105.13290v3）** |
+| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 一作；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 十三作 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | **A/B 级** `ming.ding@zhipuai.cn`（arXiv `2311.03079` PDF 首页脚注 `Correspondence to: Ming Ding <ming.ding@zhipuai.cn>, Jie Tang <jietang@tsinghua.edu.cn>`；2026-12-03 复核 PDF `200` / 13,620,269 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未定位可信公开主页 |
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
@@ -32449,7 +32449,7 @@
 |:--|:--|
 | 姓名 | Wenhao Yu（`语言=中文(判据=拼音姓名族属 Wenhao Yu + 中国腾讯 AI Lab 机构)；未发信`） |
 | 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 五作；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 五作；arXiv:2406.15877v5 / ICLR 2025） · **WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（#1411 四作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2）** |
 | 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35271,7 +35271,7 @@
 |:--|:--|
 | 姓名 | Jiazheng Xu（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
 | 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
-| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 一作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 一作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · **CogAgent: A Visual Language Model for GUI Agents（#1412 四作（共同一作）；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35336,7 +35336,7 @@
 |:--|:--|
 | 姓名 | Yuxiao Dong（`语言=中文(判据=华人/拼音姓名族属 + 清华大学机构)`；未发信） |
 | 机构 | 论文时 Tsinghua University (China)〔PDF 首页〕；现况未核 |
-| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 八作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十七作 / 团队负责人；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 八作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十七作 / 团队负责人；ICLR 2023，arXiv:2210.02414v2） · **CogAgent: A Visual Language Model for GUI Agents（#1412 十二作；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | PDF 明文 `yuxiaod@tsinghua.edu.cn`（通讯；2023 旧邮箱仅记录、未核现行、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36885,7 +36885,7 @@
 |:--|:--|
 | 姓名 | Zihan Wang（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 四作；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 四作；ICLR 2023，arXiv:2210.02414v2） · **CogAgent: A Visual Language Model for GUI Agents（#1412 八作（共同一作）；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39614,7 +39614,7 @@
 |:--|:--|
 | 姓名 | Wenyi Hong（`语言=中文(判据=拼音姓名族属 + 清华大学/阿里 DAMO/智源机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；现况未核 |
-| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 三作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 三作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **CogAgent: A Visual Language Model for GUI Agents（#1412 一作（共同一作）；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
 | 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43469,3 +43469,290 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3263. Zhengyuan Yang（待跟踪（只建档）· The Dawn of LMMs #1410 一作（Core Contributor；共 7 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengyuan Yang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 一作（Core Contributor；共 7 位）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3264. Linjie Li（待跟踪（只建档）· The Dawn of LMMs #1410 二作（Core Contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linjie Li（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 二作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3265. Kevin Lin（待跟踪（只建档）· The Dawn of LMMs #1410 三作（Core Contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Lin（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 三作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3266. Jianfeng Wang（待跟踪（只建档）· The Dawn of LMMs #1410 四作（Core Contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianfeng Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 四作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3267. Chung-Ching Lin（待跟踪（只建档）· The Dawn of LMMs #1410 五作（Core Contributor））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chung-Ching Lin（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 五作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3268. Zicheng Liu（待跟踪（只建档）· The Dawn of LMMs #1410 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zicheng Liu（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 六作；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3269. Lijuan Wang（待跟踪（只建档）· The Dawn of LMMs #1410 七作 / Project Lead）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lijuan Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GPT-4V 定性能力地图 + visual referring prompting → serves **vision / harness / designflow / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3270. Hongliang He（待跟踪（只建档）· WebVoyager #1411 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongliang He（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Zhejiang University / Westlake University〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 一作（共同一作）；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | 2024 旧邮箱 `hehongliang@westlake.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3271. Wenlin Yao（待跟踪（只建档）· WebVoyager #1411 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenlin Yao（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 二作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | 2024 旧邮箱 `wenlinyao@global.tencent.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3272. Kaixin Ma（待跟踪（只建档）· WebVoyager #1411 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaixin Ma（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 三作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3273. Yong Dai（待跟踪（只建档）· WebVoyager #1411 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yong Dai（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 五作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3274. Hongming Zhang（待跟踪（只建档）· WebVoyager #1411 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongming Zhang（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 六作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3275. Zhenzhong Lan（待跟踪（只建档）· WebVoyager #1411 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenzhong Lan（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Westlake University〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 七作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3276. Dong Yu（待跟踪（只建档）· WebVoyager #1411 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dong Yu（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 八作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：端到端真实网站 web agent + 自动评测协议（85.3% 与人工一致）→ serves **harness / designflow / vision / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3277. Weihan Wang（待跟踪（只建档）· CogAgent #1412 二作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weihan Wang（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 二作（共同一作）；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3278. Qingsong Lv（待跟踪（只建档）· CogAgent #1412 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qingsong Lv（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Zhipu AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 三作；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3279. Wenmeng Yu（待跟踪（只建档）· CogAgent #1412 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenmeng Yu（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Zhipu AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 五作；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3280. Junhui Ji（待跟踪（只建档）· CogAgent #1412 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junhui Ji（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Zhipu AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 六作；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3281. Yan Wang（待跟踪（只建档）· CogAgent #1412 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yan Wang（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Zhipu AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 七作；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3282. Yuxuan Zhang（待跟踪（只建档）· CogAgent #1412 九作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxuan Zhang（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Zhipu AI〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 九作（共同一作）；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3283. Juanzi Li（待跟踪（只建档）· CogAgent #1412 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Juanzi Li（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 十作；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3284. Bin Xu（待跟踪（只建档）· CogAgent #1412 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bin Xu（`语言=中文(判据=拼音姓名族属 + 清华大学/智谱 AI 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | CogAgent: A Visual Language Model for GUI Agents（**#1412** 十一作；CVPR 2024 Highlight pp.14281–14290，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
