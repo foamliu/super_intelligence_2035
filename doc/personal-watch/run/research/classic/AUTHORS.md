@@ -2013,7 +2013,7 @@
 |:--|:--|
 | 姓名 | Tim Rocktäschel（德国籍 ⇒ 信按英文写） |
 | 机构 | Recursive（Co-Founder & Chief Scientist）· University College London（Professor of AI）· 据本人 X bio 另兼 BOLD Lab / ELLIS；**曾任 Google DeepMind**（Genie 发表时） |
-| 代表论文 | Genie: Generative Interactive Environments（arXiv `2402.15391`，B 轨 #108，**末位作者**）· Open-Ended Learning / XLand 系列（本表未单收） |
+| 代表论文 | Genie: Generative Interactive Environments（arXiv `2402.15391`，B 轨 #108，**末位作者**）· Open-Ended Learning / XLand 系列（本表未单收） · **Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution（#1404 末位作者；arXiv:2309.16797v1 / ICML 2024）** |
 | 邮箱 | **未找到**（`rockt.ai` `200` / 228,991 B，页内**无 `mailto:` / 无明文邮箱**；UCL 个人页 `ucl.ac.uk/computer-science/people/tim-rocktaschel` 与 `ucl.ac.uk/~ucgtimr/` 均 **`403`**）⇒ 不发信 |
 | 主页 | <https://rockt.ai/>（`200` / 228,991 B） |
 | X 账号 | **@_rockt**（核验：`rockt.ai` 页内 `href="https://twitter.com/_rockt"` + `x.com/_rockt` 页面 `og:title` = `Tim Rocktäschel (@_rockt) on X`、`og:description` 全文 bio 与主页一致） |
@@ -8347,7 +8347,7 @@
 |:--|:--|
 | 姓名 | Can Xu（徐灿；拼音姓名可还原中文名，具体汉字未逐字核，不臆造） |
 | 机构 | **Microsoft**（WizardLM 论文首页 `Microsoft` / `Peking University` 与通讯块逐字） |
-| 代表论文 | WizardLM: Empowering large pre-trained language models to follow complex instructions（arXiv `2304.12244`，B 轨 **#617**，一作，ICLR 2024） |
+| 代表论文 | WizardLM: Empowering large pre-trained language models to follow complex instructions（arXiv `2304.12244`，B 轨 **#617**，一作，ICLR 2024） · **WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（#1405 三作；arXiv:2308.09583v3 / ICLR 2025 Oral）** |
 | 邮箱 | **`caxu@microsoft.com`**（WizardLM PDF 通讯块明文 `{caxu,qins,zhengkai,xigeng,puzhao,chongyang.tao,qlin,djiang}@microsoft.com`，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未定位强绑定本人 handle ⇒ 不猜） |
@@ -18971,7 +18971,7 @@
 |:--|:--|
 | 姓名 | Simon Osindero（`语言=英文(判据=英语姓名族属 + 加拿大学校；未发信)`） |
 | 机构 | 论文时 **Department of Computer Science, University of Toronto**〔PDF 首页〕；现况未核 |
-| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作）；Conditional Generative Adversarial Nets（**#1183** 二作；arXiv:1411.1784v1） · **Population Based Training of Neural Networks（#1232，三作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | A Fast Learning Algorithm for Deep Belief Nets（**#974**，Neural Computation 18(7):1527–1554，2006-07，二作）；Conditional Generative Adversarial Nets（**#1183** 二作；arXiv:1411.1784v1） · **Population Based Training of Neural Networks（#1232，三作；arXiv:1711.09846v2；论文时 DeepMind）** · **Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution（#1404 四作；arXiv:2309.16797v1 / ICML 2024）** |
 | 邮箱 | 无 A 级明文现行页（同论文已发 Teh #393）⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31343,7 +31343,7 @@
 |:--|:--|
 | 姓名 | Henryk Michalewski（`语言=英文(判据=波兰姓名族属 + 美国 Google Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 五作（共同贡献 †）；NeurIPS 2022，arXiv:2206.14858v2） |
+| 代表论文 | Solving Quantitative Reasoning Problems with Language Models（**#1230** 五作（共同贡献 †）；NeurIPS 2022，arXiv:2206.14858v2） · **Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution（#1404 三作；arXiv:2309.16797v1 / ICML 2024）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31746,7 +31746,7 @@
 |:--|:--|
 | 姓名 | Chrisantha Fernando（`语言=英文(判据=斯里兰卡/英语姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Population Based Training of Neural Networks（**#1232** 十一作；arXiv:1711.09846v2） |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 十一作；arXiv:1711.09846v2） · **Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution（#1404 一作；arXiv:2309.16797v1 / ICML 2024）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -42494,3 +42494,419 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：长时记忆 / 记忆更新 → serves **data / harness**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3188. Dylan Banarse（待跟踪（只建档）· Promptbreeder #1404 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dylan Banarse（`语言=英文(判据=英语姓名族属 + 英国 Google DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution（**#1404** 二作；arXiv:2309.16797v1 / ICML 2024） |
+| 邮箱 | PDF 首页明文 `dylski@google.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：自指式 prompt 演化 / 自动 prompt 优化 → serves **harness / zhulong / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2309.16797v1` 404 已核）。 |
+
+### 3189. Haipeng Luo（待跟踪（只建档）· WizardMath #1405 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haipeng Luo（`语言=中文(判据=拼音姓名族属 + 清华 SIGS 机构；未发信)`） |
+| 机构 | 论文时 Shenzhen International Graduate School, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 一作；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `{luohp24@mails., tang.yansong@sz.}tsinghua.edu.cn`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 + RLEIF 过程/指令奖励 RL → serves **posttrain / data / zhulong / harness**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2308.09583v1`–`v5` 404 已核）。 |
+
+### 3190. Qingfeng Sun（待跟踪（只建档）· WizardMath #1405 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qingfeng Sun（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 二作；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `qins@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3191. Pu Zhao（待跟踪（只建档）· WizardMath #1405 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pu Zhao（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 4 作者；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `puzhao@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3192. Jianguang Lou（待跟踪（只建档）· WizardMath #1405 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianguang Lou（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 5 作者；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `jlou@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3193. Chongyang Tao（待跟踪（只建档）· WizardMath #1405 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chongyang Tao（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 6 作者；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `chotao@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3194. Xiubo Geng（待跟踪（只建档）· WizardMath #1405 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiubo Geng（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 7 作者；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `xigeng@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3195. Qingwei Lin（待跟踪（只建档）· WizardMath #1405 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qingwei Lin（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 8 作者；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `qlin@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3196. Shifeng Chen（待跟踪（只建档）· WizardMath #1405 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shifeng Chen（`语言=中文(判据=拼音姓名族属 + 中科院深圳先进院机构；未发信)`） |
+| 机构 | 论文时 Shenzhen Institute of Advanced Technology, Chinese Academy of Sciences〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 9 作者（通讯 †）；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `shifeng.chen@siat.ac.cn`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3197. Yansong Tang（待跟踪（只建档）· WizardMath #1405 十作（通讯 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yansong Tang（`语言=中文(判据=拼音姓名族属 + 清华 SIGS 机构；未发信)`） |
+| 机构 | 论文时 Shenzhen International Graduate School, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 第 10 作者（通讯 †）；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `{luohp24@mails., tang.yansong@sz.}tsinghua.edu.cn`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3198. Dongmei Zhang（待跟踪（只建档）· WizardMath #1405 末位作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dongmei Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v3 首页〕；现况未核 |
+| 代表论文 | WizardMath: Empowering Mathematical Reasoning for Large Language Models via Reinforced Evol-Instruct（**#1405** 末位作者；arXiv:2308.09583v3 / ICLR 2025 Oral） |
+| 邮箱 | PDF 首页明文 `dongmeiz@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数学指令进化 / RL 数学推理 → serves **posttrain / data / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3199. Claudio Zeni（待跟踪（只建档）· MatterGen #1406 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Claudio Zeni（`语言=意大利文称谓问候+英文正文(判据=意大利姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 一作；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构联合扩散 + 等变分数网络 + 属性条件生成 → serves **vision / designflow / zhulong / data / pretrain / posttrain**；未发信：无明文邮箱 + 无 xianlun 中文版（`/abs/2312.03687v1`–`v5` 404 已核）。 |
+
+### 3200. Robert Pinsler（待跟踪（只建档）· MatterGen #1406 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Pinsler（`语言=英文(判据=欧洲姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 二作；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构联合扩散 + 属性条件生成 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3201. Daniel Zügner（待跟踪（只建档）· MatterGen #1406 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Zügner（`语言=德文称谓问候+英文正文(判据=德语姓名族属（ü）+ Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 三作；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3202. Andrew Fowler（待跟踪（只建档）· MatterGen #1406 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Fowler（`语言=英文(判据=英语姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 4 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3203. Matthew Horton（待跟踪（只建档）· MatterGen #1406 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Horton（`语言=英文(判据=英语姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 5 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3204. Xiang Fu（待跟踪（只建档）· MatterGen #1406 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiang Fu（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 6 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3205. Aliaksandra Shysheya（待跟踪（只建档）· MatterGen #1406 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aliaksandra Shysheya（`语言=英文(判据=东欧姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 7 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3206. Jonathan Crabbé（待跟踪（只建档）· MatterGen #1406 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Crabbé（`语言=法文称谓问候+英文正文(判据=法语区姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 8 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3207. Lixin Sun（待跟踪（只建档）· MatterGen #1406 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lixin Sun（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 9 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3208. Jake Smith（待跟踪（只建档）· MatterGen #1406 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jake Smith（`语言=英文(判据=英语姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 10 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3209. Bichlien Nguyen（待跟踪（只建档）· MatterGen #1406 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bichlien Nguyen（`语言=英文(判据=越南姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 11 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3210. Hannes Schulz（待跟踪（只建档）· MatterGen #1406 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hannes Schulz（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 12 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3211. Sarah Lewis（待跟踪（只建档）· MatterGen #1406 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sarah Lewis（`语言=英文(判据=英语姓名族属 + Microsoft Research AI4Science 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 13 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3212. Chin-Wei Huang（待跟踪（只建档）· MatterGen #1406 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chin-Wei Huang（`语言=中文(判据=华人姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 14 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 扩散概率模型 → serves **vision / designflow / zhulong / pretrain**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3213. Ziheng Lu（待跟踪（只建档）· MatterGen #1406 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziheng Lu（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 15 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3214. Yichi Zhou（待跟踪（只建档）· MatterGen #1406 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yichi Zhou（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 16 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3215. Han Yang（待跟踪（只建档）· MatterGen #1406 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Han Yang（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 17 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3216. Hongxia Hao（待跟踪（只建档）· MatterGen #1406 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongxia Hao（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 18 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3217. Jielan Li（待跟踪（只建档）· MatterGen #1406 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jielan Li（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 19 作者；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构生成 / 材料设计扩散模型 → serves **vision / designflow / zhulong / data**；未发信：无明文邮箱 + 无 xianlun 中文版。 |
+
+### 3218. Ryota Tomioka（待跟踪（只建档）· MatterGen #1406 第 20 作者（通讯 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryota Tomioka（`语言=日本語(判据=日文姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 第 20 作者（通讯 †）；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页明文 `ryoto@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构联合扩散 + 材料设计 → serves **vision / designflow / zhulong / data / pretrain**；未发信：旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3219. Tian Xie（待跟踪（只建档）· MatterGen #1406 末位作者（通讯 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tian Xie（`语言=中文(判据=拼音姓名族属 + Microsoft Research AI4Science 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research AI4Science〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MatterGen: a generative model for inorganic materials design（**#1406** 末位作者（通讯 †）；arXiv:2312.03687v2 / Nature 2025） |
+| 邮箱 | PDF 首页明文 `tianxie@microsoft.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：晶体结构联合扩散 + 材料设计 → serves **vision / designflow / zhulong / data / pretrain**；未发信：旧邮箱（仅记录）+ 无 xianlun 中文版。 |
