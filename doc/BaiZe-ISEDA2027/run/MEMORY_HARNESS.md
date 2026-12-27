@@ -1,5 +1,7 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 🎯 **12-27 12:2x · arm4(cline) RCA 已交付（用户令 ② 先做本排查）**：`reports/report_harness_cline_deepseekv4pro_arm4_rca_zh.html`（14176B）。**结论**：①已证实 模型身份=deepseek-v4-pro-cloud（globalState actModeOpenAiModelId，无回退）；②94 空 patch 全部 tt>0（均值1.31M / max 6.2M）、**0 infra**（无 429/quota）——模型一直在产出 token，非限流；③**54/94 = 1800s wall-clock 超时截断**（wall_s≈1800.4–1800.8s，trace 见 sphinx-10323 28 msg 反复 thinking+run_commands 被杀）；④40/94 = 非超时无 patch（wall 257–1613s）。**推断根因**：cline(`--thinking low`)+deepseek 强推理 → 多轮长思考+高频工具调用（arm4 api_calls 42,485 全臂最高）→ 1800s 超时不足。**60.4% 是真实值但被超时系统性压低，属 harness-配置不匹配而非纯能力**。**建议重跑 54 条超时题**（3600s 串行≈54h 或关 thinking≈27h）。10-way 前置已核：opencode=1.19.6 ✅ / codex ✅ / pi ✅ / DRIVERS 全在。
+
 > 🔴 **【12:2x · 今早用户令第 2 轮（曾被 auto-commit 回滚，现已恢复）· 立即执行】** — 用户 12-27 08:12 的两条令已重新写回 `BAIZE_HARNESS_TASK.md` 顶部（54 行 + 防再覆盖注记）。**此前每轮巡检写的「无新令」= 没看到：该令 08:13（`2393d07fb1`）、10:16（`417afe843f`）两次被 harness auto-commit 删掉（`.29` 上 loop 的陈旧工作副本 `git add` 覆盖），现已第 2 次写回。**
 >
 > ① **10-way 扩 3 臂**：在 arm0-6 上加 **arm7=opencode / arm8=Pi / arm9=codex**（复用 `run/harness/run_harness.py` 现成 OpencodeDriver/PiDriver/CodexDriver，先 canary 1 题再全量；opencode 锁 v1.19.6）；SWE-bench Verified 4 组（deepseek 1213 / kimi / glm / flash 1214）→ `gen_report_10way.py` → 4 份 `run/reports/report_harness_10way_<model>_500_<run_tag>_zh.html` + 同名 summary JSON。
@@ -53,13 +55,13 @@
 
 > - 📦 **12-24 18:25~23:59 例行巡检 ×~14（无新令，五路全活，原文流水→ daily-memories-harness/2026-12-24.md）**：arm6 SWE 五路 real 数（qiming__*.json /500）deepseek 376→390 / qwen 348→366 / kimi 375(resume 2531279) / glm 299→305(resume 185178) / flash 276→297。**里程碑 2 条**：① kimi 首轮 18:47 DONE → resume 2531279（pending=57 infra+126 nofile）；② glm 首轮 19:29 DONE → resume 185178（pending=32 infra+205 nofile）。五父 ppid=1 均 `--lang en`（3316226/3315942/2531279/185178/3316522）全程未变，bun 各恰 1 活无卡死无 runaway（RSS 48-69MB/父 53-113MB）。relay 4104252 唯一 ppid=1；inbox 无 harness 新令。TB 第 6 路已单路收口交付（`reports/report_tb_arm6_en_vs_arm5_zh.html` 08:30）。无 SWE 路到 500 可 eval。resume_infra 清单(52/217/57/32/38)已存 NFS 待收口后补。ERROR=0。
 
-WAITING: 1
+WAITING: 0
 ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html + summary JSON；arm5 中文基线 = deepseek 402/500、kimi 259/500、glm 228/500、flash 205/500、qwen 280/500、TB 21/89）。timeout 口径核实(1800s vs 2400s，结论保持 1800s)已归档 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-23」节。
 
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) + 🔴🔴 arm6 六路独立收口(TB✅12-24 · kimi✅12-26 02:57 · deepseek✅12-26 04:45 · glm✅12-26 09:05 · flash✅12-27 02:5x · qwen resume 串行中) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                          当前动作:   12-27 12:15 · 例行巡检（无新令）。语言普适性 7-way 报告(用户令 12-27) 5/5 已交付并 commit 3755aa5864（deepseek/kimi/glm/flash/TB 各 1 份 7-way HTML + summary JSON，落 run/reports/ 与 run/harness/reports/）。arm6 en vs arm5 zh：deepseek +9.0pp/kimi +33.6pp/glm +25.8pp/flash +30.2pp 全显著(p≈0)；TB doubao +2.6pp 不显著(p=0.5078)。qwen 未收口不含。同时 qwen arm6 resume2 串行继续(PID 1169401 --lang en 9161，real 345/ability 47/infra 108/共500 ~4 题/h ETA ~12-28/29)。relay 4104252 健康；无卡死无 runaway。git HEAD==origin/main 无分叉；inbox 无 harness 新令。ERROR=0。
-                    下一步:   qwen resume 收口(infra 108 串行，ETA ~12-28/29)→ 清 stray(predictions_qiming.json)→ eval → gen_report_arm6_vs_arm5.py 出单路报告(第 6/6 路)→ 补 qwen 7-way 报告(第 6 份)。六路单路报告出完后合成总表(可选)。RSI 仍等 H200。
+                          当前动作:   12-27 12:2x · arm4(cline) RCA ✅ 已交付(reports/report_harness_cline_deepseekv4pro_arm4_rca_zh.html，结论=54/94 空patch为1800s超时截断+40 非超时，0 infra，根因 cline --thinking low+deepseek 强推理→超时不足，建议重跑54题)。10-way 前置已核(opencode 1.19.6/codex/pi 全在)。
+                    下一步:   ① 10-way 扩3臂(arm7=opencode/arm8=Pi/arm9=codex)：先 canary 1 题验模型身份+出patch → 4 组(deepseek/kimi/glm/flash)全量 500×3 → eval → gen_report_10way.py 出 4 份 10-way 报告。② qwen arm6 resume 收口(infra 108 串行 ETA~12-28/29)→清 stray→eval→单路报告(第6/6路)→补 qwen 7-way。③ arm4 超时54题重跑(可选，待用户裁)。
                阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm6 白天 429 配额风险(串行错峰可缓解)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
     ERROR_COUNT:  0
 ```
