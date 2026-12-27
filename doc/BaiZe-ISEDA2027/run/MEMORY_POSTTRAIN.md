@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:4x] **wake3360 · 心跳**: relay 活(PID3852921 etime~2m); **3 SFT 健康**: magicoder_245k GPU4 step4450/7684(57.9% 13.9s/step ETA~12.4h loss0.43); combined_math_80k_600k GPU5 step1450/2524(57.4% 10.6s/step ETA~3.1h→~07:50 loss0.17); math_heavy_300k_600k GPU6 step560/10507(5.3% 12.1s/step ETA~33.2h loss0.39); **L2 eval 进展**: metamath_50k_600k 4/6(gsm8k=44%/math=16%/humaneval=35%/**mbpp=0% NEW**, bbh RUNNING PID3805956 ~1h10m, mmlu PENDING); openhermes_50k_600k 2/6(gsm8k=25%/math=19%, humaneval RUNNING PID3845034 ~14m, mbpp/bbh/mmlu PENDING); run_l2_missing.sh alive(PID3805938); **vision.17 活**(loop PID1848345 4d9h, MEMORY mtime 03:55, GPU7 idle 0MiB); inbox 无新 posttrain 令(RUN_ID374→.29 harness); git 0/0.
+> [04:4x] **wake3361 · 心跳**: relay 活(log 03:47 last_run_id=374); **3 SFT 健康**: magicoder_245k GPU4 step4490/7684(58.4% 13.9s/step ETA~12.3h loss~0.4); combined_math_80k_600k GPU5 step1510/2524(59.8% 10.6s/step ETA~3.0h→~07:48 loss~0.26); math_heavy_300k_600k GPU6 step610/10507(5.8% 12.1s/step ETA~33.3h loss~0.42); **L2 eval 进展**: metamath_50k_600k 4/6(gsm8k=44%/math=16%/humaneval=35%/mbpp=0%, bbh RUNNING×2 PID3805956 1h19m+PID3854056 10m[duplicate], mmlu PENDING); openhermes_50k_600k 2/6(gsm8k=25%/math=19%, humaneval RUNNING PID3845034 23m, mbpp/bbh/mmlu PENDING); run_l2_missing.sh alive(PID3805938); **vision.17 活**(loop PID1848345, MEMORY mtime 03:55, GPU7 idle 0MiB); inbox 无新 posttrain 令(RUN_ID374→.29 harness); git 0/0.
 
-> 📦 **wake3355~3358（2026-12-28 03:4x~04:2x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%; combined_math 46.0%; math_heavy 2.9%; metamath 3/6(humaneval=35% NEW); openhermes 1/6; vision.17 活; 无新令。
+> 📦 **wake3355~3360（2026-12-28 03:4x~04:4x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→57.9%; combined_math 46.0%→57.4%; math_heavy 2.9%→5.3%; metamath 3/6→4/6(mbpp=0% NEW); openhermes 1/6→2/6(math=19% NEW); vision.17 活; 无新令。
 
 > 📦 **wake3350~3353（2026-12-28 02:4x~03:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 51.8%→54.5%; combined_math 33.7%→44.8%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
 
