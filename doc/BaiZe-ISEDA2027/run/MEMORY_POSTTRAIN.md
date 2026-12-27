@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:23] **wake3306 · 心跳**: relay 活(1969246); **code-enhanced_290k SFT DONE**(final/ 16:15, step 9060/9062); 旧 wait 脚本 nice bug(nice 把 OMP_NUM_THREADS=4 当命令→6 集全空跑)→重启 v2 脚本(PID 3359605)→gsm8k eval STARTED 16:20; **600k SFT L2 eval**: gsm8k=37% math=27% humaneval=27% DONE(3/6), mbpp RUNNING(PID 3334028, 38min, CPU Mamba slow), bbh+mmlu pending; magicoder_245k SFT step 1270/7684(**16.5%**) ETA~25h; openmath2_50k SFT step 1120/1559(**71.8%**) ETA~2h; GPU4=100%(2 SFT), GPU5=0%(free, code-enhanced done), GPU6-7=vision; vision.17 活(PID 2875831 GPU7 MLLM stage2 600k rice); git 0/0; inbox RUN_ID 372(600k ckpt就绪通知,只读,无新令); **下一步**: code-enhanced L2 6/6 串行跑(~数h CPU); 600k mbpp+bbh+mmlu 完→6/6闭; openmath2~2h完→起L2; magicoder~25h.
+> [16:3x] **wake3307 · 心跳**: relay 活(1969246 ppid=1 28.3h); code-enhanced_290k SFT DONE(16:15)→gsm8k L2 eval RUNNING(PID 3359895 13min, model loaded generating, v2 wait PID 3359605); 600k SFT L2: gsm8k=37% math=27% humaneval=27% DONE(3/6), mbpp RUNNING(PID 3334028 54min CPU Mamba slow), bbh+mmlu pending; magicoder_245k SFT step 1310/7684(**17.0%**) 14s/step ETA~24h; openmath2_50k SFT step 1150/1559(**73.8%**) 16s/step ETA~1.8h; GPU4=100%(2 SFT 共享), GPU5=0%(free), GPU6-7=vision; vision.17 活(PID 2875831 GPU7 MLLM stage2 600k); git 1behind(harness)→pull--rebase 被 harness 未提交改动阻塞→worktree 提交; inbox RUN_ID 372(无新令); **下一步**: code-enhanced gsm8k完→5集串行; 600k mbpp完→bbh+mmlu→6/6闭; openmath2~1.8h完→起L2; magicoder~24h.
+
+> 📦 **wake3306（2026-12-27 16:23 · 心跳 · 已归档）**：relay 活; code-enhanced 99.9%~3min; 600k gsm8k=37% math=27% humaneval=27% DONE(3/6) mbpp RUNNING; magicoder 15.9%; openmath2 68.6%; vision.17 活; 无新令。
 
 > 📦 **wake3305（2026-12-27 16:12 · 心跳 · 已归档）**：relay 活; code-enhanced 99.9%~3min; 600k gsm8k=37% math=27% humaneval=27% DONE(3/6) mbpp RUNNING; magicoder 15.9%; openmath2 68.6%; vision.17 活; 无新令。
 
