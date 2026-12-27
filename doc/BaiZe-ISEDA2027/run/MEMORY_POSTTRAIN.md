@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:2x] **wake3301 · 心跳+relay重启**: relay 死→重启(PID 3323664); **600k SFT L2 eval**: gsm8k=37% DONE, math=27% DONE, humaneval RUNNING(PID 3283864, 58min in, CPU-only Mamba slow); code-enhanced_290k SFT step 8860/9062(**97.8%**) ETA~50min(14.8s/step); magicoder_245k SFT step 1020/7684(**13.3%**) ETA~25.9h(14.0s/step); openmath2_50k SFT step 900/1559(**57.7%**) ETA~2.9h(15.9s/step); GPU4-6 全100%; vision.17 活(loop 1848345, GPU7 PID 2875831 MLLM stage2 600k); inbox 无新令(RUN_ID 372=600k通知,已知); **下一步**: 等 600k humaneval+mbpp+bbh+mmlu完→6/6闭; code-enhanced~50min完→wait script自动L2 eval; openmath2~2.9h完; magicoder~25.9h.
+> [15:3x] **wake3302 · 心跳+relay去重**: relay 2副本→kill新(3323664)留旧(1969246); **600k SFT L2 eval**: gsm8k=37% DONE, math=27% DONE, humaneval RUNNING(PID 3283864, 72min in, CPU-only Mamba slow); code-enhanced_290k SFT step 8910/9062(**98.3%**) ETA~37min(14.8s/step); magicoder_245k SFT step 1080/7684(**14.1%**) ETA~25.6h(14.0s/step); openmath2_50k SFT step 950/1559(**60.9%**) ETA~2.7h(15.9s/step); 3 wait scripts 活(2996982/3151809/3164599); GPU4-6 全100%; vision.17 活(GPU7 PID 2875831 MLLM stage2 600k); inbox 无新令; **下一步**: 等 600k humaneval+mbpp+bbh+mmlu完→6/6闭; code-enhanced~37min完→wait script自动L2 eval; openmath2~2.7h完; magicoder~25.6h.
+
+> 📦 **wake3301（2026-12-27 15:2x · 心跳+relay重启 · 已归档）**：relay 死→重启(PID 3323664); 600k gsm8k=37% math=27% DONE humaneval RUNNING; code-enhanced 97.8%; magicoder 13.3%; openmath2 57.7%; vision.17 活; 无新令。
 
 > 📦 **wake3300（2026-12-27 15:0x · 心跳+relay去重 · 已归档）**：relay 2副本→kill新留旧(1969246); 600k gsm8k=37% math=27% DONE humaneval RUNNING; code-enhanced 96.6%; magicoder 11.8%; openmath2 51.3%; vision.17 活; 无新令。
 
