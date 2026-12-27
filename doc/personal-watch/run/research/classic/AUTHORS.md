@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 08:0x · r588 · 08:00 时窗）**：作者 **3018** 人（编号最大 **3018**，本轮 **+10**：`#1359 V-JEPA 2` → 新 **David Fan #3009 / Franziska Meier #3010**（2；论文时 FAIR at Meta / Mila〔PDF 首页〕；只建档；既有 **Mahmoud Assran #1855 / Adrien Bardes #1769 / Nicolas Ballas #1858 / Yann LeCun #109** 增补 #1359 代表作）；`#1360 SWE-Bench Pro` → 新 **Xiang Deng #3011 / Jeff Da #3012 / Edwin Pan #3013**（3；论文时 Scale AI〔PDF 首页〕；只建档）；`#1361 FrontierMath` → 新 **Elliot Glazer #3014 / Ege Erdil #3015 / Tamay Besiroglu #3016 / Evan Chen #3017 / Alex Gunning #3018**（5；论文时 Epoch AI / MIT / Harvard 等〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 07:0x · r587 · 07:00 时窗）**：作者 **3008** 人（编号最大 **3008**，本轮 **+8**：`#1356 DPT` → 新 **René Ranftl #3001**（1；论文时 Intel Labs〔PDF 首页〕；只建档；既有 **Alexey Bochkovskiy #2514 / Vladlen Koltun #2529** 增补 #1356 代表作）；`#1357 Informer` → 新 **Haoyi Zhou #3002 / Shanghang Zhang #3003 / Jieqi Peng #3004 / Shuai Zhang #3005 / Jianxin Li #3006 / Hui Xiong #3007 / Wancai Zhang #3008**（7；论文时 Beihang University / UC Berkeley / Rutgers University / SEDD Company〔PDF 首页〕；只建档）；`#1358 GQA` → 0 新（既有 **Drew A. Hudson #1746 / Christopher D. Manning #459** 增补 #1358 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 06:0x · r586 · 06:00 时窗）**：作者 **3000** 人（编号最大 **3000**，本轮 **+4**：`#1353 Two-Stream Convolutional Networks` → 0 新（既有 **Karen Simonyan #406 / Andrew Zisserman #405** 增补 #1353 代表作）；`#1354 PixelCNN++` → 新 **Andrej Karpathy #2997**（1；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Tim Salimans #604 / Xi Chen #2117 / Diederik P. Kingma #99** 增补 #1354 代表作）；`#1355 Swin Transformer V2` → 新 **Yixuan Wei #2998 / Jia Ning #2999 / Baining Guo #3000**（3；论文时 Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Ze Liu #161 / Han Hu #2093 / Yutong Lin #2917 / Zhuliang Yao #2919 / Zhenda Xie #2914 / Yue Cao #2916 / Zheng Zhang #2915 / Li Dong #485 / Furu Wei #139** 增补 #1355 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 05:0x · r585 · 05:00 时窗）**：作者 **2996** 人（编号最大 **2996**，本轮 **+14**：`#1350 Offline RL with Implicit Q-Learning` → 新 **Ilya Kostrikov #2983 / Ashvin Nair #2984**（2；论文时 UC Berkeley〔PDF 首页〕；只建档；既有 **Sergey Levine #37** 增补 #1350 代表作）；`#1351 Align before Fuse（ALBEF）` → 新 **Junnan Li #2985 / Ramprasaath R. Selvaraju #2986 / Akhilesh Deepak Gotmare #2987 / Steven Hoi #2988**（4；论文时 Salesforce Research〔PDF 首页〕；只建档；既有 **Shafiq Joty #457 / Caiming Xiong #312** 增补 #1351 代表作）；`#1352 OBELICS` → 新 **Hugo Laurençon #2989 / Lucile Saulnier #2990 / Léo Tronchon #2991 / Stas Bekman #2992 / Thomas Wang #2993 / Siddharth Karamcheti #2994 / Douwe Kiela #2995 / Matthieu Cord #2996**（8；论文时 Hugging Face / Sorbonne Université / Stanford University〔PDF 首页〕；只建档；既有 **Amanpreet Singh #340・#543 / Anton Lozhkov #200 / Alexander M. Rush #1936 / Victor Sanh #337** 增补 #1352 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -1973,7 +1974,7 @@
 |:--|:--|
 | 姓名 | Yann LeCun（法国籍 ⇒ 信按英文写） |
 | 机构 | New York University（Silver Professor）· AMI Labs（Founder/Chair，据本人 X bio）· Meta（Ex-Chief AI Scientist，据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** · **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 七作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3） |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** · **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 七作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3）  · **V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning（#1359 末位；arXiv:2506.09985v1 / 2025）** |
 | 邮箱 | **未找到**（本人主页 `https://cs.nyu.edu/~yann/` 实测 `HTTP 200` / 94,524 B，页内**无 `mailto:`**、无明文邮箱；`yann.lecun.com` 直连与走代理均 `000`）⇒ 按纪律**不猜邮箱、不发信** |
 | 主页 | <https://cs.nyu.edu/~yann/>（`200` / 94,524 B） |
 | X 账号 | **@ylecun**（核验：本人主页明文 `Twitter/X: @ylecun`（同页说明「I retweet and comment, but I no longer write posts on X」）+ `x.com/ylecun` 页面 `og:title` = `Yann LeCun (@ylecun) on X`） |
@@ -40150,3 +40151,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**Informer**（ProbSparse O(L log L) + 自注意力蒸馏 + 生成式解码器 + 长序列时序预测）→ serves **zhulong / pretrain / harness / data / SLM / designflow**；未发信：PDF 有旧明文邮箱 + 无 xianlun 中文版（`/abs/2012.07436v1`、`v3` 404 已核）⇒ 只建档。 |
+
+### 3009. David Fan（待跟踪（只建档）· V-JEPA 2 #1359 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Fan（`语言=英文(判据=英文姓名族属 + 美国 Meta FAIR 机构，英文兜底)；未发信`） |
+| 机构 | 论文时 FAIR at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning（**#1359** 三作（共 30 位）；arXiv:2506.09985v1 / 2025） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**JEPA 视频自监督 / 世界模型 / 零样本规划** → serves **vision / pretrain / harness / SLM / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2506.09985v1` 404 已核）⇒ 只建档。 |
+
+### 3010. Franziska Meier（待跟踪（只建档）· V-JEPA 2 #1359 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Franziska Meier（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 Meta FAIR 机构)；未发信`） |
+| 机构 | 论文时 FAIR at Meta〔PDF 首页〕；现况未核 |
+| 代表论文 | V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning（**#1359**；arXiv:2506.09985v1 / 2025） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**JEPA 视频自监督 / 世界模型 / 机器人学习** → serves **vision / pretrain / harness / SLM / data / zhulong**；未发信：无 xianlun 中文版（`/abs/2506.09985v1` 404 已核）⇒ 只建档。 |
+
+### 3011. Xiang Deng（待跟踪（只建档）· SWE-Bench Pro #1360 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiang Deng（`语言=中文(判据=拼音姓名族属 + 华人研究者；论文时 Scale AI)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF 首页〕；现况未核 |
+| 代表论文 | SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?（**#1360** 一作（共 22 位）；ICML 2026 pp.23917–23934〔OpenAlex〕，arXiv:2509.16941v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长程 coding agent 基准 / 抗污染三子集 / 题面增强** → serves **harness / designflow / data / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2509.16941v1` 404 已核）⇒ 只建档。 |
+
+### 3012. Jeff Da（待跟踪（只建档）· SWE-Bench Pro #1360 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeff Da（`语言=英文(判据=英文名 + 美国 Scale AI 机构，英文兜底)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF 首页〕；现况未核 |
+| 代表论文 | SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?（**#1360** 二作（共 22 位）；ICML 2026 pp.23917–23934〔OpenAlex〕，arXiv:2509.16941v2） |
+| 邮箱 | PDF 首页明文 `jeffrey.da@scale.com`（2025 旧邮箱，仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长程 coding agent 基准 / 三子集抗污染** → serves **harness / designflow / data / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2509.16941v1` 404 已核）⇒ 只建档。 |
+
+### 3013. Edwin Pan（待跟踪（只建档）· SWE-Bench Pro #1360 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edwin Pan（`语言=英文(判据=英文名 + 美国 Scale AI 机构，判据不足兜底)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF 首页〕；现况未核 |
+| 代表论文 | SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?（**#1360** 三作（共 22 位）；ICML 2026 pp.23917–23934〔OpenAlex〕，arXiv:2509.16941v2） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**长程 coding agent 基准 / 人工题面增强** → serves **harness / designflow / data / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2509.16941v1` 404 已核）⇒ 只建档。 |
+
+### 3014. Elliot Glazer（待跟踪（只建档）· FrontierMath #1361 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elliot Glazer（`语言=英文(判据=英文姓名族属 + 美国 Epoch AI 机构)；未发信`） |
+| 机构 | 论文时 Epoch AI〔PDF 首页〕；现况未核 |
+| 代表论文 | FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI（**#1361** 一作（共 24 位）；arXiv:2411.04872v7） |
+| 邮箱 | PDF 首页未见明文邮箱（论文联系邮箱 `math_evals@epochai.org`，仅记录；不猜个人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**原创未发表难题 + 自动验证 + 抗污染基准** → serves **harness / zhulong / data / pretrain / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2411.04872v1` 404 已核）⇒ 只建档。 |
+
+### 3015. Ege Erdil（待跟踪（只建档）· FrontierMath #1361 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ege Erdil（`语言=英文(判据=土耳其姓名族属 + 美国 Epoch AI 机构，英文兜底)；未发信`） |
+| 机构 | 论文时 Epoch AI〔PDF 首页〕；现况未核 |
+| 代表论文 | FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI（**#1361** 二作（共 24 位）；arXiv:2411.04872v7） |
+| 邮箱 | PDF 首页未见明文邮箱（论文联系邮箱 `math_evals@epochai.org`，仅记录；不猜个人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**原创难题基准 / 自动验证 / 抗污染** → serves **harness / zhulong / data / pretrain / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2411.04872v1` 404 已核）⇒ 只建档。 |
+
+### 3016. Tamay Besiroglu（待跟踪（只建档）· FrontierMath #1361 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tamay Besiroglu（`语言=英文(判据=土耳其姓名族属 + 美国 Epoch AI 机构，英文兜底)；未发信`） |
+| 机构 | 论文时 Epoch AI〔PDF 首页〕；现况未核 |
+| 代表论文 | FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI（**#1361** 三作（共 24 位）；arXiv:2411.04872v7） |
+| 邮箱 | PDF 首页未见明文邮箱（论文联系邮箱 `math_evals@epochai.org`，仅记录；不猜个人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**原创难题基准 / 自动验证 / 抗污染** → serves **harness / zhulong / data / pretrain / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2411.04872v1` 404 已核）⇒ 只建档。 |
+
+### 3017. Evan Chen（待跟踪（只建档）· FrontierMath #1361 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Evan Chen（`语言=英文(判据=英文名 + 美国机构，判据冲突兜底)；未发信`） |
+| 机构 | 论文时 FrontierMath 合作数学家〔PDF 首页〕；现况未核 |
+| 代表论文 | FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI（**#1361**；arXiv:2411.04872v7） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**原创数学难题 / 自动验证** → serves **harness / zhulong / data / pretrain / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2411.04872v1` 404 已核）⇒ 只建档。 |
+
+### 3018. Alex Gunning（待跟踪（只建档）· FrontierMath #1361 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Gunning（`语言=英文(判据=英文姓名族属 + 美国机构)；未发信`） |
+| 机构 | 论文时 FrontierMath 合作数学家〔PDF 首页〕；现况未核 |
+| 代表论文 | FrontierMath: A Benchmark for Evaluating Advanced Mathematical Reasoning in AI（**#1361**；arXiv:2411.04872v7） |
+| 邮箱 | PDF 首页未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**原创数学难题 / 自动验证** → serves **harness / zhulong / data / pretrain / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2411.04872v1` 404 已核）⇒ 只建档。 |
