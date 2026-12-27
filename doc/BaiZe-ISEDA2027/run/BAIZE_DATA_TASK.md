@@ -158,46 +158,7 @@
 ---
 
 
-> 🔴🔴 **用户令 · 2026-11-22 11:0x — 走「方案 F = 自定义改造（权重热更新 + 跨 blend 游标映射）」实现零重叠 + 换比例（最高优先）**
-
-> **用户裁定（不必再论证可行性）**：① F 作为 stock 开箱热切换 = **不可行**（接受 v4 核查 1/2 与代码引用）；② F 作为「resume + 新 blend」= 可行但**等价 D+E**，不作主路线；③ F 作为「**零重叠 + 换比例**」= 需非 stock 改造，**技术上可行，本时间线现在选这条**；**2–3 人日可接受，时间还够**。350k 切换点 ≈ **2026-11-28**（当前 iter≈282k、step≈7.3 s）⇒ **patch + 零重叠验证须在 11-27 前完成**。🚫 不许再以「开发量大 / 本时间线不推荐」为由不做。
-
-#### 一、技术方案（接口级，不许停在概念）
-1. `BlendedDataset`（`blended_dataset.py:41/68/82/86/97`）新增 `update_weights(new_weights)` 或独立 `BlendSwitcher`：重建 `dataset_index` / `dataset_sample_index`，但**复用共享源 `shuffle_index`**（`gpt_dataset.py:381` 的静态排列）。
-2. **跨 blend 游标映射（本令核心）**：维护 **per-source `consumed_per_source[s]`**；切换时对共享源令 `new_cursor[s] = consumed_per_source[s]`（在新 blend 的该源排列中继续前移），新源从 0 起。🚫 禁止用全局 `consumed_samples` 直接套 `epoch = consumed // active_total_samples`（`samplers.py:263-264`，即 v4 认定的 epoch 错位根因）。
-3. `MegatronPretrainingRandomSampler`（`samplers.py:222-264`）改为 per-source 进度驱动；`consumed_train_samples`（`loaders.py:191`）语义扩展或新增 `consumed_per_source`，**必须写入 checkpoint** 保证 resume 正确。
-4. 新 blend **允许**生成新 .npy 缓存（`blended_dataset.py:82` 的 hash 机制不动）；关键是**排列复用 + 游标映射**，不是索引文件复用。
-5. 开关 `--blend-hot-switch`（或等价 config 字段）**默认关闭**；关闭时与 stock **逐字节等价**（同 seed 同数据顺序）。
-
-#### 二、零重叠定义与验收（可复现，不许口头保证）
-- **定义**：S2 阶段消费的 document 集合 ∩ S1 阶段消费的 document 集合 = **空集**（判据针对共享源，新源天然为 0）。
-- **验收**：交付离线验证器，读 S1 消费记录 + S2 生成的 index 序列，按 document id 求交，输出 `overlap_docs / total_docs`，**必须 = 0**（不接受「接近 0」）。
-- 若确实做不到严格 0（shuffle 边界 / 末段不足一个 epoch）⇒ **如实报实际值 + 原因**；🚫 不许改判据、截样本或事后换定义来凑 0。
-
-#### 三、换比例生效 + 不回归
-- S2 前 **≥5000 个 batch** 的每源样本占比 vs 目标 blend TSV 偏差 ≤ **1 个绝对百分点**（或给统计置信区间并说明）。
-- step time 相对 stock 偏差 ≤ **2%**；显存增量 ≤ **5%**；切换点前后各 100 step 的 loss 无异常突跳。
-- LR / optimizer / `num_steps` 连续（stable 段 LR 恒 1e-3，无需 re-warmup，沿用 v4 §1 方式①）。
-
-#### 四、安全边界（硬约束，违者按事故处理）
-1. 🚫 **不得改动 `.29` 上正在跑的 700k 训练、其代码目录 / configs / `.bak`**（当前 8×GPU 满载）。开发在**独立副本**（如 `code/Megatron-LM-blendswitch/`），**pin 住当前训练所用 commit 并记录 hash**。
-2. 🚫 **不得抢 GPU**：优先 CPU/gloo + 小规模验证；确需 GPU 时用空闲卡、smoke ≤2k step、🚫 不 kill 任何他人进程。
-3. 以 **patch + 独立分支**交付，🚫 不 merge 进训练主线，等用户验收。
-4. 每次改动附「**flag off = stock 行为**」回归证据。
-
-#### 五、估算与止损（回应「2–3 人日缺依据」）
-- 必须给 **WBS 表**（任务 / 预计小时 / 依赖 / 风险 buffer，合计 2–3 人日），实现后回填**实际耗时**。
-- **11-27 前未完成 patch + 零重叠验证** ⇒ 立即上报并止损回退 **D+E**；🚫 不许沉默延期、不许先跑训练后补验证。
-
-#### 六、交付物（缺一不可）
-1. `run/reports/report_s1s2_blend_hotswitch_v5_zh.html`（**新建**，中文单文件 HTML、内联 CSS、**0 外链 0 script**、**≤20 KB**）：接口设计 / 游标映射规则 / 零重叠证明方法 / WBS / 风险 / Go-No-Go。v4 保留不删。
-2. **patch + 验证脚本 + 结果 JSON**：路径 / 命令 / 输出三件套齐全（`overlap_docs`、比例偏差、step time、flag-off 等价性证据）。
-3. **v4 报告结论段修正**（用户指出的三点缺陷）：主结论改**三层表述**（stock 不可行 / resume+新 blend = D+E / 自定义改造可行**且已选**）；**~12% 加权过程做成透明表**（逐源「权重 × 重叠假设 → 加权贡献」，给 token 口径与算式）；「2–3 人日」改为 WBS 支撑。
-4. `MEMORY_DATA.md` 首行：「**走 F 自定义改造（权重热更新 + 跨 blend 游标映射）+ patch/验证状态 + 零重叠实测值 + 350k 倒计时**」。
-
-#### 七、收尾
-`git add -- <本线明确路径>` → commit `data blend-hotswitch:` → push。
-🔴 **本节保留至执行完毕**；因体积压缩时只能降级为「1 行指针 + 原文归档 ARCHIVE」，且**必须保留四个锚点：F 自定义改造 / per-source 游标映射 / 零重叠 = 0 实测 / 11-27 截止**。
+> 📦 **§用户令 · 2026-11-22 11:0x（F 方案 = 自定义改造·权重热更新 + 跨 blend 游标映射）· ✅ 已交付闭环** → 原文见 git history（commit `b23a829b46`+`30ea2164f3` 及本文件历史）；生产结论见 `ARCHIVE_OPERATOR_DATA.md` 2026-12-06 问答（零重叠=设计意图 verify_results 8/8+7/7 PASS / 生产实际 53.7%·cursor offsets 未部署）。锚点：**F 自定义改造 / per-source 游标映射 / 零重叠 = 0 实测 / 11-27 截止**。交付：`reports/report_s1s2_blend_hotswitch_v5_zh.html` + `data/blendswitch/` patch+verify_results.json + zero_overlap=0 + WBS 回填。
 
 ---
 
