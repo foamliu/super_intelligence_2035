@@ -1783,7 +1783,7 @@
 |:--|:--|
 | 姓名 | Graham Neubig（按英文写） |
 | 机构 | **Carnegie Mellon University · LTI**（副教授）· **OpenHands（All Hands AI）联合创始人 / 首席科学家**（X bio 自述 `Co-founder/chief scientist @OpenHandsDev`） |
-| 代表论文 | WebArena: A Realistic Web Environment for Building Autonomous Agents（arXiv `2307.13854`，B 轨 #90，**末位作者**） |
+| 代表论文 | WebArena: A Realistic Web Environment for Building Autonomous Agents（arXiv `2307.13854`，B 轨 #90，**末位作者**）· Agent Workflow Memory（**#1402** 末位作者；arXiv:2409.07429v1 / ICML 2025） |
 | 邮箱 | **gneubig@cs.cmu.edu**（来源：**LTI 现行页** `https://www.lti.cs.cmu.edu/people/faculty/neubig-graham.html` 实测 `HTTP 200` / 277,777 B；页内 `<span class="protect hidden">gneubig(through)cs.cmu.edu</span>` —— 该页用 `(through)` 代替 `@` 的反爬写法，按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.lti.cs.cmu.edu/people/faculty/neubig-graham.html>（实测 `HTTP 200`） |
 | X 账号 | **@gneubig**（核验：`x.com/gneubig` `HTTP 200` / 172,138 B，`og:title` = `Graham Neubig (@gneubig) on X`；bio = `Associate professor @LTIatCMU. Co-founder/chief scientist @OpenHandsDev. I mostly work on modeling language.` ⇒ 姓名/机构/项目三重一致） |
@@ -5834,7 +5834,7 @@
 |:--|:--|
 | 姓名 | Gao Huang（`语言=中文(判据=拼音姓名可还原「黄高」+ 清华大学机构)`） |
 | 机构 | **清华大学**（DenseNet 发表时为 Cornell；本人主页明文 `gaohuang AT tsinghua.edu.cn`） |
-| 代表论文 | **Densely Connected Convolutional Networks**（`1608.06993`，B 轨 #421，一作；CVPR 2017）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，四作；ICLR 2019） |
+| 代表论文 | **Densely Connected Convolutional Networks**（`1608.06993`，B 轨 #421，一作；CVPR 2017）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，四作；ICLR 2019）· **ExpeL: LLM Agents Are Experiential Learners**（`2308.10144`，B 轨 **#1401**，末位作者/通讯；AAAI 2024） |
 | 邮箱 | **`gaohuang@tsinghua.edu.cn`**（本人主页 `HTTP 200` / 84,746 B 明文 `gaohuang AT tsinghua.edu.cn`，2026-11-26 复核） |
 | 主页 | <https://gaohuang-net.github.io/>（`200` / 84,746 B；`gaohuang.github.io` 亦 301 到此处） |
 | X 账号 | **未找到 X**（主页无本人 X 外链；页内 `twitter.com/EU_RESEARCH` 为无关嵌入；`x.com/gaohuang` 404 ⇒ 不登记） |
@@ -24018,7 +24018,7 @@
 |:--|:--|
 | 姓名 | Daniel Fried（`语言=英文(判据=英文姓名族属 + 美国 CMU/FAIR 机构；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025）· Agent Workflow Memory（**#1402** 三作；arXiv:2409.07429v1 / ICML 2025） |
 | 邮箱 | PDF 2022/2023 旧邮箱 `dfried@cs.cmu.edu`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -42338,3 +42338,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**LLM-based agents 综述 / 框架与评测** → serves **harness / zhulong / designflow / data**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3176. Andrew Zhao（待跟踪（只建档）· ExpeL: LLM Agents Are Experiential Learners）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Zhao（`语言=中文(判据=华人/拼音姓名族属 Zhao + 清华大学机构；未发信)`） |
+| 机构 | 论文时 Department of Automation, BNRist, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | ExpeL: LLM Agents Are Experiential Learners（**#1401** 一作；arXiv:2308.10144v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `zqc21@mails.tsinghua.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：经验学习 agent / insights+轨迹双资产 / 四环境评测 → serves **harness / zhulong / designflow / data**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2308.10144v1`–`v3` 404 已核）⇒ 只建档。 |
+
+### 3177. Daniel Huang（待跟踪（只建档）· ExpeL: LLM Agents Are Experiential Learners）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Huang（`语言=中文(判据=华人/拼音姓名族属 Huang + 清华大学机构；未发信)`） |
+| 机构 | 论文时 Department of Automation, BNRist, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | ExpeL: LLM Agents Are Experiential Learners（**#1401** 二作；arXiv:2308.10144v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `huang-jy22@mails.tsinghua.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：经验学习 agent → serves **harness / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3178. Quentin Xu（待跟踪（只建档）· ExpeL: LLM Agents Are Experiential Learners）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quentin Xu（`语言=中文(判据=华人/拼音姓名族属 Xu + 清华大学机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, BNRist, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | ExpeL: LLM Agents Are Experiential Learners（**#1401** 三作；arXiv:2308.10144v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `xgd22@mails.tsinghua.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：经验学习 agent → serves **harness / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3179. Matthieu Lin（待跟踪（只建档）· ExpeL: LLM Agents Are Experiential Learners）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthieu Lin（`语言=中文(判据=华裔姓 Lin + 清华大学机构；『Matthieu』名不单独改判；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, BNRist, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | ExpeL: LLM Agents Are Experiential Learners（**#1401** 四作；arXiv:2308.10144v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `lyh21@mails.tsinghua.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：经验学习 agent → serves **harness / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3180. Yong-Jin Liu（待跟踪（只建档）· ExpeL: LLM Agents Are Experiential Learners）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yong-Jin Liu（`语言=中文(判据=拼音姓名族属 Liu + 清华大学机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, BNRist, Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | ExpeL: LLM Agents Are Experiential Learners（**#1401** 五作；arXiv:2308.10144v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `liuyongjin@tsinghua.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：经验学习 agent → serves **harness / zhulong / designflow**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3181. Zora Zhiruo Wang（待跟踪（只建档）· Agent Workflow Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zora Zhiruo Wang（`语言=中文(判据=拼音姓名族属 Wang/Zhiruo + 美国 CMU 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Agent Workflow Memory（**#1402** 一作；arXiv:2409.07429v1 / ICML 2025） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：workflow 归纳与选择性注入 / 跨任务迁移 → serves **harness / zhulong / designflow**；未发信：无明确个人邮箱 + 无 xianlun 中文版（`/abs/2409.07429v1` 404 已核）⇒ 只建档。 |
+
+### 3182. Jiayuan Mao（待跟踪（只建档）· Agent Workflow Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiayuan Mao（`语言=中文(判据=拼音姓名族属 Mao + 美国 MIT 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Agent Workflow Memory（**#1402** 二作；arXiv:2409.07429v1 / ICML 2025） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：workflow 归纳 / 跨任务迁移 → serves **harness / zhulong**；未发信：无明确个人邮箱 + 无 xianlun 中文版。 |
+
+### 3183. Wanjun Zhong（待跟踪（只建档）· MemoryBank: Enhancing Large Language Models with Long-Term Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wanjun Zhong（`语言=中文(判据=拼音姓名族属 Zhong + 中山大学机构；未发信)`） |
+| 机构 | 论文时 Sun Yat-Sen University〔PDF 首页〕；现况未核 |
+| 代表论文 | MemoryBank: Enhancing Large Language Models with Long-Term Memory（**#1403** 一作；arXiv:2305.10250v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `zhongwj25@mail2.sysu.edu.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长时记忆 / 遗忘曲线 / 检索更新 → serves **data / harness / zhulong / posttrain**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2305.10250v1`–`v3` 404 已核）⇒ 只建档。 |
+
+### 3184. Lianghong Guo（待跟踪（只建档）· MemoryBank: Enhancing Large Language Models with Long-Term Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lianghong Guo（`语言=中文(判据=拼音姓名族属 Guo + 中山大学机构；未发信)`） |
+| 机构 | 论文时 Sun Yat-Sen University〔PDF 首页〕；现况未核 |
+| 代表论文 | MemoryBank: Enhancing Large Language Models with Long-Term Memory（**#1403** 二作；arXiv:2305.10250v3 / AAAI 2024） |
+| 邮箱 | PDF 首页共同邮箱块（未逐一对应到个人；仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长时记忆 / 检索更新 → serves **data / harness**；未发信：无明确个人邮箱 + 无 xianlun 中文版。 |
+
+### 3185. Qiqi Gao（待跟踪（只建档）· MemoryBank: Enhancing Large Language Models with Long-Term Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiqi Gao（`语言=中文(判据=拼音姓名族属 Gao + 哈尔滨工业大学机构；未发信)`） |
+| 机构 | 论文时 Harbin Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | MemoryBank: Enhancing Large Language Models with Long-Term Memory（**#1403** 三作；arXiv:2305.10250v3 / AAAI 2024） |
+| 邮箱 | PDF 首页共同邮箱块含 `2231612405@qq.com` / `18b903026@stu.hit.edu.cn`（未逐一对应；仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长时记忆 / 记忆摘要 → serves **data / harness**；未发信：无明确个人邮箱 + 无 xianlun 中文版。 |
+
+### 3186. He Ye（待跟踪（只建档）· MemoryBank: Enhancing Large Language Models with Long-Term Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | He Ye（`语言=中文(判据=拼音姓名族属 Ye + KTH 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 KTH Royal Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | MemoryBank: Enhancing Large Language Models with Long-Term Memory（**#1403** 四作；arXiv:2305.10250v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `heye@kth.se`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长时记忆 / 检索更新 → serves **data / harness**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+
+### 3187. Yanlin Wang（待跟踪（只建档）· MemoryBank: Enhancing Large Language Models with Long-Term Memory）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanlin Wang（`语言=中文(判据=拼音姓名族属 Wang + 中山大学机构；未发信)`） |
+| 机构 | 论文时 Sun Yat-Sen University〔PDF 首页〕；现况未核 |
+| 代表论文 | MemoryBank: Enhancing Large Language Models with Long-Term Memory（**#1403** 末位作者；arXiv:2305.10250v3 / AAAI 2024） |
+| 邮箱 | PDF 首页明文 `wangylin36@mail.sysu.edu.com`（2023 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长时记忆 / 记忆更新 → serves **data / harness**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版。 |
