@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:0x] **wake3288 · 心跳**: relay 活(PID 1969246 RUN_ID 372); **600k L2 eval gsm8k RUNNING**(PID 3157105 346%CPU ~50min 慢但活); **GRPO-800upd L2**: gsm8k=**39%** math=**18%** humaneval=**23%** mbpp=**21%**(NEW) DONE(4/6) + bbh RUNNING(serial PID 2949374 ~6h) + mmlu pending; code-SFT(GPU5 PID 1441247) step 8030/9062(**88.6%**) 14.8s/step ETA~16:15(~4.2h); GPU4 magicoder_245k SFT(PID 3162685) step 140/7684(1.8%) 14.1s/step ETA~29.5h; GPU6 openmath2_50k SFT(PID 3162735) step 120/1559(7.7%) 16.1s/step ETA~18:30(~6.5h); vision.17 活(GPU7 PID 2875831 37GB); inbox RUN_ID 372(无新令); git 0behind; **下一步**: 等 600k L2 gsm8k + GRPO-800 bbh/mmlu 跑完→汇总; code-SFT ~4.2h完→L2 eval.
+> [12:1x] **wake3289 · 心跳**: relay 活(PID 1969246 RUN_ID 372); **600k L2 eval gsm8k RUNNING**(PID 3157105 352%CPU 57min 慢但活); **GRPO-800upd L2**: gsm8k=**39%** math=**18%** humaneval=**23%** mbpp=**21%** DONE(4/6) + bbh RUNNING(child PID 3185988 237%CPU 15min) + mmlu pending; code-SFT(GPU5 PID 1441247) step 8060/9062(**88.9%**) 14.8s/step ETA~16:15(~4.1h); GPU4 magicoder_245k SFT(PID 3162685) step 170/7684(2.2%) 14.1s/step ETA~29.4h; GPU6 openmath2_50k SFT(PID 3162735) step 150/1559(9.6%) 16.1s/step ETA~18:30(~6.3h); vision.17 活(GPU7 PID 2875831 28GB MLLM Stage2 600k); inbox RUN_ID 372(600k通知,无新令); git 0behind; **下一步**: 等 600k L2 gsm8k + GRPO-800 bbh/mmlu 跑完→汇总; code-SFT ~4.1h完→L2 eval.
+
+> 📦 **wake3288（2026-12-27 12:0x · 心跳 · 已归档）**：relay 活; 600k gsm8k eval RUNNING; GRPO-800 4/6 done bbh RUNNING; code-SFT 88.6%; magicoder 140/7684; openmath2 120/1559; 无新令。
 
 > 📦 **wake3287（2026-12-27 11:5x · 心跳 · 已归档）**：relay 活; 600k gsm8k eval RUNNING; GRPO-800 3/6 done mbpp RUNNING; code-SFT 88.2%; magicoder 100/7684; openmath2 90/1559; 无新令。
 
