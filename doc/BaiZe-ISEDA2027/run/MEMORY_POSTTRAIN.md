@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:0x] **wake3370 · 心跳**: relay 3 实例→去重保留 3866572(oldest ~2h ppid=1)，killed 3934303+3953396(含本 wake 误起 dup); **3 SFT 健康**: magicoder_245k GPU4 step5080/7684(66.1% 13.9s/step ETA~10h→~17:05 loss~0.21-0.49); combined_math_80k_600k GPU5 step2280/2524(90.3% 10.6s/step ETA~43min→~07:48 loss~0.19-0.26); math_heavy_300k_600k GPU6 step1290/10507(12.3% 12.1s/step ETA~31h→~14:00+1d loss~0.37-0.45); **openhermes_50k_600k 5/6**: gsm8k=25% math=19% humaneval=37% mbpp=0%(NEW) mmlu=30%(NEW) DONE, bbh RUNNING(PID3934346 ~25min boolean_expressions); 4 wait scripts alive(magicoder/openhermes/combined_math/math_heavy); run_l2_missing.sh DEAD(was PID3805938); **vision.17 活**(per wake3369, GPU7 idle); inbox 无新 posttrain 令(latest=RUN_ID374); git 0/0.
+> [07:1x] **wake3371 · 心跳**: relay 活(PID3866572 @07:01); **3 SFT 健康**: magicoder_245k GPU4 step5130/7684(66.8% 13.9s/step ETA~6.2h→~13:30 loss~0.32-0.44); combined_math_80k_600k GPU5 step2350/2524(93.2% 10.6s/step ETA~31min→~07:48 loss~0.16-0.19); math_heavy_300k_600k GPU6 step1360/10507(12.9% 12.0s/step ETA~30.6h→~14:00+1d loss~0.35-0.52); **openhermes_50k_600k 5/6 DONE**: gsm8k=25% math=19% humaneval=37% mbpp=0% mmlu=30%, bbh RUNNING(PID3934346 etime~43min CPU Mamba fallback 慢无进度行); 4 wait scripts alive; **vision.17 活**(GPU7 idle GPU6=math_heavy); inbox 无新 posttrain 令(latest=RUN_ID374→.29 harness); git 0/0.
 
 > 📦 **wake3355~3369（2026-12-28 03:4x~06:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→64.3%; combined_math 46.0%→83.6%; math_heavy 2.9%→10.9%; metamath 3/6→6/6(l2_avg=33.67%); openhermes 1/6→3/6(humaneval=37% NEW); vision.17 活; 无新令。
 
