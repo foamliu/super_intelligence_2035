@@ -84,7 +84,10 @@ git_sync_and_push() {
     # 2) 只提交本任务自己的文件（共享工作副本：git add -A 会卷入其他任务的在途文件）
     # 🧭 pretrain 与 data/harness/vision/posttrain 共享 run/ 目录，不能用 `git add -- "$REL"`（会卷入别线）。
     #    逐项判存在后再 add；glob 模式匹配 pretrain 动态创建的文件，不匹配时 [ -e ] 安全跳过。
-    for p in "$REL/MEMORY_PRETRAIN_2B.md" "$REL/BAIZE_PRETRAIN_2B_TASK.md" \
+    # 2026-12-27 fix：BAIZE_PRETRAIN_2B_TASK.md 是用户资产（只读）——先对齐 origin 最新版（只动这一个路径），
+    #   且不再进提交白名单（旧写法会用陈旧本地副本 add 回去 → 删掉用户令）。
+    git checkout origin/main -- "$REL/BAIZE_PRETRAIN_2B_TASK.md" >/dev/null 2>&1 || true
+    for p in "$REL/MEMORY_PRETRAIN_2B.md" \
              "$REL/EXPERIMENTS_PRETRAIN_2B.md" "$REL/EXPERIMENTS_PRETRAIN_2B_ROUND2.md" \
              "$REL/daily-memories" "$REL/GPU29_ALLOC.md"; do
         [ -e "$p" ] && git add -- "$p"

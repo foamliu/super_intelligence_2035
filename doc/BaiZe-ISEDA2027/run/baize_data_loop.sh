@@ -75,8 +75,10 @@ git_sync_and_push() {
     # 2) 只提交本任务自己的文件（共享工作副本：git add -A 会卷入其他任务的在途文件）
     # 🧭 data 线与 pretrain/harness/vision/posttrain 共享 run/ 目录，不能用 `git add -- "$REL"`（会卷入别线）。
     #    逐项判存在后再 add；glob 模式匹配 data 线动态创建的文件（S2_*.md / DECAY_*.md 等），不匹配时 [ -e ] 安全跳过。
+    # 2026-12-27 fix：BAIZE_*_TASK.md 是用户资产（只读）——先对齐 origin 最新版（只动这两个路径），
+    #   且不再进提交白名单（旧写法会用陈旧本地副本 add 回去 → 删掉用户令；事故：data-prep auto-commit da8a3ebc60 删过 V4 令）。
+    git checkout origin/main -- "$REL/BAIZE_DATA_TASK.md" "$REL/BAIZE_DATA_R3_TASK.md" >/dev/null 2>&1 || true
     for p in "$REL/MEMORY_DATA.md" "$REL/DATA_LEDGER.md" "$REL/CONTAMINATION_CHECK.md" \
-             "$REL/BAIZE_DATA_TASK.md" "$REL/BAIZE_DATA_R3_TASK.md" \
              "$REL/DATA_MIX_RECIPE.md" "$REL/DATA_RESEARCH.md" \
              "$REL/DISK_CLEANUP_INVENTORY.md" "$REL/GPU29_ALLOC.md" \
              "$REL/PLAN_V5_DATA_PREREQ.md" \
