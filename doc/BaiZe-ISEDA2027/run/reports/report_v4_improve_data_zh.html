@@ -1,143 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>V4 改进建议报告 · data 线（可执行 / 可定位 / 不编造）</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4 数据侧改进建议报告 · data 线</title>
 <style>
-  :root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d24;--mut:#6b7280;--line:#e5e7eb;--acc:#0b6bff;--warn:#d97706;--bad:#dc2626;--ok:#059669;}
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:14px;}
-  .wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px;}
-  h1{font-size:22px;margin:0 0 4px;}
-  h2{font-size:17px;margin:32px 0 12px;padding:8px 12px;background:var(--ink);color:#fff;border-radius:6px;}
-  h3{font-size:15px;margin:20px 0 8px;color:var(--ink);}
-  .pathbar{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:12px 0;}
-  .meta{font-size:12.5px;color:var(--mut);}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0;}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top;}
-  th{background:#eef2f7;font-weight:600;}
-  .quote{background:#fff7ed;border-left:3px solid var(--warn);padding:6px 10px;margin:6px 0;font-size:12.5px;color:#7c2d12;}
-  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap;}
-  .t-verify{background:#d1fae5;color:var(--ok);}
-  .t-partial{background:#fef3c7;color:var(--warn);}
-  .t-internal{background:#e0e7ff;color:#4338ca;}
-  .t-conflict{background:#fee2e2;color:var(--bad);}
-  .t-infer{background:#f3f4f6;color:#4b5563;}
-  .p0{background:#fee2e2;color:var(--bad);}
-  .p1{background:#fef3c7;color:var(--warn);}
-  .p2{background:#e0e7ff;color:#4338ca;}
-  .ref{font-size:12.5px;color:#0b6bff;}
-  .ref a{color:#0b6bff;text-decoration:none;word-break:break-all;}
-  .ref a:hover{text-decoration:underline;}
-  .note{font-size:12px;color:var(--mut);}
-  ul{margin:6px 0 6px 20px;padding:0;}
-  li{margin:4px 0;}
-  code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;}
-  .kv b{color:var(--ink);}
+:root{--ink:#1c2836;--muted:#5f7080;--line:#dfe6ed;--blue:#2858c8;--bluebg:#edf2ff;--teal:#087e83;--tealbg:#eaf7f6;--amber:#9a5a10;--amberbg:#fff5e7;--red:#b3261e;--redbg:#fdeeee;--green:#1e7d43;--greenbg:#eaf7ef}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:26px 20px 70px}
+.hero{padding:34px 38px;border-radius:18px;color:#fff;background:linear-gradient(125deg,#111d30,#1b3859 65%,#17606a)}
+.hero h1{font-size:26px;margin:6px 0 8px;letter-spacing:-.01em}
+.kicker{font-size:12px;letter-spacing:.16em;color:#b5d1e8;font-weight:700}
+.hero .meta{font-size:13px;color:#afc2d3;margin-top:10px}
+section{background:#fff;border:1px solid #e7edf1;border-radius:14px;padding:26px 30px;margin:16px 0;box-shadow:0 8px 24px #1d31450a}
+h2{font-size:20px;margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:9px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f6f8fa;color:#566678;font-size:12px;white-space:nowrap}
+td:first-child{font-weight:600}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.t-v{background:var(--greenbg);color:var(--green)}.t-p{background:var(--amberbg);color:var(--amber)}
+.t-n{background:var(--redbg);color:var(--red)}.t-i{background:var(--bluebg);color:var(--blue)}
+.t-t{background:#eee;color:#555}
+.call{padding:13px 16px;border-left:4px solid var(--blue);background:var(--bluebg);border-radius:0 10px 10px 0;margin:14px 0}
+.call.red{border-color:#cf5550;background:var(--redbg)}.call.amber{border-color:#cf8a2d;background:var(--amberbg)}
+.small{font-size:12.5px;color:var(--muted)}
+a{color:var(--blue);word-break:break-all}
+.ref{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ref:last-child{border:0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.footer{text-align:center;color:#738292;font-size:12px;padding:22px}
+.q{background:#fafbfd;border:1px solid var(--line);border-left:3px solid #9aaabd;padding:8px 12px;font-size:12.5px;color:#445;margin:6px 0;border-radius:0 8px 8px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<h1>V4 改进建议报告 · data 线（可执行 / 可定位 / 不编造）</h1>
-<div class="meta">报告路径：<code>doc/BaiZe-ISEDA2027/run/reports/report_v4_improve_data_zh.html</code> · 生成：2026-12-27 · 角色：data 线（训练数据 / 配比 / 合成数据 / 污染隔离） · 自包含 HTML（内联 CSS · 0 script / 0 CDN / 0 外链图片）</div>
+<header class="hero">
+  <div class="kicker">BAIZE · DATA 线 · 只读调研 · 2026-12-27</div>
+  <h1>《从基模差距到领域特化 Harness》V4 — 数据侧改进建议报告</h1>
+  <div class="meta">输入：<span class="mono">doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html</span>（43,928 B / 10 节）<br>
+  角色限定：只挑「数据生产 / 数据配比 / 数据质量 / 合成数据 / 评测数据·污染隔离」侧的问题，只提 data 线能落地的改动。</div>
+</header>
 
-<div class="pathbar">输入文档：<code>doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html</code>（纯文本 10,817 字 / 43,928 B · 10 节）。本报告聚焦 <b>V4 里与数据生产、配比、质量、合成数据、评测/污染隔离相关的论断</b>，每条给出证据等级，并只提 <b>data 线自己可落地</b>的改进。</div>
-
-<h2>0 · 文档摘要与 data 侧关注点</h2>
-<div class="card">
-<p><b>V4 一句话</b>：海外用超额算力在文本之外开辟第二战场、模型研发斜率因 RSI 变陡；我们不在同一条模型算力曲线上硬拼，能自主发力的是「领域特化 Harness」——同一国产基模下，领域 Harness 让任务通过率明显高于通用 Harness（图 2 三条线）。</p>
-<p><b>data 线读到的三条与己相关主线</b>：</p>
+<section>
+<h2>① 摘要</h2>
+<p>V4 是一份「路线判断」文档，其数据侧的实质论断集中在四处：<b>（a）公开文本已见顶</b>（§01 Common Crawl 月增量持平）；<b>（b）蒸馏通道收紧、探索型合成数据兴起</b>（§01–§02「判断比生成更稀缺」）；<b>（c）三层评测体系把 L1/L2/L3 当作统一坐标系</b>（§04，含 L2=449 题、L3=Full 3300/Lite 500 等具体题数）；<b>（d）「2B 训练便宜、每个软件各训一个」与「MiniCPM5-2B 初始约 40%」</b>（§06）。</p>
+<p>逐条对账后的总体结论：</p>
 <ul>
-<li>① §01/§02「文本见顶 / Common Crawl 月增量趋平」「探索型合成数据里最稀缺的是<b>人给出的判断</b>」——直接决定 <b>S3 配比（web 600B 缺口风险）</b>与 <b>合成/SFT/RL 数据的质量标准</b>。</li>
-<li>② §04/§06「三层评测（L2 449 / L3 Full 3300 / Lite 500）」「MiniCPM5-2B EDA-Eval≈40%」「2B 训练便宜、每个软件各训一个 Subagent」——决定 <b>评测口径统一</b>与 <b>每软件专用 SFT 数据来源</b>。</li>
-<li>③ §07/§08/§09「能无损结构化优先走结构化接口」「价值评价 = 价值函数工程化」——决定 <b>多模态数据形态</b>与 <b>奖励/价值数据</b>该怎么备。</li>
+<li><b>可外部核验的硬事实基本准确</b>：Anthropic 2.4 万账号/1600 万次交互与 90–99% 防护降幅、Analog Design Bench（arXiv:2609.33356）、DeepSWE（arXiv:2607.07946）、ApexBench 26.2→36.5 均属实（见 §2、§4）。</li>
+<li><b>但有 3 处口径风险需立刻钉死</b>：①「Common Crawl 月增量持平」实为<b>微降/波动</b>（2023 ~3.3B 页 → 2026 ~2.1–2.3B 页），措辞偏乐观；② L2「449 题」与本线既有的「EDA-Eval-PyAether 158」是<b>两套 benchmark</b>，V4 未写清；L3「Full 3300 题」与 ICML 冻结口径「Full 只写 several thousand、正文不出现具体数」<b>冲突</b>；③「MiniCPM5-2B 约 40%」是<b>无口径裸数</b>，与本线 AGENTS.md 的 3.04%/6.84%、posttrain 最新的 A0=39.37%/A1=2.15% 存在 18× 量级的口径差。</li>
+<li><b>最重要的数据侧硬缺口</b>：V4 新引入的 L1（Terminal-Bench / SWE-bench MM / DeepSWE）与 L2（EDA-Scripting-Bench 449）与 L3（EDA-Flow-Bench）<b>不在当前污染黑名单里</b>。现有黑名单只覆盖 EDA-Eval 536 + HumanEval/MBPP/GSM8K/MATH/SWE-bench 2294 = 5359 任务。S3 code 数据（web:code:math=4:4:2）将大量引入 GitHub 仓库，而 Terminal-Bench / SWE-bench MM 的任务正源自真实仓库/终端，存在<b>评测内容泄入训练集的现实风险</b>。</li>
 </ul>
-</div>
+<p class="small">口径声明：本报告由 data 线撰写；§2 表中「能否验证」的「可外验」= 已用 web 检索到一手/二手来源（见 §4）；「本线对账」= 与 <span class="mono">DATA_LEDGER.md</span> / <span class="mono">CONTAMINATION_CHECK.md</span> / <span class="mono">MEMORY_POSTTRAIN.md</span> / <span class="mono">AGENTS.md</span> 交叉。查不到的写 TODO(BLOCKED)，不编造。</p>
+</section>
 
-<h2>1 · V4 数据侧论断 × 证据对照表</h2>
+<section>
+<h2>② V4 数据侧论断 × 证据对照表</h2>
+<p class="small">每条：V4 原话（节选）｜证据等级（可外验 / 可本线对账 / 待核 / 论证非事实）｜有无更强或相反证据｜data 线资产能否对账。</p>
 <table>
-<thead><tr><th>#</th><th>V4 原句（可定位）</th><th>data 侧验证结果</th><th>证据等级</th><th>data 线已有资产对账</th></tr></thead>
+<thead><tr><th style="width:6%">#</th><th style="width:30%">V4 原话（节选·§）</th><th style="width:10%">证据等级</th><th style="width:27%">外部核验结论</th><th style="width:27%">data 线资产对账 / 建议</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>§01「纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）」</td><td><b>基本成立，且趋势略降</b>：CC 官方 blog 逐月披露——Dec2024 新增 1.05B 新 URL → Feb2025 1.0B → Apr2025 838M → Aug2025 675M → Nov2025 636M；总页数在 2.2~3.0B 间平台波动（Mar2026 降至 1.97B）。「持平」偏保守，实际是<b>新 URL 缓慢下滑</b>。</td><td><span class="tag t-verify">已核实</span></td><td><code>data/s3_inventory_unused.json</code> 已把「web」类未用源（ufw_en_l3 263.9B tok/989GB）单列；S3 web 600B 缺口可据此重估。</td></tr>
 
-<tr><td>2</td><td>§01/§02「探索型合成数据里最稀缺的不是生成，而是『人给出的判断』」「判断比生成更稀缺」</td><td><b>部分成立，需拆分</b>：Anthropic RSI 工作论文确把「weakest link」定位为「research taste（判断哪个方向值得投入）」；RLVR 文献也确认「可验证数据稀缺、LLM verifier 慢且不准」。但 V4 的「探索型合成数据最缺人判断」是<b>自身综合表述</b>，非单一出处；且 EDA 里「判断」很大程度可被 <code>check.py</code> / 仿真验证<b>自动化</b>（这是 EDA 相对通用研发的优势）。</td><td><span class="tag t-partial">部分成立</span></td><td>本线 posttrain 主线即「RLVR/可验证奖励」；有 <code>data/contamination/check 相关</code> + 158 用例可验证资产。</td></tr>
+<tr><td>D1</td><td>「纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）」（§01）</td><td><span class="tag t-p">可外验·需修正</span></td><td>官方 index：月爬压缩体积 2023≈119–135 TiB → 2024≈94–123 → 2025≈104–128 → 2026≈97–110 TiB；页数 2023≈3.1–3.35B → 2026≈1.97–2.30B。<b>是「微降/波动」，不是「持平」</b>；且 NYT/BBC/CNN 等 robots.txt 屏蔽 CCBot 增多，新闻增量减少。<div class="q">来源：data.commoncrawl.org/crawl-data/index.html（2026-12 查）</div></td><td>对 S3 web 补料（4:4:2 里 web 600B）的含义：<b>别指望 CC 新快照带来大量「新」内容</b>，web 增量要靠高质量子集筛选/去重，而非新增爬取。S1 已用 Ultra-FineWeb/en_v1_4/env14。</td></tr>
 
-<tr><td>3</td><td>§02 把「判断比生成更稀缺」映射成 EDA 四组问题（哪个调试方向 / 下次仿真验证什么 / 什么进上下文 / 什么沉淀为 Skill）</td><td><b>推断，未实测</b>：映射合理，但 V4 未给 EDA 内「判断」vs「生成」稀缺性的定量证据。</td><td><span class="tag t-infer">推断</span></td><td>暂无直接资产；可建议用「无效迭代比例」做代理指标（见建议 #2）。</td></tr>
+<tr><td>D2</td><td>「Anthropic 拦下约 2.4 万账号、1600 万次交互，10 月称防护使非法采集数据量下降约 90%–99%」（§01）</td><td><span class="tag t-v">可外验·属实</span></td><td>2.4 万账号/1600 万次 = 2026-02-23 Anthropic 首次公开（DeepSeek/Moonshot/MiniMax）；90–99% = 2026-10-12 官方「早期证据」。数字与 V4 一致，但为<b>单方口径、无公开基线</b>。<div class="q">anthropic.com/news/distillation-defenses</div></td><td>数据侧含义：蒸馏 frontier 输出的通道收紧，<b>不影响 self-play / 环境内 RL 合成数据</b>（posttrain/vision 正做）。合成数据应走「自研轨迹 + 环境反馈」，不靠蒸馏。</td></tr>
 
-<tr><td>4</td><td>§04「L2 · 449 题；L3 · Full 3300 题 / Lite 500 题」</td><td><b>Lite 500 与冻结口径一致</b>；<b>「Full 3300」与论文冻结口径冲突</b>：<code>doc/AGENTS.md</code> 冻结 <code>\LiteSet=500</code>、<code>\FullScale</code> 只许写「several thousand」<b>定性</b>、🚫正文不出现具体数字。V4 写成「3300」是<b>具体数</b>，违反该纪律。</td><td><span class="tag t-conflict">口径冲突</span></td><td>EDA-Flow-Bench 由 designflow 造（Lite 500 主评）；data 线是污染隔离方，仅提示不越界改。</td></tr>
+<tr><td>D3</td><td>「前沿模型 + 强 Harness 沉淀『探索型合成数据』（黎曼猜想 AI 证明等）」（§01）</td><td><span class="tag t-i">论证·概念</span></td><td>「探索型合成数据」无统一定义与规模数据；属路线判断，不构成可量化事实。</td><td>data 线对应物已存在：烛龙 trace→EDA-Flow-Bench、posttrain agentic 轨迹 SFT。但<b>带「人类判断标记 + 价值 + 失败轨迹」的探索型样本几乎没生产</b>（见建议 S6）。</td></tr>
 
-<tr><td>5</td><td>§04 注释「Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE Spearman ρ=0.90（p=9.9×10⁻⁶），与 Terminal-Bench ρ=0.85（p=4.2×10⁻⁴）；DeepSWE 同分（67–70）模型通过率可从 31% 到 78%」</td><td><b>核心数字核实无误</b>（ρ=0.90 n=14 / ρ=0.85）。两处小出入：① 通过率跨度论文写 <b>32%–78%</b>，V4 写 31%（差 1pp）；② 该文<b>关键结论</b>被 V4 忽略——「<b>general skill documents provide little benefit and sometimes reduce performance</b>」（通用技能文档几乎无益、有时降分），而「task-matched reference topology」才显著有用（+18.0pp）。这条对 V4 §06 的「Skill 沉淀」策略是<b>直接反证</b>。</td><td><span class="tag t-verify">已核实</span><span class="tag t-warn" style="background:#fef3c7;color:#d97706;">有反证</span></td><td>本线 D1/D2 有 agentic/Skill 类数据（AgentTrove、SFT-Agent 等）；可据此重审「通用 vs 任务匹配」筛选口径。</td></tr>
+<tr><td>D4</td><td>「探索型合成数据里最稀缺的不是生成，而是『人给出的判断』」（§02）</td><td><span class="tag t-i">论证·可转可执行</span></td><td>非事实断言，但与本线实测一致：posttrain「合成 SFT/RL 全负迁移，真实 math SFT 正杠杆」=「生成廉价、判断昂贵」的直接证据。</td><td>可转化为数据质量工程：给轨迹加「判断/价值/唤醒值」标签作为过滤信号（建议 S6）。<b>证据落盘</b>：<span class="mono">MEMORY_POSTTRAIN.md</span> L2 总表（sft_coldstart 20.7 &lt; base 23.5）。</td></tr>
 
-<tr><td>6</td><td>§06 注释「MiniCPM5-2B 在 EDA-Eval-PyAether（L2）上初始得分约 40%，CPU 8 线程解码约 30 token/s」</td><td><b>模型真实存在</b>（OpenBMB 已发布 MiniCPM5-1B/2B/15B-A2.5B，2B=128K 上下文）。但「≈40%」「30 t/s」是<b>内部实测数</b>，外部不可核。与本线 posttrain 已注册基线（36.15+zhulong 口径 6.84%±6.12%）<b>不是一回事</b>：40% 是纯基模口径，6.84% 是系统口径——写论文必须分开标注。</td><td><span class="tag t-internal">内部数</span></td><td>本线 <code>cpu_infer_test_ud_iq1s.json</code> 实测 DeepSeek-V4.1 1-bit CPU 生成 0.4~0.9 t/s；MiniCPM5-2B 30 t/s 待实测核。</td></tr>
+<tr><td>D5</td><td>「ZhuLong 158 任务 Pass@1 78.5%，纯 LLM 基线 23.6%」（§03）</td><td><span class="tag t-t">本团队论文·待外核</span></td><td>引 arXiv:2608.07925（本团队），未独立外验。</td><td>158 是<b>黑名单核心</b>（已覆盖，正控 158/158）。注意 V4「纯 LLM 基线 23.6%」是<b>某基座+某口径</b>，与 AGENTS.md §4.3 的 MiniCPM5-2B 基线（3.04%/6.84%）不可混比。</td></tr>
 
-<tr><td>7</td><td>§06 注释「DeepSeek-V4-Flash 在 ApexBench 上 26.2 → 36.5（加视觉模块）」</td><td><b>数字核实无误</b>（DeepSeek 官方 HF model card + API 更新日志）。但 V4 <b>漏了官方 dagger 注记</b>：26.2 那条是 V4-Flash-0731「<b>忽略输入中的多模态元素</b>」得到的，DeepSeek 自标「<b>非公平对比（not a fair comparison）</b>」。引用时应带 † 说明，否则有误导。</td><td><span class="tag t-verify">已核实</span><span class="tag t-warn" style="background:#fef3c7;color:#d97706;">漏注记</span></td><td>与本线 vision 线 WaveView「546 行真实题」口径同理：跨模态 vs 纯文本不可混比。</td></tr>
+<tr><td>D6</td><td>「L1 = SWE-bench Verified / Terminal-Bench / SWE-bench MM / DeepSWE；L2 = 449 题 PyAether/SKILL/TCL；L3 = Full 3300 / Lite 500」（§04）</td><td><span class="tag t-n">可对账·有冲突</span></td><td>L2「449」= EDA-Scripting-Bench（本团队已交付，最佳 76.5%）；<b>与本线 L4 口径「EDA-Eval-PyAether 158」是两套东西</b>，V4 未区分。L3「Full 3300」为<b>具体数</b>，与 ICML 冻结口径 \FullScale=「several thousand、正文不写具体数」冲突；且 12 月月报写「EDA-Flow-Bench（500 任务）·初步构建」。</td><td><b>需产出一张「评测集口径对照表」</b>（建议 S2）。158/449/500/3300/696 各归其位、钉唯一事实源，否则跨表混比即学术错误。</td></tr>
 
-<tr><td>8</td><td>§06「2B 训练便宜：每个软件各训一个 Subagent，过拟合也没关系，只需专精于这一个软件」</td><td><b>方向合理，数据侧有硬约束未点破</b>：①「每软件一个」意味着每软件一份 SFT 集，数据从哪来、与 <b>EDA-Eval-PyAether 158 / EDA-Flow-Bench 评测集是否同源</b>必须隔离；②「过拟合也没关系」与评测集泄漏是冲突关系——若训练数据与评测同源，过拟合 = 作弊分。这条是 data 线污染隔离的<b>红线接口</b>。</td><td><span class="tag t-infer">推断</span><span class="tag t-conflict">红线接口</span></td><td>本线有 EDA 脚本价值分析资产（stack-v3 EDA 脚本 V1~V3 trace）；可对接「每软件 SFT 数据」，但必须先过 <code>data/contamination/blacklist_*</code> 闸。</td></tr>
+<tr><td>D7</td><td>「Analog Design Bench：模拟通过率与 DeepSWE Spearman ρ=0.90、与 Terminal-Bench ρ=0.85；DeepSWE 同分（67–70）模型模拟通过率 31%→78%」（§04 注）</td><td><span class="tag t-v">可外验·属实</span></td><td>arXiv:2609.33356 v2（2026-12-17）：50 任务/27 配置/4050 次尝试；DeepSWE ρ=0.90 (p=9.9e-6, n=14)、Terminal-Bench ρ=0.85。论文自述限制：<b>「公开 verifier 可能造成 benchmark 污染」</b>——直接命中 data 线污染议题。<div class="q">arxiv.org/abs/2609.33356</div></td><td>支持「领域数据优先于通用 code 数据」的配比论点，但仅为相关（解释力有限，同 code 分通过率跨度 31–78%），不作硬证据。</td></tr>
 
-<tr><td>9</td><td>§07「能无损结构化的信号，优先通过结构化接口提供；序列化会丢失关键空间关系时再上图像」</td><td><b>合理工程原则</b>，与本线多模态数据准备一致（波形=多变量时序可结构化，版图=空间关系需图像）。</td><td><span class="tag t-verify">成立（原则）</span></td><td>本线 vision 供数侧（WaveView 子集 225 行）正符合「结构化 + 视觉」双通道思路。</td></tr>
+<tr><td>D8</td><td>「SWE-bench Verified 同题对照：deepseek-v4-pro 60.4→89.4、kimi-k2.6 74.2→85.4、glm-5.2 73.0→71.4（−1.6pp）」（§05）</td><td><span class="tag t-t">内部实测·可对账</span></td><td>本线 harness 有 6way/7way 报告可追（<span class="mono">reports/report_harness_*_zh.html</span>）。glm-5.2 为负，说明引擎增益非普适。</td><td>SWE-bench Verified 属 SWE-bench 子集，<b>黑名单已覆盖</b>（SWE-bench 2294）。不是 data 重点。</td></tr>
 
-<tr><td>10</td><td>§09 评价维度表（Pass@1 / token / 状态识别准确率 / Top-k 决策命中 / 跨任务迁移增益 / PPA）</td><td>与本线 AGENTS「证据三件套 + 反作弊 + 负结果照写」口径一致，无冲突。</td><td><span class="tag t-verify">一致</span></td><td>—</td></tr>
+<tr><td>D9</td><td>「2B 训练便宜：每个软件各训一个，过拟合也没关系；API 知识库按软件隔离」（§06）</td><td><span class="tag t-i">论证·可落地</span></td><td>路线判断。隐含前提=「有 per-software 轨迹数据可训」。</td><td><b>data 台账目前没有 per-software（Skipper/WaveView 等）SFT 子集</b>。需从烛龙 trace 按 software 维度切分登记（建议 S5）。</td></tr>
+
+<tr><td>D10</td><td>「MiniCPM5-2B 在 EDA-Eval-PyAether 初始得分约 40%，2B CPU 8 线程约 30 token/s」（§06 注）</td><td><span class="tag t-n">无口径裸数</span></td><td>「约 40%」<b>未标 harness/RAG/MCP/n-run</b>。本线数据：AGENTS.md §4.3 记 3.04%(.17)/6.84%(36.15)；posttrain 最新 A0=39.37%±4.33%(权威)/A1=2.15%，旧 6.84%/4.56% 已作废。40%≈A0（含 harness），但与 A1 差 <b>18×</b>。30 token/s 本线有 CPU 推理实测可对账（<span class="mono">cpu_infer_test_ud_iq1s.json</span>）。</td><td><b>提请 posttrain 更新 AGENTS.md §4.3</b> 并钉口径；data 线只做对账标注，数字归属 posttrain（建议 S3）。</td></tr>
+
+<tr><td>D11</td><td>「DeepSeek-V4-Flash 跳过 ApexBench 多模态元素；加视觉模块后 Pass@1 26.2→36.5」（§07 注）</td><td><span class="tag t-v">可外验·属实·注意口径</span></td><td>DeepSeek 官方 model card（HF）：26.2 是文本模型<b>忽略图像输入</b>的口径（带 †），36.5 是加视觉模块后，<b>非同口径直接对比</b>。V4 转述准确。<div class="q">huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp</div></td><td>领域 MLLM 需要波形/版图/原理图/SEM 图文对；data 已有 11-11 vision 图文对 sourcing（25 源 Top5），可推进落地（建议 S7）。</td></tr>
+
+<tr><td>D12</td><td>「能无损结构化的信号，优先通过结构化接口提供；序列化会丢失空间关系时再用图像」（§07）</td><td><span class="tag t-i">原则·正确</span></td><td>数据形态判断，与本线 D2 长文档格式化结论同向。</td><td>已对账：<span class="mono">D2_LONGDOC_FORMAT_SURVEY.md</span>。波形结构化 vs 图像的取舍 = 造题红线（AGENTS.md §7.4）。</td></tr>
+
+<tr><td>D13</td><td>「价值评估：给每条 API 记忆带唤醒值，召回按『相关性 × 唤醒』排序」（§06/§08）</td><td><span class="tag t-i">论证</span></td><td>借用 Ilya 价值函数/情绪二维（唤醒、效价），属假设，需在 L3 上验证。非 data 事实。</td><td>data 侧可落地=给轨迹/记忆加「唤醒值」标注 schema，作为未来检索/过滤信号（与 S6 合并）。</td></tr>
+
 </tbody>
 </table>
+<p class="small">说明：D1/D2/D7/D11 已用 web 检索核实并给出可点来源；D5/D8 为本团队/内部数字，未做外部核验；D3/D4/D9/D13 为论证型论断，不属「可验伪事实」，按其「可否转化为 data 线可执行动作」给出等级。</p>
+</section>
 
-<h2>2 · 改进建议表（data 线可落地）</h2>
+<section>
+<h2>③ 改进建议表（编号｜定位｜现状｜缺口(证据)｜改法｜优先级｜可立即做｜收益/风险）</h2>
 <table>
-<thead><tr><th>#</th><th>对应 V4 节/句</th><th>现状</th><th>问题 / 缺口（带证据）</th><th>建议改法（1 步可执行）</th><th>优先级</th><th>data 线能否立即做</th><th>预期收益 / 风险</th></tr></thead>
+<thead><tr><th style="width:4%">编号</th><th style="width:14%">对应 V4</th><th style="width:16%">现状</th><th style="width:20%">缺口（证据）</th><th style="width:22%">改法</th><th style="width:6%">优先级</th><th style="width:8%">data 可否立即做</th><th style="width:10%">收益/风险</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>§01「Common Crawl 月增量趋平」</td><td>S3 目标 web 600B（4:4:2）按「新 CC 爬取」假设预排。</td><td>CC 新 URL 实际下滑（1.05B→636M），若 S3 依赖新 CC 抓取，web 600B 有<b>供给不足风险</b>。</td><td>重排 S3 web 来源优先级：<b>已下载未用</b>（ufw_en_l3 263.9B、FineWeb-Edu 已在盘）+ <b>Nemotron-CC v2 / DCLM / RedPajama-V2 过滤子集</b>优先，🚫不把「新 CC 抓取」当主要来源；更新 <code>data/s3_inventory_unused.json</code> 的 web 缺口行。</td><td><span class="tag p1">P1</span></td><td>是（S3 分词暂停中，正好改计划）</td><td>收益：web 600B 供给更稳；风险：新来源 license/去重要重核。</td></tr>
 
-<tr><td>2</td><td>§02「判断比生成更稀缺」</td><td>合成/SFT 数据口径偏「生成量」。</td><td>EDA 的「判断」可被 check.py/仿真<b>自动化验证</b>，不必当成人手稀缺；但当前合成数据未显式标「可验证性」。</td><td>给 SFT/agentic/RL 数据源加一列 <b><code>verifiable</code></b> 标签（是否有 check.py/仿真可自动判分），RLVR 口径优先；在 <code>data/DATA_MAPPING.md</code> 台账补该字段。</td><td><span class="tag p1">P1</span></td><td>是</td><td>收益：合成数据质量可控；风险：无。</td></tr>
+<tr><td>S1</td><td>§04（L1/L2/L3）</td><td>污染黑名单仅覆盖 EDA-Eval 536 + HumanEval/MBPP/GSM8K/MATH/SWE-bench 2294 = <b>5359 任务</b>。</td><td>V4 新引入的 <b>Terminal-Bench、SWE-bench MM、DeepSWE、EDA-Scripting-Bench(449)、EDA-Flow-Bench</b> 均不在黑名单。S3 code 源引入 GitHub 仓库，Terminal-Bench/SWE-bench MM 源自真实仓库，EDA-Flow-Bench 源自烛龙 trace → 评测内容泄入训练集风险。</td><td>把 5 类评测内容接入 <span class="mono">build_blacklist_extended.py</span> 的 field_map，生成 v2 黑名单；对 S3 code 源、Decay SFT 源跑 <span class="mono">check_contamination.py</span>。</td><td><span class="tag t-v">P0</span></td><td>部分：需向 harness/zhulong 要 Terminal-Bench/DeepSWE 数据、向 designflow 要 EDA-Flow-Bench 题面；黑名单脚本改造可立即做。</td><td>收益=守住「下游结论不作废」红线；风险=DeepSWE 是 gated dataset、EDA-Flow-Bench 属 designflow 线，需跨线协调，🚫 不可单方面改题。</td></tr>
 
-<tr><td>3</td><td>§04 注释（Analog Design Bench「通用技能文档几乎无益」）</td><td>D1/D2 agentic/Skill 类数据按「通用知识」混入。</td><td>该文实证「<b>通用 skill 文档几乎无益、有时降分</b>」，与 V4 §06「Skill 沉淀」直接冲突。</td><td>对 D1/D2 里 agentic/Skill 数据做「<b>任务匹配度</b>」筛选（只保留与具体软件/任务绑定的轨迹，剔除纯通用知识段落）；参照该文「task-matched reference」思路，<b>在 SFT 数据里显式给出任务匹配的参考拓扑/API 上下文</b>。</td><td><span class="tag p0">P0</span></td><td>是（改筛选脚本即可）</td><td>收益：直接回应 V4 最硬的反证；风险：需重跑部分 D1/D2 筛选。</td></tr>
+<tr><td>S2</td><td>§04</td><td>「449 vs 158」「Full 3300 vs several thousand」「500 vs 3300+500」三处口径并存，无唯一事实源。</td><td>V4 写 L2=449、L3=Full 3300；AGENTS.md 冻结口径写 Full=several thousand、L4=158；12 月月报写 L3=500。</td><td>data 线产「评测集口径对照表」落 <span class="mono">DATA_LEDGER.md</span>：158/449/500/3300/696 各归其论文、层、题数，标注哪句只能定性。</td><td><span class="tag t-v">P0</span></td><td>✅ 是（读 AGENTS.md + designflow 台账即可）。</td><td>收益=根除跨表混比；风险=低（只读登记）。</td></tr>
 
-<tr><td>4</td><td>§04「L3 Full 3300」vs 冻结「several thousand」</td><td>V4 正文出现具体数「3300」。</td><td>违反 <code>doc/AGENTS.md</code> §10 冻结清单（Full 只定性）。</td><td>提给 V4 作者：把「Full 3300」改回 <code>several thousand</code>（或注明「当前快照、非冻结口径」）；data 线只提示，不改稿。</td><td><span class="tag p1">P1</span></td><td>否（跨线，仅提示）</td><td>收益：避免论文数字分叉；风险：无。</td></tr>
+<tr><td>S3</td><td>§06 注</td><td>「MiniCPM5-2B 约 40%」为无口径裸数；AGENTS.md §4.3（3.04%/6.84%）已过期。</td><td>posttrain 最新 A0=39.37%±4.33% / A1=2.15%，40%≈A0 但与 A1 差 18×。</td><td>data 线在报告标注口径差，提请 posttrain 更新 AGENTS.md §4.3 并钉「哪 harness/是否 MCP·RAG/n-run」。</td><td><span class="tag t-p">P1</span></td><td>✅ 是（读 MEMORY_POSTTRAIN 即可）；数字归属 posttrain。</td><td>收益=消除 18× 量级误读；风险=跨线，只提请不改。</td></tr>
 
-<tr><td>5</td><td>§06「MiniCPM5-2B ≈40%」vs posttrain 基线 6.84%</td><td>两数字并存、口径未标。</td><td>「40% 纯基模」与「6.84% 系统（MCP+RAG）」跨口径混比 = 学术错误。</td><td>写论文时强制标注：40% = 纯基模 / 6.84% = 系统口径（36.15+zhulong）；data 线在污染/评测报告里保留该口径说明，供 posttrain 引用。</td><td><span class="tag p1">P1</span></td><td>是（口径文档已具备）</td><td>收益：口径统一；风险：无。</td></tr>
+<tr><td>S4</td><td>§01</td><td>V4 写「Common Crawl 月增量持平」。</td><td>官方 index：页数 3.3B→2.1B、体积 135→~105 TiB，实为微降/波动。</td><td>data 线在报告/后续口径里改为「微降/波动」，并落到 S3 web 补料的预期（web 增量靠筛选不靠新爬）。</td><td><span class="tag t-p">P1</span></td><td>✅ 是（已核官方 index）。</td><td>收益=口径诚实；风险=低。</td></tr>
 
-<tr><td>6</td><td>§06 注「ApexBench 26.2→36.5」漏 dagger</td><td>引用未带公平性注记。</td><td>26.2 是「文本模型忽略多模态元素」的非公平基线。</td><td>引用补 †：「26.2†（V4-Flash 忽略多模态元素，官方自标非公平对比）」。</td><td><span class="tag p2">P2</span></td><td>否（跨线，仅提示）</td><td>收益：严谨；风险：无。</td></tr>
+<tr><td>S5</td><td>§06</td><td>data 台账无 per-software（Skipper/WaveView 等）SFT 子集。</td><td>V4「每个软件各训一个」隐含需 per-software 轨迹数据。</td><td>从烛龙 trace 按 software 维度切分登记，作为 per-software subagent SFT 候选源（先登记、不下载）。</td><td><span class="tag t-p">P1</span></td><td>部分：trace 台账在 designflow/zhulong，data 线可先建登记框架。</td><td>收益=为大小模型协作备料；风险=需跨线要数据。</td></tr>
 
-<tr><td>7</td><td>§06「每软件各训一个 Subagent」</td><td>无每软件 SFT 数据清单。</td><td>每软件专用 SFT 集必须与 <b>EDA-Eval-PyAether 158 / EDA-Flow-Bench 评测集隔离</b>，否则「过拟合也没关系」= 作弊。</td><td>在 <code>data/contamination/</code> 下新增「<b>每软件 Subagent SFT 源</b>」白名单扫描（用现有 blacklist 指纹 + 13-gram 黑名单），训练集侧扫描 + 独立报告，同现有 P0 隔离闸。</td><td><span class="tag p0">P0</span></td><td>是（复用现有 scan_contamination）</td><td>收益：守住评测隔离红线；风险：无。</td></tr>
+<tr><td>S6</td><td>§02/§08</td><td>合成数据「生成廉价、判断昂贵」，但无判断标签 schema。</td><td>posttrain 实测：合成 SFT/RL 全负迁移、真实 math SFT 正杠杆 → 印证「判断稀缺」。</td><td>data 线提「轨迹判断标签」schema（成功/失败/价值/唤醒值），供 SFT/RL 质量过滤与记忆检索。</td><td><span class="tag t-p">P1</span></td><td>✅ 是（写 schema 文档）；落地训练需与 posttrain 协作。</td><td>收益=把「判断」工程化；风险=落地依赖他线。</td></tr>
 
-<tr><td>8</td><td>§07「能无损结构化优先走结构化接口」</td><td>多模态数据偏纯图像。</td><td>波形/时序本可无损结构化，纯图像堆料浪费且难验证。</td><td>多模态训练集按「<b>结构化特征 + 视觉</b>」双通道产出（波形给时序特征 + 图，版图给图结构 + 图），落 <code>data/agent-data-protocol</code> 规格。</td><td><span class="tag p2">P2</span></td><td>是（规格已存在）</td><td>收益：对齐 V4 原则；风险：需重排部分多模态数据。</td></tr>
+<tr><td>S7</td><td>§07</td><td>领域 MLLM 图文对数据仅完成 sourcing（25 源 Top5），未落地。</td><td>V4 §07 波形/版图/原理图/SEM 感知需图文对。</td><td>推进 vision 图文对 Top5 落地（先小样，不挤 pretrain I/O）。</td><td><span class="tag t-t">P2</span></td><td>部分：受 GPU/I/O 约束，低优先级背景任务。</td><td>收益=为领域 MLLM 备料；风险=挤 I/O，需错峰。</td></tr>
+
 </tbody>
 </table>
+</section>
 
-<h2>3 · 参考文献（可点 · 均已于 2026-12-27 逐条 web 核实）</h2>
-<div class="card ref">
+<section>
+<h2>④ 参考文献（可点，均 2026-12-27 核实）</h2>
+<div class="ref"><b>Common Crawl 月度归档索引</b>（官方）：<a href="https://data.commoncrawl.org/crawl-data/index.html">data.commoncrawl.org/crawl-data/index.html</a> — D1 的「微降/波动」判定依据。</div>
+<div class="ref"><b>Anthropic</b>, <i>Strengthening our defenses against distillation attacks</i>（2026-10-12）：<a href="https://www.anthropic.com/news/distillation-defenses">anthropic.com/news/distillation-defenses</a> — D2。其 2026-02-23 首发《Detecting and preventing distillation attacks》载 2.4 万账号/1600 万次交互。</div>
+<div class="ref"><b>Long-Horizon Analog Design Bench</b>, arXiv:2609.33356 v2（2026-12-17，50 任务/27 配置/4050 次尝试）：<a href="https://arxiv.org/abs/2609.33356">arxiv.org/abs/2609.33356</a> — D7。</div>
+<div class="ref"><b>DeepSWE</b>, arXiv:2607.07946（Datacurve，113 题/91 仓库/5 语言）：<a href="https://arxiv.org/abs/2607.07946">arxiv.org/abs/2607.07946</a>；官网 <a href="https://deepswe.datacurve.ai/">deepswe.datacurve.ai</a> — D6/D7。</div>
+<div class="ref"><b>DeepSeek-V4-Flash-Vision-Exp</b> 官方 model card（MIT，2026-09）：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp">huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp</a> — D11（ApexBench 26.2†→36.5）。</div>
+<div class="ref"><b>ZhuLong</b>, arXiv:2608.07925；<b>Run, Read Back, Refine</b>, arXiv:2611.19056；<b>Self-Evolving Beyond Human-Crafted Experience</b>, arXiv:2611.26912 — 本团队论文，未独立外验（TODO: 待核）。</div>
+<div class="ref"><b>The Anthropic Institute</b>, <i>Recursive self-improvement and the pace of AI progress</i>, Working Paper 2026-04（2026-12-10）：<a href="https://www.anthropic.com/research/working-papers/2026-04">anthropic.com/research/working-papers/2026-04</a> — §02「判断比生成更稀缺」的出处，未逐条外验（TODO: 非 data 重点）。</div>
+</section>
+
+<section>
+<h2>⑤ 自查清单</h2>
 <ul>
-<li>Common Crawl 官方博客（逐月 crawl archive，新 URL 数）：<a href="https://commoncrawl.org/blog/july-2025-crawl-archive-now-available">July 2025</a> · <a href="https://www.commoncrawl.org/blog/august-2025-crawl-archive-now-available">Aug 2025</a> · <a href="https://www.commoncrawl.org/blog/november-2025-crawl-archive-now-available">Nov 2025</a> · <a href="https://www.commoncrawl.org/blog/april-2025-crawl-archive-now-available">Apr 2025</a> · <a href="https://www.commoncrawl.org/blog/december-2024-crawl-archive-now-available">Dec 2024</a></li>
-<li>DeepSeek 官方（ApexBench 26.2→36.5 及 dagger 注记）：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp">HF model card</a> · <a href="https://api-docs.deepseek.com/zh-cn/updates">DeepSeek API 更新日志</a> · 第三方复核 <a href="https://chinaaibench.com/news/2026-09-02">China AI Brief 2026-09-02</a></li>
-<li>Analog Design Bench（Spearman ρ=0.90 / 通用技能文档无益）：<a href="https://arxiv.org/abs/2609.33356">arXiv:2609.33356</a>（v2 2026-12-17）· 摘要复核 <a href="https://arxivlens.com/PaperView/Details/long-horizon-analog-design-bench-benchmarking-agents-on-hours-long-analog-and-mixed-signal-circuit-design-tasks-1294-d8f4ed29">ArxivLens</a></li>
-<li>Anthropic RSI / AECI（133→186，weakest link=research taste）：<a href="https://www.anthropic.com/research/working-papers/2026-04">Working Paper 2026-04（2026-12-10）</a> · 同源摘要 <a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities">Acceleration in AI capabilities</a></li>
-<li>OpenBMB MiniCPM 系列（MiniCPM5-2B 真实存在）：<a href="https://openbmb.cn/docs/en/guides/product">全系列产品图鉴</a> · <a href="http://openbmb.cn/docs/models/vram-and-performance">显存与性能（MiniCPM5-2B BF16 5.03GB）</a></li>
-<li>RLVR / 可验证数据稀缺（支撑「判断/验证是瓶颈」）：Cornell 多跳推理合成数据论文 <a href="https://www.cs.cornell.edu/gomes/pdf/2026_kabra_arxiv_multihop.pdf">Kabra et al. 2026</a>（「RLVR faces a fundamental data bottleneck: high-quality verifiable data is scarce」）</li>
+<li>✅ 质疑必抄 V4 原句：§2 每条均先列 V4 原文节选再下结论。</li>
+<li>✅ 不编造：D1/D2/D7/D11 用 web 检索到一手来源并给可点链接；D5/D8 标注「内部/待核」；D3/D4/D9/D13 标注「论证非事实」；无来源的数字一律标 TODO(BLOCKED)。</li>
+<li>✅ 证据三件套：每条建议给了「现状/缺口(证据落盘文件)/改法」；本线资产引用到 <span class="mono">CONTAMINATION_CHECK.md</span>（5359 任务黑名单）、<span class="mono">MEMORY_POSTTRAIN.md</span>（A0/A1）、<span class="mono">DATA_LEDGER.md</span>、AGENTS.md。</li>
+<li>✅ 只提 data 线能落地的改动；涉及 posttrain/designflow/harness 的数字只「对账/提请」，不越界改。</li>
+<li>✅ 报告格式：中文单文件 HTML、内联 CSS、0 script / 0 CDN / 0 外链图片（仅参考文献为可点 <span class="mono">&lt;a&gt;</span>，任务要求）。</li>
+<li>✅ 优先级已标（P0/P1/P2）；每条标「data 可否立即做」。</li>
+<li>⚠️ 局限声明：本报告为只读调研，未跑任何重型 I/O / 未改任何判分与训练数据；S1 黑名单扩展的<b>落地执行</b>需先向对应线要到评测集数据后另行排期。</li>
 </ul>
-</div>
+</section>
 
-<h2>4 · 自查清单</h2>
-<div class="card">
-<table>
-<thead><tr><th>论断</th><th>状态</th><th>说明</th></tr></thead>
-<tbody>
-<tr><td>Common Crawl 月增量趋平</td><td><span class="tag t-verify">已核实</span></td><td>官方博客逐月数据，新 URL 1.05B→636M 略降。</td></tr>
-<tr><td>ApexBench 26.2→36.5</td><td><span class="tag t-verify">已核实</span></td><td>官方数字，但 26.2 带 †（非公平对比）。</td></tr>
-<tr><td>Analog Design Bench ρ=0.90</td><td><span class="tag t-verify">已核实</span></td><td>ρ=0.90(n=14)/0.85；另有「通用技能文档无益」反证。</td></tr>
-<tr><td>Anthropic AECI 133→186 / 32.3 点/年</td><td><span class="tag t-verify">已核实</span></td><td>Working Paper 2026-04，69% 概率 2028 底 &gt;300。</td></tr>
-<tr><td>MiniCPM5-2B 存在</td><td><span class="tag t-verify">已核实</span></td><td>OpenBMB 官方已发布。</td></tr>
-<tr><td>MiniCPM5-2B「EDA-Eval ≈40%」</td><td><span class="tag t-internal">内部数</span></td><td>外部不可核，需与 posttrain 6.84% 口径区分。</td></tr>
-<tr><td>MiniCPM5-2B「CPU 8 线程 30 t/s」</td><td><span class="tag t-internal">内部数</span></td><td>待本线实测核（本线 1-bit CPU 实测 0.4~0.9 t/s）。</td></tr>
-<tr><td>「探索型合成数据最缺人判断」</td><td><span class="tag t-partial">部分成立</span></td><td>有 Anthropic「weakest link」与 RLVR 数据稀缺佐证，但「探索型合成」部分是 V4 自身表述；EDA 判断可被 check.py 部分自动化。</td></tr>
-<tr><td>「黎曼猜想 AI 证明（2026-11 Alpöge + Claude）」</td><td><span class="tag t-partial">部分核实</span></td><td>Anthropic RSI 论文正文提及（Alpöge 2026; Tao 2026），未逐字核 Alpöge 原始出处；data 侧非核心，仅记。</td></tr>
-<tr><td>「L3 Full 3300」</td><td><span class="tag t-conflict">口径冲突</span></td><td>与冻结「several thousand 定性」冲突。</td></tr>
-</tbody>
-</table>
-<p class="note">未编造任何数字：所有外部数字均可点回上述参考；内部数明确标「内部数」并给出可核路径；「31% vs 32%」等出入均已显式列出。BLOCKED 项 = MiniCPM5-2B 的 40% / 30t/s 内部数（外部无出处，等内部回填）。</p>
-</div>
-
-<p class="note">—— data 线 · 2026-12-27 · 本报告为只读调研，不跑重型 I/O，不启动下载，不改训练数据。</p>
+<div class="footer">data 线 · report_v4_improve_data_zh.html · 只读调研 · 2026-12-27</div>
 </div>
 </body>
 </html>
