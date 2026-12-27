@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 18:0x · r599 · 18:00 时窗）**：作者 **3100** 人（编号最大 **3100**，本轮 **+9**）：`#1389 Video Diffusion Models` → 新 0（既有 **Jonathan Ho #2404 / Tim Salimans #604 / Alexey Gritsenko #343 / William Chan #2062 / Mohammad Norouzi #425 / David J. Fleet #2661** 增补 #1389 代表作）；`#1390 OFA` → 新 **Peng Wang #3092 / An Yang #3093 / Rui Men #3094 / Zhikang Li #3095 / Jianxin Ma #3096 / Jingren Zhou #3097**（6；论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；只建档；既有 **Junyang Lin #135 / Shuai Bai #152 / Chang Zhou #2967 / Hongxia Yang #2971** 增补 #1390 代表作）；`#1391 Large Language Models Can Self-Improve` → 新 **Jiaxin Huang #3098 / Shixiang Shane Gu #3099 / Yuexin Wu #3100**（3；论文时 University of Illinois Urbana-Champaign / Google〔PDF 首页〕；只建档；既有 **Le Hou #514 / Xuezhi Wang #16 / Hongkun Yu #2449 / Jiawei Han #1653** 增补 #1391 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 17:0x · r598 · 17:00 时窗）**：作者 **3091** 人（编号最大 **3091**，本轮 **+10**）：`#1386 Code as Policies` → 新 **Jacky Liang #3082 / Wenlong Huang #3083 / Fei Xia #3084 / Peng Xu #3085 / Karol Hausman #3086 / Andy Zeng #3087**（6；论文时 Robotics at Google〔PDF 首页〕；只建档；既有 **Brian Ichter #528 / Pete Florence #47** 增补 #1386 代表作）；`#1387 BEiT-3` → 新 **Hangbo Bao #3088**（1；论文时 Microsoft Corporation〔PDF 首页〕；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Johan Bjorck #2690 / Zhiliang Peng #2801 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Owais Khan Mohammed #2685 / Saksham Singhal #2682 / Subhojit Som #2691 / Furu Wei #139** 增补 #1387 代表作）；`#1388 HippoRAG` → 新 **Bernal Jiménez Gutiérrez #3089 / Yiheng Shu #3090 / Yu Gu #3091**（3；论文时 The Ohio State University / Stanford University〔PDF 首页〕；只建档；既有 **Michihiro Yasunaga #1773 / Yu Su #172** 增补 #1388 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 16:0x · r597 · 16:00 时窗）**：作者 **3081** 人（编号最大 **3081**，本轮 **+1**）：`#1383 A Neural Conversational Model（NCM）` → 新 0（既有 **Oriol Vinyals #36・#171・#468 / Quoc V. Le #247・#446** 增补 #1383 代表作）；`#1384 Massive Exploration of Neural Machine Translation Architectures` → 新 **Denny Britz #3081**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Anna Goldie #555 / Minh-Thang Luong #631 / Quoc V. Le #247・#446** 增补 #1384 代表作）；`#1385 Cascaded Diffusion Models for High Fidelity Image Generation（CDM）` → 新 0（既有 **Jonathan Ho #2404 / Chitwan Saharia #366 / William Chan #2062 / David J. Fleet #2661 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1385 代表作）；X 已核验 **252**（不变）；语言判据按姓名族属+机构（Denny Britz 英文；Oriol Vinyals 加泰罗尼亚/西班牙；Quoc V. Le 越南；其余见各条）；新作者 X 未找到（不猜）。
 > **当前计数（2026-12-27 15:0x · r596 · 15:00 时窗）**：作者 **3080** 人（编号最大 **3080**，本轮 **+4**）：`#1380 An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3）` → 新 **Saining Xie #3077**（1；既有 X 表 #48 / 已发信 #34，补录编号主档；论文时 Facebook AI Research；只建档；既有 **Xinlei Chen #563 / Kaiming He #24** 增补 #1380 代表作）；`#1381 Convolutional Neural Networks for Sentence Classification（TextCNN）` → 新 0（既有 **Yoon Kim #1935** 增补 #1381 代表作）；`#1382 Making the V in VQA Matter（VQA v2）` → 新 **Yash Goyal #3078 / Tejas Khot #3079 / Douglas Summers-Stay #3080**（3；论文时 Virginia Tech / U.S. Army Research Laboratory〔PDF 首页〕；只建档；既有 **Dhruv Batra #621 / Devi Parikh #620** 增补 #1382 代表作）；X 已核验 **252**（不变；Saining Xie @sainingxie 为存量、不重复计）；语言判据按姓名族属+机构（Saining Xie 中文；Yoon Kim 한국어；Yash/Tejas/Douglas 英文）；新作者均 X 未找到（不猜）。
@@ -727,7 +728,7 @@
 |:--|:--|
 | 姓名 | Xuezhi Wang |
 | 机构 | **未核实**（CoT 发表时在 Google；本轮无可访问的本人主页） |
-| 代表论文 | Chain-of-Thought（`2201.11903`，二作） |
+| 代表论文 | Chain-of-Thought（`2201.11903`，二作） · **Large Language Models Can Self-Improve（#1391 五作；EMNLP 2023，arXiv:2210.11610v2）** |
 | 邮箱 | **未找到** |
 | 主页 | **未找到**（`xuezhiwang.com` 实测 `HTTP 200` 但页面标题为「w66.com 中国区」赌博站 ⇒ **非本人站点**，不予采用） |
 | X 账号 | **未找到 X** |
@@ -2590,7 +2591,7 @@
 |:--|:--|
 | 姓名 | Junyang Lin（林俊旸；中文拼音姓名族属 ⇒ 若发信应用**中文**） |
 | 机构 | 原 **Alibaba Group / Qwen Team**（Qwen 技术报告作者之一，通义千问方向）· 现 X bio 自述 `building p7k @pragmatik_labs` |
-| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** |
+| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** · **OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（#1390 四作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2）** |
 | 邮箱 | **未找到**（`junyanglin.github.io` `404`；`jasonlin.tech` 返回 GitHub Pages `Site not found` ⇒ **不猜地址，本轮不发信**） |
 | 主页 | 未找到（以 Qwen 技术报告与 X 为准） |
 | X 账号 | **@JustinLin610**（`x.com/JustinLin610` `200` / 157,251 B，`og:title` = `Junyang Lin (@JustinLin610) on X`，`og:description` = `building p7k @pragmatik_labs …`） |
@@ -2815,7 +2816,7 @@
 |:--|:--|
 | 姓名 | Shuai Bai 白帅（拼音姓名可还原中文名 + 中文个人主页 ⇒ 中文） |
 | 机构 | **阿里巴巴 Qwen Team**（Qwen-VL & Visual Intelligence lead） |
-| 代表论文 | Qwen2.5-VL Technical Report（arXiv `2502.13923`，**一作**，B 轨 #160）· Qwen-VL（arXiv `2308.12966`） |
+| 代表论文 | Qwen2.5-VL Technical Report（arXiv `2502.13923`，**一作**，B 轨 #160）· Qwen-VL（arXiv `2308.12966`） · **OFA（#1390 五作；ICML 2022，arXiv:2202.03052v2）** |
 | 邮箱 | **`baishuaihome@gmail.com`**（本人主页 `shuaibai623.github.io` 的 `mailto:` 明文 ×2，`HTTP 200` / 809,913 B） |
 | 主页 | <https://shuaibai623.github.io/>（`<title>` 自述 `Lead, Qwen-VL & Visual Intelligence`） |
 | X 账号 | **`@shuai_bai_`**（`x.com/shuai_bai_` `200` / 182,212 B；`og:title` = `Shuai Bai (@shuai_bai_) on X` ⇒ 身份可核；`og:description` 本轮未取到，**未做**双源描述核对） |
@@ -5255,7 +5256,7 @@
 |:--|:--|
 | 姓名 | Alexey Gritsenko（`语言=英文(判据=斯拉夫姓名族属，不在中/日/韩；机构美国/英国 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（论文署名时；本轮**未独立核验当前人员页**） |
-| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，二作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 六作；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，二作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 六作；2022 预印本，arXiv:2210.02303v1） · **Video Diffusion Models（#1389 三作；NeurIPS 2022，arXiv:2204.03458v2）** |
 | 邮箱 | `agritsenko@google.com`（同上 ar5iv 首页明文 **2** 处；**单源旧地址 ⇒ 发信前须再核**） |
 | 主页 | **未找到**（本轮未检索到可核验个人主页） |
 | X 账号 | **未找到**（无可访问主页可核；不猜 handle） |
@@ -6325,7 +6326,7 @@
 |:--|:--|
 | 姓名 | Mohammad Norouzi |
 | 机构 | **Google DeepMind**（论文发表时为 Google Brain Toronto）；X bio 现为 **Ideogram** Founder & CEO |
-| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** |
+| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 五作；NeurIPS 2022，arXiv:2204.03458v2）** |
 | 邮箱 | **未找到**（本人主页 <https://norouzi.github.io/> `200` / 23,647 B 无明文邮箱；按纪律不猜） |
 | 主页 | <https://norouzi.github.io/>（`200` / 23,647 B） |
 | X 账号 | **@mo_norouzi**（本人主页外链 `twitter.com/mo_norouzi` + 代理抓 `x.com/mo_norouzi` `200` / 198,504 B，`og:title` = `Mohammad Norouzi (@mo_norouzi) on X`、bio = `Founder and CEO at Ideogram` ⇒ 双源；⚠️ 身份已从学界转业界，当前机构以 bio 为准） |
@@ -7484,7 +7485,7 @@
 |:--|:--|
 | 姓名 | Le Hou（`语言=英文(判据=姓名族属未定 + 美国 Google 机构，按英文兜底；不臆断中文名)`） |
 | 机构 | **Google**（IFEval `2311.07911` 末位/通讯；2023） |
-| 代表论文 | Instruction-Following Evaluation for Large Language Models（arXiv `2311.07911`，B 轨 **#548**，**末位/通讯**；共 8 位，一作 Jeffrey Zhou〔Yale〕） |
+| 代表论文 | Instruction-Following Evaluation for Large Language Models（arXiv `2311.07911`，B 轨 **#548**，**末位/通讯**；共 8 位，一作 Jeffrey Zhou〔Yale〕） · **Large Language Models Can Self-Improve（#1391 三作；EMNLP 2023 pp.1051–1068，arXiv:2210.11610v2）** |
 | 邮箱 | **PDF 首页单源** `lehou@google.com`（arXiv `2311.07911v1` 首页明文 `Correspondence to: lehou@google.com`；⚠️ Big Tech 地址随离职可能失效，参照 #224 退信教训，发信前优先核本人当前主页） |
 | 主页 | **未核到本人可访问主页**（不猜域名） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -8656,7 +8657,7 @@
 |:--|:--|
 | 姓名 | Tim Salimans（荷兰姓名族属 ⇒ 未来发信优先荷兰语称谓问候 + 英文正文） |
 | 机构 | **OpenAI**（Weight Normalization 发表时；CFG 论文时为 Google Brain / DeepMind） |
-| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 一作；ICLR 2017，arXiv:1701.05517v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 末位（共同一作）；2021 预印本，arXiv:2106.15282v3）** |
+| 代表论文 | **Weight Normalization**（`1602.07868`，B 轨 **#640**，一作，NIPS 2016）· 相关：Classifier-Free Guidance（`2207.12598`，B 轨 #335，二作） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，十八作；arXiv:1912.06680v1；论文时 OpenAI）** · **Evolution Strategies as a Scalable Alternative to Reinforcement Learning（#1249 一作；arXiv:1703.03864v2；2017 预印本；论文时 OpenAI）** · **Improved Techniques for Training GANs**（#1269 一作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 末位/共同一作；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 一作；ICLR 2022，arXiv:2202.00512v2） · **PixelCNN++: Improving the PixelCNN with Discretized Logistic Mixture Likelihood and Other Modifications**（**#1354** 一作；ICLR 2017，arXiv:1701.05517v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 末位（共同一作）；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 共同一作（二作）；NeurIPS 2022，arXiv:2204.03458v2）** |
 | 邮箱 | `tim@openai.com`（论文 PDF 明文，2016 域名，**疑已过期、不据此重发**）；`salimans@google.com` 为 #137 发信旧址 |
 | 主页 | `timsalimans.com` 经代理 `000`、无公开邮箱页 ⇒ 未找到当前主页 |
 | X 账号 | **未找到 X**（`x.com/tim_salimans` 实测 **404**；不猜其他 handle） |
@@ -22347,7 +22348,7 @@
 |:--|:--|
 | 姓名 | Jiawei Han（`语言=中文(判据=拼音姓名族属 Jiawei Han；未发信)`） |
 | 机构 | 论文时 **Simon Fraser University**〔PDF 首页〕；现 **University of Illinois Urbana-Champaign (UIUC)**（主页 `https://hanj.cs.illinois.edu/` `200`） |
-| 代表论文 | Mining Frequent Patterns without Candidate Generation（**#1063** 一作；SIGMOD 2000 pp.1–12，DOI `10.1145/342009.335372`） |
+| 代表论文 | Mining Frequent Patterns without Candidate Generation（**#1063** 一作；SIGMOD 2000 pp.1–12，DOI `10.1145/342009.335372`） · **Large Language Models Can Self-Improve（#1391 七作；EMNLP 2023，arXiv:2210.11610v2）** |
 | 邮箱 | 主页 `200` / 90,837 B，但邮箱为混淆串（非明文）、无 `mailto:` ⇒ 只建档、不猜 |
 | 主页 | `https://hanj.cs.illinois.edu/`（`HTTP 200` / 90,837 B） |
 | X 账号 | 未找到 X（不猜） |
@@ -27720,7 +27721,7 @@
 |:--|:--|
 | 姓名 | William Chan（`语言=中文(判据=华人姓氏族属 Chan + 美国机构 CMU / Google Brain；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（二作）；2022 预印本，arXiv:2210.02303v1；⚠️ 同名同人待核：LAS 的 CMU/Google Brain 与本文 Google Research 均 Google 系，未另建档） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 三作；2021 预印本，arXiv:2106.15282v3）** |
+| 代表论文 | Listen, Attend and Spell（**#1179** 一作；ICASSP 2016，arXiv:1508.01211v2） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（二作）；2022 预印本，arXiv:2210.02303v1；⚠️ 同名同人待核：LAS 的 CMU/Google Brain 与本文 Google Research 均 Google 系，未另建档） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 三作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 四作；NeurIPS 2022，arXiv:2204.03458v2）** |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `williamchan@cmu.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32301,7 +32302,7 @@
 |:--|:--|
 | 姓名 | Jonathan Ho（`语言=英文(判据=英语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 二作；ICLR 2022，arXiv:2202.00512v2） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 一作（共同一作）；2021 预印本，arXiv:2106.15282v3）** |
+| 代表论文 | Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 二作；arXiv:1703.03864v2 / 2017 预印本）· Denoising Diffusion Probabilistic Models（DDPM，一作；arXiv:2006.11239）· Generative Adversarial Imitation Learning（GAIL，一作；arXiv:1606.03476，B 轨 #557） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 共同一作（一作）；2022 预印本，arXiv:2210.02303v1） | · **Progressive Distillation for Fast Sampling of Diffusion Models**（**#1309** 二作；ICLR 2022，arXiv:2202.00512v2） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 一作（共同一作）；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 共同一作（一作）；NeurIPS 2022 vol 35 pp.8633–8646，arXiv:2204.03458v2）** |
 | 邮箱 | PDF 未见明文邮箱 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32886,7 +32887,7 @@
 |:--|:--|
 | 姓名 | Hongkun Yu（`语言=中文(判据=拼音姓名族属 Hongkun Yu + Google Brain 机构)；未发信`） |
 | 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices（**#1255** 二作；arXiv:2004.02984v2 / ACL 2020） |
+| 代表论文 | MobileBERT: a Compact Task-Agnostic BERT for Resource-Limited Devices（**#1255** 二作；arXiv:2004.02984v2 / ACL 2020） · **Large Language Models Can Self-Improve（#1391 六作；EMNLP 2023，arXiv:2210.11610v2）** |
 | 邮箱 | PDF 首页明文 `hongkuny@google.com`（2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35643,7 +35644,7 @@
 |:--|:--|
 | 姓名 | David J. Fleet（`语言=英文(判据=英文姓名族属 + 加拿大/美国 Google Research 机构；未发信)`） |
 | 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
-| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 十作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 四作；2021 预印本，arXiv:2106.15282v3）** |
+| 代表论文 | Imagen Video: High Definition Video Generation with Diffusion Models（**#1303** 十作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 四作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 六作；NeurIPS 2022，arXiv:2204.03458v2）** |
 | 邮箱 | PDF 首页明文 2022 旧邮箱 `davidfleet@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39622,8 +39623,8 @@
 |:--|:--|
 | 姓名 | Chang Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO/清华机构)；未发信`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 五作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
-| 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 五作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **OFA（#1390 八作/通讯；ICML 2022，arXiv:2202.03052v2）** |
+| 邮箱 | OFA PDF 首页明文 2022 旧邮箱 `ericzhou.zc@alibaba-inc.com`（通讯作者；仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -39674,7 +39675,7 @@
 |:--|:--|
 | 姓名 | Hongxia Yang（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构)；未发信`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 十作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 十作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **OFA（#1390 十作；ICML 2022，arXiv:2202.03052v2）** |
 | 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41240,3 +41241,121 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**海马体索引理论 / OpenIE 无模式 KG / Personalized PageRank 单步多跳检索 / 节点特异性** → serves **harness / data / zhulong / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/2405.14831v1`–`v4` 404 已核）⇒ 只建档。 |
+
+
+### 3092. Peng Wang（待跟踪（只建档）· OFA #1390 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Wang（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 一作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 邮箱 | PDF 首页明文 `zheluo.wp@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OFA 统一 seq2seq 多模态（指令化任务 + 统一词表 + 8 预训练任务）** → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2022 旧邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2202.03052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3093. An Yang（待跟踪（只建档）· OFA #1390 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | An Yang（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 二作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 邮箱 | PDF 首页明文 `ya235025@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OFA 统一 seq2seq 多模态** → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2202.03052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3094. Rui Men（待跟踪（只建档）· OFA #1390 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Men（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 三作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 邮箱 | PDF 首页明文 `menrui.mr@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OFA 统一 seq2seq 多模态** → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2202.03052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3095. Zhikang Li（待跟踪（只建档）· OFA #1390 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhikang Li（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 六作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 邮箱 | PDF 首页明文 `zhikang.lzk@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OFA 统一 seq2seq 多模态** → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2202.03052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3096. Jianxin Ma（待跟踪（只建档）· OFA #1390 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianxin Ma（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 七作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 邮箱 | PDF 首页明文 `jason.mjx@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OFA 统一 seq2seq 多模态** → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2202.03052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3097. Jingren Zhou（待跟踪（只建档）· OFA #1390 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingren Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 邮箱 | PDF 首页明文 `jingren.zhou@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**OFA 统一 seq2seq 多模态** → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2202.03052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3098. Jiaxin Huang（待跟踪（只建档）· Large Language Models Can Self-Improve #1391 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaxin Huang（`语言=中文(判据=拼音姓名族属 + UIUC 机构；未发信)`） |
+| 机构 | 论文时 University of Illinois at Urbana-Champaign〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Can Self-Improve（**#1391** 一作；EMNLP 2023 pp.1051–1068，arXiv:2210.11610v2） |
+| 邮箱 | PDF 首页明文 `jiaxinh3@illinois.edu`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LMSI 无标签多路径自提升（CoT + self-consistency 多数票 + 4 格式混排自训练）** → serves **posttrain / data / harness / zhulong / pretrain / SLM / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2210.11610v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3099. Shixiang Shane Gu（待跟踪（只建档）· Large Language Models Can Self-Improve #1391 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shixiang Shane Gu（`语言=中文(判据=华人姓名族属 Gu + Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Can Self-Improve（**#1391** 二作；EMNLP 2023 pp.1051–1068，arXiv:2210.11610v2） |
+| 邮箱 | PDF 首页明文 `shanegu@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LMSI 无标签自提升 + 自一致性过滤 + 4 格式混排** → serves **posttrain / data / harness / zhulong / pretrain / SLM / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2210.11610v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3100. Yuexin Wu（待跟踪（只建档）· Large Language Models Can Self-Improve #1391 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuexin Wu（`语言=中文(判据=拼音姓名族属 + Google 机构；未发信)`） |
+| 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Large Language Models Can Self-Improve（**#1391** 四作；EMNLP 2023 pp.1051–1068，arXiv:2210.11610v2） |
+| 邮箱 | PDF 首页明文 `crickwu@google.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LMSI 无标签自提升 + 自一致性过滤 + 4 格式混排** → serves **posttrain / data / harness / zhulong / pretrain / SLM / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2210.11610v1`–`v5` 404 已核）⇒ 只建档。 |
