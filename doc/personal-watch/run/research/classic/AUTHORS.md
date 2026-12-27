@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 05:0x · r610 · 05:00 时窗）**：作者 **3430** 人（编号最大 **3430**，本轮 **+14**）：`#1422 EAST` → 新 **He Wen #3417 / Yuzhi Wang #3418 / Shuchang Zhou #3419 / Weiran He #3420 / Jiajun Liang #3421**（5；论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；只建档；既有 **Xinyu Zhou #2204 / Cong Yao #3357** 增补 #1422 代表作）；`#1423 CRAFT` → 新 **Youngmin Baek #3422 / Bado Lee #3423 / Hwalsuk Lee #3424**（3；论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；只建档；既有 **Dongyoon Han #2950 / Sangdoo Yun #601** 增补 #1423 代表作）；`#1424 TrOCR` → 新 **Minghao Li #3425 / Jingye Chen #3426 / Yijuan Lu #3427 / Dinei Florencio #3428 / Cha Zhang #3429 / Zhoujun Li #3430**（6；论文时 Beihang University / Microsoft Corporation〔PDF 首页〕；只建档；既有 **Tengchao Lv #2683 / Lei Cui #2684 / Furu Wei #139** 增补 #1424 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 04:0x · r609 · 04:00 时窗）**：作者 **3416** 人（编号最大 **3416**，本轮 **+62**）：`#1419 CRNN` → 新 **Baoguang Shi #3355 / Xiang Bai #3356 / Cong Yao #3357**（3；论文时 Huazhong University of Science and Technology〔PDF 首页〕；只建档）；`#1420 DBNet` → 新 **Minghui Liao #3358 / Zhaoyi Wan #3359 / Kai Chen #3360**（3；论文时 HUST / Megvii / SJTU / Onlyou Tech〔PDF 首页〕；只建档；既有 **Cong Yao #3357 / Xiang Bai #3356** 增补 #1420 代表作；⚠️ Kai Chen #3360 与既有 #2394〔Google〕/#551 注〔Shanghai AI Lab〕同名不同机构/不同人，未合并）；`#1421 Baichuan 2` → 新 **Aiyuan Yang #3361 / Bin Xiao #3362 / Bingning Wang #3363 / … / Zhiying Wu #3415 / Yaodong Yang #3416**（56；论文时 Baichuan Inc. / Peking University〔PDF 首页〕；只建档；⚠️ 本论文 Feng Wang #3373 与既有 #2545〔YOLOX / Megvii〕同名不同机构，未合并；arXiv API 55 作者含 Ce Bian #3365、PDF v4 55 作者含 Yaodong Yang #3416，两版本名单按并集建档 56 位）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 03:0x · r608 · 03:00 时窗）**：作者 **3354** 人（编号最大 **3354**，本轮 **+19**）：`#1416 Distributed Prioritized Experience Replay` → 新 **Dan Horgan #3336 / John Quan #3337 / David Budden #3338 / Gabriel Barth-Maron #3339**（4；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Matteo Hessel #437 / Hado van Hasselt #477 / David Silver #35** 增补 #1416 代表作）；`#1417 Learning Dexterous In-Hand Manipulation` → 新 **Maciek Chociej #3340 / Arthur Petron #3341 / Matthias Plappert #3342 / Alex Ray #3343 / Josh Tobin #3344 / Peter Welinder #3345 / Lilian Weng #3346**（7；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Marcin Andrychowicz #2653 / Bowen Baker #2146 / Rafal Józefowicz #2346 / Bob McGrew #2409 / Jakub Pachocki #2347 / Glenn Powell #2408 / Jonas Schneider #2352 / Szymon Sidor #2353 / Wojciech Zaremba #1804** 增补 #1417 代表作）；`#1418 ShareGPT4V` → 新 **Lin Chen #3347 / Jinsong Li #3348 / Xiaoyi Dong #3349 / Pan Zhang #3350 / Conghui He #3351 / Jiaqi Wang #3352 / Feng Zhao #3353 / Dahua Lin #3354**（8；论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 02:0x · r607 · 02:00 时窗）**：作者 **3335** 人（编号最大 **3335**，本轮 **+51**）：`#1413 UI-TARS` → 新 **Yujia Qin #3285 / Yining Ye #3286 / Junjie Fang #3287 / Haoming Wang #3288 / Shihao Liang #3289 / Shizuo Tian #3290 / Junda Zhang #3291 / Jiahao Li #3292 / Yunxin Li #3293 / Shijue Huang #3294 / Wanjun Zhong #3295 / Kuanye Li #3296 / Jiale Yang #3297 / Yu Miao #3298 / Woyu Lin #3299 / Longxiang Liu #3300 / Xu Jiang #3301 / Qianli Ma #3302 / Jingyu Li #3303 / Xiaojun Xiao #3304 / Kai Cai #3305 / Chuang Li #3306 / Yaowei Zheng #3307 / Chaolin Jin #3308 / Chen Li #3309 / Xiao Zhou #3310 / Minchao Wang #3311 / Haoli Chen #3312 / Zhaojian Li #3313 / Haihua Yang #3314 / Haifeng Liu #3315 / Feng Lin #3316 / Tao Peng #3317 / Xin Liu #3318 / Guang Shi #3319**（35；论文时 ByteDance Seed / Tsinghua University〔PDF 首页〕；只建档；⚠️ Wanjun Zhong #3295 与既有 #3183〔MemoryBank / 中山大学〕同名不同机构未合并；⚠️ Xin Liu #3318 与既有 #2834〔DeepSeek-AI〕同名不同机构未合并）；`#1414 SeeClick` → 新 **Kanzhi Cheng #3320 / Qiushi Sun #3321 / Yougang Chu #3322 / Fangzhi Xu #3323 / Yantao Li #3324 / Jianbing Zhang #3325 / Zhiyong Wu #3326**（7；论文时 Nanjing University / Shanghai AI Laboratory〔PDF 首页〕；只建档）；`#1415 AppWorld` → 新 **Harsh Trivedi #3327 / Tushar Khot #3328 / Mareike Hartmann #3329 / Ruskin Manku #3330 / Vinty Dong #3331 / Edward Li #3332 / Shashank Gupta #3333 / Ashish Sabharwal #3334 / Niranjan Balasubramanian #3335**（9；论文时 Stony Brook University / Allen Institute for AI / Saarland University〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -2651,7 +2652,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -8625,7 +8626,7 @@
 |:--|:--|
 | 姓名 | Sangdoo Yun（윤상두；韩文姓名族属 ⇒ 发信用 **한국어**） |
 | 机构 | **NAVER**（Clova AI Research）；CutMix 发表时亦关联 Korea University |
-| 代表论文 | **CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features**（`1905.04899`，B 轨 **#638**，一作，ICCV 2019 oral）· OCR-free Document Understanding Transformer（Donut，**#1342** 共作；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 代表论文 | **CutMix: Regularization Strategy to Train Strong Classifiers with Localizable Features**（`1905.04899`，B 轨 **#638**，一作，ICCV 2019 oral）· OCR-free Document Understanding Transformer（Donut，**#1342** 共作；ECCV 2022 pp.498–517，arXiv:2111.15664v5） · Character Region Awareness for Text Detection（CRAFT，**#1423** 四作；CVPR 2019 pp.9357–9366，arXiv:1904.01941v1） |
 | 邮箱 | **oodgnas@gmail.com**（A 级：本人主页 <https://sangdooyun.github.io/> `200` / 10,115 B，页内明文 `mailto:oodgnas@gmail.com`，2026-12-05 核验） |
 | 主页 | <https://sangdooyun.github.io/>（`200`） |
 | X 账号 | 未找到 X（主页无 X 外链；不猜） |
@@ -29638,7 +29639,7 @@
 |:--|:--|
 | 姓名 | Xinyu Zhou（`语言=中文(判据=拼音姓名族属 Xinyu Zhou + 旷视中国机构；未发信)`） |
 | 机构 | 论文时 Megvii Inc (Face++)〔PDF 首页〕；现况未核 |
-| 代表论文 | ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices（**#1204** 二作〔共同一作〕；CVPR 2018，arXiv:1707.01083v2） |
+| 代表论文 | ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices（**#1204** 二作〔共同一作〕；CVPR 2018，arXiv:1707.01083v2） · EAST: An Efficient and Accurate Scene Text Detector（**#1422** 一作；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
 | 邮箱 | PDF 首页明文 `zxy@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35937,7 +35938,7 @@
 |:--|:--|
 | 姓名 | Tengchao Lv（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 七作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 七作；NeurIPS 2023，arXiv:2302.14045v2） · TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 二作；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35950,7 +35951,7 @@
 |:--|:--|
 | 姓名 | Lei Cui（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 八作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 八作；NeurIPS 2023，arXiv:2302.14045v2） · TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 四作；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39409,7 +39410,7 @@
 |:--|:--|
 | 姓名 | Dongyoon Han（`语言=韩文(判据=韩文姓名族属 + 韩国 NAVER AI Lab 机构)；未发信`） |
 | 机构 | 论文时 NAVER AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **九作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） |
+| 代表论文 | OCR-free Document Understanding Transformer（Donut，**#1342** **九作**（共 10 位）；ECCV 2022 pp.498–517，arXiv:2111.15664v5） · Character Region Awareness for Text Detection（CRAFT，**#1423** 三作；CVPR 2019 pp.9357–9366，arXiv:1904.01941v1） |
 | 邮箱 | PDF 仅列通讯邮箱（Geewook Kim），未找到本人 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44701,7 +44702,7 @@
 |:--|:--|
 | 姓名 | Cong Yao（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
 | 机构 | 论文时 CRNN: Huazhong University of Science and Technology, Wuhan；DBNet: Megvii〔PDF 首页〕；现况未核 |
-| 代表论文 | An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition（**#1419** 三作；TPAMI 2017，arXiv:1507.05717v1）· Real-time Scene Text Detection with Differentiable Binarization（**#1420** 三作；AAAI 2020，arXiv:1911.08947v2） |
+| 代表论文 | An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition（**#1419** 三作；TPAMI 2017，arXiv:1507.05717v1）· Real-time Scene Text Detection with Differentiable Binarization（**#1420** 三作；AAAI 2020，arXiv:1911.08947v2） · EAST: An Efficient and Accurate Scene Text Detector（**#1422** 二作；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
 | 邮箱 | PDF 首页明文 `yaocong2010@gmail.com`（2015/2019 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -45474,3 +45475,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； ⚠️ PDF v4 作者列表含 Yaodong Yang、不含 Ce Bian（arXiv API 相反）；本网按并集另建 #3365。 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3417. He Wen（待跟踪（只建档）· EAST #1422 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | He Wen（`语言=中文(判据=拼音姓名族属 + 旷视北京机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | EAST: An Efficient and Accurate Scene Text Detector（**#1422** 三作；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
+| 邮箱 | PDF 首页明文 `wenhe@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：EAST（单 FCN 文本检测、RBOX/QUAD、局部感知 NMS、13.2 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1704.03155v1`、`v2` 404 已核）+ 2017 旧邮箱仅记录。 |
+
+### 3418. Yuzhi Wang（待跟踪（只建档）· EAST #1422 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuzhi Wang（`语言=中文(判据=拼音姓名族属 + 旷视北京机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | EAST: An Efficient and Accurate Scene Text Detector（**#1422** 四作；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
+| 邮箱 | PDF 首页明文 `wangyuzhi@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：EAST（单 FCN 文本检测、RBOX/QUAD、局部感知 NMS、13.2 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1704.03155v1`、`v2` 404 已核）+ 2017 旧邮箱仅记录。 |
+
+### 3419. Shuchang Zhou（待跟踪（只建档）· EAST #1422 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuchang Zhou（`语言=中文(判据=拼音姓名族属 + 旷视北京机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | EAST: An Efficient and Accurate Scene Text Detector（**#1422** 五作；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
+| 邮箱 | PDF 首页明文 `zsc@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：EAST（单 FCN 文本检测、RBOX/QUAD、局部感知 NMS、13.2 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1704.03155v1`、`v2` 404 已核）+ 2017 旧邮箱仅记录。 |
+
+### 3420. Weiran He（待跟踪（只建档）· EAST #1422 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weiran He（`语言=中文(判据=拼音姓名族属 + 旷视北京机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | EAST: An Efficient and Accurate Scene Text Detector（**#1422** 六作；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
+| 邮箱 | PDF 首页明文 `hwr@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：EAST（单 FCN 文本检测、RBOX/QUAD、局部感知 NMS、13.2 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1704.03155v1`、`v2` 404 已核）+ 2017 旧邮箱仅记录。 |
+
+### 3421. Jiajun Liang（待跟踪（只建档）· EAST #1422 七作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiajun Liang（`语言=中文(判据=拼音姓名族属 + 旷视北京机构；未发信)`） |
+| 机构 | 论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；现况未核 |
+| 代表论文 | EAST: An Efficient and Accurate Scene Text Detector（**#1422** 七作/末位；CVPR 2017 pp.2642–2651，arXiv:1704.03155v2） |
+| 邮箱 | PDF 首页明文 `liangjiajun@megvii.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：EAST（单 FCN 文本检测、RBOX/QUAD、局部感知 NMS、13.2 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1704.03155v1`、`v2` 404 已核）+ 2017 旧邮箱仅记录。 |
+
+### 3422. Youngmin Baek（待跟踪（只建档）· CRAFT #1423 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Youngmin Baek（`语言=한국어(判据=韩文姓名族属 + NAVER 韩国机构；未发信)`） |
+| 机构 | 论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；现况未核 |
+| 代表论文 | Character Region Awareness for Text Detection（**#1423** 一作；CVPR 2019 pp.9357–9366，arXiv:1904.01941v1） |
+| 邮箱 | PDF 首页明文 `youngmin.baek@navercorp.com`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CRAFT（字符区域 + affinity 热图、弱监督字符拆分、弯曲文本、六基准 SOTA）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1904.01941v1` 404 已核）+ 2019 旧邮箱仅记录。 |
+
+### 3423. Bado Lee（待跟踪（只建档）· CRAFT #1423 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bado Lee（`语言=한국어(判据=韩文姓名族属 + NAVER 韩国机构；未发信)`） |
+| 机构 | 论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；现况未核 |
+| 代表论文 | Character Region Awareness for Text Detection（**#1423** 二作；CVPR 2019 pp.9357–9366，arXiv:1904.01941v1） |
+| 邮箱 | PDF 首页明文 `bado.lee@navercorp.com`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CRAFT（字符区域 + affinity 热图、弱监督字符拆分、弯曲文本、六基准 SOTA）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1904.01941v1` 404 已核）+ 2019 旧邮箱仅记录。 |
+
+### 3424. Hwalsuk Lee（待跟踪（只建档）· CRAFT #1423 五作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hwalsuk Lee（`语言=한국어(判据=韩文姓名族属 + NAVER 韩国机构；未发信)`） |
+| 机构 | 论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；现况未核 |
+| 代表论文 | Character Region Awareness for Text Detection（**#1423** 五作/通讯 `*`；CVPR 2019 pp.9357–9366，arXiv:1904.01941v1） |
+| 邮箱 | PDF 首页明文 `hwalsuk.lee@navercorp.com`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CRAFT（字符区域 + affinity 热图、弱监督字符拆分、弯曲文本、六基准 SOTA）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1904.01941v1` 404 已核）+ 2019 旧邮箱仅记录。 |
+
+### 3425. Minghao Li（待跟踪（只建档）· TrOCR #1424 共同一作 `*`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minghao Li（`语言=中文(判据=拼音姓名族属 + 北航 / Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Beihang University；实习于 Microsoft Research Asia〔PDF 首页 `*` 注〕；现况未核 |
+| 代表论文 | TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 共同一作 `*`；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
+| 邮箱 | PDF 首页明文 `liminghao1630@buaa.edu.cn`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
+
+### 3426. Jingye Chen（待跟踪（只建档）· TrOCR #1424 共同一作 `*`）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingye Chen（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation；实习于 Microsoft Research Asia〔PDF 首页 `*` 注〕；现况未核 |
+| 代表论文 | TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 共同一作 `*`；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
+| 邮箱 | PDF 首页明文 `v-jingyechen@microsoft.com`（2021 旧实习邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
+
+### 3427. Yijuan Lu（待跟踪（只建档）· TrOCR #1424 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yijuan Lu（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 五作；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
+| 邮箱 | PDF 首页明文 `yijlu@microsoft.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
+
+### 3428. Dinei Florencio（待跟踪（只建档）· TrOCR #1424 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dinei Florencio（`语言=英文(判据=葡语/巴西姓名族属 + Microsoft 美国机构，判据冲突按英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 六作；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
+| 邮箱 | PDF 首页明文 `dinei@microsoft.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
+
+### 3429. Cha Zhang（待跟踪（只建档）· TrOCR #1424 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cha Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 七作；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
+| 邮箱 | PDF 首页明文 `chazhang@microsoft.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
+
+### 3430. Zhoujun Li（待跟踪（只建档）· TrOCR #1424 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhoujun Li（`语言=中文(判据=拼音姓名族属 + 北航机构；未发信)`） |
+| 机构 | 论文时 Beihang University〔PDF 首页〕；现况未核 |
+| 代表论文 | TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（**#1424** 八作；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5） |
+| 邮箱 | PDF 首页明文 `lizj@buaa.edu.cn`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
