@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 17:0x · r598 · 17:00 时窗）**：作者 **3091** 人（编号最大 **3091**，本轮 **+10**）：`#1386 Code as Policies` → 新 **Jacky Liang #3082 / Wenlong Huang #3083 / Fei Xia #3084 / Peng Xu #3085 / Karol Hausman #3086 / Andy Zeng #3087**（6；论文时 Robotics at Google〔PDF 首页〕；只建档；既有 **Brian Ichter #528 / Pete Florence #47** 增补 #1386 代表作）；`#1387 BEiT-3` → 新 **Hangbo Bao #3088**（1；论文时 Microsoft Corporation〔PDF 首页〕；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Johan Bjorck #2690 / Zhiliang Peng #2801 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Owais Khan Mohammed #2685 / Saksham Singhal #2682 / Subhojit Som #2691 / Furu Wei #139** 增补 #1387 代表作）；`#1388 HippoRAG` → 新 **Bernal Jiménez Gutiérrez #3089 / Yiheng Shu #3090 / Yu Gu #3091**（3；论文时 The Ohio State University / Stanford University〔PDF 首页〕；只建档；既有 **Michihiro Yasunaga #1773 / Yu Su #172** 增补 #1388 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 16:0x · r597 · 16:00 时窗）**：作者 **3081** 人（编号最大 **3081**，本轮 **+1**）：`#1383 A Neural Conversational Model（NCM）` → 新 0（既有 **Oriol Vinyals #36・#171・#468 / Quoc V. Le #247・#446** 增补 #1383 代表作）；`#1384 Massive Exploration of Neural Machine Translation Architectures` → 新 **Denny Britz #3081**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Anna Goldie #555 / Minh-Thang Luong #631 / Quoc V. Le #247・#446** 增补 #1384 代表作）；`#1385 Cascaded Diffusion Models for High Fidelity Image Generation（CDM）` → 新 0（既有 **Jonathan Ho #2404 / Chitwan Saharia #366 / William Chan #2062 / David J. Fleet #2661 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1385 代表作）；X 已核验 **252**（不变）；语言判据按姓名族属+机构（Denny Britz 英文；Oriol Vinyals 加泰罗尼亚/西班牙；Quoc V. Le 越南；其余见各条）；新作者 X 未找到（不猜）。
 > **当前计数（2026-12-27 15:0x · r596 · 15:00 时窗）**：作者 **3080** 人（编号最大 **3080**，本轮 **+4**）：`#1380 An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3）` → 新 **Saining Xie #3077**（1；既有 X 表 #48 / 已发信 #34，补录编号主档；论文时 Facebook AI Research；只建档；既有 **Xinlei Chen #563 / Kaiming He #24** 增补 #1380 代表作）；`#1381 Convolutional Neural Networks for Sentence Classification（TextCNN）` → 新 0（既有 **Yoon Kim #1935** 增补 #1381 代表作）；`#1382 Making the V in VQA Matter（VQA v2）` → 新 **Yash Goyal #3078 / Tejas Khot #3079 / Douglas Summers-Stay #3080**（3；论文时 Virginia Tech / U.S. Army Research Laboratory〔PDF 首页〕；只建档；既有 **Dhruv Batra #621 / Devi Parikh #620** 增补 #1382 代表作）；X 已核验 **252**（不变；Saining Xie @sainingxie 为存量、不重复计）；语言判据按姓名族属+机构（Saining Xie 中文；Yoon Kim 한국어；Yash/Tejas/Douglas 英文）；新作者均 X 未找到（不猜）。
 > **当前计数（2026-12-27 14:0x · r595 · 14:00 时窗）**：作者 **3076** 人（编号最大 **3076**，本轮 **+7**）：`#1377 Long-term Recurrent Convolutional Networks（LRCN）` → 新 **Lisa Anne Hendricks #3070 / Marcus Rohrbach #3071 / Subhashini Venugopalan #3072 / Sergio Guadarrama #3073 / Kate Saenko #3074**（5；论文时 UC Berkeley / ICSI / UT Austin / UMass Lowell〔PDF 首页〕；只建档；既有 **Jeff Donahue #439 / Trevor Darrell #508** 增补 #1377 代表作）；`#1378 Super-Convergence` → 新 **Nicholay Topin #3075**（1；论文时 University of Maryland, Baltimore County〔PDF 首页〕；只建档；既有 **Leslie N. Smith #645** 增补 #1378 代表作）；`#1379 A Call for Clarity in Reporting BLEU Scores（SacreBLEU）` → 新 **Matt Post #3076**（1；论文时 Amazon Research, Berlin〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -1135,7 +1136,7 @@
 |:--|:--|
 | 姓名 | Pete Florence（美国人 ⇒ 信按英文写） |
 | 机构 | **Generalist AI**（联合创始人 & CEO）；前 Google DeepMind（Senior Research Scientist）；MIT CS PhD（导师 Russ Tedrake） |
-| 代表论文 | RT-2（arXiv `2307.15818`，54 位作者中第 13 位，核心作者之一）· RT-1 系列 · kPAM |
+| 代表论文 | RT-2（arXiv `2307.15818`，54 位作者中第 13 位，核心作者之一）· RT-1 系列 · kPAM · **Code as Policies: Language Model Programs for Embodied Control（#1386 七作；ICRA 2023，arXiv:2209.07753v4）** |
 | 邮箱 | **pete.florence@gmail.com**（来源：本人主页 `Email: <code>pete dot florence at gmail dot com</code>` 的防爬写法还原；`HTTP 200` / 47,238 B 实测） |
 | 主页 | <https://www.peteflorence.com>（`200` / 47,238 B） |
 | X 账号 | **@peteflorence**（核验：主页 `href="https://x.com/peteflorence"`；<https://x.com/peteflorence> `200`，`<title>` = `Pete Florence (@peteflorence) / X`，bio = `Co-Founder &amp; CEO @GeneralistAI`） |
@@ -2642,7 +2643,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -3078,7 +3079,7 @@
 |:--|:--|
 | 姓名 | Yu Su 苏禹（华人姓名族属 ⇒ **中文**正文，机构在美国不改变判据） |
 | 机构 | **Ohio State University（CSE 副教授；OSU NLP Group）**（主页 `ysu1989.github.io` `200` / 97,338 B；Mind2Web `2306.06070` 末位 / 通讯，B 轨 #190） |
-| 代表论文 | **Mind2Web: Towards a Generalist Agent for the Web**（arXiv `2306.06070`，NeurIPS 2023 Spotlight，末位）· WebArena / Mind2Web 系列 |
+| 代表论文 | **Mind2Web: Towards a Generalist Agent for the Web**（arXiv `2306.06070`，NeurIPS 2023 Spotlight，末位）· WebArena / Mind2Web 系列 · **HippoRAG（#1388 末作；NeurIPS 2024，arXiv:2405.14831v3）** |
 | 邮箱 | **`su.809@osu.edu`**（来源：本人主页 `mailto:` 明文 + 页面混淆写法 `%s@osu.edu % 'su.809'` 互证；非猜测） |
 | 主页 | <https://ysu1989.github.io/> |
 | X 账号 | **`@ysu_nlp`**（核验：`x.com/ysu_nlp` `200` / 118 KB（首抓 `200`），`og:title` = `Yu Su (@ysu_nlp) on X`，`og:description`/bio = `co-founder @NeoCognition \| prof. @osunlp \| building towards abundance of specialized intelligence` ⇒ 与 OSU 主页机构一致；`ysu1989.github.io` 只外链 `twitter.com/osunlp`，故按「og:title + bio」双源计） |
@@ -5398,7 +5399,7 @@
 |:--|:--|
 | 姓名 | Wenhui Wang 王文辉（`语言=中文(判据=拼音姓名族属可还原中文名 + 中文教育 / 机构背景；🚫 未因论文英文、微软美国机构判英文)`） |
 | 机构 | **Microsoft Research**（论文署名；MSR 官方人员页 `https://www.microsoft.com/en-us/research/people/wenwan/` `HTTP 200` / 170,385 B 当前在册） |
-| 代表论文 | **MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers**（`2002.10957`，B 轨 #388，一作）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 三作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 三作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 二作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** |
+| 代表论文 | **MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers**（`2002.10957`，B 轨 #388，一作）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 三作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 三作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 二作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Image as a Foreign Language: BEiT-3（#1387 一作/共同一作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | **wenwan@microsoft.com**（来源 ① MSR 官方人员页 `200` / 170,385 B，页内 `mailto:` 为十六进制实体 `&#119;e&#110;w&#097;n&#064;microsoft.com` ⇒ 解码 `wenwan@microsoft.com`；来源 ② ar5iv 全文 `200` / 319,259 B 首页作者块明文 `{wenwan,fuwei,lidong1,t-habao,nanya,mingzhou}@microsoft.com`。**两源一致，2026-11-24 18:0x 复核**） |
 | 主页 | <https://www.microsoft.com/en-us/research/people/wenwan/>（`HTTP 200` / 170,385 B） |
 | X 账号 | **未找到**（MSR 人员页与论文页均无 x.com / twitter.com 外链；不猜 handle） |
@@ -7106,7 +7107,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 三作/共同一作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -7665,7 +7666,7 @@
 |:--|:--|
 | 姓名 | Brian Ichter（`语言=英文(判据=德语族姓「Ichter」+ 美国机构 Google / Physical Intelligence ⇒ 英语国家/判据冲突，英文兜底)`） |
 | 机构 | **Google DeepMind / Robotics at Google**（SayCan `2204.01691` 通讯作者之一）；据本人主页 **现 Physical Intelligence**（`brianichter.com` 明文 `brian@physicalintelligence.company`） |
-| 代表论文 | Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，arXiv `2204.01691`，B 轨 **#562**，**通讯作者之一**，2022 预印本；共 45 位） |
+| 代表论文 | Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，arXiv `2204.01691`，B 轨 **#562**，**通讯作者之一**，2022 预印本；共 45 位） · **Code as Policies: Language Model Programs for Embodied Control（#1386 六作；ICRA 2023，arXiv:2209.07753v4）** |
 | 邮箱 | **A 级** `ichter@google.com`（arXiv `2204.01691` PDF 首页 `Corresponding emails: {ichter,xiafei,karolhausman}@google.com`；2026-12-02 16:5x 复核 PDF `200` / 12,827,088 B >5MB 仅 `/tmp` / `%PDF-` / `pdftotext`）。**现用邮箱** `brian@physicalintelligence.company`（本人主页 `brianichter.com` `200` 明文，2026-12-02） |
 | 主页 | <https://brianichter.com/>（`200`；明文现用邮箱；未核到 X 外链二次源） |
 | X 账号 | **`@brian_ichter`**（**X 单源**：<https://x.com/brian_ichter> 只读 `<title>Brian Ichter (@brian_ichter) / X</title>`，姓名精确匹配，2026-12-02） |
@@ -23961,7 +23962,7 @@
 |:--|:--|
 | 姓名 | Michihiro Yasunaga（`语言=日文(判据=日文姓名族属 + 美国 Stanford 机构；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 三作；arXiv:2301.12652v4 / NAACL 2024）· Spider（**#1135** 四作；arXiv:1809.08887v5 / EMNLP 2018） |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 三作；arXiv:2301.12652v4 / NAACL 2024）· Spider（**#1135** 四作；arXiv:1809.08887v5 / EMNLP 2018） · **HippoRAG（#1388 四作；NeurIPS 2024，arXiv:2405.14831v3）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35915,7 +35916,7 @@
 |:--|:--|
 | 姓名 | Saksham Singhal（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 五作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 五作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · **Image as a Foreign Language: BEiT-3（#1387 九作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35954,7 +35955,7 @@
 |:--|:--|
 | 姓名 | Owais Khan Mohammed（`语言=英文(判据=印度/阿拉伯姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 九作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 九作；NeurIPS 2023，arXiv:2302.14045v2） · **Image as a Foreign Language: BEiT-3（#1387 八作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35980,7 +35981,7 @@
 |:--|:--|
 | 姓名 | Qiang Liu（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十一作（与既有 UT Austin Qiang Liu #399 同名不同人，未合并）；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十一作（与既有 UT Austin Qiang Liu #399 同名不同人，未合并）；NeurIPS 2023，arXiv:2302.14045v2） · **Image as a Foreign Language: BEiT-3（#1387 六作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35993,7 +35994,7 @@
 |:--|:--|
 | 姓名 | Kriti Aggarwal（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十二作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十二作；NeurIPS 2023，arXiv:2302.14045v2） · **Image as a Foreign Language: BEiT-3（#1387 七作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36019,7 +36020,7 @@
 |:--|:--|
 | 姓名 | Johan Bjorck（`语言=英文(判据=北欧/英文姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十四作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十四作；NeurIPS 2023，arXiv:2302.14045v2） · **Image as a Foreign Language: BEiT-3（#1387 四作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36032,7 +36033,7 @@
 |:--|:--|
 | 姓名 | Subhojit Som（`语言=英文(判据=印度姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十六作；NeurIPS 2023，arXiv:2302.14045v2） |
+| 代表论文 | Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十六作；NeurIPS 2023，arXiv:2302.14045v2） · **Image as a Foreign Language: BEiT-3（#1387 十作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37463,7 +37464,7 @@
 |:--|:--|
 | 姓名 | Zhiliang Peng（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Kosmos-2: Grounding Multimodal Large Language Models to the World（**#1327** 一作（共同一作）；ICLR 2024，arXiv:2306.14824v3） |
+| 代表论文 | Kosmos-2: Grounding Multimodal Large Language Models to the World（**#1327** 一作（共同一作）；ICLR 2024，arXiv:2306.14824v3） · **Image as a Foreign Language: BEiT-3（#1387 五作；CVPR 2023，arXiv:2208.10442v2）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41109,3 +41110,133 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**大规模 NMT 超参消融 / 实验方法学（4 种子 mean±std）/ 开源框架 google/seq2seq** → serves **harness / zhulong / pretrain / data / posttrain / SLM**；未发信：2017 旧邮箱 + 无 xianlun 中文版（`/abs/1703.03906v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3082. Jacky Liang（待跟踪（只建档）· Code as Policies #1386 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacky Liang（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
+| 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 一作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**可执行 LMP / 分层代码生成 / 感知-控制 API 契约** → serves **harness / vision / designflow / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2209.07753v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3083. Wenlong Huang（待跟踪（只建档）· Code as Policies #1386 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenlong Huang（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
+| 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 二作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**可执行 LMP / 分层代码生成 / 感知-控制 API 契约** → serves **harness / vision / designflow / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2209.07753v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3084. Fei Xia（待跟踪（只建档）· Code as Policies #1386 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fei Xia（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
+| 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 三作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**可执行 LMP / 分层代码生成 / 感知-控制 API 契约** → serves **harness / vision / designflow / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2209.07753v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3085. Peng Xu（待跟踪（只建档）· Code as Policies #1386 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Xu（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
+| 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 四作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**可执行 LMP / 分层代码生成 / 感知-控制 API 契约** → serves **harness / vision / designflow / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2209.07753v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3086. Karol Hausman（待跟踪（只建档）· Code as Policies #1386 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karol Hausman（`语言=英文(判据=波兰姓名族属不在母语表 + 美国 Robotics at Google 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 五作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**可执行 LMP / 分层代码生成 / 感知-控制 API 契约** → serves **harness / vision / designflow / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2209.07753v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3087. Andy Zeng（待跟踪（只建档）· Code as Policies #1386 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andy Zeng（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
+| 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 末作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**可执行 LMP / 分层代码生成 / 感知-控制 API 契约** → serves **harness / vision / designflow / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2209.07753v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3088. Hangbo Bao（待跟踪（只建档）· Image as a Foreign Language: BEiT-3 #1387 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hangbo Bao（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | Image as a Foreign Language: BEiT Pretraining for All Vision and Vision-Language Tasks（**#1387** 二作/共同一作；CVPR 2023 pp.19175–19186，arXiv:2208.10442v2） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Multiway Transformers / 单一 mask-then-predict 统一多模态预训练 / 1.9B 参数配置** → serves **vision / pretrain / harness / data / zhulong / designflow**；未发信：无 xianlun 中文版（`/abs/2208.10442v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3089. Bernal Jiménez Gutiérrez（待跟踪（只建档）· HippoRAG #1388 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernal Jiménez Gutiérrez（`语言=西班牙语(判据=西班牙语姓名族属 + 美国 The Ohio State University 机构；外发固定西语称谓问候+英文正文；未发信)`） |
+| 机构 | 论文时 The Ohio State University〔PDF 首页〕；现况未核 |
+| 代表论文 | HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models（**#1388** 一作；NeurIPS 2024 vol 37 pp.59532–59569，arXiv:2405.14831v3） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**海马体索引理论 / OpenIE 无模式 KG / Personalized PageRank 单步多跳检索 / 节点特异性** → serves **harness / data / zhulong / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/2405.14831v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3090. Yiheng Shu（待跟踪（只建档）· HippoRAG #1388 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiheng Shu（`语言=中文(判据=拼音姓名族属 + 美国 The Ohio State University 机构；未发信)`） |
+| 机构 | 论文时 The Ohio State University〔PDF 首页〕；现况未核 |
+| 代表论文 | HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models（**#1388** 二作；NeurIPS 2024 vol 37 pp.59532–59569，arXiv:2405.14831v3） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**海马体索引理论 / OpenIE 无模式 KG / Personalized PageRank 单步多跳检索 / 节点特异性** → serves **harness / data / zhulong / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/2405.14831v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3091. Yu Gu（待跟踪（只建档）· HippoRAG #1388 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Gu（`语言=中文(判据=拼音姓名族属 + 美国 The Ohio State University 机构；未发信)`） |
+| 机构 | 论文时 The Ohio State University〔PDF 首页〕；现况未核 |
+| 代表论文 | HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models（**#1388** 三作；NeurIPS 2024 vol 37 pp.59532–59569，arXiv:2405.14831v3） |
+| 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**海马体索引理论 / OpenIE 无模式 KG / Personalized PageRank 单步多跳检索 / 节点特异性** → serves **harness / data / zhulong / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/2405.14831v1`–`v4` 404 已核）⇒ 只建档。 |
