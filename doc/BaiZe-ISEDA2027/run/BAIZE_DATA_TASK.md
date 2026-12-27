@@ -1,5 +1,21 @@
 # BAIZE_DATA_TASK.md
 
+> 🔴 **用户令 · 2026-12-27 — 阅读 `doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`，产出一份「可执行、可定位、不编造」的中文 HTML 改进建议报告**
+>
+> **用户原话**：「安排 research 和 data 各自阅读 doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html，善用 web search 工具，产出一份可执行、可定位、不编造的中文 HTML 改进建议报告」。
+>
+> **输入文档**：`doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`（10,817 字纯文本 / 43,928 B）。**开工前先通读全文**（10 节：基模竞争分化 / RSI / 烛龙 / 三层评测 / Qiming / 大小模型协作 / 领域多模态 / 价值评价 / 领域特化 Harness / 参考文献）。
+>
+> **你的角色（data 线）= 从数据/训练数据侧挑毛病、给可落地的改动**：报告聚焦 V4 里跟数据生产、数据配比、数据质量、合成数据、评测数据/污染隔离相关的论断，并且只提 data 线自己能落地的改进。
+>
+> **硬要求**：① V4 数据侧论断逐条拎出给证据等级（每条：V4 原话口径 / 能否验证 / 有无更强或相反证据 / data 线资产能否对账）；② 善用 web search（cimi MCP / arXiv / HF / Common Crawl 官方），查不到写 `TODO(BLOCKED)`，禁止编造，引用带可点链接+日期+来源；③ 建议可执行可定位（编号｜对应节/句｜现状｜缺口(证据)｜改法｜优先级｜data 是否可立即做｜收益/风险）；④ 不编造，质疑必须先抄 V4 原句。
+>
+> **交付**：`doc/BaiZe-ISEDA2027/run/reports/report_v4_improve_data_zh.html`（自包含 HTML · 内联 CSS · 0 script/CDN/外链图片），含 ①摘要 ②V4 数据侧论断×证据对照表 ③改进建议表(含优先级) ④参考文献(可点) ⑤自查清单。**WAITING: 0（与例行巡检并列，只读调研，不跑重型 I/O）**。
+>
+> ⚠️ 本令曾于 12-27 07:37 / 07:54 两次被 data-prep auto-commit 覆盖删除；若再被覆盖以 git 历史 `89ae7f0638`/`6388f5d2ea` 为准恢复。
+>
+> ---
+
 > 📦 **§用户令 · 2026-12-22（生成 ckpt 分析 A/B/C 中文 HTML 报告·内联 SVG）· ✅ 已交付（wake1758）** → 交付 `run/reports/report_ckpt_analysis_abc_zh.html`（23,879B · 3 内联 SVG · 0 script/CDN/外链/外图 · 数字全追 `ckpt_expA_structure.json`+`ckpt_expBC_summary.json` · 含「α 判据对 mamba2 仅同架构横向自比、不套 dense 绝对阈值」局限声明 · 纯 CPU 只读 JSON）。原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-22」。锚点：B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C 相邻窗 rel_delta 0.966→0.836 · cosine 0.489→0.624 / A 参数 mlp 939.5M·mamba 708.5M·emb+lm_head 530.1M·attention 41.9M。
 
 > 📦 **§用户令 · 2026-12-20（放行 ckpt 分析实验 A/B/C）· ✅ 已交付闭环** → 原文归档 `ARCHIVE_OPERATOR_DATA.md`「归档 2026-12-20」。交付 `data/ckpt_analysis_experiments_20261220.md`(10950B) + `data/ckpt_expA_structure.json`(131204B·A=2.2203B/323 张量) + `data/ckpt_expBC_summary.json`(7643B·B α 9 点 6.39→3.50→4.0-4.4 无 α<2 / C base→latest rel_delta 1.95 EXTREME)。**锚点：A/B/C 已闭环 · 吞吐红线 step<8.0s 全程实测无三连>8.0s**。

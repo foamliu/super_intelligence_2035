@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第3216轮 · 12-27 07:5x · 执行用户令「V4 改进建议报告」✅ 交付**：读 `doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html`（10,817 字），web search 逐条核实 V4 数据侧论断，产出 `reports/report_v4_improve_data_zh.html`（自包含 HTML · 内联 CSS · 0 script/CDN/外链图片）。**核实结果**：Common Crawl 月增量趋平=成立（官方博客 1.05B→636M 新 URL 略降）· ApexBench 26.2→36.5=成立但漏 dagger（文本模型忽略多模态元素·官方自标非公平）· Analog Design Bench Spearman ρ=0.90=成立（arXiv 2609.33356）且其「通用技能文档几乎无益」直接反证 V4 §06「Skill 沉淀」· Anthropic AECI 133→186/32.3 点/年=成立（WP 2026-04）· MiniCPM5-2B 真实存在（OpenBMB）但「≈40%」「CPU 30t/s」=内部数待核· **「L3 Full 3300」与冻结「several thousand 定性」口径冲突**。8 条 data 线可落地改进建议（P0×2：Skill 数据改任务匹配筛选 + 每软件 Subagent SFT 污染隔离；P1×4：S3 web 重排 / 合成数据 verifiable 标签 / 40% vs 6.84% 口径 / Full 3300 提示）。**同时修复**：V4 用户令被 data-prep auto-commit 07:54 再次覆盖删除 → 已重写回 BAIZE_DATA_TASK.md 顶部。例行项：data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · 1-bit UD-IQ1_S 232.98GB 0 .incomplete · pretrain 活 ckpt 620000 ✅ next 622000 · disk 90/81/40。设 WAITING:0。
+
 > ✅ **第3215轮 · 12-27 例行巡检（无 data 新令）**：状态与 3214 一致——A/B/C 报告闭环 · data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 独立进程，pgrep 命中仅 sglang detokenizer + 自身 opencode）· relay v2 **693857** ppid=1（etime 10-13:02 单实例健康）/ data loop **3569874** ppid=1（etime 5-22:31 健康）/ pretrain loop **2403755** ppid=1 健康 · inbox 无 data 新令（.last_run_id=366 自 Dec12 起无 data 令 · RUN 372=posttrain/vision 只读通知非 data）· 1-bit UD-IQ1_S **232.98GB 0 .incomplete** 完好（du -sb=232,979,617,021 · 5 shard 齐全）· pretrain 活（双机 torchrun mamba2 baize2b --train-iters 700000 · `latest_checkpointed_iteration.txt=620000` ✅ next 622000 · **hf_iter_620000 已导出**）· disk train 90%/user 81%/inference 40% · git 由 loop git_sync 收口（白名单 add）· 设 WAITING:0。
 
 > 📦 第3200~3203、3207~3214轮例行巡检已并入归档（11 轮状态一致：A/B/C 闭环 · data 0 后台 I/O · relay v2 693857 / data loop 3569874 健康 · inbox 无 data 新令（RUN 372=posttrain/vision 通知非 data · .last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 232.98G 0 .incomplete · pretrain 活 ckpt 620000 ✅ next 622000 · disk 90/81/40）。
@@ -121,9 +123,9 @@ WAITING: 0
 > 📦 D1+D2 数据准备 + CLAMP shim（Dec7-8）原文已归档 `ARCHIVE_OPERATOR_DATA.md`。**结论**：D1 8 源 + D2 6 源 `.done` 全在盘（D2 新源合计 63.57B tok，gen_blend --verify PASS）；D1/D2 blend TSV 在 `code/baize-llm/configs/blend_d{1,2}_template.tsv`；**S1/S2 重叠定稿 4.1850%**（`.npy` 文档级 3,749,783/89.6M）；CLAMP shim v2（0% 重叠）`data/blendswitch/blend_hot_switch_bridge_compat_clamp.py` 就绪**待用户批准部署**。下一步：等 S2 完成(~2027-01-02)后启动 Decay。
 
 ```
-PHASE:        例行巡检（A/B/C 已闭环，无 data 新令）
-  已完成:       ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                                    当前动作:     第3215轮：A/B/C 闭环 · inbox 无 data 新令（.last_run_id=366 自 Dec12 起无 data 令）· pretrain 活(ckpt latest_checkpointed_iteration=620000 ✅ next 622000 · hf_iter_620000 已导出) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit UD-IQ1_S 232.98GB 0 .incomplete 完好 · 心跳交 loop git_sync（白名单 add）
-                                         下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；1-bit 保持不动；提交交 loop git_sync（自动走 .23 代理）
+PHASE:        例行巡检 + V4 改进建议报告已交付
+  已完成:      ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · **V4 改进建议报告 report_v4_improve_data_zh.html 12-27 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
+                                                    当前动作:     第3216轮：执行用户令「V4 改进建议报告」已交付（Common Crawl/ApexBench/Analog Design Bench/Anthropic RSI/MiniCPM5 逐条核实 · 8 条可落地建议）· 修复 V4 令被 auto-commit 覆盖 · pretrain 活(ckpt 620000 ✅ next 622000) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit UD-IQ1_S 232.98GB 0 .incomplete 完好 · 心跳交 loop git_sync（白名单 add）
+                                         下一步:       等新 data 用户令；8 条建议中 P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续主动推进；S3 分词等 S2 完成(~2027-01-03)后恢复；提交交 loop git_sync（自动走 .23 代理）
                                           阻塞:         无
 ```
