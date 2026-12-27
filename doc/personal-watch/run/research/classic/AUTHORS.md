@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 00:0x · r605 · 00:00 时窗）**：作者 **3262** 人（编号最大 **3262**，本轮 **+43**）：`#1407 RewardBench` → 新 **Nathan Lambert #3220 / Valentina Pyatkin #3221 / Jacob Morrison #3222 / LJ Miranda #3223 / Khyathi Chandu #3224 / Nouha Dziri #3225 / Sachin Kumar #3226 / Tom Zick #3227 / Noah A. Smith #3228 / Hannaneh Hajishirzi #3229**（10；论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕；只建档；既有 **Bill Yuchen Lin #199 / Yejin Choi #2939** 增补 #1407 代表作）；`#1408 SmolLM2` → 新 **Loubna Ben Allal #3230 / Anton Lozhkov #3231 / Elie Bakouch #3232 / Gabriel Martín Blázquez #3233 / Guilherme Penedo #3234 / Lewis Tunstall #3235 / Andrés Marafioti #3236 / Hynek Kydlíček #3237 / Agustín Piqueres Lajarín #3238 / Vaibhav Srivastav #3239 / Joshua Lochner #3240 / Caleb Fahlgren #3241 / Xuan-Son Nguyen #3242 / Clémentine Fourrier #3243 / Ben Burtenshaw #3244 / Hugo Larcher #3245 / Haojun Zhao #3246 / Cyril Zakka #3247 / Mathieu Morlon #3248 / Colin Raffel #3249 / Leandro von Werra #3250 / Thomas Wolf #3251**（22；论文时 Hugging Face〔PDF 首页〕；只建档）；`#1409 OmegaPRM` → 新 **Liangchen Luo #3252 / Yinxiao Liu #3253 / Rosanne Liu #3254 / Samrat Phatale #3255 / Meiqi Guo #3256 / Harsh Lara #3257 / Yunxuan Li #3258 / Lei Shu #3259 / Lei Meng #3260 / Jiao Sun #3261 / Abhinav Rastogi #3262**（11；论文时 Google DeepMind / Google〔PDF 首页〕；只建档；既有 **Yun Zhu #2224** 增补 #1409 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-27 21:0x · r602 · 21:00 时窗）**：作者 **3175** 人（编号最大 **3175**，本轮 **+39**）：`#1398 Hungry Hungry Hippos（H3）` → 新 **Daniel Y. Fu #3137 / Khaled K. Saab #3138 / Armin W. Thomas #3139**（3；论文时 Stanford University / University at Buffalo, SUNY〔PDF 首页〕；只建档；既有 **Tri Dao #1 / Atri Rudra #1423 / Christopher Ré #1424** 增补 #1398 代表作）；`#1399 LAION-400M` → 新 **Richard Vencu #3140 / Romain Beaumont #3141 / Robert Kaczmarczyk #3142 / Clayton Mullis #3143 / Aarush Katta #3144 / Theo Coombes #3145 / Jenia Jitsev #3146 / Aran Komatsuzaki #3147**（8；论文时 LAION / Gentec Data / Technical University of Munich / Juelich Supercomputing Center / Georgia Institute of Technology, EleutherAI〔PDF 首页〕；只建档；既有 **Christoph Schuhmann #2474** 增补 #1399 代表作）；`#1400 The Rise and Potential of Large Language Model Based Agents: A Survey` → 新 **Zhiheng Xi #3148 / Wenxiang Chen #3149 / Xin Guo #3150 / Wei He #3151 / Yiwen Ding #3152 / Boyang Hong #3153 / Ming Zhang #3154 / Junzhe Wang #3155 / Senjie Jin #3156 / Enyu Zhou #3157 / Rui Zheng #3158 / Xiaoran Fan #3159 / Xiao Wang #3160 / Limao Xiong #3161 / Yuhao Zhou #3162 / Weiran Wang #3163 / Changhao Jiang #3164 / Yicheng Zou #3165 / Xiangyang Liu #3166 / Zhangyue Yin #3167 / Shihan Dou #3168 / Rongxiang Weng #3169 / Wensen Cheng #3170 / Qi Zhang #3171 / Wenjuan Qin #3172 / Yongyan Zheng #3173 / Xuanjing Huang #3174 / Tao Gui #3175**（28；论文时 Fudan NLP Group, Fudan University〔PDF 首页〕；只建档；⚠️ Yuhao Zhou #3162〔Fudan〕与既有 #3114〔DPM-Solver / Tsinghua〕同名不同人，未合并；既有 **Xipeng Qiu #289** 增补 #1400 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
 > **当前计数（2026-12-27 20:0x · r601 · 20:00 时窗）**：作者 **3136** 人（编号最大 **3136**，本轮 **+24**）：`#1395 DPM-Solver` → 新 **Cheng Lu #3113 / Yuhao Zhou #3114 / Fan Bao #3115 / Jianfei Chen #3116 / Chongxuan Li #3117 / Jun Zhu #3118**（6；论文时 Tsinghua University / Renmin University of China〔PDF 首页〕；只建档）；`#1396 Large Language Models Are Human-Level Prompt Engineers（APE）` → 新 **Yongchao Zhou #3119 / Andrei Ioan Muresanu #3120 / Ziwen Han #3121 / Keiran Paster #3122 / Silviu Pitis #3123 / Harris Chan #3124**（6；论文时 University of Toronto / Vector Institute / University of Waterloo〔PDF 首页〕；只建档；既有 **Jimmy Ba #100** 增补 #1396 代表作）；`#1397 Hopfield Networks is All You Need` → 新 **Hubert Ramsauer #3125 / Bernhard Schäfl #3126 / Johannes Lehner #3127 / Philipp Seidl #3128 / Michael Widrich #3129 / Thomas Adler #3130 / Lukas Gruber #3131 / Markus Holzleitner #3132 / Milena Pavlović #3133 / Geir Kjetil Sandve #3134 / Victor Greiff #3135 / David Kreil #3136**（12；论文时 ELLIS Unit Linz / JKU Linz / IARAI / University of Oslo〔PDF 首页〕；只建档；既有 **Michael Kopp #2610 / Günter Klambauer #633 / Johannes Brandstetter #2611 / Sepp Hochreiter #630** 增补 #1397 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
 > **当前计数（2026-12-27 19:0x · r600 · 19:00 时窗）**：作者 **3112** 人（编号最大 **3112**，本轮 **+12**）：`#1392 RAFT` → 新 **Zachary Teed #3101**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1392 代表作）；`#1393 Video-LLaVA` → 新 **Bin Lin #3102 / Yang Ye #3103 / Bin Zhu #3104 / Jiaxi Cui #3105 / Munan Ning #3106 / Peng Jin #3107 / Li Yuan #3108**（7；论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI4S / PandaVilla Tech Limited〔PDF 首页〕；只建档）；`#1394 Logic-LM` → 新 **Liangming Pan #3109 / Alon Albalak #3110 / Xinyi Wang #3111 / William Yang Wang #3112**（4；论文时 University of California, Santa Barbara〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -3433,7 +3434,7 @@
 |:--|:--|
 | 姓名 | Bill Yuchen Lin（林禹臣；拼音姓名族属 ⇒ 中文信） |
 | 机构 | **Allen Institute for AI（Ai2）**（Magpie 末位/通讯作者，B 轨 #218；原 USC） |
-| 代表论文 | **Magpie: Alignment Data Synthesis from Scratch by Prompting Aligned LLMs with Nothing**（arXiv `2406.08464`）· 另有推理 / 常识评测系列 |
+| 代表论文 | **Magpie: Alignment Data Synthesis from Scratch by Prompting Aligned LLMs with Nothing**（arXiv `2406.08464`）· 另有推理 / 常识评测系列 · RewardBench（**#1407** 第 5 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
 | 邮箱 | **`bill@yuchenlin.xyz`**（本人现行主页 `https://yuchenlin.xyz/` 2026-11-18 实测 `200` / 38,590 B，页内明文） |
 | 主页 | <https://yuchenlin.xyz/>（`200`） |
 | X 账号 | **`@billyuchenlin`**（来源：上述主页页内 `href` → `twitter.com/billyuchenlin`；⚠️ 本轮 `x.com` TLS `000`，**未做 `og:title` 双源核验**） |
@@ -29914,7 +29915,7 @@
 |:--|:--|
 | 姓名 | Yun Zhu（`语言=中文(判据=拼音姓名；华人学者在 Google DeepMind 也写中文；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Corrective Retrieval Augmented Generation（**#1207** 三作；arXiv:2401.15884v3） |
+| 代表论文 | Corrective Retrieval Augmented Generation（**#1207** 三作；arXiv:2401.15884v3）· OmegaPRM（**#1409** 第 9 作者；arXiv:2406.06592v2） |
 | 邮箱 | PDF 首页明文 `yunzhu@google.com`（仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39262,7 +39263,7 @@
 |:--|:--|
 | 姓名 | Yejin Choi（`语言=韩文(判据=韩文姓名族属 + 美国 UW/AI2 机构)；未发信`） |
 | 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2） |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
 | 邮箱 | PDF 首页明文 `yejinc@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -42910,3 +42911,561 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：晶体结构联合扩散 + 材料设计 → serves **vision / designflow / zhulong / data / pretrain**；未发信：旧邮箱（仅记录）+ 无 xianlun 中文版。 |
+### 3220. Nathan Lambert（待跟踪（只建档）· #1407 #1407/1409 第 一作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nathan Lambert（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 一作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页明文 `nathanl@allenai.org`（按 PDF 原样记录，仅对应作者） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3221. Valentina Pyatkin（待跟踪（只建档）· #1407 #1407/1409 第 二作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Valentina Pyatkin（`语言=英文(判据=姓氏族属不确定〔疑俄/犹〕+ AllenAI/UW 机构；英文兜底)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 二作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3222. Jacob Morrison（待跟踪（只建档）· #1407 #1407/1409 第 三作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacob Morrison（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 三作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3223. LJ Miranda（待跟踪（只建档）· #1407 #1407/1409 第 四作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | LJ Miranda（`语言=英文(判据=菲律宾姓名族属不确定 + AllenAI/UW 机构；英文兜底)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 四作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3224. Khyathi Chandu（待跟踪（只建档）· #1407 #1407/1409 第 第 6 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Khyathi Chandu（`语言=英文(判据=印度姓名族属 + AllenAI/UW 机构；英文兜底)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 6 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3225. Nouha Dziri（待跟踪（只建档）· #1407 #1407/1409 第 第 7 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nouha Dziri（`语言=英文(判据=姓名族属不确定〔北非/阿拉伯〕+ AllenAI/UW 机构；英文兜底)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 7 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3226. Sachin Kumar（待跟踪（只建档）· #1407 #1407/1409 第 第 8 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sachin Kumar（`语言=英文(判据=印度姓名族属 + AllenAI/UW 机构；英文兜底)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 8 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3227. Tom Zick（待跟踪（只建档）· #1407 #1407/1409 第 第 9 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom Zick（`语言=英文(判据=英语姓名族属 + Berkman Klein Center, Harvard Law 机构)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 9 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3228. Noah A. Smith（待跟踪（只建档）· #1407 #1407/1409 第 第 11 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Noah A. Smith（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 11 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3229. Hannaneh Hajishirzi（待跟踪（只建档）· #1407 #1407/1409 第 第 12 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hannaneh Hajishirzi（`语言=英文(判据=伊朗裔姓名族属 + AllenAI/UW 机构；英文兜底)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 12 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3230. Loubna Ben Allal（待跟踪（只建档）· #1408 #1407/1408 第 一作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Loubna Ben Allal（`语言=英文(判据=姓名族属不确定〔北非/阿拉伯〕+ Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 一作（共同一作） 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页明文 `loubna@hf.co`（按 PDF 原样记录，仅对应作者） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3231. Anton Lozhkov（待跟踪（只建档）· #1408 #1407/1408 第 二作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anton Lozhkov（`语言=英文(判据=姓氏 Lozhkov 疑东欧/俄但不确定 + Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 二作（共同一作） 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3232. Elie Bakouch（待跟踪（只建档）· #1408 #1407/1408 第 三作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elie Bakouch（`语言=英文(判据=姓名族属不确定 + Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 三作（共同一作） 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3233. Gabriel Martín Blázquez（待跟踪（只建档）· #1408 #1407/1408 第 四作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabriel Martín Blázquez（`语言=西班牙语(判据=姓名族属 Martín/Blázquez + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 四作（共同一作） 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3234. Guilherme Penedo（待跟踪（只建档）· #1408 #1407/1408 第 第 5 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guilherme Penedo（`语言=葡萄牙语(判据=姓名族属 Guilherme Penedo + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 5 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3235. Lewis Tunstall（待跟踪（只建档）· #1408 #1407/1408 第 第 6 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lewis Tunstall（`语言=英文(判据=英语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 6 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3236. Andrés Marafioti（待跟踪（只建档）· #1408 #1407/1408 第 第 7 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrés Marafioti（`语言=英文(判据=姓名族属不确定〔西/意〕+ Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 7 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3237. Hynek Kydlíček（待跟踪（只建档）· #1408 #1407/1408 第 第 8 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hynek Kydlíček（`语言=英文(判据=捷克姓名族属 + Hugging Face 机构；非四语清单 ⇒ 英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 8 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3238. Agustín Piqueres Lajarín（待跟踪（只建档）· #1408 #1407/1408 第 第 9 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Agustín Piqueres Lajarín（`语言=西班牙语(判据=姓名族属 Agustín/Piqueres/Lajarín + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 9 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3239. Vaibhav Srivastav（待跟踪（只建档）· #1408 #1407/1408 第 第 10 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vaibhav Srivastav（`语言=英文(判据=印度姓名族属 + Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 10 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3240. Joshua Lochner（待跟踪（只建档）· #1408 #1407/1408 第 第 11 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joshua Lochner（`语言=英文(判据=英语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 11 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3241. Caleb Fahlgren（待跟踪（只建档）· #1408 #1407/1408 第 第 12 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Caleb Fahlgren（`语言=英文(判据=英语/北欧姓名族属 + Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 12 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3242. Xuan-Son Nguyen（待跟踪（只建档）· #1408 #1407/1408 第 第 13 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuan-Son Nguyen（`语言=英文(判据=越南姓名族属 + Hugging Face 机构；非四语清单 ⇒ 英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 13 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3243. Clémentine Fourrier（待跟踪（只建档）· #1408 #1407/1408 第 第 14 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Clémentine Fourrier（`语言=法语(判据=法语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 14 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3244. Ben Burtenshaw（待跟踪（只建档）· #1408 #1407/1408 第 第 15 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Burtenshaw（`语言=英文(判据=英语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 15 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3245. Hugo Larcher（待跟踪（只建档）· #1408 #1407/1408 第 第 16 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hugo Larcher（`语言=法语(判据=法语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 16 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3246. Haojun Zhao（待跟踪（只建档）· #1408 #1407/1408 第 第 17 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haojun Zhao（`语言=中文(判据=拼音姓名族属 Zhao Haojun + Hugging Face 机构；华人学者在海外也写中文)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 17 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3247. Cyril Zakka（待跟踪（只建档）· #1408 #1407/1408 第 第 18 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cyril Zakka（`语言=英文(判据=姓名族属不确定〔黎巴嫩/阿拉伯〕+ Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 18 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3248. Mathieu Morlon（待跟踪（只建档）· #1408 #1407/1408 第 第 19 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mathieu Morlon（`语言=法语(判据=法语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 19 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3249. Colin Raffel（待跟踪（只建档）· #1408 #1407/1408 第 第 20 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Colin Raffel（`语言=英文(判据=英语姓名族属 + Hugging Face 机构)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 20 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3250. Leandro von Werra（待跟踪（只建档）· #1408 #1407/1408 第 第 21 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leandro von Werra（`语言=英文(判据=姓名族属不确定〔葡/德〕+ Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 21 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页明文 `leandro@hf.co`（按 PDF 原样记录，仅对应作者） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3251. Thomas Wolf（待跟踪（只建档）· #1408 #1407/1408 第 第 22 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Wolf（`语言=英文(判据=姓名族属不确定〔德/法〕+ Hugging Face 机构；英文兜底)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 22 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 邮箱 | PDF 首页明文 `thomas@hf.co`（按 PDF 原样记录，仅对应作者） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.7B 数据中心式小模型（~11T tokens 多阶段 + FineMath/Stack-Edu/SmolTalk + 上下文 2k→8k）→ serves **SLM / data / pretrain / zhulong / harness**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3252. Liangchen Luo（待跟踪（只建档）· #1409 #1407/1409 第 一作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liangchen Luo（`语言=中文(判据=拼音姓名族属 Luo Liangchen + Google DeepMind 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 一作（共同一作） 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页明文 `luolc@google.com`（按 PDF 原样记录，仅对应作者） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3253. Yinxiao Liu（待跟踪（只建档）· #1409 #1407/1409 第 二作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yinxiao Liu（`语言=中文(判据=拼音姓名族属 Liu Yinxiao + Google DeepMind 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 二作（共同一作） 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页明文 `canoee@google.com`（按 PDF 原样记录，仅对应作者） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3254. Rosanne Liu（待跟踪（只建档）· #1409 #1407/1409 第 三作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rosanne Liu（`语言=中文(判据=拼音姓名族属 Liu + Google DeepMind 机构；华人学者在海外也写中文)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 三作 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3255. Samrat Phatale（待跟踪（只建档）· #1409 #1407/1409 第 第 4 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samrat Phatale（`语言=英文(判据=印度姓名族属 + Google DeepMind 机构；英文兜底)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 4 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3256. Meiqi Guo（待跟踪（只建档）· #1409 #1407/1409 第 第 5 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Meiqi Guo（`语言=中文(判据=拼音姓名族属 Guo Meiqi + Google DeepMind 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 5 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3257. Harsh Lara（待跟踪（只建档）· #1409 #1407/1409 第 第 6 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harsh Lara（`语言=英文(判据=印度姓名族属 + Google DeepMind 机构；英文兜底)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 6 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3258. Yunxuan Li（待跟踪（只建档）· #1409 #1407/1409 第 第 7 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunxuan Li（`语言=中文(判据=拼音姓名族属 Li Yunxuan + Google 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 7 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3259. Lei Shu（待跟踪（只建档）· #1409 #1407/1409 第 第 8 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Shu（`语言=中文(判据=拼音姓名族属 Shu Lei + Google DeepMind 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 8 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3260. Lei Meng（待跟踪（只建档）· #1409 #1407/1409 第 第 10 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Meng（`语言=中文(判据=拼音姓名族属 Meng Lei + Google 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 10 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3261. Jiao Sun（待跟踪（只建档）· #1409 #1407/1409 第 第 11 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiao Sun（`语言=中文(判据=拼音姓名族属 Sun Jiao + Google 机构)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 11 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
+
+### 3262. Abhinav Rastogi（待跟踪（只建档）· #1409 #1407/1409 第 第 12 作者 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhinav Rastogi（`语言=英文(判据=印度姓名族属 + Google DeepMind 机构；英文兜底)`） |
+| 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 第 12 作者 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |

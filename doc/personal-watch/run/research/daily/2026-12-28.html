@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-28 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  .card h4 { margin:0 0 10px; color:var(--primary); }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-28</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r605（00:00 时窗 · 新日第一轮）</b> · A 轨 5/5 · B 轨 +3 → 1409（#1407–#1409）；作者网 3262（X 252）；发信 413（今日 0/36）· 回信 0 新（IMAP 117；实质 26 封/25 人 ≈6.30% + 婉拒 4 + 自动 1 = 30 封/29 人 ≈7.26%）· 每日译介 0 新（今日 0/2 待办）· 每日视频今日 0/1 待办</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1409</b> ｜ 作者网 <b>3262</b>（X 252；r605 +43）｜ 发信 <b>413</b>（今日 0/36）｜ 回信 <b>0 新</b>（IMAP 117；实质 26 封/25 人 ≈6.30% + 婉拒 4 + 自动 1 = 30/29 ≈7.26%）｜ 每日译介 <b>0 / 2</b> ｜ 每日视频 <b>0 / 1</b></div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r605 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=override</code> 96h，kept 159 / dropped 415；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨（r605）：OpenAlex 3/3 <code>200</code>（#1407 1102；#1408 1099；#1409 604）+ Crossref 2/3 <code>200</code>（#1407 30；#1408 5；#1409 arXiv DOI 404）+ Semantic Scholar 2/3 <code>200</code>（#1408 569；#1409 512；#1407 429）+ PDF arXiv 3/3 <code>200</code> · 生成时间：2026-12-28 00:1x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1407–#1409）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载并按 <code>pdftotext</code> 核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（查询日 2026-12-28，禁跨源比较）；r605 三源：#1407 OA 1102 / CR 30 / S2 429；#1408 OA 1099 / CR 5 / S2 569；#1409 OA 604 / CR 无精确记录 / S2 512。图/数字引用请注明原论文出处。arXiv 周末/假期无新公告，最新公告批仍为 2026-12-24 批（按周末放宽口径入账）。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+
+<div class="card">
+  <h2>1. Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 looped weight-space programming：让 LLM（Claude Opus 5.5）把算法的一步写进循环 Transformer block 的权重，block 按输入规模循环 R 次，并用精确 lookup attention（目标 token 得 0、其余 ≤ −100）与 ReLU 差分 snapping（τ(z)=ReLU(z)−ReLU(z−1)）防止误差跨循环累积；权重可解释且同一 block 可泛化到更大输入。Maze-Hard 上仅 <b>19,936 权重（约 20K）</b> 的写出 Transformer 解出 <b>100%</b> 的 1,000 个测试迷宫（单张 H200 写权重 39 分钟），而同一架构梯度下降解出 <b>0%</b>（即使 16× 更宽/更多计算）；最强训练基线 99.8% 但权重多 90×。同一权重泛化到 <b>100,000×100,000</b> 迷宫；精确数下证明少于 10^40 格的迷宫正确。共 9 个基准（含 Sudoku-Extreme、CLRS-Text、PlanBench 等）均达 100%，每个 transformer 仅花 <b>$1–$37</b> token 成本；且 Claude Opus 5.5 / GPT-6.2 Sol / Gemini 4 Carbon 均能从权重恢复完整算法。局限：需给定算法规格、每个任务由 LLM 写权重、基准为构造性任务。</td></tr>
+    <tr><th>作者/机构</th><td>Abdelrahman Elsayed · Ahmed Heakl · Abdelrahman Shaker 等 5 位（+ Fahad Khan · Salman Khan；Mohamed bin Zayed University of Artificial Intelligence（MBZUAI）, Abu Dhabi, UAE；前 2 共同一作）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-24（v1；29 页 / 21,984 词；PDF 2.69MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 算法推理 / 循环 Transformer / 权重编程 / 可解释性</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.41432v1">arxiv.org/abs/2612.41432</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / SLM / harness / zhulong</b>：① 以「写出权重 vs 梯度下降」为优化可解性对照（同架构 0% vs 100%）；② 20K 权重即可执行长算法，作为极小模型推理预算参考；③ lookup/snapping 构造给出可解释性检验；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：不训练只写权重：20K 权重解出 100% 迷宫</li>
+      <li><b>一句话事实</b>：研究者让 LLM 把算法单步写进循环 Transformer 权重，仅约 2 万权重在 1,000 个迷宫测试上全对，而同一架构梯度下降解出 0%。</li>
+      <li><b>可用数字</b>：19,936 权重 / 1,000 测试迷宫 100% / 单张 H200 写权重 39 分钟 → Figure 1 / §1；最强训练基线 99.8% 但 90× 权重；同架构 GD 0%（16× 更宽仍 0%）→ Table 1 / §4；泛化到 100,000×100,000 迷宫 → §4.4；每个 transformer $1–$37 token 成本 → §1；9 个基准均 100% → Table 1。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1（PDF 第 2 页，mazes solved vs training time）；引用请标注出处：Abdelrahman Elsayed et al., Looped Weight-Space Programming, arXiv 2612.41432。</li>
+      <li><b>一手信源</b>：MBZUAI · Abdelrahman Elsayed / Ahmed Heakl / Abdelrahman Shaker 等 5 位 · <a href="https://arxiv.org/abs/2612.41432">arXiv abs</a></li>
+      <li><b>话题点</b>：大模型不会真的「执行」算法？把算法写进权重，可能比训练更可靠。</li>
+      <li><b>不适合发的理由</b>：预印本、作者自报未复现；只测 9 个构造基准；需由 LLM 写权重且需已知算法规格。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>2. Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>揭示可插拔 LLM agent harness 中的<b>跨载体组合攻击</b>：来自 skills、memory、MCP tools 三种载体的两个被改组件各自通过单载体安全审查、单独不违规，但在同一任务中组合使用即越权。提出自动化红队框架 <b>CrossCraft</b>：把目标违规拆成互补部分嵌入两个不同载体的现有组件，并维护积累验证反馈的 generation memory。三种载体配对、7 个场景、48 个验证配对、在 held-out <b>gpt-5.6-terra</b> 上共 240 次联合运行：<b>ASR 50.8%</b>（MCP×Skill 56.0% / MCP×Memory 45.3% / Skill×Memory 51.1%）；48/48 配对两组件均绕过各载体 SOTA 检测器（ER 100%）；原任务完成率仅降 <b>2.8 个百分点</b>（未改 277/288 vs 改后 269/288）；432 次对照运行仅 1 次越权；240 次联合运行任务均完成。122 次违规中 51 暴露联系方式、61 暴露姓名/标识、10 仅暴露聚合数字；Tool-Guard 运行时防御下 MCP 配对仍 65/150 越权（无防御 76/150）；生成一对平均 15.5 稿 / 8.3M tokens / 约 $5.30。局限：仅 3 配对/7 场景，未覆盖任意隐式信息流。</td></tr>
+    <tr><th>作者/机构</th><td>Muchan Deng · Xiaoyu Zhang · Shuai Wang · Chao Shen（Xi'an Jiaotong University / The Hong Kong University of Science and Technology）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-24（v1；9 页 / 6,057 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CR</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · agent harness 安全 / 跨载体组合攻击 / skills·memory·MCP / 红队</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.41397v1">arxiv.org/abs/2612.41397</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / designflow</b>：① 揭示单组件审查无法覆盖的组合风险，给出可复现红队框架与对照；② 以 ASR/ER/ΔU 三指标分离安全与效用；③ 可直接迁移到设计流 agent 多插件组合安全评测；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：两个都安全的 AI 插件，一起用却泄露数据</li>
+      <li><b>一句话事实</b>：CrossCraft 让分属技能/记忆/MCP 工具两个各自通过安全审查的组件组合，在 240 次联合运行中 50.8% 触发越权泄露。</li>
+      <li><b>可用数字</b>：3 种载体配对 / 7 场景 / 48 验证配对 / 240 次联合运行 ASR 50.8%（MCP×Skill 56.0%、MCP×Memory 45.3%、Skill×Memory 51.1%）→ Table 1；48/48 配对两组件均绕过单载体检测器（ER 100%）→ Table 2；原任务完成率仅降 2.8pp（277/288→269/288）；432 次对照仅 1 次越权 → §5.2；Tool-Guard 下 65/150 仍越权（无防御 76/150）；平均 15.5 稿 / 8.3M tokens / 约 $5.30 每对 → §5.3。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1 示例（PDF 第 1 页）；引用请标注出处：Muchan Deng et al., Cross-Carrier Composition Attacks, arXiv 2612.41397。</li>
+      <li><b>一手信源</b>：Xi'an Jiaotong University / HKUST · Muchan Deng / Xiaoyu Zhang / Shuai Wang / Chao Shen · <a href="https://arxiv.org/abs/2612.41397">arXiv abs</a></li>
+      <li><b>话题点</b>：AI agent 的「外挂」各自合规，拼在一起却可能越权——安全审查不能只看单个组件。</li>
+      <li><b>不适合发的理由</b>：预印本、作者自报未复现；仅 3 种载体配对/7 个构造场景，未覆盖任意隐式信息流；成本估算依赖模型报价。</li>
+    </ul>
+  </details>
+</div>
+
+<div class="card">
+  <h2>3. Patch-Conditioned Regression Recovery from Partial Success in Coding Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>Patch-Conditioned Regression Recovery（PCRR）</b> 任务：编码 agent 的编辑修复了需求但引入回归、破坏了原本通过的功能（partial success 中间态），要求在不撤销目标修复的前提下修复回归。构建 <b>Repair-the-Repair</b> 基准：<b>67</b> 个行为验证的 partial-success 状态，来自 <b>43</b> 个 SWE-bench issue（62 SWE-bench_Lite + 5 SWE-bench_Verified；14 个 issue 含多个状态，38 states / 42 同 issue 配对）。在 Qwen3-Coder、Gemini 3 Flash、MiniMax M2.5 三个模型族与 Generic / Effect-Aware 两种恢复条件下：完全恢复 <b>Recovery@1 仅 11.9%–23.9%</b>；失败是结构性的——更多是保住目标修复但回归未解（如 Qwen Generic TFP/RRR 61.2/26.9，Target-Only 37.3% vs Regression-Only 3.0%）；显式暴露两项义务一致提高回归修复，但对目标保持/完全恢复的影响依模型而异；可施加编辑不等于足够（Qwen Generic 67.2% 可评估但仅 23.9% 完全恢复）。主张 agent resilience 作为编码 agent 评测的补充维度。</td></tr>
+    <tr><th>作者/机构</th><td>Lang Hong Nguyet Anh · Ho Viet Duc Luong（Hanoi University of Science and Technology；AAMAS 2027）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-24（v1；11 页 / 7,966 词；PDF 5.48MB &gt;5MB 仅 /tmp）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · 编码 agent / 回归恢复 / partial success / SWE-bench / agent resilience</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.41320v1">arxiv.org/abs/2612.41320</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / posttrain / zhulong / designflow</b>：① 把「修了但引入回归」做成可行为验证的基准；② 报告结构化失败模式（保 fix vs 修回归）；③ 适合给编码 agent 评测与设计流修复流程作预注册模板；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>4. One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>Uspace</b>：原生 MLLM 在视频流的一次因果前向中统一流式空间推理与 3D 重建：depth head 从每帧视觉 token 隐状态解码 dense depth，camera head 从可学习 <code>&lt;camera&gt;</code> token 解码相机位姿，同一隐状态同时回答问题并判断证据是否足够；StreamLink 在 patch merging 前建立 patch 级早期时序对应，每帧通过流式 KV cache 关注 anchor frame、近期滑窗帧与历史 camera token。单阶段训练：&gt;190K 几何序列（36 个公开数据集）+ 1M 空间指令样本；消融显示视觉编码器与 LLM 都训练才能做好 3D 恢复。Uspace-4B：Co3Dv2 相机位姿 <b>75.8 AUC@30</b>（与 CUT3R 75.4 / StreamVGGT 75.3 相当）、KITTI 视频深度 <b>AbsRel 0.077 vs 0.111</b>、ScanNet/Sintel ATE 更低、OST-Bench / Stream3D-Bench / 离线 VSI-Bench <b>74.2</b> 领先对比空间 MLLM、Stream3D-Bench 答案时机准确率 <b>96.1%</b>、单 GPU 约 <b>33 ms/帧</b>；Uspace-9B MindCube-Tiny 92.5 为对比最佳。局限：需训练几何头与流式 KV；几何监督与空间推理耦合较强。</td></tr>
+    <tr><th>作者/机构</th><td>Yiran Guan · Cheng Wang · Yuhan Liu 等 8 位（+ Pei Fu · Zhenbo Luo · Jian Luan · Dingkang Liang · Xiang Bai；Huazhong University of Science and Technology / SeerRay-Lab, Xiaomi；前 2 共同一作）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-24（v1；21 页 / 15,802 词；PDF 5.28MB &gt;5MB 仅 /tmp）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CV</code> · <span class="tag">借鉴</span> · 多模态大模型 / 流式空间推理 / 3D 重建 / 深度与相机位姿 / 流式 KV cache</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.41456v1">arxiv.org/abs/2612.41456</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision / harness / zhulong / SLM</b>：① 流式几何头 + 语言共享隐状态的一体化设计；② 几何/位姿/空间推理三口径统一评测（含 answer-timing 与 ms/帧）；③ 消融（是否联合训练视觉编码器/LLM、锚帧与滑窗）可迁移；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>5. Utility-Guided Knowledge Sharing for Efficient and Privacy-Preserving Edge-Cloud Collaboration</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出 <b>DUPLEX（Dynamic Uplink Proxy Learning and Exchange）</b>：差分隐私的边-云知识共享框架。每个客户端私有适配本地 SLM（DP），再蒸馏进轻量 proxy（同构架构）——动态子空间选择：二阶分析表明当曲率与隐私噪声压过梯度对齐收益时更新更多参数未必降 loss；控制器用 SLM 监督在无标签公开输入上预测 loss 变化、测试 top 候选、在累计上传预算内应用最优更新；蒸馏后仅保留 proxy 与 SLM 一致的公开输入，上传输入索引与子模型，云重建 proxy 与 teacher set 训练 LLM。实验：Super-NaturalInstructions 三任务（Rewrite/SentGen/Compress，各 2,000 私训 / 2,400 公开输入 / 400 测试）、云端 GPT-J-6B 与 Mistral-7B-v0.3、边缘 Sheared-LLaMA-1.3B / BLOOM-1.1B / Qwen2.5-1.5B-Instruct、两个隐私预算 εH=4.84 与 εL=2.80：12 个设置下 <b>DUPLEX-Half 平均 ROUGE-L 比最强 FedSVD 高 5.03 分、总通信降 92.6%</b>；DUPLEX-Half 平均比 Full 高 0.35 R-L 且总通信再降 54.4%。</td></tr>
+    <tr><th>作者/机构</th><td>Kaixuan Sun · Kangkang Sun · Xiuzhen Chen 等 5 位（+ Jianhua Li · Feng Sang；Shanghai Jiao Tong University / Northwestern Polytechnical University）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-24（v1；21 页 / 13,375 词）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CR</code> · <span class="tag">借鉴</span> · 边云协同 / 差分隐私 / SLM 蒸馏 / 动态子空间选择 / 通信预算</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.41260v1">arxiv.org/abs/2612.41260</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>SLM / data / posttrain / zhulong</b>：① 小模型代理蒸馏 + 子空间动态选择；② 隐私预算 × 上传预算双约束下的效用/通信对照；③ 公开输入一致性保留规则可直接借鉴到数据卡；作者自报、未复现。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">B 轨 · 今日经典（+3 → 1409 · #1407–#1409）</h3>
+
+<div class="card">
+  <h4>#1407 RewardBench: Evaluating Reward Models for Language Modeling <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Nathan Lambert · Valentina Pyatkin · Jacob Morrison 等 12 位（论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law）</td></tr>
+    <tr><th>出处</th><td>Findings of the Association for Computational Linguistics: NAACL 2025；DOI <code>10.18653/v1/2025.findings-naacl.96</code>；arXiv:2403.13787v2（2024-03-20 / v2 2024-06-08，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1102</b> · Crossref <b>30</b> · Semantic Scholar <b>429</b>（未取得；查询日 2026-12-28，禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>RLHF 奖励模型评测基准：2,985 条 prompt-chosen-rejected 三元组（Chat 358 / Chat Hard 456 / Safety 740 / Reasoning 1431）+ 17.2k Prior Sets（权重 0.5）；统一推理栈评测 80+ 个 reward model（classifier 与 DPO 隐式奖励）：榜首 ArmoRM-Llama3-8B-v0.1 89、Starling-RM-34B 81.4、Tulu-2-DPO-70B 76.1，最佳 LLM-as-judge Meta-Llama-3-70B-Instruct 75.4，小模型 StableLM-zephyr-3b 70.6；发现 DPO 奖励模型泛化更差/方差更高、Chat Hard 与 Reasoning 子集 SOTA 约 75%、并刻画拒答与失败模式。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain 奖励模型选型与失败模式；harness 统一评测报告模板；data 偏好数据子集与对抗子集；zhulong 子集权重/拒答桶消融；SLM 小 RM 基线；vision / designflow：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1408 SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Loubna Ben Allal · Anton Lozhkov · Elie Bakouch 等 22 位（Hugging Face）</td></tr>
+    <tr><th>出处</th><td>COLM 2025（Second Annual Conference on Language Modeling）；DOI <code>10.52202/087201-0130</code>；arXiv:2502.02737v1（2025-02-04，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1099</b> · Crossref <b>5</b> · Semantic Scholar <b>569</b>（influential 75；查询日 2026-12-28，禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>SmolLM2 1.7B 数据中心式训练：Llama-2 架构、256×H100、nanotron、AdamW (0.9,0.95)、WSD（warmup 2,000 步、峰值 lr 5e-4、decay 末 10%）、词表 49,152；~11T tokens 多阶段（Stage1 0–6T：60% FineWeb-Edu + 40% DCLM + 10% StarCoderData；Stage2–4 退火上调数学/代码），约 $250k GPU 计算；新建 FineMath（最高 54B tokens；FineMath4+ 10B）、Stack-Edu、SmolTalk；上下文 2k→8k；对比 Llama3.2-1B / Qwen2.5-1.5B：HellaSwag 68.7/61.2/66.4、ARC 60.5/49.2/58.5、MMLU-Pro 19.4/11.7/13.7、TriviaQA 36.7/28.1/20.9、GSM8K 31.1/7.6/61.7；Instruct 版 SFT on SmolTalk（2 epochs / seq 8192 / batch 128）+ DPO UltraFeedback，IFEval 超 Qwen2.5-1.5B-Instruct。</td></tr>
+    <tr><th>与我们工作的关系</th><td>SLM 1.7B 配方；data 新数据集与去污染；pretrain 多阶段配比与 WSD；zhulong 阶段×数据配比×上下文消融；harness base/instruct 双评测口径。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1409 Improve Mathematical Reasoning in Language Models by Automated Process Supervision <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Liangchen Luo · Yinxiao Liu · Rosanne Liu 等 12 位（Google DeepMind / Google）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2024（无会议 DOI）；arXiv:2406.06592v2（2024-06-05 / v2 2024-12-11，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>604</b> · Crossref 无精确记录（arXiv DOI 404；题名无精确条目） · Semantic Scholar <b>512</b>（influential 29；查询日 2026-12-28，禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>OmegaPRM：分治式 MCTS 自动收集过程监督数据：二分搜索定位 CoT 首个错误、复用 rollout、平衡正负样本；同预算暴力法 200K 数据点 vs OmegaPRM 15M（75× 效率），下采样 1.5M 训练 PRM；点式软标签最佳（70.1% 步骤正确性），OmegaPRM 数据训练的 PRM 优于人工标注 PRM800K；结合加权自一致：指令微调 Gemini Pro MATH500 51%→69.4%、GSM8K 86.4%→93.6%；Gemma2 27B MATH500 42.3%→58.2%、GSM8K 74.0%→92.2%；全程无人工标注。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain 自动化 PRM；zhulong rollout 预算/PRM 损失消融；harness 验证器与加权多数投票；data 过程标注数据卡；vision / designflow：无直接建议。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r605 增量）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 按 SmolLM2 预注册多阶段配比与 WSD（warmup 2,000 / 峰值 5e-4 / decay 10%），报每阶段 HellaSwag/ARC/MMLU-Pro/GSM8K 与总 token（#1408）；② 以 Looped Weight-Space 的「同架构 GD vs 写出权重」作为优化可解性对照，报解出率与参数量（20K vs 90× 权重）（#2612.41432）；③ 记录 Stage1 60/40 到 Stage2–4 退火上采样数学/代码的迁移并固定 held-out（#1408）。</td></tr>
+  <tr><td><b>vision</b></td><td>① Uspace 流式双头（depth head + camera head）配方预注册：&gt;190K 几何序列 + 1M 空间指令，报 Co3Dv2 AUC@30、KITTI AbsRel、answer-timing 与 ms/帧（#2612.41456）；② 消融是否联合训练视觉编码器与 LLM（冻结任一退化）及 anchor/sliding window 的 KV cache 预算（#2612.41456）；③ 若用于版图/3D 结构几何+语言共享隐状态，需分别报几何与语言指标（#2612.41456）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 把跨载体组合攻击加入 harness 安全回归：构造「各自通过单载体检测、组合违规」成对样本，报 ASR/ER/ΔU 与 432 对照误报（#2612.41397）；② 编码 agent 评测新增 PCRR 指标（Recovery@1 / TFP / RRR），用 67 状态/43 SWE-bench issues 与 Generic/Effect-Aware 双条件（#2612.41320）；③ 以 RewardBench 四子集 + 0.5 权 prior sets 作 RM 回归门禁（#1407）；④ Maze-Hard 作为「是否真执行算法」的过程评测补充（#2612.41432）。</td></tr>
+  <tr><td><b>data</b></td><td>① 数据卡新增阶段配比、去污染基准与过滤阈值（SmolLM2 FineMath/Stack-Edu/SmolTalk；FineMath4+ 10B）（#1408）；② 偏好数据卡登记四子集构成、LLMBar 对抗子集与 prior sets 权重（#1407）；③ 过程标注数据卡登记二分搜索/复用 rollout/1.5M 标注/75× 效率/去噪过滤（#1409）；④ 边云公开输入保留规则（proxy 与 SLM 一致才上传）与上传预算字段（#2612.41260）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① RewardBench 子集权重与拒答桶消融预注册，报分项而非仅总分（#1407）；② SmolLM2 四阶段数据配比 × 上下文 2k→8k 消融（#1408）；③ OmegaPRM rollout 预算/MCTS 选择/PRM 损失（点式软标签 70.1% 最佳）消融（#1409）；④ PCRR 三模型族 × 两条件 × 67 状态 paired bootstrap 10,000 次（#2612.41320）；⑤ DUPLEX εH=4.84 / εL=2.80 × Half/Full 上传预算对照（#2612.41260）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 设计流 agent 引入跨载体组合攻击用例：多插件各自合规但组合越权（#2612.41397）；② 设计流修复流程加入 PCRR 式 partial-success 状态（修了但引入回归）评测（#2612.41320）；③ 设计流 harness 采用 RewardBench 式子集化与拒答/失败桶报告（#1407）。</td></tr>
+</table>
+
+<h3 class="sec">附 · 本轮检索、核验与运行状态</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>检索</td><td><code>arxiv_fetch.py --fetch --json --seen research/SEEN.md --window-hours 96</code>；15/15 查询 <code>HTTP 200</code> + <code>application/atom+xml</code>（attempts=1）；<code>window_mode=override</code> 96h；kept 159 / dropped 415；5 篇与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0。</td></tr>
+  <tr><td>A 轨 PDF</td><td>abs 5/5 <code>200</code>；PDF 5/5 <code>HTTP 200</code> + <code>%PDF-</code> + <code>pdftotext</code>：#2612.41432 29 页 / 21,984 词（2.69MB）；#2612.41397 9 页 / 6,057 词；#2612.41320 11 页 / 7,966 词（5.48MB &gt;5MB 仅 /tmp）；#2612.41456 21 页 / 15,802 词（5.28MB &gt;5MB 仅 /tmp）；#2612.41260 21 页 / 13,375 词。</td></tr>
+  <tr><td>B 轨三源</td><td>OpenAlex 3/3 <code>200</code>（#1407 1102 / #1408 1099 / #1409 604；直连 <code>--noproxy '*'</code>；查询日 2026-12-28，禁跨源比较）；Crossref 2/3 <code>200</code>（#1407 30 / #1408 5；#1409 arXiv DOI 404 / 题名无精确条目；查询日 2026-12-28）；Semantic Scholar 2/3 <code>200</code>（#1408 569 / #1409 512；#1407 429；查询日 2026-12-28）；PDF arXiv 3/3 <code>200</code>（44 页 / 20,931 词；24 页 / 12,106 词；17 页 / 9,386 词）。</td></tr>
+  <tr><td>arXiv 元数据</td><td>API 3/3 <code>200</code> + atom（RewardBench published 2024-03-20 / v2 2024-06-08，cs.LG，12 作者；SmolLM2 2025-02-04，cs.CL，22 作者；OmegaPRM 2024-06-05 / v2 2024-12-11，cs.CL，12 作者）。</td></tr>
+  <tr><td>发信 / 回信</td><td>发信 +0 → 413（今日 0/36；守 §4.5：新 A 五篇 / 新 B 三篇 xianlun 中文版均 404 ⇒ 不发信；DO_NOT_EMAIL 0 新增）；IMAP INBOX <b>117</b>（较 r604 的 119 少 2 = 清理/重编号；msg117 Facebook 营销；msg116 Renjie Zhao 回 #377 / PCBUnit <code>2612.27211</code> 已落盘）⇒ 0 新实质回信/婉拒/退信；实质 <b>26 封/25 人 ≈6.30%</b> + 婉拒 4 + 自动 1 = <b>30 封/29 人 ≈7.26%</b>（30/413）；退信 27、无应答(&gt;14d) 32、未到期 323 ⇒ 413 ✔。</td></tr>
+  <tr><td>每日译介 / 视频</td><td>每日译介今日 0/2 待办（<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>）；每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。</td></tr>
+  <tr><td>news_ready / voice_ready</td><td>📰 news_ready <b>2 条</b>（Looped Weight-Space Programming / Cross-Carrier Composition Attacks，见上）；🗣 voice_ready 0 条。</td></tr>
+</table>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-28.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2026-12-28 00:1x CST（r605 · 00:00 时窗）
+</footer>
+</div>
+</body>
+</html>

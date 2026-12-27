@@ -5884,3 +5884,8 @@
 | 2026-12-27 | 2612.39844 | DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses | cs.SE | 收录 |
 | 2026-12-27 | 2612.40980 | SURCO: Survivor Compensation for Recurrent State Pruning of State Space Models | cs.AI | 收录 |
 | 2026-12-27 | 2612.40269 | TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments | cs.AI | 收录 |
+| 2026-12-28 | 2612.41432 | Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning | cs.LG | 收录 |
+| 2026-12-28 | 2612.41397 | Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses | cs.CR | 收录 |
+| 2026-12-28 | 2612.41320 | Patch-Conditioned Regression Recovery from Partial Success in Coding Agents | cs.SE | 收录 |
+| 2026-12-28 | 2612.41456 | One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction | cs.CV | 收录 |
+| 2026-12-28 | 2612.41260 | Utility-Guided Knowledge Sharing for Efficient and Privacy-Preserving Edge-Cloud Collaboration | cs.CR | 收录 |
