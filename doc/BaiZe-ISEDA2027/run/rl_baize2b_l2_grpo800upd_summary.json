@@ -1,0 +1,23 @@
+{
+  "model": "rl_baize2b_runs/baize2b_grpo_g8_on_balanced295k_800upd/global_step_800",
+  "base_model": "baize2b_sft_balanced_295k (480k base + balanced_295k SFT)",
+  "task": "L2 six-set eval (limit=100, CPU-only HF transformers)",
+  "gsm8k": 0.39,
+  "math": 0.18,
+  "humaneval": 0.23,
+  "mbpp": 0.21,
+  "bbh": 0.71,
+  "mmlu": 0.24,
+  "l2_avg5": 0.344,
+  "l2_avg6": 0.3267,
+  "cheat_rate": "0/12800 (code=0 throughout, math=0~0.94)",
+  "timestamp": "2026-12-27",
+  "verdict": "NEGATIVE: 800upd l2_avg6=32.67% < 400upd best=33.67%. More RL steps did NOT improve L2. RL on 2.2B BaiZe plateaus/degrades after 400 steps.",
+  "comparison": {
+    "grpo_400upd_best": 0.3367,
+    "grpo_800upd": 0.3267,
+    "delta": -0.01,
+    "base_480k": 0.235,
+    "MiniCPM5-2B_target": 0.585
+  }
+}
