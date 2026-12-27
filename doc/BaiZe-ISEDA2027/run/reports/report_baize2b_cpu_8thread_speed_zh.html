@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baize-2B CPU 8 线程推理速度复测报告 · data 线</title>
+<style>
+:root{--ink:#1c2836;--muted:#5f7080;--line:#dfe6ed;--blue:#2858c8;--bluebg:#edf2ff;--teal:#087e83;--tealbg:#eaf7f6;--amber:#9a5a10;--amberbg:#fff5e7;--red:#b3261e;--redbg:#fdeeee;--green:#1e7d43;--greenbg:#eaf7ef}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:26px 20px 60px}
+header{padding:36px 40px;border-radius:18px;color:#fff;background:linear-gradient(125deg,#111d30,#1b3859 60%,#17606a)}
+.kicker{font-size:12px;letter-spacing:.16em;color:#b5d1e8;font-weight:700}
+h1{font-size:30px;line-height:1.25;margin:14px 0 6px;letter-spacing:-.02em}
+.sub{font-size:15px;color:#d8e5ef}
+section{background:#fff;border:1px solid #e7edf1;border-radius:16px;padding:26px 30px;margin:16px 0}
+h2{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:9px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f6f8fa;color:#566678;font-size:12px;white-space:nowrap}
+tbody tr:nth-child(even) td{background:#f7f9fc}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f3f5f8;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.bignum{font-size:34px;font-weight:800;color:var(--blue);line-height:1.1}
+.call{padding:15px 18px;border-left:4px solid var(--blue);background:var(--bluebg);border-radius:0 10px 10px 0;margin:14px 0}
+.call.teal{border-color:var(--teal);background:var(--tealbg)}
+.call.amber{border-color:#cf8a2d;background:var(--amberbg)}
+.call.red{border-color:var(--red);background:var(--redbg)}
+.call.green{border-color:var(--green);background:var(--greenbg)}
+pre{background:#f4f6f9;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.55;overflow-x:auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px}
+.tag.ok{background:var(--greenbg);color:var(--green)}
+.tag.warn{background:var(--amberbg);color:var(--amber)}
+.tag.bad{background:var(--redbg);color:var(--red)}
+.footer{text-align:center;color:#738292;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">DATA LINE · CPU 推理复测 · 2026-12-27</div>
+<h1>Baize-2B CPU 8 线程推理速度复测</h1>
+<div class="sub">复测 2026-11-04 #1355 的 llama-bench 数字（F16 GGUF / 8 线程 / tg64）· 实测机位 10.239.2.29</div>
+</header>
+
+<section>
+<h2>① 一句话结论</h2>
+<p class="bignum">8 线程 decode = 21.36 ± 0.42 t/s</p>
+<p><span class="tag ok">复测命中</span>该值与历史 #1355 记录「<span class="mono">tg64 = 21 t/s</span>」高度一致（21.36 vs 21，同口径：Baize-2B / llama.cpp F16 GGUF / 8 线程 / tg64）。</p>
+<div class="call red"><b>⚠️ 关键局限（必须一起读，不可单独引用 21.36）：</b>该 GGUF 存在 <b>Mamba2 数值 bug</b>——llama-cli 生成「The capital of France is」时输出的是 <span class="mono">&lt;im_start|im_end&gt;</span> 乱码 token，而非自然语言。因此 <b>21.36 t/s 是「数值破损的 llama.cpp Nemotron-H 实现」的吞吐，不是「可用模型的解码速度」</b>。与此同时，HF transformers 的 CPU 路径也被阻断（见 §⑤）：模型可加载、但前向因 <span class="mono">causal_conv1d</span> 仅支持 CUDA 而崩溃。综上，当前工具链下 Baize-2B <b>没有可用的 CPU 解码路径</b>。</div>
+</section>
+
+<section>
+<h2>② 实测表（mean ± std，n 次重复）</h2>
+<table>
+<thead><tr><th>线程</th><th>pp128 提示处理 (t/s)</th><th>tg64 逐 token 生成 (t/s)</th><th>n</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>40.81 ± 14.14</td><td>10.05 ± 0.76</td><td>3</td></tr>
+<tr><td><b>8</b></td><td>97.68 ± 47.13</td><td><b>21.36 ± 0.42</b></td><td>3</td></tr>
+<tr><td>16</td><td>146.91 ± 104.70</td><td>28.09 ± 0.37</td><td>3</td></tr>
+</tbody></table>
+<p class="small"><b>说明</b>：pp128（提示处理）方差极大，是并发训练负载（pretrain 700k 满载，机器 load≈31）干扰所致；tg64（逐 token 生成）方差很小（±0.42），是稳定可靠的数字。8 线程下 pp128 的 5 次单次值（<span class="mono">-r 5 -o json</span> 另取）：<span class="mono">[40.54, 77.83, 116.26, 115.76, 105.78] t/s</span>（均值 91.23）。tg64 因方差极小，以 mean±std 报告即可。</p>
+</section>
+
+<section>
+<h2>③ 环境口径（复现必需）</h2>
+<table>
+<thead><tr><th>项</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>机器</td><td><span class="mono">whag0pgpuap29</span>（10.239.2.29）</td></tr>
+<tr><td>CPU</td><td>Intel(R) Xeon(R) Platinum 8480+ · 224 核</td></tr>
+<tr><td>内存</td><td>2015 GB（实测 free 时 load≈31，pretrain 700k 满载中，纯 CPU 任务未抢占 GPU）</td></tr>
+<tr><td>llama.cpp build</td><td><span class="mono">149f5641b</span>（build number 12098）· <span class="mono">/nas_train/app.e0031982/code/llama.cpp/build/bin/llama-bench</span></td></tr>
+<tr><td>模型 ckpt</td><td><span class="mono">hf_iter_10000/out_f16.gguf</span>（Nemotron-H 混合 Mamba2，2.220B 参数，4.44 GB，F16）</td></tr>
+<tr><td>GGUF SHA256</td><td class="mono">dfcd06715db8678ba41de0de8a4f2907550023fb70de8694aadbad66b5e4368c</td></tr>
+<tr><td>GGUF mtime</td><td>2026-11-04 20:39:36（即 #1355 使用的 F16 GGUF）</td></tr>
+<tr><td>降权</td><td><span class="mono">nice -n 19</span> · 限 8 线程 <span class="mono">-t 8</span></td></tr>
+<tr><td>参数</td><td><span class="mono">-p 128 -n 64 -r 3 --no-warmup</span>（pp128 / tg64）</td></tr>
+</tbody></table>
+<p class="small"><b>说明</b>：llama.cpp 的模型标签显示「nemotron_h 9B F16」，是 llama.cpp 的 size_label 推断瑕疵；实际参数量以 json 的 <span class="mono">model_n_params = 2,220,268,032</span> 为准。</p>
+</section>
+
+<section>
+<h2>④ 与历史 #1355 的 21 t/s 对照</h2>
+<table>
+<thead><tr><th>口径</th><th>#1355（2026-11-04）</th><th>本轮（2026-12-27）</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>pp128 (t/s)</td><td>82</td><td>97.68 ± 47.13</td><td>同量级（均高方差）</td></tr>
+<tr><td>tg64 (t/s)</td><td>21</td><td>21.36 ± 0.42</td><td><span class="tag ok">一致</span></td></tr>
+<tr><td>模型 / 后端 / 线程</td><td>Baize-2B F16 GGUF / llama-bench / 8 线程</td><td>同（同一份 out_f16.gguf，SHA 同）</td><td>同口径</td></tr>
+<tr><td>数值正确性</td><td>「Mamba2 数值 bug」为 #1355 根因</td><td>复现：输出 &lt;im_start|im_end&gt; 乱码</td><td><span class="tag bad">均数值破损</span></td></tr>
+</tbody></table>
+<p>结论：<b>tg64 复测 21.36 与历史 21 一致</b>；但两条记录都是同一份数值破损 GGUF 的吞吐，都不能当「可用解码速度」引用。</p>
+</section>
+
+<section>
+<h2>⑤ 局限性（负结果照写）</h2>
+<div class="call amber"><b>局限一 · GGUF 数值 bug：</b>F16 GGUF 可加载、可跑、可测速（llama-bench 正常输出），但生成内容为乱码（<span class="mono">&lt;im_start|im_end&gt;</span> 反复）。根因是 llama.cpp 对 Nemotron-H（混合 Mamba2/SSM）的实现有数值缺陷，Mamba2 层的选择性扫描/卷积在转换后数值错误。速度数字本身可信（后端确实在做计算），但对应的是「错误实现」的计算量。</div>
+<div class="call amber"><b>局限二 · HF CPU 路径被阻断：</b>改用 HF transformers（<span class="mono">p6_tf5</span> 版 5.17.0，含 <span class="mono">nemotron_h</span>）加载最新 ckpt <span class="mono">hf_iter_620000</span>：模型成功加载（4.2s，2.220B 参数，float32），但前向在 Mamba2 层崩溃——<span class="mono">RuntimeError: Expected x.is_cuda() to be true</span>，来自 <span class="mono">causal_conv1d</span>（Mamba2 conv1d/SSM kernel 仅 CUDA，无纯 PyTorch CPU 回退）。因此 <b>HF 路径在 CPU 上也无法给出可用 decode 速度</b>。</div>
+<div class="call red"><b>局限三 · 「约 30 token/s」无处复现：</b>V4 §06 注释原写「2B 模型 CPU 8 线程解码约 30 token/s」，全库无任何实测记录支撑；本轮用两种后端（llama.cpp / HF）均无法复现出一个「可用」的 30 或 21 t/s。唯一可溯源数字是 21 t/s（数值破损口径）。该结论已同步回 V4 §06。</div>
+<div class="call"><b>局限四 · 口径边界：</b>① 本报告数字全部来自 <span class="mono">hf_iter_10000</span> 的 GGUF（#1355 同款），不是最新 <span class="mono">hf_iter_620000</span>；② 机器并发满载（load≈31），pp128 类「提示处理」数字不可靠，只有 tg64 稳定；③ CPU 数字与 GPU 完全不可比，仅用于「CPU 场景是否可行」的判断。</div>
+</section>
+
+<section>
+<h2>⑥ 复现命令</h2>
+<p>以下命令可直接在 <span class="mono">10.239.2.29</span> 上复现（共享 NFS，路径同）：</p>
+<pre># 1) llama-bench 测速（8 线程，pp128/tg64，3 次重复）
+cd /nas_train/app.e0031982/code/llama.cpp
+nice -n 19 ./build/bin/llama-bench \
+  -m /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_10000/out_f16.gguf \
+  -t 8 -p 128 -n 64 -r 3 --no-warmup
+
+# 2) 数值正确性 sanity check（会输出 &lt;im_start|im_end&gt; 乱码，即数值 bug）
+nice -n 19 ./build/bin/llama-cli \
+  -m /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_10000/out_f16.gguf \
+  -t 8 -n 32 -p "The capital of France is" --no-display-prompt
+
+# 3) GGUF SHA256 校验
+sha256sum /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/hf_iter_10000/out_f16.gguf
+# 期望 = dfcd06715db8678ba41de0de8a4f2907550023fb70de8694aadbad66b5e4368c
+
+# 4) HF transformers CPU 路径（会因 causal_conv1d CUDA-only 崩溃，即局限二）
+PYTHONNOUSERSITE=1 PYTHONPATH=/nas_train/app.e0031982/code/BaiZe-ISEDA2027/p6_tf5 NTHREADS=8 \
+nice -n 19 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python \
+  /nas_train/app.e0031982/tmp/opencode/baize2b_hf_cpu_speed.py</pre>
+<p class="small">实测落盘：llama-bench json 输出见 §② 附注；HF 脚本 <span class="mono">/nas_train/app.e0031982/tmp/opencode/baize2b_hf_cpu_speed.py</span>。</p>
+</section>
+
+<section>
+<h2>附：给 V4 §06 的同步结果</h2>
+<p>已将 V4 §06 注释由「约 30 token/s」订正为「约 21 token/s」并加注口径与数值 bug 声明（见 <span class="mono">doc/idea/从基模差距到Specializing_Harness_EDA_Agent_下一步_V4.html</span> §06 方向一注释）。要点：</p>
+<ul>
+<li>唯一可溯源数字 = 21 t/s（Baize-2B，llama.cpp F16 GGUF，llama-bench tg64，8 线程），本轮复测 21.36 ± 0.42。</li>
+<li>该值对应数值破损实现（Mamba2 bug），仅作吞吐参考；当前无可用 CPU 解码路径。</li>
+</ul>
+</section>
+
+<div class="footer">data 线 · CPU 推理复测报告 · 自包含 HTML（0 script / 0 CDN / 0 外链图片）· 2026-12-27</div>
+</div>
+</body>
+</html>
