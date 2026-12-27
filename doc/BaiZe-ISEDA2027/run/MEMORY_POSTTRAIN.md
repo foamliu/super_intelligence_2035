@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:3x] **wake3353 · 心跳+L2 eval 进展+relay 去重**: relay 去重(3→1, 保留 PID3605103 etime~5h, kill 3767640+3789708); **run_l2_missing.sh 修复后重启**(PID3805938, 改用 `$SCRIPT_DIR/$script` 而非根目录脚本, +pgrep 跳过已运行); **3 SFT 健康**: magicoder_245k GPU4 step4140/7684(53.9% 13.9s/step ETA~13h→~16:30); combined_math_80k_600k GPU5 step1060/2524(42% 10.6s/step ETA~4.1h→~07:35); math_heavy_300k_600k GPU6 step220/10507(2.1% 12.0s/step ETA~35h); **L2 eval 进展**: metamath_50k_600k 3/6(gsm8k=44%/math=16%/humaneval=35%, mbpp RUNNING PID3791009, bbh RUNNING PID3805956, mmlu PENDING); openhermes_50k_600k 1/6(gsm8k=25%, math RUNNING PID3751298, rest PENDING); **全模型 L2 汇总**: balanced_295k_600k=37.5%(BEST 6/6), openmath2_50k=29.7%(6/6, bbh=69% NEW), code_enhanced_290k=28.0%(6/6), base=23.5%(6/6); target=58.5%(MiniCPM5-2B); **vision.17 活**(PID1848345); inbox 无新 posttrain 令(RUN_ID374→.29 harness).
+> [03:4x] **wake3354 · 心跳+relay 重启**: relay 死(03:08 起的已退出)→重启(PID3814063); **3 SFT 健康**: magicoder_245k GPU4 step4190/7684(54.5% 13.9s/step ETA~81min→~05:00); combined_math_80k_600k GPU5 step1130/2524(44.8% 10.6s/step ETA~41min→~04:22); math_heavy_300k_600k GPU6 step280/10507(2.7% 12.0s/step ETA~34h); **L2 eval 进展**(无变化): metamath_50k_600k 3/6(gsm8k=44%/math=16%/humaneval=35%, mbpp RUNNING PID3791009 29m, bbh RUNNING PID3805956 11m, mmlu PENDING); openhermes_50k_600k 1/6(gsm8k=25%, math RUNNING PID3751298 1h28m, rest PENDING); run_l2_missing.sh RUNNING(PID3805938); **vision.17 活**(loop PID1848345, MEMORY mtime 02:19, GPU7 idle 0MiB); inbox 无新 posttrain 令(RUN_ID374→.29 harness).
 
-> 📦 **wake3350~3351（2026-12-28 02:4x~02:5x · 心跳 · 已归档）**：relay restart; magicoder 51.8%; combined_math 33.7%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
+> 📦 **wake3350~3353（2026-12-28 02:4x~03:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 51.8%→54.5%; combined_math 33.7%→44.8%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
 
 > [01:2x] **wake3345+ · .12 研究侧备料**: `.12` 会话分析全部 L2 结果+数据配方，**新建 2 个 SFT 数据集**供 `.17` loop 调用：
 > - `sft_math_heavy_300k.jsonl`（336k 例：200k metamath + 50k openmath2 + 31k numinamath + 15k real_math + 41k openhermes 通用；**零代码数据**——code SFT 一致性伤害 humaneval，移除）
@@ -90,9 +90,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step4050/7684(52.7%) 13.9s/step ETA~13h | ✅ 训练中 |
-| 5 | **combined_math_80k_600k SFT** (PID 3669190): hf_iter_600000 base + combined_math_80k, lr=5e-5, 1ep. step940/2524(37.3%) 10.6s/step ETA~4.6h | ✅ 训练中 |
-| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step110/10507(1.0%) 12.1s/step ETA~35h | ✅ 训练中 |
+| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step4190/7684(54.5%) 13.9s/step ETA~81min | ✅ 训练中 |
+| 5 | **combined_math_80k_600k SFT** (PID 3669190): hf_iter_600000 base + combined_math_80k, lr=5e-5, 1ep. step1130/2524(44.8%) 10.6s/step ETA~41min | ✅ 训练中 |
+| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step280/10507(2.7%) 12.0s/step ETA~34h | ✅ 训练中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
