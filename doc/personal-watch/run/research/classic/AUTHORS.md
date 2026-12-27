@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 04:0x · r609 · 04:00 时窗）**：作者 **3416** 人（编号最大 **3416**，本轮 **+62**）：`#1419 CRNN` → 新 **Baoguang Shi #3355 / Xiang Bai #3356 / Cong Yao #3357**（3；论文时 Huazhong University of Science and Technology〔PDF 首页〕；只建档）；`#1420 DBNet` → 新 **Minghui Liao #3358 / Zhaoyi Wan #3359 / Kai Chen #3360**（3；论文时 HUST / Megvii / SJTU / Onlyou Tech〔PDF 首页〕；只建档；既有 **Cong Yao #3357 / Xiang Bai #3356** 增补 #1420 代表作；⚠️ Kai Chen #3360 与既有 #2394〔Google〕/#551 注〔Shanghai AI Lab〕同名不同机构/不同人，未合并）；`#1421 Baichuan 2` → 新 **Aiyuan Yang #3361 / Bin Xiao #3362 / Bingning Wang #3363 / … / Zhiying Wu #3415 / Yaodong Yang #3416**（56；论文时 Baichuan Inc. / Peking University〔PDF 首页〕；只建档；⚠️ 本论文 Feng Wang #3373 与既有 #2545〔YOLOX / Megvii〕同名不同机构，未合并；arXiv API 55 作者含 Ce Bian #3365、PDF v4 55 作者含 Yaodong Yang #3416，两版本名单按并集建档 56 位）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 03:0x · r608 · 03:00 时窗）**：作者 **3354** 人（编号最大 **3354**，本轮 **+19**）：`#1416 Distributed Prioritized Experience Replay` → 新 **Dan Horgan #3336 / John Quan #3337 / David Budden #3338 / Gabriel Barth-Maron #3339**（4；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Matteo Hessel #437 / Hado van Hasselt #477 / David Silver #35** 增补 #1416 代表作）；`#1417 Learning Dexterous In-Hand Manipulation` → 新 **Maciek Chociej #3340 / Arthur Petron #3341 / Matthias Plappert #3342 / Alex Ray #3343 / Josh Tobin #3344 / Peter Welinder #3345 / Lilian Weng #3346**（7；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Marcin Andrychowicz #2653 / Bowen Baker #2146 / Rafal Józefowicz #2346 / Bob McGrew #2409 / Jakub Pachocki #2347 / Glenn Powell #2408 / Jonas Schneider #2352 / Szymon Sidor #2353 / Wojciech Zaremba #1804** 增补 #1417 代表作）；`#1418 ShareGPT4V` → 新 **Lin Chen #3347 / Jinsong Li #3348 / Xiaoyi Dong #3349 / Pan Zhang #3350 / Conghui He #3351 / Jiaqi Wang #3352 / Feng Zhao #3353 / Dahua Lin #3354**（8；论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 02:0x · r607 · 02:00 时窗）**：作者 **3335** 人（编号最大 **3335**，本轮 **+51**）：`#1413 UI-TARS` → 新 **Yujia Qin #3285 / Yining Ye #3286 / Junjie Fang #3287 / Haoming Wang #3288 / Shihao Liang #3289 / Shizuo Tian #3290 / Junda Zhang #3291 / Jiahao Li #3292 / Yunxin Li #3293 / Shijue Huang #3294 / Wanjun Zhong #3295 / Kuanye Li #3296 / Jiale Yang #3297 / Yu Miao #3298 / Woyu Lin #3299 / Longxiang Liu #3300 / Xu Jiang #3301 / Qianli Ma #3302 / Jingyu Li #3303 / Xiaojun Xiao #3304 / Kai Cai #3305 / Chuang Li #3306 / Yaowei Zheng #3307 / Chaolin Jin #3308 / Chen Li #3309 / Xiao Zhou #3310 / Minchao Wang #3311 / Haoli Chen #3312 / Zhaojian Li #3313 / Haihua Yang #3314 / Haifeng Liu #3315 / Feng Lin #3316 / Tao Peng #3317 / Xin Liu #3318 / Guang Shi #3319**（35；论文时 ByteDance Seed / Tsinghua University〔PDF 首页〕；只建档；⚠️ Wanjun Zhong #3295 与既有 #3183〔MemoryBank / 中山大学〕同名不同机构未合并；⚠️ Xin Liu #3318 与既有 #2834〔DeepSeek-AI〕同名不同机构未合并）；`#1414 SeeClick` → 新 **Kanzhi Cheng #3320 / Qiushi Sun #3321 / Yougang Chu #3322 / Fangzhi Xu #3323 / Yantao Li #3324 / Jianbing Zhang #3325 / Zhiyong Wu #3326**（7；论文时 Nanjing University / Shanghai AI Laboratory〔PDF 首页〕；只建档）；`#1415 AppWorld` → 新 **Harsh Trivedi #3327 / Tushar Khot #3328 / Mareike Hartmann #3329 / Ruskin Manku #3330 / Vinty Dong #3331 / Edward Li #3332 / Shashank Gupta #3333 / Ashish Sabharwal #3334 / Niranjan Balasubramanian #3335**（9；论文时 Stony Brook University / Allen Institute for AI / Saarland University〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 00:0x · r605 · 00:00 时窗）**：作者 **3262** 人（编号最大 **3262**，本轮 **+43**）：`#1407 RewardBench` → 新 **Nathan Lambert #3220 / Valentina Pyatkin #3221 / Jacob Morrison #3222 / LJ Miranda #3223 / Khyathi Chandu #3224 / Nouha Dziri #3225 / Sachin Kumar #3226 / Tom Zick #3227 / Noah A. Smith #3228 / Hannaneh Hajishirzi #3229**（10；论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕；只建档；既有 **Bill Yuchen Lin #199 / Yejin Choi #2939** 增补 #1407 代表作）；`#1408 SmolLM2` → 新 **Loubna Ben Allal #3230 / Anton Lozhkov #3231 / Elie Bakouch #3232 / Gabriel Martín Blázquez #3233 / Guilherme Penedo #3234 / Lewis Tunstall #3235 / Andrés Marafioti #3236 / Hynek Kydlíček #3237 / Agustín Piqueres Lajarín #3238 / Vaibhav Srivastav #3239 / Joshua Lochner #3240 / Caleb Fahlgren #3241 / Xuan-Son Nguyen #3242 / Clémentine Fourrier #3243 / Ben Burtenshaw #3244 / Hugo Larcher #3245 / Haojun Zhao #3246 / Cyril Zakka #3247 / Mathieu Morlon #3248 / Colin Raffel #3249 / Leandro von Werra #3250 / Thomas Wolf #3251**（22；论文时 Hugging Face〔PDF 首页〕；只建档）；`#1409 OmegaPRM` → 新 **Liangchen Luo #3252 / Yinxiao Liu #3253 / Rosanne Liu #3254 / Samrat Phatale #3255 / Meiqi Guo #3256 / Harsh Lara #3257 / Yunxuan Li #3258 / Lei Shu #3259 / Lei Meng #3260 / Jiao Sun #3261 / Abhinav Rastogi #3262**（11；论文时 Google DeepMind / Google〔PDF 首页〕；只建档；既有 **Yun Zhu #2224** 增补 #1409 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
@@ -44667,3 +44668,809 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3355. Baoguang Shi（待跟踪（只建档）· CRNN #1419 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baoguang Shi（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Huazhong University of Science and Technology, Wuhan〔PDF 首页〕；现况未核 |
+| 代表论文 | An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition（**#1419** 一作；TPAMI 2017，arXiv:1507.05717v1） |
+| 邮箱 | PDF 首页明文 `shibaoguang@hust.edu.cn`（2015 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CRNN（CNN+BiLSTM+CTC 端到端序列识别、无需字符级标注、8.3M 参数/33MB）→ serves vision / designflow / data / pretrain；未发信：无 xianlun 中文版（`/abs/1507.05717v1` 404 已核）+ 2015 旧邮箱仅记录。 |
+
+### 3356. Xiang Bai（待跟踪（只建档）· CRNN #1419 二作 / DBNet #1420 末位（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiang Bai（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Huazhong University of Science and Technology, Wuhan〔PDF 首页〕；现况未核 |
+| 代表论文 | An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition（**#1419** 二作；TPAMI 2017，arXiv:1507.05717v1）· Real-time Scene Text Detection with Differentiable Binarization（**#1420** 末位（通讯 `†`）；AAAI 2020，arXiv:1911.08947v2） |
+| 邮箱 | PDF 首页明文 `xbai@hust.edu.cn`（2015/2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CRNN（CNN+BiLSTM+CTC 端到端序列识别）+ DBNet（可微分二值化 + 自适应阈值图）→ serves vision / designflow / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1507.05717v1`、`/abs/1911.08947v1`、`v2` 404 已核）+ 旧邮箱仅记录。 |
+
+### 3357. Cong Yao（待跟踪（只建档）· CRNN #1419 三作 / DBNet #1420 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cong Yao（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 CRNN: Huazhong University of Science and Technology, Wuhan；DBNet: Megvii〔PDF 首页〕；现况未核 |
+| 代表论文 | An End-to-End Trainable Neural Network for Image-based Sequence Recognition and Its Application to Scene Text Recognition（**#1419** 三作；TPAMI 2017，arXiv:1507.05717v1）· Real-time Scene Text Detection with Differentiable Binarization（**#1420** 三作；AAAI 2020，arXiv:1911.08947v2） |
+| 邮箱 | PDF 首页明文 `yaocong2010@gmail.com`（2015/2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CRNN（端到端序列识别）+ DBNet（可微分二值化文本检测）→ serves vision / designflow / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1507.05717v1`、`/abs/1911.08947v1`、`v2` 404 已核）+ 旧邮箱仅记录。 |
+
+### 3358. Minghui Liao（待跟踪（只建档）· DBNet #1420 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minghui Liao（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Huazhong University of Science and Technology, Wuhan〔PDF 首页〕；现况未核 |
+| 代表论文 | Real-time Scene Text Detection with Differentiable Binarization（**#1420** 共同一作 `*`；AAAI 2020，arXiv:1911.08947v2） |
+| 邮箱 | PDF 首页明文 `mhliao@hust.edu.cn`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DBNet（可微分二值化 DB k=50 + 自适应阈值图 + ResNet-18 82.8 F@62 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1911.08947v1`、`v2` 404 已核）+ 2019 旧邮箱仅记录。 |
+
+### 3359. Zhaoyi Wan（待跟踪（只建档）· DBNet #1420 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaoyi Wan（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Megvii〔PDF 首页〕；现况未核 |
+| 代表论文 | Real-time Scene Text Detection with Differentiable Binarization（**#1420** 共同一作 `*`；AAAI 2020，arXiv:1911.08947v2） |
+| 邮箱 | PDF 首页明文 `i@wanzy.me`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DBNet（可微分二值化 DB k=50 + 自适应阈值图 + ResNet-18 82.8 F@62 FPS）→ serves vision / designflow / data / harness；未发信：无 xianlun 中文版（`/abs/1911.08947v1`、`v2` 404 已核）+ 2019 旧邮箱仅记录。 |
+
+### 3360. Kai Chen（待跟踪（只建档）· DBNet #1420 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Chen（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University / Onlyou Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Real-time Scene Text Detection with Differentiable Binarization（**#1420** 四作；AAAI 2020，arXiv:1911.08947v2） |
+| 邮箱 | PDF 首页明文 `kchen@sjtu.edu.cn`（2019 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DBNet（可微分二值化 DB k=50 + 自适应阈值图 + ResNet-18 82.8 F@62 FPS）→ serves vision / designflow / data / harness；⚠️ 与既有 #2394〔Kai Chen / Google Inc.，DistBelief〕、并见 #551 注〔Shanghai AI Lab〕同名不同机构/不同人，未合并；未发信：无 xianlun 中文版（`/abs/1911.08947v1`、`v2` 404 已核）+ 2019 旧邮箱仅记录。 |
+
+### 3361. Aiyuan Yang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 1 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aiyuan Yang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 1 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3362. Bin Xiao（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 2 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bin Xiao（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 2 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3363. Bingning Wang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 3 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bingning Wang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 3 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3364. Borong Zhang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 4 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Borong Zhang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注；兼 PKU 作者〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 4 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3365. Ce Bian（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 5 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ce Bian（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 5 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； ⚠️ arXiv API 列名 55 作者含 Ce Bian；PDF v4 列表 55 作者含 Yaodong Yang（两版本名单差异照录），本网按并集另建 #3416。 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3366. Chao Yin（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 6 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chao Yin（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 6 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3367. Chenxu Lv（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 7 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenxu Lv（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 7 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3368. Da Pan（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 8 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Da Pan（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 8 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3369. Dian Wang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 9 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dian Wang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 9 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3370. Dong Yan（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 10 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dong Yan（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 10 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3371. Fan Yang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 11 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fan Yang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 11 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3372. Fei Deng（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 12 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fei Deng（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 12 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3373. Feng Wang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 13 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Feng Wang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 13 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； ⚠️ 与既有 #2545〔Feng Wang / Megvii，YOLOX〕同名不同机构/不同人，未合并。 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3374. Feng Liu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 14 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Feng Liu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 14 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3375. Guangwei Ai（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 15 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guangwei Ai（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 15 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3376. Guosheng Dong（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 16 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guosheng Dong（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 16 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3377. Haizhou Zhao（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 17 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haizhou Zhao（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 17 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3378. Hang Xu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 18 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hang Xu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 18 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3379. Haoze Sun（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 19 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoze Sun（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 19 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3380. Hongda Zhang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 20 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongda Zhang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 20 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3381. Hui Liu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 21 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hui Liu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 21 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3382. Jiaming Ji（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 22 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaming Ji（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注；兼 PKU 作者〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 22 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3383. Jian Xie（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 23 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jian Xie（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 23 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3384. Juntao Dai（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 24 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Juntao Dai（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注；兼 PKU 作者〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 24 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3385. Kun Fang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 25 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kun Fang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 25 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3386. Lei Su（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 26 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Su（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 26 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3387. Liang Song（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 27 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liang Song（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 27 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3388. Lifeng Liu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 28 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lifeng Liu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 28 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3389. Liyun Ru（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 29 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liyun Ru（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 29 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3390. Luyao Ma（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 30 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luyao Ma（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 30 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3391. Mang Wang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 31 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mang Wang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 31 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3392. Mickel Liu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 32 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mickel Liu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注；兼 PKU 作者〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 32 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3393. MingAn Lin（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 33 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | MingAn Lin（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 33 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3394. Nuolan Nie（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 34 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nuolan Nie（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 34 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3395. Peidong Guo（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 35 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peidong Guo（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 35 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3396. Ruiyang Sun（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 36 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruiyang Sun（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注；兼 PKU 作者〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 36 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3397. Tao Zhang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 37 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Zhang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 37 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3398. Tianpeng Li（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 38 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianpeng Li（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 38 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3399. Tianyu Li（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 39 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyu Li（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 39 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3400. Wei Cheng（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 40 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Cheng（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 40 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3401. Weipeng Chen（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 41 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weipeng Chen（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 41 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3402. Xiangrong Zeng（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 42 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangrong Zeng（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 42 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3403. Xiaochuan Wang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 43 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaochuan Wang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 43 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3404. Xiaoxi Chen（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 44 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoxi Chen（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 44 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3405. Xin Men（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 45 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Men（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 45 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3406. Xin Yu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 46 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Yu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 46 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3407. Xuehai Pan（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 47 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuehai Pan（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注；兼 PKU 作者〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 47 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3408. Yanjun Shen（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 48 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanjun Shen（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 48 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3409. Yiding Wang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 49 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiding Wang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 49 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3410. Yiyu Li（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 50 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiyu Li（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 50 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3411. Youxin Jiang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 51 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Youxin Jiang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 51 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3412. Yuchen Gao（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 52 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuchen Gao（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 52 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3413. Yupeng Zhang（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 53 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yupeng Zhang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 53 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3414. Zenan Zhou（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 54 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zenan Zhou（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 54 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3415. Zhiying Wu（待跟踪（只建档）· Baichuan 2 #1421（arXiv 序第 55 位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiying Wu（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc.；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；55 位作者〔arXiv〕，PDF v4 另含 Yaodong Yang 而不含 Ce Bian）（arXiv 序第 55 位） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
+
+### 3416. Yaodong Yang（待跟踪（只建档）· Baichuan 2 #1421（PDF v4 作者））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaodong Yang（`语言=中文(判据=拼音姓名族属 + 中国机构；未发信)`） |
+| 机构 | 论文时 Baichuan Inc. / Peking University〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Baichuan 2: Open Large-scale Language Models（**#1421**；arXiv:2309.10305v4；PDF v4 作者，arXiv API 未列；55 位作者） |
+| 邮箱 | PDF 首页仅明文通讯邮箱 `daniel@baichuan-inc.com`，个人邮箱未明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Baichuan 2（2.6T tokens 中英双语 7B/13B、词表 125,696、RoPE/ALiBi、max-z loss、SFT→分级 RM→PPO/DPO）→ serves pretrain / posttrain / data / harness / SLM / zhulong； ⚠️ PDF v4 作者列表含 Yaodong Yang、不含 Ce Bian（arXiv API 相反）；本网按并集另建 #3365。 未发信：无 xianlun 中文版（`/abs/2309.10305v1`–`v4` 404 已核）+ 2023 旧通讯邮箱仅记录。 |
