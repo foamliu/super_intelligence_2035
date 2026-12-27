@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:4x] **wake3367 · 心跳**: relay 活(PID3866572); **3 SFT 健康**: magicoder_245k GPU4 step4730/7684(61.5% 13.9s/step ETA~11h loss~0.36-0.63); combined_math_80k_600k GPU5 step1820/2524(72.1% 10.6s/step ETA~2h→~07:50 loss~0.17-0.38); math_heavy_300k_600k GPU6 step880/10507(8.4% 12.1s/step ETA~32h loss~0.39-0.84); **metamath_50k_600k 6/6 DONE=33.67%**(gsm8k=44/math=16/humaneval=35/mbpp=0/bbh=72/mmlu=35 确认); **openhermes_50k_600k 2/6**: gsm8k=25% math=19% humaneval RUNNING(PID3845034 ~9.5h CPU, CPU mamba ref impl 极慢, 无输出) mbpp RUNNING(PID3874898 ~37m) bbh+mmlu PENDING; **killed dup metamath bbh** (PID3854056 from stale wait script, results已存在); run_l2_missing.sh alive(PID3805938); **5 wait scripts alive**; **vision.17 活**(loop PID1848345, MEMORY mtime 05:04); inbox 无新 posttrain 令(latest=RUN_ID374→.29 harness); git 1 behind(他线文件阻塞 merge, worktree 提交)。
+> [06:0x] **wake3368 · 心跳**: relay 活(started 04:57); **3 SFT 健康**: magicoder_245k GPU4 step4780/7684(62.2% 13.9s/step ETA~11h loss~0.21-0.38); combined_math_80k_600k GPU5 step1890/2524(74.9% 10.6s/step ETA~1h→~07:00 loss~0.14-0.23); math_heavy_300k_600k GPU6 step950/10507(9.0% 12.1s/step ETA~31h loss~0.26-0.56); **openhermes_50k_600k 2/6**: gsm8k=25% math=19% humaneval RUNNING(PID3845034 ~10h44m CPU mamba ref impl 极慢 0输出) mbpp RUNNING(PID3874898 ~5h30m 0输出) bbh+mmlu PENDING; run_l2_missing.sh alive(PID3805938); **vision.17 活**(loop PID1848345, MEMORY mtime 05:04); inbox 无新 posttrain 令(latest=RUN_ID374→.29 harness); git blocked(他线文件阻塞 merge, worktree 提交)。
 
-> 📦 **wake3355~3366（2026-12-28 03:4x~05:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→61.0%; combined_math 46.0%→70.5%; math_heavy 2.9%→8.1%; metamath 3/6→6/6(l2_avg=33.67%); openhermes 1/6→2/6(math=19%); vision.17 活; 无新令。
+> 📦 **wake3355~3367（2026-12-28 03:4x~05:5x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→62.2%; combined_math 46.0%→74.9%; math_heavy 2.9%→9.0%; metamath 6/6=33.67%; openhermes 2/6(math=19%); vision.17 活; 无新令。
 
 > 📦 **wake3350~3353（2026-12-28 02:4x~03:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 51.8%→54.5%; combined_math 33.7%→44.8%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
 
