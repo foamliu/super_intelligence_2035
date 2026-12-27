@@ -1,11 +1,11 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-27 08:2x · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 ✅ (checkpoint-59000) · Stage 2 训练中 step 19900/142187 (14.0%) · 2.3 samples/s · loss ~0.3-4.0 · checkpoint-18000 已存（20000 即将落盘）· pipeline 自主运行 · ETA ~Dec 28 02:30（训练）→ ~08:30 全交付**：
+> 🚀 opencode session 2026-12-27 09:4x · **600k+RiCEViT MLLM · Stage 1 ✅ · Stage 1.5 ✅ (checkpoint-59000) · Stage 2 训练中 step 41450/142187 (29.1%) · 2.2 samples/s · loss ~0.1-2.6 · checkpoint-40000 已存 · pipeline 自主运行 · ETA ~Dec 27 22:00（训练）→ ~Dec 28 04:00 全交付**：
 > **用户令 (12-26)**：将 baize2b MLLM 流水线的视觉编码器从 SigLIP 替换为 RiCEViT，评测集切换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，与 600k+SigLIP 对比。
 > **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。RiCEViT 更多 token → 训练速度 ~2.3 samples/s（vs SigLIP ~3.8）。
 > **Stage 1 ✅ 完成**：11994 steps, avg loss 3.8950, 5694s (~1.6h)。ckpt: `stage1.0_final/checkpoint-11994/projector.pt`。
 > **Stage 1.5 ✅ 完成**：59000 steps, checkpoint-59000 已存。
-> **Stage 2 训练中** (PID 2875831, GPU7): step 19900/142187 (14.0%), loss ~0.3-4.0, 2.3 samples/s, checkpoint-18000 已存（save_steps=2000）。**ETA**：Stage 2 剩余 (142187-19900)/2.3 ≈ 14.8h → ~Dec 28 02:30 · Stage2 eval ~2h + Stage1.5 eval ~2h + SigLIP eval ~2h → **Dec 28 ~08:30**。
+> **Stage 2 训练中** (PID 2875831, GPU7): step 41450/142187 (29.1%), loss ~0.1-2.6, 2.2 samples/s, checkpoint-40000 已存（save_steps=2000，OOM 警告非致命，allocator 自动 retry）。**ETA**：Stage 2 剩余 (142187-41450)/2.2 ≈ 12.7h → ~Dec 27 22:00 · Stage2 eval ~2h + Stage1.5 eval ~2h + SigLIP eval ~2h → **Dec 28 ~04:00**。
 > **流水线** (PID 2336724): `resume_stage1.sh` → Stage 1 ✅ → Stage 1.5 ✅ → Stage 2 (进行中) → eval Stage2 6 benchmarks → eval Stage1.5 6 benchmarks → 自动对比。
 > **SigLIP 对比 eval watcher** (PID 2356212): `watch_and_eval_siglip.sh 2336724` 等 RiCEViT pipeline 完成后跑 SigLIP 新基准评测 → `generate_comparison_report.py` 对比 HTML 报告。
 > **6 eval 数据集全部预缓存 ✅**：MMMU(val,arrow 348MB) · ChartQA(test,arrow) · MME(modelscope cache) · OCRBench(evalscope cache) · DocVQA(modelscope cache, val 7 splits) · WaveView(bench.jsonl)。
