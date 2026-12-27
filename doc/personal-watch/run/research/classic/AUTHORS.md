@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 14:0x · r595 · 14:00 时窗）**：作者 **3076** 人（编号最大 **3076**，本轮 **+7**）：`#1377 Long-term Recurrent Convolutional Networks（LRCN）` → 新 **Lisa Anne Hendricks #3070 / Marcus Rohrbach #3071 / Subhashini Venugopalan #3072 / Sergio Guadarrama #3073 / Kate Saenko #3074**（5；论文时 UC Berkeley / ICSI / UT Austin / UMass Lowell〔PDF 首页〕；只建档；既有 **Jeff Donahue #439 / Trevor Darrell #508** 增补 #1377 代表作）；`#1378 Super-Convergence` → 新 **Nicholay Topin #3075**（1；论文时 University of Maryland, Baltimore County〔PDF 首页〕；只建档；既有 **Leslie N. Smith #645** 增补 #1378 代表作）；`#1379 A Call for Clarity in Reporting BLEU Scores（SacreBLEU）` → 新 **Matt Post #3076**（1；论文时 Amazon Research, Berlin〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 13:0x · r594 · 13:00 时窗）**：作者 **3069** 人（编号最大 **3069**，本轮 **+16**）：`#1374 Searching for Activation Functions（Swish）` → 新 **Prajit Ramachandran #3054**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446** 增补 #1374 代表作）；`#1375 Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）` → 新 **Du Tran #3055 / Lubomir Bourdev #3056 / Manohar Paluri #3057**（3；论文时 Facebook AI Research / Dartmouth College〔PDF 首页〕；只建档；既有 **Rob Fergus #1798 / Lorenzo Torresani #627** 增补 #1375 代表作）；`#1376 MS MARCO` → 新 **Payal Bajaj #3058 / Daniel Campos #3059 / Nick Craswell #3060 / Li Deng #3061 / Rangan Majumder #3062 / Andrew McNamara #3063 / Bhaskar Mitra #3064 / Tri Nguyen #3065 / Mir Rosenberg #3066 / Alina Stoica #3067 / Saurabh Tiwary #3068 / Tong Wang #3069**（12；论文时 Microsoft AI & Research〔PDF 首页〕；只建档；既有 **Jianfeng Gao #1907 / Xiaodong Liu #1905 / Xia Song #2692** 增补 #1376 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 12:0x · r592 · 12:00 时窗）**：作者 **3053** 人（编号最大 **3053**，本轮 **+2**）：`#1371 ViLBERT` → 新 **Stefan Lee #3052**（1；论文时 Oregon State University〔PDF 首页〕；只建档；既有 **Jiasen Lu #1648 / Dhruv Batra #621 / Devi Parikh #620** 增补 #1371 代表作）；`#1372 MaskFormer` → 0 新（既有 **Bowen Cheng #2189 / Alexander G. Schwing #2190 / Alexander Kirillov #2191** 增补 #1372 代表作）；`#1373 MPNet` → 新 **Jianfeng Lu #3053**（1；论文时 Nanjing University of Science and Technology〔PDF 首页〕；只建档；既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Tie-Yan Liu #1310** 增补 #1373 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-27 11:0x · r591 · 11:00 时窗）**：作者 **3051** 人（编号最大 **3051**，本轮 **+7**）：`#1368 Objects as Points` → 新 **Xingyi Zhou #3045 / Dequan Wang #3046 / Philipp Krähenbühl #3047**（3；论文时 UT Austin / UC Berkeley〔PDF 首页〕；只建档）；`#1369 Deep SORT` → 新 **Nicolai Wojke #3048 / Alex Bewley #3049 / Dietrich Paulus #3050**（3；论文时 University of Koblenz-Landau / Queensland University of Technology〔PDF 首页〕；只建档）；`#1370 Dilated Convolutions` → 新 **Fisher Yu #3051**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Vladlen Koltun #2529** 增补 #1370 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -6503,7 +6504,7 @@
 |:--|:--|
 | 姓名 | Jeff Donahue（英文姓名族属） |
 | 机构 | **Google DeepMind**（本人主页：Research Scientist at DeepMind London；X bio 自述 Omni / Veo @DeepMind） |
-| 代表论文 | **BigGAN**（B 轨 **#471**，二作；arXiv `1809.11096`）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，二作；CVPR 2014；论文时 UC Berkeley） · **Population Based Training of Neural Networks（#1232，五作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | **BigGAN**（B 轨 **#471**，二作；arXiv `1809.11096`）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，二作；CVPR 2014；论文时 UC Berkeley） · **Population Based Training of Neural Networks（#1232，五作；arXiv:1711.09846v2；论文时 DeepMind）** · **Long-term Recurrent Convolutional Networks for Visual Recognition and Description（LRCN）**（`1411.4389`，B 轨 **#1377**，一作；CVPR 2015 / TPAMI 2017；论文时 UC Berkeley） |
 | 邮箱 | **未定位明文**（本人主页邮箱为 JS 混淆，页面仅显示 `Please enable Javascript to view`；不绕过、不猜测；无 A 级邮箱 ⇒ 不发信） |
 | 主页 | <https://jeffdonahue.com/>（`HTTP 200` / 9,674 B） |
 | X 账号 | **`@jeffdonahue`**（双源：① 本人主页外链 `twitter.com/jeffdonahue`；② 代理抓 `x.com/jeffdonahue` `200` / 185,727 B，`og:title` = `Jeff Donahue (@jeffdonahue) on X`、`og:description` = `Research Scientist working on Omni (Veo) @DeepMind …`） |
@@ -7402,7 +7403,7 @@
 |:--|:--|
 | 姓名 | Trevor Darrell（`语言=英文(判据=英文姓名族属 + UC Berkeley 美国机构)`） |
 | 机构 | **UC Berkeley**（EECS 教授；FCN `1411.4038` 末位/资深作者；CVPR 2015 / TPAMI 2016） |
-| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，三作；CVPR 2014；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，四作 / 末位；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** |
+| 代表论文 | Fully Convolutional Networks for Semantic Segmentation（arXiv `1411.4038`，B 轨 **#544**，**末位**；共 3 位，一作 Jonathan Long / 二作 Evan Shelhamer）· **Rethinking the Value of Network Pruning**（`1810.05270`，B 轨 **#1168**，末位；ICLR 2019）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，三作；CVPR 2014；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，四作 / 末位；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** · **Long-term Recurrent Convolutional Networks for Visual Recognition and Description（LRCN）**（`1411.4389`，B 轨 **#1377**，末位/资深作者；CVPR 2015 / TPAMI 2017；论文时 UC Berkeley） |
 | 邮箱 | **PDF 首页单源** `trevor@cs.berkeley.edu`（arXiv PDF `1411.4038v2` 首页明文 `{jonlong,shelhamer,trevor}@cs.berkeley.edu`；2026-12-01 18:0x 复核，PDF `200` / 2,852,099 B / `%PDF-`；未用猜测地址） |
 | 主页 | <https://people.eecs.berkeley.edu/~trevor/>（`200`；`www.eecs.berkeley.edu/~trevor/` `403`；页面无明文邮箱与 X 外链） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -9186,7 +9187,7 @@
 |:--|:--|
 | 姓名 | Leslie N. Smith（`语言=英文(判据=英语姓名族属 + 美国机构 U.S. Naval Research Laboratory)`） |
 | 机构 | **U.S. Naval Research Laboratory, Code 5514**（CLR 独著；PDF 首页机构） |
-| 代表论文 | **Cyclical Learning Rates for Training Neural Networks（CLR）**（`1506.01186`，B 轨 #682，独著，WACV 2017，被引 4,150） |
+| 代表论文 | **Cyclical Learning Rates for Training Neural Networks（CLR）**（`1506.01186`，B 轨 #682，独著，WACV 2017，被引 4,150） · **Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates**（`1708.07120`，B 轨 **#1378**，一作；arXiv 2017 / SPIE 2019；论文时 U.S. Naval Research Laboratory） |
 | 邮箱 | **`leslie.smith@nrl.navy.mil`**（A 级：PDF 首页明文，2026-12-07 实测） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40950,3 +40951,94 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**大规模真实 MRC 数据集构造 / MS MARCO** → serves **data / harness / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1611.09268v1`/`v3` 404 已核） ⇒ 只建档。 |
+
+### 3070. Lisa Anne Hendricks（待跟踪（只建档）· LRCN #1377 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lisa Anne Hendricks（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley 机构；未发信`） |
+| 机构 | 论文时 UC Berkeley EECS〔PDF 首页〕；现况未核 |
+| 代表论文 | Long-term Recurrent Convolutional Networks for Visual Recognition and Description（**#1377** 二作；CVPR 2015 / TPAMI 2017，arXiv:1411.4389v4） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**CNN+LSTM 端到端序列视觉模型 / 图像与视频描述** → serves **vision / pretrain / data / harness / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1411.4389v1`–`v5` 404 已核） ⇒ 只建档。 |
+
+### 3071. Marcus Rohrbach（待跟踪（只建档）· LRCN #1377 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marcus Rohrbach（`语言=英文(判据=德文姓名族属 + 美国 UC Berkeley/ICSI 机构；机构非德语国家 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 UC Berkeley EECS / International Computer Science Institute〔PDF 首页〕；现况未核 |
+| 代表论文 | Long-term Recurrent Convolutional Networks for Visual Recognition and Description（**#1377** 三作；CVPR 2015 / TPAMI 2017，arXiv:1411.4389v4） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视频/图像描述与序列视觉模型** → serves **vision / data / harness / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1411.4389v1`–`v5` 404 已核） ⇒ 只建档。 |
+
+### 3072. Subhashini Venugopalan（待跟踪（只建档）· LRCN #1377 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Subhashini Venugopalan（`语言=英文(判据=印度姓名族属 + 美国 UT Austin 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, UT Austin〔PDF 首页〕；现况未核 |
+| 代表论文 | Long-term Recurrent Convolutional Networks for Visual Recognition and Description（**#1377** 四作；CVPR 2015 / TPAMI 2017，arXiv:1411.4389v4） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视频描述 / 序列视觉-语言模型** → serves **vision / data / harness / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1411.4389v1`–`v5` 404 已核） ⇒ 只建档。 |
+
+### 3073. Sergio Guadarrama（待跟踪（只建档）· LRCN #1377 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergio Guadarrama（`语言=英文(判据=西语系姓名族属 + 美国 UC Berkeley 机构；机构非西语国家 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 UC Berkeley EECS〔PDF 首页〕；现况未核 |
+| 代表论文 | Long-term Recurrent Convolutional Networks for Visual Recognition and Description（**#1377** 五作；CVPR 2015 / TPAMI 2017，arXiv:1411.4389v4） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视觉卷积骨干 + 序列建模** → serves **vision / pretrain / harness；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1411.4389v1`–`v5` 404 已核） ⇒ 只建档。 |
+
+### 3074. Kate Saenko（待跟踪（只建档）· LRCN #1377 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kate Saenko（`语言=英文(判据=东欧/斯拉夫姓名族属 + 美国 UMass Lowell 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Department of Computer Science, UMass Lowell〔PDF 首页〕；现况未核 |
+| 代表论文 | Long-term Recurrent Convolutional Networks for Visual Recognition and Description（**#1377** 六作；CVPR 2015 / TPAMI 2017，arXiv:1411.4389v4） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**视频/多模态视觉识别与领域适应** → serves **vision / data / harness**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1411.4389v1`–`v5` 404 已核） ⇒ 只建档。 |
+
+### 3075. Nicholay Topin（待跟踪（只建档）· Super-Convergence #1378 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholay Topin（`语言=英文(判据=俄语系姓名族属 + 美国 UMBC 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 University of Maryland, Baltimore County〔PDF 首页〕；现况未核 |
+| 代表论文 | Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates（**#1378** 二作；arXiv:1708.07120v3 / SPIE 2019） |
+| 邮箱 | PDF 首页明文 `ntopin1@umbc.edu`（2017/2018 旧邮箱，仅记录、不据此发信）；未核实现行 A 级邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**大学习率 1cycle / super-convergence 训练配方** → serves **pretrain / SLM / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/1708.07120v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3076. Matt Post（待跟踪（只建档）· SacreBLEU #1379 独著）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matt Post（`语言=英文(判据=英文姓名族属 + 德国 Amazon Research 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Amazon Research, Berlin〔PDF 首页〕；现况未核 |
+| 代表论文 | A Call for Clarity in Reporting BLEU Scores（**#1379** 独著；WMT 2018 pp.186–191，arXiv:1804.08771v2） |
+| 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**BLEU 报告口径 / 指标内分词 / 版本签名 / SacreBLEU 工具** → serves **harness / data / pretrain / posttrain / zhulong**；未发信：PDF 未列邮箱 + 无 xianlun 中文版（`/abs/1804.08771v1`–`v5` 404 已核） ⇒ 只建档。 |
