@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:3x] **wake3316 · 心跳+openmath2 SFT DONE+metamath_600k SFT 起跑**: relay 活(1969246); **openmath2_50k SFT DONE**→L2 gsm8k eval 自动起跑(PID 3436744, CPU); **code-enhanced_290k L2**: gsm8k=31% DONE→math RUNNING(PID 3427626, 36min); **metamath_50k_600k SFT 起跑** GPU6(PID 3441049, 600k base, model loading D-state), wait script(PID 3442310) auto L2; magicoder_245k SFT step1800/7684(23.4%) GPU4 ETA~22h; openhermes_50k_600k SFT step340/1562(21.8%) GPU5 ETA~5.4h; GPU4-5=100%, GPU6=loading, GPU7=vision; vision.17 活(PID 2875831); inbox RUN_ID 372(无新令, 仅 600k ckpt 通知); **下一步**: openmath2 L2 6/6→对比 480k vs 600k base; code-enhanced L2 继续; metamath_600k ~6.5h→auto L2; openhermes ~5.4h→auto L2; magicoder ~22h.
+> [18:4x] **wake3317 · 心跳+relay 死→重启**: relay 死→重启(PID 3448336); **3 SFT running**: magicoder_245k GPU4 step1870/7684(24.3%) ETA~22h, openhermes_50k_600k GPU5 step400/1562(25.6%) ETA~5h, metamath_50k_600k GPU6 step1/1562(just started) ETA~4.4h; **2 L2 evals running CPU**: openmath2_50k gsm8k(PID 3436744, 18min), code_enhanced_290k math(PID 3427626, 32min); **3 wait scripts alive**(magicoder PID 3164596, openhermes PID 3375885, metamath PID 3442311); **best L2=37.5%**(600k SFT 6/6), target=58.5%(MiniCPM5-2B); GPU4-5=100%, GPU6=metamath loading, GPU7=vision; vision.17 活(PID 2875831, MLLM stage2 600k_rice); inbox RUN_ID 372(无新令, 仅 600k ckpt 通知); **下一步**: 等 openmath2/code_enhanced L2 eval 完成→更新 summary; 等 3 SFT 完成→auto L2; 继续找数据/方法提升 L2 六集.
+
+> 📦 **wake3316（2026-12-27 18:3x · 心跳+openmath2 SFT DONE+metamath_600k SFT 起跑 · 已归档）**：relay 活(1969246); openmath2_50k SFT DONE→L2 gsm8k eval 自动起跑; code-enhanced gsm8k=31% DONE→math RUNNING; metamath_50k_600k SFT 起跑 GPU6; magicoder 23.4%; openhermes 21.8%; vision.17 活; 无新令。
 
 > 📦 **wake3315（2026-12-27 18:1x · 心跳+600k L2 6/6闭=37.5% NEW BEST · 已归档）**：relay 活; 600k SFT L2 6/6闭=37.5% NEW BEST; code-enhanced gsm8k=31% DONE→math RUNNING; openmath2 96.8%→DONE; magicoder 22.4%; openhermes 17.3%; vision.17 活; 无新令。
 
