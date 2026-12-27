@@ -228,13 +228,24 @@ class CodexDriver:
     """
 
     name = "codex"
+    _CODEX_JS = Path.home() / ".npm-global" / "lib" / "node_modules" / "@openai" / "codex" / "bin" / "codex.js"
+    _BUN = shutil.which("bun") or "/home/app.e0031982/.bun/bin/bun"
 
     def available(self) -> bool:
-        return shutil.which("codex") is not None
+        # 2026-12-27 fix: codex 0.172.0 needs top-level-await / node:module (Node >=22).
+        # The `codex` npm bin shebang is `#!/usr/bin/env node`, but this host's node is
+        # v12.22.9 → silent exit (rc=0, wall~0.5s, 0 patch). Run the .js entry via bun
+        # (mirrors PiDriver), which supports the required ESM syntax.
+        return Path(self._BUN).exists() and self._CODEX_JS.exists()
 
     def run(self, instance: dict, workdir: Path, timeout: int = 3600) -> DriverResult:
         cmd = [
-            "codex", "exec", "--cd", str(workdir),
+            self._BUN, str(self._CODEX_JS), "exec", "--cd", str(workdir),
+            # 2026-12-27 fix: codex 0.172.0 reads provider base_url from
+            # ~/.codex/config.toml (hardcoded 9090), NOT the OPENAI_BASE_URL env.
+            # Override the gateway provider's base_url per-arm via -c so each arm
+            # routes through its own gw_proxy port (per-arm usage log / 429 isolation).
+            "-c", f"model_providers.deepseek-gateway.base_url=http://127.0.0.1:{GW_PROXY_PORT}/v1",
             "--model", UNIFIED_MODEL,
             "--sandbox", "workspace-write",
             "--skip-git-repo-check",

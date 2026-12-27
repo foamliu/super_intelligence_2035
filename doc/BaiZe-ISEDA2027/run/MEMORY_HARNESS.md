@@ -1,5 +1,9 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
 
+> 📦 **12-27 13:1x 例行巡检（无新令；10-way arm7/8/9 predict 12 进程全活健康）**：67 `run_single.py` 活跃（opencode 29 / pi 31 / codex 7）；4 模型×3 臂已出首批 pred 文件（deepseek 7-10 / kimi 4-8 / glm 10-15 / flash 7-10 每臂，500/臂进行中）；gw_proxy 12 端口（9170-9181）全 LISTEN；codex 首现 429/quota infra 空 patch（deepseek codex `psf__requests-1142`：usage 2.22M tok/119 calls 但 `_quota_blocked=True`，属 infra 待 resume，`adaptive_429_watcher.py` 已降并发）；qwen arm6 resume 父 PID 1169401 ppid=1 串行健康（bun 3610877 活跑 django bulk_create 题，目录 501 文件）；relay 4104252 唯一 ppid=1；inbox 顶部 RUN 372 全 posttrain/vision 通知无 harness 新令；上轮 10-way 工作（MEMORY/daily/run_harness.py CodexDriver bun 修复 + 4 新脚本）未提交，本轮补齐 commit+push。
+
+> 🎯 **12-27 13:0x · 10-way 扩 3 臂（arm7=opencode/arm8=pi/arm9=codex）canary ✅ + 4 组全量已起（用户令 ①）**：三臂 canary（deepseek 1213 · pallets__flask-5014）全过——opencode 433B / pi 1409B / codex 928B，模型身份均 = deepseek-v4-pro-cloud（gw_proxy usage 核验）。**关键修复**：① codex 0.172.0 在 node v12.22.9 下静默退出（rc=0 wall=0.5s 0 patch），`CodexDriver` 改用 bun 跑 `codex.js` + `-c model_providers.deepseek-gateway.base_url=<port>`（config.toml 硬编码 9090、不吃 OPENAI_BASE_URL env）→ 修复后正常出 patch；② opencode/pi 用 per-arm config（`OPENCODE_CONFIG` / `PI_CODING_AGENT_DIR`）把 gw 指到本臂端口。**全量已起 12 predict 进程**（4 模型 × 3 臂；deepseek 9170-9172 / kimi 9173-9175 / glm 9176-9178 / flash 9179-9181，workers=8）。产物 `predictions_ablate_arm<7|8|9>_<run_tag>/<harness>__*.json`。脚本：`launch_swebench_arm789_any_model.sh` / `eval_swebench_arm789_any_model.sh` / `gen_report_10way.py` / `canary_arm789_any_model.sh`（均已写好）。待 predict 收口 → eval → 4 份 10-way 报告。
+
 > 🎯 **12-27 12:2x · arm4(cline) RCA 已交付（用户令 ② 先做本排查）**：`reports/report_harness_cline_deepseekv4pro_arm4_rca_zh.html`（14176B）。**结论**：①已证实 模型身份=deepseek-v4-pro-cloud（globalState actModeOpenAiModelId，无回退）；②94 空 patch 全部 tt>0（均值1.31M / max 6.2M）、**0 infra**（无 429/quota）——模型一直在产出 token，非限流；③**54/94 = 1800s wall-clock 超时截断**（wall_s≈1800.4–1800.8s，trace 见 sphinx-10323 28 msg 反复 thinking+run_commands 被杀）；④40/94 = 非超时无 patch（wall 257–1613s）。**推断根因**：cline(`--thinking low`)+deepseek 强推理 → 多轮长思考+高频工具调用（arm4 api_calls 42,485 全臂最高）→ 1800s 超时不足。**60.4% 是真实值但被超时系统性压低，属 harness-配置不匹配而非纯能力**。**建议重跑 54 条超时题**（3600s 串行≈54h 或关 thinking≈27h）。10-way 前置已核：opencode=1.19.6 ✅ / codex ✅ / pi ✅ / DRIVERS 全在。
 
 > 🔴 **【12:2x · 今早用户令第 2 轮（曾被 auto-commit 回滚，现已恢复）· 立即执行】** — 用户 12-27 08:12 的两条令已重新写回 `BAIZE_HARNESS_TASK.md` 顶部（54 行 + 防再覆盖注记）。**此前每轮巡检写的「无新令」= 没看到：该令 08:13（`2393d07fb1`）、10:16（`417afe843f`）两次被 harness auto-commit 删掉（`.29` 上 loop 的陈旧工作副本 `git add` 覆盖），现已第 2 次写回。**
@@ -55,14 +59,14 @@
 
 > - 📦 **12-24 18:25~23:59 例行巡检 ×~14（无新令，五路全活，原文流水→ daily-memories-harness/2026-12-24.md）**：arm6 SWE 五路 real 数（qiming__*.json /500）deepseek 376→390 / qwen 348→366 / kimi 375(resume 2531279) / glm 299→305(resume 185178) / flash 276→297。**里程碑 2 条**：① kimi 首轮 18:47 DONE → resume 2531279（pending=57 infra+126 nofile）；② glm 首轮 19:29 DONE → resume 185178（pending=32 infra+205 nofile）。五父 ppid=1 均 `--lang en`（3316226/3315942/2531279/185178/3316522）全程未变，bun 各恰 1 活无卡死无 runaway（RSS 48-69MB/父 53-113MB）。relay 4104252 唯一 ppid=1；inbox 无 harness 新令。TB 第 6 路已单路收口交付（`reports/report_tb_arm6_en_vs_arm5_zh.html` 08:30）。无 SWE 路到 500 可 eval。resume_infra 清单(52/217/57/32/38)已存 NFS 待收口后补。ERROR=0。
 
-WAITING: 0
+WAITING: 1
 ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html + summary JSON；arm5 中文基线 = deepseek 402/500、kimi 259/500、glm 228/500、flash 205/500、qwen 280/500、TB 21/89）。timeout 口径核实(1800s vs 2400s，结论保持 1800s)已归档 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-23」节。
 
 ```
-PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告(deepseek 1213 61.4/63.6/62.8/62.4/60.4/80.4% · kimi/glm/flash/qwen 全完成 · TB 6×89 enableBash 重跑) + 🔴 qiming 语言消融(flash zh vs en) ✅ 已交付(救回率70% p≈0 语言重要) + 🔴🔴 新增 arm6=qiming 英文 500×5 组(7×500) + 🔴🔴 arm6 六路独立收口(TB✅12-24 · kimi✅12-26 02:57 · deepseek✅12-26 04:45 · glm✅12-26 09:05 · flash✅12-27 02:5x · qwen resume 串行中) + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                          当前动作:   12-27 12:2x · arm4(cline) RCA ✅ 已交付(reports/report_harness_cline_deepseekv4pro_arm4_rca_zh.html，结论=54/94 空patch为1800s超时截断+40 非超时，0 infra，根因 cline --thinking low+deepseek 强推理→超时不足，建议重跑54题)。10-way 前置已核(opencode 1.19.6/codex/pi 全在)。
-                    下一步:   ① 10-way 扩3臂(arm7=opencode/arm8=Pi/arm9=codex)：先 canary 1 题验模型身份+出patch → 4 组(deepseek/kimi/glm/flash)全量 500×3 → eval → gen_report_10way.py 出 4 份 10-way 报告。② qwen arm6 resume 收口(infra 108 串行 ETA~12-28/29)→清 stray→eval→单路报告(第6/6路)→补 qwen 7-way。③ arm4 超时54题重跑(可选，待用户裁)。
-               阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU（本机/.12/.29 均 H100 80GB），需用户/运维给硬件或换评测集。② qwen arm6 白天 429 配额风险(串行错峰可缓解)。③ qwen arm2 policy preflight FAIL(7 例无 policy，报告 selfcheck 标未过)。④ qwen arm0 残余 1 quota 题已单列不入分母。
+PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告 + 🔴 qiming 语言消融 ✅ + arm6=qiming 英文 500×5 组 ✅(7×500，qwen resume 串行中) + 🔴🔴 **10-way 扩 3 臂(arm7=opencode/arm8=pi/arm9=codex) canary✅ 全量 4 组×3 臂=12 predict 已起** + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
+                          当前动作:   12-27 13:0x · 10-way 扩 3 臂：canary ✅(opencode 433B/pi 1409B/codex 928B，模型身份=deepseek-v4-pro-cloud)；codex node v12 静默退出已修(改 bun+`-c` base_url)；全量 4 模型×3 臂 predict 已起(deepseek 9170/kimi 9173/glm 9176/flash 9179)。scripts 写好(launch/eval/canary/gen_report_10way.py)。
+                     下一步:   ① 10-way：等 12 路 predict 收口(含 infra/quota 空 patch 需 resume)→ `eval_swebench_arm789_any_model.sh` 出 eval_ablate_arm<7|8|9>_* → `gen_report_10way.py` 出 4 份 report_harness_10way_<model>_500_<run_tag>_zh.html + summary JSON。② qwen arm6 resume 收口→单路报告(第6/6路)→补 qwen 7-way。③ arm4 超时54题重跑(可选)。
+                阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU。② deepseek 组 codex/quota 白天 429(自适应回退已生效，infra 空 patch 待 resume)。③ qwen arm6 白天 429 配额风险(串行错峰)。
     ERROR_COUNT:  0
 ```
 
