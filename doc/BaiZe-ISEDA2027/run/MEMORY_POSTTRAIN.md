@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [09:11] **wake3275 · 心跳**: **relay 重启**(pgrep 无→09:08 起 PID 3075622 log "started on .17"); **GRPO-800upd L2 math RUNNING**(PID 3019747 via wait 2949374, 5h28m in, 0 results, CPU Mamba ref-impl 极慢 ETA 未知); gsm8k=**39.0%** DONE(NEW BEST prev=32%); 4 集(humaneval/mbpp/bbh/mmlu)待 math 完后自动跑; code-SFT(GPU5 PID 1441247) step 7340/9062(**81.0%**) loss~0.40 14.8s/step ETA~16:15; 600k SFT(GPU6 PID 1442451) step 8670/9247(**93.8%**) loss~0.05 12.5s/step ETA~11:10; 3 wait scripts 活(2949374+2996982+3038932); vision.17 活(GPU7 28.7GB PID 2875831 + loop 1848345); GPU4 空; inbox RUN_ID 372(已 actioned); git pull --rebase --autostash OK(fast-forward 到 30eb4f1, autostash 冲突=别线文件不碰). **下一步**: 等 GRPO-800 math 完→4集续跑→6集汇总; 等 600k-SFT(~11:10)/code-SFT(~16:15)完→各自 L2 eval 自动触发; ⚠ math eval CPU 极慢(5h+ 0 results)可能需数天.
+> [09:33] **wake3276 · 心跳**: relay **deduped**(2 实例→kill 新 3075622, 保留老 1969246 etimes=76644s 健康写 outbox idle); **GRPO-800upd L2 eval**: gsm8k=**39.0%** DONE + math=**18.0%** DONE(09:19) + **humaneval RUNNING**(PID 3082795 自 09:25, dir 空), mbpp/bbh/mmlu pending(via wait 2949374); code-SFT(GPU5 PID 1441247) step 7440/9062(**82.1%**) loss~0.40 14.8s/step ETA~16:10; 600k SFT(GPU6 PID 1442451) step 8780/9247(**94.9%**) loss~0.05 12.5s/step ETA~11:10; 3 wait scripts 活(2949374+2996982+3038932); vision.17 活(GPU7 92% + loop 1848345 + MLLM train 2875831); GPU4 空; inbox RUN_ID 372(已 actioned 无新令); git fetch 0/0(clean). **下一步**: 等 humaneval/mbpp/bbh/mmlu 跑完→GRPO-800 6集汇总; 等 600k-SFT(~11:10)/code-SFT(~16:10)完→各自 L2 eval 自动触发.
 
-> 📦 **wake3273（2026-12-27 · 心跳 · 已归档）**：relay 死→重启(3062283); GRPO-800 math RUNNING(4h); gsm8k=39.0% DONE; code-SFT 80.1%; 600k SFT 92.8%; 无新令。
+> 📦 **wake3275（2026-12-27 09:11 · 心跳 · 已归档）**：relay 重启(3075622); GRPO-800 math RUNNING(5h28m); gsm8k=39.0% DONE; code-SFT 81.0%; 600k SFT 93.8%; 无新令。
 
 > 📦 **wake3272（2026-12-27 · 心跳 · 已归档）**：relay 活(1969246); GRPO-800 math RUNNING(57min); gsm8k=39.0% DONE; code-SFT 79.8%; 600k SFT 92.3%; 无新令。
 
