@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 21:0x · r602 · 21:00 时窗）**：作者 **3175** 人（编号最大 **3175**，本轮 **+39**）：`#1398 Hungry Hungry Hippos（H3）` → 新 **Daniel Y. Fu #3137 / Khaled K. Saab #3138 / Armin W. Thomas #3139**（3；论文时 Stanford University / University at Buffalo, SUNY〔PDF 首页〕；只建档；既有 **Tri Dao #1 / Atri Rudra #1423 / Christopher Ré #1424** 增补 #1398 代表作）；`#1399 LAION-400M` → 新 **Richard Vencu #3140 / Romain Beaumont #3141 / Robert Kaczmarczyk #3142 / Clayton Mullis #3143 / Aarush Katta #3144 / Theo Coombes #3145 / Jenia Jitsev #3146 / Aran Komatsuzaki #3147**（8；论文时 LAION / Gentec Data / Technical University of Munich / Juelich Supercomputing Center / Georgia Institute of Technology, EleutherAI〔PDF 首页〕；只建档；既有 **Christoph Schuhmann #2474** 增补 #1399 代表作）；`#1400 The Rise and Potential of Large Language Model Based Agents: A Survey` → 新 **Zhiheng Xi #3148 / Wenxiang Chen #3149 / Xin Guo #3150 / Wei He #3151 / Yiwen Ding #3152 / Boyang Hong #3153 / Ming Zhang #3154 / Junzhe Wang #3155 / Senjie Jin #3156 / Enyu Zhou #3157 / Rui Zheng #3158 / Xiaoran Fan #3159 / Xiao Wang #3160 / Limao Xiong #3161 / Yuhao Zhou #3162 / Weiran Wang #3163 / Changhao Jiang #3164 / Yicheng Zou #3165 / Xiangyang Liu #3166 / Zhangyue Yin #3167 / Shihan Dou #3168 / Rongxiang Weng #3169 / Wensen Cheng #3170 / Qi Zhang #3171 / Wenjuan Qin #3172 / Yongyan Zheng #3173 / Xuanjing Huang #3174 / Tao Gui #3175**（28；论文时 Fudan NLP Group, Fudan University〔PDF 首页〕；只建档；⚠️ Yuhao Zhou #3162〔Fudan〕与既有 #3114〔DPM-Solver / Tsinghua〕同名不同人，未合并；既有 **Xipeng Qiu #289** 增补 #1400 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
 > **当前计数（2026-12-27 20:0x · r601 · 20:00 时窗）**：作者 **3136** 人（编号最大 **3136**，本轮 **+24**）：`#1395 DPM-Solver` → 新 **Cheng Lu #3113 / Yuhao Zhou #3114 / Fan Bao #3115 / Jianfei Chen #3116 / Chongxuan Li #3117 / Jun Zhu #3118**（6；论文时 Tsinghua University / Renmin University of China〔PDF 首页〕；只建档）；`#1396 Large Language Models Are Human-Level Prompt Engineers（APE）` → 新 **Yongchao Zhou #3119 / Andrei Ioan Muresanu #3120 / Ziwen Han #3121 / Keiran Paster #3122 / Silviu Pitis #3123 / Harris Chan #3124**（6；论文时 University of Toronto / Vector Institute / University of Waterloo〔PDF 首页〕；只建档；既有 **Jimmy Ba #100** 增补 #1396 代表作）；`#1397 Hopfield Networks is All You Need` → 新 **Hubert Ramsauer #3125 / Bernhard Schäfl #3126 / Johannes Lehner #3127 / Philipp Seidl #3128 / Michael Widrich #3129 / Thomas Adler #3130 / Lukas Gruber #3131 / Markus Holzleitner #3132 / Milena Pavlović #3133 / Geir Kjetil Sandve #3134 / Victor Greiff #3135 / David Kreil #3136**（12；论文时 ELLIS Unit Linz / JKU Linz / IARAI / University of Oslo〔PDF 首页〕；只建档；既有 **Michael Kopp #2610 / Günter Klambauer #633 / Johannes Brandstetter #2611 / Sepp Hochreiter #630** 增补 #1397 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
 > **当前计数（2026-12-27 19:0x · r600 · 19:00 时窗）**：作者 **3112** 人（编号最大 **3112**，本轮 **+12**）：`#1392 RAFT` → 新 **Zachary Teed #3101**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1392 代表作）；`#1393 Video-LLaVA` → 新 **Bin Lin #3102 / Yang Ye #3103 / Bin Zhu #3104 / Jiaxi Cui #3105 / Munan Ning #3106 / Peng Jin #3107 / Li Yuan #3108**（7；论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI4S / PandaVilla Tech Limited〔PDF 首页〕；只建档）；`#1394 Logic-LM` → 新 **Liangming Pan #3109 / Alon Albalak #3110 / Xinyi Wang #3111 / William Yang Wang #3112**（4；论文时 University of California, Santa Barbara〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 18:0x · r599 · 18:00 时窗）**：作者 **3100** 人（编号最大 **3100**，本轮 **+9**）：`#1389 Video Diffusion Models` → 新 0（既有 **Jonathan Ho #2404 / Tim Salimans #604 / Alexey Gritsenko #343 / William Chan #2062 / Mohammad Norouzi #425 / David J. Fleet #2661** 增补 #1389 代表作）；`#1390 OFA` → 新 **Peng Wang #3092 / An Yang #3093 / Rui Men #3094 / Zhikang Li #3095 / Jianxin Ma #3096 / Jingren Zhou #3097**（6；论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；只建档；既有 **Junyang Lin #135 / Shuai Bai #152 / Chang Zhou #2967 / Hongxia Yang #2971** 增补 #1390 代表作）；`#1391 Large Language Models Can Self-Improve` → 新 **Jiaxin Huang #3098 / Shixiang Shane Gu #3099 / Yuexin Wu #3100**（3；论文时 University of Illinois Urbana-Champaign / Google〔PDF 首页〕；只建档；既有 **Le Hou #514 / Xuezhi Wang #16 / Hongkun Yu #2449 / Jiawei Han #1653** 增补 #1391 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
@@ -535,7 +536,7 @@
 |:--|:--|
 | 姓名 | Tri Dao（越南裔美国人 ⇒ 信按英文写） |
 | 机构 | Princeton University（Computer Science，助理教授）· 兼 Together AI |
-| 代表论文 | FlashAttention（arXiv `2205.14135`，一作）· Mamba（arXiv `2312.00752`，二作） |
+| 代表论文 | FlashAttention（arXiv `2205.14135`，一作）· Mamba（arXiv `2312.00752`，二作）· H3（**#1398**，三作 / 共同一作；ICLR 2023，arXiv:2212.14052v3） |
 | 邮箱 | **tri@tridao.me**（来源：`https://tridao.me/assets/pdf/cv.pdf` 实测 `HTTP 200` / 212,820 B / `pdftotext` 提取；**非 PDF 里的旧地址**） |
 | 主页 | <https://tridao.me>（实测 `HTTP 200` / 23,797 B） |
 | X 账号 | **@tri_dao**（核验方式：主页 `contact-icons` 区块 `href="https://twitter.com/tri_dao"`，title 标注 `X username`） |
@@ -4550,7 +4551,7 @@
 |:--|:--|
 | 姓名 | Xipeng Qiu（中文名邱锡鹏；拼音族属判定，汉字写法未在页内逐字核） |
 | 机构 | **复旦大学**（Fudan University；主页域 `xpqiu.github.io`，页内写明 Fudan） |
-| 代表论文 | **Scaling Laws of RoPE-based Extrapolation**（`2310.05209`，B 轨 #311，5 作 / 通讯方向）· 另有 MOSS / 中文 LLM 系列 |
+| 代表论文 | **Scaling Laws of RoPE-based Extrapolation**（`2310.05209`，B 轨 #311，5 作 / 通讯方向）· 另有 MOSS / 中文 LLM 系列 · The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400**，27 作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
 | 邮箱 | `xpqiu@fudan.edu.cn`（**A 级**：本人主页 `https://xpqiu.github.io/` 页内 `mailto:` 明文，2026-11-21 09:0x 实测 `HTTP 200` / 33,632 B） |
 | 主页 | <https://xpqiu.github.io/> |
 | X 账号 | **未找到**（主页未见 X 链接；🚫 不猜） |
@@ -19309,7 +19310,7 @@
 |:--|:--|
 | 姓名 | Atri Rudra（`语言=英文(判据=印度裔姓名族属 + 美国机构 University at Buffalo；未发信)`） |
 | 机构 | 论文时：University at Buffalo, SUNY（Department of Computer Science and Engineering；PDF 首页 / OpenAlex）；官方页 `https://cse.buffalo.edu/faculty/atri/` `200` |
-| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，四作） |
+| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，四作） · Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398**，四作；ICLR 2023，arXiv:2212.14052v3） |
 | 邮箱 | 官方页 `200` / 7,763 B 未见明文邮箱（CV/bio 链接未逐字核）⇒ 只建档 |
 | 主页 | <https://cse.buffalo.edu/faculty/atri/>（`200` / 7,763 B） |
 | X 账号 | 未找到 X（不猜） |
@@ -19322,7 +19323,7 @@
 |:--|:--|
 | 姓名 | Christopher Ré（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
 | 机构 | 论文时/现：Stanford University, Computer Science（PDF 首页 / OpenAlex；官方主页 `https://cs.stanford.edu/~chrismre/`） |
-| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） · **Large Language Monkeys（#1265，六作；arXiv:2407.21787v3；论文时 Stanford）** |
+| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） · **Large Language Monkeys（#1265，六作；arXiv:2407.21787v3；论文时 Stanford）** · Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398**，六作；ICLR 2023，arXiv:2212.14052v3） |
 | 邮箱 | **A 级** `chrismre@cs.stanford.edu`（官方主页 <https://cs.stanford.edu/~chrismre/> `200` / 7,536 B 页内 `mailto:` 明文 + PDF 首页作者邮箱双源；2026-12-19 核验） |
 | 主页 | <https://cs.stanford.edu/~chrismre/>（`200` / 7,536 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -33149,7 +33150,7 @@
 |:--|:--|
 | 姓名 | Richárd Nagyfi（`语言=英文(判据=匈牙利姓名族属 Richárd Nagyfi + OpenAssistant 社区；未发信)`） |
 | 机构 | 论文时 OpenAssistant / LAION 社区〔PDF 未列统一机构〕；现况未核 |
-| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） |
+| 代表论文 | OpenAssistant Conversations - Democratizing Large Language Model Alignment（**#1261** 作者；arXiv:2304.07327v2 / NeurIPS 2023） · LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399**，一作；arXiv:2111.02114v1） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41830,3 +41831,510 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**现代连续 Hopfield 与 attention 等价 + 指数容量 + 免疫组库/药物实证** → serves **pretrain / zhulong / harness / data / posttrain / vision / SLM / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2008.02217v1`–`v4` 404 已核）⇒ 只建档。 |
+
+### 3137. Daniel Y. Fu（待跟踪（只建档）· Hungry Hungry Hippos #1398 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Y. Fu（`语言=中文(判据=拼音姓名族属 Fu + 美国 Stanford 机构，姓名族属优先；未发信)`） |
+| 机构 | 论文时 Stanford University（Department of Computer Science）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398** 一作；ICLR 2023，arXiv:2212.14052v3） |
+| 邮箱 | PDF 首页明文 `danfu@cs.stanford.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**H3 状态空间层 + FlashConv + hybrid H3-attention** → serves **pretrain / zhulong / harness / SLM / data / posttrain / vision**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2212.14052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3138. Khaled K. Saab（待跟踪（只建档）· Hungry Hungry Hippos #1398 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Khaled K. Saab（`语言=英文(判据=阿拉伯姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University（Department of Psychology）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398** 三作；ICLR 2023，arXiv:2212.14052v3） |
+| 邮箱 | PDF 首页明文 `ksaab@stanford.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**H3 状态空间层 + 合成语言任务分析** → serves **pretrain / zhulong / harness**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2212.14052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3139. Armin W. Thomas（待跟踪（只建档）· Hungry Hungry Hippos #1398 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Armin W. Thomas（`语言=英文(判据=德语姓名族属与 Stanford 机构冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Stanford University（Department of Psychology）〔PDF 首页〕；现况未核 |
+| 代表论文 | Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398** 四作；ICLR 2023，arXiv:2212.14052v3） |
+| 邮箱 | PDF 首页明文 `athms@stanford.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**H3 状态空间层 + 合成语言任务分析** → serves **pretrain / zhulong / harness**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2212.14052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3140. Richard Vencu（待跟踪（只建档）· LAION-400M #1399 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Vencu（`语言=英文(判据=罗马尼亚姓名族属不在母语表 + LAION/Gentec Data；未发信)`） |
+| 机构 | 论文时 LAION / Gentec Data〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 二作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `richard.vencu@gentec.ro`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LAION-400M 开放图文对采集/发布** → serves **data / vision / harness**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3141. Romain Beaumont（待跟踪（只建档）· LAION-400M #1399 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Romain Beaumont（`语言=法文称谓问候+英文正文(判据=法语姓名族属 Romain/Beaumont + LAION 社区；未发信)`） |
+| 机构 | 论文时 LAION〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 三作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `romain.rom1@gmail.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LAION-400M 数据管线 + img2dataset / CLIP 检索工具** → serves **data / vision / harness**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3142. Robert Kaczmarczyk（待跟踪（只建档）· LAION-400M #1399 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Kaczmarczyk（`语言=英文(判据=波兰语姓名族属不在母语表 + 德国 TUM 机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Technical University of Munich〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 四作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `robert.kaczmarczyk@tum.de`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LAION-400M 开放图文对数据发布** → serves **data / vision**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3143. Clayton Mullis（待跟踪（只建档）· LAION-400M #1399 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Clayton Mullis（`语言=英文(判据=英语姓名族属 + LAION 社区；未发信)`） |
+| 机构 | 论文时 LAION〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 五作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `claymullis@fastmail.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LAION-400M 开放图文对数据发布** → serves **data / vision**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3144. Aarush Katta（待跟踪（只建档）· LAION-400M #1399 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aarush Katta（`语言=英文(判据=印度裔姓名族属 + 美国/LAION 社区；未发信)`） |
+| 机构 | 论文时 LAION〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 六作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `ARKsealplays@gmail.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LAION-400M 开放图文对数据发布** → serves **data / vision**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3145. Theo Coombes（待跟踪（只建档）· LAION-400M #1399 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Theo Coombes（`语言=英文(判据=英语姓名族属 + LAION 社区；未发信)`） |
+| 机构 | 论文时 LAION〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 七作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `theocoombes06@gmail.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LAION-400M 开放图文对数据发布** → serves **data / vision**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3146. Jenia Jitsev（待跟踪（只建档）· LAION-400M #1399 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jenia Jitsev（`语言=德文称谓问候+英文正文(判据=德国 FZJ 机构 + 俄裔姓名族属；未发信)`） |
+| 机构 | 论文时 Juelich Supercomputing Center (JSC), Research Center Juelich (FZJ)〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 八作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `j.jitsev@fz-juelich.de`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**开放图文数据 + 大规模分布式数据采集** → serves **data / vision / pretrain**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3147. Aran Komatsuzaki（待跟踪（只建档）· LAION-400M #1399 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aran Komatsuzaki（`语言=日本語(判据=日文姓名族属 Komatsuzaki + 美国 Georgia Tech/EleutherAI 机构，姓名族属优先；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology / EleutherAI〔PDF 首页〕；现况未核 |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 九作；arXiv:2111.02114v1） |
+| 邮箱 | PDF 首页明文 `akomatsuzaki3@gatech.edu`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**开放数据/大规模训练与数据效率** → serves **data / pretrain / vision**；未发信：2021 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2111.02114v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3148. Zhiheng Xi（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiheng Xi（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 首页 / 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 一作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 封面明文 `zhxi22@m.fudan.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述 / 框架与评测** → serves **harness / zhulong / designflow / data**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3149. Wenxiang Chen（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenxiang Chen（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3150. Xin Guo（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Guo（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 三作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3151. Wei He（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei He（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 四作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3152. Yiwen Ding（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiwen Ding（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 五作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3153. Boyang Hong（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Boyang Hong（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 六作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3154. Ming Zhang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming Zhang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 七作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3155. Junzhe Wang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junzhe Wang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 八作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3156. Senjie Jin（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Senjie Jin（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 九作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3157. Enyu Zhou（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Enyu Zhou（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3158. Rui Zheng（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Zheng（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十一作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3159. Xiaoran Fan（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoran Fan（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十二作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3160. Xiao Wang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiao Wang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十三作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3161. Limao Xiong（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Limao Xiong（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十四作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3162. Yuhao Zhou（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhao Zhou（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`；⚠️ 与既有 **#3114 Yuhao Zhou**〔DPM-Solver，Tsinghua University〕同名不同人，未合并） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十五作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3163. Weiran Wang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weiran Wang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十六作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3164. Changhao Jiang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Changhao Jiang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十七作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3165. Yicheng Zou（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yicheng Zou（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十八作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3166. Xiangyang Liu（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangyang Liu（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十九作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3167. Zhangyue Yin（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhangyue Yin（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3168. Shihan Dou（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shihan Dou（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十一作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3169. Rongxiang Weng（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rongxiang Weng（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十二作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3170. Wensen Cheng（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wensen Cheng（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十三作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3171. Qi Zhang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qi Zhang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十四作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 封面明文 `qz@fudan.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3172. Wenjuan Qin（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenjuan Qin（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十五作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3173. Yongyan Zheng（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yongyan Zheng（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十六作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3174. Xuanjing Huang（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuanjing Huang（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十八作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述** → serves **harness / zhulong**；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3175. Tao Gui（待跟踪（只建档）· The Rise and Potential of LLM Based Agents #1400 二十九作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Gui（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
+| 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 二十九作 / 通讯；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 邮箱 | PDF 封面明文 `tgui@fudan.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**LLM-based agents 综述 / 框架与评测** → serves **harness / zhulong / designflow / data**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2309.07864v1`–`v5` 404 已核）⇒ 只建档。 |
