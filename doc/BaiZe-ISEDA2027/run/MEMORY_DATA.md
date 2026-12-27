@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第3219轮 · 12-27 08:2x · 例行巡检（V4 报告交付态复核，全绿）**：V4 改进建议报告 `reports/report_v4_improve_data_zh.html`（20,987B）复核：0 script / 0 img / 0 CDN·外链图片，http 链接均为可点参考文献（commoncrawl.org / arxiv.org/abs/2609.33356 / anthropic.com / openbmb.cn 等 6 类官方源）✅。用户令在 BAIZE_DATA_TASK.md 顶部完好 ✅（`grep report_v4_improve_data_zh` 命中交付行）。V4 输入 `doc/idea/..._V4.html` 43,928B 存在（`git status -- doc/idea/` 干净，3217 轮 restore 后未复发）✅。例行：data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 独立进程，pgrep 命中仅自身 opencode）· relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令（最新 RUN_ID 326 仅 .17 posttrain 隧道普查非 data）· 1-bit UD-IQ1_S 232,979,646,318B 0 .incomplete 完好 · pretrain 活 ckpt 620000 已保存 next 622000（据 MEMORY_PRETRAIN_2B 08:2x 心跳 · L1 620000 DONE · L2 620000 gsm8k 跑动中）· disk 90/81/40。设 WAITING:0。
+
 > ✅ **第3218轮 · 12-27 08:1x · 例行巡检（V4 报告已交付，本轮复核闭环）**：V4 改进建议报告 `reports/report_v4_improve_data_zh.html`（20,987B · 0 script · 0 img · 6 条 https 参考文献可点链接 · 五节锚点齐：摘要/证据对照/改进建议/参考文献/自查）✅ 已提交 `c131e57a03`+`01a19f048a` 并已推（`git fetch` 后 HEAD==origin/main，0 未推）✅。用户令在 BAIZE_DATA_TASK.md 顶部完好 ✅。V4 输入 `doc/idea/..._V4.html` 43,928B 存在 ✅。例行：data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp 独立进程）· relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令（.last_run_id=366 自 Dec12 起无 data 令）· 1-bit UD-IQ1_S 232.98GB 完好 · pretrain 活 ckpt 620000 ✅ next 622000 · disk 90/81/40。他线在途 posttrain/vision/harness 非 data 不碰。设 WAITING:0。
 
 > ✅ **第3217轮 · 12-27 08:0x · 例行巡检（V4 报告已交付 · 恢复被删 doc/idea 文件）**：V4 改进建议报告 3216 轮已交付 `reports/report_v4_improve_data_zh.html`（20,987B · 自包含 · 0 script/CDN/外图 · 6 条 https 均为参考文献可点链接）✅ · 用户令在 BAIZE_DATA_TASK.md 顶部完好未被覆盖 ✅。**发现并修复**：工作副本 `doc/idea/` 下 6 个中文名文件（含 V4 输入 `从基模差距..._V4.html` 43,928B + V1/V2/V3/重写版/中美基模思考）被某 git 操作删成「未提交 deleted」态（loop `git_sync` 曾误伤 doc/idea 的已知复发问题）→ `git restore -- doc/idea/` 已全部还原，`git status -- doc/idea/` 干净，V4 输入 43,928B 与令述一致。例行项：data 0 后台 I/O · relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · pretrain 活 iter 620k→622k 健康 · disk 90/81/40。设 WAITING:0。
@@ -129,7 +131,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检 + V4 改进建议报告已交付
   已完成:      ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · **V4 改进建议报告 report_v4_improve_data_zh.html 12-27 ✅** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                                    当前动作:     第3216轮：执行用户令「V4 改进建议报告」已交付（Common Crawl/ApexBench/Analog Design Bench/Anthropic RSI/MiniCPM5 逐条核实 · 8 条可落地建议）· 修复 V4 令被 auto-commit 覆盖 · pretrain 活(ckpt 620000 ✅ next 622000) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit UD-IQ1_S 232.98GB 0 .incomplete 完好 · 心跳交 loop git_sync（白名单 add）
+                                                    当前动作:     第3219轮：V4 报告交付态复核（0 script/0 img/0 CDN · 参考文献可点链接）· 用户令完好 · doc/idea 无复发 · pretrain 活(ckpt 620000 ✅ next 622000) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 1-bit UD-IQ1_S 232.98GB 0 .incomplete 完好 · 心跳交 loop git_sync（白名单 add）
                                          下一步:       等新 data 用户令；8 条建议中 P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续主动推进；S3 分词等 S2 完成(~2027-01-03)后恢复；提交交 loop git_sync（自动走 .23 代理）
                                           阻塞:         无
 ```
