@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [08:12] **wake3269 · 心跳+修 relay dup+重启 wait scripts**: 发现 **2 个 relay 同时活**(1969246 etime 19h57m ppid=1 + 3031692 etime 7m58s ppid=1)→ kill 3031692 保留 1969246(AGENTS.md: 保留 etimes 最大者); **GRPO-800upd L2 math RUNNING**(PID 3019747, 26min in, 模型 07:49 加载完, 尚无 ✅/❌ 输出, CPU Mamba ~60s/q, ETA~09:30); gsm8k=39.0% DONE(NEW BEST); **发现 2 个 SFT→L2 wait scripts 已死**(log 停在 "waiting for SFT" 但进程不在)→ **重启**: code_enhanced wait PID 3038932, 600k wait PID 3038933; code-SFT(GPU5 PID 1441247) step 7110/9062(**78.5%**) loss=0.50 14.8s/step ETA~16:12; 600k SFT(GPU6 PID 1442451) step 8400/9247(**90.8%**) loss=0.26 12.5s/step ETA~11:08; vision.17 活(GPU7 100% 30GiB); GPU4 空; inbox 无新 posttrain 令(RUN_ID 372 已处理); git 0/0. **下一步**: 等 GRPO-800 math+4集完→汇总(若 l2_avg>33.67%=NEW BEST); 等 600k-SFT(~11:08)/code-SFT(~16:12)完→各自 L2 eval 自动触发(已重启 wait scripts).
+> [08:20] **wake3270 · 心跳**: relay 活(PID 1969246 20h+); **GRPO-800upd L2 math RUNNING**(PID 3019747 ~35min in, CPU Mamba fallback, ETA~09:10); gsm8k=**39.0%** DONE(NEW BEST, results.json confirmed 39/100); 4 集(humaneval/mbpp/bbh/mmlu)待 math 完后自动跑(wait script 2949374 活); code-SFT(GPU5 PID 1441247) step 7150/9062(**78.9%**) loss=0.27 14.8s/step ETA~16:15; 600k SFT(GPU6 PID 1442451) step 8440/9247(**91.3%**) loss=0.13 12.5s/step ETA~11:08; 2 wait scripts 活(3038932/3038933); vision.17 活(GPU7 81% 35GiB); GPU4 空; inbox 无新令(RUN_ID 372 已处理); git 0/0. **下一步**: 等 GRPO-800 6集完→汇总(若 l2_avg>33.67%=NEW BEST); 等 600k-SFT(~11:08)/code-SFT(~16:15)完→各自 L2 eval 自动触发.
+
+> 📦 **wake3269（2026-12-27 08:12 · 心跳+修 relay dup+重启 wait scripts · 已归档）**：2 relay→kill dup; gsm8k=39.0% DONE; GRPO-800 math RUNNING; 2 wait scripts 死→重启; code-SFT 78.5%; 600k SFT 90.8%; vision.17 活; 无新令。
 
 > 📦 **wake3266（2026-12-27 07:43 · 心跳 · 已归档）**：relay 活; GRPO-800upd L2 gsm8k RUNNING(1h48m); code-SFT 77.3%; 600k SFT 89.3%; vision.17 活; 无新令。
 
