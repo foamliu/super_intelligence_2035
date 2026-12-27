@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 06:0x · r611 · 06:00 时窗）**：作者 **3441** 人（编号最大 **3441**，本轮 **+11**）：`#1425 Mastering Atari with Discrete World Models` → 新 **Danijar Hafner #3431**（1；论文时 Google Research〔PDF 首页〕；X 已核验 @danijarh（见 X 台账 #49）；只建档；既有 **Timothy Lillicrap #1835 / Mohammad Norouzi #425 / Jimmy Ba #100** 增补 #1425 代表作）；`#1426 Video PreTraining (VPT)` → 新 **Ilge Akkaya #3432 / Peter Zhokhov #3433 / Joost Huizinga #3434 / Jie Tang #3435 / Brandon Houghton #3436 / Raul Sampedro #3437**（6；论文时 OpenAI〔Jeff Clune 兼 University of British Columbia〕〔PDF 首页〕；只建档；⚠️ Jie Tang #3435〔OpenAI〕与既有 #304/#414〔唐杰，清华〕同名不同机构未合并；既有 **Bowen Baker #2146 / Adrien Ecoffet #2149 / Jeff Clune #112** 增补 #1426 代表作）；`#1427 VIMA` → 新 **Agrim Gupta #3438 / Zichen Zhang #3439 / Yongqiang Dou #3440 / Yanjun Chen #3441**（4；论文时 Stanford University / Macalester College (now at Allen Institute for AI) / Tsinghua University〔PDF 首页〕；只建档；既有 **Yunfan Jiang #2626 / Guanzhi Wang #2625 / Fei-Fei Li #1795 / Anima Anandkumar #129 / Yuke Zhu #1827 / Jim Fan (Linxi Fan) #104** 增补 #1427 代表作）；均只建档，X **252** 不变（Danijar 已计入既有 @danijarh，其余未找到可核 X，不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 05:0x · r610 · 05:00 时窗）**：作者 **3430** 人（编号最大 **3430**，本轮 **+14**）：`#1422 EAST` → 新 **He Wen #3417 / Yuzhi Wang #3418 / Shuchang Zhou #3419 / Weiran He #3420 / Jiajun Liang #3421**（5；论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；只建档；既有 **Xinyu Zhou #2204 / Cong Yao #3357** 增补 #1422 代表作）；`#1423 CRAFT` → 新 **Youngmin Baek #3422 / Bado Lee #3423 / Hwalsuk Lee #3424**（3；论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；只建档；既有 **Dongyoon Han #2950 / Sangdoo Yun #601** 增补 #1423 代表作）；`#1424 TrOCR` → 新 **Minghao Li #3425 / Jingye Chen #3426 / Yijuan Lu #3427 / Dinei Florencio #3428 / Cha Zhang #3429 / Zhoujun Li #3430**（6；论文时 Beihang University / Microsoft Corporation〔PDF 首页〕；只建档；既有 **Tengchao Lv #2683 / Lei Cui #2684 / Furu Wei #139** 增补 #1424 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 04:0x · r609 · 04:00 时窗）**：作者 **3416** 人（编号最大 **3416**，本轮 **+62**）：`#1419 CRNN` → 新 **Baoguang Shi #3355 / Xiang Bai #3356 / Cong Yao #3357**（3；论文时 Huazhong University of Science and Technology〔PDF 首页〕；只建档）；`#1420 DBNet` → 新 **Minghui Liao #3358 / Zhaoyi Wan #3359 / Kai Chen #3360**（3；论文时 HUST / Megvii / SJTU / Onlyou Tech〔PDF 首页〕；只建档；既有 **Cong Yao #3357 / Xiang Bai #3356** 增补 #1420 代表作；⚠️ Kai Chen #3360 与既有 #2394〔Google〕/#551 注〔Shanghai AI Lab〕同名不同机构/不同人，未合并）；`#1421 Baichuan 2` → 新 **Aiyuan Yang #3361 / Bin Xiao #3362 / Bingning Wang #3363 / … / Zhiying Wu #3415 / Yaodong Yang #3416**（56；论文时 Baichuan Inc. / Peking University〔PDF 首页〕；只建档；⚠️ 本论文 Feng Wang #3373 与既有 #2545〔YOLOX / Megvii〕同名不同机构，未合并；arXiv API 55 作者含 Ce Bian #3365、PDF v4 55 作者含 Yaodong Yang #3416，两版本名单按并集建档 56 位）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 03:0x · r608 · 03:00 时窗）**：作者 **3354** 人（编号最大 **3354**，本轮 **+19**）：`#1416 Distributed Prioritized Experience Replay` → 新 **Dan Horgan #3336 / John Quan #3337 / David Budden #3338 / Gabriel Barth-Maron #3339**（4；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Matteo Hessel #437 / Hado van Hasselt #477 / David Silver #35** 增补 #1416 代表作）；`#1417 Learning Dexterous In-Hand Manipulation` → 新 **Maciek Chociej #3340 / Arthur Petron #3341 / Matthias Plappert #3342 / Alex Ray #3343 / Josh Tobin #3344 / Peter Welinder #3345 / Lilian Weng #3346**（7；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Marcin Andrychowicz #2653 / Bowen Baker #2146 / Rafal Józefowicz #2346 / Bob McGrew #2409 / Jakub Pachocki #2347 / Glenn Powell #2408 / Jonas Schneider #2352 / Szymon Sidor #2353 / Wojciech Zaremba #1804** 增补 #1417 代表作）；`#1418 ShareGPT4V` → 新 **Lin Chen #3347 / Jinsong Li #3348 / Xiaoyi Dong #3349 / Pan Zhang #3350 / Conghui He #3351 / Jiaqi Wang #3352 / Feng Zhao #3353 / Dahua Lin #3354**（8；论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -1863,7 +1864,7 @@
 |:--|:--|
 | 姓名 | Jimmy Ba（arXiv 署名 `Jimmy Ba`；OpenAlex 记 `Jimmy Lei Ba`） |
 | 机构 | **University of Toronto**（OpenAlex authorships） |
-| 代表论文 | Adam（arXiv `1412.6980`，**二作**，B 轨 **#100**）· DreamerV3（arXiv `2301.04104`，**三作**，B 轨 **#98**） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 四作；NeurIPS 2019，arXiv:1907.08610v2） · **Large Language Models Are Human-Level Prompt Engineers（APE，**#1396** 末作；ICLR 2023，arXiv:2211.01910v2）** |
+| 代表论文 | Adam（arXiv `1412.6980`，**二作**，B 轨 **#100**）· DreamerV3（arXiv `2301.04104`，**三作**，B 轨 **#98**） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 四作；NeurIPS 2019，arXiv:1907.08610v2） · **Large Language Models Are Human-Level Prompt Engineers（APE，**#1396** 末作；ICLR 2023，arXiv:2211.01910v2）** · Mastering Atari with Discrete World Models（**#1425** 四作；ICLR 2021，arXiv:2010.02193v4） |
 | 邮箱 | **未找到**（`cs.toronto.edu/~jba/` `HTTP 200` 但仅 486 B，是**跳转页** → `jimmylba.github.io` `HTTP 200` / 25,853 B，页内**无 mailto / 邮箱**） |
 | 主页 | <https://jimmylba.github.io>（实测 `HTTP 200` / 25,853 B） |
 | X 账号 | **未找到 X**（`x.com/jimmyba` 页面 `og:title` = `X`、无账号信息 ⇒ 不猜、不登记） |
@@ -1923,7 +1924,7 @@
 |:--|:--|
 | 姓名 | Jim Fan（arXiv 署名 `Linxi Fan`） |
 | 机构 | **NVIDIA**（X bio：`NVIDIA Director of Robotics & Distinguished Scientist. Co-Lead of GEAR lab. Solving Physical AGI`） |
-| 代表论文 | Voyager: An Open-Ended Embodied Agent with Large Language Models（arXiv `2305.16291`，**第 7 作者**；本轮只核了 arXiv `id_list` 元数据，未收进 B 轨清单） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，一作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 八作 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） |
+| 代表论文 | Voyager: An Open-Ended Embodied Agent with Large Language Models（arXiv `2305.16291`，**第 7 作者**；本轮只核了 arXiv `id_list` 元数据，未收进 B 轨清单） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，一作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 八作 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 十作 / 共同指导 ‡；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
 | 邮箱 | **未找到**（无公开个人主页邮箱） |
 | 主页 | **未找到现行个人主页**（仅 X） |
 | X 账号 | **@DrJimFan**（核验：`x.com/DrJimFan` `HTTP 200`，`og:title` = `Jim Fan (@DrJimFan) on X`，bio 与 NVIDIA 职务一致） |
@@ -2031,7 +2032,7 @@
 |:--|:--|
 | 姓名 | Jeff Clune |
 | 机构 | University of British Columbia（CS 教授）· Vector Institute（CIFAR AI Chair）· Recursive（Co-founder）（据本人 X bio 与 UBC 人员页） |
-| 代表论文 | Genie: Generative Interactive Environments（arXiv `2402.15391`，B 轨 #108，第 22 位作者）· AI-Generating Algorithms 方向（本表未单收） |
+| 代表论文 | Genie: Generative Interactive Environments（arXiv `2402.15391`，B 轨 #108，第 22 位作者）· AI-Generating Algorithms 方向（本表未单收） · Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 九作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
 | 邮箱 | **jeff.clune@ubc.ca**（来源：UBC 计算机系**现行人员页** `https://www.cs.ubc.ca/people/jeff-clune` 实测 `HTTP 200` / 128,361 B，页内 `mailto:jeff.clune@ubc.ca`；**未用论文 PDF 上的旧地址**） |
 | 主页 | <https://jeffclune.com/>（`200` / 5,464 B；`cs.ubc.ca/~clune/` 为 **`403`**） |
 | X 账号 | **@jeffclune**（核验：`x.com/jeffclune` 页面 `og:title` = `Jeff Clune (@jeffclune) on X`、bio 自述 `Co-founder, Recursive. Professor, CS, U. British Columbia...`） |
@@ -2521,7 +2522,7 @@
 |:--|:--|
 | 姓名 | Anima Anandkumar（印度裔美国人 ⇒ 发信按**英文**） |
 | 机构 | **Caltech**（Bren Professor of Computing + Mathematical Sciences）· 兼 NVIDIA |
-| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 末位；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） |
+| 代表论文 | Voyager（arXiv `2305.16291`，**末位 / 通讯方向**）· Tensorly / Neural Operator 系列 · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，末位；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 末位 / 共同指导 †；ICLR 2024，arXiv:2310.12931v2） · LeanDojo: Theorem Proving with Retrieval-Augmented Language Models（**#1319** 末位；NeurIPS 2023 D&B oral，DOI `10.52202/075280-0944`，arXiv:2306.15626v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 八作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
 | 邮箱 | **未找到**（`caltech.edu/people/anima-anandkumar` `404`、`caltech.edu/people/anima` `404`、`cms.caltech.edu/people/anima` `200` 但无 `mailto`；个人站 `anima-anandkumar.com` 直连与代理均 `000`）⇒ **不猜地址，本轮不发信** |
 | 主页 | <https://www.cms.caltech.edu/people/anima>（`200` / 196,451 B） |
 | X 账号 | **@AnimaAnandkumar**（核验：`x.com/AnimaAnandkumar` `200` / 179,246 B，`og:title` = `Prof. Anima Anandkumar (@AnimaAnandkumar) on X`，bio 含 `Bren Professor @caltech`） |
@@ -6334,7 +6335,7 @@
 |:--|:--|
 | 姓名 | Mohammad Norouzi |
 | 机构 | **Google DeepMind**（论文发表时为 Google Brain Toronto）；X bio 现为 **Ideogram** Founder & CEO |
-| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 五作；NeurIPS 2022，arXiv:2204.03458v2）** |
+| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 五作；NeurIPS 2022，arXiv:2204.03458v2）** · Mastering Atari with Discrete World Models（**#1425** 三作；ICLR 2021，arXiv:2010.02193v4） |
 | 邮箱 | **未找到**（本人主页 <https://norouzi.github.io/> `200` / 23,647 B 无明文邮箱；按纪律不猜） |
 | 主页 | <https://norouzi.github.io/>（`200` / 23,647 B） |
 | X 账号 | **@mo_norouzi**（本人主页外链 `twitter.com/mo_norouzi` + 代理抓 `x.com/mo_norouzi` `200` / 198,504 B，`og:title` = `Mohammad Norouzi (@mo_norouzi) on X`、bio = `Founder and CEO at Ideogram` ⇒ 双源；⚠️ 身份已从学界转业界，当前机构以 bio 为准） |
@@ -24257,7 +24258,7 @@
 |:--|:--|
 | 姓名 | Fei-Fei Li（`语言=中文(判据=华人姓名族属 + 美国 Princeton 机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, Princeton University〔OpenAlex / Crossref〕；现况未核 |
-| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 四作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1）· **Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations**（**#1125** 末位；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 代表论文 | ImageNet: A Large-Scale Hierarchical Image Database（**#1113** 末位；CVPR 2009 pp.248–255）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 四作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1）· **Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations**（**#1125** 末位；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 七作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
 | 邮箱 | PDF 未取（IEEE closed；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24674,7 +24675,7 @@
 |:--|:--|
 | 姓名 | Yuke Zhu（`语言=中文(判据=拼音姓名族属 + 美国 Stanford 机构；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，九作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 七作；ICLR 2024，arXiv:2310.12931v2） |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 二作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298**，九作；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 七作；ICLR 2024，arXiv:2310.12931v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 九作 / 共同指导 ‡；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24778,7 +24779,7 @@
 |:--|:--|
 | 姓名 | Timothy Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · Mastering Atari with Discrete World Models（**#1425** 二作；ICLR 2021，arXiv:2010.02193v4） |
 | 邮箱 | PDF v2 首页明文 2016/2017 旧邮箱 `countzero@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28829,7 +28830,7 @@
 |:--|:--|
 | 姓名 | Bowen Baker（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1）· Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作；ICLR 2020 / arXiv:1909.07528v2）· **Learning Dexterous In-Hand Manipulation（#1417 三作；IJRR 2019，arXiv:1808.00177v5）** |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1）· Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作；ICLR 2020 / arXiv:1909.07528v2）· **Learning Dexterous In-Hand Manipulation（#1417 三作；IJRR 2019，arXiv:1808.00177v5）** · Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 一作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
 | 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28871,7 +28872,7 @@
 |:--|:--|
 | 姓名 | Adrien Ecoffet（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 美国 OpenAI 机构；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 八作；ICML 2024 / arXiv:2312.09390v1） |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 八作；ICML 2024 / arXiv:2312.09390v1） · Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 六作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
 | 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35184,7 +35185,7 @@
 |:--|:--|
 | 姓名 | Guanzhi Wang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Caltech 机构)；未发信`） |
 | 机构 | 论文时 Caltech (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 二作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 三作；ICLR 2024，arXiv:2310.12931v2） |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 二作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · Eureka: Human-Level Reward Design via Coding Large Language Models（**#1314** 三作；ICLR 2024，arXiv:2310.12931v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 四作 / 共同一作 †；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
 | 邮箱 | 2022 通讯邮箱 `guanzhi@caltech.edu`（PDF 末页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35197,7 +35198,7 @@
 |:--|:--|
 | 姓名 | Yunfan Jiang（`语言=中文(判据=华人/拼音姓名族属 + 美国 Stanford 机构)；未发信`） |
 | 机构 | 论文时 Stanford University (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 三作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） |
+| 代表论文 | MineDojo: Building Open-Ended Embodied Agents with Internet-Scale Knowledge（**#1298** 三作（共同一作）；NeurIPS 2022 pp.18343–18362，DOI `10.52202/068431-1333`，arXiv:2206.08853v2） · VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 一作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
 | 邮箱 | 2022 通讯邮箱 `yunfanj@cs.stanford.edu`（PDF 末页；仅记录，不用于发信）；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -45657,3 +45658,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：TrOCR（BEiT/DeiT 编码 + RoBERTa 解码的纯 Transformer OCR、684M 文本行两阶段预训练、SROIE F1 96.58 / IAM CER 2.89）→ serves pretrain / vision / SLM / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2109.10282v1`–`v5` 404 已核）+ 2021 旧邮箱仅记录。 |
+
+### 3431. Danijar Hafner（待跟踪（只建档）· DreamerV2 #1425 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Danijar Hafner（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Mastering Atari with Discrete World Models（**#1425** 一作；ICLR 2021，arXiv:2010.02193v4） |
+| 邮箱 | PDF 首页通讯明文 `mail@danijar.com`（2020/2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | **@danijarh**（X 已核验，见本表 X 台账 #49；`x.com/danijarh` `200`，bio = `Building general agents for the physical world. Prev @GoogleDeepMind @UCBerkeley @UofT`） |
+| 状态 | **待跟踪**（X 待 follow；只建档） |
+| 备注 | 价值点：DreamerV2（离散 categorical 世界模型 + KL balancing + 单卡 human-level Atari）→ serves posttrain / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2010.02193v1`、`v4` 404 已核）；同论文 Timothy Lillicrap #1835 / Mohammad Norouzi #425 / Jimmy Ba #100 已在表。 |
+
+### 3432. Ilge Akkaya（待跟踪（只建档）· VPT #1426 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilge Akkaya（`语言=英文(判据=土耳其姓名族属 + 美国 OpenAI 机构；母语不在需全文母语清单，英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 二作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
+| 邮箱 | PDF 首页明文 `ilge@openai.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VPT（IDM 伪标签 + 70k 小时无标签视频 BC 预训练 + RL/KL 抗遗忘）→ serves pretrain / posttrain / vision / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2206.11795v1` 404 已核）+ 2022 旧邮箱仅记录。 |
+
+### 3433. Peter Zhokhov（待跟踪（只建档）· VPT #1426 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Zhokhov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 三作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
+| 邮箱 | PDF 首页明文 `peterz@openai.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VPT（IDM 伪标签 + 70k 小时无标签视频 BC 预训练 + RL/KL 抗遗忘）→ serves pretrain / posttrain / vision / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2206.11795v1` 404 已核）+ 2022 旧邮箱仅记录。 |
+
+### 3434. Joost Huizinga（待跟踪（只建档）· VPT #1426 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joost Huizinga（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 四作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
+| 邮箱 | PDF 首页明文 `joost@openai.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VPT（IDM 伪标签 + 70k 小时无标签视频 BC 预训练 + RL/KL 抗遗忘）→ serves pretrain / posttrain / vision / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2206.11795v1` 404 已核）+ 2022 旧邮箱仅记录。 |
+
+### 3435. Jie Tang（待跟踪（只建档）· VPT #1426 五作 · OpenAI）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Tang（`语言=中文(判据=拼音姓名族属 + 美国 OpenAI 机构；未发信)`；⚠️ 与既有 #304/#414 Jie Tang〔唐杰，清华大学〕同名不同人） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 五作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
+| 邮箱 | PDF 首页明文 `jietang@openai.com`（2022 旧邮箱，仅记录不用于联系；**非**清华 #304/#414 的 `jietang@tsinghua.edu.cn`） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜；⚠️ 不登记 #304/#414 的 @jietang） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VPT（IDM 伪标签 + 70k 小时无标签视频 BC 预训练 + RL/KL 抗遗忘）→ serves pretrain / posttrain / vision / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2206.11795v1` 404 已核）+ 2022 旧邮箱仅记录；⚠️ 同名不同机构，未与 #304/#414 合并。 |
+
+### 3436. Brandon Houghton（待跟踪（只建档）· VPT #1426 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brandon Houghton（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 七作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
+| 邮箱 | PDF 首页明文 `brandon@openai.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VPT（IDM 伪标签 + 70k 小时无标签视频 BC 预训练 + RL/KL 抗遗忘）→ serves pretrain / posttrain / vision / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2206.11795v1` 404 已核）+ 2022 旧邮箱仅记录。 |
+
+### 3437. Raul Sampedro（待跟踪（只建档）· VPT #1426 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raul Sampedro（`语言=西语称谓问候+英文正文(判据=西语姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos（**#1426** 八作；NeurIPS 2022 pp.24639–24654，arXiv:2206.11795v1） |
+| 邮箱 | PDF 首页明文 `raulsamg@gmail.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VPT（IDM 伪标签 + 70k 小时无标签视频 BC 预训练 + RL/KL 抗遗忘）→ serves pretrain / posttrain / vision / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2206.11795v1` 404 已核）+ 2022 旧邮箱仅记录。 |
+
+### 3438. Agrim Gupta（待跟踪（只建档）· VIMA #1427 二作/共同一作 †）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Agrim Gupta（`语言=英文(判据=印度姓名族属 + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 二作 / 共同一作 †；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VIMA（object-centric 多模态 prompt + VIMA-Bench 17 任务/6 类/L1–L4 + 2M–200M 七档）→ serves vision / designflow / harness / data / SLM / zhulong / pretrain；未发信：无 xianlun 中文版（`/abs/2210.03094v1`、`v2` 404 已核）。 |
+
+### 3439. Zichen Zhang（待跟踪（只建档）· VIMA #1427 三作/共同一作 †）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zichen Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Macalester College / Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Macalester College，现 at Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 三作 / 共同一作 †；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VIMA（object-centric 多模态 prompt + VIMA-Bench 17 任务/6 类/L1–L4 + 2M–200M 七档）→ serves vision / designflow / harness / data / SLM / zhulong / pretrain；未发信：无 xianlun 中文版（`/abs/2210.03094v1`、`v2` 404 已核）。 |
+
+### 3440. Yongqiang Dou（待跟踪（只建档）· VIMA #1427 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yongqiang Dou（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 五作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VIMA（object-centric 多模态 prompt + VIMA-Bench 17 任务/6 类/L1–L4 + 2M–200M 七档）→ serves vision / designflow / harness / data / SLM / zhulong / pretrain；未发信：无 xianlun 中文版（`/abs/2210.03094v1`、`v2` 404 已核）。 |
+
+### 3441. Yanjun Chen（待跟踪（只建档）· VIMA #1427 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanjun Chen（`语言=中文(判据=拼音姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | VIMA: General Robot Manipulation with Multimodal Prompts（**#1427** 六作；ICML 2023 PMLR v202 pp.14975–15022，arXiv:2210.03094v2） |
+| 邮箱 | PDF 未见明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VIMA（object-centric 多模态 prompt + VIMA-Bench 17 任务/6 类/L1–L4 + 2M–200M 七档）→ serves vision / designflow / harness / data / SLM / zhulong / pretrain；未发信：无 xianlun 中文版（`/abs/2210.03094v1`、`v2` 404 已核）。 |
