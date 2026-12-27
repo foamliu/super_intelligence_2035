@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:0x] **wake3300 · 心跳+relay去重**: relay 2副本→kill新留旧(1969246); **600k SFT L2 eval**: gsm8k=37% DONE, math=27% DONE, humaneval RUNNING(PID 3283864, 14:26起, 33min in, CPU-only 慢); code-enhanced_290k SFT step 8760/9062(**96.6%**) ETA~75min(14.8s/step); magicoder_245k SFT step 910/7684(**11.8%**) ETA~26.4h; openmath2_50k SFT step 800/1559(**51.3%**) ETA~3.4h; GPU4-6 全100%; vision.17 活(loop 1848345, GPU7 PID 2875831 MLLM stage2); inbox 无新令(RUN_ID 372=600k通知,已知); **下一步**: 等 600k humaneval+mbpp+bbh+mmlu完→6/6闭; code-enhanced~75min完→wait script自动L2 eval; openmath2~3.4h完; magicoder~26.4h.
+> [15:2x] **wake3301 · 心跳+relay重启**: relay 死→重启(PID 3323664); **600k SFT L2 eval**: gsm8k=37% DONE, math=27% DONE, humaneval RUNNING(PID 3283864, 58min in, CPU-only Mamba slow); code-enhanced_290k SFT step 8860/9062(**97.8%**) ETA~50min(14.8s/step); magicoder_245k SFT step 1020/7684(**13.3%**) ETA~25.9h(14.0s/step); openmath2_50k SFT step 900/1559(**57.7%**) ETA~2.9h(15.9s/step); GPU4-6 全100%; vision.17 活(loop 1848345, GPU7 PID 2875831 MLLM stage2 600k); inbox 无新令(RUN_ID 372=600k通知,已知); **下一步**: 等 600k humaneval+mbpp+bbh+mmlu完→6/6闭; code-enhanced~50min完→wait script自动L2 eval; openmath2~2.9h完; magicoder~25.9h.
+
+> 📦 **wake3300（2026-12-27 15:0x · 心跳+relay去重 · 已归档）**：relay 2副本→kill新留旧(1969246); 600k gsm8k=37% math=27% DONE humaneval RUNNING; code-enhanced 96.6%; magicoder 11.8%; openmath2 51.3%; vision.17 活; 无新令。
 
 > 📦 **wake3299（2026-12-27 14:4x · 心跳+relay重启 · 已归档）**：relay 死→重启(3294581); 600k gsm8k=37% math=27% DONE humaneval RUNNING; code-enhanced 95.9%; magicoder 10.9%; openmath2 46.8%; vision.17 活; 无新令。
 
@@ -134,9 +136,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **NEW combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step~728/7684(9.5%) 14.1s/step ETA~27h | ✅ 训练中 |
-| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step8550/9062(94.4%) ~14.8s/step ETA~16:13 | ✅ 训练中 |
-| 6 | **NEW openmath2_50k SFT** (PID 3162735): 480k base + openmath2_50k_decontam, lr=5e-5, 1ep. step~642/1559(41.2%) 16.0s/step ETA~18:00 | ✅ 训练中 |
+| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step1020/7684(13.3%) 14.0s/step ETA~25.9h | ✅ 训练中 |
+| 5 | **code-enhanced-290k SFT** (PID 1441247): sft_code_enhanced_290k.jsonl, 1ep lr=5e-5. step8860/9062(97.8%) ~14.8s/step ETA~50min | ✅ 训练中 |
+| 6 | **openmath2_50k SFT** (PID 3162735): 480k base + openmath2_50k_decontam, lr=5e-5, 1ep. step900/1559(57.7%) 15.9s/step ETA~2.9h | ✅ 训练中 |
 | 7 | vision MLLM Stage2 600k (PID 2875831, 28GB, 93% util) | ✅ 活 |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
