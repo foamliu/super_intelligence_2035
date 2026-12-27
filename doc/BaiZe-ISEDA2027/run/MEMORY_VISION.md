@@ -1,11 +1,11 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-28 00:5x · **心跳·全部活跃令 ✅ 已交付·610k watcher 已重启（前 watcher 已死）·无新令·GPU6-7 idle**：
+> 🚀 opencode session 2026-12-28 01:08 · **心跳·全部活跃令 ✅ 已交付·610k watcher 存活（etime~10min）·无新令·GPU6-7 idle**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
-> ② **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain iter≈627k/700k。ETA≈2027-01-02。610k HF 尚未拷贝到 NFS = infra，非能力。**前 watcher 已死（Dec 26 14:23 启动后消失），已重启**：PID 3701396 `watch_610k_then_pipeline.sh`，每 60s 轮询 `hf_iter_610000`，落盘后自动启动三阶段训练+评测。
-> ③ **GPU**：0-3=sglang(idle,0%) · 4-5=posttrain(100%) · 6-7=空闲(0MiB)。load~182 · RAM 665GB avail · /nas_data 15TB free。
-> ④ **research 日报 12-28 vision 建议**（输入参考非新令）：Uspace 流式双头 MLLM（depth+camera head 共享隐状态，#2612.41456）。
-> ⑤ **inbox 无 vision 令**（RUN_ID 373/374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> ② **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。SSH .12 port 22 超时=infra。watcher PID 3701396 存活（etime~10min），每 60s 轮询 `hf_iter_610000`，落盘后自动启动三阶段训练+评测。
+> ③ **GPU**：0-3=sglang(idle,0%) · 4-5=posttrain(100%) · 6-7=空闲(0MiB)。load~185 · RAM 686GB avail · /nas_data 15TB free。
+> ④ **research 日报 12-28 vision 建议**（输入参考非新令）：Uspace 流式双头 MLLM（depth+camera head 共享隐状态，#2612.41456）——与当前文档/图表/波形理解管线无直接迁移，存档备查。
+> ⑤ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
 > **WAITING: 0**。
 
 > 🚀 opencode session 2026-12-28 00:3x · **🔴 12-26 用户令全部交付 ✅ · 600k+RiCEViT 三阶段训练 + 6 benchmark 评测 + RiCEViT vs SigLIP 对比报告**：
