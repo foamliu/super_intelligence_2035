@@ -1,59 +1,5 @@
 # BAIZE_HARNESS_TASK.md
 
-> ## 🔴 用户令 · 2026-12-27（第二轮）— **7-way 扩 3 臂（arm7=opencode / arm8=Pi / arm9=codex）**
->
-> **用户原话**：「安排 harness，现有 7way 实验再加三臂：arm7 opencode，arm8 pi agent，arm9 codex。」
->
-> **范围**：在现有 7 臂（arm0-6）基础上再加 **3 臂 → 10 臂**；**SWE-bench Verified 4 组（deepseek 1213 / kimi / glm / flash 1214）** 全部铺开（TB 2.1 组视 harbor 可行性自定，先做 SWE 4 组）。
->
-> **新臂定义（沿用 6/7-way 的 arm 口径；harness 名 = 该臂的 predict 文件前缀）**：
-> | arm | harness | policy | thinking | 说明 |
-> |:--:|:--|:--|:--|:--|
-> | **arm7** | **opencode** | none | 默认（不加 thinking 开关） | opencode v1.19.6（`opencode run --dir <wd> --model <gw/模型> --auto`） |
-> | **arm8** | **pi** | none | 默认 | Pi（`@...pi` CLI，print mode） |
-> | **arm9** | **codex** | none | 默认 | codex CLI（`codex exec --cd <wd> --model <模型> --sandbox workspace-write --skip-git-repo-check --json`） |
->
-> **复用现成 driver（不要重写）**：`run/harness/run_harness.py` 里已有 `OpencodeDriver` / `PiDriver` / `CodexDriver`（`DRIVERS` 注册表 `name=` 分别是 `opencode` / `pi` / `codex`）——`run_harness.py --harness <name>` 可直接调。本机历史已实证可用（codex 0.172.0 / opencode 1.19.6 / Pi 均跑过 SWE-bench pilot）。**先 canary 1 题验模型身份 + 打分出 patch**，再放全量。
->
-> **做法（沿用 7-way 的启动/评测/报告管线）**：
-> 1. **predict**：复用 `launch_swebench_6x500_any_model.sh` 的 `CONFIGS` 机制 → 扩到 arm7/8/9（每臂 1 个 gw_proxy 端口，参考 arm0-6 的分配规则；端口段不够就申请/复用已释放段——agent 自行判断）；`predictions_ablate_arm<7|8|9>_<run_tag>/`，文件名前缀 = harness 名（`opencode__*.json` / `pi__*.json` / `codex__*.json`）。
-> 2. **eval**：复用 `eval_swebench_6x500_any_model.sh` / `eval_ablate_*` 口径（同 500 题 `verified_500_ids.txt`，同 `check.py`，同 timeout 1800，同判分）→ `eval_ablate_arm<7|8|9>_<run_tag>_<harness>.json`。
-> 3. **报告**：复用 `run/harness/gen_report_7way.py` → **`gen_report_10way.py`**（把 CONFIGS 扩到 arm0-9，`N_ARMS=10`；arm7-9 的 harness/policy/thinking 列相应填 `opencode/none/—` 等）；输出 **`run/reports/report_harness_10way_<model>_500_<run_tag>_zh.html`**（4 份，每模型一份）+ 同名 summary JSON；核心结论加 arm7/8/9 vs arm4( cline-patched ) / arm5 / arm6 的 Δpp + McNemar；`all_mcnemar` 自然扩到 10 臂 45 对。
-> 4. **数字带口径**（模型 / run_tag / N / harness / 语言）；**负结果照写**；infra/空patch 按同口径单列（arm7-9 的 ERROR/ABSENT/空patch(infra)/token 覆盖）。
->
-> **要注意（务必先查再动手）**：
-> - **opencode 在 v2.4 有 `tools.edit()` 不写文件 bug → 本机锁 v1.19.6**（见 `run_harness.py` 注释）；**确认当前 opencode 版本仍是 1.19.6**（`opencode --version`），不是就换回。
-> - **opencode 的 prompt 有特殊处理**（strip GitHub URL + 加「必须编辑现有文件、不要在 /tmp 建文件」的 5 条指令，见 `OpencodeDriver.run`）——沿用，别另改。
-> - **codex ≥0.95 只用 Responses API**，gw_proxy 做 `/v1/chat/completions` ↔ Responses 的翻译——确认 gw_proxy 已支持（历史跑过就是支持的）。
-> - **Pi 的 print mode (-p)** 是历史上最干净的（JSON event stream，无交互）——沿用。
-> - 三个 harness 的 **system prompt / 工具集不同**（这是自变量本身，不要试图对齐）；但要**记录每个 harness 的版本号 + 命令行**进报告脚注（可定位）。
->
-> **交付**：4 份 10-way HTML（deepseek / kimi / glm / flash）+ 同名 summary JSON，落 `run/reports/`；`MEMORY_HARNESS.md` 顶部更新 + daily 记录。**qwen 仍待 arm6 收口（不影响本令）**。
->
-> **WAITING: 0（立即执行；先 canary 后全量）**。
-
-> ## 🔴 用户令 · 2026-12-27（第二轮）— **排查 deepseek-v4-pro + cline（arm4）结果可疑：看 trace、给结论**
->
-> **用户原话**：「另外 deepseek-v4-pro+cline 这个实验结果有点可疑，安排 harness 看下 trace，排查一下。」
->
-> **可疑点（已核，供你直接下手）**：
-> - **deepseek-v4-pro 的 arm4（cline-patched）Pass@1 = 60.4%（302/500），是 4 个模型里唯一一个 arm4 不是 top-2 的**：flash 67.4%（top1）/ glm 73.0%（top1）/ kimi 74.2%（top2，仅次于 arm2 73.2% 之上）；而 **deepseek 的 arm4 是 7 臂里最低（倒数第 1）**：arm6 89.4% > arm5 80.4% > arm1 63.6% > arm2 62.8% > arm3 62.4% > arm0 61.4% > **arm4 60.4%**。
-> - **arm4 的空 patch = 94（500 题）**，是 4 模型 arm4 中最高的（flash 9 / glm 27 / kimi 25）——**约 19% 的题没有任何 patch**；其它臂 deepseek 也有大量空 patch（arm0 67/arm1 61/arm2 45/arm3 59），但 arm4 最高。
-> - arm4 的 `token 覆盖 497/500`（缺 3 条 usage）。
->
-> **要做的（trace 级排查，结论要可定位）**：
-> 1. **trace 在哪**：`/nas_inference/app.e0031982/harness_traces/cline_data_ablate_4_1213_deepseek6x500/`（arm4 的 cline session data）；predict 落盘 `predictions_ablate_4_1213_deepseek6x500/cline-patched__*.json`；eval `eval_ablate_4_1213_deepseek6x500_cline-patched.json`；policy audit `/tmp/cline_policy_*/policy_audit.ndjson`（arm4 应为空）。**先确认这些路径/文件在现网存在**（本地 doc 镜像可能不全）。
-> 2. **94 个空 patch 的归因**：逐条看是「模型真没改文件（ability fail）」还是「harness/环境导致（infra）」——参考 `scan_disclosures` 口径（`_quota_blocked` / `_rate_limited` / `_wall_s>=1790` / total_tokens=0）。**给出分类计数**（ability vs infra）。
-> 3. **与同模型其它臂对比**：arm4 的 94 空 patch vs arm0-3 的 45-67、「arm4 的 token 用量 1.22B 是否异常（相对同模型 arm0 1.86B/arm1 1.58B 偏低？读 tokens 列核对）」「arm4 的 API calls 42,485 是否异常」；**与其它模型的 arm4 对比**（为什么只有 deepseek 掉）。
-> 4. **检查 harness 侧是否有 bug/配置错**：cline-patched 的「patched」是什么 patch（读 `run_single.py` / `run_harness.py` 的 ClineDriver）；arm4 在 1213 是否有 preflight/配置异常（参考 6way 报告的 `policy_audit` 自检：arm4=OK no audit）；**模型身份核验**（抽 ≥3 条 trace 看 `actModeOpenAiModelId` 是否 = deepseek-v4-pro-cloud，参 `scan_model_identity`）。
-> 5. **给结论**：是「真结果」还是「可疑/需重跑」；若需重跑 → 给最小重跑集（哪几条）+ 预算/ETA；若是真结果 → 说明为什么 cline 在 deepseek 上特别差（例如 prompt 长度/工具调用/thinking 不兼容等，带 trace 证据）。
->
-> **交付**：一份中文 HTML 排查报告，落 **`run/reports/report_harness_cline_deepseekv4pro_arm4_rca_zh.html`**（自包含 HTML）；含 ①可疑点摘要（带数字）②空 patch 分类计数 ③与其它臂/其它模型对比 ④trace 证据（可定位到 case id/文件路径）⑤结论 + 是否需要重跑 + 建议。**同时把结论写进 MEMORY_HARNESS.md 顶部 + daily**。
->
-> **取证纪律（不编造）**：每个数字要能追到文件/字段（给路径 + case id）；拿不到就写 `TODO(BLOCKED: 原因)`；**结论分「已证实 / 推断 / 待查」**三档。
->
-> **WAITING: 0（立即执行；可与上面 10 臂令并行，先做本排查）**。
-
 > ## 🔴 用户令 · 2026-12-27 — **语言普适性 ablation：把已完成的 5/6 路（TB / deepseek / kimi / glm / flash）合成 1 份 7-way 报告**
 >
 > **用户原话**：「交付类似 report_harness_6way_deepseek_v4_pro_500_1213_deepseek6x500_zh.html 格式的报告，只不过参考报告是 6way，新报告是 7way」。
