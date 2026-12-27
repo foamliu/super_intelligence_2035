@@ -1,5 +1,32 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 374 | TARGET: 29 -->## RUN_ID 374 — 只读续查 .29：RUN 373 输出被截断（opencode cmdline 太长），改限长取全量
+
+> **用户原话**：「安排 .29 的 ops 中继看看」（续）
+>
+> **RUN 373 已拿到**：`whag0pgpuap29` 18:49:22 exit=0 → **loop 活着**（PID 2004951 `bash .../baize_harness_loop.sh`）+ **有 opencode 在跑**（PID 2375001 `timeout -k 15 2400 ... opencode run --auto -m agi/deepseek-v4-pro-cloud ...`，把整份 TASK 提示词带进了 cmdline）。但那段 cmdline 把 20000 字符输出额度吃光了，后面 10 项没打出来。
+>
+> **要求**：仍然**只读**（不 kill / 不重启 / 不改文件），且**每行都 `cut -c1-120` 限长**，不要 `pgrep -af`（改用 `pgrep -f` + `ps -o ...`）。
+> 重点回答：① opencode 那个进程从几点开始、ete 多久（是否超过 40min 超时阈值 / 是否僵死）；② `/tmp/baize_harness_loop.log` 最后几行写的是什么（最后的唤醒/结果时间）；③ 10-way arm7/8/9 的 predict 落盘数（对照 17:00：arm7 ds212/kimi103/glm209/flash147 · arm8 121/103/172/152 · arm9 44/90/76/44）；④ 近 30 分钟有没有新 json 落盘；⑤ run_single.py 还有几个在跑；⑥ gw_proxy 9170-9181 是否 LISTEN。
+
+```bash
+echo "== now ==" ; date '+%F %T'; cat /proc/loadavg
+echo "== harness loop ==" ; pgrep -f baize_harness_loop.sh | head -3 | while read p; do ps -o pid=,etime=,stat=,comm= -p "$p"; done
+echo "== log ==" ; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_harness_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -n 12 /tmp/baize_harness_loop.log 2>/dev/null | cut -c1-200
+echo "== opencode/timeout ==" ; pgrep -f 'opencode run' | head -4 | while read p; do ps -o pid=,ppid=,etime=,stat=,lstart= -p "$p" | cut -c1-120; done
+echo "== ops relay ==" ; pgrep -f ops_relay_v2.sh | head -3 | while read p; do ps -o pid=,etime= -p "$p"; done
+echo "== run_single ==" ; echo "count=$(pgrep -fc run_single.py 2>/dev/null || true)"
+echo "== gw_proxy ports up ==" ; ss -ltn 2>/dev/null | grep -cE ':91(7[0-9]|8[01]) '
+echo "== pred counts ==" ; VF=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full; ls -d $VF/predictions_ablate_arm[789]_* 2>/dev/null | while read d; do echo "$(basename $d): $(ls $d/*.json 2>/dev/null | wc -l)"; done
+echo "== 近30min json ==" ; find $VF -maxdepth 2 -name '*.json' -mmin -30 2>/dev/null | wc -l
+echo "== logs_multi ==" ; ls -lt --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/harness/logs_multi/*/ablate_arm*.log 2>/dev/null | head -6 | awk '{print $6,$7}'
+echo "== git log -1 ==" ; timeout 40 git log -1 --format='%h %ad %s' --date=format:'%m-%d %H:%M' 2>/dev/null | cut -c1-110
+```
+
+---
+
+
+
 <!-- RUN_ID: 373 | TARGET: 29 -->## RUN_ID 373 — 🔴 用户令：只读诊断 .29 上 harness loop 是否卡死（17:00 后 1h45m 无心跳）
 
 > **用户原话**：「安排 .29 的 ops 中继看看」
