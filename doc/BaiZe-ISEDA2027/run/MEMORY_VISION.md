@@ -1,5 +1,13 @@
   WAITING: 0
 
+> 🚀 opencode session 2026-12-28 01:0x · **心跳·全部活跃令 ✅ 已交付·610k HF ckpt 仍未落盘 NFS·无新令·GPU6-7 idle**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **610k HF ckpt 仍未落盘**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain iter≈627k/700k（ckpt 626000 ✅，L1 620k=56.88% / L2 620k=12.83%）。ETA≈2027-01-02。610k HF 尚未拷贝到 NFS = infra，非能力。pipeline `run_pipeline_610k.sh` 就绪，落盘后自动启动。
+> ③ **GPU**：0-3=sglang(idle,0%) · 4-5=posttrain SFT(100%) · 6-7=空闲(0MiB)。load~189 · RAM 690GB avail · /nas_data 15TB free。
+> ④ **research 日报 12-27 vision 建议**（输入参考非新令）：SimMIM patch32/mask0.6/ℓ1 视觉塔初始化基线 (#1335) · HLWA 模态路由混合注意力 25% FA 层预算 (#2612.41283) · VideoMAE V2 双掩码预训练 (#1337)。
+> ⑤ **inbox 无 vision 令**（RUN_ID 373/374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> **WAITING: 0**。
+
 > 🚀 opencode session 2026-12-28 00:3x · **🔴 12-26 用户令全部交付 ✅ · 600k+RiCEViT 三阶段训练 + 6 benchmark 评测 + RiCEViT vs SigLIP 对比报告**：
 > **用户令 (12-26)**：视觉编码器 SigLIP→RiCEViT，评测集换为 ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView，600k 主干重训对比。**全部完成**。
 > **RiCEViT**：`rice-vit-large-patch14-560` (MLCDVisionModel, hidden=1024, 1601 tokens, 24层, 560px) vs SigLIP (hidden=1152, 729 tokens, 384px)。
