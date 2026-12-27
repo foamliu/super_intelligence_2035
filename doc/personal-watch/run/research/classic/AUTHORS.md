@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-27 19:0x · r600 · 19:00 时窗）**：作者 **3112** 人（编号最大 **3112**，本轮 **+12**）：`#1392 RAFT` → 新 **Zachary Teed #3101**（1；论文时 Princeton University〔PDF 首页〕；只建档；既有 **Jia Deng #308** 增补 #1392 代表作）；`#1393 Video-LLaVA` → 新 **Bin Lin #3102 / Yang Ye #3103 / Bin Zhu #3104 / Jiaxi Cui #3105 / Munan Ning #3106 / Peng Jin #3107 / Li Yuan #3108**（7；论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI4S / PandaVilla Tech Limited〔PDF 首页〕；只建档）；`#1394 Logic-LM` → 新 **Liangming Pan #3109 / Alon Albalak #3110 / Xinyi Wang #3111 / William Yang Wang #3112**（4；论文时 University of California, Santa Barbara〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 18:0x · r599 · 18:00 时窗）**：作者 **3100** 人（编号最大 **3100**，本轮 **+9**）：`#1389 Video Diffusion Models` → 新 0（既有 **Jonathan Ho #2404 / Tim Salimans #604 / Alexey Gritsenko #343 / William Chan #2062 / Mohammad Norouzi #425 / David J. Fleet #2661** 增补 #1389 代表作）；`#1390 OFA` → 新 **Peng Wang #3092 / An Yang #3093 / Rui Men #3094 / Zhikang Li #3095 / Jianxin Ma #3096 / Jingren Zhou #3097**（6；论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；只建档；既有 **Junyang Lin #135 / Shuai Bai #152 / Chang Zhou #2967 / Hongxia Yang #2971** 增补 #1390 代表作）；`#1391 Large Language Models Can Self-Improve` → 新 **Jiaxin Huang #3098 / Shixiang Shane Gu #3099 / Yuexin Wu #3100**（3；论文时 University of Illinois Urbana-Champaign / Google〔PDF 首页〕；只建档；既有 **Le Hou #514 / Xuezhi Wang #16 / Hongkun Yu #2449 / Jiawei Han #1653** 增补 #1391 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 17:0x · r598 · 17:00 时窗）**：作者 **3091** 人（编号最大 **3091**，本轮 **+10**）：`#1386 Code as Policies` → 新 **Jacky Liang #3082 / Wenlong Huang #3083 / Fei Xia #3084 / Peng Xu #3085 / Karol Hausman #3086 / Andy Zeng #3087**（6；论文时 Robotics at Google〔PDF 首页〕；只建档；既有 **Brian Ichter #528 / Pete Florence #47** 增补 #1386 代表作）；`#1387 BEiT-3` → 新 **Hangbo Bao #3088**（1；论文时 Microsoft Corporation〔PDF 首页〕；只建档；既有 **Wenhui Wang #354 / Li Dong #485 / Johan Bjorck #2690 / Zhiliang Peng #2801 / Qiang Liu #2687 / Kriti Aggarwal #2688 / Owais Khan Mohammed #2685 / Saksham Singhal #2682 / Subhojit Som #2691 / Furu Wei #139** 增补 #1387 代表作）；`#1388 HippoRAG` → 新 **Bernal Jiménez Gutiérrez #3089 / Yiheng Shu #3090 / Yu Gu #3091**（3；论文时 The Ohio State University / Stanford University〔PDF 首页〕；只建档；既有 **Michihiro Yasunaga #1773 / Yu Su #172** 增补 #1388 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`）
 > **当前计数（2026-12-27 16:0x · r597 · 16:00 时窗）**：作者 **3081** 人（编号最大 **3081**，本轮 **+1**）：`#1383 A Neural Conversational Model（NCM）` → 新 0（既有 **Oriol Vinyals #36・#171・#468 / Quoc V. Le #247・#446** 增补 #1383 代表作）；`#1384 Massive Exploration of Neural Machine Translation Architectures` → 新 **Denny Britz #3081**（1；论文时 Google Brain〔PDF 首页〕；只建档；既有 **Anna Goldie #555 / Minh-Thang Luong #631 / Quoc V. Le #247・#446** 增补 #1384 代表作）；`#1385 Cascaded Diffusion Models for High Fidelity Image Generation（CDM）` → 新 0（既有 **Jonathan Ho #2404 / Chitwan Saharia #366 / William Chan #2062 / David J. Fleet #2661 / Mohammad Norouzi #425 / Tim Salimans #604** 增补 #1385 代表作）；X 已核验 **252**（不变）；语言判据按姓名族属+机构（Denny Britz 英文；Oriol Vinyals 加泰罗尼亚/西班牙；Quoc V. Le 越南；其余见各条）；新作者 X 未找到（不猜）。
@@ -4795,7 +4796,7 @@
 |:--|:--|
 | 姓名 | Jia Deng 邓嘉（拼音姓名族属 ⇒ 中文发信） |
 | 机构 | **Princeton University**（ILSVRC 二作；本人主页 `cs.princeton.edu/~jiadeng/` 现行在岗） |
-| 代表论文 | **ImageNet Large Scale Visual Recognition Challenge**（`1409.0575`，B 轨 #338，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，一作）· **CornerNet: Detecting Objects as Paired Keypoints（#1345 末位；ECCV 2018 pp.765–781，arXiv:1808.01244v2）** |
+| 代表论文 | **ImageNet Large Scale Visual Recognition Challenge**（`1409.0575`，B 轨 #338，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，一作）· **CornerNet: Detecting Objects as Paired Keypoints（#1345 末位；ECCV 2018 pp.765–781，arXiv:1808.01244v2）** · **RAFT: Recurrent All-Pairs Field Transforms for Optical Flow（#1392 末位；ECCV 2020 LNCS pp.402–419，DOI `10.1007/978-3-030-58536-5_24`，arXiv:2003.12039v3）** |
 | 邮箱 | **jiadeng@princeton.edu**（来源：本人主页 `https://www.cs.princeton.edu/~jiadeng/` `200` / 5,495 B，页内 JS `showemail('princeton.edu','jiadeng')` 明文可还原，非图片混淆） |
 | 主页 | <https://www.cs.princeton.edu/~jiadeng/>（`200` / 5,495 B） |
 | X 账号 | **未找到**（主页本轮未见 X 链接；🚫 不猜 handle） |
@@ -41359,3 +41360,160 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**LMSI 无标签自提升 + 自一致性过滤 + 4 格式混排** → serves **posttrain / data / harness / zhulong / pretrain / SLM / designflow**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2210.11610v1`–`v5` 404 已核）⇒ 只建档。 |
+
+
+### 3101. Zachary Teed（待跟踪（只建档）· RAFT #1392 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zachary Teed（`语言=英文(判据=英文姓名族属 + 美国 Princeton 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
+| 代表论文 | RAFT: Recurrent All-Pairs Field Transforms for Optical Flow（**#1392** 一作；ECCV 2020 LNCS pp.402–419，DOI `10.1007/978-3-030-58536-5_24`，arXiv:2003.12039v3） |
+| 邮箱 | PDF 首页明文 `zteed@cs.princeton.edu`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**RAFT 光流**（全对 4D 相关体积 + 4 层金字塔 + ConvGRU 迭代 + 学习式 convex upsampling + 合成→真实泛化）→ serves **vision / data / harness / zhulong / SLM / pretrain**；未发信：2020 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2003.12039v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3102. Bin Lin（待跟踪（只建档）· Video-LLaVA #1393 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bin Lin（`语言=中文(判据=拼音姓名族属 + 北京大学深圳研究生院机构；未发信)`） |
+| 机构 | 论文时 Peking University Shenzhen Graduate School〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 一作；EMNLP 2024 pp.5971–5984，DOI `10.18653/v1/2024.emnlp-main.342`，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 + 两阶段预训练/指令微调 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3103. Yang Ye（待跟踪（只建档）· Video-LLaVA #1393 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yang Ye（`语言=中文(判据=拼音姓名族属 + 北京大学深圳研究生院机构；未发信)`） |
+| 机构 | 论文时 Peking University Shenzhen Graduate School〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 二作；EMNLP 2024 pp.5971–5984，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3104. Bin Zhu（待跟踪（只建档）· Video-LLaVA #1393 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bin Zhu（`语言=中文(判据=拼音姓名族属 + 北京大学深圳研究生院机构；未发信)`） |
+| 机构 | 论文时 Peking University Shenzhen Graduate School〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 三作；EMNLP 2024 pp.5971–5984，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3105. Jiaxi Cui（待跟踪（只建档）· Video-LLaVA #1393 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaxi Cui（`语言=中文(判据=拼音姓名族属 + PandaVilla Tech Limited 机构；未发信)`） |
+| 机构 | 论文时 PandaVilla Tech Limited〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 四作；EMNLP 2024 pp.5971–5984，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3106. Munan Ning（待跟踪（只建档）· Video-LLaVA #1393 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Munan Ning（`语言=中文(判据=拼音姓名族属 + 北京大学深圳研究生院/鹏城实验室机构；未发信)`） |
+| 机构 | 论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI for Science (AI4S)-Preferred Program, PKU Shenzhen Graduate School〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 五作；EMNLP 2024 pp.5971–5984，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3107. Peng Jin（待跟踪（只建档）· Video-LLaVA #1393 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Jin（`语言=中文(判据=拼音姓名族属 + 北京大学深圳研究生院/鹏城实验室机构；未发信)`） |
+| 机构 | 论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI for Science (AI4S)-Preferred Program, PKU Shenzhen Graduate School〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 六作；EMNLP 2024 pp.5971–5984，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无个人明文邮箱 + 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3108. Li Yuan（待跟踪（只建档）· Video-LLaVA #1393 末作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Yuan（`语言=中文(判据=拼音姓名族属 + 北京大学深圳研究生院/鹏城实验室机构；未发信)`） |
+| 机构 | 论文时 Peking University Shenzhen Graduate School / Peng Cheng Laboratory / AI for Science (AI4S)-Preferred Program, PKU Shenzhen Graduate School〔PDF 首页〕；现况未核 |
+| 代表论文 | Video-LLaVA: Learning United Visual Representation by Alignment Before Projection（**#1393** 末作/通讯；EMNLP 2024 pp.5971–5984，arXiv:2311.10122v3） |
+| 邮箱 | PDF 首页通讯明文 `yuanli-ece@pku.edu.cn`（2024，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Video-LLaVA 先对齐后投影** + 图像/视频统一表征 → serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：2024 PDF 通讯邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2311.10122v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3109. Liangming Pan（待跟踪（只建档）· Logic-LM #1394 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liangming Pan（`语言=中文(判据=拼音姓名族属 + 美国 UCSB 机构；未发信)`） |
+| 机构 | 论文时 University of California, Santa Barbara〔PDF 首页〕；现况未核 |
+| 代表论文 | Logic-LM: Empowering Large Language Models with Symbolic Solvers for Faithful Logical Reasoning（**#1394** 一作；Findings of EMNLP 2023 pp.3806–3824，DOI `10.18653/v1/2023.findings-emnlp.248`，arXiv:2305.12295v2） |
+| 邮箱 | PDF 首页明文 `liangmingpan@ucsb.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Logic-LM 形式化 + 符号求解器 + self-refinement** + Exe_Rate/Exe_Acc 双口径 → serves **designflow / harness / posttrain / data / zhulong / SLM / pretrain**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2305.12295v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3110. Alon Albalak（待跟踪（只建档）· Logic-LM #1394 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alon Albalak（`语言=英文(判据=希伯来/以色列姓名族属不在中/日/韩/德法西意荷北欧俄母语表 + 美国 UCSB 机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 University of California, Santa Barbara〔PDF 首页〕；现况未核 |
+| 代表论文 | Logic-LM: Empowering Large Language Models with Symbolic Solvers for Faithful Logical Reasoning（**#1394** 二作；Findings of EMNLP 2023 pp.3806–3824，arXiv:2305.12295v2） |
+| 邮箱 | PDF 首页明文 `alon_albalak@ucsb.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Logic-LM 形式化 + 符号求解器 + self-refinement** → serves **designflow / harness / posttrain / data / zhulong / SLM / pretrain**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2305.12295v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3111. Xinyi Wang（待跟踪（只建档）· Logic-LM #1394 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyi Wang（`语言=中文(判据=拼音姓名族属 + 美国 UCSB 机构；未发信)`） |
+| 机构 | 论文时 University of California, Santa Barbara〔PDF 首页〕；现况未核 |
+| 代表论文 | Logic-LM: Empowering Large Language Models with Symbolic Solvers for Faithful Logical Reasoning（**#1394** 三作；Findings of EMNLP 2023 pp.3806–3824，arXiv:2305.12295v2） |
+| 邮箱 | PDF 首页明文 `xinyi_wang@ucsb.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Logic-LM 形式化 + 符号求解器 + self-refinement** → serves **designflow / harness / posttrain / data / zhulong / SLM / pretrain**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2305.12295v1`–`v5` 404 已核）⇒ 只建档。 |
+
+### 3112. William Yang Wang（待跟踪（只建档）· Logic-LM #1394 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Yang Wang（`语言=中文(判据=华人姓名族属 Wang/Yang + 美国 UCSB 机构；未发信)`） |
+| 机构 | 论文时 University of California, Santa Barbara〔PDF 首页〕；现况未核 |
+| 代表论文 | Logic-LM: Empowering Large Language Models with Symbolic Solvers for Faithful Logical Reasoning（**#1394** 末作；Findings of EMNLP 2023 pp.3806–3824，arXiv:2305.12295v2） |
+| 邮箱 | PDF 首页明文 `wangwilliamyang@ucsb.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：**Logic-LM 形式化 + 符号求解器 + self-refinement** → serves **designflow / harness / posttrain / data / zhulong / SLM / pretrain**；未发信：2023 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2305.12295v1`–`v5` 404 已核）⇒ 只建档。 |
