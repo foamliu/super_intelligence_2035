@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第3233轮 · 12-27 09:5x · 例行巡检（两条 12-27 用户令均已交付，全绿复核）**：① CPU 8 线程复测报告 `reports/report_baize2b_cpu_8thread_speed_zh.html`（11,351B）✅ 已提交 `b2cd7bbb5e`；② V4 改进建议报告 `reports/report_v4_improve_data_zh.html`（22,365B）✅ 已提交 `9c896b423f`。V4 §06 注释已同步为「约 21 token/s（Baize-2B，llama.cpp F16 GGUF，llama-bench tg64）」（grep 命中 line141）✅。`git status -- MEMORY/任务书/两报告/doc/idea` 全空 = 无本地漂移 · HEAD==origin/main ✅。inbox 无 data 新令（.last_run_id=366 · RUN 372/370/369 均 posttrain/vision 只读通知非 data）。例行：data 0 后台 I/O（pgrep tokenize/pre_blend/gen_blend/ckpt_exp 命中仅 pretrain 双机 torchrun mamba2 baize2b 700k 命令行路径串，非 data）· relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · disk 90/81/40。设 WAITING:0。
+
 > ✅ **第3232轮 · 12-27 09:4x · 执行用户令「Baize-2B CPU 8 线程复测」✅ 交付**：交付 `reports/report_baize2b_cpu_8thread_speed_zh.html`（11,351B · 0 script/img/CDN/外链 · 6 节+附录）。**实测（.29 机位，llama.cpp F16 GGUF hf_iter_10000，nice -n 19，-t 8）**：tg64 = **21.36 ± 0.42 t/s**（复现 #1355 的 21 t/s ✅）；pp128 = 97.68 ± 47.13（高方差）；t=4 tg64=10.05 / t=16 tg64=28.09。**诚实负结果（照写）**：① GGUF 存在 Mamba2 数值 bug——llama-cli 生成「The capital of France is」输出 `<im_start|im_end>` 乱码，故 21.36 t/s 是「数值破损实现」吞吐、非可用解码速度；② HF transformers CPU 路径被阻断——p6_tf5(5.17.0,含 nemotron_h) 加载 hf_iter_620000 成功(4.2s/2.220B)但 forward 崩 `Expected x.is_cuda() to be true`（causal_conv1d 仅 CUDA）。**同步 V4 §06**：`约 30 token/s`→`约 21 token/s`+口径与 bug 声明。**恢复** BAIZE_DATA_TASK.md 被剥离的 CPU 复测令（git checkout HEAD）。设 WAITING:0。
 
 > ✅ **第3231轮 · 12-27 09:1x · 例行巡检（V4 报告交付态复核，全绿）**：V4 报告 `reports/report_v4_improve_data_zh.html` 22,365B 复核全绿（0 `<script` / 0 `<img` / 7 条 https 全为可点参考文献 arxiv 2609.33356+2607.07946 / data.commoncrawl.org / deepswe.datacurve.ai / huggingface.co deepseek-ai / anthropic.com×2 / `TODO(BLOCKED`=2 诚实 / 五节锚点齐）✅。`git status -- report_v4_improve_data_zh.html BAIZE_DATA_TASK.md doc/idea/` 空 = 无本地漂移 · HEAD==origin/main ✅。V4 输入 43,928B 干净 ✅。用户令在 BAIZE_DATA_TASK.md 顶部完好 ✅。例行：data 0 后台 I/O · relay v2 693857 ppid=1 / data loop 3569874 ppid=1 / pretrain loop 2403755 ppid=1 健康 · inbox 无 data 新令 · 1-bit unsloth_DeepSeek-V4.1-Flash-1214-GGUF 目录完好。设 WAITING:0。
@@ -32,7 +34,7 @@ WAITING: 0
 ```
 PHASE:        例行巡检 + V4 改进建议报告 + CPU 8 线程复测报告 均已交付
   已完成:      ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · **V4 改进建议报告 report_v4_improve_data_zh.html 12-27 ✅** · **CPU 8 线程复测报告 report_baize2b_cpu_8thread_speed_zh.html 12-27 ✅（tg64=21.36±0.42 t/s，复现 #1355 的 21）** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                                    当前动作:     第3232轮：CPU 复测令已交付（llama-bench 实测 + 诚实标注 GGUF 数值 bug / HF causal_conv1d CUDA-only 阻断）+ 同步 V4 §06(30→21) + 恢复被剥离的 CPU 复测令 · pretrain 活(双机 torchrun mamba2 baize2b 700k) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 心跳交 loop git_sync（白名单 add）
+                                                    当前动作:     第3233轮：例行巡检——两条 12-27 用户令（CPU 复测 + V4 改进建议报告）均已交付并提交，V4 §06 注释已同步为 21 t/s · pretrain 活(双机 torchrun mamba2 baize2b 700k) + relay v2 693857 / data loop 3569874 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · 心跳交 loop git_sync（白名单 add）
                                          下一步:       等新 data 用户令；8 条建议中 P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续主动推进；S3 分词等 S2 完成(~2027-01-03)后恢复；提交交 loop git_sync（自动走 .23 代理）
                                           阻塞:         无
 ```
