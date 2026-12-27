@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 02:0x · r607 · 02:00 时窗）**：作者 **3335** 人（编号最大 **3335**，本轮 **+51**）：`#1413 UI-TARS` → 新 **Yujia Qin #3285 / Yining Ye #3286 / Junjie Fang #3287 / Haoming Wang #3288 / Shihao Liang #3289 / Shizuo Tian #3290 / Junda Zhang #3291 / Jiahao Li #3292 / Yunxin Li #3293 / Shijue Huang #3294 / Wanjun Zhong #3295 / Kuanye Li #3296 / Jiale Yang #3297 / Yu Miao #3298 / Woyu Lin #3299 / Longxiang Liu #3300 / Xu Jiang #3301 / Qianli Ma #3302 / Jingyu Li #3303 / Xiaojun Xiao #3304 / Kai Cai #3305 / Chuang Li #3306 / Yaowei Zheng #3307 / Chaolin Jin #3308 / Chen Li #3309 / Xiao Zhou #3310 / Minchao Wang #3311 / Haoli Chen #3312 / Zhaojian Li #3313 / Haihua Yang #3314 / Haifeng Liu #3315 / Feng Lin #3316 / Tao Peng #3317 / Xin Liu #3318 / Guang Shi #3319**（35；论文时 ByteDance Seed / Tsinghua University〔PDF 首页〕；只建档；⚠️ Wanjun Zhong #3295 与既有 #3183〔MemoryBank / 中山大学〕同名不同机构未合并；⚠️ Xin Liu #3318 与既有 #2834〔DeepSeek-AI〕同名不同机构未合并）；`#1414 SeeClick` → 新 **Kanzhi Cheng #3320 / Qiushi Sun #3321 / Yougang Chu #3322 / Fangzhi Xu #3323 / Yantao Li #3324 / Jianbing Zhang #3325 / Zhiyong Wu #3326**（7；论文时 Nanjing University / Shanghai AI Laboratory〔PDF 首页〕；只建档）；`#1415 AppWorld` → 新 **Harsh Trivedi #3327 / Tushar Khot #3328 / Mareike Hartmann #3329 / Ruskin Manku #3330 / Vinty Dong #3331 / Edward Li #3332 / Shashank Gupta #3333 / Ashish Sabharwal #3334 / Niranjan Balasubramanian #3335**（9；论文时 Stony Brook University / Allen Institute for AI / Saarland University〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 00:0x · r605 · 00:00 时窗）**：作者 **3262** 人（编号最大 **3262**，本轮 **+43**）：`#1407 RewardBench` → 新 **Nathan Lambert #3220 / Valentina Pyatkin #3221 / Jacob Morrison #3222 / LJ Miranda #3223 / Khyathi Chandu #3224 / Nouha Dziri #3225 / Sachin Kumar #3226 / Tom Zick #3227 / Noah A. Smith #3228 / Hannaneh Hajishirzi #3229**（10；论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕；只建档；既有 **Bill Yuchen Lin #199 / Yejin Choi #2939** 增补 #1407 代表作）；`#1408 SmolLM2` → 新 **Loubna Ben Allal #3230 / Anton Lozhkov #3231 / Elie Bakouch #3232 / Gabriel Martín Blázquez #3233 / Guilherme Penedo #3234 / Lewis Tunstall #3235 / Andrés Marafioti #3236 / Hynek Kydlíček #3237 / Agustín Piqueres Lajarín #3238 / Vaibhav Srivastav #3239 / Joshua Lochner #3240 / Caleb Fahlgren #3241 / Xuan-Son Nguyen #3242 / Clémentine Fourrier #3243 / Ben Burtenshaw #3244 / Hugo Larcher #3245 / Haojun Zhao #3246 / Cyril Zakka #3247 / Mathieu Morlon #3248 / Colin Raffel #3249 / Leandro von Werra #3250 / Thomas Wolf #3251**（22；论文时 Hugging Face〔PDF 首页〕；只建档）；`#1409 OmegaPRM` → 新 **Liangchen Luo #3252 / Yinxiao Liu #3253 / Rosanne Liu #3254 / Samrat Phatale #3255 / Meiqi Guo #3256 / Harsh Lara #3257 / Yunxuan Li #3258 / Lei Shu #3259 / Lei Meng #3260 / Jiao Sun #3261 / Abhinav Rastogi #3262**（11；论文时 Google DeepMind / Google〔PDF 首页〕；只建档；既有 **Yun Zhu #2224** 增补 #1409 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-27 21:0x · r602 · 21:00 时窗）**：作者 **3175** 人（编号最大 **3175**，本轮 **+39**）：`#1398 Hungry Hungry Hippos（H3）` → 新 **Daniel Y. Fu #3137 / Khaled K. Saab #3138 / Armin W. Thomas #3139**（3；论文时 Stanford University / University at Buffalo, SUNY〔PDF 首页〕；只建档；既有 **Tri Dao #1 / Atri Rudra #1423 / Christopher Ré #1424** 增补 #1398 代表作）；`#1399 LAION-400M` → 新 **Richard Vencu #3140 / Romain Beaumont #3141 / Robert Kaczmarczyk #3142 / Clayton Mullis #3143 / Aarush Katta #3144 / Theo Coombes #3145 / Jenia Jitsev #3146 / Aran Komatsuzaki #3147**（8；论文时 LAION / Gentec Data / Technical University of Munich / Juelich Supercomputing Center / Georgia Institute of Technology, EleutherAI〔PDF 首页〕；只建档；既有 **Christoph Schuhmann #2474** 增补 #1399 代表作）；`#1400 The Rise and Potential of Large Language Model Based Agents: A Survey` → 新 **Zhiheng Xi #3148 / Wenxiang Chen #3149 / Xin Guo #3150 / Wei He #3151 / Yiwen Ding #3152 / Boyang Hong #3153 / Ming Zhang #3154 / Junzhe Wang #3155 / Senjie Jin #3156 / Enyu Zhou #3157 / Rui Zheng #3158 / Xiaoran Fan #3159 / Xiao Wang #3160 / Limao Xiong #3161 / Yuhao Zhou #3162 / Weiran Wang #3163 / Changhao Jiang #3164 / Yicheng Zou #3165 / Xiangyang Liu #3166 / Zhangyue Yin #3167 / Shihan Dou #3168 / Rongxiang Weng #3169 / Wensen Cheng #3170 / Qi Zhang #3171 / Wenjuan Qin #3172 / Yongyan Zheng #3173 / Xuanjing Huang #3174 / Tao Gui #3175**（28；论文时 Fudan NLP Group, Fudan University〔PDF 首页〕；只建档；⚠️ Yuhao Zhou #3162〔Fudan〕与既有 #3114〔DPM-Solver / Tsinghua〕同名不同人，未合并；既有 **Xipeng Qiu #289** 增补 #1400 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
 > **当前计数（2026-12-27 20:0x · r601 · 20:00 时窗）**：作者 **3136** 人（编号最大 **3136**，本轮 **+24**）：`#1395 DPM-Solver` → 新 **Cheng Lu #3113 / Yuhao Zhou #3114 / Fan Bao #3115 / Jianfei Chen #3116 / Chongxuan Li #3117 / Jun Zhu #3118**（6；论文时 Tsinghua University / Renmin University of China〔PDF 首页〕；只建档）；`#1396 Large Language Models Are Human-Level Prompt Engineers（APE）` → 新 **Yongchao Zhou #3119 / Andrei Ioan Muresanu #3120 / Ziwen Han #3121 / Keiran Paster #3122 / Silviu Pitis #3123 / Harris Chan #3124**（6；论文时 University of Toronto / Vector Institute / University of Waterloo〔PDF 首页〕；只建档；既有 **Jimmy Ba #100** 增补 #1396 代表作）；`#1397 Hopfield Networks is All You Need` → 新 **Hubert Ramsauer #3125 / Bernhard Schäfl #3126 / Johannes Lehner #3127 / Philipp Seidl #3128 / Michael Widrich #3129 / Thomas Adler #3130 / Lukas Gruber #3131 / Markus Holzleitner #3132 / Milena Pavlović #3133 / Geir Kjetil Sandve #3134 / Victor Greiff #3135 / David Kreil #3136**（12；论文时 ELLIS Unit Linz / JKU Linz / IARAI / University of Oslo〔PDF 首页〕；只建档；既有 **Michael Kopp #2610 / Günter Klambauer #633 / Johannes Brandstetter #2611 / Sepp Hochreiter #630** 增补 #1397 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
@@ -43756,3 +43757,665 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：18B GUI VLM + 1120×1120 双分辨率 cross-module + Mind2Web/AITW SOTA → serves **harness / vision / designflow / zhulong / pretrain / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
 
+### 3285. Yujia Qin（待跟踪（只建档）· UI-TARS #1413 第一作（共同一作；通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yujia Qin（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第一作（共同一作；通讯）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页明文 `yujia.qin@bytedance.com`（2025 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3286. Yining Ye（待跟踪（只建档）· UI-TARS #1413 第二作（共同一作；清华））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yining Ye（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed / Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二作（共同一作；清华）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3287. Junjie Fang（待跟踪（只建档）· UI-TARS #1413 第三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junjie Fang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三作（共同一作）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3288. Haoming Wang（待跟踪（只建档）· UI-TARS #1413 第四作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoming Wang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第四作（共同一作）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3289. Shihao Liang（待跟踪（只建档）· UI-TARS #1413 第五作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shihao Liang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第五作（共同一作）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3290. Shizuo Tian（待跟踪（只建档）· UI-TARS #1413 第六作（清华））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shizuo Tian（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed / Tsinghua University〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第六作（清华）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3291. Junda Zhang（待跟踪（只建档）· UI-TARS #1413 第七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junda Zhang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第七作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3292. Jiahao Li（待跟踪（只建档）· UI-TARS #1413 第八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiahao Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第八作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3293. Yunxin Li（待跟踪（只建档）· UI-TARS #1413 第九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunxin Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第九作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3294. Shijue Huang（待跟踪（只建档）· UI-TARS #1413 第十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shijue Huang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3295. Wanjun Zhong（待跟踪（只建档）· UI-TARS #1413 第十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wanjun Zhong（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十一作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；⚠️ 与既有 #3183 Wanjun Zhong（MemoryBank / 中山大学）同名不同机构，未合并；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3296. Kuanye Li（待跟踪（只建档）· UI-TARS #1413 第十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kuanye Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十二作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3297. Jiale Yang（待跟踪（只建档）· UI-TARS #1413 第十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiale Yang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十三作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3298. Yu Miao（待跟踪（只建档）· UI-TARS #1413 第十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Miao（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十四作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3299. Woyu Lin（待跟踪（只建档）· UI-TARS #1413 第十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Woyu Lin（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十五作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3300. Longxiang Liu（待跟踪（只建档）· UI-TARS #1413 第十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Longxiang Liu（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十六作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3301. Xu Jiang（待跟踪（只建档）· UI-TARS #1413 第十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Jiang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十七作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3302. Qianli Ma（待跟踪（只建档）· UI-TARS #1413 第十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qianli Ma（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十八作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3303. Jingyu Li（待跟踪（只建档）· UI-TARS #1413 第十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingyu Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第十九作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3304. Xiaojun Xiao（待跟踪（只建档）· UI-TARS #1413 第二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaojun Xiao（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3305. Kai Cai（待跟踪（只建档）· UI-TARS #1413 第二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Cai（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十一作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3306. Chuang Li（待跟踪（只建档）· UI-TARS #1413 第二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chuang Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十二作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3307. Yaowei Zheng（待跟踪（只建档）· UI-TARS #1413 第二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaowei Zheng（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十三作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3308. Chaolin Jin（待跟踪（只建档）· UI-TARS #1413 第二十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chaolin Jin（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十四作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3309. Chen Li（待跟踪（只建档）· UI-TARS #1413 第二十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十五作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3310. Xiao Zhou（待跟踪（只建档）· UI-TARS #1413 第二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiao Zhou（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十六作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3311. Minchao Wang（待跟踪（只建档）· UI-TARS #1413 第二十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minchao Wang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十七作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3312. Haoli Chen（待跟踪（只建档）· UI-TARS #1413 第二十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoli Chen（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十八作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3313. Zhaojian Li（待跟踪（只建档）· UI-TARS #1413 第二十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaojian Li（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第二十九作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3314. Haihua Yang（待跟踪（只建档）· UI-TARS #1413 第三十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haihua Yang（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三十作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3315. Haifeng Liu（待跟踪（只建档）· UI-TARS #1413 第三十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haifeng Liu（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三十一作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3316. Feng Lin（待跟踪（只建档）· UI-TARS #1413 第三十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Feng Lin（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三十二作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3317. Tao Peng（待跟踪（只建档）· UI-TARS #1413 第三十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Peng（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三十三作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3318. Xin Liu（待跟踪（只建档）· UI-TARS #1413 第三十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Liu（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三十四作（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；⚠️ 与既有 #2834 Xin Liu（DeepSeek-AI）同名不同机构，未合并；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3319. Guang Shi（待跟踪（只建档）· UI-TARS #1413 第三十五作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guang Shi（`语言=中文(判据=拼音姓名族属 + ByteDance Seed/清华大学 机构)；未发信`） |
+| 机构 | 论文时 ByteDance Seed〔PDF 首页〕；现况未核 |
+| 代表论文 | UI-TARS: Pioneering Automated GUI Interaction with Native Agents（**#1413** 第三十五作（通讯）（共 35 位）；arXiv 预印本 2025，arXiv:2501.12326v1） |
+| 邮箱 | PDF 首页明文 `shiguang.sg@bytedance.com`（2025 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：原生端到端 GUI agent + ~50B tokens 继续预训练 + 统一动作空间 + System-2 反思 + reflection DPO → serves harness / vision / designflow / zhulong / pretrain / SLM / data；未发信：无 xianlun 中文版 + 2025 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3320. Kanzhi Cheng（待跟踪（只建档）· SeeClick #1414 第一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kanzhi Cheng（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Nanjing University / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第一作（共同一作）（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `chengkz@smail.nju.edu.cn`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3321. Qiushi Sun（待跟踪（只建档）· SeeClick #1414 第二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiushi Sun（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第二作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `qiushisun@u.nus.edu`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3322. Yougang Chu（待跟踪（只建档）· SeeClick #1414 第三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yougang Chu（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第三作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `chuyg@smail.nju.edu.cn`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3323. Fangzhi Xu（待跟踪（只建档）· SeeClick #1414 第四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fangzhi Xu（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第四作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `fangzhixu98@gmail.com`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3324. Yantao Li（待跟踪（只建档）· SeeClick #1414 第五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yantao Li（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第五作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `li_yantao@smail.nju.edu.cn`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3325. Jianbing Zhang（待跟踪（只建档）· SeeClick #1414 第六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianbing Zhang（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第六作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `zjb@nju.edu.cn`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3326. Zhiyong Wu（待跟踪（只建档）· SeeClick #1414 第七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyong Wu（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第七作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 邮箱 | PDF 首页明文 `wuzhiyong@pjlab.org.cn`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：纯截图视觉 GUI agent + GUI grounding 预训练 + ScreenSpot 基准 → serves vision / harness / data / designflow / zhulong / pretrain / SLM；未发信：无 xianlun 中文版 + 2024 旧邮箱仅记录（不猜）。 |
+
+### 3327. Harsh Trivedi（待跟踪（只建档）· AppWorld #1415 第一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harsh Trivedi（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第一作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页明文 `hjtrivedi@cs.stonybrook.edu`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3328. Tushar Khot（待跟踪（只建档）· AppWorld #1415 第二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tushar Khot（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第二作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3329. Mareike Hartmann（待跟踪（只建档）· AppWorld #1415 第三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mareike Hartmann（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Saarland University〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第三作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3330. Ruskin Manku（待跟踪（只建档）· AppWorld #1415 第四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruskin Manku（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第四作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3331. Vinty Dong（待跟踪（只建档）· AppWorld #1415 第五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vinty Dong（`语言=英文(判据=华人姓氏但机构/署名语境为美方团队，按冲突兜底英文；未发信)`） |
+| 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第五作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3332. Edward Li（待跟踪（只建档）· AppWorld #1415 第六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edward Li（`语言=英文(判据=华人姓氏但机构/署名语境为美方团队，按冲突兜底英文；未发信)`） |
+| 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第六作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3333. Shashank Gupta（待跟踪（只建档）· AppWorld #1415 第七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shashank Gupta（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第七作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3334. Ashish Sabharwal（待跟踪（只建档）· AppWorld #1415 第八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashish Sabharwal（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第八作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3335. Niranjan Balasubramanian（待跟踪（只建档）· AppWorld #1415 第九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Niranjan Balasubramanian（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
+| 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第九作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
