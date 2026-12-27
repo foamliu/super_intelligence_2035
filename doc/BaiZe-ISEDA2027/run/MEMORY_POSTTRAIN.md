@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:3x] **wake3373 · 心跳**: relay 活(started 07:01); **openhermes_50k_600k 6/6 DONE**=l2_avg=30.33%(gsm8k=25 math=19 humaneval=37 mbpp=0 bbh=71 mmlu=30; bbh completed 07:27); **3 SFT 健康**: magicoder_245k GPU4 step5220/7684(67.9% 13.9s/step ETA~5.9h→~13:30 loss~0.15-0.59); combined_math_80k_600k GPU5 step2460/2524(97.5% 10.6s/step ETA~6min→~07:43 loss~0.19-0.20); math_heavy_300k_600k GPU6 step1460/10507(13.9% 12.0s/step ETA~30h loss~0.25-0.73); 3 wait scripts alive(magicoder/combined_math/math_heavy); **vision.17 活**(loop PID1848345, MEMORY mtime 06:53); inbox 无新 posttrain 令(latest=RUN_ID374 target .29 harness); git 0/0.
+> [07:4x] **wake3374 · 心跳**: relay 活(PID3701680 started 07:01); **3 SFT 健康**: magicoder_245k GPU4 step5240/7684(68.2% 13.9s/step ETA~5.9h→~13:30 loss~0.15-0.59); combined_math_80k_600k GPU5 step2490/2524(98.7% 10.6s/step ETA~6min→~07:48 loss~0.17-0.41); math_heavy_300k_600k GPU6 step1480/10507(14.1% 12.0s/step ETA~30h loss~0.11-0.73); 3 wait scripts alive(magicoder/combined_math/math_heavy, 自动触发 L2); 无 L2 eval 在跑; **vision.17 活**(loop PID1848345 4d12h, MEMORY mtime 06:53); inbox 无新 posttrain 令(latest=RUN_ID374 target .29 harness); git 0/0.
 
 > 📦 **wake3355~3369（2026-12-28 03:4x~06:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→64.3%; combined_math 46.0%→83.6%; math_heavy 2.9%→10.9%; metamath 3/6→6/6(l2_avg=33.67%); openhermes 1/6→3/6(humaneval=37% NEW); vision.17 活; 无新令。
 
