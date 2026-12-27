@@ -1,14 +1,5 @@
-> 📦 12-28 07:05 例行巡检心跳（无新令·训练健康·ckpt 630000✅·.12 mem 1760G/96.8%·PageTables 656GiB）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
-> 📋 **心跳（07:05·12-28·例行巡检·无新令）**：训练健康·**iter 630000 ✅→632000 途中**（latest ckpt=630000·master.log mtime 07:04 仍写·step 7.75–8.15s≈8.0s·890–936 TFLOP/s/GPU·**0 真实 NaN/0 skip**（grep 命中全为 config 字段 check_for_nan_in_loss/nan_in_grad））·**`.12` 8 卡全跑（util 95–100%·mem ~75G/卡）**·**`.12` 内存 total−available=1750G/2015G（avail 74G≈96.3%；S2 32-worker 固有·S2 期不动）·PageTables=688670448 kB≈657 GiB**·**relay v2 PID 693857 活**·**`.12` autoq=0 ✅（eval 已迁 `.29`）**·**`.29` eval 630000 推进：hf_iter_630000_l2 + gguf_iter_630000_fixed_8set 均已落盘（L1 GGUF 8 集转好·L2 HF 跑中）**·**inbox 无新令（top=RUN_ID 374 TARGET 29 只读诊断 harness，pretrain 无关）**。
-> 📦 12-28 06:44 例行巡检心跳（无新令·训练健康·ckpt 630000✅·.12 mem 1947G/96.6%）已归档 → daily-memories/2026-12-28.md。
-> 📦 12-28 06:40 例行巡检心跳（无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
-> 📦 12-28 06:37 例行巡检心跳（无新令·训练健康·ckpt 630000✅·.12 mem 1947G/96%）已归档 → daily-memories/2026-12-28.md。
-> 📦 12-28 06:36 例行巡检心跳（无新令·训练健康·ckpt 630000✅·.12 mem 1933G/96%）已归档 → daily-memories/2026-12-28.md。
-> 📋 **心跳（06:29·12-28·例行巡检·无新令）**：训练健康·**iter 630000 ✅→632000 途中**（latest=630000·master.log mtime 06:27 仍写·step 8.0–13.7s≈11s 略升（`.29` eval NFS 竞争）·526–910 TFLOP/s/GPU·0 NaN/skip）·**`.12` 8 卡全跑（util 93–100%·mem ~75G/卡）**·**`.12` 内存 total−available≈1946G/2015G（96.6%，S2 32-worker 固有·S2 期不动）**·**relay v2 PID 693857 活**·**`.12` autoq=0 ✅**·**`.29` eval 630000 推进：L2 `hf_iter_630000_l2/gsm8k` [29/100] acc 3.4%（HF 后端）·L1 autoq 97595 + L2 autoq 142835 均活**·**inbox 无新令（top=RUN_ID 374 TARGET 29 只读诊断 harness，pretrain 无关）**。
-> 📦 12-28 06:24 例行巡检心跳（无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
-> 📦 12-28 06:19 例行巡检心跳（无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
-> 📦 12-28 06:13 例行巡检心跳（无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
-> 📦 12-28 06:10 例行巡检心跳（无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
+> 📋 **心跳（07:07·12-28·例行巡检·无新令）**：训练健康·**iter 630000 ✅→632000 途中**（latest ckpt=630000@05:42·master.log mtime 07:06:50 仍写·step 7.75–8.6s≈8.0s·890–936 TFLOP/s/GPU·**0 NaN/0 skip**）·**`.12` 8 卡全跑（util 68–100%·mem ~75G/卡）**·**`.12` 内存 total−available=1760G/2015G（avail 65G≈96.8%；S2 32-worker 固有·S2 期不动）·PageTables=688701988 kB≈657 GiB**·**relay v2 PID 693857 活（11d12h）**·**`.12` autoq=0 ✅**·**`.29` eval 630000 推进：hf_iter_630000_l2/gsm8k [52/100] acc 7.7%（HF 后端）·gguf_iter_630000_fixed_8set 转 gguf 中·.29 autoq L1 PID 97595 + L2 PID 142835 均活**·**inbox 无新令（top=RUN_ID 374 TARGET 29 只读诊断 harness，pretrain 无关）**。
+> 📦 12-28 06:10~07:05 例行巡检心跳（10 条·均无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
 > 📦 12-28 02:44 例行巡检心跳（无新令·训练健康·ckpt 628000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
 > 📦 12-28 01:25~01:42 例行巡检心跳（6 条·均无新令·训练健康·ckpt 628000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
 > 📦 12-27 22:12~22:18 例行巡检心跳（无新令·训练健康·ckpt 626000✅）已归档 → daily-memories/2026-12-27.md（不重复贴正文）。
