@@ -1,4 +1,39 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
+
+<!-- RUN_ID: 373 | TARGET: 29 -->## RUN_ID 373 — 🔴 用户令：只读诊断 .29 上 harness loop 是否卡死（17:00 后 1h45m 无心跳）
+
+> **用户原话**：「安排 .29 的 ops 中继看看」
+>
+> **背景**：harness 线最后一次 wake 提交是 **2026-12-27 17:00:43**（`bb7cb54cd1`），此前每 4–8 分钟一次；到 18:45 已 **1h45m 无任何提交**（同刻 pretrain / posttrain / data / research 均正常在写）。怀疑某轮 opencode 跑满 40min（`AGENT_TIMEOUT=2400`）被 timeout 杀后 loop 卡住/退出，或 10-way arm7/8/9 的 predict 进程也一起停了。另注意：outbox 里 `.29`（`whag0pgpuap29`）最后一条回执是 **12-11 23:30 的 RUN 366**，此后 367/368/370/372 只有 `.12` 的条目。
+>
+> **要求**：**只读诊断——不要 kill、不要重启、不要改任何文件**（含 outbox 以外的一切文件）。输出写进 outbox 即可，我看完再决定要不要拉起。
+> 1. `baize_harness_loop.sh` 进程在不在（在 → 看 etime + `/tmp/baize_harness_loop.log` 尾巴，卡在哪一行）；
+> 2. `ops_relay_v2.sh` 还在不在（几个实例、etime）；
+> 3. `opencode run` 有没有在跑（几个、etime）；
+> 4. 10-way 的 `run_single.py` 还有几个在跑；
+> 5. arm7/8/9 的 predict 落盘数（对照 17:00 最后一次记录：**arm7 ds212/kimi103/glm209/flash147 · arm8 121/103/172/152 · arm9 44/90/76/44**，各/500）；
+> 6. gw_proxy 端口 9170–9181 是否 LISTEN；
+> 7. 近 30 分钟有没有新 `*.json` 落盘（判断 10-way 还在不在推进）；
+> 8. 如 loop 已死：**只在 outbox 里写出你建议的拉起命令，不要执行**。
+
+```bash
+echo "== 0. host/time =="; hostname; date '+%F %T'; cat /proc/loadavg
+echo "== 1. harness loop =="; pgrep -af baize_harness_loop.sh | head -5; echo "loop_count=$(pgrep -fc baize_harness_loop.sh 2>/dev/null || true)"
+echo "== 2. ops relay =="; pgrep -af ops_relay_v2.sh | head -5
+echo "== 3. loop log tail =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_harness_loop.log 2>/dev/null; tail -n 25 /tmp/baize_harness_loop.log 2>/dev/null
+echo "== 4. opencode run =="; pgrep -af 'opencode run' | head -3 | cut -c1-160; echo "opencode_count=$(pgrep -fc 'opencode run' 2>/dev/null || true)"
+echo "== 5. run_single.py =="; echo "run_single_count=$(pgrep -fc 'run_single.py' 2>/dev/null || true)"; pgrep -af 'run_single.py' | head -3 | cut -c1-160
+echo "== 6. gw_proxy listen 9170-9181 =="; ss -ltn 2>/dev/null | grep -E ':91(7[0-9]|8[01]) ' | awk '{print $4}' | sort | tr '\n' ' '; echo
+echo "== 7. pred counts arm7/8/9 =="; VF=doc/BaiZe-ISEDA2027/run/harness/swebench_verified_full; ls -d $VF/predictions_ablate_arm[789]_* 2>/dev/null | while read d; do echo "$(basename $d): $(ls $d/*.json 2>/dev/null | wc -l)"; done
+echo "== 8. pred counts arm6(qwen) =="; ls -d $VF/predictions_ablate_arm6_* 2>/dev/null | while read d; do echo "$(basename $d): $(ls $d/*.json 2>/dev/null | wc -l)"; done
+echo "== 9. 近30min新落盘 json =="; find $VF -maxdepth 2 -name '*.json' -mmin -30 2>/dev/null | wc -l
+echo "== 10. logs_multi 最近改动 =="; ls -lt --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/harness/logs_multi/*/ablate_arm*.log 2>/dev/null | head -8
+echo "== 11. git log -3 =="; timeout 40 git log -3 --format='%h %ad %s' --date=format:'%m-%d %H:%M' 2>/dev/null | cut -c1-140
+```
+
+---
+
+
 <!-- RUN_ID: 372 -->## RUN_ID 372 — 📢 通知 posttrain & vision：新检查点 hf_iter_600000 已就绪
 
 > **新检查点路径**：`/nas_data/app.e0031982/models/baize2b/hf_iter_600000`
