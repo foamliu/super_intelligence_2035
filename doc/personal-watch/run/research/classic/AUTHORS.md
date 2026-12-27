@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 03:0x · r608 · 03:00 时窗）**：作者 **3354** 人（编号最大 **3354**，本轮 **+19**）：`#1416 Distributed Prioritized Experience Replay` → 新 **Dan Horgan #3336 / John Quan #3337 / David Budden #3338 / Gabriel Barth-Maron #3339**（4；论文时 DeepMind〔PDF 首页〕；只建档；既有 **Matteo Hessel #437 / Hado van Hasselt #477 / David Silver #35** 增补 #1416 代表作）；`#1417 Learning Dexterous In-Hand Manipulation` → 新 **Maciek Chociej #3340 / Arthur Petron #3341 / Matthias Plappert #3342 / Alex Ray #3343 / Josh Tobin #3344 / Peter Welinder #3345 / Lilian Weng #3346**（7；论文时 OpenAI〔PDF 首页〕；只建档；既有 **Marcin Andrychowicz #2653 / Bowen Baker #2146 / Rafal Józefowicz #2346 / Bob McGrew #2409 / Jakub Pachocki #2347 / Glenn Powell #2408 / Jonas Schneider #2352 / Szymon Sidor #2353 / Wojciech Zaremba #1804** 增补 #1417 代表作）；`#1418 ShareGPT4V` → 新 **Lin Chen #3347 / Jinsong Li #3348 / Xiaoyi Dong #3349 / Pan Zhang #3350 / Conghui He #3351 / Jiaqi Wang #3352 / Feng Zhao #3353 / Dahua Lin #3354**（8；论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 02:0x · r607 · 02:00 时窗）**：作者 **3335** 人（编号最大 **3335**，本轮 **+51**）：`#1413 UI-TARS` → 新 **Yujia Qin #3285 / Yining Ye #3286 / Junjie Fang #3287 / Haoming Wang #3288 / Shihao Liang #3289 / Shizuo Tian #3290 / Junda Zhang #3291 / Jiahao Li #3292 / Yunxin Li #3293 / Shijue Huang #3294 / Wanjun Zhong #3295 / Kuanye Li #3296 / Jiale Yang #3297 / Yu Miao #3298 / Woyu Lin #3299 / Longxiang Liu #3300 / Xu Jiang #3301 / Qianli Ma #3302 / Jingyu Li #3303 / Xiaojun Xiao #3304 / Kai Cai #3305 / Chuang Li #3306 / Yaowei Zheng #3307 / Chaolin Jin #3308 / Chen Li #3309 / Xiao Zhou #3310 / Minchao Wang #3311 / Haoli Chen #3312 / Zhaojian Li #3313 / Haihua Yang #3314 / Haifeng Liu #3315 / Feng Lin #3316 / Tao Peng #3317 / Xin Liu #3318 / Guang Shi #3319**（35；论文时 ByteDance Seed / Tsinghua University〔PDF 首页〕；只建档；⚠️ Wanjun Zhong #3295 与既有 #3183〔MemoryBank / 中山大学〕同名不同机构未合并；⚠️ Xin Liu #3318 与既有 #2834〔DeepSeek-AI〕同名不同机构未合并）；`#1414 SeeClick` → 新 **Kanzhi Cheng #3320 / Qiushi Sun #3321 / Yougang Chu #3322 / Fangzhi Xu #3323 / Yantao Li #3324 / Jianbing Zhang #3325 / Zhiyong Wu #3326**（7；论文时 Nanjing University / Shanghai AI Laboratory〔PDF 首页〕；只建档）；`#1415 AppWorld` → 新 **Harsh Trivedi #3327 / Tushar Khot #3328 / Mareike Hartmann #3329 / Ruskin Manku #3330 / Vinty Dong #3331 / Edward Li #3332 / Shashank Gupta #3333 / Ashish Sabharwal #3334 / Niranjan Balasubramanian #3335**（9；论文时 Stony Brook University / Allen Institute for AI / Saarland University〔PDF 首页〕；只建档）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 00:0x · r605 · 00:00 时窗）**：作者 **3262** 人（编号最大 **3262**，本轮 **+43**）：`#1407 RewardBench` → 新 **Nathan Lambert #3220 / Valentina Pyatkin #3221 / Jacob Morrison #3222 / LJ Miranda #3223 / Khyathi Chandu #3224 / Nouha Dziri #3225 / Sachin Kumar #3226 / Tom Zick #3227 / Noah A. Smith #3228 / Hannaneh Hajishirzi #3229**（10；论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕；只建档；既有 **Bill Yuchen Lin #199 / Yejin Choi #2939** 增补 #1407 代表作）；`#1408 SmolLM2` → 新 **Loubna Ben Allal #3230 / Anton Lozhkov #3231 / Elie Bakouch #3232 / Gabriel Martín Blázquez #3233 / Guilherme Penedo #3234 / Lewis Tunstall #3235 / Andrés Marafioti #3236 / Hynek Kydlíček #3237 / Agustín Piqueres Lajarín #3238 / Vaibhav Srivastav #3239 / Joshua Lochner #3240 / Caleb Fahlgren #3241 / Xuan-Son Nguyen #3242 / Clémentine Fourrier #3243 / Ben Burtenshaw #3244 / Hugo Larcher #3245 / Haojun Zhao #3246 / Cyril Zakka #3247 / Mathieu Morlon #3248 / Colin Raffel #3249 / Leandro von Werra #3250 / Thomas Wolf #3251**（22；论文时 Hugging Face〔PDF 首页〕；只建档）；`#1409 OmegaPRM` → 新 **Liangchen Luo #3252 / Yinxiao Liu #3253 / Rosanne Liu #3254 / Samrat Phatale #3255 / Meiqi Guo #3256 / Harsh Lara #3257 / Yunxuan Li #3258 / Lei Shu #3259 / Lei Meng #3260 / Jiao Sun #3261 / Abhinav Rastogi #3262**（11；论文时 Google DeepMind / Google〔PDF 首页〕；只建档；既有 **Yun Zhu #2224** 增补 #1409 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-27 21:0x · r602 · 21:00 时窗）**：作者 **3175** 人（编号最大 **3175**，本轮 **+39**）：`#1398 Hungry Hungry Hippos（H3）` → 新 **Daniel Y. Fu #3137 / Khaled K. Saab #3138 / Armin W. Thomas #3139**（3；论文时 Stanford University / University at Buffalo, SUNY〔PDF 首页〕；只建档；既有 **Tri Dao #1 / Atri Rudra #1423 / Christopher Ré #1424** 增补 #1398 代表作）；`#1399 LAION-400M` → 新 **Richard Vencu #3140 / Romain Beaumont #3141 / Robert Kaczmarczyk #3142 / Clayton Mullis #3143 / Aarush Katta #3144 / Theo Coombes #3145 / Jenia Jitsev #3146 / Aran Komatsuzaki #3147**（8；论文时 LAION / Gentec Data / Technical University of Munich / Juelich Supercomputing Center / Georgia Institute of Technology, EleutherAI〔PDF 首页〕；只建档；既有 **Christoph Schuhmann #2474** 增补 #1399 代表作）；`#1400 The Rise and Potential of Large Language Model Based Agents: A Survey` → 新 **Zhiheng Xi #3148 / Wenxiang Chen #3149 / Xin Guo #3150 / Wei He #3151 / Yiwen Ding #3152 / Boyang Hong #3153 / Ming Zhang #3154 / Junzhe Wang #3155 / Senjie Jin #3156 / Enyu Zhou #3157 / Rui Zheng #3158 / Xiaoran Fan #3159 / Xiao Wang #3160 / Limao Xiong #3161 / Yuhao Zhou #3162 / Weiran Wang #3163 / Changhao Jiang #3164 / Yicheng Zou #3165 / Xiangyang Liu #3166 / Zhangyue Yin #3167 / Shihan Dou #3168 / Rongxiang Weng #3169 / Wensen Cheng #3170 / Qi Zhang #3171 / Wenjuan Qin #3172 / Yongyan Zheng #3173 / Xuanjing Huang #3174 / Tao Gui #3175**（28；论文时 Fudan NLP Group, Fudan University〔PDF 首页〕；只建档；⚠️ Yuhao Zhou #3162〔Fudan〕与既有 #3114〔DPM-Solver / Tsinghua〕同名不同人，未合并；既有 **Xipeng Qiu #289** 增补 #1400 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`
@@ -984,7 +985,7 @@
 |:--|:--|
 | 姓名 | David Silver |
 | 机构 | **Google DeepMind**（AlphaGo / AlphaGo Zero 一作；DQN 三作） |
-| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** · **AlphaTensor（#1291 十一作；Nature 610(7930):47–53，2022）** · **AlphaDev（#1292 末位（三十作）；Nature 618(7964):257–263，2023）** |
+| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** · **AlphaTensor（#1291 十一作；Nature 610(7930):47–53，2022）** · **AlphaDev（#1292 末位（三十作）；Nature 618(7964):257–263，2023）** · **Distributed Prioritized Experience Replay（#1416 末位（七作）；ICLR 2018，arXiv:1803.00933v1）** |
 | 邮箱 | **未找到**（个人站 `https://www.davidsilver.uk/` 实测 `HTTP 200` / 96,600 B，页内无 `mailto:`；无当前机构个人页可核） |
 | 主页 | <https://www.davidsilver.uk/>（实测 `200`；只有博客/文章，无联系方式区块） |
 | X 账号 | **未找到 X**（个人站无 x/twitter 链接；🚫 未猜 `@davidsilver` 之类常见 handle） |
@@ -6487,7 +6488,7 @@
 |:--|:--|
 | 姓名 | Matteo Hessel（意大利姓名族属；机构在英国 ⇒ 按 SPEC「母语称谓 + 英文正文」可，但本轮仅建档不发） |
 | 机构 | **Google DeepMind**（research scientist） |
-| 代表论文 | **Rainbow: Combining Improvements in Deep Reinforcement Learning**（2017，**一作**，B 轨 **#468**）· **IMPALA**（2018，三作，B 轨 **#469**） |
+| 代表论文 | **Rainbow: Combining Improvements in Deep Reinforcement Learning**（2017，**一作**，B 轨 **#468**）· **IMPALA**（2018，三作，B 轨 **#469**）· **Distributed Prioritized Experience Replay（#1416 五作；ICLR 2018，arXiv:1803.00933v1）** |
 | 邮箱 | **无公开邮箱**（DeepMind 未公开个人地址；本轮未找到可核本人主页，故不发信） |
 | 主页 | **未找到可核主页**（`matteoh.github.io` / `mtthss.github.io` 实测均 `404`） |
 | X 账号 | **未找到 X**（无可核本人主页外链；不猜） |
@@ -7009,7 +7010,7 @@
 |:--|:--|
 | 姓名 | Hado van Hasselt（荷兰姓名族属〔van〕⇒ 荷兰语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind**（论文时；本人主页标题 `Hado van Hasselt – Researching AI`，未逐字核当前头衔） |
-| 代表论文 | **Deep Reinforcement Learning with Double Q-learning**（2015，B 轨 **#510**，arXiv `1509.06461`，**一作**；AAAI 2016） |
+| 代表论文 | **Deep Reinforcement Learning with Double Q-learning**（2015，B 轨 **#510**，arXiv `1509.06461`，**一作**；AAAI 2016）· **Distributed Prioritized Experience Replay（#1416 六作；ICLR 2018，arXiv:1803.00933v1）** |
 | 邮箱 | **未公开**（本人主页 <https://hadovanhasselt.com/> `HTTP 200` / 91,679 B，页内无 `mailto:` / 明文邮箱；🚫 不臆造） |
 | 主页 | <https://hadovanhasselt.com/>（`200` / 91,679 B；2026-11-30 12:0x） |
 | X 账号 | **`@hadovanhasselt`**（`x.com/hadovanhasselt` 经代理 `HTTP 200` / 72,178 B；`og:title`=`Hado van Hasselt (@hadovanhasselt) on X`；⚠️ 本人主页无 X 外链二次核 ⇒ **单源、待核**，不计入已核验；另 bio 仅 `3 followers · 2 following`，活跃度低、不据此判身份） |
@@ -24372,7 +24373,7 @@
 |:--|:--|
 | 姓名 | Wojciech Zaremba（`语言=英文(判据=波兰语系姓名族属 + 美国 NYU 机构；非列明欧洲母语 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
-| 代表论文 | Intriguing properties of neural networks（**#1116** 二作；arXiv:1312.6199v4 / ICLR 2014） · **Improved Techniques for Training GANs**（#1269 三作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
+| 代表论文 | Intriguing properties of neural networks（**#1116** 二作；arXiv:1312.6199v4 / ICLR 2014） · **Improved Techniques for Training GANs**（#1269 三作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） · **Learning Dexterous In-Hand Manipulation（#1417 末位（十七作）；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28826,7 +28827,7 @@
 |:--|:--|
 | 姓名 | Bowen Baker（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1）· Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作；ICLR 2020 / arXiv:1909.07528v2） |
+| 代表论文 | Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision（**#1198** 四作；ICML 2024 / arXiv:2312.09390v1）· Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作；ICLR 2020 / arXiv:1909.07528v2）· **Learning Dexterous In-Hand Manipulation（#1417 三作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（通讯 `generalization@openai.com`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31553,7 +31554,7 @@
 |:--|:--|
 | 姓名 | Rafal Józefowicz（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Exploring the Limits of Language Modeling（#1362，一作；arXiv:1602.02410v2；论文时 Google Brain）** |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十一作；arXiv:1912.06680v1） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Exploring the Limits of Language Modeling（#1362，一作；arXiv:1602.02410v2；论文时 Google Brain）** · **Learning Dexterous In-Hand Manipulation（#1417 五作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31566,7 +31567,7 @@
 |:--|:--|
 | 姓名 | Jakub Pachocki（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十四作；arXiv:1912.06680v1） |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 十四作；arXiv:1912.06680v1）· **Learning Dexterous In-Hand Manipulation（#1417 七作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31631,7 +31632,7 @@
 |:--|:--|
 | 姓名 | Jonas Schneider（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 OpenAI 机构；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十作；arXiv:1912.06680v1） |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十作；arXiv:1912.06680v1）· **Learning Dexterous In-Hand Manipulation（#1417 十二作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31644,7 +31645,7 @@
 |:--|:--|
 | 姓名 | Szymon Sidor（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十一作；arXiv:1912.06680v1）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 四作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI） |
+| 代表论文 | Dota 2 with Large Scale Deep Reinforcement Learning（**#1231** 二十一作；arXiv:1912.06680v1）· Evolution Strategies as a Scalable Alternative to Reinforcement Learning（**#1249** 四作；arXiv:1703.03864v2 / 2017 预印本；论文时 OpenAI）· **Learning Dexterous In-Hand Manipulation（#1417 十三作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32359,7 +32360,7 @@
 |:--|:--|
 | 姓名 | Glenn Powell（`语言=英文(判据=英文姓名族属 Glenn Powell + 美国 OpenAI 机构)；未发信`） |
 | 机构 | 论文时 OpenAI；现况未核 |
-| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（五作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（五作）；arXiv:1909.07528v2 / ICLR 2020）· **Learning Dexterous In-Hand Manipulation（#1417 十作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页明文 `glenn@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32372,7 +32373,7 @@
 |:--|:--|
 | 姓名 | Bob McGrew（`语言=英文(判据=英文姓名族属 Bob McGrew + 美国 OpenAI 机构)；未发信`） |
 | 机构 | 论文时 OpenAI；现况未核 |
-| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（六作）；arXiv:1909.07528v2 / ICLR 2020） |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（六作）；arXiv:1909.07528v2 / ICLR 2020）· **Learning Dexterous In-Hand Manipulation（#1417 六作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页明文 `bmcgrew@openai.com`（2019/2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35545,7 +35546,7 @@
 |:--|:--|
 | 姓名 | Marcin Andrychowicz（`语言=英文(判据=英文/波兰姓名族属 + Google DeepMind 英国机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind / University of Oxford / Canadian Institute for Advanced Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 一作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 一作；NeurIPS 2016，arXiv:1606.04474v2）· **Learning Dexterous In-Hand Manipulation（#1417 二作；IJRR 2019，arXiv:1808.00177v5）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `marcin.andrychowicz@gmail.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44419,3 +44420,250 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：交互式编程 agent 基准 + 状态式可编程评测 + collateral damage 检出 + 750 任务 → serves harness / designflow / data / zhulong；未发信：无 xianlun 中文版 + 旧邮箱/无 A 级现行明文邮箱（不猜）。 |
+
+### 3336. Dan Horgan（待跟踪（只建档）· Distributed Prioritized Experience Replay #1416 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Horgan（`语言=英文(判据=英文姓名族属 + DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Distributed Prioritized Experience Replay（**#1416** 一作（共 7 位）；ICLR 2018，arXiv:1803.00933v1） |
+| 邮箱 | PDF 首页明文 `horgan@google.com`（2018 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布式 RL + 在线优先级经验回放（Ape-X）+ actor/learner 解耦 → serves pretrain / posttrain / zhulong / data / harness；未发信：无 xianlun 中文版（`/abs/1803.00933v1` 404 已核） + 2018 旧邮箱仅记录。 |
+
+### 3337. John Quan（待跟踪（只建档）· Distributed Prioritized Experience Replay #1416 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Quan（`语言=英文(判据=英文姓名族属 + DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Distributed Prioritized Experience Replay（**#1416** 二作（共 7 位）；ICLR 2018，arXiv:1803.00933v1） |
+| 邮箱 | PDF 首页明文 `johnquan@google.com`（2018 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布式 RL + 在线优先级经验回放（Ape-X）+ actor/learner 解耦 → serves pretrain / posttrain / zhulong / data / harness；未发信：无 xianlun 中文版（`/abs/1803.00933v1` 404 已核） + 2018 旧邮箱仅记录。 |
+
+### 3338. David Budden（待跟踪（只建档）· Distributed Prioritized Experience Replay #1416 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Budden（`语言=英文(判据=英文姓名族属 + DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Distributed Prioritized Experience Replay（**#1416** 三作（共 7 位）；ICLR 2018，arXiv:1803.00933v1） |
+| 邮箱 | PDF 首页明文 `budden@google.com`（2018 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布式 RL + 在线优先级经验回放（Ape-X）+ actor/learner 解耦 → serves pretrain / posttrain / zhulong / data / harness；未发信：无 xianlun 中文版（`/abs/1803.00933v1` 404 已核） + 2018 旧邮箱仅记录。 |
+
+### 3339. Gabriel Barth-Maron（待跟踪（只建档）· Distributed Prioritized Experience Replay #1416 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabriel Barth-Maron（`语言=英文(判据=英文姓名族属 + DeepMind 英国机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Distributed Prioritized Experience Replay（**#1416** 四作（共 7 位）；ICLR 2018，arXiv:1803.00933v1） |
+| 邮箱 | PDF 首页明文 `gabrielbm@google.com`（2018 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布式 RL + 在线优先级经验回放（Ape-X）+ actor/learner 解耦 → serves pretrain / posttrain / zhulong / data / harness；未发信：无 xianlun 中文版（`/abs/1803.00933v1` 404 已核） + 2018 旧邮箱仅记录。 |
+
+### 3340. Maciek Chociej（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maciek Chociej（`语言=英文(判据=波兰姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 四作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3341. Arthur Petron（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arthur Petron（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 八作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3342. Matthias Plappert（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthias Plappert（`语言=英文(判据=德语姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 九作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3343. Alex Ray（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Ray（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十一作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3344. Josh Tobin（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Josh Tobin（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十四作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3345. Peter Welinder（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Welinder（`语言=英文(判据=瑞典姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十五作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3346. Lilian Weng（待跟踪（只建档）· Learning Dexterous In-Hand Manipulation #1417 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lilian Weng（`语言=中文(判据=中文姓名族属 + 美国 OpenAI 机构；华人学者在海外也按中文；未发信)`） |
+| 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十六作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到可核 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：sim-to-real 灵巧手 RL + 大规模 PPO + 域随机化消融 + 视觉位姿估计 → serves vision / zhulong / posttrain / data / pretrain / harness；未发信：无 xianlun 中文版（`/abs/1808.00177v1`–`v5` 404 已核） + 旧论文无明文邮箱（不猜）。 |
+
+### 3347. Lin Chen（待跟踪（只建档）· ShareGPT4V #1418 共同一作（一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lin Chen（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 共同一作（一作，共 8 位）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `chlin@mail.ustc.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3348. Jinsong Li（待跟踪（只建档）· ShareGPT4V #1418 共同一作（二作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinsong Li（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 共同一作（二作，共 8 位）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `lijingsong@pjlab.org.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3349. Xiaoyi Dong（待跟踪（只建档）· ShareGPT4V #1418 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoyi Dong（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 三作（共 8 位）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `dongxiaoyi@pjlab.org.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3350. Pan Zhang（待跟踪（只建档）· ShareGPT4V #1418 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pan Zhang（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 四作（共 8 位）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `zhangpan@pjlab.org.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3351. Conghui He（待跟踪（只建档）· ShareGPT4V #1418 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Conghui He（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 五作（共 8 位）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `heconghui@pjlab.org.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3352. Jiaqi Wang（待跟踪（只建档）· ShareGPT4V #1418 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaqi Wang（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 六作（共 8 位）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `wangjiaqi@pjlab.org.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3353. Feng Zhao（待跟踪（只建档）· ShareGPT4V #1418 七作（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Feng Zhao（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 七作（共 8 位，通讯作者）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `fzhao956@ustc.edu.cn`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
+
+### 3354. Dahua Lin（待跟踪（只建档）· ShareGPT4V #1418 末位（八作，通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dahua Lin（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 末位（八作，共 8 位，通讯作者）；ECCV 2024，arXiv:2311.12793v2） |
+| 邮箱 | PDF 首页明文 `dhlin@ie.cuhk.edu.hk`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：1.2M 高质量详细图文描述 + Share-Captioner 扩增 + ShareGPT4V-7B 11 基准 9 项最优 → serves vision / data / pretrain / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.12793v1`、`v2` 404 已核） + 2023 旧邮箱仅记录。 |
