@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:4x] **wake3354 · 心跳+relay 重启**: relay 死(03:08 起的已退出)→重启(PID3814063); **3 SFT 健康**: magicoder_245k GPU4 step4190/7684(54.5% 13.9s/step ETA~81min→~05:00); combined_math_80k_600k GPU5 step1130/2524(44.8% 10.6s/step ETA~41min→~04:22); math_heavy_300k_600k GPU6 step280/10507(2.7% 12.0s/step ETA~34h); **L2 eval 进展**(无变化): metamath_50k_600k 3/6(gsm8k=44%/math=16%/humaneval=35%, mbpp RUNNING PID3791009 29m, bbh RUNNING PID3805956 11m, mmlu PENDING); openhermes_50k_600k 1/6(gsm8k=25%, math RUNNING PID3751298 1h28m, rest PENDING); run_l2_missing.sh RUNNING(PID3805938); **vision.17 活**(loop PID1848345, MEMORY mtime 02:19, GPU7 idle 0MiB); inbox 无新 posttrain 令(RUN_ID374→.29 harness).
+> [03:4x] **wake3355 · 心跳+relay 重启**: relay 死(03:40 起的已退出)→重启(PID3819270 @03:47); **3 SFT 健康**: magicoder_245k GPU4 step4220/7684(54.9% 13.9s/step ETA~80min→~05:06); combined_math_80k_600k GPU5 step1160/2524(46.0% 10.6s/step ETA~40min→~04:27); math_heavy_300k_600k GPU6 step310/10507(2.9% 12.0s/step ETA~34h); **L2 eval 进展**: metamath_50k_600k 3/6(gsm8k=44%/math=16%/humaneval=35%, mbpp RUNNING PID3791009 37m, bbh RUNNING PID3805956 19m, mmlu PENDING); openhermes_50k_600k 1/6(gsm8k=25%, math RUNNING PID3751298 1h37m, rest PENDING); run_l2_missing.sh RUNNING(PID3805938); **vision.17 活**(loop PID1848345, GPU7 idle 0MiB); inbox 无新 posttrain 令(RUN_ID374→.29 harness).
 
 > 📦 **wake3350~3353（2026-12-28 02:4x~03:3x · 心跳 · 已归档）**：relay restart/去重; magicoder 51.8%→54.5%; combined_math 33.7%→44.8%; math_heavy_300k started GPU6; metamath 2/6→3/6(humaneval=35% NEW); openhermes 1/6; run_l2_missing running; vision.17 活; 无新令。
 
