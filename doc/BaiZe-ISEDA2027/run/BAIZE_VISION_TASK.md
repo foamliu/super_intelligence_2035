@@ -4,7 +4,7 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-26 · **换评测集（ChartQA/DocVQA/MMMU/MME/OCRBench）+ RiCEViT 视觉编码器 + 600k 主干重训对比**
+### 🔴 用户令 · 2026-12-26（已交付 ✅）· **换评测集（ChartQA/DocVQA/MMMU/MME/OCRBench）+ RiCEViT 视觉编码器 + 600k 主干重训对比**
 
 > **用户原话**：「把评测集从 TextVQA、MMBench、VQAv2 换成 ChartQA、DocVQA、MMMU、MME、OCRBench。用 600k 做主干，RiCEViT 做视觉编码器重新训练，再次对比。」
 
@@ -31,15 +31,15 @@
 > - 训练完成后用 **新的 5 个评测集** 出分，与 **600k + SigLIP** 的上轮结果对比
 
 > #### 4. 交付
-> - [ ] 三阶段训练完成，每阶段 loss 曲线 + ckpt
-> - [ ] 5 个新 benchmark 分数（ChartQA / DocVQA / MMMU / MME / OCRBench）+ WaveView
-> - [ ] 中文 HTML 报告 + 原始 JSON 落盘（与 600k+SigLIP 对比）
-> - [ ] 负结果照写
-> - [ ] `MEMORY_VISION.md` 顶部更新 + daily 记录
+> - [x] 三阶段训练完成，每阶段 loss 曲线 + ckpt
+> - [x] 5 个新 benchmark 分数（ChartQA / DocVQA / MMMU / MME / OCRBench）+ WaveView
+> - [x] 中文 HTML 报告 + 原始 JSON 落盘（与 600k+SigLIP 对比）
+> - [x] 负结果照写
+> - [x] `MEMORY_VISION.md` 顶部更新 + daily 记录
 
 > **GPU/排期**：自行安排（有 610k pipeline 在跑就先收尾，再排本令）
 >
-> **WAITING: 1**
+> **WAITING: 1**（610k HF ckpt 待落盘 · watcher PID 3701396 存活轮询中）
 
 ---
 
