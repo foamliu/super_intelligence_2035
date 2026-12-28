@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [23:51] **wake3459 · 心跳**: **3 SFT 健康**: metamath_200k_600k GPU5 step6160/6250(98.6%) loss0.14 9.2s ETA~14min→~00:05；math_heavy_300k_600k GPU6 step6270/10507(59.7%) loss0.13 12.1s ETA~14h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step2320/7812(29.7%) loss0.14 10.1s ETA~15.4h→~15:15；**4 wait scripts 活**(3992694/3840749/593346/3164596)；**magicoder_245k L2**: gsm8k=33%/math=14%/humaneval=17% DONE, **mbpp RUNNING**(PID668235 46min CPU mamba-fallback), bbh/mmlu 未起；relay 活(PID110461 ppid1 etime10.5h)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345, MEMORY mtime22:53)；inbox 无新 posttrain 令(RUN_ID374→.29 harness)；git 0/0。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder mbpp 等完续 bbh/mmlu；math_heavy/openhermes 继续监控。
+> [00:13] **wake3460 · 心跳**: **metamath_200k_600k SFT DONE**(00:05 final/)→**L2 gsm8k 起跑**(PID723782 @00:11 CPU)；math_heavy_300k_600k GPU6 step~6400/10507(~61%) ETA~13h；metamath_200k_openhermes_50k_600k GPU4 step~2400/7812(~31%) ETA~15h；**magicoder_245k L2 mbpp RUNNING**(PID668235 1h08m CPU mamba-fallback), 3/6 done(gsm8k=33%/math=14%/humaneval=17%)；4 wait scripts 活(3992694/3840749/593346/3164596)；relay 活(PID110461 etime~11h)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345, MEMORY mtime00:06)；inbox 无新 posttrain 令(RUN_ID374→.29 harness)；git worktree 隔离提交(共享 WT rebase stuck, 不碰他线文件)。**下轮计划**: metamath_200k_600k L2 6/6 轮跑中(gsm8k→math→humaneval→mbpp→bbh→mmlu)；magicoder mbpp 完后续 bbh/mmlu；math_heavy/openhermes 继续监控。
+>
+> 📦 **wake3459（2026-12-28 23:51 · 心跳 · 已归档）**：metamath_200k_600k 98.6% ETA14min; math_heavy 59.7%; openhermes 29.7%; magicoder mbpp RUNNING 46min; relay 活; vision.17 活; 无新令。
 >
 > 📦 **wake3458（2026-12-28 23:33 · 心跳 · 已归档）**：3 SFT 推进(metamath 96.8%/math_heavy 58.9%/openhermes 28.3%); magicoder mbpp RUNNING; 4 wait scripts alive; vision.17 活; 无新令。
 >
