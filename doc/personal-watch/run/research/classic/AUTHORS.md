@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 21:0x · r626 · 21:00 时窗）**：作者 **3738** 人（编号最大 **3738**，本轮 **+38**）：`#1470 CogVideo` → 新 **Xinghan Liu #3701**（1；论文时 Tsinghua University；只建档；既有 **Wenyi Hong #2966 / Ming Ding #547 / Wendi Zheng #2760 / Jie Tang #304・#414** 增补 #1470 代表作）；`#1471 Qwen2.5-Math` → 新 **Beichen Zhang #3702 / Bofei Gao #3703 / Bowen Yu #3704 / Chengpeng Li #3705 / Dayiheng Liu #3706 / Jianhong Tu #3707 / Keming Lu #3708 / Mingfeng Xue #3709 / Runji Lin #3710 / Tianyu Liu #3711 / Xingzhang Ren #3712 / Zhenru Zhang #3713**（12；论文时 Qwen Team, Alibaba Group；只建档；既有 **An Yang #3093 / Binyuan Hui #2434 / Jingren Zhou #3097 / Junyang Lin #135** 增补 #1471 代表作）；`#1472 Phi-4` → 新 **Marah Abdin #3714 / Jyoti Aneja #3715 / Harkirat Behl #3716 / Ronen Eldan #3717 / Michael Harrison #3718 / Russell J. Hewett #3719 / Mojan Javaheripi #3720 / Piero Kauffmann #3721 / James R. Lee #3722 / Yin Tat Lee #3723 / Yuanzhi Li #3724 / Weishung Liu #3725 / Caio C. T. Mendes #3726 / Anh Nguyen #3727 / Eric Price #3728 / Gustavo de Rosa #3729 / Olli Saarikivi #3730 / Adil Salim #3731 / Shital Shah #3732 / Xin Wang #3733 / Rachel Ward #3734 / Yue Wu #3735 / Dingli Yu #3736 / Cyril Zhang #3737 / Yi Zhang #3738**（25；论文时 Microsoft Research；只建档；既有 **Sébastien Bubeck #566 / Suriya Gunasekar #117・#370** 增补 #1472 代表作；⚠️ 新增 Yue Wu #3735 与既有 #2648 Yue Wu〔Huawei Noah's Ark Lab，PixArt-α〕同名不同人，不合并）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 20:0x · r625 · 20:00 时窗）**：作者 **3700** 人（编号最大 **3700**，本轮 **+17**）：`#1467 TFT` → 新 **Bryan Lim #3684 / Sercan Ö. Arık #3685 / Nicolas Loeff #3686 / Tomas Pfister #3687**（4；论文时 University of Oxford, UK / Google Cloud AI, USA〔PDF v3 首页〕；只建档）；`#1468 PlaNet` → 新 **Ian Fischer #3688 / Ruben Villegas #3689 / Honglak Lee #3690 / James Davidson #3691**（4；论文时 Google Research / Google Brain / University of Michigan〔PDF v5 首页〕；只建档；既有 **Danijar Hafner #3431 / Timothy Lillicrap #1835 / David Ha #373** 增补 #1468 代表作）；`#1469 WavLM` → 新 **Zhengyang Chen #3692 / Naoyuki Kanda #3693 / Takuya Yoshioka #3694 / Xiong Xiao #3695 / Jian Wu #3696 / Yanmin Qian #3697 / Yao Qian #3698 / Michael Zeng #3699 / Xiangzhan Yu #3700**（9；论文时 Shanghai Jiao Tong University / Microsoft Corp., Redmond / Harbin Institute of Technology〔OpenAlex + PDF v5 首页〕；只建档；既有 **Sanyuan Chen #2672 / Chengyi Wang #2671 / Yu Wu #2673 / Shujie Liu #1892 / Zhuo Chen #2675 / Jinyu Li #2677 / Long Zhou #163 / Shuo Ren #1888 / Furu Wei #139** 增补 #1469 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 19:0x · r624 · 19:00 时窗）**：作者 **3683** 人（编号最大 **3683**，本轮 **+14**）：`#1464 TD-MPC2` → 新 **Nicklas Hansen #3670**（1；论文时 UC San Diego〔PDF v2 首页〕；只建档；既有 **Hao Su #1930 / Xiaolong Wang #2027** 增补 #1464 代表作）；`#1465 Video-LLaMA` → 新 **Hang Zhang #3671 / Xin Li #3672 / Lidong Bing #3673**（3；论文时 DAMO Academy, Alibaba Group / Hupan Lab〔PDF v4 首页〕；只建档）；`#1466 InternVideo` → 新 **Kunchang Li #3674 / Yizhuo Li #3675 / Hongjie Zhang #3676 / Jilan Xu #3677 / Yi Liu #3678 / Zun Wang #3679 / Sen Xing #3680 / Guo Chen #3681 / Junting Pan #3682 / Jiashuo Yu #3683**（10；论文时 Shanghai AI Lab / SIAT-CAS / HKU / Fudan / ANU / Tsinghua / CUHK；只建档；既有 **Yi Wang #2930 / Yinan He #2929 / Bingkun Huang #2926 / Zhiyu Zhao #2927 / Yali Wang #2931 / Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1466 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 18:0x · r623 · 18:00 时窗）**：作者 **3669** 人（编号最大 **3669**，本轮 **+11**）：`#1461 FNet` → 新 **James Lee-Thorp #3659 / Ilya Eckstein #3660 / Santiago Ontañón #3661**（3；论文时 Google Research〔PDF v4 首页〕；只建档；既有 **Joshua Ainslie #93** 增补 #1461 代表作）；`#1462 Video-ChatGPT` → 新 **Muhammad Maaz #3662 / Hanoona Rasheed #3663 / Salman Khan #3664 / Fahad Shahbaz Khan #3665**（4；论文时 MBZUAI / Australian National University / Linköping University〔PDF v2 首页〕；只建档）；`#1463 PowerInfer` → 新 **Yixin Song #3666 / Zeyu Mi #3667 / Haotong Xie #3668 / Haibo Chen #3669**（4；论文时 Shanghai Jiao Tong University〔PDF v2 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
@@ -2111,7 +2112,7 @@
 |:--|:--|
 | 姓名 | Suriya Gunasekar |
 | 机构 | **Microsoft Research**（phi-1 一作；机构取自论文作者列表，未逐项核现行职位） |
-| 代表论文 | Textbooks Are All You Need（`2306.11644`，**一作**，B 轨 #112） |
+| 代表论文 | Textbooks Are All You Need（`2306.11644`，**一作**，B 轨 #112） · **Phi-4 Technical Report（#1472 第 6 作者；arXiv:2412.08905v1）** |
 | 邮箱 | **未找到**（MSR 人员页两条候选 URL 均 `HTTP 404`；🚫 不用论文旧地址、🚫 不猜拼写） |
 | 主页 | 未找到（同上） |
 | X 账号 | **未找到 X** |
@@ -2614,7 +2615,7 @@
 |:--|:--|
 | 姓名 | Junyang Lin（林俊旸；中文拼音姓名族属 ⇒ 若发信应用**中文**） |
 | 机构 | 原 **Alibaba Group / Qwen Team**（Qwen 技术报告作者之一，通义千问方向）· 现 X bio 自述 `building p7k @pragmatik_labs` |
-| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** · **OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（#1390 四作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2）** |
+| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** · **OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（#1390 四作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2）** · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 10 作者（通讯）；arXiv:2409.12122v1）** |
 | 邮箱 | **未找到**（`junyanglin.github.io` `404`；`jasonlin.tech` 返回 GitHub Pages `Site not found` ⇒ **不猜地址，本轮不发信**） |
 | 主页 | 未找到（以 Qwen 技术报告与 X 为准） |
 | X 账号 | **@JustinLin610**（`x.com/JustinLin610` `200` / 157,251 B，`og:title` = `Junyang Lin (@JustinLin610) on X`，`og:description` = `building p7k @pragmatik_labs …`） |
@@ -4764,7 +4765,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 5 作者（通讯）；ICLR 2023，arXiv:2205.15868v1）** |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -5632,7 +5633,7 @@
 |:--|:--|
 | 姓名 | Suriya Gunasekar（`语言=英文(判据=姓名族属印度/南亚 + 美国机构 MSR)`） |
 | 机构 | **Microsoft Research, Redmond**（Principal Research Manager，Physics of AGI group；phi 系列作者）· 前 **TTIC**（Research Assistant Professor）· UT Austin PhD |
-| 代表论文 | **Textbooks Are All You Need II: phi-1.5 technical report**（`2309.05463`，B 轨 #403，作者之一） |
+| 代表论文 | **Textbooks Are All You Need II: phi-1.5 technical report**（`2309.05463`，B 轨 #403，作者之一） · **Phi-4 Technical Report（#1472 第 6 作者；arXiv:2412.08905v1）** |
 | 邮箱 | **`suriyag@microsoft.com`**（本人主页 `https://sgunasekar.github.io/` `HTTP 200` / 58,733 B，页内明文；当前单位 MSR；**已发信**。备用 `suriya@ttic.edu` 为前 TTIC 地址，不优先） |
 | 主页 | <https://sgunasekar.github.io/>（`HTTP 200` / 58,733 B；2026-11-25 09:0x 复核） |
 | X 账号 | **未找到 X**（主页无 x/twitter 外链；`x.com/suriyag` `og:title` = `Surya capassitore (@Suriyag)`、3 followers ⇒ 判他人，🚫 不采用） |
@@ -6205,7 +6206,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰，中文姓名 ⇒ `语言=中文`，判据=华人姓名族属 + 清华大学机构） |
 | 机构 | **清华大学** 计算机科学与技术系教授 · KEG（Knowledge Engineering Group） |
-| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
+| 代表论文 | **GPT Understands, Too（P-Tuning）**（`2103.10385`，B 轨 #449，末位 / 通讯）· AMiner / 图神经网络与知识图谱系列 · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 5 作者（通讯）；ICLR 2023，arXiv:2205.15868v1）** |
 | 邮箱 | **`jietang@tsinghua.edu.cn`**（本人主页 <https://keg.cs.tsinghua.edu.cn/jietang/> `HTTP 200` / 217,568 B 页内可见 `E-Mail:&nbsp; jietang at tsinghua . edu . cn` ⇒ 还原；**A 级**） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,568 B） |
 | X 账号 | **`@jietang`**（本人主页 `href` 外链 `twitter.com/jietang` + 代理抓 `x.com/jietang` `200` / 182,716 B，`og:title` = `jietang (@jietang) on X` ⇒ **双源**） |
@@ -7938,7 +7939,7 @@
 |:--|:--|
 | 姓名 | Ming Ding 丁铭（`语言=中文(判据=拼音姓名「Ming Ding」可还原中文名 + 华裔族属；机构 Zhipu/Tsinghua)`） |
 | 机构 | **Zhipu AI**（CogVLM 通讯作者；合著含 Tsinghua / Beihang） |
-| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 一作；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 十三作 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
+| 代表论文 | CogVLM: Visual Expert for Pretrained Language Models（arXiv `2311.03079`，B 轨 **#581**，**通讯**，NeurIPS 2024；共 16 位） · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 六作；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 六作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 一作；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 十三作 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 2 作者（共同一作）；ICLR 2023，arXiv:2205.15868v1）** |
 | 邮箱 | **A/B 级** `ming.ding@zhipuai.cn`（arXiv `2311.03079` PDF 首页脚注 `Correspondence to: Ming Ding <ming.ding@zhipuai.cn>, Jie Tang <jietang@tsinghua.edu.cn>`；2026-12-03 复核 PDF `200` / 13,620,269 B / `%PDF-` / `pdftotext`） |
 | 主页 | 未定位可信公开主页 |
 | X 账号 | **未找到可信 X**（未定位强绑定账号 ⇒ 不猜） |
@@ -8185,7 +8186,7 @@
 |:--|:--|
 | 姓名 | Sébastien Bubeck（法语姓名族属） |
 | 机构 | **OpenAI**（现职，X bio 自述）；论文期间 **Microsoft Research**（Sparks of AGI 作者块） |
-| 代表论文 | Sparks of Artificial General Intelligence: Early experiments with GPT-4（arXiv `2303.12712`，B 轨 **#603**，一作，2023 预印本）；Phi 小模型系列（"Textbooks Are All You Need"） |
+| 代表论文 | Sparks of Artificial General Intelligence: Early experiments with GPT-4（arXiv `2303.12712`，B 轨 **#603**，一作，2023 预印本）；Phi 小模型系列（"Textbooks Are All You Need"） · **Phi-4 Technical Report（#1472 第 4 作者；arXiv:2412.08905v1）** |
 | 邮箱 | **未找到明文邮箱**（Sparks PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | ✅ **`@SebastienBubeck`**（双源：`x.com/SebastienBubeck` `200`/168,414 B，`<title>` = `Sebastien Bubeck (@SebastienBubeck) / X` + `og:description` = `I work on AI at OpenAI. Former VP AI and Distinguished Scientist at Microsoft.`） |
@@ -32714,8 +32715,8 @@
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Binyuan Hui（`语言=中文(判据=拼音姓名族属 Binyuan Hui + Independent 机构，族属优先)；未发信`） |
-| 机构 | 论文时 Independent〔PDF 首页〕；现况未核 |
-| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十七作；arXiv:2406.15877v5 / ICLR 2025） |
+| 机构 | 论文时 Independent〔PDF 首页〕；现况未核；Qwen2.5-Math（#1471）时 Qwen Team, Alibaba Group〔PDF v1 首页〕 |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 二十七作；arXiv:2406.15877v5 / ICLR 2025） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 3 作者；arXiv:2409.12122v1）** |
 | 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36956,7 +36957,7 @@
 |:--|:--|
 | 姓名 | Wendi Zheng（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 九作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 四作；NeurIPS 2021，arXiv:2105.13290v3）** |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 九作；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 四作；NeurIPS 2021，arXiv:2105.13290v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 3 作者；ICLR 2023，arXiv:2205.15868v1）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39633,7 +39634,7 @@
 |:--|:--|
 | 姓名 | Wenyi Hong（`语言=中文(判据=拼音姓名族属 + 清华大学/阿里 DAMO/智源机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / DAMO Academy, Alibaba Group / BAAI〔PDF 首页〕；现况未核 |
-| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 三作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **CogAgent: A Visual Language Model for GUI Agents（#1412 一作（共同一作）；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 三作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **CogAgent: A Visual Language Model for GUI Agents（#1412 一作（共同一作）；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 1 作者（共同一作）；ICLR 2023，arXiv:2205.15868v1）** |
 | 邮箱 | PDF 首页未列其个人邮箱；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41285,7 +41286,7 @@
 |:--|:--|
 | 姓名 | An Yang（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 二作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 二作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 1 作者；arXiv:2409.12122v1）** |
 | 邮箱 | PDF 首页明文 `ya235025@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41337,7 +41338,7 @@
 |:--|:--|
 | 姓名 | Jingren Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 9 作者；arXiv:2409.12122v1）** |
 | 邮箱 | PDF 首页明文 `jingren.zhou@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49182,3 +49183,498 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3701. Xinghan Liu（待跟踪（只建档）· CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers #1470 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinghan Liu（`语言=中文(判据=拼音姓名族属 + 中国清华大学机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（**#1470** 第 4 作者；ICLR 2023，arXiv:2205.15868v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CogVideo（9.4B 自回归文生视频 + 继承 CogView2 6B 冻结 + 多帧率分层训练 · ICLR 2023）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2205.15868v1` 404 已核）。 |
+
+### 3702. Beichen Zhang（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Beichen Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 2 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3703. Bofei Gao（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bofei Gao（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 4 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3704. Bowen Yu（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bowen Yu（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 5 作者（通讯†）；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。通讯作者†。 |
+
+### 3705. Chengpeng Li（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengpeng Li（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 6 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3706. Dayiheng Liu（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dayiheng Liu（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 7 作者（通讯†）；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。通讯作者†。 |
+
+### 3707. Jianhong Tu（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianhong Tu（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 8 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3708. Keming Lu（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keming Lu（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 11 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3709. Mingfeng Xue（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mingfeng Xue（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 12 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3710. Runji Lin（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Runji Lin（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 13 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3711. Tianyu Liu（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyu Liu（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 14 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3712. Xingzhang Ren（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xingzhang Ren（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 15 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3713. Zhenru Zhang（待跟踪（只建档）· Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement #1471 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenru Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 16 作者；arXiv:2409.12122v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Qwen2.5-Math（自改进贯穿预训练/后训练/推理 + Qwen2.5-Math-RM 引导 RM↔SFT 数据迭代 + GRPO + CoT/TIR · 1.5B/7B/72B · 10 个数学基准 · arXiv 2024）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2409.12122v1` 404 已核）。 |
+
+### 3714. Marah Abdin（待跟踪（只建档）· Phi-4 Technical Report #1472 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marah Abdin（`语言=英文(判据=姓名族属不明〔阿拉伯/其他〕+ 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 1 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3715. Jyoti Aneja（待跟踪（只建档）· Phi-4 Technical Report #1472 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jyoti Aneja（`语言=英文(判据=南亚姓名族属 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 2 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3716. Harkirat Behl（待跟踪（只建档）· Phi-4 Technical Report #1472 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harkirat Behl（`语言=英文(判据=南亚姓名族属 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 3 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3717. Ronen Eldan（待跟踪（只建档）· Phi-4 Technical Report #1472 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ronen Eldan（`语言=英文(判据=希伯来/以色列姓名族属 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 5 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3718. Michael Harrison（待跟踪（只建档）· Phi-4 Technical Report #1472 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Harrison（`语言=英文(判据=英文姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 7 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3719. Russell J. Hewett（待跟踪（只建档）· Phi-4 Technical Report #1472 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Russell J. Hewett（`语言=英文(判据=英文姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 8 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3720. Mojan Javaheripi（待跟踪（只建档）· Phi-4 Technical Report #1472 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mojan Javaheripi（`语言=英文(判据=波斯/伊朗姓名族属 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 9 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3721. Piero Kauffmann（待跟踪（只建档）· Phi-4 Technical Report #1472 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Piero Kauffmann（`语言=英文(判据=姓名族属冲突〔Piero 意式 + Kauffmann 德式〕+ 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 10 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3722. James R. Lee（待跟踪（只建档）· Phi-4 Technical Report #1472 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James R. Lee（`语言=英文(判据=英文名 James + Lee 族属不明 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 11 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3723. Yin Tat Lee（待跟踪（只建档）· Phi-4 Technical Report #1472 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yin Tat Lee（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 12 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3724. Yuanzhi Li（待跟踪（只建档）· Phi-4 Technical Report #1472 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuanzhi Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 13 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3725. Weishung Liu（待跟踪（只建档）· Phi-4 Technical Report #1472 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weishung Liu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 14 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3726. Caio C. T. Mendes（待跟踪（只建档）· Phi-4 Technical Report #1472 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Caio C. T. Mendes（`语言=葡萄牙文称谓问候+英文正文(判据=葡语姓名族属〔Caio〕+ 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 15 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3727. Anh Nguyen（待跟踪（只建档）· Phi-4 Technical Report #1472 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anh Nguyen（`语言=英文(判据=越南姓名族属 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 16 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3728. Eric Price（待跟踪（只建档）· Phi-4 Technical Report #1472 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Price（`语言=英文(判据=英文姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 17 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3729. Gustavo de Rosa（待跟踪（只建档）· Phi-4 Technical Report #1472 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gustavo de Rosa（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属〔Gustavo + de Rosa〕+ 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 18 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3730. Olli Saarikivi（待跟踪（只建档）· Phi-4 Technical Report #1472 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olli Saarikivi（`语言=芬兰语称谓问候+英文正文(判据=芬兰姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 19 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3731. Adil Salim（待跟踪（只建档）· Phi-4 Technical Report #1472 第 20 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adil Salim（`语言=英文(判据=阿拉伯/南亚姓名族属不明 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 20 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3732. Shital Shah（待跟踪（只建档）· Phi-4 Technical Report #1472 第 21 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shital Shah（`语言=英文(判据=南亚姓名族属 + 美国 Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 21 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3733. Xin Wang（待跟踪（只建档）· Phi-4 Technical Report #1472 第 22 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Wang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 22 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3734. Rachel Ward（待跟踪（只建档）· Phi-4 Technical Report #1472 第 23 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rachel Ward（`语言=英文(判据=英文姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 23 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3735. Yue Wu（待跟踪（只建档）· Phi-4 Technical Report #1472 第 24 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Wu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 24 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。⚠️ 与既有 #2648 Yue Wu（Huawei Noah's Ark Lab，PixArt-α）同名不同人，本条为 Microsoft Research 的 Yue Wu（Phi-4）；不合并。 |
+
+### 3736. Dingli Yu（待跟踪（只建档）· Phi-4 Technical Report #1472 第 25 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dingli Yu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 25 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3737. Cyril Zhang（待跟踪（只建档）· Phi-4 Technical Report #1472 第 26 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cyril Zhang（`语言=中文(判据=中文姓氏族属 Zhang + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 26 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
+### 3738. Yi Zhang（待跟踪（只建档）· Phi-4 Technical Report #1472 第 27 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 27 作者；arXiv:2412.08905v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
+
