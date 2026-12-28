@@ -1,4 +1,4 @@
-> 📋 **心跳（22:22·12-28·无新令·训练健康）**：训练**未崩**·iter **636000✅ 已落盘**→638000 途中（master.log mtime 22:22:00 仍写·step 7.69–8.11s≈8.0s 档·GPU 吞吐 894–943 TFLOP/s）·**0 NaN/0 skip**（grep nan/skip 全为 config 行 skipping_init/check_for_nan/window_attn_skip 等，无训练事件）·训练进程 43 个（train.sh+torchrun+41×pretrain_launcher）全在·relay v2 **693857** 健康·`latest_checkpointed_iteration.txt`=636000（next 638000，`iter_0638000` 尚未落盘，~8.0s/步）·autoq L1/L2 在 `.29`（`.12` 本机 `ps autoq` 空 ✅）·两机 16 卡 util 72–100% / ~75GB·无本线新令（inbox 空 ✅）·git HEAD==origin/main（1273b19372）无分叉。
+> 📋 **心跳（22:26·12-28·无新令·训练健康）**：训练**未崩**·iter **636000✅ 已落盘**→638000 途中（master.log mtime 22:24:42 仍写·step 7.69–8.18s≈8.0s 档·GPU 吞吐 886–943 TFLOP/s）·**0 NaN**（grep -c '\bnan\b'=0）·训练进程 46 个全在·relay v2 **693857** 健康·checkpoints 最新 `iter_0636000`（next 638000，尚未落盘，~8.0s/步）·autoq L1/L2 在 `.29`（`.12` 本机无 autoq ✅）·无本线新令（inbox RUN 373/374 = harness `.29` 只读诊断，pretrain 无关 ✅）。
 > 📦 12-28 全部例行巡检心跳（00:00~20:47 共 ~65 条·均无新令·训练健康·iter 634000→636000✅→638000 途中·L1 630000=59.88%/L2 630000=25.83% 完成）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-27 22:12~22:18 例行巡检心跳（无新令·训练健康·ckpt 626000✅）已归档 → daily-memories/2026-12-27.md（不重复贴正文）。
 > 📦 12-27 20:01~21:29 例行巡检心跳（11 条·均无新令·训练健康·ckpt 626000✅ 落盘）已归档 → daily-memories/2026-12-27.md（不重复贴正文）。
@@ -22,7 +22,7 @@
 > 📋 **SVG修复（15:20·12-10·用户令）· ✅ 完成** · 原报告依赖CDN Chart.js→无网白板 · 改纯Python内联SVG(make_svg_line_chart) · 3图(loss/grad/lr)全部SVG化·0外部依赖 · 原地覆盖 reports/s2_training_health_check_zh.html
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 > 📦 12-15~12-24 全部例行巡检心跳已归档 → daily-memories/2026-12-{15..24}.md（含 12-16 令闭环 / S1S2重叠实测闭合 4.1850% / chat_template / L1+L2 逐万 ckpt 评测历史 / S2健康检查 / SVG修复）
-## 进度快照（#636k iter · 2026-12-28 22:16 巡检）· WAITING=0
+## 进度快照（#636k iter · 2026-12-28 22:26 巡检）· WAITING=0
 
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 当前 iter=**636000✅→638000 途中/700000**（master.log=/tmp/baize_s1_baize2b_master.log mtime 22:11 仍写·step 7.81–8.35s≈8.0s·0 nan/0 skip·两机 16 卡全跑 `.12`=rank0 8卡 util 66–100% + `.29`=rank1 8卡 util 100%）· **raw ckpt 最新=636000 ✅·next 638000（`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints`）** · **L1 630000 ✅ COMPLETE Avg=59.88%（gguf llama.cpp）** · **L2 630000 ✅ COMPLETE Avg=25.83%（gsm8k 9.0/math 6.0/humaneval 30.0/mbpp 2.0/bbh 77.0/mmlu 31.0·HF 后端·`.29` autoq）** · 拓扑核验:torchrun master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **⚠️ eval 已迁 `.29`（`.12` 无 autoq ✅；`.29` autoq L1/L2 活跃 sleep 等 640000）；内存根治方案待 S3/Decay（令 B，S2 期不动）**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
