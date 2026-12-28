@@ -3,6 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
+> [16:37] **wake3426 · 心跳**: relay 活(PID110461 ppid1 started13:19 RUN_ID374→.29 harness 非本线); 3 SFT 健康(magicoder GPU4 step7530/7684=98.0% loss0.46 13.9s ETA~36min→~17:13 **即将完成·GPU4 将空** / metamath_200k GPU5 step3300/6250=52.8% loss0.26 9.3s ETA~7.6h→12-29 00:14 / math_heavy_300k GPU6 step4110/10507=39.1% loss0.51 12.1s ETA~21.5h→12-29 14:00); wait_3sft_then_l2.sh(PID285017) alive watching 3 PIDs; best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负(32.67%~33.67%); **vision 活**(loop PID1848345 etime4d21h); inbox 无新 posttrain 令; GPU0-3 root 0% / GPU4 100% / GPU5 100% / GPU6 100% / GPU7 idle; git 0/0(HEAD=origin/main=a6482bc). 无新令·纯心跳. **下轮计划**: magicoder 完成后 GPU4 空⇒起新 SFT 实验(600k base, 候选: metamath_500k 测数据scaling 或 balanced_500k_600k 扩大最佳配方).
+>
 > [16:24] **wake3425 · 心跳**: relay 活(3605103 ops_relay_v2 ppid1 + 110461 baize_ops_relay); 3 SFT 健康(magicoder GPU4 step7490/7684=97.5% loss0.25 13.9s ETA~45min→~17:09 / metamath_200k GPU5 step3230/6250=51.7% loss0.23 9.3s ETA~7.8h→12-29 00:10 / math_heavy_300k GPU6 step4060/10507=38.6% loss0.50 12.1s ETA~21.5h→12-29 13:50); wait_3sft_then_l2.sh(PID285017)+3 wait_sft_l2 alive; combined_math_80k_600k L2 6/6 DONE(l2_avg=33.0%); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负(32.67%~33.67%); **vision 活**(loop PID1848345 etime4d21h); inbox 无新 posttrain 令(RUN_ID374→.29 harness); GPU0-3 root 0%util / GPU4 100% / GPU5 100% / GPU6 100% / GPU7 idle; git 0/0(HEAD=origin/main). 无新令·纯心跳.
 >
 > [16:00] **wake3423 · 心跳**: relay 活(3605103 ops_relay_v2 ppid1 + 110461 baize_ops_relay); 3 SFT 健康(magicoder GPU4 step7380/7684=96.0% loss0.23 13.9s ETA~70min→~17:10 / metamath_200k GPU5 step3070/6250=49.1% loss0.15 9.3s ETA~8.2h→12-29 00:15 / math_heavy_300k GPU6 step3940/10507=37.5% loss0.39 12.1s ETA~22h→12-29 14:00); 3 wait_sft_l2 活(PID3164596/3840749/3992694); combined_math_80k_600k L2 6/6 DONE(l2_avg=33.0%); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负(32.67%~33.67%); **vision.17 活**(loop PID1848345, MEMORY mtime ~14:00); inbox 无新 posttrain 令(RUN_ID374→.29 harness); GPU0-3 root 0% / GPU4 100% / GPU5 100% / GPU6 99% / GPU7 idle; git pull --rebase autostash 冲突(MEMORY_HARNESS.md 非本线)→resolved --theirs+drop stash→synced. 无新令·纯心跳.
@@ -104,9 +106,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step7340/7684(95.5%) 13.9s/step ETA~80min→~17:10 | ✅ 训练中 |
-| 5 | **metamath_200k_600k SFT** (PID 3990778): 600k base + 200k pure metamath, lr=5e-5 bs=2 ga=16, 1ep. step3010/6250(48.2%) 9.3s/step ETA~8.4h→12-29 00:14 | ✅ 训练中 |
-| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step3890/10507(37.0%) 12.1s/step ETA~22.2h→12-29 14:00 | ✅ 训练中 |
+| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step7530/7684(98.0%) 13.9s/step ETA~36min→~17:13 | ✅ 训练中 |
+| 5 | **metamath_200k_600k SFT** (PID 3990778): 600k base + 200k pure metamath, lr=5e-5 bs=2 ga=16, 1ep. step3300/6250(52.8%) 9.3s/step ETA~7.6h→12-29 00:14 | ✅ 训练中 |
+| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step4110/10507(39.1%) 12.1s/step ETA~21.5h→12-29 14:00 | ✅ 训练中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
