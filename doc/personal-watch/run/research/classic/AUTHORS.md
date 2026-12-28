@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 02:0x · r631 · 02:00 时窗）**：作者 **3815** 人（编号最大 **3815**，本轮 **+6**）：`#1485 iCaRL` → 新 **Sylvestre-Alvise Rebuffi #3810 / Alexander Kolesnikov #3811 / Georg Sperl #3812 / Christoph H. Lampert #3813**（4；论文时 University of Oxford / IST Austria〔PDF v2 首页〕；只建档）；`#1486 Synaptic Intelligence` → 新 **Friedemann Zenke #3814 / Surya Ganguli #3815**（2；论文时 Stanford University〔PDF v3 首页〕；只建档；既有 **Ben Poole #426** 增补 #1486 代表作）；`#1487 VinVL` → 0 新（8 位均已建档：**Pengchuan Zhang #3538 / Xiujun Li #3537 / Xiaowei Hu #3533 / Jianwei Yang #531 / Lei Zhang #3539 / Lijuan Wang #3269 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1487 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
+
 > **当前计数（2026-12-29 01:0x · r630 · 01:00 时窗）**：作者 **3809** 人（编号最大 **3809**，本轮 **+5**）：`#1482 Deep Ensembles` → 新 **Balaji Lakshminarayanan #3805**（1；论文时 DeepMind〔PDF v3 首页〕；只建档；既有 **Alexander Pritzel #2495 / Charles Blundell #603** 增补 #1482 代表作）；`#1483 Integrated Gradients` → 新 **Mukund Sundararajan #3806 / Ankur Taly #3807 / Qiqi Yan #3808**（3；论文时 Google Inc., Mountain View〔PDF v2 首页〕；只建档）；`#1484 PCL` → 新 **Pan Zhou #3809**（1；论文时 Salesforce Research〔PDF v5 首页〕；⚠️ 与既有 #2909 Pan Zhou〔MetaFormer / Sea AI Lab〕同名不同机构，未合并；既有 **Junnan Li #2985 / Caiming Xiong #312 / Steven Hoi #2988** 增补 #1484 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 00:0x · r629 · 00:00 时窗）**：作者 **3804** 人（编号最大 **3804**，本轮 **+18**）：`#1479 Falcon` → 新 **Ebtesam Almazrouei #3787 / Hamza Alobeidli #3788 / Abdulaziz Alshamsi #3789 / Alessandro Cappelli #3790 / Ruxandra Cojocaru #3791 / Mérouane Debbah #3792 / Étienne Goffinet #3793 / Daniel Hesslow #3794 / Julien Launay #3795 / Quentin Malartic #3796 / Daniele Mazzotta #3797 / Badreddine Noune #3798 / Baptiste Pannier #3799**（13；论文时 TII Abu Dhabi；只建档；既有 **Guilherme Penedo #3234** 增补 #1479 代表作）；`#1480 GEM` → 新 **David Lopez-Paz #3800**（1；论文时 Facebook AI Research；只建档；既有 **Marc'Aurelio Ranzato #2391** 增补 #1480 代表作）；`#1481 Agent57` → 新 **Adrià Puigdomènech Badia #3801 / Steven Kapturowski #3802 / Pablo Sprechmann #3803 / Alex Vitvitskyi #3804**（4；论文时 DeepMind；只建档；既有 **Bilal Piot / Daniel Guo / Charles Blundell** 增补 #1481 代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-28 22:0x · r627 · 22:00 时窗）**：作者 **3768** 人（编号最大 **3768**，本轮 **+30**）：`#1473 Stable Video Diffusion` → 新 **Sumith Kulal #3739 / Daniel Mendelevitch #3740 / Maciej Kilian #3741 / Dominik Lorenz #3742 / Yam Levi #3743 / Vikram Voleti #3744 / Adam Letts #3745 / Varun Jampani #3746**（8；论文时 Stability AI〔PDF v1 首页〕；只建档；既有 **Andreas Blattmann / Tim Dockhorn / Zion English / Robin Rombach** 增补 #1473 代表作）；`#1474 SoundStream` → 新 **Neil Zeghidour #3747 / Alejandro Luebs #3748 / Ahmed Omran #3749 / Jan Skoglund #3750 / Marco Tagliasacchi #3751**（5；论文时 Google〔OpenAlex〕；只建档）；`#1475 mPLUG-Owl` → 新 **Qinghao Ye #3752 / Haiyang Xu #3753 / Guohai Xu #3754 / Jiabo Ye #3755 / Ming Yan #3756 / Yiyang Zhou #3757 / Junyang Wang #3758 / Anwen Hu #3759 / Pengcheng Shi #3760 / Yaya Shi #3761 / Chenliang Li #3762 / Yuanhong Xu #3763 / Hehong Chen #3764 / Junfeng Tian #3765 / Qi Qian #3766 / Ji Zhang #3767 / Fei Huang #3768**（17；论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；只建档；既有 **Jingren Zhou #41338** 增补 #1475 代表作）；X 已核验 **252**（不变）；均只建档、X 未找到（不猜）。
@@ -6366,7 +6368,7 @@
 |:--|:--|
 | 姓名 | Ben Poole（英文姓名 ⇒ 信按英文写） |
 | 机构 | **Google DeepMind**（research scientist，lead the GenMedia 3D team，San Francisco）；PhD Stanford（导师 Surya Ganguli）；曾任职 Google Brain / Intel Research Pittsburgh / NYU CNS |
-| 代表论文 | **Categorical Reparameterization with Gumbel-Softmax**（`1611.01144`，B 轨 2026-11-28 收录，三作） · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 一作；ICLR 2023，arXiv:2209.14988v1）** | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 八作；2022 预印本，arXiv:2210.02303v1） |
+| 代表论文 | **Categorical Reparameterization with Gumbel-Softmax**（`1611.01144`，B 轨 2026-11-28 收录，三作） · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 一作；ICLR 2023，arXiv:2209.14988v1）** | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 八作；2022 预印本，arXiv:2210.02303v1） · **Continual Learning Through Synaptic Intelligence**（**#1486** 二作/共同一作；ICML 2017，arXiv:1703.04200v3） |
 | 邮箱 | **A 级** `benmpoole@gmail.com`（本人 Stanford 主页 <https://cs.stanford.edu/~poole/> `200` / 63,366 B 页内 `Email` 明文） |
 | 主页 | <https://cs.stanford.edu/~poole/>（`200` / 63,366 B；页内自述 `research scientist at Google DeepMind`、`GenMedia 3D team`、`PhD at Stanford`） |
 | X 账号 | **@poolio**（本人主页外链 `twitter.com/poolio` + 代理抓 `x.com/poolio` `200` / 199,993 B，`og:title` = `Ben Poole (@poolio) / X` ⇒ 双源） |
@@ -7733,7 +7735,7 @@
 |:--|:--|
 | 姓名 | Jianwei Yang（`语言=中文(判据=拼音姓名「Jianwei Yang」可还原中文名 + 华裔族属；机构美国 ⇒ 姓名族属优先)`） |
 | 机构 | **xAI**（现，本人主页明文 `Member of Technical Staff`）；论文时 **Microsoft Research**（Set-of-Mark PDF 首页 `1 Microsoft Research`） |
-| 代表论文 | Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V（arXiv `2310.11441`，B 轨 **#565**，**一作 / 项目负责人**，2023 预印本；共 6 位，末位 Jianfeng Gao） |
+| 代表论文 | Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V（arXiv `2310.11441`，B 轨 **#565**，**一作 / 项目负责人**，2023 预印本；共 6 位，末位 Jianfeng Gao） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 四作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | **未找到明文**（本人主页无明文邮箱，仅有 GitHub / X / Scholar 外链） ⇒ 待核 |
 | 主页 | <https://jwyang.github.io/>（`200`；明文现职 xAI，列 Set-of-Mark / Florence / Phi-3-Vision 等） |
 | X 账号 | **`@jw2yang4ai`**（**双源**：本人主页 `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `Florence, Phi-3V, Omniparser; SEEM, SoM …`，2026-12-02） |
@@ -25733,7 +25735,7 @@
 |:--|:--|
 | 姓名 | Jianfeng Gao（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十二作/末位；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十二作/末位；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 八作/末位；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `jfgao@microsoft.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39286,7 +39288,7 @@
 |:--|:--|
 | 姓名 | Yejin Choi（`语言=韩文(判据=韩文姓名族属 + 美国 UW/AI2 机构)；未发信`） |
 | 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 七作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 首页明文 `yejinc@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43577,7 +43579,7 @@
 |:--|:--|
 | 姓名 | Lijuan Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 七作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 七作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 六作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `lijuanw@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47009,7 +47011,7 @@
 |:--|:--|
 | 姓名 | Xiaowei Hu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Cloud and AI〔PDF 首页〕；现况未核 |
-| 代表论文 | GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 三作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 五作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 三作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 五作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 三作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 首页明文 `xiaowei.hu@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47061,7 +47063,7 @@
 |:--|:--|
 | 姓名 | Xiujun Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 二作/共同一作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47074,7 +47076,7 @@
 |:--|:--|
 | 姓名 | Pengchuan Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 四作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 四作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 一作/共同一作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47087,7 +47089,7 @@
 |:--|:--|
 | 姓名 | Lei Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 六作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 七作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3；论文时 Microsoft Research） |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 六作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 七作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3；论文时 Microsoft Research） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 五作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50622,4 +50624,82 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PCL（原型 EM + ProtoNCE 每原型浓度 φ + ProtoNCE vs InfoNCE）→ serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2005.04966v1` 404 已核）。 |
+
+### 3810. Sylvestre-Alvise Rebuffi（待跟踪（只建档）· iCaRL: Incremental Classifier and Representation Learning #1485 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sylvestre-Alvise Rebuffi（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 英国 University of Oxford / 奥地利 IST Austria 机构)；未发信`） |
+| 机构 | 论文时 University of Oxford / IST Austria〔PDF v2 首页〕；现况未核 |
+| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 1 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：iCaRL（class-incremental：nearest-mean-of-exemplars + herding 样本选择 + 蒸馏/回放；iCIFAR-100 平均增量准确率）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1611.07725v1` 404 已核）。 |
+
+### 3811. Alexander Kolesnikov（待跟踪（只建档）· iCaRL: Incremental Classifier and Representation Learning #1485 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Kolesnikov（`语言=俄文称谓问候+英文正文(判据=俄文姓名族属 + 奥地利 IST Austria 机构)；未发信`） |
+| 机构 | 论文时 IST Austria〔PDF v2 首页〕；现况未核 |
+| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 2 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：iCaRL（class-incremental 表征与分类器联合增量学习）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1611.07725v1` 404 已核）。 |
+
+### 3812. Georg Sperl（待跟踪（只建档）· iCaRL: Incremental Classifier and Representation Learning #1485 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Georg Sperl（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 奥地利 IST Austria 机构)；未发信`） |
+| 机构 | 论文时 IST Austria〔PDF v2 首页〕；现况未核 |
+| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 3 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：iCaRL（class-incremental：herding 样本选择与均值原型分类）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1611.07725v1` 404 已核）。 |
+
+### 3813. Christoph H. Lampert（待跟踪（只建档）· iCaRL: Incremental Classifier and Representation Learning #1485 第 4 作者/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christoph H. Lampert（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 奥地利 IST Austria 机构)；未发信`） |
+| 机构 | 论文时 IST Austria〔PDF v2 首页〕；现况未核 |
+| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 4 作者/末位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：iCaRL（class-incremental 学习三性质：流式训练/竞争性多类分类器/有界内存；CIFAR-100 与 ILSVRC 协议）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1611.07725v1` 404 已核）。 |
+
+### 3814. Friedemann Zenke（待跟踪（只建档）· Continual Learning Through Synaptic Intelligence #1486 第 1 作者/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Friedemann Zenke（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 1 作者/共同一作；ICML 2017 PMLR 70，arXiv:1703.04200v3） |
+| 邮箱 | PDF v3 明文 `fzenke@stanford.edu`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Synaptic Intelligence（路径积分 ω_k^μ + 二次代理损失 Ω_k^μ；在线估计差异于 EWC 的离线 Fisher；split/permuted MNIST、split CIFAR-10/100）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1703.04200v1` 404 已核）。 |
+
+### 3815. Surya Ganguli（待跟踪（只建档）· Continual Learning Through Synaptic Intelligence #1486 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Surya Ganguli（`语言=英文兜底(判据=印度姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Synaptic Intelligence（在线重要性正则化、任务边界与参数/轨迹分析）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1703.04200v1` 404 已核）。 |
 
