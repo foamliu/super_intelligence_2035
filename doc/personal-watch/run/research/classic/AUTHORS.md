@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 19:0x · r624 · 19:00 时窗）**：作者 **3683** 人（编号最大 **3683**，本轮 **+14**）：`#1464 TD-MPC2` → 新 **Nicklas Hansen #3670**（1；论文时 UC San Diego〔PDF v2 首页〕；只建档；既有 **Hao Su #1930 / Xiaolong Wang #2027** 增补 #1464 代表作）；`#1465 Video-LLaMA` → 新 **Hang Zhang #3671 / Xin Li #3672 / Lidong Bing #3673**（3；论文时 DAMO Academy, Alibaba Group / Hupan Lab〔PDF v4 首页〕；只建档）；`#1466 InternVideo` → 新 **Kunchang Li #3674 / Yizhuo Li #3675 / Hongjie Zhang #3676 / Jilan Xu #3677 / Yi Liu #3678 / Zun Wang #3679 / Sen Xing #3680 / Guo Chen #3681 / Junting Pan #3682 / Jiashuo Yu #3683**（10；论文时 Shanghai AI Lab / SIAT-CAS / HKU / Fudan / ANU / Tsinghua / CUHK；只建档；既有 **Yi Wang #2930 / Yinan He #2929 / Bingkun Huang #2926 / Zhiyu Zhao #2927 / Yali Wang #2931 / Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1466 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 18:0x · r623 · 18:00 时窗）**：作者 **3669** 人（编号最大 **3669**，本轮 **+11**）：`#1461 FNet` → 新 **James Lee-Thorp #3659 / Ilya Eckstein #3660 / Santiago Ontañón #3661**（3；论文时 Google Research〔PDF v4 首页〕；只建档；既有 **Joshua Ainslie #93** 增补 #1461 代表作）；`#1462 Video-ChatGPT` → 新 **Muhammad Maaz #3662 / Hanoona Rasheed #3663 / Salman Khan #3664 / Fahad Shahbaz Khan #3665**（4；论文时 MBZUAI / Australian National University / Linköping University〔PDF v2 首页〕；只建档）；`#1463 PowerInfer` → 新 **Yixin Song #3666 / Zeyu Mi #3667 / Haotong Xie #3668 / Haibo Chen #3669**（4；论文时 Shanghai Jiao Tong University〔PDF v2 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 17:0x · r622 · 17:00 时窗）**：作者 **3658** 人（编号最大 **3658**，本轮 **+8**）：`#1458 FrugalGPT` → 新 **Lingjiao Chen #3651**（1；论文时 Stanford University〔PDF v1 首页〕；只建档；既有 **Matei Zaharia #346 / James Zou #450** 增补 #1458 代表作）；`#1459 LLMLingua` → 新 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Yuqing Yang #3654 / Lili Qiu #3655**（4；论文时 Microsoft Corporation〔PDF v2 首页〕；只建档；既有 **Chin-Yew Lin #1645** 增补 #1459 代表作）；`#1460 Titans` → 新 **Ali Behrouz #3656 / Peilin Zhong #3657 / Vahab Mirrokni #3658**（3；论文时 Google Research〔PDF v1 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 16:0x · r621 · 16:00 时窗）**：作者 **3650** 人（编号最大 **3650**，本轮 **+43**）：`#1455 Super-NaturalInstructions` → 新 **Pegah Alipoormolabashi #3608 / Yeganeh Kordi #3609 / … / Daniel Khashabi #3642**（35；论文时 Sharif Univ. of Tech. / Tehran Polytechnic / Arizona State Univ. / … / Johns Hopkins Univ.〔PDF v3 首页〕；只建档）；`#1456 Efficient Streaming Language Models with Attention Sinks` → 新 **Yuandong Tian #3643**（1；论文时 Meta AI〔PDF v4 首页〕；只建档）；`#1457 Language Models (Mostly) Know What They Know` → 新 **Saurav Kadavath #3644 / Eli Tran-Johnson #3645 / Sheer El-Showk #3646 / Tristan Hume #3647 / Stanislav Fort #3648 / Josh Jacobson #3649 / Sam Ringer #3650**（7；论文时 Anthropic〔PDF v4 首页〕；只建档）；既有 Yizhong Wang #66 / Swaroop Mishra #2038 / Yejin Choi #2939 / Noah A. Smith #202・#3228 / Hannaneh Hajishirzi #206・#3229 / Guangxuan Xiao #258・#165 / Beidi Chen #68 / Song Han #134・#441 / Mike Lewis #231 / Tom Conerly #2243 / … / Jared Kaplan #34 增补 #1455–#1457 代表作；均只建档，X 未找到（不猜，X 252 不变）。
@@ -4556,7 +4557,7 @@
 |:--|:--|
 | 姓名 | Limin Wang（主页直接写「王利民」，中文名有据） |
 | 机构 | **南京大学**（Nanjing University，计算机系 / 多媒体计算组 MCG；主页域 `wanglimin.github.io` 写明） |
-| 代表论文 | **VideoMAE**（`2203.12602`，B 轨 #309，末位）· 视频自监督预训练与动作识别主线 · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 一作〔共同一作 ∗〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** |
+| 代表论文 | **VideoMAE**（`2203.12602`，B 轨 #309，末位）· 视频自监督预训练与动作识别主线 · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 一作〔共同一作 ∗〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 16 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | `lmwang.nju@gmail.com`（**A 级**：本人主页 `https://wanglimin.github.io/` 页内明文 `lmwang.nju [at] gmail.com`，2026-11-21 09:0x 实测 `HTTP 200` / 55,527 B，按 `[at]` 规则确定性还原） |
 | 主页 | <https://wanglimin.github.io/> |
 | X 账号 | **未找到**（主页未见 X 链接；🚫 不猜） |
@@ -8014,7 +8015,7 @@
 |:--|:--|
 | 姓名 | Limin Wang（`语言=中文(判据=中文姓名王利民 + 华人研究者；机构南京大学)`） |
 | 机构 | **Nanjing University**（教授；MVBench 通讯作者之一） |
-| 代表论文 | MVBench: A Comprehensive Multi-modal Video Understanding Benchmark（arXiv `2311.17005`，B 轨 **#589**，**通讯作者**，CVPR 2024） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 一作〔共同一作 ∗〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** |
+| 代表论文 | MVBench: A Comprehensive Multi-modal Video Understanding Benchmark（arXiv `2311.17005`，B 轨 **#589**，**通讯作者**，CVPR 2024） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 一作〔共同一作 ∗〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 16 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | **A 级** `lmwang.nju@gmail.com`（本人主页 <https://wanglimin.github.io/> `200` / 55,527 B，页面明文 `Email: lmwang.nju [at] gmail.com`；2026-12-03 复核） |
 | 主页 | <https://wanglimin.github.io/>（`200` / 55,527 B，`<title>`=`Limin Wang`） |
 | X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
@@ -26026,7 +26027,7 @@
 |:--|:--|
 | 姓名 | Hao Su（`语言=中文(判据=拼音姓名族属 + 美国 Stanford / Johns Hopkins 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Stanford University / Johns Hopkins University〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 三作；NeurIPS 2017，arXiv:1706.02413v1） |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 三作；NeurIPS 2017，arXiv:1706.02413v1）· **TD-MPC2: Scalable, Robust World Models for Continuous Control**（**#1464** 第 2 作者〔equal advising †〕；ICLR 2024，arXiv:2310.16828v2） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27287,7 +27288,7 @@
 |:--|:--|
 | 姓名 | Xiaolong Wang（`语言=中文(判据=拼音姓名族属 + 美国 UC San Diego / CMU 机构；未发信)`） |
 | 机构 | **UC San Diego**（ECE 副教授；并自述 Research Director, Meta Superintelligence Labs；本人主页 <https://xiaolonw.github.io/> `200` / 19,991 B，2026-12-24 核验）；论文时 Carnegie Mellon University（**#1171** 一作，*work done during internship at Facebook AI Research）/ University of California, Berkeley（**#1172**，兼 UC San Diego）〔PDF 首页〕 |
-| 代表论文 | Non-local Neural Networks（**#1171** 一作；CVPR 2018，arXiv:1711.07971v3）· Test-Time Training with Self-Supervision for Generalization under Distribution Shifts（**#1172** 二作；ICML 2020，arXiv:1909.13231v3） |
+| 代表论文 | Non-local Neural Networks（**#1171** 一作；CVPR 2018，arXiv:1711.07971v3）· Test-Time Training with Self-Supervision for Generalization under Distribution Shifts（**#1172** 二作；ICML 2020，arXiv:1909.13231v3）· **TD-MPC2: Scalable, Robust World Models for Continuous Control**（**#1464** 第 3 作者〔equal advising †〕；ICLR 2024，arXiv:2310.16828v2） |
 | 邮箱 | 未找到 A 级现行明文邮箱（主页无 `mailto:`；不猜） |
 | 主页 | <https://xiaolonw.github.io/>（`200` / 19,991 B；主页自述 PhD CMU 师从 Abhinav Gupta、UC Berkeley 博后师从 Alexei Efros / Trevor Darrell ⇒ 确认 #1171/#1172 同一人） |
 | X 账号 | 未找到 X（主页无 twitter / x.com 外链；不猜） |
@@ -30659,7 +30660,7 @@
 |:--|:--|
 | 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39111,7 +39112,7 @@
 |:--|:--|
 | 姓名 | Bingkun Huang（`语言=中文(判据=拼音姓名族属 + 中国南京大学/上海 AI Lab 机构)；未发信`） |
 | 机构 | 论文时 Nanjing University / Shanghai AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2023，arXiv:2303.16727v2）· **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 5 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39124,7 +39125,7 @@
 |:--|:--|
 | 姓名 | Zhiyu Zhao（`语言=中文(判据=拼音姓名族属 + 中国南京大学/上海 AI Lab 机构)；未发信`） |
 | 机构 | 论文时 Nanjing University / Shanghai AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 3 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 3 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2）· **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 6 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39150,7 +39151,7 @@
 |:--|:--|
 | 姓名 | Yinan He（`语言=中文(判据=拼音姓名族属 + 中国上海 AI Lab 机构)；未发信`） |
 | 机构 | 论文时 Shanghai AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 5 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 5 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2）· **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 4 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39163,7 +39164,7 @@
 |:--|:--|
 | 姓名 | Yi Wang（`语言=中文(判据=拼音姓名族属 + 中国上海 AI Lab 机构)；未发信`） |
 | 机构 | 论文时 Shanghai AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 6 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 6 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2）· **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 1 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39176,7 +39177,7 @@
 |:--|:--|
 | 姓名 | Yali Wang（`语言=中文(判据=拼音姓名族属 + 中国上海 AI Lab/SIAT 机构)；未发信`） |
 | 机构 | 论文时 Shanghai AI Lab / Shenzhen Institute of Advanced Technology, CAS〔PDF 首页〕；现况未核 |
-| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 7 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2） |
+| 代表论文 | VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（**#1337** 第 7 位共作（共 8 位）；CVPR 2023，arXiv:2303.16727v2）· **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 15 作者〔共同一作 *〕；arXiv:2212.03191v2，2022） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48777,3 +48778,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：神经元激活幂律分布 · 热/冷神经元 GPU-CPU 混合推理 · 自适应预测器 + 神经元感知稀疏算子 · 单 RTX 4090 跑 OPT-30B 达 A100 82% · 较 llama.cpp 最高 11.69× → serves SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2312.12456v1`–`v2` 404 已核）； |
+
+### 3670. Nicklas Hansen（待跟踪（只建档）· TD-MPC2: Scalable, Robust World Models for Continuous Control #1464 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicklas Hansen（`语言=英文(判据=姓名族属非中/日/韩 + 美国 University of California San Diego 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 University of California San Diego〔PDF v2 首页〕；现况未核 |
+| 代表论文 | TD-MPC2: Scalable, Robust World Models for Continuous Control（**#1464** 第 1 作者；ICLR 2024，arXiv:2310.16828v2） |
+| 邮箱 | PDF v2 首页明文 `nihansen@ucsd.edu`（组邮箱；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：隐式无解码器世界模型（SimNorm + 5Q 集成 + MPPI 潜空间规划 · 104 任务同超参 · 317M 单智能体 80 任务 70.6）→ serves pretrain / harness / zhulong / vision / posttrain / data / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2310.16828v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3671. Hang Zhang（待跟踪（只建档）· Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding #1465 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hang Zhang（`语言=中文(判据=拼音姓名族属 + DAMO Academy, Alibaba Group / Hupan Lab, Hangzhou 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group / Hupan Lab, Hangzhou〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding（**#1465** 第 1 作者；EMNLP 2023 System Demonstrations，arXiv:2306.02858v4） |
+| 邮箱 | PDF v4 首页明文 `zh401075@alibaba-inc.com`（组邮箱；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结视觉/音频编码器 + Video/Audio Q-Former + 双分支跨模态预训练 + 指令微调（静图/无声视频/音频）→ serves vision / posttrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2306.02858v1`、`v4` 404 已核）+ 本期只建档； |
+
+### 3672. Xin Li（待跟踪（只建档）· Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding #1465 第 2 作者 / 通讯作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Li（`语言=中文(判据=拼音姓名族属 + DAMO Academy, Alibaba Group / Hupan Lab, Hangzhou 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group / Hupan Lab, Hangzhou〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding（**#1465** 第 2 作者 / 通讯作者；EMNLP 2023 System Demonstrations，arXiv:2306.02858v4） |
+| 邮箱 | PDF v4 首页明文 `xinting.lx@alibaba-inc.com`（组邮箱；通讯作者；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结视觉/音频编码器 + Video/Audio Q-Former + 双分支跨模态预训练 + 指令微调（静图/无声视频/音频）→ serves vision / posttrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2306.02858v1`、`v4` 404 已核）+ 本期只建档； |
+
+### 3673. Lidong Bing（待跟踪（只建档）· Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding #1465 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lidong Bing（`语言=中文(判据=拼音姓名族属 + DAMO Academy, Alibaba Group / Hupan Lab, Hangzhou 机构；未发信)`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group / Hupan Lab, Hangzhou〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Video-LLaMA: An Instruction-tuned Audio-Visual Language Model for Video Understanding（**#1465** 第 3 作者；EMNLP 2023 System Demonstrations，arXiv:2306.02858v4） |
+| 邮箱 | PDF v4 首页明文 `l.bing@alibaba-inc.com`（组邮箱；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：冻结视觉/音频编码器 + Video/Audio Q-Former + 双分支跨模态预训练 + 指令微调（静图/无声视频/音频）→ serves vision / posttrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2306.02858v1`、`v4` 404 已核）+ 本期只建档； |
+
+### 3674. Kunchang Li（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 2 作者〔共同一作 *〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kunchang Li（`语言=中文(判据=拼音姓名族属 + Shenzhen Institute of Advanced Technology, CAS / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Shenzhen Institute of Advanced Technology, CAS / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 2 作者〔共同一作 *〕；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3675. Yizhuo Li（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 3 作者〔共同一作 *〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yizhuo Li（`语言=中文(判据=拼音姓名族属 + The University of Hong Kong / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 The University of Hong Kong / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 3 作者〔共同一作 *〕；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3676. Hongjie Zhang（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 7 作者〔共同一作 *〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongjie Zhang（`语言=中文(判据=拼音姓名族属 + Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 7 作者〔共同一作 *〕；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3677. Jilan Xu（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jilan Xu（`语言=中文(判据=拼音姓名族属 + Fudan University / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Fudan University / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 8 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3678. Yi Liu（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Liu（`语言=中文(判据=拼音姓名族属 + Shenzhen Institute of Advanced Technology, CAS / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Shenzhen Institute of Advanced Technology, CAS / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 9 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3679. Zun Wang（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zun Wang（`语言=中文(判据=拼音姓名族属 + The Australian National University / Shanghai AI Laboratory 机构；Zun Wang 在 ANU 但按姓名族属仍判中文；未发信)`） |
+| 机构 | 论文时 The Australian National University / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 10 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3680. Sen Xing（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sen Xing（`语言=中文(判据=拼音姓名族属 + Tsinghua University / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 11 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3681. Guo Chen（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guo Chen（`语言=中文(判据=拼音姓名族属 + Nanjing University / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Nanjing University / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 12 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3682. Junting Pan（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junting Pan（`语言=中文(判据=拼音姓名族属 + The Chinese University of Hong Kong / Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 13 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3683. Jiashuo Yu（待跟踪（只建档）· InternVideo: General Video Foundation Models via Generative and Discriminative Learning #1466 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiashuo Yu（`语言=中文(判据=拼音姓名族属 + Shanghai AI Laboratory 机构；未发信)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InternVideo: General Video Foundation Models via Generative and Discriminative Learning（**#1466** 第 14 作者；arXiv 技术报告 2022，arXiv:2212.03191v2） |
+| 邮箱 | 未找到（PDF v2 仅列通讯作者邮箱 `qiaoyu@pjlab.org.cn`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
