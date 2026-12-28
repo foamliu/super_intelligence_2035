@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 14:0x · r619 · 14:00 时窗）**：作者 **3595** 人（编号最大 **3595**，本轮 **+9**）：`#1449 Cognitive Architectures for Language Agents` → 新 **Theodore R. Sumers #3587 / Thomas L. Griffiths #3588**（2；论文时 Princeton University〔PDF v3 首页〕；只建档；既有 **Shunyu Yao #9 / Karthik Narasimhan #29** 增补 #1449 代表作）；`#1450 AutoCodeRover` → 新 **Yuntong Zhang #3589 / Haifeng Ruan #3590 / Zhiyu Fan #3591 / Abhik Roychoudhury #3592**（4；论文时 National University of Singapore〔PDF v3 首页〕；只建档）；`#1451 Mixture-of-Agents` → 新 **Junlin Wang #3593 / Jue Wang #3594 / Ben Athiwaratkun #3595**（3；论文时 Duke University / Together AI / University of Chicago / Stanford University〔PDF v1 首页〕；只建档；既有 **Ce Zhang #3553** 增补 #1451 代表作〔同名同一人疑似：ETH Zurich → University of Chicago / Together AI，未核〕、**James Zou #450** 增补 #1451 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 13:0x · r618 · 13:00 时窗）**：作者 **3586** 人（编号最大 **3586**，本轮 **+13**）：`#1446 Bottom-Up and Top-Down Attention` → 新 **Peter Anderson #3574 / Xiaodong He #3575 / Chris Buehler #3576 / Damien Teney #3577 / Mark Johnson #3578 / Stephen Gould #3579**（6；论文时 Australian National University / JD AI Research / Microsoft Research / University of Adelaide / Macquarie University〔PDF 首页〕；只建档；既有 **Lei Zhang #3539** 增补 #1446 代表作〔同名同机构 Microsoft，疑似同一人未核〕）；`#1447 Regularized Evolution` → 新 **Esteban Real #3580 / Alok Aggarwal #3581**（2；论文时 Google Brain, Mountain View〔PDF 首页〕；只建档；既有 **Yanping Huang #2015 / Quoc V. Le #247・#446** 增补 #1447 代表作）；`#1448 nnU-Net` → 新 **Fabian Isensee #3582 / Paul F. Jäger #3583 / Simon A. A. Kohl #3584 / Jens Petersen #3585 / Klaus H. Maier-Hein #3586**（5；论文时 DKFZ / University of Heidelberg / Heidelberg University Hospital〔PDF v1 首页〕；只建档）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 12:0x · r617 · 12:00 时窗）**：作者 **3573** 人（编号最大 **3573**，本轮 **+5**）：`#1443 MASS` → 新 0（既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Jianfeng Lu #3053 / Tie-Yan Liu #1310** 增补 #1443 代表作）；`#1444 ENAS` → 新 **Hieu Pham #3569 / Melody Y. Guan #3570**（2；论文时 Google Brain / Language Technology Institute, Carnegie Mellon University / Department of Computer Science, Stanford University〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446 / Jeff Dean #92** 增补 #1444 代表作）；`#1445 HRNet` → 新 **Ke Sun #3571 / Dong Liu #3572 / Jingdong Wang #3573**（3；论文时 University of Science and Technology of China / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Bin Xiao #336** 增补 #1445 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 11:0x · r616 · 11:00 时窗）**：作者 **3568** 人（编号最大 **3568**，本轮 **+11**）：`#1440 Auto-CoT` → 新 **Zhuosheng Zhang #3558 / Aston Zhang #3559**（2；论文时 Shanghai Jiao Tong University / Amazon Web Services〔PDF 首页〕；只建档；既有 **Mu Li #599 / Alexander Smola #598** 增补 #1440 代表作）；`#1441 Plan-and-Solve` → 新 **Lei Wang #3560 / Wanyu Xu #3561 / Yihuai Lan #3562 / Zhiqiang Hu #3563 / Yunshi Lan #3564 / Roy Ka-Wei Lee #3565 / Ee-Peng Lim #3566**（7；论文时 Singapore Management University / Southwest Jiaotong University / Singapore University of Technology and Design / East China Normal University〔PDF 首页 / OpenAlex〕；只建档）；`#1442 COCO Captions` → 新 **Hao Fang #3567 / Saurabh Gupta #3568**（2；论文时 University of Washington / University of California, Berkeley〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Tsung-Yi Lin #407 / Ramakrishna Vedantam #2560 / Piotr Dollár #2231 / C. Lawrence Zitnick #1649** 增补 #1442 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -653,7 +654,7 @@
 |:--|:--|
 | 姓名 | Shunyu Yao（拼音名；中文汉字写法**未核实 ⇒ 不写**；信按中文写，判据 = 中文姓名 + 中文主页/中文媒体链接） |
 | 机构 | **OpenAI**（个人主页 2026-11-11 实测自述「I am a researcher at OpenAI. I study agents.」；ReAct 发表时为 Princeton） |
-| 代表论文 | ReAct（arXiv `2210.03629`，一作）· Tree of Thoughts（`2305.10601`，一作）· Computer-Using Agent（OpenAI 产品线） |
+| 代表论文 | ReAct（arXiv `2210.03629`，一作）· Tree of Thoughts（`2305.10601`，一作）· Computer-Using Agent（OpenAI 产品线）· Cognitive Architectures for Language Agents（**#1449** 二作〔共同一作；abs comment 明示前两位贡献相同、顺序由掷硬币决定〕；TMLR 02/2024，arXiv:2309.02427v3） |
 | 邮箱 | **shunyuy@princeton.edu**（来源：`https://ysymyth.github.io/` 页内 `mailto:` 实测 `HTTP 200` / 17,240 B；⚠️ 仍是 Princeton 域名，但为**本人当前主页仍在挂的地址**，非论文 PDF 旧邮箱） |
 | 主页 | <https://ysymyth.github.io>（实测 `HTTP 200` / 17,240 B） |
 | X 账号 | **@ShunyuYao12**（核验方式：主页 header 社交图标 `href="https://www.twitter.com/ShunyuYao12"`；同页多篇论文的 "tweet" 链接均指向该 handle） |
@@ -915,7 +916,7 @@
 |:--|:--|
 | 姓名 | Karthik Narasimhan（印度裔 ⇒ 信按英文写） |
 | 机构 | Princeton University（Computer Science，助理教授）；此前 OpenAI · MIT CSAIL · Sierra |
-| 代表论文 | GPT-1（arXiv 无；官方 PDF `language_understanding_paper.pdf`，**二作**）· ReAct（arXiv `2210.03629`，共同作者） |
+| 代表论文 | GPT-1（arXiv 无；官方 PDF `language_understanding_paper.pdf`，**二作**）· ReAct（arXiv `2210.03629`，共同作者）· Cognitive Architectures for Language Agents（**#1449** 三作；TMLR 02/2024，arXiv:2309.02427v3） |
 | 邮箱 | **karthikn@princeton.edu**（来源：本人主页 `https://karthiknarasimhan.com/` 页内 `mailto:`，**percent-encoded**；`HTTP 200` / 14,706 B 实测 2026-11-11） |
 | 主页 | <https://karthiknarasimhan.com/>（`200`；`www.` 同源同内容） |
 | X 账号 | **@karthik_r_n**（核验：主页 `href="https://twitter.com/karthik_r_n"` + X 页 `og:description` = `Professor@Princeton, ex @OpenAI, @SierraPlatform, @MIT_CSAIL, @iitmadras.` **两处一致**；`HTTP 200`） |
@@ -6668,7 +6669,7 @@
 |:--|:--|
 | 姓名 | James Zou（中文姓氏「Zou / 邹」；机构美国 Stanford ⇒ **姓名族属优先 ⇒ 中文通信**） |
 | 机构 | **Stanford University**（Biomedical Data Science / Computer Science；Zou Group 负责人） |
-| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`） |
+| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`）· Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 末作；ICLR 2025，arXiv:2406.04692v1） |
 | 邮箱 | **A 级** `jamesyzou@gmail.com`（Zou Group 官方联系页 <https://zou-group.github.io/contact/> `HTTP 200` / 7,083 B，页内明文 `Email: jamesyzou at gmail dot com`，2026-11-29 09:0x 当场复核） |
 | 主页 | <https://zou-group.github.io/>（`200` / 8,460 B）· 个人档案 <https://profiles.stanford.edu/james-zou>（`200` / 153,025 B） |
 | X 账号 | **`@james_y_zou`**（个人档案页外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X` ⇒ **双源已核验**） |
@@ -47258,7 +47259,7 @@
 |:--|:--|
 | 姓名 | Ce Zhang（`语言=中文(判据=拼音姓名族属 + 瑞士 ETH Zurich 机构；未发信)`） |
 | 机构 | 论文时 ETH Zurich〔PDF 首页〕；现况未核 |
-| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 十四作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 十四作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2）· Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 四作；ICLR 2025，arXiv:2406.04692v1；论文时 University of Chicago / Together AI；⚠️ 同名同一人疑似〔ETH Zurich → University of Chicago / Together AI，未核〕，仅增补代表作、不新增条目） |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47693,3 +47694,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：nnU-Net 自配置分割框架（医学影像分割 · 规则化方法设计）→ serves vision / designflow / data / harness / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1904.08128v1`、`v2` 404 已核）。 |
+
+### 3587. Theodore R. Sumers（待跟踪（只建档）· Cognitive Architectures for Language Agents #1449 一作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Theodore R. Sumers（`语言=英文(判据=英文姓名族属 + 美国 Princeton University 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Cognitive Architectures for Language Agents（**#1449** 一作〔共同一作；abs comment 明示前两位贡献相同、顺序由掷硬币决定〕；TMLR 02/2024，arXiv:2309.02427v3） |
+| 邮箱 | PDF v3 首页明文 `sumers@princeton.edu`（2023/2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CoALA 认知架构（working/episodic/semantic/procedural 四类记忆 + 四类动作 + planning/execution 决策循环）→ serves harness / designflow / data / zhulong / SLM / pretrain / posttrain / vision；未发信：无 xianlun 中文版（`/abs/2309.02427v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3588. Thomas L. Griffiths（待跟踪（只建档）· Cognitive Architectures for Language Agents #1449 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas L. Griffiths（`语言=英文(判据=英文姓名族属 + 美国 Princeton University 机构；未发信)`） |
+| 机构 | 论文时 Princeton University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Cognitive Architectures for Language Agents（**#1449** 末作；TMLR 02/2024，arXiv:2309.02427v3） |
+| 邮箱 | PDF v3 首页明文 `tomg@princeton.edu`（2023/2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CoALA 认知架构（认知科学与语言 agent 框架 · 记忆/动作/决策）→ serves harness / designflow / data / zhulong / SLM / pretrain / posttrain / vision；未发信：无 xianlun 中文版（`/abs/2309.02427v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3589. Yuntong Zhang（待跟踪（只建档）· AutoCodeRover #1450 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuntong Zhang（`语言=中文(判据=拼音姓名族属 + 新加坡 National University of Singapore 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF v3 首页〕；现况未核 |
+| 代表论文 | AutoCodeRover: Autonomous Program Improvement（**#1450** 一作；ISSTA 2024 pp.1592–1604，DOI `10.1145/3650212.3680384`，arXiv:2404.05427v3） |
+| 邮箱 | PDF v3 首页明文 `yuntong@comp.nus.edu.sg`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AutoCodeRover（AST 级检索 + 补丁生成 + SBFL 可选 · SWE-bench Lite @1 19% / @3 26%）→ serves harness / posttrain / zhulong / designflow / data / SLM；未发信：无 xianlun 中文版（`/abs/2404.05427v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3590. Haifeng Ruan（待跟踪（只建档）· AutoCodeRover #1450 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haifeng Ruan（`语言=中文(判据=拼音姓名族属 + 新加坡 National University of Singapore 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF v3 首页〕；现况未核 |
+| 代表论文 | AutoCodeRover: Autonomous Program Improvement（**#1450** 二作；ISSTA 2024 pp.1592–1604，arXiv:2404.05427v3） |
+| 邮箱 | PDF v3 首页明文 `hruan@comp.nus.edu.sg`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AutoCodeRover（AST 级代码搜索 + 修复 agent）→ serves harness / posttrain / zhulong / designflow / data / SLM；未发信：无 xianlun 中文版（`/abs/2404.05427v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3591. Zhiyu Fan（待跟踪（只建档）· AutoCodeRover #1450 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyu Fan（`语言=中文(判据=拼音姓名族属 + 新加坡 National University of Singapore 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF v3 首页〕；现况未核 |
+| 代表论文 | AutoCodeRover: Autonomous Program Improvement（**#1450** 三作；ISSTA 2024 pp.1592–1604，arXiv:2404.05427v3） |
+| 邮箱 | PDF v3 首页明文 `zhiyufan@comp.nus.edu.sg`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AutoCodeRover（程序修复 + 缺陷定位）→ serves harness / posttrain / zhulong / designflow / data / SLM；未发信：无 xianlun 中文版（`/abs/2404.05427v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3592. Abhik Roychoudhury（待跟踪（只建档）· AutoCodeRover #1450 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhik Roychoudhury（`语言=英文(判据=印度姓名族属 + 新加坡 National University of Singapore 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF v3 首页〕；现况未核 |
+| 代表论文 | AutoCodeRover: Autonomous Program Improvement（**#1450** 末作；ISSTA 2024 pp.1592–1604，DOI `10.1145/3650212.3680384`，arXiv:2404.05427v3） |
+| 邮箱 | PDF v3 首页明文 `abhik@comp.nus.edu.sg`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AutoCodeRover（自动程序改进 / 软件工程 agent · SWE-bench）→ serves harness / posttrain / zhulong / designflow / data / SLM；未发信：无 xianlun 中文版（`/abs/2404.05427v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3593. Junlin Wang（待跟踪（只建档）· Mixture-of-Agents #1451 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junlin Wang（`语言=中文(判据=拼音姓名族属 + 美国 Duke University / Together AI 机构；未发信)`） |
+| 机构 | 论文时 Duke University / Together AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 一作；ICLR 2025，arXiv:2406.04692v1） |
+| 邮箱 | PDF v1 首页明文 `junlin.wang2@duke.edu`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoA（分层 proposer→aggregator 多 LLM 聚合 · AlpacaEval 2.0 LC 65.1% / MT-Bench 9.25 · 成本/tflops Pareto）→ serves posttrain / harness / SLM / zhulong / data / pretrain / vision / designflow；未发信：无 xianlun 中文版（`/abs/2406.04692v1` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3594. Jue Wang（待跟踪（只建档）· Mixture-of-Agents #1451 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jue Wang（`语言=中文(判据=拼音姓名族属 + 美国 Together AI 机构；未发信)`） |
+| 机构 | 论文时 Together AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 二作；ICLR 2025，arXiv:2406.04692v1） |
+| 邮箱 | PDF v1 首页明文 `jue@together.ai`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoA（多模型聚合推理架构）→ serves posttrain / harness / SLM / zhulong / data / pretrain / vision / designflow；⚠️ 常见同名，本档仅对应 #1451 二作（Together AI）；未发信：无 xianlun 中文版（`/abs/2406.04692v1` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3595. Ben Athiwaratkun（待跟踪（只建档）· Mixture-of-Agents #1451 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Athiwaratkun（`语言=英文(判据=泰语姓名族属 + 美国 Together AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Together AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 三作；ICLR 2025，arXiv:2406.04692v1） |
+| 邮箱 | PDF v1 首页明文 `ben@together.ai`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MoA（多 LLM 聚合 + 评测/成本分析）→ serves posttrain / harness / SLM / zhulong / data / pretrain / vision / designflow；未发信：无 xianlun 中文版（`/abs/2406.04692v1` 404 已核）+ 无现行邮箱核实（不猜）。 |

@@ -16,13 +16,13 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r618（2026-12-28 13:0x 时窗 · 今日第十四轮）: A 今日 5/5 已满（r605）⇒ 0 新收（papers 567 不变）；B 轨 +3 → 1448（#1446 Bottom-Up and Top-Down Attention〔CVPR 2018 pp.6077–6086；OA 6403 / CR 3738 / S2 429；PDF v3 15 页 7,509 词 10,953,762 B >5MB〕/ #1447 Regularized Evolution〔AAAI 2019 33(01):4780–4789；OA 3383+825 / CR 1860 / S2 429；PDF v7 16 页 10,570 词 719,617 B〕/ #1448 nnU-Net〔Nature Methods 18(2):203–211；OA 15228+112 / CR 11504 / S2 429；PDF v1 8 页 3,381 词 1,051,440 B〕）；作者网 +13 → 3586（X 252）；发信 +0 → 413（今日 0/36）；回信 0 新（IMAP INBOX 118）；每日译介 0/2 待办；每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。
+已完成:      r619（2026-12-28 14:0x 时窗 · 今日第十五轮）: A 今日 5/5 已满（r605）⇒ 0 新收（papers 567 不变）；B 轨 +3 → 1451（#1449 Cognitive Architectures for Language Agents〔TMLR 02/2024；OA 1351 / CR 404 / S2 429；PDF v3 32 页 18,461 词 2,785,564 B〕/ #1450 AutoCodeRover〔ISSTA 2024 pp.1592–1604；OA 1062 / CR 316 / S2 429；PDF v3 13 页 11,641 词 1,580,568 B〕/ #1451 Mixture-of-Agents〔ICLR 2025；OA 872 / CR 404 / S2 429；PDF v1 15 页 7,268 词 1,157,463 B〕）；作者网 +9 → 3595（X 252）；发信 +0 → 413（今日 0/36）；回信 0 新（IMAP INBOX 118）；每日译介 0/2 待办；每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。
+  上轮（r618 · 2026-12-28 13:00 时窗）: A 567 · B 1448（#1446–#1448）· 作者网 3586（X 252）· 发信 413 · IMAP 118 · 回信 0 新。
   上轮（r617 · 2026-12-28 12:00 时窗）: A 567 · B 1445（#1443–#1445）· 作者网 3573（X 252）· 发信 413 · IMAP 118 · 回信 0 新。
-  上轮（r616 · 2026-12-28 11:00 时窗）: A 567 · B 1442（#1440–#1442）· 作者网 3568（X 252）· 发信 413 · IMAP 118 · 回信 0 新。
-  下一步:        （下一时窗 14:00）：① A 今日 5/5 已满（r605）⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/arXiv API；PDF 200；PAPERS.md 5,124,126 B，距 5 MiB 红线约 118,754 B）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 118；关注 Renjie Zhao / Ruirong Huang 后续）；⑥ 每日译介 0/2 待办；⑦ 每日视频 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r618（A 0 新收 · B 1448（#1446–#1448）· 必读清单 37/37 全覆盖 · 作者网 3586（X 252）· 发信 413（今日 0/36）· 回信 0 新（IMAP 118；实质 26/413 ≈6.30% + 婉拒 4 + 自动 1 = 30/413 ≈7.26%）· 每日译介 0/2 待办 · 每日视频 0/1 待办）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 26/413 ≈6.30%（实质；含婉拒总额 30/413 ≈7.26%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 本轮新收 B 三篇均无 xianlun 中文版（Bottom-Up `/abs/1707.07998v1`–`v3` 404、Regularized Evolution `/abs/1802.01548v1`–`v7` 404、nnU-Net `/abs/1904.08128v1`、`v2` 404）⇒ 未发信；⑧ r618 三源核验：OpenAlex 3/3 200（6403 / 3383+825 / 15228+112）、Crossref 3/3 200（3738 / 1860 / 11504）、S2 3/3 429、arXiv API 3/3 200（经代理）+ atom、PDF 3/3 取到（Bottom-Up v3 15 页 7,509 词 10,953,762 B >5MB 仅 /tmp；Regularized Evolution v7 16 页 10,570 词 719,617 B；nnU-Net v1 8 页 3,381 词 1,051,440 B）；⑨ 每日视频 12-26 已完成待发布。
-  ERROR_COUNT:  185（r618：无新事故；IMAP 118 无增）
+  下一步:        （下一时窗 15:00）：① A 今日 5/5 已满（r605）⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/arXiv API；PDF 200；PAPERS.md 5,147,351 B，距 5 MiB 红线约 95,529 B，下轮注意接近需快照）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；同作者/同论文 ≤1；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 118；关注 Renjie Zhao / Ruirong Huang 后续）；⑥ 每日译介 0/2 待办；⑦ 每日视频 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r619（A 0 新收 · B 1451（#1449–#1451）· 必读清单 37/37 全覆盖 · 作者网 3595（X 252）· 发信 413（今日 0/36）· 回信 0 新（IMAP 118；实质 26/413 ≈6.30% + 婉拒 4 + 自动 1 = 30/413 ≈7.26%）· 每日译介 0/2 待办 · 每日视频 0/1 待办）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 26/413 ≈6.30%（实质；含婉拒总额 30/413 ≈7.26%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 本轮新收 B 三篇均无 xianlun 中文版（CoALA `/abs/2309.02427v1`–`v3` 404、AutoCodeRover `/abs/2404.05427v1`–`v3` 404、Mixture-of-Agents `/abs/2406.04692v1` 404）⇒ 未发信；⑧ r619 三源核验：OpenAlex 3/3 200（1351 / 1062 / 872）、Crossref 1/3 200（#1450 316；#1449/#1451 arXiv DOI 404）、S2 3/3 429、arXiv API 3/3 200（经代理）+ atom、PDF 3/3 取到（CoALA v3 32 页 18,461 词 2,785,564 B；AutoCodeRover v3 13 页 11,641 词 1,580,568 B；MoA v1 15 页 7,268 词 1,157,463 B；均 <5MB）；⑨ 每日视频 12-26 已完成待发布。
+  ERROR_COUNT:  185（r619：无新事故；IMAP 118 无增）
 ```
 ```
 ---
@@ -59,12 +59,14 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **567 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-28）A 轨 5/5 已于 r605 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1448 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**3586 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 31 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 118；r594 已收 Renjie Zhao #377 / PCBUnit `2612.27211`，已落盘 `replies/2612.27211.md`；r605–r617 无新；r618 复核仍 118 无增）** ⇒ 实质 **26 封/25 人 ≈6.30%** + 婉拒 4 + 自动 1 = **30 封/29 人 ≈7.26%**（30/413），退信 27、无应答 32、未到期 323。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1451 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**3595 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 31 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 118；r594 已收 Renjie Zhao #377 / PCBUnit `2612.27211`，已落盘 `replies/2612.27211.md`；r605–r618 无新；r619 复核仍 118 无增）** ⇒ 实质 **26 封/25 人 ≈6.30%** + 婉拒 4 + 自动 1 = **30 封/29 人 ≈7.26%**（30/413），退信 27、无应答 32、未到期 323。
 
 ---
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-28（本地 14:2x · 14:00 时窗 · r619 · 今日第十五轮）**：隔离 worktree `/tmp/wt_research_r619`（基于 origin/main `6daa63174133`；共享工作区未动他线）。① A 今日 5/5 已满（r605）⇒ 0 新收；SEEN / papers（567）不变。② B **+3 → 1451**（#1449 Cognitive Architectures for Language Agents（CoALA）/ #1450 AutoCodeRover / #1451 Mixture-of-Agents（MoA）；条目级查重 0；OpenAlex 3/3 200〔1351 / 1062 / 872；直连 `--noproxy '*'`〕、Crossref 1/3 200〔#1450 316；#1449/#1451 arXiv DOI 404〕、S2 3/3 429、arXiv API 3/3 200 + atom〔经代理 127.0.0.1:7897〕；PDF 3/3 取到〔CoALA v3 32 页 / 18,461 词 / 2,785,564 B；AutoCodeRover v3 13 页 / 11,641 词 / 1,580,568 B；MoA v1 15 页 / 7,268 词 / 1,157,463 B；均 <5MB〕；`PAPERS.md` 5,124,126 → **5,147,351 B**〔距 5 MiB 红线约 95,529 B〕）。③ 作者网 **+9 → 3595**（X 252）：`#1449` → 新 Theodore R. Sumers #3587 / Thomas L. Griffiths #3588（2；Princeton；既有 Shunyu Yao #9 / Karthik Narasimhan #29 增补 #1449 代表作）；`#1450` → 新 Yuntong Zhang #3589 / Haifeng Ruan #3590 / Zhiyu Fan #3591 / Abhik Roychoudhury #3592（4；NUS；只建档）；`#1451` → 新 Junlin Wang #3593 / Jue Wang #3594 / Ben Athiwaratkun #3595（3；Duke / Together AI / UChicago / Stanford；既有 Ce Zhang #3553 增补 #1451 代表作〔同名同人疑似未核〕/ James Zou #450 增补 #1451 代表作）；均只建档，X 未找到新（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新 B 三篇 xianlun 中文版均 404）。⑤ IMAP 只读 INBOX **118**（与 r618 一致、无增；末 5 封 msg114–118 为 HuggingFace / Facebook / Renjie Zhao / Facebook / Facebook 营销/通知）⇒ 0 新实质回信；实质 26/413 ≈6.30% + 婉拒 4 + 自动 1 = 30/413 ≈7.26%。⑥ 每日译介 0 新（今日 0/2 待办）。⑦ 每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/research 2026-12-28.md/MEMORY/本文件。
 
 - **2026-12-28（本地 13:0x · 13:00 时窗 · r618 · 今日第十四轮）**：隔离 worktree `/tmp/wt_research_r618`（基于 origin/main `aa3b8cbf816b`；共享工作区未动他线）。① A 今日 5/5 已满（r605）⇒ 0 新收；SEEN / papers（567）不变。② B **+3 → 1448**（#1446 Bottom-Up and Top-Down Attention / #1447 Regularized Evolution / #1448 nnU-Net；条目级查重 0；OpenAlex 3/3 200〔6403 / 3383+825 / 15228+112；直连 `--noproxy '*'`〕、Crossref 3/3 200〔3738 / 1860 / 11504〕、S2 3/3 429、arXiv API 3/3 200 + atom〔经代理 127.0.0.1:7897；直连 timeout〕；PDF 3/3 取到〔Bottom-Up v3 15 页 / 7,509 词 / 10,953,762 B >5MB 仅 /tmp；Regularized Evolution v7 16 页 / 10,570 词 / 719,617 B；nnU-Net v1 8 页 / 3,381 词 / 1,051,440 B；后两篇 <5MB〕；`PAPERS.md` 5,098,696 → **5,124,126 B**〔距 5 MiB 红线约 118,754 B〕）。③ 作者网 **+13 → 3586**（X 252）：`#1446` → 新 Peter Anderson #3574 / Xiaodong He #3575 / Chris Buehler #3576 / Damien Teney #3577 / Mark Johnson #3578 / Stephen Gould #3579（6；ANU / JD AI Research / Microsoft Research / Adelaide / Macquarie；既有 Lei Zhang #3539 增补 #1446 代表作）；`#1447` → 新 Esteban Real #3580 / Alok Aggarwal #3581（2；Google Brain；既有 Yanping Huang #2015 / Quoc V. Le #247・#446 增补 #1447 代表作）；`#1448` → 新 Fabian Isensee #3582 / Paul F. Jäger #3583 / Simon A. A. Kohl #3584 / Jens Petersen #3585 / Klaus H. Maier-Hein #3586（5；DKFZ / Heidelberg；只建档）；均只建档，X 未找到新（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新 B 三篇 xianlun 中文版均 404）。⑤ IMAP 只读 INBOX **118**（与 r617 一致、无增；末 5 封 msg114–118 为 HuggingFace / Facebook / Renjie Zhao / Facebook / Facebook 营销/通知）⇒ 0 新实质回信；实质 26/413 ≈6.30% + 婉拒 4 + 自动 1 = 30/413 ≈7.26%。⑥ 每日译介 0 新（今日 0/2 待办）。⑦ 每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/research 2026-12-28.md/MEMORY/本文件。
 
@@ -99,43 +101,6 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **r604**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（B +3 → 1406（#1404 Promptbreeder / #1405 WizardMath / #1406 MatterGen）/ 作者网 +32 → 3219 / 发信 413 / IMAP 119；结论不变，勿以指针替代原文）
 
 - **r603**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（用户令 V7 §07/§09 报告已交付；B +3 → 1403（#1401 ExpeL / #1402 Agent Workflow Memory / #1403 MemoryBank）；作者网 +12 → 3187；发信 413；IMAP 119；结论不变，勿以指针替代原文）
-
-- **r602**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-
-- **r601**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-
-- **r600**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-- **r599**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-- **r598**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-- **r597**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-- **r596**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-- **r595**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-- **r594**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-- **r592**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-- **r591**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-
-- **r590**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（结论不变，勿以指针替代原文）
-
-
-- **r583–r589**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md`（B 1346 → 1364（#1344–#1364）/ 作者网 2965 → 3023 / 发信 413 / IMAP 117 / r588 含 V4 报告；结论不变，勿以指针替代原文）
-
-
-
-
-
-
-
-- **r546–r582**：原文均已按 §5 体积滚动归档 → `daily-memories-research/2026-12-26.md` / `2026-12-27.md`（结论不变，勿以指针替代原文）
-
 
 - **更早（≤r545 · 2026-12-21 ~ 2026-12-25）**：原文均已按 §5 体积滚动归档 → `daily-memories-research/<对应日期>.md`；不再逐条展开。
 
