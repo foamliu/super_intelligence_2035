@@ -9,10 +9,10 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（332 条 + 早期轮次说明/候选池记录归档；条目 #1–#1487 全保留）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（333 条 + 早期轮次说明/候选池记录归档；条目 #1–#1490 全保留）。
 
 
-**本轮快照（r631 · 2026-12-29 02:00 时窗）**：累计 **1487** 条（r631 +3：#1485 iCaRL / #1486 Synaptic Intelligence / #1487 VinVL；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照归档 `PAPERS_SNAPSHOTS_ARCHIVE.md` 331 → 332；查询日 2026-12-29）。
+**本轮快照（r632 · 2026-12-29 03:00 时窗）**：累计 **1490** 条（r632 +3：#1488 S5 / #1489 L2P / #1490 Deep Generative Replay；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照归档 `PAPERS_SNAPSHOTS_ARCHIVE.md` 332 → 333；查询日 2026-12-29）。
 ---
 
 ## 1. Attention Is All You Need
@@ -23866,4 +23866,61 @@
 | 核验状态 | 条目级查重 0（无同名 `##` 条目；`2101.00529` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（8 位作者；published 2021-01-02 / v2 2021-03-10；primary cs.CV；journal_ref `CVPR 2021`）；abs 页 **`200`**；OpenAlex **`200`**（1,601 / W3173220247；conference-paper；2021；查询日 2026-12-29）；Crossref **`200`**（798；DOI `10.1109/cvpr46437.2021.00553`；pp.5575–5584；查询日 2026-12-29）；arXiv DOI **`404`**（查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（12,422,907 B / 30 页 / 14,235 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2101.00529v1` 404；查询日 2026-12-29。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：VinVL（X152-C4 对象-属性特征 1848+524 类；OSCAR+ 8.85M 三元组；VQA dev 73.16→75.95、7 基准提升；V 占 95% / VL 占 5% 增益；Table 12/13/15）→ serves **vision / pretrain / data / harness / zhulong / designflow / posttrain / SLM**；语言：Pengchuan Zhang / Xiujun Li / Xiaowei Hu / Jianwei Yang / Lei Zhang / Lijuan Wang 中文（判据=拼音/华人姓名族属 + 美国 Microsoft / UW 机构），Yejin Choi 韩文（判据=韩文姓名族属 + 美国 UW/AI2 机构），Jianfeng Gao 中文（判据=拼音姓名族属 + 美国 Microsoft 机构）；未发信：无 xianlun 中文版（`/abs/2101.00529v1` 404 已核）；无新增作者（8 位均已在网：Pengchuan Zhang #3538 / Xiujun Li #3537 / Xiaowei Hu #3533 / Jianwei Yang #531 / Lei Zhang #3539 / Lijuan Wang #3269 / Yejin Choi #2939 / Jianfeng Gao #1907），8 人增补 #1487 代表作。 |
+
+---
+
+## 1488. Simplified State Space Layers for Sequence Modeling（S5：单 MIMO 线性 SSM + 对角动力学 + 并行扫描；LRA 平均 87.46 / Path-X 98.58 · Stanford University · ICLR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Simplified State Space Layers for Sequence Modeling |
+| 作者（前 3） | Jimmy T. H. Smith · Andrew Warrington · Scott W. Linderman（3 位；Smith / Warrington 标 equal contribution；Stanford University（ICME / Wu Tsai Neurosciences Institute / Department of Statistics）〔PDF v3 首页〕；PDF 明文 `{jsmith14,awarring,scott.linderman}@stanford.edu` 仅记录） |
+| 年份 | **2023**（arXiv:2208.04933v3，published 2022-08-09T17:57:43Z / v3 updated 2023-03-03T18:35:28Z，primary cs.LG；PDF v3 35 页；页眉 `Published as a conference paper at ICLR 2023`） |
+| 会议 / 期刊 | **ICLR 2023**（OpenAlex 记 conference-paper / 2023 / `International Conference on Learning Representations`；无会议 DOI；arXiv DOI `10.48550/arXiv.2208.04933`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **1,485**（W4290802752；conference-paper；2023；查询日 **2026-12-29**）/ Crossref 无精确记录（题名无精确匹配；arXiv DOI Crossref 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2208.04933v3 ｜ <https://arxiv.org/abs/2208.04933> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2208.04933> ｜ PDF arXiv v3 `200`（1,507,645 B / **35 页** / **18,375 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **S5 层**：把 S4 的 H 个独立 SISO SSM 换成**单个 MIMO 线性 SSM**（状态 `x∈R^P`，输入/输出 H 通道）；将动态矩阵对角化 `A=VΛV^{-1}`，参数化为对角 `Λ∈C^P`（可学习时间尺度向量 `Δ∈R^P`）、`B̃=V^{-1}B∈C^{P×H}`、`C̃=CV∈C^{H×P}`、对角 `D`；用**并行扫描**（对角 A 时 `O(P log L)`、`O(PL)` 空间）替代 S4 的卷积核构造；以 **HiPPO-N** 矩阵（可稳定对角化；`J` 块，默认 J=1）作为 HiPPO-LegS 的可对角化近似初始化；证明当 `P=O(H)` 时 S5 与 S4 复杂度同阶。② 结果：Table 1 LRA 测试准确率 **ListOps 62.15 / Text 89.31 / Retrieval 91.40 / Image 88.00 / Pathfinder 95.33 / Path-X 98.58 / 平均 87.46**（线性复杂度方法最高；Path-X 全场最高）；Table 2 Speech Commands 35 类 **96.52**（16 kHz）/ **94.53**（8 kHz 零样本，仅缩放 Δ；280K 参数 vs S4-LegS 307K 的 96.08/91.32）；③ 不规则采样：逐时间步传入不同 `Δt` 处理 pendulum 回归；Table 5 消融 block-diagonal 初始化与 HiPPO-N 块数；Table 4 报运行时/显存。局限：仅在 LRA / 语音 / 小型序列任务验证（未到 LLM 规模）；无 EDA 证据。 |
+| 与我们工作的关系 | **pretrain（主 · 长序列/SSM 架构对照）**：对角线化 + 并行扫描的 SSM 实现可直接对照 Mamba/S4 基线 → 动作：pretrain 线在长上下文/序列消融中把「S4 vs S5 vs Mamba」按同参数/同 token 预算并列，报 `P`（状态维）与显存/吞吐。<br>**zhulong（主 · 状态维/初始化消融）**：`P × J（HiPPO-N 块数）× Δ 参数化 × 双向/单向` → 动作：zhulong 线预注册「P∈{16,64,128} × J∈{1,4} × 双向/单向」消融，并记录 Table 4 同口径运行时。<br>**SLM（主 · 超小参数序列模型）**：280K 参数语音分类 96.52 → 动作：SLM 线在端侧序列/波形分类任务测 S5 参数量-准确率，不只看 Transformer。<br>**harness（主 · LRA 协议）**：6 任务 1,024–16,384 长度、3 seed 均值 → 动作：harness 线把 LRA 六任务表（含 Path-X）列入长序列评测卡，并固定双向/单向与初始化。<br>**data（辅 · 长序列基准）**：LRA / Speech Commands / irregular Δt → 动作：data 线登记序列长度、采样率变换（16k→8k 零样本）与不规则采样切分。<br>**designflow（辅）**：波形/时序类工程信号可参考其长序列与不规则采样做法；posttrain / vision（辅）：无直接建议。 |
+| 首次收录 | **2026-12-29**（r632 · 03:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2208.04933` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（3 位作者；published 2022-08-09 / v3 2023-03-03；primary cs.LG）；abs 页 **`200`**；OpenAlex **`200`**（1,485 / W4290802752；conference-paper；2023；查询日 2026-12-29）；Crossref 题名无精确匹配、arXiv DOI **`404`**（查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v3 **`200`**（1,507,645 B / 35 页 / 18,375 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2208.04933v1`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：S5（单 MIMO SSM + 对角化 `A=VΛV^{-1}` + 并行扫描 + HiPPO-N 初始化；LRA avg 87.46 / Path-X 98.58；Speech Commands 96.52；280K 参数）→ serves **pretrain / zhulong / SLM / harness / data / designflow**；语言：Jimmy T. H. Smith / Andrew Warrington / Scott W. Linderman 英文（判据=英文姓名族属 + 美国 Stanford University 机构）；未发信：无 xianlun 中文版（`/abs/2208.04933v1`/`v3` 404 已核）；新增 3 人（#3816–#3818）。 |
+
+---
+
+## 1489. Learning to Prompt for Continual Learning（L2P：冻结预训练 ViT + key-value prompt pool + 实例级查询，无 task identity / 无 rehearsal buffer；Split CIFAR-100 83.83 / 5-datasets 81.14 · Northeastern University / Google · CVPR 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning to Prompt for Continual Learning |
+| 作者（前 3） | Zifeng Wang · Zizhao Zhang · Chen-Yu Lee（10 位；+ Han Zhang · Ruoxi Sun · Xiaoqi Ren · Guolong Su · Vincent Perot · Jennifer Dy · Tomas Pfister；Northeastern University / Google Cloud AI / Google Research〔PDF v2 首页〕；PDF 未列个人明文邮箱） |
+| 年份 | **2022**（arXiv:2112.08654v2，published 2021-12-16T06:17:07Z / v2 updated 2022-03-21T19:26:32Z，primary cs.LG；PDF v2 13 页；comment `Published at CVPR 2022 as a conference paper`） |
+| 会议 / 期刊 | **CVPR 2022**（Crossref DOI `10.1109/cvpr52688.2022.00024`，2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)，pp.139–149；OpenAlex 记 conference-paper / 2022；arXiv DOI `10.48550/arXiv.2112.08654`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,020**（W4312238419；conference-paper；2022；查询日 **2026-12-29**）/ Crossref **909**（DOI `10.1109/cvpr52688.2022.00024`；pp.139–149；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2112.08654v2 ｜ <https://arxiv.org/abs/2112.08654> ｜ DOI <https://doi.org/10.1109/cvpr52688.2022.00024> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2112.08654> ｜ PDF arXiv v2 `200`（1,014,029 B / **13 页** / **8,560 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **L2P**（Learning to Prompt）：冻结大规模预训练 ViT-B/16，只学习一个 **key-value prompt pool**（M 个 prompt；每个 prompt 配可学习 key）；对每个输入用冻结特征做 query，按余弦相似度选 top-N key（`N=5`；CIFAR/CORe50 `M=10`，5-datasets `M=20`）→ 把选中 prompt 前缀到输入 embedding；引入**多样化选择**正则（λ=0.5，按历史选中频率惩罚）避免 prompt 塌缩；测试时**不需要 task identity、不需要 rehearsal buffer**；prompt 仅增 46,080 / 92,160 参数（+0.05% / +0.11%）；训练 Adam lr 0.03、batch 128、每任务 5 epoch（task-agnostic 每 batch 1 次）。② 结果：Table 1 无 buffer 时 **Split CIFAR-100 平均准确率 83.83±0.04（遗忘 7.63±0.30）** vs LwF 60.69（27.77）/ EWC 47.01（33.27）/ FT-seq 33.61；**5-datasets 81.14±0.93（4.64±0.52）** vs LwF 47.91（38.01）；50/class buffer 下 L2P-R **86.31±0.59** vs DER++ 83.94（上界 90.85）；Table 3 CORe50 无 buffer **78.33±0.06**（LwF 75.45；上界 82.15）；Table 4 task-agnostic CIFAR-100 **88.34±0.14**（EWC 63.04；上界 90.85）；Table 5 消融：w/o prompt pool 51.96（遗忘 26.60）、w/o key-value pair 58.33（20.45）、w/o diversified selection 62.26（17.84）vs 完整 81.14（4.64）。局限：仅图像分类（Split CIFAR-100 / CORe50 / 5-datasets / Gaussian CIFAR-100）；依赖预训练 ViT 与任务序列；prompt pool 随任务增长；无 LLM/EDA 证据。 |
+| 与我们工作的关系 | **harness（主 · 持续学习评测卡）**：无 task identity、无 buffer 的 class-incremental / domain-incremental / task-agnostic 三设置 + average accuracy 与 forgetting 两指标 → 动作：harness 线把「测试时是否给 task ID」「是否有 rehearsal buffer」「average accuracy + forgetting」写成必报三列，并加 ablation 负对照。<br>**zhulong（主 · prompt pool 消融）**：`M × N × 是否 key-value 查询 × 是否多样化选择` → 动作：zhulong 线预注册「M∈{10,20} × N∈{4,5} × query 有无 × diversified λ」消融，报 prompt 参数量与每任务训练预算。<br>**posttrain（主 · 冻结骨干持续适配）**：冻结 ViT + 只训 prompt（0.05%–0.11% 参数）→ 动作：posttrain 线在顺序领域适配中预注册「全量微调 vs LoRA vs prompt pool」对照，报旧任务遗忘与新任务增益。<br>**pretrain（辅 · 预训练表示复用）**：冻结预训练 embedding，prompt 作为轻量适配器 → 动作：pretrain 线记录冻结 vs 微调对持续学习的影响。<br>**SLM（辅 · 小增量参数）**：46K–92K 可训参数 → 动作：SLM 线在端侧评估 prompt pool 的存储/更新成本。<br>**data（辅）**：固定任务顺序与类别切分，禁止测试集调参；无 rehearsal buffer ⇒ 不存旧图，便于数据治理。<br>**vision（辅）**：视觉分类增量评测协议；designflow（辅）：可参考 prompt pool 的「经验按任务切片 + 查询路由」设计。 |
+| 首次收录 | **2026-12-29**（r632 · 03:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2112.08654` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（10 位作者；published 2021-12-16 / v2 2022-03-21；primary cs.LG；comment CVPR 2022）；abs 页 **`200`**；OpenAlex **`200`**（2,020 / W4312238419；conference-paper；2022；查询日 2026-12-29）；Crossref **`200`**（909；DOI `10.1109/cvpr52688.2022.00024`；pp.139–149；查询日 2026-12-29）；arXiv DOI **`404`**（Crossref；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（1,014,029 B / 13 页 / 8,560 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2112.08654v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（冻结 ViT-B/16 + key-value prompt pool（M=10/20，N=5）+ 实例级余弦 query + diversified selection λ=0.5；Split CIFAR-100 83.83 / 5-datasets 81.14 / CORe50 78.33 / task-agnostic 88.34；prompt 参数 46,080/92,160 = 0.05%/0.11%；Table 1/3/4/5）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；语言：Zifeng Wang / Chen-Yu Lee / Ruoxi Sun / Xiaoqi Ren / Guolong Su 中文（判据=拼音/华人姓名族属 + 美国 Google/Northeastern 机构），Vincent Perot 法文称谓问候+英文正文（判据=法文姓名族属 + 美国 Google Research 机构），Jennifer Dy 英文兜底（判据=姓名族属存疑 + 美国 Northeastern University 机构），既有 Zizhao Zhang #1920 / Han Zhang #581 / Tomas Pfister #3687；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）；新增 7 人（#3819–#3825）+ 既有 3 人增补代表作。 |
+
+---
+
+## 1490. Continual Learning with Deep Generative Replay（Deep Generative Replay：generator + solver 双模型「scholar」用生成样本回放旧任务，不存原始旧数据；连续 MNIST solver1→5 98.81→98.56 · MIT / SK T-Brain · NIPS 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Continual Learning with Deep Generative Replay |
+| 作者（前 3） | Hanul Shin · Jung Kwon Lee · Jaehong Kim（4 位；+ Jiwon Kim；Lee / Jaehong Kim 标 equal contribution；Massachusetts Institute of Technology / SK T-Brain〔PDF v3 首页〕；PDF 明文 `skyshin@mit.edu` / `{jklee,xhark,jk}@sktbrain.com` 仅记录） |
+| 年份 | **2017**（arXiv:1705.08690v3，published 2017-05-24T10:37:38Z / v3 updated 2017-12-12T02:14:21Z，primary cs.AI；PDF v3 10 页；comment `NIPS 2017`） |
+| 会议 / 期刊 | **NIPS 2017**（NeurIPS 30；OpenAlex 记 conference-paper / 2017 / volume 30 / `neural information processing systems`；无会议 DOI；arXiv DOI `10.48550/arXiv.1705.08690`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,562**（W2618767506；conference-paper；2017；查询日 **2026-12-29**）/ Crossref 无精确记录（题名无精确匹配；arXiv DOI Crossref 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1705.08690v3 ｜ <https://arxiv.org/abs/1705.08690> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1705.08690> ｜ PDF arXiv v3 `200`（1,824,251 B / **10 页** / **5,370 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Deep Generative Replay**：把「生成器 G + 求解器 S」组成 **scholar** 模型；学习新任务 T_n 时，新 scholar 用上一代 scholar 的 G 生成旧任务输入 `x̃`，用上一代 S 产出伪标签 `ỹ`（或直接按旧 S 输出训练），与当前真实数据按比例 r 混合后联合更新新 G 与新 S；因此只需保存上一代 G/S，**不需要存储原始旧样本**、不需要任务标签（无 task identity）；生成器用 WGAN-GP 训练（也可换其他深度生成模型）。② 结果：Table 1 连续 5 个 scholar 在 MNIST 全测试集 **Solver1→5 = 98.81% / 98.64% / 98.58% / 98.53% / 98.56%**（无信息损失）；Figure 2 置换 MNIST 任务上 GR 保持全部旧任务，naive 顺序训练迅速遗忘、噪声回放（Noise）无效；Figure 3 MNIST↔SVHN 跨域顺序训练，GR 保留旧域知识，效果接近「精确回放真实旧样本（ER）」；Figure 5 LwF-GR（把生成样本用于 LwF）显著缓解 LwF 的旧域退化；Figure 6–7 5 个互斥 2 类 MNIST 子任务上，只有同时重建输入与输出分布的 GR 能接近上界。局限：性能高度依赖生成器质量（作者称在 SVHN 同设置下有性能损失，详见补充材料）；仅小规模图像分类验证；生成器训练成本；无 LLM/EDA 证据。 |
+| 与我们工作的关系 | **posttrain（主 · 无原始数据回放的持续微调）**：用上一代生成器合成旧任务样本 + 上一代模型伪标签 → 动作：posttrain 线在顺序微调中预注册「无回放 / 真实回放 / 生成回放」三臂，报旧任务保持率与生成器训练成本。<br>**zhulong（主 · 生成器质量消融）**：GR vs ER（精确回放）vs Noise vs None 四对照 + 混合比例 r + 生成器类型 → 动作：zhulong 线把「生成器类型 × 回放比例 r × 生成质量」列为消融轴，报四对照曲线与预算。<br>**data（主 · 隐私/数据治理）**：不存原始旧样本，只保留生成器与 solver → 动作：data 线登记「可合成回放」数据卡（生成器版本、样本量、是否含原始图），并做隐私/许可说明。<br>**harness（主 · 错误经验传播检查）**：用旧 solver 伪标签可能放大错误 → 动作：harness 线把「伪标签错误率 / 合成数据分布偏移」列入持续学习门禁，要求 held-out 旧任务验收。<br>**designflow（主 · 经验回放库生成式替代）**：把历史设计成功/失败案例压成生成器或摘要再回放 → 动作：designflow 线比较「存原始日志 vs 存生成式摘要」的存储与迁移收益。<br>**pretrain（辅）**：多域阶段连续预训练的生成式复习；**vision（辅）**：MNIST/SVHN 图像序列协议；**SLM（辅）**：小模型无缓冲持续学习；**posttrain/designflow** 已列。 |
+| 首次收录 | **2026-12-29**（r632 · 03:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`1705.08690` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（4 位作者；published 2017-05-24 / v3 2017-12-12；primary cs.AI；comment NIPS 2017）；abs 页 **`200`**；OpenAlex **`200`**（2,562 / W2618767506；conference-paper；2017；查询日 2026-12-29）；Crossref 题名无精确匹配、arXiv DOI **`404`**（查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v3 **`200`**（1,824,251 B / 10 页 / 5,370 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1705.08690v1`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Deep Generative Replay（scholar = generator + solver；生成样本 + 旧 solver 伪标签回放；不存原始旧数据；Table 1 连续 MNIST 98.81→98.56；GR vs ER vs Noise vs None；LwF-GR；WGAN-GP）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；语言：Hanul Shin / Jung Kwon Lee / Jaehong Kim / Jiwon Kim 韩文（判据=韩文姓名族属 + 韩国 SK T-Brain / 美国 MIT 机构）；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）；新增 4 人（#3826–#3829）。 |
 

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 03:0x · r632 · 03:00 时窗）**：作者 **3829** 人（编号最大 **3829**，本轮 **+14**）：`#1488 S5` → 新 **Jimmy T. H. Smith #3816 / Andrew Warrington #3817 / Scott W. Linderman #3818**（3；论文时 Stanford University〔PDF v3 首页〕；只建档）；`#1489 L2P` → 新 **Zifeng Wang #3819 / Chen-Yu Lee #3820 / Ruoxi Sun #3821 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825**（7；论文时 Northeastern University / Google Cloud AI / Google Research〔PDF v2 首页〕；只建档；既有 **Zizhao Zhang #1920 / Han Zhang #581 / Tomas Pfister #3687** 增补 #1489 代表作）；`#1490 Deep Generative Replay` → 新 **Hanul Shin #3826 / Jung Kwon Lee #3827 / Jaehong Kim #3828 / Jiwon Kim #3829**（4；论文时 MIT / SK T-Brain〔PDF v3 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 02:0x · r631 · 02:00 时窗）**：作者 **3815** 人（编号最大 **3815**，本轮 **+6**）：`#1485 iCaRL` → 新 **Sylvestre-Alvise Rebuffi #3810 / Alexander Kolesnikov #3811 / Georg Sperl #3812 / Christoph H. Lampert #3813**（4；论文时 University of Oxford / IST Austria〔PDF v2 首页〕；只建档）；`#1486 Synaptic Intelligence` → 新 **Friedemann Zenke #3814 / Surya Ganguli #3815**（2；论文时 Stanford University〔PDF v3 首页〕；只建档；既有 **Ben Poole #426** 增补 #1486 代表作）；`#1487 VinVL` → 0 新（8 位均已建档：**Pengchuan Zhang #3538 / Xiujun Li #3537 / Xiaowei Hu #3533 / Jianwei Yang #531 / Lei Zhang #3539 / Lijuan Wang #3269 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1487 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
 > **当前计数（2026-12-29 01:0x · r630 · 01:00 时窗）**：作者 **3809** 人（编号最大 **3809**，本轮 **+5**）：`#1482 Deep Ensembles` → 新 **Balaji Lakshminarayanan #3805**（1；论文时 DeepMind〔PDF v3 首页〕；只建档；既有 **Alexander Pritzel #2495 / Charles Blundell #603** 增补 #1482 代表作）；`#1483 Integrated Gradients` → 新 **Mukund Sundararajan #3806 / Ankur Taly #3807 / Qiqi Yan #3808**（3；论文时 Google Inc., Mountain View〔PDF v2 首页〕；只建档）；`#1484 PCL` → 新 **Pan Zhou #3809**（1；论文时 Salesforce Research〔PDF v5 首页〕；⚠️ 与既有 #2909 Pan Zhou〔MetaFormer / Sea AI Lab〕同名不同机构，未合并；既有 **Junnan Li #2985 / Caiming Xiong #312 / Steven Hoi #2988** 增补 #1484 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -8386,7 +8387,7 @@
 |:--|:--|
 | 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 美国机构 Rutgers/Google；具体汉字未逐字核，不臆造)`） |
 | 机构 | **Rutgers University · Google Brain**（SAGAN `1805.08318` 一作；PDF 首页「Department of Computer Science, Rutgers University / Google Research, Brain Team」逐字） |
-| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 二作（共同一作 ∗）；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1） |
+| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 二作（共同一作 ∗）；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1）· **Learning to Prompt for Continual Learning**（**#1489** 四作；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
 | 邮箱 | **A 级** `zhanghan@google.com`（SAGAN PDF 首页明文；2026-12-04 21:0x 复核 PDF `200` / 6,338,711 B / `%PDF-` / `pdftotext` 5,369 词） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（同名人多、未定位强绑定本人 handle ⇒ 不猜） |
@@ -25904,7 +25905,7 @@
 |:--|:--|
 | 姓名 | Zizhao Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 四作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 四作；NeurIPS 2020，arXiv:2001.07685v2）· **Learning to Prompt for Continual Learning**（**#1489** 二作；CVPR 2022 pp.139–149，DOI `10.1109/cvpr52688.2022.00024`，arXiv:2112.08654v2） |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `zizhaoz@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49013,7 +49014,7 @@
 |:--|:--|
 | 姓名 | Tomas Pfister（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
 | 机构 | 论文时 Google Cloud AI, USA〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
-| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3） |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3）· **Learning to Prompt for Continual Learning**（**#1489** 末位作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
 | 邮箱 | PDF v3 首页明文 `tpfister@google.com`（通讯；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50702,4 +50703,186 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Synaptic Intelligence（在线重要性正则化、任务边界与参数/轨迹分析）→ serves **harness / posttrain / zhulong / designflow / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1703.04200v1` 404 已核）。 |
+
+### 3816. Jimmy T. H. Smith（待跟踪（只建档）· Simplified State Space Layers for Sequence Modeling #1488 第 1 作者/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jimmy T. H. Smith（`语言=英文(判据=英文姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University（Institute for Computational and Mathematical Engineering）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Simplified State Space Layers for Sequence Modeling（**#1488** 第 1 作者/共同一作；ICLR 2023，arXiv:2208.04933v3） |
+| 邮箱 | PDF v3 明文 `jsmith14@stanford.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：S5（单 MIMO SSM + 对角化 + 并行扫描 + HiPPO-N 初始化）→ serves **pretrain / zhulong / SLM / harness / data / designflow**；未发信：无 xianlun 中文版（`/abs/2208.04933v1`/`v3` 404 已核）。 |
+
+### 3817. Andrew Warrington（待跟踪（只建档）· Simplified State Space Layers for Sequence Modeling #1488 第 2 作者/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Warrington（`语言=英文(判据=英文姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University（Wu Tsai Neurosciences Institute / Department of Statistics）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Simplified State Space Layers for Sequence Modeling（**#1488** 第 2 作者/共同一作；ICLR 2023，arXiv:2208.04933v3） |
+| 邮箱 | PDF v3 明文 `awarring@stanford.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：S5（MIMO SSM + 并行扫描并行实现）→ serves **pretrain / zhulong / SLM / harness / data / designflow**；未发信：无 xianlun 中文版（`/abs/2208.04933v1`/`v3` 404 已核）。 |
+
+### 3818. Scott W. Linderman（待跟踪（只建档）· Simplified State Space Layers for Sequence Modeling #1488 第 3 作者/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott W. Linderman（`语言=英文(判据=英文姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University（Wu Tsai Neurosciences Institute / Department of Statistics）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Simplified State Space Layers for Sequence Modeling（**#1488** 第 3 作者/末位；ICLR 2023，arXiv:2208.04933v3） |
+| 邮箱 | PDF v3 明文 `scott.linderman@stanford.edu`（仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：S5（状态空间层、HiPPO-N 初始化与不规则采样）→ serves **pretrain / zhulong / SLM / harness / data / designflow**；未发信：无 xianlun 中文版（`/abs/2208.04933v1`/`v3` 404 已核）。 |
+
+### 3819. Zifeng Wang（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zifeng Wang（`语言=中文(判据=拼音姓名族属 + 美国 Northeastern University 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Northeastern University（第 1 作者，标注实习期间于 Google Cloud AI Research）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 1 作者；CVPR 2022 pp.139–149，DOI `10.1109/cvpr52688.2022.00024`，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（冻结 ViT + prompt pool + 实例级查询 + 多样化选择；无 task ID/无 buffer 持续学习）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3820. Chen-Yu Lee（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen-Yu Lee（`语言=中文(判据=华人拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 3 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（prompt pool 与持续学习训练协议）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3821. Ruoxi Sun（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruoxi Sun（`语言=中文(判据=拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 5 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（prompt pool 与持续学习实验）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3822. Xiaoqi Ren（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoqi Ren（`语言=中文(判据=拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 6 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（prompt pool 与持续学习实验）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3823. Guolong Su（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guolong Su（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 7 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（prompt pool 与持续学习实验）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3824. Vincent Perot（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent Perot（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 8 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（prompt pool 与持续学习实验）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3825. Jennifer Dy（待跟踪（只建档）· Learning to Prompt for Continual Learning #1489 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jennifer Dy（`语言=英文兜底(判据=姓名族属存疑〔Dy 为华人/菲律宾常见姓 + Jennifer 英文名〕 + 美国 Northeastern University 机构)；未发信`） |
+| 机构 | 论文时 Northeastern University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 9 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：L2P（持续学习评测设定）→ serves **harness / zhulong / posttrain / pretrain / SLM / data / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2112.08654v1`/`v2` 404 已核）。 |
+
+### 3826. Hanul Shin（待跟踪（只建档）· Continual Learning with Deep Generative Replay #1490 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanul Shin（`语言=韩文(判据=韩文姓名族属 + 美国 MIT / 韩国 SK T-Brain 机构；韩文습니다 敬语)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology / SK T-Brain〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Continual Learning with Deep Generative Replay（**#1490** 第 1 作者；NIPS 2017，arXiv:1705.08690v3） |
+| 邮箱 | PDF v3 明文 `skyshin@mit.edu`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Deep Generative Replay（scholar = generator + solver；生成样本回放，不存原始旧数据）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）。 |
+
+### 3827. Jung Kwon Lee（待跟踪（只建档）· Continual Learning with Deep Generative Replay #1490 第 2 作者/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jung Kwon Lee（`语言=韩文(判据=韩文姓名族属 + 韩国 SK T-Brain 机构；韩文습니다 敬语)；未发信`） |
+| 机构 | 论文时 SK T-Brain〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Continual Learning with Deep Generative Replay（**#1490** 第 2 作者/共同一作；NIPS 2017，arXiv:1705.08690v3） |
+| 邮箱 | PDF v3 明文组邮箱 `{jklee,xhark,jk}@sktbrain.com`（按署名顺序对应 `jklee@sktbrain.com`；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Deep Generative Replay（生成器/求解器联合训练）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）。 |
+
+### 3828. Jaehong Kim（待跟踪（只建档）· Continual Learning with Deep Generative Replay #1490 第 3 作者/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jaehong Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 SK T-Brain 机构；韩文습니다 敬语)；未发信`） |
+| 机构 | 论文时 SK T-Brain〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Continual Learning with Deep Generative Replay（**#1490** 第 3 作者/共同一作；NIPS 2017，arXiv:1705.08690v3） |
+| 邮箱 | PDF v3 明文组邮箱 `{jklee,xhark,jk}@sktbrain.com`（按署名顺序对应 `xhark@sktbrain.com`；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Deep Generative Replay（生成器/求解器联合训练）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）。 |
+
+### 3829. Jiwon Kim（待跟踪（只建档）· Continual Learning with Deep Generative Replay #1490 第 4 作者/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiwon Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 SK T-Brain 机构；韩文습니다 敬语)；未发信`） |
+| 机构 | 论文时 SK T-Brain〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Continual Learning with Deep Generative Replay（**#1490** 第 4 作者/末位；NIPS 2017，arXiv:1705.08690v3） |
+| 邮箱 | PDF v3 明文组邮箱 `{jklee,xhark,jk}@sktbrain.com`（按署名顺序对应 `jk@sktbrain.com`；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Deep Generative Replay（生成器/求解器联合训练）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）。 |
 
