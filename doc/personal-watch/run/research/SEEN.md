@@ -5889,3 +5889,8 @@
 | 2026-12-28 | 2612.41320 | Patch-Conditioned Regression Recovery from Partial Success in Coding Agents | cs.SE | 收录 |
 | 2026-12-28 | 2612.41456 | One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction | cs.CV | 收录 |
 | 2026-12-28 | 2612.41260 | Utility-Guided Knowledge Sharing for Efficient and Privacy-Preserving Edge-Cloud Collaboration | cs.CR | 收录 |
+| 2026-12-29 | 2612.41338 | CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps | cs.LG | 收录 |
+| 2026-12-29 | 2612.41207 | Evolving Agent Expertise from Conversational Feedback | cs.CL | 收录 |
+| 2026-12-29 | 2612.41406 | Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss | cs.AI | 收录 |
+| 2026-12-29 | 2612.41429 | Auditing LLM-as-a-Judge Biases in Decision Models | cs.CL | 收录 |
+| 2026-12-29 | 2612.41454 | WAM Beats VLA on Most Tasks in a Controlled Comparison | cs.RO | 收录 |

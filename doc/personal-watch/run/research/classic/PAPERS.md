@@ -9,10 +9,10 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-**本轮快照（r628 · 2026-12-28 23:0x · 23:00 时窗）**：累计 **1478** 条（**r628 +3 → 1478**（承接 r627 的 #1473–#1475 = 1475；A 轨今日 5/5 已满（r605）⇒ 0 新收；B 轨补「AnimateDiff：即插即用 motion module（时间 self-attention Transformer + sinusoidal 位置编码 + 零初始化投影）+ domain adapter + MotionLoRA；一次训练注入任意同基座个性化 T2I；20–50 参考视频 / 2,000 步 / 约 30M 存储，ICLR 2024〔OA 1,975 / CR 无精确记录 / S2 429〕」「E5：CCPairs 弱监督文本对 + 一致性过滤 1.3B→270M（top-k=2 / 1M passage 池）+ 对比预训练（InfoNCE、τ=0.01、batch 32,768、query/passage 前缀）；E5small/base/large；BEIR 零样本 42.9 首次超 BM25 41.7，MTEB 56 集 E5large 监督 61.4 / 无监督 56.6，300M 参数，arXiv 2022〔OA 2,606 / CR 无精确记录 / S2 429〕」「ShapeNet：3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注；3,000,000+ 模型 / 220,000 分类入 3,135 synsets，ShapeNetCore 55 类约 51,300 模型 / ShapeNetSem 12,000 模型 270 类，arXiv 2015〔OA 7,765 / CR 无精确记录 / S2 429〕」三处真空白，条目级查重 0 命中）：#1476 AnimateDiff（ICLR 2024，arXiv:2307.04725v2；OA **1,975**〔W4383994075；conference-paper〕/ CR 无精确记录 / S2 429；PDF v2 13 页 / 7,341 词 / 22,038,551 B >5MB 仅 /tmp） · #1477 E5（arXiv preprint 2022，arXiv:2212.03533v2；OA **2,606**〔W4310923309；preprint〕/ CR 无精确记录 / S2 429；PDF v2 17 页 / 8,774 词 / 484,956 B） · #1478 ShapeNet（arXiv 技术报告 2015，arXiv:1512.03012v1；OA **7,765**〔W4394671432；preprint〕/ CR 无精确记录 / S2 429；PDF v1 11 页 / 7,444 词 / 973,600 B）；**滚动归档**：本轮将更早 1 条「本轮快照」（r627）移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（并滚出头部更早轮次说明 47 行 → 原文存同文件「更早轮次说明」节；非论文条目；条目 #1–#1478 全保留；归档 328 → **329** 条）；本轮归属：pretrain +3 · posttrain +3 · vision +3 · harness +3 · data +3 · SLM +3 · zhulong +3 · designflow +3；查询日 2026-12-28，禁跨源比较。A 轨今日 5/5（r605 一次收满）。
-> 📦 更早的 329 条「本轮快照」已归档至 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（2026-12-27 r598 + 2026-12-28 r621 + 2026-12-28 r624 + 2026-12-28 r625 + 2026-12-28 r626 + 2026-12-28 r627 滚动 + 2026-12-28 r628 滚动；论文条目 #1–#1475 全保留在本文件）。
-> 📦 更早的轮次说明（第四轮–第二十一轮等，2026-11-11 ~ 2026-11-13）已随体积滚动移入 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md` 的「更早轮次说明」节（原文不改）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（330 条；条目 #1–#1481 全保留）。
 
+
+**本轮快照（r629 · 2026-12-29 00:00 时窗）**：累计 **1481** 条（r629 +3：#1479 Falcon / #1480 GEM / #1481 Agent57；A 轨今日 5/5，papers 572；查重 0；逐轮旧快照归档 `PAPERS_SNAPSHOTS_ARCHIVE.md` 329 → 330；查询日 2026-12-29）。
 ---
 
 ## 1. Attention Is All You Need
@@ -4682,7 +4682,6 @@
 ---
 
 
-
 ## 275. The Pile: An 800GB Dataset of Diverse Text for Language Modeling
 
 | 字段 | 内容 |
@@ -4786,7 +4785,6 @@
 ---
 
 
-
 ## 281. PaLM-E: An Embodied Multimodal Language Model
 
 | 字段 | 内容 |
@@ -4820,7 +4818,6 @@
 | 核验状态 | arXiv `id_list=2303.03378,2308.04079,2010.00718,2301.12597` **`200` + `application/atom+xml`**（9,914 B / 4 entry）；OpenAlex **`200`（12,239）**；数字取自 arXiv 官方摘要；**未做 PDF 逐页复核**。 |
 
 ---
-
 
 
 ## 283. Magicoder: Empowering Code Generation with OSS-Instruct
@@ -6083,7 +6080,6 @@
 ---
 
 
-
 | arXiv ID | 标题（arXiv 实测） | 首次提交 | 拟服务线 | 为什么算经典（待核被引） |
 |:--|:--|:--|:--|:--|
 | `2303.03378` | ~~PaLM-E~~ ⇒ 已转正 **#281**（⚠️ 旧候选池误记 `2403.03378`，实测为无关物理论文 ⇒ 已更正） | — | — | — |
@@ -6141,16 +6137,12 @@
 > ✅ **第四十四轮（2026-11-16 15:0x）转正 4 条**：Swin `2103.14030`（#171，38,712，ICCV 2021）· SpeechT5 `2110.07205`（#172，141，ACL 2022，**&lt;500 按「开创统一模态范式」收**；⚠️ 旧候选 ID `2010.00718` 实为 `When to Impute?`，已更正为 `2110.07205`）· GPipe `1811.06965`（#173，1,280，NeurIPS 2019）· Scaling Data-Constrained `2305.16264`（#174，254，NeurIPS 2023，**&lt;500 按「方法论常青」收**）⇒ B 轨累计 **174**。
 
 
-
-
 > ✅ **第四十三轮（2026-11-16 12:0x）转正 4 条**：Gemini 1.5 `2403.05530`（#167，4,633，预印本技术报告）· RTLLM `2308.05345`（#168，301，ASP-DAC 2024，按「本领域权威」）· VerilogEval `2309.07544`（#169，359，ICCAD 2023 Invited，按「本领域权威」）· PIM Benchmarking `2105.03814`（#170，285，IEEE Access 2022，按「本领域权威」）⇒ B 轨累计 **170**。
 > **下轮候选（🚫 未实测前不进表、不写 DOI / 被引）**：① SpeechT5 `2010.00718`（元数据已核未收）；② 数据质量线「合成数据自举」一手工作；③ HBM / JEDEC 一手资料（须先核可获得性）；④ 长上下文续（位置外推类一手实验）。
 
 
 > ✅ **第三十六轮（2026-11-15 15:0x）转正 4 条**：Whisper `2212.04356`（#138，3,720）· Gato `2205.06175`（#139，876，TMLR 2022）· SGLang `2312.07104`（#140，812，NeurIPS 2024）· Self-Consistency `2203.11171`（#141，5,587，ICLR 2023）⇒ B 轨累计 **141**。
 > **下轮候选（🚫 未实测前不进表、不写 DOI / 被引）**：① 语音 / 多模态接口线（Whisper 已收；可核 wav2vec 2.0 与 SpeechT5 的一手版本）；② 服务端调度线（continuous batching 的原始工作，Orca `2306.02707` 已收）；③ 测试时算力线（verifier / Best-of-N 的原始论文，CoT 与 Self-Consistency 已收）；④ 存储方向（HBM / GDDR 一手综述或 JEDEC 标准文档，须先核可获得性，未核不得登记）。
-
-
 
 
 > 只登记「已实测 arXiv 元数据」的条目；被引数待下轮 OpenAlex 批量核过再写，**本表数字一律留空 = 未查**。
@@ -6351,7 +6343,6 @@
 | 与我们工作的关系 | **pretrain（主 · 归一化实现与训练稳定性）**：我们 2B 配方用的是 RMSNorm/LayerNorm 家族，这条是「去掉 re-centering 是否安全」的原始论证；排 loss spike / 早崩时，模型配置表必须能区分 `norm_type(RMSNorm\|LayerNorm)`、`eps`、是否 **pRMSNorm**（部分估计会改变统计量方差）。预注册判据：同一数据配比下只改 `norm_type`，若前 1k 步 grad-norm 分位数跨度 **>3×**，先固定 `eps` 与归一化位置再谈优化器。<br>**zhulong（成本口径）**：7%~64% 是**运行时间**口径（作者自报、2019 年硬件与模型），只能用于「归一化这一小块的成本敏感度」排序，🚫 不能外推成端到端训练加速；成本表须注明 norm 实现。<br>**harness（报告口径）**：归一化结论（含长上下文 / 变长 packing）必须同时给 `norm_type` + `eps` + 池化/打包方式，缺任一项不进结论表。<br>**data**：无直接建议（显式写「无」；不改变数据配比结论）。<br>**vision**：无直接建议（显式写「无」；论文未做视觉塔对照）。<br>**designflow**：无直接建议（显式写「无」）。 |
 | 首次收录 | **2026-11-23**（第一百轮 · 18:00 时窗） |
 | 核验状态 | abs 页 **`200` / 42,264 B**，`citation_title` + `citation_date` = `2019/10/16` 逐字；arXiv `id_list` **`200` + atom**（10,910 B / 3 entry 同批，`comment` = `NeurIPS 2019`）；ar5iv 全文 **`200` / 208,520 B**（页内明文 `B.Zhang@ed.ac.uk` / `sennrich@cl.uzh.ch`，**仅作联系线索**；Biao Zhang 现于 Google DeepMind，旧 Edinburgh 地址**未用于发信**）；OpenAlex **`200`（1,903 / 2019 / conference-paper）**；数字取自 arXiv 官方摘要，**未做 PDF 逐页复核**。 |
-
 
 
 ---
@@ -11618,7 +11609,6 @@
 | 核验状态 | OpenAlex **`200`**（230；article，IEEE TCAD 12(2):242–249；1993；NTHU）+ Crossref **`200`**（169；12(2):242–249）+ DOI；无 arXiv；摘要据 OpenAlex `abstract_inverted_index` **重建**（核心句：「An exact zero-skew clock routing algorithm using the Elmore delay model」「recursive bottom-up algorithm ... interconnecting two zero-skewed subtrees to a new tree with zero skew」）；PDF 因 IEEE 付费墙未取，如实标注 |
 
 
-
 ## 713. Overcoming catastrophic forgetting in neural networks（EWC）
 
 | 字段 | 内容 |
@@ -15157,7 +15147,7 @@
 | 会议 / 期刊 | **Advances in Neural Information Processing Systems 28 (NIPS 2015)**, pp. **2503–2511**, 2015（PDF 为 NeurIPS 正式版 9 页；**无 DOI / 无 arXiv**） |
 | 被引数 | **3490**（OpenAlex W2189162242，2015，查询日 **2026-12-18**；Crossref **`429`** 未取得〔无 DOI〕；Semantic Scholar **`429`** 未取得）— ≥500（禁跨源比较） |
 | arXiv / DOI | 无 arXiv ｜ 无 DOI ｜ NeurIPS 页 <https://proceedings.neurips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html> ｜ 开放 PDF <https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf>（`HTTP 200` / 165,614 B / 9 页 / `%PDF-1.3`） |
-| 一句话贡献 | 据 NeurIPS 2015 PDF（摘要与正文已核）：用软件工程「技术债」框架审视真实 ML 系统，指出 ML 系统除传统代码维护问题外还有 **ML 特有、位于系统层而非代码层**的债务，且往往难以察觉；列出主要风险因素：**边界侵蚀**（entanglement、**CACE=Changing Anything Changes Everything**、correction cascades、undeclared consumers）、**数据依赖**（unstable / underutilized data dependencies）、**反馈环**（direct / hidden feedback loops）、**ML 系统反模式**（glue code〔成熟系统可能至多 5% ML 代码 / 至少 95% glue code〕、pipeline jungles、dead experimental codepaths〔举例 Knight Capital 45 分钟损失 $465M〕、abstraction debt、common smells：plain-old-data type / multiple-language / prototype smell）、**配置债**（configuration debt）、**外部世界变化**（fixed thresholds in dynamic systems、monitoring & testing：prediction bias / action limits / up-stream producers）、**其他**（data testing、reproducibility、process management、cultural debt）；结尾给出衡量与偿还技术债的问题清单（如数据依赖的传递闭包、改进一个模型是否损害其他模型等）。 |
+| 一句话贡献 | 据 NeurIPS 2015 PDF（摘要与正文已核）：用软件工程「技术债」框架审视真实 ML 系统，指出 ML 系统除传统代码维护问题外还有 **ML 特有、位于系统层而非代码层**的债务，且往往难以察觉；列出主要风险因素：**边界侵蚀**（entanglement、**CACE=Changing Anything Changes Everything**、correction cascades、undeclared consumers）、**数据依赖**（unstable / underutilized data dependenciess）、**反馈环**（direct / hidden feedback loops）、**ML 系统反模式**（glue code〔成熟系统可能至多 5% ML 代码 / 至少 95% glue code〕、pipeline jungles、dead experimental codepaths〔举例 Knight Capital 45 分钟损失 $465M〕、abstraction debt、common smells：plain-old-data type / multiple-language / prototype smell）、**配置债**（configuration debt）、**外部世界变化**（fixed thresholds in dynamic systems、monitoring & testing：prediction bias / action limits / up-stream producers）、**其他**（data testing、reproducibility、process management、cultural debt）；结尾给出衡量与偿还技术债的问题清单（如数据依赖的传递闭包、改进一个模型是否损害其他模型等）。 |
 | 与我们工作的关系 | **harness（主 · 评测/执行 harness 的系统级技术债：glue code / pipeline jungles / 配置债 / 隐藏反馈环；把「模型能力」与「系统/管线/配置故障」分账，避免把 glue 或管线问题误记成模型能力结论）/ zhulong（主 · 多轮/多配置评测的配置债与过程管理债：配置口径漂移、手工步骤、复现性债务；成本与失败归因必须显式区分 infra/harness/能力）/ data（主 · 数据依赖与数据测试债：不稳定/未充分使用的输入、上游 producer 监控、数据分布漂移与 prediction bias；数据管线须记录依赖闭包与版本）/ pretrain（次 · 训练/评测 pipeline 的配置与可复现性债；实验配置版本与依赖闭包）/ designflow（次 · 多步 EDA flow 的 glue code/配置债/副作用与状态追踪；工具链失败与题目/模型能力分账）/ posttrain（次 · 训练-评测闭环的隐藏反馈环与配置漂移诊断）/ vision（次 · 视觉数据/评测 pipeline 的外部世界变化与数据测试债）**。<b>动作</b>：① harness 报告把失败三分（模型失败 / harness·glue·配置失败 / 外部世界变化）并附日志字段（配置版本、数据依赖闭包、上游 producer）；② 每个评测/训练配置做版本化与最小可复跑快照，禁止隐式手工阈值；③ 数据管线加上游监控与按维度切片的 prediction bias；为多模型/多配置建过程管理台账，禁止无边界实验 codepath 混入主流程。 |
 | 首次收录 | **2026-12-18**（r450 · 09:0x） |
 | 核验状态 | OpenAlex **`200`**（3490；2015；NIPS；10 作者；摘要已核；`biblio 28:2503–2511`；无 DOI）+ Crossref **`429`** 未取得（无 DOI）+ Semantic Scholar **`429`** 未取得 + NeurIPS 页 **`200`** + NeurIPS PDF **`200`** / 165,614 B / 9 页 / `%PDF-1.3` / `pdftotext` 5,716 词（标题/10 作者/Google Inc./摘要/CACE/glue code/pipeline jungles/dead experimental codepaths/abstraction debt/configuration debt/monitoring & testing/Knight Capital $465M in 45 minutes/结论问题清单已核）；条目级查重 0（`Hidden Technical Debt` / `Sculley` 0 命中）。 |
@@ -23806,3 +23796,57 @@
 | 核验状态 | 条目级查重 0（无同名 `##` 条目；`1512.03012` 0 命中）；arXiv API **`200`** + atom（published 2015-12-09T19:42:48Z / updated 同；primary cs.GR；13 位作者）；abs 页 **`200`**（42,835 B）；OpenAlex **`200`**（7,765 / W4394671432；preprint；2015；查询日 2026-12-28）；Crossref 题名检索无匹配、Crossref arXiv DOI **`404`**（查询日 2026-12-28）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-28）；PDF arXiv v1 **`200`**（973,600 B / 11 页 / 7,444 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1512.03012v1` 404；查询日 2026-12-28。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ShapeNet（3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注；3,000,000+ 模型 / 220,000 分类入 3,135 synsets；ShapeNetCore 55 类约 51,300 / ShapeNetSem 12,000 模型 270 类；arXiv 2015）→ serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；语言：Angel X. Chang / Qixing Huang / Zimo Li / Shuran Song / Hao Su / Jianxiong Xiao / Li Yi 中文（判据=华人姓氏/拼音姓名族属 + 美国 Stanford/Princeton 机构），Thomas Funkhouser / Leonidas Guibas / Pat Hanrahan / Manolis Savva / Fisher Yu 英文兜底（判据=英文/希腊姓名族属 + 美国机构）；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）；新增 Angel X. Chang #3779 / Thomas Funkhouser #3780 / Leonidas Guibas #3781 / Pat Hanrahan #3782 / Qixing Huang #3783 / Zimo Li #3784 / Manolis Savva #3785 / Jianxiong Xiao #3786；既有 Silvio Savarese / Shuran Song / Hao Su / Li Yi / Fisher Yu 增补 #1478 代表作。 |
+
+
+## 1479. The Falcon Series of Open Language Models（7B/40B/180B 开源因果 LM：1,500B/1,000B/3,500B tokens、RefinedWeb 5T 过滤去重、公开 600B tokens 抽取、4,096 A100-40GB、MQA/多组 KV + 并行层 + ALiBi · TII Abu Dhabi · arXiv 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Falcon Series of Open Language Models |
+| 作者（前 3） | Ebtesam Almazrouei · Hamza Alobeidli · Abdulaziz Alshamsi 等 **14** 位（+ Alessandro Cappelli · Ruxandra Cojocaru · Mérouane Debbah · Étienne Goffinet · Daniel Hesslow · Julien Launay · Quentin Malartic · Daniele Mazzotta · Badreddine Noune · Baptiste Pannier · Guilherme Penedo；Technology Innovation Institute, Abu Dhabi〔PDF v2 首页〕；作者按字母序；通讯为团队邮箱 `falconllm@tii.ae`） |
+| 年份 | **2023**（arXiv:2311.16867v2，published 2023-11-28T15:12:47Z / v2 updated 2023-11-29T19:45:10Z，primary cs.CL；PDF v2 57 页） |
+| 会议 / 期刊 | **arXiv 预印本 / 技术报告 2023**（无会议页眉；OpenAlex 记 preprint / arXiv；Crossref 题名无精确匹配；arXiv DOI `10.48550/arXiv.2311.16867`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **1,406**（W4389157038；preprint；2023；查询日 **2026-12-29**）/ Crossref 无精确记录（题名检索无精确匹配；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2311.16867v2 ｜ <https://arxiv.org/abs/2311.16867> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2311.16867> ｜ PDF arXiv v2 `200`（1,254,650 B / **57 页** / **31,550 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：Falcon 系列 7B/40B/180B 因果 decoder-only LM，预训练 token 分别 **1,500B / 1,000B / 3,500B**；主力语料来自 **RefinedWeb**（过滤+去重网页，规模 5T tokens，公开 600B tokens 抽取）；在 AWS 上最多 **4,096 张 A100 40GB**（有限互联）训练；架构采用 multiquery attention（扩展为 multigroup 以利张量并行）、并行 attention/MLP、线性层去 bias、ALiBi；5%–10% 代码/多语数据对英文任务影响有限（Table 7）；**Falcon-180B** 1-shot 任务聚合 77.1 vs PaLM-2 Large 77.5（恢复 99.5%，Table 18），HellaSwag 89.0 / Winogrande 87.1 / ARC 87.8（2-shot）/ MMLU 70.6（Table 19）；Table 8 seq=2048 的 KV cache：vanilla 1GB/4GB/10GB → multiquery 20MB/30MB/40MB（7B/40B/180B）。局限：预印本/技术报告、评测对 prompt 敏感、无 EDA 证据。 |
+| 与我们工作的关系 | **pretrain（主 · 大规模预训练配方）**：MQA/多组 KV、并行 attention/MLP、去 bias、ALiBi、4,096 A100-40GB / 3.5T tokens → 动作：pretrain 线在 1B/3B 上预注册「MQA/多组 KV × 并行层 × 位置编码（ALiBi/RoPE）」与 5–10% 代码/多语配比消融，固定 token 预算并报 1-shot 聚合与分项；**data（主 · 网页语料过滤与发布）**：RefinedWeb 5T tokens / 600B 公开抽取、web vs curated 同 token 对照 → 动作：data 线登记来源/过滤/去重规则、公开抽取规模与许可，建同 token 对照；**zhulong（主 · 消融）**：数据配比、架构 tweak、推理 KV 预算（Table 8）三轴必须分栏记账；**harness（主 · 评测口径）**：prompt 敏感性（RACE/ANLI）与 1-shot 聚合口径写进评测卡；**SLM（辅 · 7B 端侧）**：7B 可跑消费级硬件（论文声称 Apple M2）但需自测；posttrain / vision / designflow：无直接建议。 |
+| 首次收录 | **2026-12-29**（r629 · 00:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2311.16867` 0 命中）；arXiv API **`200`** + atom（14 位作者；published 2023-11-28 / v2 2023-11-29；primary cs.CL）；abs 页 **`200`**；OpenAlex **`200`**（1,406 / W4389157038；preprint；2023；查询日 2026-12-29）；Crossref 题名无精确匹配、arXiv DOI **`404`**；Semantic Scholar **`429`**；PDF v2 **`200`**（1,254,650 B / 57 页 / 31,550 词；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2311.16867v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；语言：14 位作者多为阿拉伯/法国/意大利/葡萄牙等姓名族属（Guilherme Penedo 已有 #3234；未发信：无 xianlun 中文版，`/abs/2311.16867v1`、`v2` 404 已核）；新增 13 位作者 #3787–#3799，既有 Guilherme Penedo #3234 增补 #1479 代表作。 |
+
+
+## 1480. Gradient Episodic Memory for Continual Learning（GEM：持续学习三指标 ACC/BWT/FWT + 梯度情景记忆 QP 投影；20 任务 MNIST Perm/Rot 与 CIFAR-100 · Facebook AI Research · NeurIPS 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Gradient Episodic Memory for Continual Learning |
+| 作者（前 3） | David Lopez-Paz · Marc'Aurelio Ranzato（2 位；Facebook Artificial Intelligence Research〔PDF v6 首页〕；PDF 首页明文 `{dlp,ranzato}@fb.com`〔2017 旧邮箱，仅记录不用于联系〕） |
+| 年份 | **2017**（arXiv:1706.08840v6，published 2017-06-26T09:37:27Z / v6 updated 2022-09-13，primary cs.LG；PDF v6 17 页；PDF 首页 `31st Conference on Neural Information Processing Systems (NIPS 2017)`） |
+| 会议 / 期刊 | **NeurIPS (NIPS) 2017**（Long Beach, CA；OpenAlex 记 conference-paper / neural information processing systems / 2017；Crossref 题名无精确匹配；arXiv DOI `10.48550/arXiv.1706.08840`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **4,191**（W2734314755；conference-paper；2017；查询日 **2026-12-29**）/ Crossref 无精确记录（题名检索无精确匹配；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1706.08840v6 ｜ <https://arxiv.org/abs/1706.08840> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1706.08840> ｜ PDF arXiv v6 `200`（521,737 B / **17 页** / **12,572 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：系统化持续学习评测并提出 **GEM**。① 定义 **ACC / 后向迁移 BWT / 前向迁移 FWT** 与 R 矩阵协议（式 2–4）；② 每个任务保存一个小型情景记忆；每步在计算当前任务梯度后，再取各历史任务记忆上的梯度 g_k：若 g·g_k<0，则把 g 投影到最近的满足所有 g_k 半空间约束的向量（二次规划），从而**不增加旧任务损失且允许正向后向迁移**；③ 20 任务实验：MNIST Permutations、MNIST Rotations、Incremental CIFAR-100（MNIST 每任务 1,000 样本/2×100 ReLU；CIFAR-100 每任务 2,500 样本/ResNet18 3× 缩小，mini-batch 10）；Table 3 MNIST Rotations ACC/BWT：GEM 0.86/+0.05、0.88/+0.02、0.89/−0.02 vs EWC 0.55/−0.19、0.59/−0.17、0.61/−0.11；GEM 最小化负 BWT，在 CIFAR-100 出现正 BWT；CIFAR-100 的 QP 变量数 p=1,109,240。局限：任务描述符已知、规模较小、需存储历史样本，无 LLM/EDA。 |
+| 与我们工作的关系 | **posttrain（主 · 持续领域适配）**：顺序任务（通用→EDA→SFT/RL）防遗忘 → 动作：posttrain 线预注册「无约束全量微调 vs EWC vs GEM 式梯度投影」，报 ACC/BWT/FWT 与旧任务保留率；**zhulong（主 · 指标与消融）**：ACC/BWT/FWT 与任务顺序、记忆容量、每次迭代梯度数分栏记账；**data（主 · 记忆缓冲区）**：每任务情景记忆大小/采样规则/许可写进数据卡；**harness（主 · 评测协议）**：用 R 矩阵与三指标出评测卡；**pretrain（辅）**：多域预训练阶段回放；**SLM（辅）**：小模型持续更新基线；**vision（辅）**：视觉任务序列直接可复用；**designflow（辅）**：分阶段工具/领域技能更新做遗忘对照。 |
+| 首次收录 | **2026-12-29**（r629 · 00:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`1706.08840` 0 命中）；arXiv API **`200`** + atom（2 位作者；published 2017-06-26 / v6 2022-09-13；primary cs.LG）；abs 页 **`200`**；OpenAlex **`200`**（4,191 / W2734314755；conference-paper；2017；查询日 2026-12-29）；Crossref 题名无精确匹配、arXiv DOI **`404`**；Semantic Scholar **`429`**；PDF v6 **`200`**（521,737 B / 17 页 / 12,572 词；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1706.08840v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GEM（持续学习 ACC/BWT/FWT + 梯度情景记忆 QP 投影 · NeurIPS 2017）→ serves **posttrain / zhulong / data / harness / pretrain / SLM / vision / designflow**；语言：David Lopez-Paz 西班牙语（判据=姓名族属），Marc'Aurelio Ranzato 意大利语（判据=意大利姓名族属 + 美国 FAIR 机构），均未发信（无 xianlun 中文版，`/abs/1706.08840v1`、`v2` 404 已核）；新增 David Lopez-Paz #3800，既有 Marc'Aurelio Ranzato #2391 增补 #1480 代表作。 |
+
+
+## 1481. Agent57: Outperforming the Atari Human Benchmark（首个在全部 57 个 Atari 游戏超人类基线的深度 RL：32 臂 (β_j, γ_j) + meta-controller + 内在探索 · DeepMind · ICML 2020）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Agent57: Outperforming the Atari Human Benchmark |
+| 作者（前 3） | Adrià Puigdomènech Badia · Bilal Piot · Steven Kapturowski 等 **7** 位（+ Pablo Sprechmann · Alex Vitvitskyi · Daniel Guo · Charles Blundell；DeepMind〔PDF v1 首页〕；联系作者邮箱 `adriap@google.com`〔2020 旧邮箱，仅记录〕） |
+| 年份 | **2020**（arXiv:2003.13350v1，published 2020-03-30T05:49:39Z，primary cs.LG；PDF v1 30 页） |
+| 会议 / 期刊 | **ICML 2020**（OpenAlex 记 conference-paper / International Conference on Machine Learning / 2020；Crossref 题名无精确匹配；arXiv DOI `10.48550/arXiv.2003.13350`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **771**（W3013618273；conference-paper；2020；查询日 **2026-12-29**）/ Crossref 无精确记录（题名检索无精确匹配；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2003.13350v1 ｜ <https://arxiv.org/abs/2003.13350> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2003.13350> ｜ PDF arXiv v1 `200`（4,229,515 B / **30 页** / **15,139 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：**Agent57** 是首个在全部 **57 个 Atari 游戏**上超过人类标准基线的深度 RL agent（57/57 游戏 HNS>100%）。方法基于 R2D2 + NGU：用 **32 臂策略族**（每臂一组探索系数与折扣 (β_j, γ_j)，从高度探索到纯利用）训练一个网络；用 **meta-controller**（滑动窗口 UCB / 简化 UCB-greedy bandit）在训练与评估中自适应选择当前臂；加入情景记忆与终身新颖度内在奖励，并提供稳定架构参数化。Table 1：超过人类游戏数 Agent57 **57** vs R2D2(bandit) 54 / NGU 51 / R2D2 52 / MuZero 51；capped mean **100.00** vs 96.93/95.07/94.20/94.33/89.92；第 5 百分位 **116.67** vs 93.25/64.10/48.32/50.27/0.03（注：未截断 mean/median 低于 MuZero/R2D2 bandit，Agent57 胜在尾部与全游戏达标）。局限：仅 Atari 域、训练成本高、无 EDA。 |
+| 与我们工作的关系 | **posttrain（主 · RL 探索与多策略调度）**：32 臂探索系数/折扣族 + meta-controller → 动作：posttrain 线预注册「固定单臂 vs 多臂 bandit 调度」消融，固定环境步数与评估窗口；**harness（主 · 长尾评测）**：除均值外必报 capped mean、超人类游戏数、第 5/10 百分位 → 动作：harness 线把「尾部百分位 + 达标游戏数」写入 agent 评测卡，防均值掩盖困难任务；**zhulong（主 · 消融）**：meta-controller 窗口、臂数、内在奖励缩放分栏记账；**data（辅）**：优先经验回放与窗口长度记录；**designflow（辅）**：长时程探索/多策略调度可参考；**pretrain / vision / SLM**：无直接建议。 |
+| 首次收录 | **2026-12-29**（r629 · 00:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2003.13350` 0 命中）；arXiv API **`200`** + atom（7 位作者；published 2020-03-30；primary cs.LG）；abs 页 **`200`**；OpenAlex **`200`**（771 / W3013618273；conference-paper；2020；查询日 2026-12-29）；Crossref 题名无精确匹配、arXiv DOI **`404`**；Semantic Scholar **`429`**；PDF v1 **`200`**（4,229,515 B / 30 页 / 15,139 词；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2003.13350v1` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Agent57（57 Atari 全部超人类 · 32 臂 (β_j,γ_j) · meta-controller · 尾部指标）→ serves **posttrain / harness / zhulong / data / designflow**；语言：Adrià Puigdomènech Badia 西班牙语（判据=姓名族属），Bilal Piot / Daniel Guo / Charles Blundell 已有条目，其余英文兜底；未发信：无 xianlun 中文版（`/abs/2003.13350v1` 404 已核）；新增 Adrià Puigdomènech Badia #3801 / Steven Kapturowski #3802 / Pablo Sprechmann #3803 / Alex Vitvitskyi #3804，既有 Bilal Piot / Daniel Guo / Charles Blundell 增补 #1481 代表作。 |

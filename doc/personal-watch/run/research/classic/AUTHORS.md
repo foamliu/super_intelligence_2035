@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 00:0x · r629 · 00:00 时窗）**：作者 **3804** 人（编号最大 **3804**，本轮 **+18**）：`#1479 Falcon` → 新 **Ebtesam Almazrouei #3787 / Hamza Alobeidli #3788 / Abdulaziz Alshamsi #3789 / Alessandro Cappelli #3790 / Ruxandra Cojocaru #3791 / Mérouane Debbah #3792 / Étienne Goffinet #3793 / Daniel Hesslow #3794 / Julien Launay #3795 / Quentin Malartic #3796 / Daniele Mazzotta #3797 / Badreddine Noune #3798 / Baptiste Pannier #3799**（13；论文时 TII Abu Dhabi；只建档；既有 **Guilherme Penedo #3234** 增补 #1479 代表作）；`#1480 GEM` → 新 **David Lopez-Paz #3800**（1；论文时 Facebook AI Research；只建档；既有 **Marc'Aurelio Ranzato #2391** 增补 #1480 代表作）；`#1481 Agent57` → 新 **Adrià Puigdomènech Badia #3801 / Steven Kapturowski #3802 / Pablo Sprechmann #3803 / Alex Vitvitskyi #3804**（4；论文时 DeepMind；只建档；既有 **Bilal Piot / Daniel Guo / Charles Blundell** 增补 #1481 代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-28 22:0x · r627 · 22:00 时窗）**：作者 **3768** 人（编号最大 **3768**，本轮 **+30**）：`#1473 Stable Video Diffusion` → 新 **Sumith Kulal #3739 / Daniel Mendelevitch #3740 / Maciej Kilian #3741 / Dominik Lorenz #3742 / Yam Levi #3743 / Vikram Voleti #3744 / Adam Letts #3745 / Varun Jampani #3746**（8；论文时 Stability AI〔PDF v1 首页〕；只建档；既有 **Andreas Blattmann / Tim Dockhorn / Zion English / Robin Rombach** 增补 #1473 代表作）；`#1474 SoundStream` → 新 **Neil Zeghidour #3747 / Alejandro Luebs #3748 / Ahmed Omran #3749 / Jan Skoglund #3750 / Marco Tagliasacchi #3751**（5；论文时 Google〔OpenAlex〕；只建档）；`#1475 mPLUG-Owl` → 新 **Qinghao Ye #3752 / Haiyang Xu #3753 / Guohai Xu #3754 / Jiabo Ye #3755 / Ming Yan #3756 / Yiyang Zhou #3757 / Junyang Wang #3758 / Anwen Hu #3759 / Pengcheng Shi #3760 / Yaya Shi #3761 / Chenliang Li #3762 / Yuanhong Xu #3763 / Hehong Chen #3764 / Junfeng Tian #3765 / Qi Qian #3766 / Ji Zhang #3767 / Fei Huang #3768**（17；论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；只建档；既有 **Jingren Zhou #41338** 增补 #1475 代表作）；X 已核验 **252**（不变）；均只建档、X 未找到（不猜）。
 > **当前计数（2026-12-28 21:0x · r626 · 21:00 时窗）**：作者 **3738** 人（编号最大 **3738**，本轮 **+38**）：`#1470 CogVideo` → 新 **Xinghan Liu #3701**（1；论文时 Tsinghua University；只建档；既有 **Wenyi Hong #2966 / Ming Ding #547 / Wendi Zheng #2760 / Jie Tang #304・#414** 增补 #1470 代表作）；`#1471 Qwen2.5-Math` → 新 **Beichen Zhang #3702 / Bofei Gao #3703 / Bowen Yu #3704 / Chengpeng Li #3705 / Dayiheng Liu #3706 / Jianhong Tu #3707 / Keming Lu #3708 / Mingfeng Xue #3709 / Runji Lin #3710 / Tianyu Liu #3711 / Xingzhang Ren #3712 / Zhenru Zhang #3713**（12；论文时 Qwen Team, Alibaba Group；只建档；既有 **An Yang #3093 / Binyuan Hui #2434 / Jingren Zhou #3097 / Junyang Lin #135** 增补 #1471 代表作）；`#1472 Phi-4` → 新 **Marah Abdin #3714 / Jyoti Aneja #3715 / Harkirat Behl #3716 / Ronen Eldan #3717 / Michael Harrison #3718 / Russell J. Hewett #3719 / Mojan Javaheripi #3720 / Piero Kauffmann #3721 / James R. Lee #3722 / Yin Tat Lee #3723 / Yuanzhi Li #3724 / Weishung Liu #3725 / Caio C. T. Mendes #3726 / Anh Nguyen #3727 / Eric Price #3728 / Gustavo de Rosa #3729 / Olli Saarikivi #3730 / Adil Salim #3731 / Shital Shah #3732 / Xin Wang #3733 / Rachel Ward #3734 / Yue Wu #3735 / Dingli Yu #3736 / Cyril Zhang #3737 / Yi Zhang #3738**（25；论文时 Microsoft Research；只建档；既有 **Sébastien Bubeck #566 / Suriya Gunasekar #117・#370** 增补 #1472 代表作；⚠️ 新增 Yue Wu #3735 与既有 #2648 Yue Wu〔Huawei Noah's Ark Lab，PixArt-α〕同名不同人，不合并）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 20:0x · r625 · 20:00 时窗）**：作者 **3700** 人（编号最大 **3700**，本轮 **+17**）：`#1467 TFT` → 新 **Bryan Lim #3684 / Sercan Ö. Arık #3685 / Nicolas Loeff #3686 / Tomas Pfister #3687**（4；论文时 University of Oxford, UK / Google Cloud AI, USA〔PDF v3 首页〕；只建档）；`#1468 PlaNet` → 新 **Ian Fischer #3688 / Ruben Villegas #3689 / Honglak Lee #3690 / James Davidson #3691**（4；论文时 Google Research / Google Brain / University of Michigan〔PDF v5 首页〕；只建档；既有 **Danijar Hafner #3431 / Timothy Lillicrap #1835 / David Ha #373** 增补 #1468 代表作）；`#1469 WavLM` → 新 **Zhengyang Chen #3692 / Naoyuki Kanda #3693 / Takuya Yoshioka #3694 / Xiong Xiao #3695 / Jian Wu #3696 / Yanmin Qian #3697 / Yao Qian #3698 / Michael Zeng #3699 / Xiangzhan Yu #3700**（9；论文时 Shanghai Jiao Tong University / Microsoft Corp., Redmond / Harbin Institute of Technology〔OpenAlex + PDF v5 首页〕；只建档；既有 **Sanyuan Chen #2672 / Chengyi Wang #2671 / Yu Wu #2673 / Shujie Liu #1892 / Zhuo Chen #2675 / Jinyu Li #2677 / Long Zhou #163 / Shuo Ren #1888 / Furu Wei #139** 增补 #1469 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
@@ -50321,3 +50322,237 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+### 3787. Ebtesam Almazrouei（待跟踪（只建档）· #1479 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ebtesam Almazrouei（`语言=英文兜底(判据=阿拉伯姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 1 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3788. Hamza Alobeidli（待跟踪（只建档）· #1479 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hamza Alobeidli（`语言=英文兜底(判据=阿拉伯姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 2 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3789. Abdulaziz Alshamsi（待跟踪（只建档）· #1479 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abdulaziz Alshamsi（`语言=英文兜底(判据=阿拉伯姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 3 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3790. Alessandro Cappelli（待跟踪（只建档）· #1479 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alessandro Cappelli（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 4 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3791. Ruxandra Cojocaru（待跟踪（只建档）· #1479 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruxandra Cojocaru（`语言=英文兜底(判据=罗马尼亚姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 5 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3792. Mérouane Debbah（待跟踪（只建档）· #1479 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mérouane Debbah（`语言=法语称谓问候+英文正文(判据=法语/阿尔及利亚姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 6 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3793. Étienne Goffinet（待跟踪（只建档）· #1479 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Étienne Goffinet（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 7 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3794. Daniel Hesslow（待跟踪（只建档）· #1479 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Hesslow（`语言=英文兜底(判据=姓名族属未确定 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 8 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3795. Julien Launay（待跟踪（只建档）· #1479 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julien Launay（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 9 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3796. Quentin Malartic（待跟踪（只建档）· #1479 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quentin Malartic（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 10 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3797. Daniele Mazzotta（待跟踪（只建档）· #1479 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniele Mazzotta（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 11 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3798. Badreddine Noune（待跟踪（只建档）· #1479 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Badreddine Noune（`语言=英文兜底(判据=阿拉伯姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 12 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3799. Baptiste Pannier（待跟踪（只建档）· #1479 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baptiste Pannier（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 阿联酋 TII 机构)；未发信`） |
+| 机构 | 论文时 Technology Innovation Institute, Abu Dhabi〔PDF 首页〕；现况未核 |
+| 代表论文 | The Falcon Series of Open Language Models（arXiv:2311.16867v2，2023-11-28 / v2 2023-11-29，cs.CL）（**#1479** 第 13 作者） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜；仅团队邮箱 `falconllm@tii.ae`〔仅记录，不用于个人联系〕） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Falcon（7B/40B/180B · 3.5T tokens · RefinedWeb 5T/600B 公开抽取 · 4,096 A100-40GB · MQA/多组 KV/并行层/ALiBi）→ serves **pretrain / data / zhulong / harness / SLM**；未发信：无 xianlun 中文版（`/abs/2311.16867v1`、`v2` 404 已核）。 |
+
+### 3800. David Lopez-Paz（待跟踪（只建档）· #1480 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Lopez-Paz（`语言=西班牙语称谓问候+英文正文(判据=西班牙语姓名族属 + 美国 Facebook AI Research 机构)；未发信`） |
+| 机构 | 论文时 Facebook Artificial Intelligence Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Gradient Episodic Memory for Continual Learning（arXiv:1706.08840v6，2017-06-26 / v6 2022-09-13，cs.LG）（**#1480** 第 1 作者） |
+| 邮箱 | PDF v6 首页明文 `dlp@fb.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GEM（持续学习 ACC/BWT/FWT + 梯度情景记忆 QP 投影 · NeurIPS 2017）→ serves **posttrain / zhulong / data / harness / pretrain / SLM / vision / designflow**；未发信：无 xianlun 中文版（`/abs/1706.08840v1`、`v2` 404 已核）。 |
+
+### 3801. Adrià Puigdomènech Badia（待跟踪（只建档）· #1481 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrià Puigdomènech Badia（`语言=西班牙语称谓问候+英文正文(判据=加泰罗尼亚/西班牙语姓名族属 + 美国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Agent57: Outperforming the Atari Human Benchmark（arXiv:2003.13350v1，2020-03-30，cs.LG）（**#1481** 第 1 作者） |
+| 邮箱 | PDF v1 首页明文联系作者邮箱 `adriap@google.com`（2020 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Agent57（57 Atari 全部超人类 · 32 臂 (β_j,γ_j) · meta-controller · 尾部指标）→ serves **posttrain / harness / zhulong / data / designflow**；未发信：无 xianlun 中文版（`/abs/2003.13350v1` 404 已核）。 |
+
+### 3802. Steven Kapturowski（待跟踪（只建档）· #1481 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Kapturowski（`语言=英文兜底(判据=波兰姓名族属 + 美国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Agent57: Outperforming the Atari Human Benchmark（arXiv:2003.13350v1，2020-03-30，cs.LG）（**#1481** 第 3 作者） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Agent57（57 Atari 全部超人类 · 32 臂 (β_j,γ_j) · meta-controller · 尾部指标）→ serves **posttrain / harness / zhulong / data / designflow**；未发信：无 xianlun 中文版（`/abs/2003.13350v1` 404 已核）。 |
+
+### 3803. Pablo Sprechmann（待跟踪（只建档）· #1481 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pablo Sprechmann（`语言=西班牙语称谓问候+英文正文(判据=西班牙语姓名族属 + 美国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Agent57: Outperforming the Atari Human Benchmark（arXiv:2003.13350v1，2020-03-30，cs.LG）（**#1481** 第 4 作者） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Agent57（57 Atari 全部超人类 · 32 臂 (β_j,γ_j) · meta-controller · 尾部指标）→ serves **posttrain / harness / zhulong / data / designflow**；未发信：无 xianlun 中文版（`/abs/2003.13350v1` 404 已核）。 |
+
+### 3804. Alex Vitvitskyi（待跟踪（只建档）· #1481 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Vitvitskyi（`语言=英文兜底(判据=东欧姓名族属 + 美国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
+| 代表论文 | Agent57: Outperforming the Atari Human Benchmark（arXiv:2003.13350v1，2020-03-30，cs.LG）（**#1481** 第 5 作者） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Agent57（57 Atari 全部超人类 · 32 臂 (β_j,γ_j) · meta-controller · 尾部指标）→ serves **posttrain / harness / zhulong / data / designflow**；未发信：无 xianlun 中文版（`/abs/2003.13350v1` 404 已核）。 |
