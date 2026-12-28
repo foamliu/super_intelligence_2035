@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:20] **wake3451 · 心跳**: relay 活(PID110461 ppid1 etime9h RUN_ID374 非本线但在.17健康)；**magicoder_245k L2 humaneval 仍 RUNNING**(PID580356 etime50min, result dir 仍空)；**3 SFT 健康**: metamath_200k_600k GPU5 step5570/6250(89.1%) loss0.28-0.40 9.2s ETA~1.7h→~00:05；math_heavy_300k_600k GPU6 step5820/10507(55.4%) loss0.37-0.44 12.1s ETA~15.8h→~14:05；metamath_200k_openhermes_50k_600k GPU4 step1780/7812(22.8%) loss0.07-0.26 10.1s ETA~16.9h→~15:15；wait_sft_magicoder 活(PID3164596)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345, MEMORY mtime21:45 35min前)；GPU0-3 root SGLang 94-97% / GPU4 97% / GPU5 89% / GPU6 100% / GPU7 idle；inbox 无新 posttrain 令(RUN_ID374)。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder humaneval 等完续 mbpp/bbh/mmlu；math_heavy/openhermes 继续监控。
+> [22:32] **wake3452 · 心跳**: relay 活(PID110461 ppid1 etime9h RUN_ID374→.29 harness 非本线)；**magicoder_245k L2 gsm8k=33% DONE, math=14% DONE, humaneval 仍 RUNNING**(PID580356 etime1h02m, result dir 仍空)；**3 SFT 健康**: metamath_200k_600k GPU5 step5640/6250(90.2%) loss0.27 9.2s ETA~1.6h→~00:08；math_heavy_300k_600k GPU6 step5870/10507(55.9%) loss0.21 12.1s ETA~15.6h→~14:08；metamath_200k_openhermes_50k_600k GPU4 step1850/7812(23.7%) loss0.50 10.1s ETA~16.7h→~15:15；4 wait scripts 活；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345, MEMORY mtime22:20 12min前)；GPU0-3 root SGLang 91-96% / GPU4 99% / GPU5 100% / GPU6 100% / GPU7 idle；inbox 无新 posttrain 令(RUN_ID374)。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder humaneval 等完续 mbpp/bbh/mmlu；math_heavy/openhermes 继续监控。
+>
+> 📦 **wake3451（2026-12-28 22:20 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 89.1%/math_heavy 55.4%/openhermes 22.8%); vision.17 活; 无新令。
 >
 > 📦 **wake3450（2026-12-28 22:05 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 87.5%/math_heavy 54.6%/openhermes 21.6%); vision.17 活; 无新令。
 >
