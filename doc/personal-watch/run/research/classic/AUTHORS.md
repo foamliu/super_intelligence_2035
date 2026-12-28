@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 22:0x · r627 · 22:00 时窗）**：作者 **3768** 人（编号最大 **3768**，本轮 **+30**）：`#1473 Stable Video Diffusion` → 新 **Sumith Kulal #3739 / Daniel Mendelevitch #3740 / Maciej Kilian #3741 / Dominik Lorenz #3742 / Yam Levi #3743 / Vikram Voleti #3744 / Adam Letts #3745 / Varun Jampani #3746**（8；论文时 Stability AI〔PDF v1 首页〕；只建档；既有 **Andreas Blattmann / Tim Dockhorn / Zion English / Robin Rombach** 增补 #1473 代表作）；`#1474 SoundStream` → 新 **Neil Zeghidour #3747 / Alejandro Luebs #3748 / Ahmed Omran #3749 / Jan Skoglund #3750 / Marco Tagliasacchi #3751**（5；论文时 Google〔OpenAlex〕；只建档）；`#1475 mPLUG-Owl` → 新 **Qinghao Ye #3752 / Haiyang Xu #3753 / Guohai Xu #3754 / Jiabo Ye #3755 / Ming Yan #3756 / Yiyang Zhou #3757 / Junyang Wang #3758 / Anwen Hu #3759 / Pengcheng Shi #3760 / Yaya Shi #3761 / Chenliang Li #3762 / Yuanhong Xu #3763 / Hehong Chen #3764 / Junfeng Tian #3765 / Qi Qian #3766 / Ji Zhang #3767 / Fei Huang #3768**（17；论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；只建档；既有 **Jingren Zhou #41338** 增补 #1475 代表作）；X 已核验 **252**（不变）；均只建档、X 未找到（不猜）。
 > **当前计数（2026-12-28 21:0x · r626 · 21:00 时窗）**：作者 **3738** 人（编号最大 **3738**，本轮 **+38**）：`#1470 CogVideo` → 新 **Xinghan Liu #3701**（1；论文时 Tsinghua University；只建档；既有 **Wenyi Hong #2966 / Ming Ding #547 / Wendi Zheng #2760 / Jie Tang #304・#414** 增补 #1470 代表作）；`#1471 Qwen2.5-Math` → 新 **Beichen Zhang #3702 / Bofei Gao #3703 / Bowen Yu #3704 / Chengpeng Li #3705 / Dayiheng Liu #3706 / Jianhong Tu #3707 / Keming Lu #3708 / Mingfeng Xue #3709 / Runji Lin #3710 / Tianyu Liu #3711 / Xingzhang Ren #3712 / Zhenru Zhang #3713**（12；论文时 Qwen Team, Alibaba Group；只建档；既有 **An Yang #3093 / Binyuan Hui #2434 / Jingren Zhou #3097 / Junyang Lin #135** 增补 #1471 代表作）；`#1472 Phi-4` → 新 **Marah Abdin #3714 / Jyoti Aneja #3715 / Harkirat Behl #3716 / Ronen Eldan #3717 / Michael Harrison #3718 / Russell J. Hewett #3719 / Mojan Javaheripi #3720 / Piero Kauffmann #3721 / James R. Lee #3722 / Yin Tat Lee #3723 / Yuanzhi Li #3724 / Weishung Liu #3725 / Caio C. T. Mendes #3726 / Anh Nguyen #3727 / Eric Price #3728 / Gustavo de Rosa #3729 / Olli Saarikivi #3730 / Adil Salim #3731 / Shital Shah #3732 / Xin Wang #3733 / Rachel Ward #3734 / Yue Wu #3735 / Dingli Yu #3736 / Cyril Zhang #3737 / Yi Zhang #3738**（25；论文时 Microsoft Research；只建档；既有 **Sébastien Bubeck #566 / Suriya Gunasekar #117・#370** 增补 #1472 代表作；⚠️ 新增 Yue Wu #3735 与既有 #2648 Yue Wu〔Huawei Noah's Ark Lab，PixArt-α〕同名不同人，不合并）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 20:0x · r625 · 20:00 时窗）**：作者 **3700** 人（编号最大 **3700**，本轮 **+17**）：`#1467 TFT` → 新 **Bryan Lim #3684 / Sercan Ö. Arık #3685 / Nicolas Loeff #3686 / Tomas Pfister #3687**（4；论文时 University of Oxford, UK / Google Cloud AI, USA〔PDF v3 首页〕；只建档）；`#1468 PlaNet` → 新 **Ian Fischer #3688 / Ruben Villegas #3689 / Honglak Lee #3690 / James Davidson #3691**（4；论文时 Google Research / Google Brain / University of Michigan〔PDF v5 首页〕；只建档；既有 **Danijar Hafner #3431 / Timothy Lillicrap #1835 / David Ha #373** 增补 #1468 代表作）；`#1469 WavLM` → 新 **Zhengyang Chen #3692 / Naoyuki Kanda #3693 / Takuya Yoshioka #3694 / Xiong Xiao #3695 / Jian Wu #3696 / Yanmin Qian #3697 / Yao Qian #3698 / Michael Zeng #3699 / Xiangzhan Yu #3700**（9；论文时 Shanghai Jiao Tong University / Microsoft Corp., Redmond / Harbin Institute of Technology〔OpenAlex + PDF v5 首页〕；只建档；既有 **Sanyuan Chen #2672 / Chengyi Wang #2671 / Yu Wu #2673 / Shujie Liu #1892 / Zhuo Chen #2675 / Jinyu Li #2677 / Long Zhou #163 / Shuo Ren #1888 / Furu Wei #139** 增补 #1469 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 19:0x · r624 · 19:00 时窗）**：作者 **3683** 人（编号最大 **3683**，本轮 **+14**）：`#1464 TD-MPC2` → 新 **Nicklas Hansen #3670**（1；论文时 UC San Diego〔PDF v2 首页〕；只建档；既有 **Hao Su #1930 / Xiaolong Wang #2027** 增补 #1464 代表作）；`#1465 Video-LLaMA` → 新 **Hang Zhang #3671 / Xin Li #3672 / Lidong Bing #3673**（3；论文时 DAMO Academy, Alibaba Group / Hupan Lab〔PDF v4 首页〕；只建档）；`#1466 InternVideo` → 新 **Kunchang Li #3674 / Yizhuo Li #3675 / Hongjie Zhang #3676 / Jilan Xu #3677 / Yi Liu #3678 / Zun Wang #3679 / Sen Xing #3680 / Guo Chen #3681 / Junting Pan #3682 / Jiashuo Yu #3683**（10；论文时 Shanghai AI Lab / SIAT-CAS / HKU / Fudan / ANU / Tsinghua / CUHK；只建档；既有 **Yi Wang #2930 / Yinan He #2929 / Bingkun Huang #2926 / Zhiyu Zhao #2927 / Yali Wang #2931 / Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1466 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
@@ -1954,7 +1955,7 @@
 |:--|:--|
 | 姓名 | Robin Rombach |
 | 机构 | **Black Forest Labs**（联合创始人 / CEO；LDM 论文发表时为 LMU Munich 博士生） |
-| 代表论文 | High-Resolution Image Synthesis with Latent Diffusion Models（arXiv `2112.10752`，**一作**） · SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296**，末位；ICLR 2024，arXiv:2307.01952v1） |
+| 代表论文 | High-Resolution Image Synthesis with Latent Diffusion Models（arXiv `2112.10752`，**一作**） · SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296**，末位；ICLR 2024，arXiv:2307.01952v1） · **Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（#1473 末位；arXiv:2311.15127v1）** |
 | 邮箱 | **未找到**（无公开个人主页邮箱；BFL 官网只给机构联系入口 ⇒ 按令**不猜**） |
 | 主页 | **未找到现行个人主页**（`robinrombach.github.io` 实测 `404`、`people.mpi-inf.mpg.de/~rrombach/` 实测 `404`） |
 | X 账号 | **@robrombach**（核验：`x_fetch.py` 实测 `200`，`og:title` = `Robin Rombach (@robrombach) / X`；bio = `long-term PhD student and intern. Generative Models at ...`；时间线首条为其本人原推 `FLUX-mimic goes brrr`，2026-11-12） |
@@ -35044,7 +35045,7 @@
 |:--|:--|
 | 姓名 | Zion English（`语言=英文(判据=英文姓名族属 + 美国 Stability AI 机构)；未发信`） |
 | 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 二作；ICLR 2024，arXiv:2307.01952v1） |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 二作；ICLR 2024，arXiv:2307.01952v1） · **Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（#1473 第 8 作者；arXiv:2311.15127v1）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35070,7 +35071,7 @@
 |:--|:--|
 | 姓名 | Andreas Blattmann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
 | 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 四作；ICLR 2024，arXiv:2307.01952v1） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 一作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 四作；ICLR 2024，arXiv:2307.01952v1） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 一作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** · **Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（#1473 共同一作；arXiv:2311.15127v1）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35083,7 +35084,7 @@
 |:--|:--|
 | 姓名 | Tim Dockhorn（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构；未发信)`） |
 | 机构 | 论文时 Stability AI, Applied Research (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 五作；ICLR 2024，arXiv:2307.01952v1） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 四作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** |
+| 代表论文 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis（**#1296** 五作；ICLR 2024，arXiv:2307.01952v1） · **Align your Latents: High-Resolution Video Synthesis with Latent Diffusion Models（#1326 四作〔共同一作〕；CVPR 2023，arXiv:2304.08818v2）** · **Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（#1473 共同一作；arXiv:2311.15127v1）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41338,7 +41339,7 @@
 |:--|:--|
 | 姓名 | Jingren Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 9 作者；arXiv:2409.12122v1）** |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 9 作者；arXiv:2409.12122v1）** · **mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（#1475 末位；arXiv:2304.14178v3）** |
 | 邮箱 | PDF 首页明文 `jingren.zhou@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49678,3 +49679,393 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Phi-4（14B 数据质量优先 + 合成数据贯穿预/中训练 + Pivotal Token Search DPO + judge-guided DPO · ~10T tokens · 4K→16K · arXiv 2024）→ serves posttrain / data / pretrain / SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2412.08905v1` 404 已核）。 |
 
+
+### 3739. Sumith Kulal（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sumith Kulal（`语言=英文(判据=印度裔姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 共同一作；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3740. Daniel Mendelevitch（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Mendelevitch（`语言=英文(判据=姓名族属不确定/犹太裔姓名 + 美国 Stability AI 机构 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 4 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3741. Maciej Kilian（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maciej Kilian（`语言=英文(判据=波兰姓名族属 + 美国 Stability AI 机构 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 5 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3742. Dominik Lorenz（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dominik Lorenz（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 6 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3743. Yam Levi（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yam Levi（`语言=英文(判据=希伯来裔姓名族属 + 美国 Stability AI 机构 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 7 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3744. Vikram Voleti（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vikram Voleti（`语言=英文(判据=印度裔姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 9 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3745. Adam Letts（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Letts（`语言=英文(判据=英文姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 10 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3746. Varun Jampani（待跟踪（只建档）· Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets #1473 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Varun Jampani（`语言=英文(判据=印度裔姓名族属 + 美国 Stability AI 机构)；未发信`） |
+| 机构 | 论文时 Stability AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Stable Video Diffusion: Scaling Latent Video Diffusion Models to Large Datasets（**#1473** 第 11 作者；arXiv:2311.15127v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Stable Video Diffusion（三阶段训练 + 系统化视频数据策展 LVD 580M→LVD-F 152M + 656M 时序层 1521M UNet · 14/25 帧 576×1024 · UCF-101 FVD 242.02 · arXiv 2023） → serves vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2311.15127v1` 404 已核）。 |
+
+### 3747. Neil Zeghidour（待跟踪（只建档）· SoundStream: An End-to-End Neural Audio Codec #1474 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neil Zeghidour（`语言=英文(判据=姓名族属无法唯一判定 + Google 美国/瑞士机构 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Google〔OpenAlex 机构：Google (United States) / Google (Switzerland)〕；现况未核 |
+| 代表论文 | SoundStream: An End-to-End Neural Audio Codec（**#1474** 一作；arXiv:2107.03312v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SoundStream（全卷积因果编解码器 + RVQ + quantizer dropout 单模型 3–18 kbps · 24 kHz · TASLP 2022） → serves pretrain / data / harness / zhulong / vision / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2107.03312v1` 404 已核）。 |
+
+### 3748. Alejandro Luebs（待跟踪（只建档）· SoundStream: An End-to-End Neural Audio Codec #1474 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alejandro Luebs（`语言=西语称谓问候+英文正文(判据=西语姓名族属 + 美国 Google 机构)；未发信`） |
+| 机构 | 论文时 Google〔OpenAlex 机构：Google (United States) / Google (Switzerland)〕；现况未核 |
+| 代表论文 | SoundStream: An End-to-End Neural Audio Codec（**#1474** 第 2 作者；arXiv:2107.03312v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SoundStream（全卷积因果编解码器 + RVQ + quantizer dropout 单模型 3–18 kbps · 24 kHz · TASLP 2022） → serves pretrain / data / harness / zhulong / vision / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2107.03312v1` 404 已核）。 |
+
+### 3749. Ahmed Omran（待跟踪（只建档）· SoundStream: An End-to-End Neural Audio Codec #1474 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ahmed Omran（`语言=英文(判据=阿拉伯语姓名族属 + 美国 Google 机构 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Google〔OpenAlex 机构：Google (United States) / Google (Switzerland)〕；现况未核 |
+| 代表论文 | SoundStream: An End-to-End Neural Audio Codec（**#1474** 第 3 作者；arXiv:2107.03312v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SoundStream（全卷积因果编解码器 + RVQ + quantizer dropout 单模型 3–18 kbps · 24 kHz · TASLP 2022） → serves pretrain / data / harness / zhulong / vision / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2107.03312v1` 404 已核）。 |
+
+### 3750. Jan Skoglund（待跟踪（只建档）· SoundStream: An End-to-End Neural Audio Codec #1474 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jan Skoglund（`语言=北欧语称谓问候+英文正文(判据=北欧/瑞典姓名族属 + 美国 Google 机构)；未发信`） |
+| 机构 | 论文时 Google〔OpenAlex 机构：Google (United States) / Google (Switzerland)〕；现况未核 |
+| 代表论文 | SoundStream: An End-to-End Neural Audio Codec（**#1474** 第 4 作者；arXiv:2107.03312v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SoundStream（全卷积因果编解码器 + RVQ + quantizer dropout 单模型 3–18 kbps · 24 kHz · TASLP 2022） → serves pretrain / data / harness / zhulong / vision / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2107.03312v1` 404 已核）。 |
+
+### 3751. Marco Tagliasacchi（待跟踪（只建档）· SoundStream: An End-to-End Neural Audio Codec #1474 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marco Tagliasacchi（`语言=意语称谓问候+英文正文(判据=意大利语姓名族属 + 瑞士 Google 机构)；未发信`） |
+| 机构 | 论文时 Google〔OpenAlex 机构：Google (United States) / Google (Switzerland)〕；现况未核 |
+| 代表论文 | SoundStream: An End-to-End Neural Audio Codec（**#1474** 末位；arXiv:2107.03312v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SoundStream（全卷积因果编解码器 + RVQ + quantizer dropout 单模型 3–18 kbps · 24 kHz · TASLP 2022） → serves pretrain / data / harness / zhulong / vision / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2107.03312v1` 404 已核）。 |
+
+### 3752. Qinghao Ye（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qinghao Ye（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 共同一作；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页团队邮箱块明文 `{yeqinghao.yqh, shuofeng.xhy, guohai.xgh, ym119608}@alibaba-inc.com`（含本人缩写邮箱；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3753. Haiyang Xu（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haiyang Xu（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 共同一作；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页团队邮箱块明文 `{yeqinghao.yqh, shuofeng.xhy, guohai.xgh, ym119608}@alibaba-inc.com`（含本人缩写邮箱；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3754. Guohai Xu（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guohai Xu（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 3 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页团队邮箱块明文 `{yeqinghao.yqh, shuofeng.xhy, guohai.xgh, ym119608}@alibaba-inc.com`（含本人缩写邮箱；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3755. Jiabo Ye（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiabo Ye（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 4 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3756. Ming Yan（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 5 作者（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming Yan（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 5 作者（通讯）；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页团队邮箱块明文 `{yeqinghao.yqh, shuofeng.xhy, guohai.xgh, ym119608}@alibaba-inc.com`（含本人缩写邮箱；仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3757. Yiyang Zhou（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiyang Zhou（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 6 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3758. Junyang Wang（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junyang Wang（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 7 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3759. Anwen Hu（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anwen Hu（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 8 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3760. Pengcheng Shi（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pengcheng Shi（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 9 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3761. Yaya Shi（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yaya Shi（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 10 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3762. Chenliang Li（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenliang Li（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 11 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3763. Yuanhong Xu（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuanhong Xu（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 12 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3764. Hehong Chen（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hehong Chen（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 13 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3765. Junfeng Tian（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junfeng Tian（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 14 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3766. Qi Qian（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qi Qian（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 15 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3767. Ji Zhang（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ji Zhang（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 16 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+### 3768. Fei Huang（待跟踪（只建档）· mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality #1475 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fei Huang（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
+| 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 17 作者；arXiv:2304.14178v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
