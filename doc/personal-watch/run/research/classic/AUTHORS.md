@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 16:0x · r621 · 16:00 时窗）**：作者 **3650** 人（编号最大 **3650**，本轮 **+43**）：`#1455 Super-NaturalInstructions` → 新 **Pegah Alipoormolabashi #3608 / Yeganeh Kordi #3609 / … / Daniel Khashabi #3642**（35；论文时 Sharif Univ. of Tech. / Tehran Polytechnic / Arizona State Univ. / … / Johns Hopkins Univ.〔PDF v3 首页〕；只建档）；`#1456 Efficient Streaming Language Models with Attention Sinks` → 新 **Yuandong Tian #3643**（1；论文时 Meta AI〔PDF v4 首页〕；只建档）；`#1457 Language Models (Mostly) Know What They Know` → 新 **Saurav Kadavath #3644 / Eli Tran-Johnson #3645 / Sheer El-Showk #3646 / Tristan Hume #3647 / Stanislav Fort #3648 / Josh Jacobson #3649 / Sam Ringer #3650**（7；论文时 Anthropic〔PDF v4 首页〕；只建档）；既有 Yizhong Wang #66 / Swaroop Mishra #2038 / Yejin Choi #2939 / Noah A. Smith #202・#3228 / Hannaneh Hajishirzi #206・#3229 / Guangxuan Xiao #258・#165 / Beidi Chen #68 / Song Han #134・#441 / Mike Lewis #231 / Tom Conerly #2243 / … / Jared Kaplan #34 增补 #1455–#1457 代表作；均只建档，X 未找到（不猜，X 252 不变）。
 > **当前计数（2026-12-28 15:0x · r620 · 15:00 时窗）**：作者 **3607** 人（编号最大 **3607**，本轮 **+12**）：`#1452 Locating and Editing Factual Associations in GPT（ROME）` → 新 **Kevin Meng #3596 / David Bau #3597 / Alex Andonian #3598 / Yonatan Belinkov #3599**（4；论文时 MIT CSAIL / Northeastern University / Technion – IIT〔PDF v5 首页〕；只建档）；`#1453 LLM+P` → 新 **Bo Liu #3600 / Yuqian Jiang #3601 / Xiaohan Zhang #3602 / Shiqi Zhang #3603 / Joydeep Biswas #3604 / Peter Stone #3605**（6；论文时 UT Austin CS / SUNY Binghamton CS / Sony AI〔PDF v3 首页〕；只建档；⚠️ Bo Liu #3600 与既有 #2831〔DeepSeek LLM 共作〕同名不同人，未合并；既有 **Qiang Liu #399** 增补 #1453 代表作）；`#1454 Language Models Don't Always Say What They Think` → 新 **Miles Turpin #3606 / Julian Michael #3607**（2；论文时 NYU Alignment Research Group / Cohere / Anthropic〔PDF v2 首页〕；只建档；既有 **Ethan Perez #2184 / Samuel R. Bowman #2178** 增补 #1454 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 14:0x · r619 · 14:00 时窗）**：作者 **3595** 人（编号最大 **3595**，本轮 **+9**）：`#1449 Cognitive Architectures for Language Agents` → 新 **Theodore R. Sumers #3587 / Thomas L. Griffiths #3588**（2；论文时 Princeton University〔PDF v3 首页〕；只建档；既有 **Shunyu Yao #9 / Karthik Narasimhan #29** 增补 #1449 代表作）；`#1450 AutoCodeRover` → 新 **Yuntong Zhang #3589 / Haifeng Ruan #3590 / Zhiyu Fan #3591 / Abhik Roychoudhury #3592**（4；论文时 National University of Singapore〔PDF v3 首页〕；只建档）；`#1451 Mixture-of-Agents` → 新 **Junlin Wang #3593 / Jue Wang #3594 / Ben Athiwaratkun #3595**（3；论文时 Duke University / Together AI / University of Chicago / Stanford University〔PDF v1 首页〕；只建档；既有 **Ce Zhang #3553** 增补 #1451 代表作〔同名同一人疑似：ETH Zurich → University of Chicago / Together AI，未核〕、**James Zou #450** 增补 #1451 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 13:0x · r618 · 13:00 时窗）**：作者 **3586** 人（编号最大 **3586**，本轮 **+13**）：`#1446 Bottom-Up and Top-Down Attention` → 新 **Peter Anderson #3574 / Xiaodong He #3575 / Chris Buehler #3576 / Damien Teney #3577 / Mark Johnson #3578 / Stephen Gould #3579**（6；论文时 Australian National University / JD AI Research / Microsoft Research / University of Adelaide / Macquarie University〔PDF 首页〕；只建档；既有 **Lei Zhang #3539** 增补 #1446 代表作〔同名同机构 Microsoft，疑似同一人未核〕）；`#1447 Regularized Evolution` → 新 **Esteban Real #3580 / Alok Aggarwal #3581**（2；论文时 Google Brain, Mountain View〔PDF 首页〕；只建档；既有 **Yanping Huang #2015 / Quoc V. Le #247・#446** 增补 #1447 代表作）；`#1448 nnU-Net` → 新 **Fabian Isensee #3582 / Paul F. Jäger #3583 / Simon A. A. Kohl #3584 / Jens Petersen #3585 / Klaus H. Maier-Hein #3586**（5；论文时 DKFZ / University of Heidelberg / Heidelberg University Hospital〔PDF v1 首页〕；只建档）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -47968,3 +47969,562 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：CoT 忠实性 / 评测 → serves harness / posttrain / zhulong / data / pretrain / vision / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2305.04388v1`–`v2` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3608. Pegah Alipoormolabashi（待跟踪（只建档）· Super-NaturalInstructions #1455 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pegah Alipoormolabashi（`语言=英文(判据=姓名族属非中/日/韩 + Sharif Univ. of Tech. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Sharif Univ. of Tech.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 3 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3609. Yeganeh Kordi（待跟踪（只建档）· Super-NaturalInstructions #1455 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yeganeh Kordi（`语言=英文(判据=姓名族属非中/日/韩 + Tehran Polytechnic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Tehran Polytechnic〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 4 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3610. Amirreza Mirzaei（待跟踪（只建档）· Super-NaturalInstructions #1455 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amirreza Mirzaei（`语言=英文(判据=姓名族属非中/日/韩 + Sharif Univ. of Tech. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Sharif Univ. of Tech.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 5 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3611. Anjana Arunkumar（待跟踪（只建档）· Super-NaturalInstructions #1455 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anjana Arunkumar（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 6 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3612. Arjun Ashok（待跟踪（只建档）· Super-NaturalInstructions #1455 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arjun Ashok（`语言=英文(判据=姓名族属非中/日/韩 + PSG College of Tech. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 PSG College of Tech.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 7 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3613. Arut Selvan Dhanasekaran（待跟踪（只建档）· Super-NaturalInstructions #1455 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arut Selvan Dhanasekaran（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 8 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3614. Atharva Naik（待跟踪（只建档）· Super-NaturalInstructions #1455 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Atharva Naik（`语言=英文(判据=姓名族属非中/日/韩 + IIT Kharagpur 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 IIT Kharagpur〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 9 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3615. David Stap（待跟踪（只建档）· Super-NaturalInstructions #1455 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Stap（`语言=英文(判据=姓名族属非中/日/韩 + Univ. of Amsterdam 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Univ. of Amsterdam〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 10 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3616. Eshaan Pathak（待跟踪（只建档）· Super-NaturalInstructions #1455 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eshaan Pathak（`语言=英文(判据=姓名族属非中/日/韩 + UC Berkeley 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 11 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3617. Giannis Karamanolakis（待跟踪（只建档）· Super-NaturalInstructions #1455 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Giannis Karamanolakis（`语言=英文(判据=姓名族属非中/日/韩 + Columbia Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Columbia Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 12 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3618. Haizhi Gary Lai（待跟踪（只建档）· Super-NaturalInstructions #1455 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haizhi Gary Lai（`语言=中文(判据=拼音姓名族属 + 美国 Factored AI 机构；未发信)`） |
+| 机构 | 论文时 Factored AI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 13 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3619. Ishan Purohit（待跟踪（只建档）· Super-NaturalInstructions #1455 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ishan Purohit（`语言=英文(判据=姓名族属非中/日/韩 + Govt. Polytechnic Rajkot 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Govt. Polytechnic Rajkot〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 14 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3620. Ishani Mondal（待跟踪（只建档）· Super-NaturalInstructions #1455 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ishani Mondal（`语言=英文(判据=姓名族属非中/日/韩 + Microsoft Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 15 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3621. Jacob Anderson（待跟踪（只建档）· Super-NaturalInstructions #1455 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacob Anderson（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 16 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3622. Kirby Kuznia（待跟踪（只建档）· Super-NaturalInstructions #1455 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kirby Kuznia（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 17 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3623. Krima Doshi（待跟踪（只建档）· Super-NaturalInstructions #1455 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Krima Doshi（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 18 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3624. Maitreya Patel（待跟踪（只建档）· Super-NaturalInstructions #1455 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maitreya Patel（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 19 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3625. Kuntal Kumar Pal（待跟踪（只建档）· Super-NaturalInstructions #1455 第 20 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kuntal Kumar Pal（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 20 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3626. Mehrad Moradshahi（待跟踪（只建档）· Super-NaturalInstructions #1455 第 21 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mehrad Moradshahi（`语言=英文(判据=姓名族属非中/日/韩 + Stanford Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Stanford Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 21 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3627. Mihir Parmar（待跟踪（只建档）· Super-NaturalInstructions #1455 第 22 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mihir Parmar（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 22 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3628. Mirali Purohit（待跟踪（只建档）· Super-NaturalInstructions #1455 第 23 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mirali Purohit（`语言=英文(判据=姓名族属非中/日/韩 + Zycus Infotech 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Zycus Infotech〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 23 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3629. Neeraj Varshney（待跟踪（只建档）· Super-NaturalInstructions #1455 第 24 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neeraj Varshney（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 24 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3630. Phani Rohitha Kaza（待跟踪（只建档）· Super-NaturalInstructions #1455 第 25 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Phani Rohitha Kaza（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 25 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3631. Pulkit Verma（待跟踪（只建档）· Super-NaturalInstructions #1455 第 26 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pulkit Verma（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 26 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3632. Ravsehaj Singh Puri（待跟踪（只建档）· Super-NaturalInstructions #1455 第 27 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ravsehaj Singh Puri（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 27 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3633. Rushang Karia（待跟踪（只建档）· Super-NaturalInstructions #1455 第 28 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rushang Karia（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 28 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3634. Shailaja Keyur Sampat（待跟踪（只建档）· Super-NaturalInstructions #1455 第 29 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shailaja Keyur Sampat（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 29 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3635. Savan Doshi（待跟踪（只建档）· Super-NaturalInstructions #1455 第 30 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Savan Doshi（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 30 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3636. Siddhartha Mishra（待跟踪（只建档）· Super-NaturalInstructions #1455 第 31 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddhartha Mishra（`语言=英文(判据=姓名族属非中/日/韩 + Univ. of Massachusetts Amherst 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Univ. of Massachusetts Amherst〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 31 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3637. Sujan Reddy（待跟踪（只建档）· Super-NaturalInstructions #1455 第 32 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sujan Reddy（`语言=英文(判据=姓名族属非中/日/韩 + National Inst. of Tech. Karnataka 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 National Inst. of Tech. Karnataka〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 32 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3638. Sumanta Patro（待跟踪（只建档）· Super-NaturalInstructions #1455 第 33 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sumanta Patro（`语言=英文(判据=姓名族属非中/日/韩 + TCS Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 TCS Research〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 33 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3639. Tanay Dixit（待跟踪（只建档）· Super-NaturalInstructions #1455 第 34 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tanay Dixit（`语言=英文(判据=姓名族属非中/日/韩 + IIT Madras 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 IIT Madras〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 34 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3640. Xudong Shen（待跟踪（只建档）· Super-NaturalInstructions #1455 第 35 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xudong Shen（`语言=中文(判据=拼音姓名族属 + 新加坡 National Univ. of Singapore 机构；未发信)`） |
+| 机构 | 论文时 National Univ. of Singapore〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 35 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3641. Chitta Baral（待跟踪（只建档）· Super-NaturalInstructions #1455 第 36 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chitta Baral（`语言=英文(判据=姓名族属非中/日/韩 + Arizona State Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Arizona State Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 36 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3642. Daniel Khashabi（待跟踪（只建档）· Super-NaturalInstructions #1455 第 40 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Khashabi（`语言=英文(判据=姓名族属非中/日/韩 + Johns Hopkins Univ. 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Johns Hopkins Univ.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Super-NaturalInstructions: Generalization via Declarative Instructions on 1600+ NLP Tasks（**#1455** 第 40 作者；EMNLP 2022，arXiv:2204.07705v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令泛化基准（1,616 任务 / 76 类型 / 55 语言）+ Tk-Instruct → serves posttrain / data / harness / pretrain / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2204.07705v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3643. Yuandong Tian（待跟踪（只建档）· Efficient Streaming Language Models with Attention Sinks #1456 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuandong Tian（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Efficient Streaming Language Models with Attention Sinks（**#1456** 第 2 作者；ICLR 2024，arXiv:2309.17453v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：attention sink + 流式 KV 缓存（4M tokens / 22.2×）→ serves pretrain / zhulong / harness / posttrain / data / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2309.17453v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3644. Saurav Kadavath（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saurav Kadavath（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 1 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF v4 脚注明文 `{saurav, jared}@anthropic.com`（通讯邮箱；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3645. Eli Tran-Johnson（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eli Tran-Johnson（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 10 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3646. Sheer El-Showk（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sheer El-Showk（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 12 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3647. Tristan Hume（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tristan Hume（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 15 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3648. Stanislav Fort（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stanislav Fort（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 19 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3649. Josh Jacobson（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 22 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Josh Jacobson（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 22 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3650. Sam Ringer（待跟踪（只建档）· Language Models (Mostly) Know What They Know #1457 第 28 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sam Ringer（`语言=英文(判据=姓名族属非中/日/韩 + Anthropic 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Anthropic〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Language Models (Mostly) Know What They Know（**#1457** 第 28 作者；arXiv 2022，arXiv:2207.05221v4） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
