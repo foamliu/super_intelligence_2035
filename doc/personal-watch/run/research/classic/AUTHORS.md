@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 08:0x · r613 · 08:00 时窗）**：作者 **3535** 人（编号最大 **3535**，本轮 **+78**）：`#1431 Ego4D` → 新 **Kristen Grauman #3458 / Andrew Westbury #3459 / … / Mingfei Yan #3532**（75；论文时 Facebook AI Research (FAIR) / UT Austin / University of Minnesota 等 20 机构〔PDF 首页〕；只建档；既有 **Rohit Girdhar #1674 / Dhruv Batra #621 / Christoph Feichtenhofer #2457 / Bernard Ghanem #314 / Aude Oliva #2073 / Jianbo Shi #1414 / Mike Zheng Shou #297 / Antonio Torralba #2074 / Lorenzo Torresani #627 / Jitendra Malik #1415** 增补 #1431 代表作）；`#1432 GIT` → 新 **Xiaowei Hu #3533**（1；论文时 Microsoft Cloud and AI〔PDF 首页〕；只建档；既有 **Jianfeng Wang #3266 / Zhengyuan Yang #3263 / Linjie Li #3264 / Kevin Lin #3265 / Zhe Gan #3456 / Zicheng Liu #3268 / Ce Liu #2454 / Lijuan Wang #3269** 增补 #1432 代表作）；`#1433 Mip-NeRF 360` → 新 **Dor Verbin #3534 / Peter Hedman #3535**（2；论文时 Google Research / Harvard University〔PDF 首页〕；只建档；既有 **Jonathan T. Barron #2298 / Ben Mildenhall #266 / Pratul P. Srinivasan #267** 增补 #1433 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 07:0x · r612 · 07:00 时窗）**：作者 **3457** 人（编号最大 **3457**，本轮 **+16**）：`#1428 PatchTST` → 新 **Yuqi Nie #3442 / Nam H. Nguyen #3443 / Phanwadee Sinthong #3444 / Jayant Kalagnanam #3445**（4；论文时 Princeton University / IBM Research〔PDF 首页〕；只建档）；`#1429 FNO` → 新 **Zongyi Li #3446 / Nikola Kovachki #3447 / Kamyar Azizzadenesheli #3448 / Burigede Liu #3449 / Kaushik Bhattacharya #3450 / Andrew Stuart #3451**（6；论文时 California Institute of Technology / Purdue University〔PDF 首页〕；只建档；既有 **Anima Anandkumar #129** 增补 #1429 代表作）；`#1430 UNITER` → 新 **Yen-Chun Chen #3452 / Licheng Yu #3453 / Ahmed El Kholy #3454 / Faisal Ahmed #3455 / Zhe Gan #3456 / Jingjing Liu #3457**（6；论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；只建档；既有 **Linjie Li #3264 / Yu Cheng #2323** 增补 #1430 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 06:0x · r611 · 06:00 时窗）**：作者 **3441** 人（编号最大 **3441**，本轮 **+11**）：`#1425 Mastering Atari with Discrete World Models` → 新 **Danijar Hafner #3431**（1；论文时 Google Research〔PDF 首页〕；X 已核验 @danijarh（见 X 台账 #49）；只建档；既有 **Timothy Lillicrap #1835 / Mohammad Norouzi #425 / Jimmy Ba #100** 增补 #1425 代表作）；`#1426 Video PreTraining (VPT)` → 新 **Ilge Akkaya #3432 / Peter Zhokhov #3433 / Joost Huizinga #3434 / Jie Tang #3435 / Brandon Houghton #3436 / Raul Sampedro #3437**（6；论文时 OpenAI〔Jeff Clune 兼 University of British Columbia〕〔PDF 首页〕；只建档；⚠️ Jie Tang #3435〔OpenAI〕与既有 #304/#414〔唐杰，清华〕同名不同机构未合并；既有 **Bowen Baker #2146 / Adrien Ecoffet #2149 / Jeff Clune #112** 增补 #1426 代表作）；`#1427 VIMA` → 新 **Agrim Gupta #3438 / Zichen Zhang #3439 / Yongqiang Dou #3440 / Yanjun Chen #3441**（4；论文时 Stanford University / Macalester College (now at Allen Institute for AI) / Tsinghua University〔PDF 首页〕；只建档；既有 **Yunfan Jiang #2626 / Guanzhi Wang #2625 / Fei-Fei Li #1795 / Anima Anandkumar #129 / Yuke Zhu #1827 / Jim Fan (Linxi Fan) #104** 增补 #1427 代表作）；均只建档，X **252** 不变（Danijar 已计入既有 @danijarh，其余未找到可核 X，不猜）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 05:0x · r610 · 05:00 时窗）**：作者 **3430** 人（编号最大 **3430**，本轮 **+14**）：`#1422 EAST` → 新 **He Wen #3417 / Yuzhi Wang #3418 / Shuchang Zhou #3419 / Weiran He #3420 / Jiajun Liang #3421**（5；论文时 Megvii Technology Inc., Beijing〔PDF 首页〕；只建档；既有 **Xinyu Zhou #2204 / Cong Yao #3357** 增补 #1422 代表作）；`#1423 CRAFT` → 新 **Youngmin Baek #3422 / Bado Lee #3423 / Hwalsuk Lee #3424**（3；论文时 Clova AI Research, NAVER Corp.〔PDF 首页〕；只建档；既有 **Dongyoon Han #2950 / Sangdoo Yun #601** 增补 #1423 代表作）；`#1424 TrOCR` → 新 **Minghao Li #3425 / Jingye Chen #3426 / Yijuan Lu #3427 / Dinei Florencio #3428 / Cha Zhang #3429 / Zhoujun Li #3430**（6；论文时 Beihang University / Microsoft Corporation〔PDF 首页〕；只建档；既有 **Tengchao Lv #2683 / Lei Cui #2684 / Furu Wei #139** 增补 #1424 代表作）；均只建档，X 未找到新（不猜）；语言判据见各条 `语言=…(判据=…)`。
@@ -4259,7 +4260,7 @@
 |:--|:--|
 | 姓名 | Ben Mildenhall（英语姓名族属 ⇒ 英文信） |
 | 机构 | **Google Research**（NeRF 一作；UC Berkeley 博士，导师 Ren Ng） |
-| 代表论文 | **NeRF**（`2003.08934`，B 轨 #286，一作）· Mip-NeRF 系列 · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 四作；ICLR 2023，arXiv:2209.14988v1）** |
+| 代表论文 | **NeRF**（`2003.08934`，B 轨 #286，一作）· Mip-NeRF 系列 · **DreamFusion: Text-to-3D using 2D Diffusion（#1222 四作；ICLR 2023，arXiv:2209.14988v1）** · Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields（**#1433** 二作；CVPR 2022 pp.5460–5469，DOI `10.1109/CVPR52688.2022.00539`，arXiv:2111.12077v3） |
 | 邮箱 | **me@bmild.com** / **A**（本人主页 `https://bmild.github.io/` 页内明文，2026-11-20 实测 `200` / 86,655 B） |
 | 主页 | <https://bmild.github.io/>（`200` / 86,655 B） |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜 handle） |
@@ -4272,7 +4273,7 @@
 |:--|:--|
 | 姓名 | Pratul P. Srinivasan（印度裔姓名族属 ⇒ 英文信） |
 | 机构 | **Google Research**（NeRF 二作；UC Berkeley 博士） |
-| 代表论文 | **NeRF**（`2003.08934`，B 轨 #286，二作）· Mip-NeRF 360 等 |
+| 代表论文 | **NeRF**（`2003.08934`，B 轨 #286，二作）· Mip-NeRF 360 等 · Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields（**#1433** 四作；CVPR 2022 pp.5460–5469，DOI `10.1109/CVPR52688.2022.00539`，arXiv:2111.12077v3） |
 | 邮箱 | **pratul.srinivasan@gmail.com** / **A**（本人主页 `https://pratulsrinivasan.github.io/` 页内明文，2026-11-20 实测 `200` / 109,065 B） |
 | 主页 | <https://pratulsrinivasan.github.io/>（`200` / 109,065 B） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -4662,7 +4663,7 @@
 |:--|:--|
 | 姓名 | Mike Zheng Shou（拼音姓名族属 ⇒ 中文全文发信） |
 | 机构 | **National University of Singapore（NUS）** Associate Professor（Presidential Young Professorship；Show Lab 负责人）；Forbes 30 under 30 Asia；曾任职 Facebook AI 与 Columbia University（Show Lab 主页与 X 简介 2026-11-21 21:0x 实测原文） |
-| 代表论文 | **Show-o**（`2408.12528`，B 轨 #322，末位）· Show Lab 视频 / 多模态方向系列（其余论文 ID 本线未逐篇核 ⇒ 不写编号） |
+| 代表论文 | **Show-o**（`2408.12528`，B 轨 #322，末位）· Show Lab 视频 / 多模态方向系列（其余论文 ID 本线未逐篇核 ⇒ 不写编号） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | **A 级** `mike.zheng.shou AT gmail.com`（Show Lab 主页 `https://sites.google.com/view/showlab` 经代理实测 `HTTP 200` / 161,838 B，页内原文 `Contact : mike.zheng.shou AT gmail.com`；`AT` 按站内写法还原为 `@`） |
 | 主页 | <https://sites.google.com/view/showlab>（个人站 `mikezhengshou.com` 连续两次 25 s 超时 ⇒ 未取；不据此判断不存在） |
 | X 账号 | **@MikeShou1**（双源核验 2026-11-21 21:0x：X 页 `x.com/MikeShou1` 经代理 `200` / 181,115 B，`og:title` = `Mike Shou (@MikeShou1) on X`、`og:description` = `Assoc Prof at NUS. Forbes 30 under 30 Asia. Previously at Facebook AI and Columbia U...`；Show Lab 主页页内也挂 `twitter.com/MikeShou1`） |
@@ -4884,7 +4885,7 @@
 |:--|:--|
 | 姓名 | Bernard Ghanem（黎巴嫩 / 阿拉伯姓名族属 ⇒ `语言=英文`；未发信，仅建档） |
 | 机构 | **KAUST**（ECE 教授；IVUL 负责人；GenAI 卓越中心主席 / 主任） |
-| 代表论文 | **CAMEL**（`2303.17760`，B 轨 #346，**末位 / 通讯方向**）· 另有视觉跟踪 / 视频理解（IVUL）主线 |
+| 代表论文 | **CAMEL**（`2303.17760`，B 轨 #346，**末位 / 通讯方向**）· 另有视觉跟踪 / 视频理解（IVUL）主线 · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | **bernard.ghanem@kaust.edu.sa**（来源：KAUST 官方教职页 `https://cemse.kaust.edu.sa/profiles/bernard-ghanem` 经代理 `200` / 57,887 B，页内明文命中；仅建档，本窗不发） |
 | 主页 | <https://www.bernardghanem.com/>（`200` / 119,915 B；`/contact` 无明文邮箱，为 JS 渲染） |
 | X 账号 | **未找到**（`@bernardghanem` 仅 3 followers / `@bernard_ghanem` 仅 4 followers 且 bio 为 `beirut` ⇒ 均判为同名他人，**不记**） |
@@ -8888,7 +8889,7 @@
 |:--|:--|
 | 姓名 | Dhruv Batra（职业名；印度裔，本线不臆断汉字） |
 | 机构 | **Georgia Institute of Technology × Yutori AI（Co-founder & Chief Scientist；前 Meta FAIR 具身 AI 负责人）**（Grad-CAM `1610.02391` 共同作者） |
-| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 二作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；**Making the V in VQA Matter（VQA v2；#1382 四作；CVPR 2017，arXiv:1612.00837v3，论文时 Georgia Institute of Technology）**；视觉与语言 / 具身 agent 方向 |
+| 代表论文 | **Grad-CAM**（`1610.02391`，B 轨 **#658**，共同作者，IJCV 2019）；**VQA: Visual Question Answering**（**#1058**，ICCV 2015，共同作者，r487 增补）；**ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks**（**#1371** 二作；NeurIPS 2019，arXiv:1908.02265v1，论文时 Georgia Institute of Technology / Facebook AI Research）；**Making the V in VQA Matter（VQA v2；#1382 四作；CVPR 2017，arXiv:1612.00837v3，论文时 Georgia Institute of Technology）**；视觉与语言 / 具身 agent 方向 · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | `dbatra@gatech.edu`（B 级：2016 论文 PDF 首页明文；现机构为 Yutori，**可能失效、不据此发信**；主页未列明文邮箱） |
 | 主页 | <https://dhruvbatra.com/>（`200`；`dhruvbatra.github.io` 302 跳同一页） |
 | X 账号 | **@DhruvBatra_**（双源：本人主页外链 `twitter.com/DhruvBatra_`〔另 `@DhruvBatraDB` 实测 `404`〕+ `x.com/DhruvBatra_` `200`，`og:title`=`Dhruv Batra (@DhruvBatra_) on X`，bio=`Co-founder & Chief Scientist @yutori_ai ... @GeorgiaTech.`） |
@@ -8966,7 +8967,7 @@
 |:--|:--|
 | 姓名 | Lorenzo Torresani（`语言=英文(判据=意大利/英语姓名族属 + 美国机构)`） |
 | 机构 | **Dartmouth College（教授）· Meta AI**（TimeSformer `2102.05095` 资深作者 / 通讯机构；B 轨 #662） |
-| 代表论文 | **Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）**（`2102.05095`，B 轨 #662，资深作者，ICML 2021） · **Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）**（**#1375** 四作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4；论文时 Dartmouth College / Facebook AI Research） |
+| 代表论文 | **Is Space-Time Attention All You Need for Video Understanding?（TimeSformer）**（`2102.05095`，B 轨 #662，资深作者，ICML 2021） · **Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）**（**#1375** 四作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4；论文时 Dartmouth College / Facebook AI Research） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | **未找到 A 级**（Dartmouth 主页 `cs.dartmouth.edu/~lorenzo/` 本窗 `000` 不可达；TimeSformer PDF 仅载一作 Bertasius 的 Correspondence `gberta@seas.upenn.edu` ⇒ 无本人明文邮箱，不猜） |
 | 主页 | <https://www.cs.dartmouth.edu/~lorenzo/>（本窗 `000` 不可达，待网络恢复复核） |
 | X 账号 | 未找到 X（主页不可达、未读到绑定外链，不猜） |
@@ -19200,7 +19201,7 @@
 |:--|:--|
 | 姓名 | Jianbo Shi（`语言=中文(判据=华人姓名族属 Jianbo Shi + 美国机构 UPenn；未发信)`） |
 | 机构 | 论文时：Carnegie Mellon University（PDF 首页 / OpenAlex）；现：University of Pennsylvania（SEAS；主页 `https://jianbo-shi.github.io/`） |
-| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，一作） |
+| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，一作） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | **A 级** `jshi@seas.upenn.edu`（主页 <https://jianbo-shi.github.io/> `200` / 34,997 B 页内 `mailto:jshi@seas.upenn.edu` 明文；`https://www.cis.upenn.edu/~jshi/` 重定向到该页；2026-12-19 核验） |
 | 主页 | <https://jianbo-shi.github.io/>（`200` / 34,997 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -19213,7 +19214,7 @@
 |:--|:--|
 | 姓名 | Jitendra Malik（`语言=英文(判据=印度裔姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时：University of California, Berkeley（PDF 首页 / OpenAlex）；现：UC Berkeley EECS Professor（主页 `https://people.eecs.berkeley.edu/~malik/`） |
-| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，四作；CVPR 2014；论文时 UC Berkeley）· **SlowFast Networks for Video Recognition**（**#1259** 三作；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research） |
+| 代表论文 | Normalized Cuts and Image Segmentation（**#986**，IEEE TPAMI 22(8):888–905，2000，二作）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，四作；CVPR 2014；论文时 UC Berkeley）· **SlowFast Networks for Video Recognition**（**#1259** 三作；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八十五作（末位）；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | **A 级** `malik@berkeley.edu`（主页 <https://people.eecs.berkeley.edu/~malik/> `200` / 18,379 B 明文 `malik@berkeley.edu`；2026-12-19 核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~malik/>（`200` / 18,379 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -22651,7 +22652,7 @@
 |:--|:--|
 | 姓名 | Rohit Girdhar（`语言=英文(判据=印度姓名族属 + 论文时 FAIR, Meta AI；未发信)`） |
 | 机构 | 论文时 **FAIR, Meta AI**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 一作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Masked-attention Mask Transformer for Universal Image Segmentation（Mask2Former）**（**#1201** 末位；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） |
+| 代表论文 | ImageBind: One Embedding Space To Bind Them All（**#1079** 一作；CVPR 2023 pp.15180–15190，DOI `10.1109/CVPR52729.2023.01457`）· **Masked-attention Mask Transformer for Universal Image Segmentation（Mask2Former）**（**#1201** 末位；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | PDF 首页无明文邮箱（机构署名）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27874,7 +27875,7 @@
 |:--|:--|
 | 姓名 | Aude Oliva（`语言=法文称谓+英文正文(判据=法文姓名族属 Aude Oliva + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 四作；CVPR 2016，arXiv:1512.04150v1） |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 四作；CVPR 2016，arXiv:1512.04150v1） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `oliva@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27887,7 +27888,7 @@
 |:--|:--|
 | 姓名 | Antonio Torralba（`语言=西班牙语称谓+英文正文(判据=西班牙姓名族属 Antonio Torralba + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Computer Science and Artificial Intelligence Laboratory, MIT〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 五作/末位；CVPR 2016，arXiv:1512.04150v1） · **Dataset Distillation（#1238，三作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
+| 代表论文 | Learning Deep Features for Discriminative Localization（**#1185** 五作/末位；CVPR 2016，arXiv:1512.04150v1） · **Dataset Distillation（#1238，三作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `torralba@csail.mit.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30934,7 +30935,7 @@
 |:--|:--|
 | 姓名 | Jonathan T. Barron（`语言=英文(判据=英语姓名族属 + 美国 Google Research 机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | DreamFusion: Text-to-3D using 2D Diffusion（**#1222** 三作；ICLR 2023，arXiv:2209.14988v1） |
+| 代表论文 | DreamFusion: Text-to-3D using 2D Diffusion（**#1222** 三作；ICLR 2023，arXiv:2209.14988v1） · Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields（**#1433** 一作；CVPR 2022 pp.5460–5469，DOI `10.1109/CVPR52688.2022.00539`，arXiv:2111.12077v3） |
 | 邮箱 | PDF 首页明文 `barron@google.com`（2022；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32962,8 +32963,8 @@
 |:--|:--|
 | 姓名 | Ce Liu（`语言=中文(判据=拼音姓名族属 Ce Liu + Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；PDF 脚注现所属 Microsoft Azure AI；现况未核 |
-| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 四作；arXiv:2202.04200v1 / CVPR 2022） |
-| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
+| 代表论文 | MaskGIT: Masked Generative Image Transformer（**#1256** 四作；arXiv:2202.04200v1 / CVPR 2022） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 八作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱；GIT #1432 PDF 首页明文 2022 旧邮箱 `ce.liu@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -33001,7 +33002,7 @@
 |:--|:--|
 | 姓名 | Christoph Feichtenhofer（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Christoph Feichtenhofer + 美国 FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | SlowFast Networks for Video Recognition（**#1259** 一作；arXiv:1812.03982v3 / ICCV 2019；论文时 FAIR） |
+| 代表论文 | SlowFast Networks for Video Recognition（**#1259** 一作；arXiv:1812.03982v3 / ICCV 2019；论文时 FAIR） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43482,8 +43483,8 @@
 |:--|:--|
 | 姓名 | Zhengyuan Yang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 一作（Core Contributor；共 7 位）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
-| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 一作（Core Contributor；共 7 位）；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 二作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `zhengyang@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -43495,7 +43496,7 @@
 |:--|:--|
 | 姓名 | Linjie Li（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 二作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） · UNITER: UNiversal Image-TExt Representation Learning（**#1430** 二作（共同一作 *）；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 二作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） · UNITER: UNiversal Image-TExt Representation Learning（**#1430** 二作（共同一作 *）；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 四作；TMLR 2022，arXiv:2205.14100v5） |
 | 邮箱 | PDF 首页（#1410）未列个人明文邮箱；UNITER #1430 PDF 首页明文 2019 旧邮箱 `lindsey.li@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43508,8 +43509,8 @@
 |:--|:--|
 | 姓名 | Kevin Lin（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 三作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
-| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 三作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 五作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `keli@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -43521,8 +43522,8 @@
 |:--|:--|
 | 姓名 | Jianfeng Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 四作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） |
-| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 四作（Core Contributor）；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 一作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `jianfw@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -43547,8 +43548,8 @@
 |:--|:--|
 | 姓名 | Zicheng Liu（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 六作；arXiv:2309.17421v2 / arXiv 预印本 2023） |
-| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 六作；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 七作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `zliu@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -43560,8 +43561,8 @@
 |:--|:--|
 | 姓名 | Lijuan Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） |
-| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `lijuanw@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -45991,7 +45992,7 @@
 |:--|:--|
 | 姓名 | Zhe Gan（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 六作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） |
+| 代表论文 | UNITER: UNiversal Image-TExt Representation Learning（**#1430** 六作；ECCV 2020 LNCS pp.104–120，DOI `10.1007/978-3-030-58577-8_7`，arXiv:1909.11740v3） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 六作；TMLR 2022，arXiv:2205.14100v5） |
 | 邮箱 | PDF 首页明文 `zhe.gan@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -46010,3 +46011,1018 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：条件掩码 + OT 词-区对齐 WRA + 单流 86M/303M 预训练 + 6 任务 SOTA → serves pretrain / vision / data / harness / designflow / zhulong / SLM；未发信：无 xianlun 中文版（`/abs/1909.11740v1`、`v3` 404 已核）+ 明文邮箱仅记录（不猜）。 |
+
+### 3458. Kristen Grauman（待跟踪（只建档）· Ego4D #1431 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kristen Grauman（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research (FAIR) / UT Austin 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR) / University of Texas at Austin〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3459. Andrew Westbury（待跟踪（只建档）· Ego4D #1431 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Westbury（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3460. Eugene Byrne（待跟踪（只建档）· Ego4D #1431 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene Byrne（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3461. Zachary Chavis（待跟踪（只建档）· Ego4D #1431 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zachary Chavis（`语言=英文(判据=英文姓名族属 + 美国 University of Minnesota 机构；未发信)`） |
+| 机构 | 论文时 University of Minnesota〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3462. Antonino Furnari（待跟踪（只建档）· Ego4D #1431 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antonino Furnari（`语言=Italiano问候+English正文(判据=意大利姓名族属 + 意大利 University of Catania 机构；未发信)`） |
+| 机构 | 论文时 University of Catania〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3463. Jackson Hamburger（待跟踪（只建档）· Ego4D #1431 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jackson Hamburger（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3464. Hao Jiang（待跟踪（只建档）· Ego4D #1431 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Jiang（`语言=中文(判据=拼音姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3465. Miao Liu（待跟踪（只建档）· Ego4D #1431 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miao Liu（`语言=中文(判据=拼音姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3466. Xingyu Liu（待跟踪（只建档）· Ego4D #1431 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xingyu Liu（`语言=中文(判据=拼音姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3467. Miguel Martin（待跟踪（只建档）· Ego4D #1431 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miguel Martin（`语言=Español问候+English正文(判据=西班牙姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3468. Tushar Nagarajan（待跟踪（只建档）· Ego4D #1431 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tushar Nagarajan（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI Research (FAIR) / UT Austin 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR) / University of Texas at Austin〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3469. Ilija Radosavovic（待跟踪（只建档）· Ego4D #1431 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilija Radosavovic（`语言=英文(判据=塞尔维亚/南欧姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3470. Santhosh Kumar Ramakrishnan（待跟踪（只建档）· Ego4D #1431 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Santhosh Kumar Ramakrishnan（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI Research (FAIR) / UT Austin 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR) / University of Texas at Austin〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3471. Fiona Ryan（待跟踪（只建档）· Ego4D #1431 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fiona Ryan（`语言=英文(判据=英文姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3472. Jayant Sharma（待跟踪（只建档）· Ego4D #1431 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jayant Sharma（`语言=英文(判据=印度姓名族属 + 美国 University of Minnesota 机构；未发信)`） |
+| 机构 | 论文时 University of Minnesota〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3473. Michael Wray（待跟踪（只建档）· Ego4D #1431 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Wray（`语言=英文(判据=英文姓名族属 + 英国 University of Bristol 机构；未发信)`） |
+| 机构 | 论文时 University of Bristol〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3474. Mengmeng Xu（待跟踪（只建档）· Ego4D #1431 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengmeng Xu（`语言=中文(判据=拼音姓名族属 + 沙特 KAUST 机构；未发信)`） |
+| 机构 | 论文时 King Abdullah University of Science and Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3475. Eric Zhongcong Xu（待跟踪（只建档）· Ego4D #1431 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Zhongcong Xu（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 十九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3476. Chen Zhao（待跟踪（只建档）· Ego4D #1431 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Zhao（`语言=中文(判据=拼音姓名族属 + 沙特 KAUST 机构；未发信)`） |
+| 机构 | 论文时 King Abdullah University of Science and Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3477. Siddhant Bansal（待跟踪（只建档）· Ego4D #1431 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddhant Bansal（`语言=英文(判据=印度姓名族属 + 印度 IIIT Hyderabad 机构；未发信)`） |
+| 机构 | 论文时 International Institute of Information Technology, Hyderabad〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3478. Vincent Cartillier（待跟踪（只建档）· Ego4D #1431 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent Cartillier（`语言=Français问候+English正文(判据=法语姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR) / Georgia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3479. Sean Crane（待跟踪（只建档）· Ego4D #1431 二十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sean Crane（`语言=英文(判据=英文姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3480. Tien Do（待跟踪（只建档）· Ego4D #1431 二十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tien Do（`语言=英文(判据=越南姓名族属 + 美国 University of Minnesota 机构；未发信)`） |
+| 机构 | 论文时 University of Minnesota〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3481. Morrie Doulaty（待跟踪（只建档）· Ego4D #1431 二十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Morrie Doulaty（`语言=英文(判据=英文姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3482. Akshay Erapalli（待跟踪（只建档）· Ego4D #1431 二十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Akshay Erapalli（`语言=英文(判据=印度姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3483. Adriano Fragomeni（待跟踪（只建档）· Ego4D #1431 二十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adriano Fragomeni（`语言=Italiano问候+English正文(判据=意大利姓名族属 + 英国 University of Bristol 机构；未发信)`） |
+| 机构 | 论文时 University of Bristol〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3484. Qichen Fu（待跟踪（只建档）· Ego4D #1431 三十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qichen Fu（`语言=中文(判据=拼音姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3485. Abrham Gebreselasie（待跟踪（只建档）· Ego4D #1431 三十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abrham Gebreselasie（`语言=英文(判据=埃塞俄比亚姓名族属 + CMU Africa 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University Africa〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3486. Cristina González（待跟踪（只建档）· Ego4D #1431 三十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cristina González（`语言=Español问候+English正文(判据=西班牙姓名族属 + 哥伦比亚 Universidad de los Andes 机构；未发信)`） |
+| 机构 | 论文时 Universidad de los Andes〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3487. James Hillis（待跟踪（只建档）· Ego4D #1431 三十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Hillis（`语言=英文(判据=英文姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3488. Xuhua Huang（待跟踪（只建档）· Ego4D #1431 三十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuhua Huang（`语言=中文(判据=拼音姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3489. Yifei Huang（待跟踪（只建档）· Ego4D #1431 三十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yifei Huang（`语言=中文(判据=拼音姓名族属 + 日本 University of Tokyo 机构；未发信)`） |
+| 机构 | 论文时 University of Tokyo〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3490. Wenqi Jia（待跟踪（只建档）· Ego4D #1431 三十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenqi Jia（`语言=中文(判据=拼音姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3491. Weslie Khoo（待跟踪（只建档）· Ego4D #1431 三十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weslie Khoo（`语言=中文(判据=华人姓名族属 Khoo + 美国 Indiana University 机构；未发信)`） |
+| 机构 | 论文时 Indiana University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3492. Jáchym Kolář（待跟踪（只建档）· Ego4D #1431 三十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jáchym Kolář（`语言=英文(判据=捷克姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3493. Satwik Kottur（待跟踪（只建档）· Ego4D #1431 三十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Satwik Kottur（`语言=英文(判据=印度姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 三十九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3494. Anurag Kumar（待跟踪（只建档）· Ego4D #1431 四十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anurag Kumar（`语言=英文(判据=印度姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3495. Federico Landini（待跟踪（只建档）· Ego4D #1431 四十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Federico Landini（`语言=Italiano问候+English正文(判据=意大利姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3496. Chao Li（待跟踪（只建档）· Ego4D #1431 四十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chao Li（`语言=中文(判据=拼音姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3497. Yanghao Li（待跟踪（只建档）· Ego4D #1431 四十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanghao Li（`语言=中文(判据=拼音姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3498. Zhenqiang Li（待跟踪（只建档）· Ego4D #1431 四十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenqiang Li（`语言=中文(判据=拼音姓名族属 + 日本 University of Tokyo 机构；未发信)`） |
+| 机构 | 论文时 University of Tokyo〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3499. Karttikeya Mangalam（待跟踪（只建档）· Ego4D #1431 四十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karttikeya Mangalam（`语言=英文(判据=印度姓名族属 + 美国 UTC Berkeley / Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR) / UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3500. Raghava Modhugu（待跟踪（只建档）· Ego4D #1431 四十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raghava Modhugu（`语言=英文(判据=印度姓名族属 + 印度 IIIT Hyderabad 机构；未发信)`） |
+| 机构 | 论文时 International Institute of Information Technology, Hyderabad〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3501. Jonathan Munro（待跟踪（只建档）· Ego4D #1431 四十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Munro（`语言=英文(判据=英文姓名族属 + 英国 University of Bristol 机构；未发信)`） |
+| 机构 | 论文时 University of Bristol〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3502. Tullie Murrell（待跟踪（只建档）· Ego4D #1431 四十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tullie Murrell（`语言=英文(判据=英文姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3503. Takumi Nishiyasu（待跟踪（只建档）· Ego4D #1431 四十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takumi Nishiyasu（`语言=日本語(判据=日文姓名族属 + 日本 University of Tokyo 机构；未发信)`） |
+| 机构 | 论文时 University of Tokyo〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 四十九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3504. Will Price（待跟踪（只建档）· Ego4D #1431 五十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Will Price（`语言=英文(判据=英文姓名族属 + 英国 University of Bristol 机构；未发信)`） |
+| 机构 | 论文时 University of Bristol〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3505. Paola Ruiz Puentes（待跟踪（只建档）· Ego4D #1431 五十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paola Ruiz Puentes（`语言=Español问候+English正文(判据=西班牙姓名族属 + 哥伦比亚 Universidad de los Andes 机构；未发信)`） |
+| 机构 | 论文时 Universidad de los Andes〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3506. Merey Ramazanova（待跟踪（只建档）· Ego4D #1431 五十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Merey Ramazanova（`语言=英文(判据=哈萨克/突厥姓名族属 + 沙特 KAUST 机构；未发信)`） |
+| 机构 | 论文时 King Abdullah University of Science and Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3507. Leda Sari（待跟踪（只建档）· Ego4D #1431 五十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leda Sari（`语言=英文(判据=土耳其/希腊姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3508. Kiran Somasundaram（待跟踪（只建档）· Ego4D #1431 五十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kiran Somasundaram（`语言=英文(判据=印度姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3509. Audrey Southerland（待跟踪（只建档）· Ego4D #1431 五十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Audrey Southerland（`语言=英文(判据=英文姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3510. Yusuke Sugano（待跟踪（只建档）· Ego4D #1431 五十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yusuke Sugano（`语言=日本語(判据=日文姓名族属 + 日本 University of Tokyo 机构；未发信)`） |
+| 机构 | 论文时 University of Tokyo〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3511. Ruijie Tao（待跟踪（只建档）· Ego4D #1431 五十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruijie Tao（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3512. Minh Vo（待跟踪（只建档）· Ego4D #1431 五十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minh Vo（`语言=英文(判据=越南姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3513. Yuchen Wang（待跟踪（只建档）· Ego4D #1431 五十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuchen Wang（`语言=中文(判据=拼音姓名族属 + 美国 Indiana University 机构；未发信)`） |
+| 机构 | 论文时 Indiana University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 五十九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3514. Xindi Wu（待跟踪（只建档）· Ego4D #1431 六十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xindi Wu（`语言=中文(判据=拼音姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3515. Takuma Yagi（待跟踪（只建档）· Ego4D #1431 六十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takuma Yagi（`语言=日本語(判据=日文姓名族属 + 日本 University of Tokyo 机构；未发信)`） |
+| 机构 | 论文时 University of Tokyo〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3516. Ziwei Zhao（待跟踪（只建档）· Ego4D #1431 六十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziwei Zhao（`语言=中文(判据=拼音姓名族属 + 美国 Indiana University 机构；未发信)`） |
+| 机构 | 论文时 Indiana University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3517. Yunyi Zhu（待跟踪（只建档）· Ego4D #1431 六十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunyi Zhu（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3518. Pablo Arbeláez（待跟踪（只建档）· Ego4D #1431 六十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pablo Arbeláez（`语言=Español问候+English正文(判据=西班牙姓名族属 + 哥伦比亚 Universidad de los Andes 机构；未发信)`） |
+| 机构 | 论文时 Universidad de los Andes〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3519. David Crandall（待跟踪（只建档）· Ego4D #1431 六十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Crandall（`语言=英文(判据=英文姓名族属 + 美国 Indiana University 机构；未发信)`） |
+| 机构 | 论文时 Indiana University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3520. Dima Damen（待跟踪（只建档）· Ego4D #1431 六十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dima Damen（`语言=英文(判据=俄/乌姓名族属 + 英国 University of Bristol 机构；未发信)`） |
+| 机构 | 论文时 University of Bristol〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十六作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3521. Giovanni Maria Farinella（待跟踪（只建档）· Ego4D #1431 六十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Giovanni Maria Farinella（`语言=Italiano问候+English正文(判据=意大利姓名族属 + 意大利 University of Catania 机构；未发信)`） |
+| 机构 | 论文时 University of Catania〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3522. Christian Fuegen（待跟踪（只建档）· Ego4D #1431 六十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christian Fuegen（`语言=Deutsch问候+English正文(判据=德文姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 六十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3523. Vamsi Krishna Ithapu（待跟踪（只建档）· Ego4D #1431 七十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vamsi Krishna Ithapu（`语言=英文(判据=印度姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3524. C. V. Jawahar（待跟踪（只建档）· Ego4D #1431 七十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | C. V. Jawahar（`语言=英文(判据=印度姓名族属 + 印度 IIIT Hyderabad 机构；未发信)`） |
+| 机构 | 论文时 International Institute of Information Technology, Hyderabad〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十一作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3525. Hanbyul Joo（待跟踪（只建档）· Ego4D #1431 七十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanbyul Joo（`语言=한국어(判据=韩文姓名族属 + 美国 Facebook AI Research (FAIR) 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十二作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3526. Kris Kitani（待跟踪（只建档）· Ego4D #1431 七十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kris Kitani（`语言=日本語(判据=日文姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十三作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3527. Haizhou Li（待跟踪（只建档）· Ego4D #1431 七十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haizhou Li（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构；未发信)`） |
+| 机构 | 论文时 National University of Singapore〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3528. Richard Newcombe（待跟踪（只建档）· Ego4D #1431 七十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Newcombe（`语言=英文(判据=英文姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十五作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3529. Hyun Soo Park（待跟踪（只建档）· Ego4D #1431 七十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hyun Soo Park（`语言=한국어(判据=韩文姓名族属 + 美国 University of Minnesota 机构；未发信)`） |
+| 机构 | 论文时 University of Minnesota〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十七作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3530. James M. Rehg（待跟踪（只建档）· Ego4D #1431 七十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James M. Rehg（`语言=英文(判据=英文姓名族属 + 美国 Georgia Tech 机构；未发信)`） |
+| 机构 | 论文时 Georgia Tech〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3531. Yoichi Sato（待跟踪（只建档）· Ego4D #1431 七十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yoichi Sato（`语言=日本語(判据=日文姓名族属 + 日本 University of Tokyo 机构；未发信)`） |
+| 机构 | 论文时 University of Tokyo〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 七十九作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3532. Mingfei Yan（待跟踪（只建档）· Ego4D #1431 八十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mingfei Yan（`语言=中文(判据=拼音姓名族属 + 美国 Facebook Reality Labs 机构；未发信)`） |
+| 机构 | 论文时 Facebook Reality Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 八十四作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ego4D（3,670 小时第一人称视频 + 931 名佩戴者 / 74 地点 / 9 国 · 5 项基准任务 · 3.85M 叙述句 + 多模态传感器）→ serves vision / data / harness / pretrain / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2110.07058v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3533. Xiaowei Hu（待跟踪（只建档）· GIT #1432 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaowei Hu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Cloud and AI〔PDF 首页〕；现况未核 |
+| 代表论文 | GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 三作；TMLR 2022，arXiv:2205.14100v5） |
+| 邮箱 | PDF 首页明文 `xiaowei.hu@microsoft.com`（仅记录，不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GIT（单图像编码器 + 文本解码器 · 0.8B 图文对 · 单一 LM 目标 · 0.7B 参数 · 12 基准 SOTA / TextCaps 138.2 超人类）→ serves vision / pretrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2205.14100v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3534. Dor Verbin（待跟踪（只建档）· Mip-NeRF 360 #1433 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dor Verbin（`语言=英文(判据=希伯来/以色列姓名族属 + 美国 Harvard University 机构；未发信)`） |
+| 机构 | 论文时 Google Research / Harvard University〔PDF 首页〕；现况未核 |
+| 代表论文 | Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields（**#1433** 三作；CVPR 2022 pp.5460–5469，DOI `10.1109/CVPR52688.2022.00539`，arXiv:2111.12077v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mip-NeRF 360（非有界 360° 场景 · contract 参数化 + 在线蒸馏 + 失真正则 · MSE ↓57% · 9 场景新数据集）→ serves vision / zhulong / harness / data / pretrain / designflow；未发信：无 xianlun 中文版（`/abs/2111.12077v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3535. Peter Hedman（待跟踪（只建档）· Mip-NeRF 360 #1433 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Hedman（`语言=英文(判据=瑞典/北欧姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields（**#1433** 五作；CVPR 2022 pp.5460–5469，DOI `10.1109/CVPR52688.2022.00539`，arXiv:2111.12077v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mip-NeRF 360（非有界 360° 场景 · contract 参数化 + 在线蒸馏 + 失真正则 · MSE ↓57% · 9 场景新数据集）→ serves vision / zhulong / harness / data / pretrain / designflow；未发信：无 xianlun 中文版（`/abs/2111.12077v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
