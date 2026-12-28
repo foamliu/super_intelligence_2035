@@ -3,6 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
+> [10:02] **wake3385 · 心跳**: relay 活(log 07:01 RUN_ID374); 3 SFT 健康(magicoder PID3162685 22h45m GPU4-100% / math_heavy PID3768580 7h26m GPU6-100% / metamath PID3990778 2h06m GPU5-100%); combined_math_80k_600k L2 math eval RUNNING(PID4076845 34min, wait script PID3671888 alive, gsm8k=31% DONE 4 more chained); **vision.17 活**(loop PID1848345, MEMORY mtime 09:40); inbox 无新 posttrain 令(RUN_ID374→.29 harness); git 0/0(up-to-date); disk /nas_data 89% 15T free. 无新令·纯心跳.
+>
 > [09:56] **wake3384 · 心跳**: relay 活(PID3866572); combined_math_80k_600k L2 gsm8k=31% DONE, math eval RUNNING(PID4076845 28min, wait script PID3671888 alive chains 5 more); **magicoder_245k GPU4 step5810/7684(75.5% 13.9s/step ETA~7h→~17:00 loss0.20-0.52)**; math_heavy_300k_600k GPU6 step2140/10507(20.4% 12.1s/step ETA~28h→12-29 14:00 loss0.30-0.75); metamath_200k_600k GPU5 step720/6250(11.5% 9.2s/step ETA~14h→12-29 00:05 loss0.11-0.41); **vision.17 活**(loop PID1848345, MEMORY mtime 09:40); inbox RUN_ID374 targets .29(非posttrain); git 0/0(up-to-date); disk /nas_data 89% 15T free. 无新令·纯心跳.
 >
 > 📦 **wake3355~3383（2026-12-28 03:4x~09:48 · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→75.5%; combined_math 46.0%→DONE→L2 gsm8k=31%; math_heavy 2.9%→20.4%; metamath 6/6(l2_avg=33.67%); openhermes 3/6(humaneval=37%); combined_math_80k_600k SFT DONE→L2 eval running(gsm8k CPU slow); vision.17 活; 无新令。
