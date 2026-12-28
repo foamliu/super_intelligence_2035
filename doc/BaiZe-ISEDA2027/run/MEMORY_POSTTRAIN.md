@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:3x] **wake3414 · 心跳**: relay 活(PID110461 RUN_ID374); 3 SFT 健康(magicoder GPU4 step6990/7684=91.0% loss0.47 13.9s ETA~2.7h→~17:10 / metamath GPU5 step2470/6250=39.5% loss0.14 9.3s ETA~9.8h→12-29 00:15 / math_heavy GPU6 step3490/10507=33.2% loss0.34 12.1s ETA~23.6h→12-29 14:00); 3 wait_l2 scripts 活(PID3164596/3840749/3992694); combined_math_80k_600k L2 6/6 DONE(l2_avg=33.0% bbh=78% NEW BEST); **vision.17 活**(loop PID1848345, MEMORY mtime 13:59); inbox 无新 posttrain 令(RUN_ID374 mtime 12-27 18:51); disk /nas_data 89%. 无新令·纯心跳.
+> [14:35] **wake3415 · 心跳**: relay 活(PID110461 ppid1 etimes~76min RUN_ID374); 3 SFT 健康(magicoder GPU4 step7020/7684=91.4% loss0.32 13.9s ETA~2.6h→~17:10 / metamath_200k GPU5 step2520/6250=40.3% loss0.26 9.3s ETA~9.6h→12-29 00:15 / math_heavy_300k GPU6 step3520/10507=33.5% loss0.25 12.1s ETA~23.5h→12-29 14:00); 3 wait_l2 scripts 活(PID3164596/3840749/3992694); combined_math_80k_600k L2 6/6 DONE(l2_avg=33.0% bbh=78% NEW BEST); **vision.17 活**(loop PID1848345, MEMORY mtime 13:59, looplog 14:32); inbox 无新 posttrain 令(RUN_ID374 mtime 12-27 18:51); disk /nas_data 89%. 无新令·纯心跳.
 >
 > 📦 **wake3405~3413（2026-12-28 13:0x~14:3x · 心跳 · 已归档）**：relay 活/重启(PID110461); 3 SFT 推进(magicoder 86→91.0% / metamath 30.4→39.5% / math_heavy 29.1→33.2%); combined_math_80k_600k L2 4/6→5/6→**6/6 DONE**(bbh=78% NEW BEST, mmlu=32%, l2_avg=33.0%); vision.17 活; 无新令。
 >
