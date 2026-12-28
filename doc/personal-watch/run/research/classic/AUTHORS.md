@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 05:0x · r634 · 05:00 时窗）**：作者 **3870** 人（编号最大 **3870**，本轮 **+6**）：`#1494 MEMIT` → 新 **Arnab Sen Sharma #3865**（1；论文时 Northeastern University〔PDF v2 首页〕；只建档；既有 **Kevin Meng #3596 / Alex Andonian #3598 / Yonatan Belinkov #3599 / David Bau #3597** 增补 #1494 代表作）；`#1495 Task Arithmetic` → 新 **Suchin Gururangan #3866**（1；论文时 University of Washington〔PDF v3 首页〕；只建档；既有 **Gabriel Ilharco #1909 / Marco Tulio Ribeiro #568 / Mitchell Wortsman #208 / Ludwig Schmidt #1916 / Hannaneh Hajishirzi #206 / Ali Farhadi #205** 增补 #1495 代表作）；`#1496 RND` → 新 **Yuri Burda #3867 / Harrison Edwards #3868 / Amos Storkey #3869 / Oleg Klimov #3870**（4；论文时 OpenAI / University of Edinburgh〔PDF v1 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
+
 > **当前计数（2026-12-29 04:0x · r633 · 04:00 时窗）**：作者 **3864** 人（编号最大 **3864**，本轮 **+35**）：`#1491 MME` → 新 **Peixian Chen #3830 / Yunhang Shen #3831 / Yulei Qin #3832 / Mengdan Zhang #3833 / Xu Lin #3834 / Jinrui Yang #3835 / Xiawu Zheng #3836 / Ke Li #3837 / Xing Sun #3838 / Yunsheng Wu #3839 / Rongrong Ji #3840 / Caifeng Shan #3841 / Ran He #3842**（13；论文时 Tencent Youtu Lab / Nanjing University / Xiamen University / CASIA〔PDF v5 首页〕；只建档；既有 **Chaoyou Fu #328** 增补 #1491 代表作）；`#1492 AgentDojo` → 新 **Edoardo Debenedetti #3843 / Jie Zhang #3844 / Mislav Balunović #3845 / Luca Beurer-Kellner #3846 / Marc Fischer #3847**（5；论文时 ETH Zurich / Invariant Labs〔PDF v3 首页〕；只建档；既有 **Florian Tramèr #1755** 增补 #1492 代表作）；`#1493 LiveBench` → 新 **Colin White #3848 / Samuel Dooley #3849 / Manley Roberts #3850 / Arka Pal #3851 / Benjamin Feuer #3852 / Siddhartha Jain #3853 / Ravid Shwartz-Ziv #3854 / Neel Jain #3855 / Khalid Saifullah #3856 / Sreemanti Dey #3857 / Shubh-Agrawal #3858 / Sandeep Singh Sandha #3859 / Siddartha Naidu #3860 / Chinmay Hegde #3861 / Tom Goldstein #3862 / Willie Neiswanger #3863 / Micah Goldblum #3864**（17；论文时 Abacus.AI / NYU / Nvidia / UMD / USC / Columbia〔PDF v2 首页〕；只建档；既有 **Yann LeCun #109** 增补 #1493 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
 > **当前计数（2026-12-29 03:0x · r632 · 03:00 时窗）**：作者 **3829** 人（编号最大 **3829**，本轮 **+14**）：`#1488 S5` → 新 **Jimmy T. H. Smith #3816 / Andrew Warrington #3817 / Scott W. Linderman #3818**（3；论文时 Stanford University〔PDF v3 首页〕；只建档）；`#1489 L2P` → 新 **Zifeng Wang #3819 / Chen-Yu Lee #3820 / Ruoxi Sun #3821 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825**（7；论文时 Northeastern University / Google Cloud AI / Google Research〔PDF v2 首页〕；只建档；既有 **Zizhao Zhang #1920 / Han Zhang #581 / Tomas Pfister #3687** 增补 #1489 代表作）；`#1490 Deep Generative Replay` → 新 **Hanul Shin #3826 / Jung Kwon Lee #3827 / Jaehong Kim #3828 / Jiwon Kim #3829**（4；论文时 MIT / SK T-Brain〔PDF v3 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -3540,7 +3542,7 @@
 |:--|:--|
 | 姓名 | Ali Farhadi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington（Paul G. Allen School）+ Allen Institute for AI（Ai2）**（OLMoE 资深作者，B 轨 #223） |
-| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（#1219 末位；ECCV 2016，arXiv:1603.05279v4）** |
+| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（#1219 末位；ECCV 2016，arXiv:1603.05279v4）** · **Editing Models with Task Arithmetic**（**#1495** 七作；ICLR 2023，arXiv:2212.04089v3） |
 | 邮箱 | **`ali@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/ali> `200` / 113,422 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/ali>（`200`） |
 | X 账号 | **未找到**（本轮未取得可核验 handle；🚫 不猜） |
@@ -3553,7 +3555,7 @@
 |:--|:--|
 | 姓名 | Hannaneh Hajishirzi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington + Allen Institute for AI（Ai2）**（OLMoE 末位作者，B 轨 #223） |
-| 代表论文 | **OLMoE**（`2409.02060`）· OLMo（`2402.00838`）· Pythia 系列（作者之一） |
+| 代表论文 | **OLMoE**（`2409.02060`）· OLMo（`2402.00838`）· Pythia 系列（作者之一） · **Editing Models with Task Arithmetic**（**#1495** 六作；ICLR 2023，arXiv:2212.04089v3） |
 | 邮箱 | **`hannaneh@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/hannaneh> `200` / 117,846 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/hannaneh>（`200`；`hajishirzi.github.io` 本轮 `404`） |
 | X 账号 | **未找到**（不猜） |
@@ -3580,7 +3582,7 @@
 |:--|:--|
 | 姓名 | Mitchell Wortsman（英文姓名 ⇒ 英文信） |
 | 机构 | **University of Washington / Google Research**（论文时期；`2309.14322` 一作，B 轨 #226） |
-| 代表论文 | **Small-scale proxies for large-scale Transformer training instabilities**（`2309.14322`，B 轨 #226）· **Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time**（**#1139** 一作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
+| 代表论文 | **Small-scale proxies for large-scale Transformer training instabilities**（`2309.14322`，B 轨 #226）· **Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time**（**#1139** 一作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **Editing Models with Task Arithmetic**（**#1495** 三作；ICLR 2023，arXiv:2212.04089v3） |
 | 邮箱 | **未找到**（`mwortsman.github.io` `404`；`homes.cs.washington.edu/~wortsman/` `404`；UW 人员页 `.../faculty/wortsman` `404`） |
 | 主页 | **未找到现行主页**（上述三处均 `404`，本轮实测） |
 | X 账号 | **未核验**（`x.com` `000`） |
@@ -8220,7 +8222,7 @@
 |:--|:--|
 | 姓名 | Marco Tulio Ribeiro（葡萄牙/巴西姓名族属） |
 | 机构 | **Microsoft Research**（Seattle；X 页地点 Seattle, WA 佐证；Sparks 作者块） |
-| 代表论文 | Sparks of Artificial General Intelligence（arXiv `2303.12712`，B 轨 **#603**，共同作者，2023 预印本）；"Why Should I Trust You?"（LIME，KDD 2016） |
+| 代表论文 | Sparks of Artificial General Intelligence（arXiv `2303.12712`，B 轨 **#603**，共同作者，2023 预印本）；"Why Should I Trust You?"（LIME，KDD 2016） · **Editing Models with Task Arithmetic**（**#1495** 二作；ICLR 2023，arXiv:2212.04089v3） |
 | 邮箱 | **未找到明文邮箱**（不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | ⚠️ **`@marcotcr` 待核**（`x.com/marcotcr` `200`，`<title>` = `Marco Tulio Ribeiro (@marcotcr) on X`、`og:description` = `880 followers · 2 following. Seattle, WA. Joined May 2009`；**仅名称 + 地点匹配，未读到 MSR bio ⇒ 不计入已核验**） |
@@ -25764,7 +25766,7 @@
 |:--|:--|
 | 姓名 | Gabriel Ilharco（`语言=英文(判据=伊比利亚/葡语姓氏 + 美国 University of Washington 机构；判据不明确 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 二作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 二作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **Editing Models with Task Arithmetic**（**#1495** 一作；ICLR 2023，arXiv:2212.04089v3） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25855,7 +25857,7 @@
 |:--|:--|
 | 姓名 | Ludwig Schmidt（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 University of Washington 机构；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 末位 / 共同贡献；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3）· Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 三作；ICLR 2018，arXiv:1706.06083v4） |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 末位 / 共同贡献；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3）· Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 三作；ICLR 2018，arXiv:1706.06083v4） · **Editing Models with Task Arithmetic**（**#1495** 五作；ICLR 2023，arXiv:2212.04089v3） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47833,7 +47835,7 @@
 |:--|:--|
 | 姓名 | Kevin Meng（`语言=中文(判据=拼音姓名族属 + 美国 MIT CSAIL 机构；未发信)`） |
 | 机构 | 论文时 MIT CSAIL〔PDF v5 首页〕；现况未核 |
-| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 共同一作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 共同一作；NeurIPS 2022，arXiv:2202.05262v5） · **Mass-Editing Memory in a Transformer（MEMIT）**（**#1494** 共同一作；ICLR 2023，arXiv:2210.07229v2） |
 | 邮箱 | PDF v5 首页明文 `mengk@mit.edu`（2023 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47846,7 +47848,7 @@
 |:--|:--|
 | 姓名 | David Bau（`语言=英文(判据=英文姓名族属 + 美国 Northeastern University 机构；未发信)`） |
 | 机构 | 论文时 Northeastern University〔PDF v5 首页〕；现况未核 |
-| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 共同一作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 共同一作；NeurIPS 2022，arXiv:2202.05262v5） · **Mass-Editing Memory in a Transformer（MEMIT）**（**#1494** 末作；ICLR 2023，arXiv:2210.07229v2） |
 | 邮箱 | PDF v5 首页明文 `davidbau@northeastern.edu`（2023 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47859,7 +47861,7 @@
 |:--|:--|
 | 姓名 | Alex Andonian（`语言=英文(判据=亚美尼亚/美国姓名族属 + 美国 MIT CSAIL 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 MIT CSAIL〔PDF v5 首页〕；现况未核 |
-| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 三作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 三作；NeurIPS 2022，arXiv:2202.05262v5） · **Mass-Editing Memory in a Transformer（MEMIT）**（**#1494** 三作；ICLR 2023，arXiv:2210.07229v2） |
 | 邮箱 | PDF v5 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47872,7 +47874,7 @@
 |:--|:--|
 | 姓名 | Yonatan Belinkov（`语言=英文(判据=希伯来姓名族属 + 以色列 Technion – IIT 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Technion – IIT〔PDF v5 首页〕；现况未核 |
-| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 末作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 末作；NeurIPS 2022，arXiv:2202.05262v5） · **Mass-Editing Memory in a Transformer（MEMIT）**（**#1494** 四作；ICLR 2023，arXiv:2210.07229v2） |
 | 邮箱 | PDF v5 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51343,3 +51345,80 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；40 模型 0.5B–405B；无模型 >70%）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
 
+### 3865. Arnab Sen Sharma（待跟踪（只建档）· Mass-Editing Memory in a Transformer（MEMIT）#1494 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arnab Sen Sharma（`语言=英文兜底(判据=印度/孟加拉姓名族属 + 美国 Northeastern University 机构)；未发信`） |
+| 机构 | 论文时 Northeastern University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Mass-Editing Memory in a Transformer（**#1494** 第 2 作者；ICLR 2023，arXiv:2210.07229v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MEMIT 批量知识编辑（10k 条记忆 / GPT-J 6B / GPT-NeoX 20B / Score 85.8 / 82.0）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2210.07229v1`/`v2` 404 已核）。 |
+
+### 3866. Suchin Gururangan（待跟踪（只建档）· Editing Models with Task Arithmetic #1495 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Suchin Gururangan（`语言=英文兜底(判据=印度姓名族属 + 美国 University of Washington 机构)；未发信`） |
+| 机构 | 论文时 University of Washington〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Editing Models with Task Arithmetic（**#1495** 第 4 作者；ICLR 2023，arXiv:2212.04089v3） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Task Arithmetic（任务向量取负/相加/类比编辑；CLIP/T5；ViT-L/14 取负 −45.8pp 控制不掉）→ serves **posttrain / zhulong / harness / data / pretrain / vision / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2212.04089v1`/`v3` 404 已核）。 |
+
+### 3867. Yuri Burda（待跟踪（只建档）· Exploration by Random Network Distillation（RND）#1496 第 1 作者 / 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuri Burda（`语言=英文兜底(判据=东欧/俄乌姓名族属 + 美国 OpenAI 机构；判据不唯一)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploration by Random Network Distillation（**#1496** 第 1 作者 / 共同一作 ∗；arXiv 2018-10-30，arXiv:1810.12894v1；公开会议记录 ICLR 2019） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RND（随机目标网络预测误差探索奖励；双价值头；Montezuma 22/24 房间；Table 1 8,152 超人类 4,753）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）。 |
+
+### 3868. Harrison Edwards（待跟踪（只建档）· Exploration by Random Network Distillation（RND）#1496 第 2 作者 / 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harrison Edwards（`语言=英文(判据=英文姓名族属 + 美国 OpenAI 机构)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploration by Random Network Distillation（**#1496** 第 2 作者 / 共同一作 ∗；arXiv 2018-10-30，arXiv:1810.12894v1；公开会议记录 ICLR 2019） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RND 探索奖励 / 双流回报 → serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）。 |
+
+### 3869. Amos Storkey（待跟踪（只建档）· Exploration by Random Network Distillation（RND）#1496 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amos Storkey（`语言=英文(判据=英文姓名族属 + 英国 University of Edinburgh 机构)；未发信`） |
+| 机构 | 论文时 University of Edinburgh〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploration by Random Network Distillation（**#1496** 第 3 作者；arXiv 2018-10-30，arXiv:1810.12894v1；公开会议记录 ICLR 2019） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RND 探索奖励 / 世界模型与探索理论 → serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）。 |
+
+### 3870. Oleg Klimov（待跟踪（只建档）· Exploration by Random Network Distillation（RND）#1496 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oleg Klimov（`语言=英文兜底(判据=斯拉夫姓名族属 + 美国 OpenAI 机构；判据不唯一)；未发信`） |
+| 机构 | 论文时 OpenAI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploration by Random Network Distillation（**#1496** 第 4 作者；arXiv 2018-10-30，arXiv:1810.12894v1；公开会议记录 ICLR 2019） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RND 探索奖励 / Atari 稀疏奖励评测 → serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）。 |

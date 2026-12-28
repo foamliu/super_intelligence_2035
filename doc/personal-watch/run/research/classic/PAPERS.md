@@ -9,10 +9,10 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 334 条 + 早期轮次说明/候选池记录 + r633 重复条目全文归档 23 条；条目 #1–#1493 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 335 条 + 早期轮次说明/候选池记录 + r633 重复条目全文归档 23 条；条目 #1–#1496 全保留/指针）。
 
 
-**本轮快照（r633 · 2026-12-29 04:00 时窗）**：累计 **1493** 条（r633 +3：#1491 MME / #1492 AgentDojo / #1493 LiveBench；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r632 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（333 → 334），并归档 23 条重复条目全文、主表回落 <5 MiB（5,252,782 → **5,222,403 B**）；查询日 2026-12-29）。
+**本轮快照（r634 · 2026-12-29 05:00 时窗）**：累计 **1496** 条（r634 +3：#1494 MEMIT / #1495 Task Arithmetic / #1496 RND；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r633 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（334 → 335）；查询日 2026-12-29）。
 ---
 
 ## 1. Attention Is All You Need
@@ -23886,6 +23886,63 @@
 | 核验状态 | 条目级查重 0（无同名 `##` 条目；`2406.19314` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（18 位作者；published 2024-06-27 / v2 2025-04-18；primary cs.CL；comment ICLR 2025 Spotlight）；abs 页 **`200`**；OpenAlex **`200`**（809 / W4400141990；conference-paper；2025；pp.91595–91631；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（791,089 B / 37 页 / 20,422 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2406.19314v1`、`v2` 404；查询日 2026-12-29。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：LiveBench（18 任务 × 6 类；40–100 题/任务；目标顶级模型 30–70%；客观 ground truth、无 LLM judge；月度更新 1000 题；40 模型 0.5B–405B；无模型 >70%；o1-preview 领先 6%；phi-3.5-moe 6.6B 最佳小开源；math comp 与总分相关性最高）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM / vision（无直接）**；语言：Colin White / Samuel Dooley / Manley Roberts / Arka Pal / Benjamin Feuer / Siddhartha Jain / Ravid Shwartz-Ziv / Neel Jain / Khalid Saifullah / Sreemanti Dey / Shubh-Agrawal / Sandeep Singh Sandha / Siddartha Naidu / Chinmay Hegde / Tom Goldstein / Willie Neiswanger / Micah Goldblum 英文兜底（判据=印度/英语/希伯来等姓名族属 + 美国 Abacus.AI / NYU / UMD / USC / Columbia 机构），Yann LeCun 法文称谓问候+英文正文（判据=法语姓名族属 + 美国 NYU 机构）；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）；新增 17 人（#3848–#3864）+ 既有 Yann LeCun #109 增补代表作。 |
+
+---
+
+## 1494. Mass-Editing Memory in a Transformer（MEMIT：批量多层 MLP 权重编辑 · GPT-J 6B / GPT-NeoX 20B 上 10,000 条记忆 · ICLR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Mass-Editing Memory in a Transformer |
+| 作者（前 3） | Kevin Meng · Arnab Sen Sharma · Alex Andonian（5 位；+ Yonatan Belinkov · David Bau；MIT CSAIL / Northeastern University / Technion – IIT〔PDF v2 首页〕；PDF 明文 `mengk@mit.edu` / `davidbau@northeastern.edu`〔2022/2023 旧邮箱，仅记录〕） |
+| 年份 | **2023**（ICLR 2023；arXiv:2210.07229v2，published 2022-10-13T17:55:53Z / v2 updated 2023-08-01T18:41:52Z，primary cs.CL；PDF v2 21 页；页眉 `Published as a conference paper at ICLR 2023`） |
+| 会议 / 期刊 | **ICLR 2023**（International Conference on Learning Representations；OpenAlex 记 conference-paper / 2023 / `International Conference on Learning Representations`；无会议 DOI；arXiv DOI `10.48550/arXiv.2210.07229`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **1,568**（W4306313145；conference-paper；2023；查询日 **2026-12-29**）/ Crossref 无精确记录（ICLR 无 DOI；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2210.07229v2 ｜ <https://arxiv.org/abs/2210.07229> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2210.07229> ｜ PDF arXiv v2 `200`（2,819,320 B / **21 页** / **10,927 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **MEMIT**，把知识编辑从「一次改一条事实」扩到**批量改数千条记忆**：① 用因果追踪确认事实召回集中在中间层 MLP（GPT-J 关键区 `R={3,4,5,6,7,8}`），把每层 MLP 视作线性联想记忆；② 对每层求批量最小二乘更新 `Δ_l = R_l K_l^T (C_l + K_l K_l^T)^{-1}`（先验 `C_0 = λ·E[kk^T]`，典型 `λ=1.5×10^4`），并把目标记忆残差 `r = (z_i − h_i^L)/(L−l+1)` 均摊到关键层范围 `R`（逐层重收集激活后更新）；③ 评测两套 10,000 条编辑：**zsRE 10,000**（GPT-J 6B）与 **CounterFact 10,000**（GPT-J 6B / GPT-NeoX 20B），指标 Efficacy / Paraphrase / Specificity / Score（三项调和平均）/ Generation Entropy / Reference Score；④ Table 1（zsRE 10k）MEMIT Score **50.7**、Efficacy **96.7**、Paraphrase **89.7**、Specificity 26.6 vs ROME 2.6 / MEND 20.0 / FT-W 42.1；Table 2（CounterFact 10k）GPT-J：MEMIT Score **85.8**（ES 98.9 / PS 88.6 / NS 73.7 / GE 619.9 / RS 40.1）vs ROME 50.3 / MEND 23.1 / FT-W 67.6（FT-W 生成退化 RS 15.9）；GPT-NeoX 20B：MEMIT Score **82.0**（ES 97.2 / PS 82.2 / NS 70.8 / GE 606.4 / RS 36.9）vs 基线 23.7；⑤ 规模曲线：ROME 在 n≈32 后退化、MEND 在 n=6 后快速下降，MEMIT 到 10,000 条仍最好；10k 编辑运行时间约 7.44 h（ROME 12.29 h / MEND 98 s / FT ~29 min）。局限：依赖已知 MLP 关键层与同架构可编辑模型；静态事实编辑、不处理推理/多跳与工具域；主要英文 QA 事实；可能损伤未测行为；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 参数内化更新）**：批量权重编辑可作「不重训更新领域知识/修正错误记忆」候选臂 → 动作：posttrain 线预注册「FT-W 逐条微调 vs LoRA/DPO vs MEMIT 式批量编辑」三臂，固定新知识 ES/PS、旧知识保持 NS/GE 与编辑耗时。<br>**zhulong（主 · §09 参数内化治理）**：给出 λ、层区间 R、残差均摊三个可调旋钮 → 动作：zhulong 线在「任务内/跨任务/参数内化」三时间尺度中内化臂加 held-out 反例与负经验门禁，报编辑前后旧能力保持。<br>**harness（主 · 编辑评测卡）**：Efficacy / Paraphrase / Specificity / Score + GE/RS 五列 → 动作：harness 线为记忆/知识更新任务固定五列，禁止只报编辑成功率不报邻居保持与流畅度。<br>**data（主 · 编辑数据规格）**：zsRE/CounterFact 10k、27 类关系、冲突过滤 → 动作：data 线建「(s,r,o)+冲突过滤+释义集+邻居反例」数据卡，按关系分层。<br>**pretrain（辅 · 事实存储位置）**：MLP 中间层作为键值记忆 → 动作：pretrain 线在探针实验记录事实召回集中层，供编辑/评测定位。<br>**SLM（辅 · 小模型可编辑性）**：先 ≤1k 条复核是否同法有效、是否更易伤流畅度。<br>**designflow（辅 · 经验库参数化治理）**：设计流经验若走参数内化，须沿用「分层+残差+旧知识约束」门槛并可回滚。<br>**vision**：无直接视觉实验（显式无）。 |
+| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
+| 核验状态 | 条目级查重 0（`2210.07229` / `Mass-Editing Memory` / `MEMIT` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（5 位作者；published 2022-10-13 / v2 2023-08-01；primary cs.CL；comment `18 pages, 11 figures...`）；abs 页 **`200`**；OpenAlex **`200`**（1,568 / W4306313145；conference-paper；2023；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（2,819,320 B / 21 页 / 10,927 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2210.07229v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MEMIT（批量多层 MLP 权重编辑；`R={3..8}`；λ=1.5×10⁴；zsRE 10k Score 50.7 / CounterFact 10k GPT-J 85.8 / GPT-NeoX 82.0；ES/PS/NS/GE/RS 五指标）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；语言：Kevin Meng 中文（判据=拼音姓名族属 + 美国 MIT CSAIL 机构），Arnab Sen Sharma 英文兜底（判据=印度/孟加拉姓名族属 + 美国 Northeastern 机构），Alex Andonian 英文兜底（判据=亚美尼亚/美国姓名族属 + 美国 MIT CSAIL 机构），Yonatan Belinkov 英文兜底（判据=希伯来姓名族属 + 以色列 Technion 机构），David Bau 英文（判据=英文姓名族属 + 美国 Northeastern 机构）；未发信：无 xianlun 中文版（`/abs/2210.07229v1`/`v2` 404 已核）；新增 1 人（#3865 Arnab Sen Sharma）+ 既有 Kevin Meng #3596 / Alex Andonian #3598 / Yonatan Belinkov #3599 / David Bau #3597 增补 #1494 代表作。 |
+
+---
+
+## 1495. Editing Models with Task Arithmetic（Task Arithmetic：任务向量 τ = θ_ft − θ_pre · 取负/相加/类比三种权重空间算术编辑 · CLIP/T5 · ICLR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Editing Models with Task Arithmetic |
+| 作者（前 3） | Gabriel Ilharco · Marco Tulio Ribeiro · Mitchell Wortsman（7 位；+ Suchin Gururangan · Ludwig Schmidt · Hannaneh Hajishirzi · Ali Farhadi；University of Washington / Microsoft Research / Allen Institute for AI〔PDF v3 首页〕；PDF 明文 `gamaga@cs.washington.edu` 仅记录） |
+| 年份 | **2023**（ICLR 2023；arXiv:2212.04089v3，published 2022-12-08T05:50:53Z / v3 updated 2023-03-31T15:27:01Z，primary cs.LG；comment `In Proceedings of the 11th International Conference on Learning Representations (ICLR 2023)`；PDF v3 31 页） |
+| 会议 / 期刊 | **ICLR 2023**（International Conference on Learning Representations；OpenAlex 记 conference-paper / 2023 / `International Conference on Learning Representations`；无会议 DOI；arXiv DOI `10.48550/arXiv.2212.04089`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,313**（W4310998073；conference-paper；2023；查询日 **2026-12-29**）/ Crossref 无精确记录（ICLR 无 DOI；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2212.04089v3 ｜ <https://arxiv.org/abs/2212.04089> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2212.04089> ｜ PDF arXiv v3 `200`（7,763,394 B / **31 页** / **15,808 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出**任务算术（task arithmetic）**：同一预训练模型在任务 t 微调后权重 `θ_ft^t` 减预训练权重 `θ_pre` 得**任务向量** `τ_t = θ_ft^t − θ_pre`，对其做算术后以 `θ_new = θ + λτ_new` 施回模型（λ 由 held-out 验证集选）：① **取负（遗忘）** `τ_new = −τ`：CLIP ViT-L/14 在 8 个目标分类任务（Cars/DTD/EuroSAT/GTSRB/MNIST/RESISC45/SUN397/SVHN）平均准确率 94.0→**19.0（−45.8pp）** 而 ImageNet 对照 72.6→72.9（Table 1；ViT-B/16 90.2→24.0、ViT-B/32 92.5→21.3）；GPT-2 Large 在 Civil Comments 毒性微调后取负，有毒生成 4.8%→**0.8%**（6×），WikiText-103 PPL 16.4→16.9（对照）vs 梯度上升 PPL >10¹⁰（Table 2）；② **相加（多任务/单任务提升）**：CLIP 八任务两两相加得单一模型平均保持**归一化准确率 98.9%**；8 个任务向量全加平均 **91.2%**（相对多个专用模型归一化 1.0）；T5-base 四个 GLUE 任务（MRPC/RTE/CoLA/SST-2）加入 Hugging Face 外部任务向量后平均 78.1→**78.6**（+0.5；MRPC 88.5→89.3、CoLA 52.3→53.0；Table 3）；③ **任务类比** `τ_new = τ_C + (τ_B − τ_A)`（A:B::C:D）：无需目标标注即可提升第四任务（Yelp/Amazon 情感：T5-large 95.0→95.1 / 94.8→95.2；Table 4）；④ 推理时零额外显存/算力（仅权重逐元素运算）；局限：需同架构可微调权重且 λ 靠 held-out；任务冲突/规模敏感；仅验证 CLIP/T5（无 EDA/长链 agent）；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 权重空间任务编辑）**：取负/相加/类比 → 动作：posttrain 线把「任务向量合成多任务/去偏/遗忘」列为不重训后处理对照（固定 held-out λ 网格、报目标任务与控制任务双列）。<br>**zhulong（主 · §09 参数内化与负经验）**：取负可近似「遗忘某类任务/去毒」→ 动作：zhulong 线预注册「负任务向量强度 λ×{0.5,1,1.5} × 是否伤害控制任务」消融，并做旧能力/安全 held-out 回归。<br>**harness（主 · 编辑效果四联）**：目标↓/控制↑/多任务均值/新任务迁移 → 动作：harness 线为任意权重编辑（模型合/剪/量化后）加「控制任务不掉、目标任务真变」双对照卡。<br>**data（辅 · 编辑验证集）**：λ 由 held-out 验证集选、任务冲突影响 → 动作：data 线固定编辑验证集与任务冲突矩阵，禁止用测试集挑 λ。<br>**pretrain（辅 · 预训练权重即基线）**：θ_pre 是任务向量原点 → 动作：pretrain 线保存同架构基座多版本以便任务向量对照可复现。<br>**vision（主 · CLIP 视觉任务遗忘/多任务）**：ViT-B/16、B/32、L/14 取负与相加 → 动作：vision 线在视觉编码器微调后复测「负任务向量去偏」与多任务合并。<br>**SLM（辅 · 小模型合并）**：先小模型验证 λ 与任务冲突。<br>**designflow（辅 · 技能权重合/删）**：技能模块若走权重合并，需「控制任务不掉」验收。 |
+| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
+| 核验状态 | 条目级查重 0（`2212.04089` / `Editing Models with Task Arithmetic` / `Task Arithmetic` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（7 位作者；published 2022-12-08 / v3 2023-03-31；primary cs.LG；comment ICLR 2023）；abs 页 **`200`**；OpenAlex **`200`**（2,313 / W4310998073；conference-paper；2023；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v3 **`200`**（7,763,394 B / 31 页 / 15,808 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2212.04089v1`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Task Arithmetic（τ=θ_ft−θ_pre；取负 ViT-L/14 −45.8pp 控制不掉；加性 98.9% 归一化准确率/8 任务 91.2%；T5 GLUE 78.1→78.6；toxic 4.8%→0.8% 6×）→ serves **posttrain / zhulong / harness / data / pretrain / vision / SLM / designflow**；语言：Gabriel Ilharco 英文兜底（判据=伊比利亚/葡语姓氏 + 美国 UW 机构），Marco Tulio Ribeiro 葡文称谓问候+英文正文（判据=葡语姓名族属 + 美国 Microsoft Research 机构），Mitchell Wortsman 英文（判据=英文姓名族属 + 美国 UW 机构），Suchin Gururangan 英文兜底（判据=印度姓名族属 + 美国 UW 机构），Ludwig Schmidt 德文称谓问候+英文正文（判据=德文姓名族属 + 美国 UW/Ai2 机构），Hannaneh Hajishirzi 英文兜底（判据=波斯语姓名族属 + 美国 UW/Ai2 机构），Ali Farhadi 英文兜底（判据=波斯语姓名族属 + 美国 UW/Ai2 机构）；未发信：无 xianlun 中文版（`/abs/2212.04089v1`/`v3` 404 已核）；新增 1 人（#3866 Suchin Gururangan）+ 既有 Gabriel Ilharco #1909 / Marco Tulio Ribeiro #568 / Mitchell Wortsman #208 / Ludwig Schmidt #1916 / Hannaneh Hajishirzi #206 / Ali Farhadi #205 增补 #1495 代表作。 |
+
+---
+
+## 1496. Exploration by Random Network Distillation（RND：固定随机目标网络 vs 预测网络误差作探索奖励 · 双价值头 + 非回合内在回报 · 6 个稀疏奖励 Atari · arXiv 2018 / 公开会议记录 ICLR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Exploration by Random Network Distillation |
+| 作者（前 3） | Yuri Burda · Harrison Edwards · Amos Storkey（4 位；+ Oleg Klimov；OpenAI / University of Edinburgh〔PDF v1 首页〕；Burda/Edwards 为共同一作 ∗；PDF 未列个人邮箱） |
+| 年份 | **2018**（arXiv:1810.12894v1，published 2018-10-30T17:44:42Z，primary cs.LG，comment 无；PDF v1 17 页；公开会议记录常引为 ICLR 2019，本轮 PDF/OpenAlex 未直接标注） |
+| 会议 / 期刊 | **arXiv 预印本 2018**（OpenAlex 记 preprint / 2018 / arXiv，无会议 DOI；公开资料多引为 **ICLR 2019**，此归属本轮未从 PDF/OpenAlex 直接核到；arXiv DOI `10.48550/arXiv.1810.12894`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,045**（W2899205164；preprint；2018；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1810.12894v1 ｜ <https://arxiv.org/abs/1810.12894> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1810.12894> ｜ PDF arXiv v1 `200`（2,911,077 B / **17 页** / **8,706 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **RND** 探索奖励：① 一个**固定随机初始化**的目标网络 `f: O→R^k` 给出观测的随机特征，一个**预测网络** `f̂` 用智能体数据去拟合 `f`，以**预测误差** `‖f̂(o)−f(o)‖²` 作为内在奖励 `i_t`（新颖状态误差大、常见状态误差小）；对 `i_t` 除以内在回报标准差的滑动估计做归一化，并对观测按维度白化（截断到 [-5,5]）；② 为组合不同折扣/非回合奖励，PPO 用**两个价值头** `V_E`（外在）与 `V_I`（内在）：外在用回合回报（γ_E∈{0.99,0.999}）、内在用**非回合**回报（γ_I=0.99/0.999）；③ 纯探索（无外在奖励）时非回合 RND 在 Montezuma's Revenge 探索 >一半房间（最好 21/24 房间、4/5 runs 最好回报 6,700）；④ 结合外在奖励（γ_E=0.999、γ_I=0.99）：RND+PPO 常在 Montezuma 第一关探索 **22/24 房间**、偶尔过第一关；Table 1 最终平均回报：RND Gravitar **3,906** / Montezuma **8,152** / Pitfall! **−3** / PrivateEye **8,666** / Solaris **3,282** / Venture **1,859**（Montezuma 8,152 > 人类平均 4,753、Venture 1,859 > 人类 1,188；同设置 PPO Montezuma 400）；并行环境 16/32/1,024 放大提升（RNN 32 env 终 7,570 / 1.6B frames，1,024 env 均 10,070）；⑤ 对照前向动力学误差探索：RND 在 Montezuma/PrivateEye/Solaris 明显更好（动力学方法受 sticky actions 的 noisy-TV/偶然不确定性困扰）；局限：像素级 Atari 稀疏奖励、超参（γ/并行环境/预测器 batch）敏感、长程探索仍需组合、无语言/工具/EDA；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 探索/新颖度奖励）**：「固定随机特征预测误差」可作无样本内记忆的探索 bonus → 动作：posttrain 线在 RL/agent 探索实验里加「RND 内在奖励 vs 熵正则 vs 无 bonus」三臂，报探索覆盖与受控任务回报。<br>**zhulong（主 · 双流奖励与折扣消融）**：双价值头 V_E/V_I + 回合/非回合折扣 → 动作：zhulong 线预注册「γ_E∈{0.99,0.999} × γ_I∈{0.99,0.999} × 回合/非回合」消融，固定并行环境与预测器 batch。<br>**harness（主 · 覆盖度/尾部评测）**：报探索房间数、均值与最好 run、人类基线对比 → 动作：harness 线为长程探索任务固定「覆盖数 + 回报分布 + 人类基线」三列，禁止只报最好单次。<br>**data（辅 · 观测归一化与预测器数据）**：白化截断 [-5,5]、预测器 batch 固定 → 动作：data 线登记观测归一化参数与预测器数据来源，防奖励尺度漂移。<br>**pretrain（辅 · 随机网络特征）**：随机初始化网络作为目标特征 → 动作：pretrain 线在探针/随机特征基线中记录随机目标配置，确保可复现。<br>**SLM（辅 · 小模型探索）**：先在短程任务验证 RND 奖励是否导致奖励黑客。<br>**designflow（辅 · 工具调用探索）**：设计流长程任务可把「未见工具/状态组合」作为新颖度候选，但须加执行安全门禁。<br>**vision（辅）**：以 Atari 像素观测为主，无独立视觉骨干贡献（显式无）。 |
+| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
+| 核验状态 | 条目级查重 0（`1810.12894` / `Exploration by Random Network Distillation` / `RND` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（4 位作者；published 2018-10-30 / v1 2018-10-30；primary cs.LG；comment 无）；abs 页 **`200`**；OpenAlex **`200`**（2,045 / W2899205164；preprint；2018；查询日 2026-12-29）；Crossref 无精确记录（arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v1 **`200`**（2,911,077 B / 17 页 / 8,706 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1810.12894v1` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RND（随机目标网络预测误差探索奖励；双价值头 V_E/V_I；非回合内在回报；Montezuma 22/24 房间；Table 1 RND 3,906/8,152/−3/8,666/3,282/1,859；对照前向动力学与 noisy-TV）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；语言：Yuri Burda 英文兜底（判据=东欧/俄乌姓名族属 + 美国 OpenAI 机构；判据不唯一），Harrison Edwards 英文（判据=英文姓名族属 + 美国 OpenAI 机构），Amos Storkey 英文（判据=英文姓名族属 + 英国 University of Edinburgh 机构），Oleg Klimov 英文兜底（判据=斯拉夫姓名族属 + 美国 OpenAI 机构；判据不唯一）；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）；新增 4 人（#3867 Yuri Burda / #3868 Harrison Edwards / #3869 Amos Storkey / #3870 Oleg Klimov）；无既有作者增补。 |
 
 ---
 
