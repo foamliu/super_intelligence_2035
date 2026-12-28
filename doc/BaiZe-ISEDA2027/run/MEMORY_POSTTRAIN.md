@@ -3,6 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
+> [12:3x] **wake3401 · 心跳**: relay 活(PID3866572+v2 PID3605103 RUN_ID374); 3 SFT 健康(magicoder GPU4-100% step6460/7684=84.0% loss0.54 ETA~4.5h→~17:00 / math_heavy GPU6-100% step2880/10507=27.4% loss0.19 ETA~25h→12-29 14:00 / metamath GPU5-100% step1680/6250=26.9% loss0.19 ETA~12h→12-29 00:30); combined_math_80k_600k L2: gsm8k=31% math=17% humaneval=37% DONE, **mbpp RUNNING**(PID25540 ~37min CPU slow), wait PID3671888 chains bbh+mmlu; **vision.17 活**(loop PID1848345, MEMORY mtime 12-28 11:47); inbox 无新 posttrain 令(mtime 12-27 18:51); disk /nas_data 89%. 无新令·纯心跳.
+>
 > [12:2x] **wake3400 · 心跳**: relay 活(PID3866572 RUN_ID374 @10:07); 3 SFT 健康(magicoder GPU4-100% step6430/7684=83.7% 13.9s/step ETA~4.8h→~17:10 loss0.35 / math_heavy GPU6-100% step2850/10507=27.1% 12.1s/step ETA~25.7h→12-29 14:00 loss0.47 / metamath GPU5-100% step1640/6250=26.2% 9.3s/step ETA~11.9h→12-29 00:15 loss0.11); combined_math_80k_600k L2 eval: gsm8k=31% DONE, math=17% DONE, humaneval=37% DONE, **mbpp RUNNING**(PID25540 29min CPU slow), wait script PID3671888 alive chains bbh+mmlu; **vision.17 活**(loop PID1848345, MEMORY mtime 12-28 11:47); inbox 无新 posttrain 令(mtime 12-27 18:51); git pull --rebase autostash 冲突(非本线 pretrain/harness 文件)→checkout HEAD 还原+drop stash; disk /nas_data 89%. 无新令·纯心跳.
 >
 > 📦 **wake3384~3397（2026-12-28 09:56~11:5x · 心跳 · 已归档）**：relay 活; magicoder 75.5→82.4%; math_heavy 20.4→26.1%; metamath 11.5→23.8%; combined_math L2 gsm8k=31% math=17% humaneval=37% DONE(NEW) mbpp RUNNING; vision.17 活; 无新令。
