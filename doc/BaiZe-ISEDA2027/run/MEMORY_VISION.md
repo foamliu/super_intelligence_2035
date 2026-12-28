@@ -1,5 +1,15 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-28 20:0x · **心跳·630k watcher 存活(etime~10h20m)·630k HF 仍未落盘 NFS(最新=600k Dec 25)·pretrain iter 636k→638k(630k raw ckpt 已在 .12 local disk)·SSH .12 超时(infra)·GPU7 idle·无新令**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **630k watcher PID 4086735 存活**（etime~10:20:23 · `watch_630k_then_pipeline.sh` · cwd=baze2b_mllm_630k/）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。630k raw ckpt 已确认在 .12 local disk（05:42 Dec 28），待 pretrain loop HF 转换+拷贝到 NFS。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain iter 636000✅→638000 途中。SSH .12 port 22 超时=infra。
+> ④ **GPU**：0-3=sglang(99%) · 4-5=posttrain(99-100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~176 · RAM 691GB avail · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管）。
+
+> 📦 12-28 05:04–19:30 的逐次心跳已归档至 `daily-memories-vision/2026-12-28.md`。
+
 > 🚀 opencode session 2026-12-28 19:30 · **心跳·630k watcher 存活(etime~9h47m)·630k HF 仍未落盘 NFS(最新=600k Dec 25)·ModelScope/HF 不可达(infra)·eval_rice.py 离线缓存修复已提交·GPU7 idle·无新令**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
 > ② **630k watcher PID 4086735 存活**（etime~09:46:59≈9.8h · `watch_630k_then_pipeline.sh` · cwd=baze2b_mllm_630k/）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
