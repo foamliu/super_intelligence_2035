@@ -1,4 +1,5 @@
-> 📋 **心跳（20:40·12-28·无新令·训练健康）**：训练**未崩**·iter **636000✅ 已落盘**(19:38)→638000 途中（master.log mtime 20:36:58 仍写·step 7.70–9.06s≈8.1s）·**0 NaN/0 skip**（近 200 行无 nan/inf/skip）·两机 `.12` rank0 8卡 util 100% ~75G + `.29` rank1 8卡 util 93–100% ~74.8G·relay 693857 健康·`.29` autoq L1=97594/97595、L2=142834/142835 活跃（sleeping 等 640000）·`latest_checkpointed_iteration.txt`=636000·无本线新令（inbox RUN 373/374=TARGET .29 harness 只读诊断，pretrain 无关）·不越界 kill harness 进程。
+> 📋 **心跳（20:42·12-28·无新令·训练健康）**：训练**未崩**·iter **636000✅ 已落盘**(19:38)→638000 途中（master.log mtime 20:42 仍写·step 8.03s·8s 档）·**0 NaN/0 skip**（近 400 行无 nan/inf/skip）·`.12` rank0 8卡 util 100% ~75G·relay 693857 健康·`.29` autoq L1=97595、L2=142835 活跃（sleeping 等 640000）·`latest_checkpointed_iteration.txt`=636000·无本线新令（inbox RUN 373/374=TARGET .29 harness 只读诊断，pretrain 无关）·不越界 kill harness 进程。
+> 📦 12-28 20:40 例行巡检心跳（无新令·训练健康·iter 636000✅→638000 途中·0 NaN·step 8s 档）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 20:36 例行巡检心跳（无新令·训练健康·iter 636000✅→638000 途中·0 NaN·step 8s 档）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 20:32 例行巡检心跳（无新令·训练健康·iter 636000✅→638000 途中·0 NaN·step 8s 档）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 20:23 例行巡检心跳（无新令·训练健康·iter 636000✅→638000 途中·0 NaN·step 8s 档）已归档 → daily-memories/2026-12-28.md。
