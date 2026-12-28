@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:25] **wake3496 · 心跳**: relay 活(PID110461). git stash/pull 有其他线文件冲突(stash@{0} kept, not mine). **metamath_200k_600k L2: gsm8k=39% math=16% humaneval=31% mbpp=3% DONE, bbh RUNNING**(2 procs: PID1058928 from wait_script + PID1059715 from watcher PID991502; duplicate but harmless), mmlu PENDING(watcher waits bbh). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4640/7812(59.4%) loss~0.11 10.1s/step ETA~8.9h→~15:15; GPU5 `metamath_394k` step2260/12311(18.4%) loss~0.12 9.1s/step ETA~25.3h→12-30~07:40; GPU6 `math_heavy_300k` step8210/10507(78.1%) loss~0.22 12.1s/step ETA~7.7h→~13:50. vision.17 活(opencode PID1063713); best=balanced_295k_600k=37.5%/target=58.5%; inbox 无新 posttrain 令(RUN_ID374 targets .29). **下轮计划**: math_heavy ETA~13:50 最先完成→wait script自动起 L2; 等 bbh 完成→watcher 自动起 mmlu; GPU4 ETA~15:15 次完成; 监控3 SFT。
+> [06:29] **wake3497 · 心跳**: relay 活(PID110461). **metamath_200k_600k L2: 4/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3%), **bbh RUNNING**(PID1058928 ~15min in, CPU ref mamba slow), mmlu PENDING(wait_script 3992694 自动接续). **杀重复**: watcher PID991502+其 bbh PID1059715 已 kill(与 wait_script 3992694 重复跑同一 bbh, 浪费 CPU). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4670/7812(59.8%) loss~0.09-0.44 10.1s/step ETA~8.8h→~15:15; GPU5 `metamath_394k` step2300/12311(18.7%) loss~0.15-0.36 9.1s/step ETA~25.3h→12-30~07:45; GPU6 `math_heavy_300k` step8240/10507(78.4%) loss~0.32-0.61 12.1s/step ETA~7.6h→~13:55. vision.17 活(loop PID1848345, MEMORY mtime 06:19, GPU6=42GB/100%=posttrain SFT, GPU7 idle). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). **下轮计划**: math_heavy ETA~13:55 最先完成→wait script 3840749 自动起 L2; 等 bbh 完成→wait_script 自动起 mmlu; GPU4 ETA~15:15 次完成→wait script 593346 起 L2; 监控3 SFT。
+>
+> 📦 **wake3496（2026-12-29 06:25 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING(dup procs). 3 SFT 健康. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3495（2026-12-29 06:05 · 心跳 · 已归档）**: relay 去重. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
@@ -120,9 +122,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **metamath_200k_openhermes_50k_600k SFT** (PID 338548): 600k base + 250k(200k metamath+50k openhermes), lr=5e-5 bs=2 ga=16, 1ep. step4470/7812(57.2%) loss~0.14 10.1s/step ETA~9.4h→~15:20 | ✅ 训练中 |
-| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step2080/12311(16.9%) loss~0.14 9.1s/step ETA~25.8h→12-30~07:45 | ✅ 训练中 |
-| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step8070/10507(76.8%) loss~0.33 12.1s/step ETA~8.2h→~14:05 | ✅ 训练中 |
+| 4 | **metamath_200k_openhermes_50k_600k SFT** (PID 338548): 600k base + 250k(200k metamath+50k openhermes), lr=5e-5 bs=2 ga=16, 1ep. step4670/7812(59.8%) loss~0.09-0.44 10.1s/step ETA~8.8h→~15:15 | ✅ 训练中 |
+| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step2300/12311(18.7%) loss~0.15-0.36 9.1s/step ETA~25.3h→12-30~07:45 | ✅ 训练中 |
+| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step8240/10507(78.4%) loss~0.32-0.61 12.1s/step ETA~7.6h→~13:55 | ✅ 训练中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
