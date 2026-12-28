@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 01:0x · r630 · 01:00 时窗）**：作者 **3809** 人（编号最大 **3809**，本轮 **+5**）：`#1482 Deep Ensembles` → 新 **Balaji Lakshminarayanan #3805**（1；论文时 DeepMind〔PDF v3 首页〕；只建档；既有 **Alexander Pritzel #2495 / Charles Blundell #603** 增补 #1482 代表作）；`#1483 Integrated Gradients` → 新 **Mukund Sundararajan #3806 / Ankur Taly #3807 / Qiqi Yan #3808**（3；论文时 Google Inc., Mountain View〔PDF v2 首页〕；只建档）；`#1484 PCL` → 新 **Pan Zhou #3809**（1；论文时 Salesforce Research〔PDF v5 首页〕；⚠️ 与既有 #2909 Pan Zhou〔MetaFormer / Sea AI Lab〕同名不同机构，未合并；既有 **Junnan Li #2985 / Caiming Xiong #312 / Steven Hoi #2988** 增补 #1484 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 00:0x · r629 · 00:00 时窗）**：作者 **3804** 人（编号最大 **3804**，本轮 **+18**）：`#1479 Falcon` → 新 **Ebtesam Almazrouei #3787 / Hamza Alobeidli #3788 / Abdulaziz Alshamsi #3789 / Alessandro Cappelli #3790 / Ruxandra Cojocaru #3791 / Mérouane Debbah #3792 / Étienne Goffinet #3793 / Daniel Hesslow #3794 / Julien Launay #3795 / Quentin Malartic #3796 / Daniele Mazzotta #3797 / Badreddine Noune #3798 / Baptiste Pannier #3799**（13；论文时 TII Abu Dhabi；只建档；既有 **Guilherme Penedo #3234** 增补 #1479 代表作）；`#1480 GEM` → 新 **David Lopez-Paz #3800**（1；论文时 Facebook AI Research；只建档；既有 **Marc'Aurelio Ranzato #2391** 增补 #1480 代表作）；`#1481 Agent57` → 新 **Adrià Puigdomènech Badia #3801 / Steven Kapturowski #3802 / Pablo Sprechmann #3803 / Alex Vitvitskyi #3804**（4；论文时 DeepMind；只建档；既有 **Bilal Piot / Daniel Guo / Charles Blundell** 增补 #1481 代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-28 22:0x · r627 · 22:00 时窗）**：作者 **3768** 人（编号最大 **3768**，本轮 **+30**）：`#1473 Stable Video Diffusion` → 新 **Sumith Kulal #3739 / Daniel Mendelevitch #3740 / Maciej Kilian #3741 / Dominik Lorenz #3742 / Yam Levi #3743 / Vikram Voleti #3744 / Adam Letts #3745 / Varun Jampani #3746**（8；论文时 Stability AI〔PDF v1 首页〕；只建档；既有 **Andreas Blattmann / Tim Dockhorn / Zion English / Robin Rombach** 增补 #1473 代表作）；`#1474 SoundStream` → 新 **Neil Zeghidour #3747 / Alejandro Luebs #3748 / Ahmed Omran #3749 / Jan Skoglund #3750 / Marco Tagliasacchi #3751**（5；论文时 Google〔OpenAlex〕；只建档）；`#1475 mPLUG-Owl` → 新 **Qinghao Ye #3752 / Haiyang Xu #3753 / Guohai Xu #3754 / Jiabo Ye #3755 / Ming Yan #3756 / Yiyang Zhou #3757 / Junyang Wang #3758 / Anwen Hu #3759 / Pengcheng Shi #3760 / Yaya Shi #3761 / Chenliang Li #3762 / Yuanhong Xu #3763 / Hehong Chen #3764 / Junfeng Tian #3765 / Qi Qian #3766 / Ji Zhang #3767 / Fei Huang #3768**（17；论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；只建档；既有 **Jingren Zhou #41338** 增补 #1475 代表作）；X 已核验 **252**（不变）；均只建档、X 未找到（不猜）。
 > **当前计数（2026-12-28 21:0x · r626 · 21:00 时窗）**：作者 **3738** 人（编号最大 **3738**，本轮 **+38**）：`#1470 CogVideo` → 新 **Xinghan Liu #3701**（1；论文时 Tsinghua University；只建档；既有 **Wenyi Hong #2966 / Ming Ding #547 / Wendi Zheng #2760 / Jie Tang #304・#414** 增补 #1470 代表作）；`#1471 Qwen2.5-Math` → 新 **Beichen Zhang #3702 / Bofei Gao #3703 / Bowen Yu #3704 / Chengpeng Li #3705 / Dayiheng Liu #3706 / Jianhong Tu #3707 / Keming Lu #3708 / Mingfeng Xue #3709 / Runji Lin #3710 / Tianyu Liu #3711 / Xingzhang Ren #3712 / Zhenru Zhang #3713**（12；论文时 Qwen Team, Alibaba Group；只建档；既有 **An Yang #3093 / Binyuan Hui #2434 / Jingren Zhou #3097 / Junyang Lin #135** 增补 #1471 代表作）；`#1472 Phi-4` → 新 **Marah Abdin #3714 / Jyoti Aneja #3715 / Harkirat Behl #3716 / Ronen Eldan #3717 / Michael Harrison #3718 / Russell J. Hewett #3719 / Mojan Javaheripi #3720 / Piero Kauffmann #3721 / James R. Lee #3722 / Yin Tat Lee #3723 / Yuanzhi Li #3724 / Weishung Liu #3725 / Caio C. T. Mendes #3726 / Anh Nguyen #3727 / Eric Price #3728 / Gustavo de Rosa #3729 / Olli Saarikivi #3730 / Adil Salim #3731 / Shital Shah #3732 / Xin Wang #3733 / Rachel Ward #3734 / Yue Wu #3735 / Dingli Yu #3736 / Cyril Zhang #3737 / Yi Zhang #3738**（25；论文时 Microsoft Research；只建档；既有 **Sébastien Bubeck #566 / Suriya Gunasekar #117・#370** 增补 #1472 代表作；⚠️ 新增 Yue Wu #3735 与既有 #2648 Yue Wu〔Huawei Noah's Ark Lab，PixArt-α〕同名不同人，不合并）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
@@ -4874,7 +4875,7 @@
 |:--|:--|
 | 姓名 | Caiming Xiong（拼音姓名族属 Xiong = 熊；机构为美国 Salesforce ⇒ 按「姓名族属优先」判中文；本窗未发信故未定稿语言） |
 | 机构 | **Salesforce Research**（BLIP 署名时）；X bio 现自述 **Recursive SI** 联合创始人、前 Salesforce AI Research SVP |
-| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） · **Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（#1351 五作；NeurIPS 2021，arXiv:2107.07651v2）** |
+| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） · **Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（#1351 五作；NeurIPS 2021，arXiv:2107.07651v2）** · **Prototypical Contrastive Learning of Unsupervised Representations（#1484 第三作/共 4 位；ICLR 2021，arXiv:2005.04966v5）** |
 | 邮箱 | **未找到**（`caimingxiong.github.io` `404`、`www.caimingxiong.com` `000`、Recursive 团队页 `recursive.com/team` `404` / `recursive.ai/team` `000` ⇒ 🚫 不猜地址、不发信） |
 | 主页 | **未找到**（以 X 页为公开身份页） |
 | X 账号 | **@CaimingXiong**（`x.com/CaimingXiong` 经代理 `200`；`og:title` = `Caiming Xiong (@CaimingXiong) on X`；`og:description` = `Co-founder of @Recursive_SI.  ex-SVP of Salesforce AI Research | ex-MetaMind (Opinions are personal.)` ⇒ 双源核验） |
@@ -8670,7 +8671,7 @@
 |:--|:--|
 | 姓名 | Charles Blundell（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Google DeepMind**（London, UK） |
-| 代表论文 | **PonderNet: Learning to Ponder**（`2107.05407`，B 轨 **#639**，末位作者，8th ICML Workshop on AutoML 2021）· **Matching Networks for One Shot Learning**（**#1126** 二作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） |
+| 代表论文 | **PonderNet: Learning to Ponder**（`2107.05407`，B 轨 **#639**，末位作者，8th ICML Workshop on AutoML 2021）· **Matching Networks for One Shot Learning**（**#1126** 二作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles**（**#1482** 第 3 作者/末位；NIPS 2017，arXiv:1612.01474v3） |
 | 邮箱 | **cblundell@deepmind.com**（A 级：论文 PDF 首页明文，2026-12-05 提取；同论文已发一作 Banino ⇒ 本论文只建档不发） |
 | 主页 | 未定位个人主页（`charlesblundell.com` 经代理 `000`；不猜） |
 | X 账号 | **待核不认定**（`x.com/charlesblundell` 返回 `200`、`og:title`=`charles blundell (@charlesblundell) on X`，但仅 **8 followers**、无机构 bio ⇒ 无法强绑定 DeepMind 的 Charles Blundell，**不计数**） |
@@ -33511,7 +33512,7 @@
 |:--|:--|
 | 姓名 | Alexander Pritzel（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Pritzel + Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） · **Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles**（**#1482** 第 2 作者；NIPS 2017，arXiv:1612.01474v3） |
 | 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39883,7 +39884,7 @@
 |:--|:--|
 | 姓名 | Junnan Li（`语言=中文(判据=拼音姓名族属 + 华人研究者；不因英文论文/美国 Salesforce 机构判英文)；未发信`） |
 | 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 一作（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） |
+| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 一作（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） · **Prototypical Contrastive Learning of Unsupervised Representations**（**#1484** 一作/共 4 位；ICLR 2021，arXiv:2005.04966v5） |
 | 邮箱 | PDF 首页明文 `junnan.li@salesforce.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜；⚠️ 既有 2026-11-22 核验 `@JunnanLi` 为无关微博用户，非本人 ⇒ 不记） |
@@ -39922,7 +39923,7 @@
 |:--|:--|
 | 姓名 | Steven Hoi（`语言=中文(判据=中文姓名族属 Hoi + 华人研究者；不因英文论文/美国 Salesforce 机构判英文)；未发信`） |
 | 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 六作/末位（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） |
+| 代表论文 | Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（**#1351** 六作/末位（共 6 位）；NeurIPS 2021 pp.9694–9705，arXiv:2107.07651v2） · **Prototypical Contrastive Learning of Unsupervised Representations**（**#1484** 第 4 作者/末位；ICLR 2021，arXiv:2005.04966v5） |
 | 邮箱 | PDF 首页明文 `shoi@salesforce.com`（论文时邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50556,3 +50557,69 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Agent57（57 Atari 全部超人类 · 32 臂 (β_j,γ_j) · meta-controller · 尾部指标）→ serves **posttrain / harness / zhulong / data / designflow**；未发信：无 xianlun 中文版（`/abs/2003.13350v1` 404 已核）。 |
+
+### 3805. Balaji Lakshminarayanan（待跟踪（只建档）· Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles #1482 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Balaji Lakshminarayanan（`语言=英文兜底(判据=印度/泰米尔姓名族属 + 英国/美国 DeepMind 机构)；未发信`） |
+| 机构 | 论文时 DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles（**#1482** 第 1 作者；NIPS 2017，arXiv:1612.01474v3） |
+| 邮箱 | PDF v3 首页分组明文 `{balajiln,apritzel,cblundell}@google.com`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Deep Ensembles（proper scoring rule + 对抗训练 + M=5 混合；回归 NLL/高斯混合、分类 NLL/Brier、OOD 熵）→ serves **harness / zhulong / posttrain / designflow / pretrain / data / SLM / vision**；未发信：无 xianlun 中文版（`/abs/1612.01474v1` 404 已核）。 |
+
+### 3806. Mukund Sundararajan（待跟踪（只建档）· Axiomatic Attribution for Deep Networks #1483 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mukund Sundararajan（`语言=英文兜底(判据=印度/泰米尔姓名族属 + 美国 Google 机构)；未发信`） |
+| 机构 | 论文时 Google Inc., Mountain View, USA〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Axiomatic Attribution for Deep Networks（**#1483** 第 1 作者/共同一作；ICML 2017 pp.3319–3328，arXiv:1703.01365v2） |
+| 邮箱 | PDF v2 首页明文 `mukunds@google.com`（2017 旧邮箱，仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Integrated Gradients（Sensitivity + Implementation Invariance + Completeness；路径积分梯度；20–300 步）→ serves **harness / zhulong / designflow / posttrain / pretrain / vision / SLM / data**；未发信：无 xianlun 中文版（`/abs/1703.01365v1` 404 已核）。 |
+
+### 3807. Ankur Taly（待跟踪（只建档）· Axiomatic Attribution for Deep Networks #1483 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ankur Taly（`语言=英文兜底(判据=印度姓名族属 + 美国 Google 机构)；未发信`） |
+| 机构 | 论文时 Google Inc., Mountain View, USA〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Axiomatic Attribution for Deep Networks（**#1483** 第 2 作者/共同一作；ICML 2017 pp.3319–3328，arXiv:1703.01365v2） |
+| 邮箱 | PDF v2 首页明文 `ataly@google.com`（2017 旧邮箱，仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Integrated Gradients（公理化归因 + 路径积分 + Completeness；化学分子 46% vs −3% 诊断）→ serves **harness / zhulong / designflow / posttrain / pretrain / vision / SLM / data**；未发信：无 xianlun 中文版（`/abs/1703.01365v1` 404 已核）。 |
+
+### 3808. Qiqi Yan（待跟踪（只建档）· Axiomatic Attribution for Deep Networks #1483 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiqi Yan（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；不因英文论文/美国机构判英文)；未发信`） |
+| 机构 | 论文时 Google Inc., Mountain View, USA〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Axiomatic Attribution for Deep Networks（**#1483** 第 3 作者/共同一作；ICML 2017 pp.3319–3328，arXiv:1703.01365v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Integrated Gradients（axiomatic attribution + baseline/path integral）→ serves **harness / zhulong / designflow / posttrain / pretrain / vision / SLM / data**；未发信：无 xianlun 中文版（`/abs/1703.01365v1` 404 已核）。 |
+
+### 3809. Pan Zhou（待跟踪（只建档）· Prototypical Contrastive Learning of Unsupervised Representations #1484 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pan Zhou（`语言=中文(判据=拼音姓名族属 + 美国 Salesforce Research 机构)；未发信；⚠️ 与既有 #2909 Pan Zhou〔MetaFormer / Sea AI Lab〕同名不同机构，未合并`） |
+| 机构 | 论文时 Salesforce Research〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Prototypical Contrastive Learning of Unsupervised Representations（**#1484** 第 2 作者/共 4 位；ICLR 2021，arXiv:2005.04966v5） |
+| 邮箱 | PDF v5 首页分组明文 `{junnan.li,pzhou,cxiong,shoi}@salesforce.com`（论文时邮箱，仅记录，不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PCL（原型 EM + ProtoNCE 每原型浓度 φ + ProtoNCE vs InfoNCE）→ serves **vision / pretrain / data / harness / zhulong / SLM / posttrain / designflow**；未发信：无 xianlun 中文版（`/abs/2005.04966v1` 404 已核）。 |
+
