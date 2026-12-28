@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:12] **wake3483 · 心跳**: relay 去重(kill dup 918760, keep 110461 etime~14.9h). **metamath_200k_600k L2: gsm8k=39% DONE, math=16% DONE, humaneval RUNNING**(PID906314 etime~44min), 3 pending(mbpp/bbh/mmlu). 3 SFT 健康: GPU4 PID338548 step3860/7812(49.4%) loss=0.20 10.1s/step ETA~11h; GPU5 PID744405 step1400/12311(11.4%) loss=0.29 9.1s/step ETA~28h; GPU6 PID3768580 step7550/10507(71.9%) loss=0.56 12.1s/step ETA~10h. 4 watcher 活(593346/745880/3840749/3992694). GPU4=98% GPU5-6=100%, GPU7=idle; vision.17 活(loop PID1848345, MEMORY mtime 03:28, 630k watcher 存活); best=balanced_295k_600k=37.5%/target=58.5%; GRPO 全负; inbox 无新 posttrain 令(RUN_ID374→.29 harness). git 0/0. **下轮计划**: 等 humaneval+剩余3集完成→metamath_200k L2 全闭; math_heavy~14:00最先完成→watcher自动起L2; 监控3 SFT。
+> [04:21] **wake3484 · 心跳**: relay 活(PID110461). git pull --rebase 有冲突(pretrain MEMORY+daily)→取 upstream 解决→stash drop; 其他线未提交改动不动. **metamath_200k_600k L2: gsm8k=39% DONE, math=16% DONE, humaneval RUNNING**(PID906314 etime~50min, 缺 mamba_ssm kernel 回退 PyTorch ref→慢, ETA~30-60min), 3 pending(mbpp/bbh/mmlu). 3 SFT 健康: GPU4 PID338548 step3910/7812(50.1%) loss=0.67 10.1s/step ETA~11h; GPU5 PID744405 step1450/12311(11.8%) loss=0.09 9.1s/step ETA~27h; GPU6 PID3768580 step7600/10507(72.3%) loss=0.55 12.1s/step ETA~9h. 4 watcher 活(593346/745880/3840749/3992694). GPU4-6=100%, GPU7=idle; vision.17 活(loop PID1848345, MEMORY mtime 03:28); best=balanced_295k_600k=37.5%/target=58.5%; GRPO 全负; inbox 无新 posttrain 令(RUN_ID374→.29 harness). **下轮计划**: 等 humaneval 完成→watcher 自动起 mbpp/bbh/mmlu; math_heavy ETA~14:00 最先完成→watcher 自动起 L2; 监控3 SFT。
 >
-> 📦 **wake3482（2026-12-29 04:05 · 心跳 · 已归档）**: relay 活(PID918760). metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
+> 📦 **wake3483（2026-12-29 04:12 · 心跳 · 已归档）**: relay 去重(kill dup 918760, keep 110461). metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3481（2026-12-29 03:55 · 心跳 · 已归档）**: relay 活. metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
 >
