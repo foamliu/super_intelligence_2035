@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 20:0x · r625 · 20:00 时窗）**：作者 **3700** 人（编号最大 **3700**，本轮 **+17**）：`#1467 TFT` → 新 **Bryan Lim #3684 / Sercan Ö. Arık #3685 / Nicolas Loeff #3686 / Tomas Pfister #3687**（4；论文时 University of Oxford, UK / Google Cloud AI, USA〔PDF v3 首页〕；只建档）；`#1468 PlaNet` → 新 **Ian Fischer #3688 / Ruben Villegas #3689 / Honglak Lee #3690 / James Davidson #3691**（4；论文时 Google Research / Google Brain / University of Michigan〔PDF v5 首页〕；只建档；既有 **Danijar Hafner #3431 / Timothy Lillicrap #1835 / David Ha #373** 增补 #1468 代表作）；`#1469 WavLM` → 新 **Zhengyang Chen #3692 / Naoyuki Kanda #3693 / Takuya Yoshioka #3694 / Xiong Xiao #3695 / Jian Wu #3696 / Yanmin Qian #3697 / Yao Qian #3698 / Michael Zeng #3699 / Xiangzhan Yu #3700**（9；论文时 Shanghai Jiao Tong University / Microsoft Corp., Redmond / Harbin Institute of Technology〔OpenAlex + PDF v5 首页〕；只建档；既有 **Sanyuan Chen #2672 / Chengyi Wang #2671 / Yu Wu #2673 / Shujie Liu #1892 / Zhuo Chen #2675 / Jinyu Li #2677 / Long Zhou #163 / Shuo Ren #1888 / Furu Wei #139** 增补 #1469 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 19:0x · r624 · 19:00 时窗）**：作者 **3683** 人（编号最大 **3683**，本轮 **+14**）：`#1464 TD-MPC2` → 新 **Nicklas Hansen #3670**（1；论文时 UC San Diego〔PDF v2 首页〕；只建档；既有 **Hao Su #1930 / Xiaolong Wang #2027** 增补 #1464 代表作）；`#1465 Video-LLaMA` → 新 **Hang Zhang #3671 / Xin Li #3672 / Lidong Bing #3673**（3；论文时 DAMO Academy, Alibaba Group / Hupan Lab〔PDF v4 首页〕；只建档）；`#1466 InternVideo` → 新 **Kunchang Li #3674 / Yizhuo Li #3675 / Hongjie Zhang #3676 / Jilan Xu #3677 / Yi Liu #3678 / Zun Wang #3679 / Sen Xing #3680 / Guo Chen #3681 / Junting Pan #3682 / Jiashuo Yu #3683**（10；论文时 Shanghai AI Lab / SIAT-CAS / HKU / Fudan / ANU / Tsinghua / CUHK；只建档；既有 **Yi Wang #2930 / Yinan He #2929 / Bingkun Huang #2926 / Zhiyu Zhao #2927 / Yali Wang #2931 / Limin Wang #288・#553 / Yu Qiao #2276** 增补 #1466 代表作）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 18:0x · r623 · 18:00 时窗）**：作者 **3669** 人（编号最大 **3669**，本轮 **+11**）：`#1461 FNet` → 新 **James Lee-Thorp #3659 / Ilya Eckstein #3660 / Santiago Ontañón #3661**（3；论文时 Google Research〔PDF v4 首页〕；只建档；既有 **Joshua Ainslie #93** 增补 #1461 代表作）；`#1462 Video-ChatGPT` → 新 **Muhammad Maaz #3662 / Hanoona Rasheed #3663 / Salman Khan #3664 / Fahad Shahbaz Khan #3665**（4；论文时 MBZUAI / Australian National University / Linköping University〔PDF v2 首页〕；只建档）；`#1463 PowerInfer` → 新 **Yixin Song #3666 / Zeyu Mi #3667 / Haotong Xie #3668 / Haibo Chen #3669**（4；论文时 Shanghai Jiao Tong University〔PDF v2 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 17:0x · r622 · 17:00 时窗）**：作者 **3658** 人（编号最大 **3658**，本轮 **+8**）：`#1458 FrugalGPT` → 新 **Lingjiao Chen #3651**（1；论文时 Stanford University〔PDF v1 首页〕；只建档；既有 **Matei Zaharia #346 / James Zou #450** 增补 #1458 代表作）；`#1459 LLMLingua` → 新 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Yuqing Yang #3654 / Lili Qiu #3655**（4；论文时 Microsoft Corporation〔PDF v2 首页〕；只建档；既有 **Chin-Yew Lin #1645** 增补 #1459 代表作）；`#1460 Titans` → 新 **Ali Behrouz #3656 / Peilin Zhong #3657 / Vahab Mirrokni #3658**（3；论文时 Google Research〔PDF v1 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
@@ -2666,7 +2667,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十九作/末位；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -2983,7 +2984,7 @@
 |:--|:--|
 | 姓名 | Long Zhou（拼音姓名，按中文处理） |
 | 机构 | **Microsoft Research Asia（MSRA）**（本人主页自述 `Microsoft` / `MSRA` / `Research Asia`；SpeechT5 署名单位） |
-| 代表论文 | SpeechT5（arXiv `2110.07205`，**共同一作**，B 轨 #172）· GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 七作；ICLR 2021，arXiv:2009.08366v4）· 语音翻译 / 语音理解系列 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 五作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | SpeechT5（arXiv `2110.07205`，**共同一作**，B 轨 #172）· GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 七作；ICLR 2021，arXiv:2009.08366v4）· 语音翻译 / 语音理解系列 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 五作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十二作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | **`wszlong@gmail.com`**（本人主页 <https://long-zhou.github.io/> 明文；2026-11-16 实测 `200` / 18,505 B） |
 | 主页 | <https://long-zhou.github.io/> |
 | X 账号 | **未找到 X**（主页无 X 链接；`x.com/longzhou` 的 `og:title` = `Long Jiu Zhou Kaskus` ⇒ 他人账号，🚫 不登记） |
@@ -5671,7 +5672,7 @@
 |:--|:--|
 | 姓名 | David Ha（`语言=英文(判据=西式姓名族属 David Ha + 日本机构 Sakana AI；未发信)`） |
 | 机构 | **Sakana AI**（Co-Founder & CEO，X bio 自述）· 前 **Google Brain** / **Stability AI**；World Models 一作 |
-| 代表论文 | **World Models**（`1803.10122`，B 轨 #407，一作） |
+| 代表论文 | **World Models**（`1803.10122`，B 轨 #407，一作） · **Learning Latent Dynamics for Planning from Pixels（#1468 五作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** |
 | 邮箱 | **未找到可信当前地址**（`hardmaru.github.io` 经直连与代理均 `404`；无可读明文邮箱 ⇒ 🚫 不猜、不发信） |
 | 主页 | 未找到可访问当前主页（`hardmaru.github.io` `404`） |
 | X 账号 | **@hardmaru**（代理抓 `x.com/hardmaru` `HTTP 200` / 197,717 B，`og:title` = `hardmaru (@hardmaru) on X`、`og:description` = `Co-Founder and CEO @SakanaAILabs 🎏` ⇒ 双源） |
@@ -24792,7 +24793,7 @@
 |:--|:--|
 | 姓名 | Timothy Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · Mastering Atari with Discrete World Models（**#1425** 二作；ICLR 2021，arXiv:2010.02193v4） |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · Mastering Atari with Discrete World Models（**#1425** 二作；ICLR 2021，arXiv:2010.02193v4） · **Learning Latent Dynamics for Planning from Pixels（#1468 二作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** |
 | 邮箱 | PDF v2 首页明文 2016/2017 旧邮箱 `countzero@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25481,7 +25482,7 @@
 |:--|:--|
 | 姓名 | Shuo Ren（`语言=中文(判据=拼音姓名族属 + 论文时 Beihang University / Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Beihang University / Microsoft Research Asia（实习生）〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 二作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 二作；ICLR 2021，arXiv:2009.08366v4） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十三作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25533,7 +25534,7 @@
 |:--|:--|
 | 姓名 | Shujie Liu（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 六作；ICLR 2021，arXiv:2009.08366v4） | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 六作；IEEE TASLP 2025，arXiv:2301.02111v1） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 六作；ICLR 2021，arXiv:2009.08366v4） | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 六作；IEEE TASLP 2025，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 五作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35796,7 +35797,7 @@
 |:--|:--|
 | 姓名 | Chengyi Wang（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 一作/共同一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 一作/共同一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 二作/共同一作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35809,7 +35810,7 @@
 |:--|:--|
 | 姓名 | Sanyuan Chen（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 二作/共同一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 二作/共同一作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 一作/共同一作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35822,7 +35823,7 @@
 |:--|:--|
 | 姓名 | Yu Wu（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 三作/共同一作（通讯）；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 三作/共同一作（通讯）；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 四作/共同一作（通讯）；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35848,7 +35849,7 @@
 |:--|:--|
 | 姓名 | Zhuo Chen（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 七作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 七作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 六作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35874,7 +35875,7 @@
 |:--|:--|
 | 姓名 | Jinyu Li（`语言=中文(判据=华人/拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） |
+| 代表论文 | Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 七作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -45678,7 +45679,7 @@
 |:--|:--|
 | 姓名 | Danijar Hafner（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Mastering Atari with Discrete World Models（**#1425** 一作；ICLR 2021，arXiv:2010.02193v4） |
+| 代表论文 | Mastering Atari with Discrete World Models（**#1425** 一作；ICLR 2021，arXiv:2010.02193v4） · **Learning Latent Dynamics for Planning from Pixels（#1468 一作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** |
 | 邮箱 | PDF 首页通讯明文 `mail@danijar.com`（2020/2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | **@danijarh**（X 已核验，见本表 X 台账 #49；`x.com/danijarh` `200`，bio = `Building general agents for the physical world. Prev @GoogleDeepMind @UCBerkeley @UofT`） |
@@ -48960,3 +48961,224 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：掩码视频建模 + 视频-语言对比 + 跨模型注意力 CMA 融合（12M 视频 / 5 域 · 39 数据集 10 任务 · K400 91.1 / SSv2 77.2）→ serves vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2212.03191v1`–`v2` 404 已核）+ 本期只建档； |
+
+### 3684. Bryan Lim（待跟踪（只建档）· Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting #1467 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bryan Lim（`语言=英文(判据=英文名 Bryan + 英国 University of Oxford / 美国 Google Cloud AI 机构；族属不确定按英文兜底；未发信)`） |
+| 机构 | 论文时 University of Oxford, UK〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 1 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3） |
+| 邮箱 | PDF v3 首页明文 `blim@robots.ox.ac.uk`（通讯；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TFT（静态协变量编码 + 变量选择网络 + GRN 门控残差 + LSTM 编解码 + 可解释多头注意力 + 分位数损失 · 4 数据集 · IJF 2021）→ serves vision / harness / zhulong / data / pretrain / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1912.09363v1`、`v3` 404 已核）+ 本期只建档； |
+
+### 3685. Sercan Ö. Arık（待跟踪（只建档）· Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting #1467 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sercan Ö. Arık（`语言=英文(判据=土耳其姓名族属 + 美国 Google Cloud AI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Cloud AI, USA〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 2 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3） |
+| 邮箱 | PDF v3 首页明文 `soarik@google.com`（通讯；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TFT（静态协变量编码 + 变量选择网络 + GRN 门控残差 + LSTM 编解码 + 可解释多头注意力 + 分位数损失 · 4 数据集 · IJF 2021）→ serves vision / harness / zhulong / data / pretrain / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1912.09363v1`、`v3` 404 已核）+ 本期只建档； |
+
+### 3686. Nicolas Loeff（待跟踪（只建档）· Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting #1467 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Loeff（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
+| 机构 | 论文时 Google Cloud AI, USA〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 3 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3） |
+| 邮箱 | PDF v3 首页明文 `nloeff@google.com`（通讯；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TFT（静态协变量编码 + 变量选择网络 + GRN 门控残差 + LSTM 编解码 + 可解释多头注意力 + 分位数损失 · 4 数据集 · IJF 2021）→ serves vision / harness / zhulong / data / pretrain / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1912.09363v1`、`v3` 404 已核）+ 本期只建档； |
+
+### 3687. Tomas Pfister（待跟踪（只建档）· Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting #1467 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tomas Pfister（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
+| 机构 | 论文时 Google Cloud AI, USA〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3） |
+| 邮箱 | PDF v3 首页明文 `tpfister@google.com`（通讯；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TFT（静态协变量编码 + 变量选择网络 + GRN 门控残差 + LSTM 编解码 + 可解释多头注意力 + 分位数损失 · 4 数据集 · IJF 2021）→ serves vision / harness / zhulong / data / pretrain / posttrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1912.09363v1`、`v3` 404 已核）+ 本期只建档； |
+
+### 3688. Ian Fischer（待跟踪（只建档）· Learning Latent Dynamics for Planning from Pixels #1468 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Fischer（`语言=英文(判据=英文姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Learning Latent Dynamics for Planning from Pixels（**#1468** 第 3 作者；ICML 2019（PMLR 97），arXiv:1811.04551v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `mail@danijar.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PlaNet（RSSM 确定性 GRU + 30 维随机隐变量 + latent overshooting + CEM 潜空间在线规划 · 6 个 DMControl 像素任务 · 200× 数据效率 · ICML 2019）→ serves harness / zhulong / pretrain / posttrain / vision / data / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1811.04551v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3689. Ruben Villegas（待跟踪（只建档）· Learning Latent Dynamics for Planning from Pixels #1468 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruben Villegas（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google Brain / University of Michigan〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Learning Latent Dynamics for Planning from Pixels（**#1468** 第 4 作者；ICML 2019（PMLR 97），arXiv:1811.04551v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `mail@danijar.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PlaNet（RSSM 确定性 GRU + 30 维随机隐变量 + latent overshooting + CEM 潜空间在线规划 · 6 个 DMControl 像素任务 · 200× 数据效率 · ICML 2019）→ serves harness / zhulong / pretrain / posttrain / vision / data / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1811.04551v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3690. Honglak Lee（待跟踪（只建档）· Learning Latent Dynamics for Planning from Pixels #1468 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Honglak Lee（`语言=韩文(判据=韩语姓名族属 + 美国 University of Michigan 机构；未发信)`） |
+| 机构 | 论文时 Google Brain / University of Michigan〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Learning Latent Dynamics for Planning from Pixels（**#1468** 第 6 作者；ICML 2019（PMLR 97），arXiv:1811.04551v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `mail@danijar.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PlaNet（RSSM 确定性 GRU + 30 维随机隐变量 + latent overshooting + CEM 潜空间在线规划 · 6 个 DMControl 像素任务 · 200× 数据效率 · ICML 2019）→ serves harness / zhulong / pretrain / posttrain / vision / data / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1811.04551v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3691. James Davidson（待跟踪（只建档）· Learning Latent Dynamics for Planning from Pixels #1468 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Davidson（`语言=英文(判据=英文姓名族属 + 美国 Google Brain 机构；未发信)`） |
+| 机构 | 论文时 Google Brain〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | Learning Latent Dynamics for Planning from Pixels（**#1468** 第 7 作者；ICML 2019（PMLR 97），arXiv:1811.04551v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `mail@danijar.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PlaNet（RSSM 确定性 GRU + 30 维随机隐变量 + latent overshooting + CEM 潜空间在线规划 · 6 个 DMControl 像素任务 · 200× 数据效率 · ICML 2019）→ serves harness / zhulong / pretrain / posttrain / vision / data / SLM / designflow；未发信：无 xianlun 中文版（`/abs/1811.04551v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3692. Zhengyang Chen（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 3 作者〔共同一作 *〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengyang Chen（`语言=中文(判据=拼音姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 3 作者〔共同一作 *〕；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3693. Naoyuki Kanda（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Naoyuki Kanda（`语言=日文(判据=日语姓名族属 + 美国 Microsoft Corp. 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corp., Redmond〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 8 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3694. Takuya Yoshioka（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Takuya Yoshioka（`语言=日文(判据=日语姓名族属 + 美国 Microsoft Corp. 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corp., Redmond〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 9 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3695. Xiong Xiao（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiong Xiao（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corp. 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corp., Redmond〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 10 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3696. Jian Wu（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 11 作者〔论文作者表第 11 与第 16 位两次列同名〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jian Wu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corp. 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corp., Redmond〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 11 作者〔论文作者表第 11 与第 16 位两次列同名〕；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3697. Yanmin Qian（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanmin Qian（`语言=中文(判据=拼音姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 14 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3698. Yao Qian（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yao Qian（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corp. 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corp., Redmond〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 15 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3699. Michael Zeng（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Zeng（`语言=中文(判据=中文姓氏 Zeng 族属 + 美国 Microsoft Corp. 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corp., Redmond〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 17 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
+
+### 3700. Xiangzhan Yu（待跟踪（只建档）· WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing #1469 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangzhan Yu（`语言=中文(判据=拼音姓名族属 + 中国哈尔滨工业大学机构；未发信)`） |
+| 机构 | 论文时 Harbin Institute of Technology〔PDF v5 首页 / OpenAlex authorships〕；现况未核 |
+| 代表论文 | WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（**#1469** 第 18 作者；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5） |
+| 邮箱 | 未找到（PDF v5 仅列通讯作者邮箱 `yuwu1@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：WavLM（掩码语音去噪与预测 + gated relative position bias + utterance mixing + 94k 小时数据 · Base 94.70M / Large 316.62M · SUPERB SOTA · IEEE JSTSP 2022）→ serves pretrain / posttrain / harness / data / zhulong / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2110.13900v1`、`v5` 404 已核）+ 本期只建档； |
