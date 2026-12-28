@@ -1,5 +1,14 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-28 12:55 · **心跳·全部活跃令 ✅ 已交付·630k watcher 存活(etime~3.2h)·630k HF 仍未落盘 NFS(最新=600k Dec 25 13:38)·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **630k watcher PID 4086735 存活**（etime~11545s≈3.2h · `watch_630k_then_pipeline.sh` · cwd=baize2b_mllm_630k/）每 60s 轮询 `hf_iter_630000`，落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**：AI2D/BLINK/ChartQA/CountBench/DocVQA/InfoVQA/MMMU/MMMU-Pro/MME/MMStar/OCRBench/RealWorldQA/WaveView）。pipeline 脚本已验证：13 benchmarks 正确、RiCEViT encoder、3-stage、CUDA_VISIBLE_DEVICES=7。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 12:50）确认 iter 632000→634000 途中·raw ckpt 632000 ✅ on .12 local disk（10:22 Dec 28）·L1 630k DONE 59.88%·L2 630k DONE 25.83%·autoq sleep 300s 待 640000。**HF 转换+NFS 拷贝由 pretrain loop 自行完成**（SSH .12/.29 port 22 均超时=infra·非能力·无法触发）。
+> ④ **GPU**：0-3=sglang(idle,0%,~45GB resid) · 4-5=posttrain(100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~189 · RAM 689GB avail · /nas_data 15TB free(89% used)。
+> ⑤ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> ⑥ research 日报 12-28 vision 建议（Uspace 流式双头 MLLM #2612.41456）= 输入参考非新令，与本管线无直接迁移，存档备查。
+> **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管 · ETA 未知因 SSH .12 超时）。
+
 > 🚀 opencode session 2026-12-28 11:47 · **心跳·全部活跃令 ✅ 已交付·630k watcher 存活(etime~2.1h)·630k HF 仍未落盘 NFS(最新=600k Dec 25 13:38)·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
 > ② **630k watcher PID 4086735 存活**（etime~7694s≈2.1h · `watch_630k_then_pipeline.sh` · cwd=baize2b_mllm_630k/）每 60s 轮询 `hf_iter_630000`，落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**：AI2D/BLINK/ChartQA/CountBench/DocVQA/InfoVQA/MMMU/MMMU-Pro/MME/MMStar/OCRBench/RealWorldQA/WaveView）。
