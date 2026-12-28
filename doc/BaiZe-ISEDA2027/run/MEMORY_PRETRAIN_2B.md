@@ -1,6 +1,6 @@
-> 📋 **心跳（18:07·12-28·例行巡检·无新令）**：训练健康·**iter 634000✅ 已落盘→636000 途中/700000**（master.log mtime 18:07 活跃·step 7.85–8.55s≈8.1s·848–923 TFLOP/s/GPU·0 NaN/0 skip·`.12` 8×GPU util 95–100%·~75GB/卡 + `.29` rank1 双机 16 卡·blockwise FP8/flash/WSD lr=1e-3 冻结不变）·**`.12` 内存 used=1758G/2015G（avail 66G≈96.7%·PageTables 694G·S2 32-worker 固有·S2 期不动，S3/Decay 根治待办）**·**`.12` 无 autoq ✅（eval 迁 `.29`）**·**`.29` autoq 健康：L1=97595 + L2=142835 均活 sleeping（PID 较旧 MEMORY 1636154/1636155 已重启更新）·iter_630000 已 DONE（L1 59.88%/L2 25.83%）·等 640000**·**`.12` relay 693857(ops_relay_v2) 健康·唯一实例·ppid=1**·**inbox RUN 373/374=harness `.29` 只读诊断（TARGET:29 非本线）·无本线新令**·git behind=0。
-> 📦 12-28 18:03 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
-> 📦 12-28 18:00 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
+> 📋 **心跳（18:11·12-28·例行巡检·无新令）**：训练健康·**iter 634000✅ 已落盘→636000 途中/700000**（master.log mtime 18:11 活跃·step 7.85–9.41s≈8.1s·770–923 TFLOP/s/GPU·0 NaN/0 skip·`.12` 8×GPU util 95–100%·~75GB/81GB/卡 + `.29` rank1 双机 16 卡·blockwise FP8/flash/WSD lr=1e-3 冻结不变）·**`.12` 内存 used=1755G/2015G（avail 71G≈96.5%·PageTables 694G·S2 32-worker 固有·S2 期不动，S3/Decay 根治待办）**·**`.12` 无 autoq ✅（eval 迁 `.29`）**·**`.29` autoq 健康：L1=97595 + L2=142835 均活（L1 报告 18:11 刷新·L2 sleeping 300s）·iter_630000 已 DONE（L1 59.88%/L2 25.83%）·等 640000**·**`.12` relay 693857(ops_relay_v2) 健康·唯一实例·ppid=1·11d23h**·**inbox RUN 373/374=harness `.29` 只读诊断（TARGET:29 非本线）·无本线新令**·git behind=0。
+> 📦 12-28 18:07 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
+> 📦 12-28 18:00~18:03 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 17:58 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 17:48 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 17:25 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
