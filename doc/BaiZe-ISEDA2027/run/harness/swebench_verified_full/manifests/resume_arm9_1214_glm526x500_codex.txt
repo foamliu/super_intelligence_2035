@@ -1,0 +1,11 @@
+astropy__astropy-13453
+django__django-10097
+django__django-16263
+psf__requests-1142
+psf__requests-6028
+pydata__xarray-2905
+pylint-dev__pylint-4551
+pylint-dev__pylint-6528
+pylint-dev__pylint-7080
+sphinx-doc__sphinx-10323
+sphinx-doc__sphinx-10673

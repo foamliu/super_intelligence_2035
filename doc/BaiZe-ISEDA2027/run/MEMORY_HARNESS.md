@@ -1,5 +1,6 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
-> 🎯 **12-29 06:5x · flash arm7(opencode) eval 收口（10-way 第六臂）· Pass@1 = 60.8%（304/500, infra=0）**。10-way 已收口 6 臂：ds arm7 76.4% / glm arm7 72.8% / flash arm7 60.8% / flash arm8 pi 67.0% / ds arm8 pi 79.2% / glm arm8 pi 67.4%。flash arm7 尚有 1 残 quota 空 patch（django-16263，rerun 耗尽，已计 failed）。pred 计数（各/500）：arm7 ds501✅/glm501✅/flash501✅/kimi441 · arm8 ds501✅/glm501✅/kimi461/flash501✅ · arm9 ds485/glm497/kimi454/flash381（白天 429 重、稳步慢推进）。0 孤儿 find//pytest/runaway。opencode 1.19.6✅；gw 9170-9181 无 429；inbox 无新令。ERROR=0。WAITING=1（predict 异步）。
+> 🎯 **12-29 07:1x · arm9 glm(codex) 首轮收口 → 扫 11 infra 空 patch + 起 resume（PID 1627569）**。空 patch 扫描 467 real / 22 ability / 11 infra（11 全 `_rate_limited+_quota_blocked` 白天 429）。删 11 + manifest `resume_arm9_1214_glm526x500_codex.txt` + resume（gw 9178，11 pending）。10-way 仍已收口 6 臂（ds arm7 76.4% / glm arm7 72.8% / flash arm7 60.8% / flash arm8 pi 67.0% / ds arm8 pi 79.2% / glm arm8 pi 67.4%）。
+> 🎯 **12-29 06:5x · flash arm7(opencode) eval 收口（10-way 第六臂）· Pass@1 = 60.8%（304/500, infra=0）**。flash arm7 尚有 1 残 quota 空 patch（django-16263，rerun 耗尽，已计 failed）。pred 计数（各/500）：arm7 ds501✅/glm501✅/flash501✅/kimi441 · arm8 ds501✅/glm501✅/kimi461/flash501✅ · arm9 ds485/glm497/kimi454/flash381（白天 429 重、稳步慢推进）。0 孤儿 find//pytest/runaway。opencode 1.19.6✅；gw 9170-9181 无 429；inbox 无新令。ERROR=0。WAITING=1（predict 异步）。
 > 📦 12-29 例行巡检 ×~25（无新令；10 run_single.py 健康在跑 codex×4/opencode×1/pi×1；arm8 kimi 460→461 / arm9 glm 496→497 稳步推进；0 孤儿 find//pytest/runaway；gw 9170-9181 12 端口 LISTEN 无 429；opencode 1.19.6✅）→ 原文见 daily-memories-harness/2026-12-29.md
 > 📦 12-29 例行巡检 ×~24（无新令；arm8 glm 停摆 498/500→resume 1599669 重跑 2 sphinx 题；arm8 ds pi / arm7 flash opencode 两 resume 稳步推进 491→496 / 490；逐轮清孤儿 find//pytest 树 + 核活 find/=pi/opencode 工具调用勿杀）→ 原文见 daily-memories-harness/2026-12-29.md
 > 🎯 **12-29 01:2x · 里程碑：arm8 ds(pi) 首轮收口（500/500 → 411 real/31 ability/59 infra，59 全白天 429）→ 删 59 + resume 1139684；arm7 flash 32 infra 重 resume 1320076（flash 上游夜间恢复 HTTP 200）**。→ 细节见 daily-memories-harness/2026-12-29.md
@@ -19,12 +20,12 @@
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**：relay 4104252 ppid=1 健康在跑（单实例）。✅
 > 📦 2026-12-20 仓库级事故 ×2（`19c7245f8d`/`336a56c85e` 误删全树 24k 文件）· ✅ 闭环、`run/harness/` 3451 文件已回 git。
 WAITING: 1
-ETA: 10-way 收口顺序：已收口 6 臂（ds arm7 76.4% / glm arm7 72.8% / flash arm7 60.8% / flash arm8 67.0% / ds arm8 79.2% / glm arm8 67.4%）；其余 arm7 kimi(441)/arm8 kimi(460)/arm9 四组(ds485/glm496/kimi454/flash381) 白天 429/quota 重、收口时 resume infra。每组全部 arm0-9 收口后 `gen_report_10way.py` 出对应模型 10-way HTML（目前无模型齐 10 臂）。各 Pass@1 详见 run/reports/*.html + summary JSON。
+ETA: 10-way 收口顺序：已收口 6 臂（ds arm7 76.4% / glm arm7 72.8% / flash arm7 60.8% / flash arm8 67.0% / ds arm8 79.2% / glm arm8 67.4%）；arm9 glm 已收口→resume 11 infra；其余 arm7 kimi(442)/arm8 kimi(461)/arm9 三组(ds486/kimi454/flash381) 白天 429/quota 重、收口时 resume infra。每组全部 arm0-9 收口后 `gen_report_10way.py` 出对应模型 10-way HTML（目前无模型齐 10 臂）。各 Pass@1 详见 run/reports/*.html + summary JSON。
 ```
 PHASE:        Phase 10 · 五组并发 ✅ 5/5 + qiming 语言消融 ✅ + arm6=qiming 英文 ✅ 6/6 + 🔴🔴 **10-way 扩 3 臂（进行中，已收口 6 臂：ds arm7 76.4% · glm arm7 72.8% · flash arm7 60.8% · flash arm8 pi 67.0% · ds arm8 pi 79.2% · glm arm8 pi 67.4%）** + 🔴 qwen arm6 ✅ 79.4% + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                   当前动作:   12-29 06:5x · flash arm7(opencode) eval 收口 60.8%（第六臂）；arm7 kimi(441)/arm8 kimi(461)/arm9 四组(ds485/glm497/kimi454/flash381) predict 稳步（白天 429 常发，infra 空 patch 待 resume）；0 孤儿 find/ 树。
-                   下一步:   ① arm7 kimi/arm8 kimi/arm9 四组收口时 resume infra → eval。② 每组全部 arm0-9 收口后 `gen_report_10way.py` 出对应模型 10-way HTML（目前无模型齐 10 臂）。③ 每轮巡检顺手清孤儿 find//pytest（仅杀 ppid=1 孤儿）。
-                 阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU。② codex arm9 白天 429/quota 重(自适应回退已生效，infra 空 patch 待 resume)。③ flash 上游白天易 429/ConnectionReset（夜间曾恢复，05:34 又 429）。④ flash arm7 有 1 残 quota 空 patch（django-16263）已计 failed（rerun 耗尽，可待 flash 恢复后单条补跑，非阻塞）。
+                   当前动作:   12-29 07:1x · arm9 glm(codex) 首轮收口 → 扫 11 infra 空 patch + resume（PID 1627569，gw 9178）；arm7 kimi(442)/arm8 kimi(461)/arm9 三组(ds486/kimi454/flash381) predict 稳步（白天 429 常发）；0 孤儿 find/ 树。
+                   下一步:   ① arm9 glm resume 收口后（0 infra）→ eval。② arm7 kimi/arm8 kimi/arm9 ds·kimi·flash 收口时 resume infra → eval。③ 每组全部 arm0-9 收口后 `gen_report_10way.py` 出对应模型 10-way HTML（目前无模型齐 10 臂）。④ 每轮巡检顺手清孤儿 find//pytest（仅杀 ppid=1 孤儿）。
+                  阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU。② codex arm9 白天 429/quota 重(自适应回退已生效，infra 空 patch 待 resume)。③ flash 上游白天易 429/ConnectionReset。④ flash arm7 有 1 残 quota 空 patch（django-16263）已计 failed（rerun 耗尽，可待 flash 恢复后单条补跑，非阻塞）。
     ERROR_COUNT:  0
 ```
 > 📦 wake1483~wake1596 心跳原文（~110 条空闲巡检）+ 已闭合历史段（trace 核验 6 臂 / ETA / 6 臂重启 / run_tag 日期前缀）→ ARCHIVE_OPERATOR_HARNESS.md + daily-memories-harness/*.md
