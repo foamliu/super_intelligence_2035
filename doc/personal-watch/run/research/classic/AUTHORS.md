@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 09:0x · r614 · 09:00 时窗）**：作者 **3542** 人（编号最大 **3542**，本轮 **+7**）：`#1434 LXMERT` → 新 **Hao Tan #3536**（1；论文时 University of North Carolina at Chapel Hill〔PDF 首页〕；只建档；既有 **Mohit Bansal #2624** 增补 #1434 代表作）；`#1435 Oscar` → 新 **Xiujun Li #3537 / Pengchuan Zhang #3538 / Lei Zhang #3539 / Houdong Hu #3540**（4；论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；只建档；⚠️ Lei Zhang #3539 与其它机构同名者未合并；既有 **Xi Yin #2594 / Chunyuan Li #28 / Xiaowei Hu #3533 / Lijuan Wang #3269 / Li Dong #485 / Furu Wei #139 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1435 代表作）；`#1436 SimVLM` → 新 **Yulia Tsvetkov #3541 / Yuan Cao #3542**（2；论文时 Carnegie Mellon University / Google Research, Brain Team / University of Washington〔PDF 首页〕；只建档；既有 **Zirui Wang #324 / Jiahui Yu #305 / Adams Wei Yu #2040 / Zihang Dai #2899** 增补 #1436 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 08:0x · r613 · 08:00 时窗）**：作者 **3535** 人（编号最大 **3535**，本轮 **+78**）：`#1431 Ego4D` → 新 **Kristen Grauman #3458 / Andrew Westbury #3459 / … / Mingfei Yan #3532**（75；论文时 Facebook AI Research (FAIR) / UT Austin / University of Minnesota 等 20 机构〔PDF 首页〕；只建档；既有 **Rohit Girdhar #1674 / Dhruv Batra #621 / Christoph Feichtenhofer #2457 / Bernard Ghanem #314 / Aude Oliva #2073 / Jianbo Shi #1414 / Mike Zheng Shou #297 / Antonio Torralba #2074 / Lorenzo Torresani #627 / Jitendra Malik #1415** 增补 #1431 代表作）；`#1432 GIT` → 新 **Xiaowei Hu #3533**（1；论文时 Microsoft Cloud and AI〔PDF 首页〕；只建档；既有 **Jianfeng Wang #3266 / Zhengyuan Yang #3263 / Linjie Li #3264 / Kevin Lin #3265 / Zhe Gan #3456 / Zicheng Liu #3268 / Ce Liu #2454 / Lijuan Wang #3269** 增补 #1432 代表作）；`#1433 Mip-NeRF 360` → 新 **Dor Verbin #3534 / Peter Hedman #3535**（2；论文时 Google Research / Harvard University〔PDF 首页〕；只建档；既有 **Jonathan T. Barron #2298 / Ben Mildenhall #266 / Pratul P. Srinivasan #267** 增补 #1433 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 07:0x · r612 · 07:00 时窗）**：作者 **3457** 人（编号最大 **3457**，本轮 **+16**）：`#1428 PatchTST` → 新 **Yuqi Nie #3442 / Nam H. Nguyen #3443 / Phanwadee Sinthong #3444 / Jayant Kalagnanam #3445**（4；论文时 Princeton University / IBM Research〔PDF 首页〕；只建档）；`#1429 FNO` → 新 **Zongyi Li #3446 / Nikola Kovachki #3447 / Kamyar Azizzadenesheli #3448 / Burigede Liu #3449 / Kaushik Bhattacharya #3450 / Andrew Stuart #3451**（6；论文时 California Institute of Technology / Purdue University〔PDF 首页〕；只建档；既有 **Anima Anandkumar #129** 增补 #1429 代表作）；`#1430 UNITER` → 新 **Yen-Chun Chen #3452 / Licheng Yu #3453 / Ahmed El Kholy #3454 / Faisal Ahmed #3455 / Zhe Gan #3456 / Jingjing Liu #3457**（6；论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；只建档；既有 **Linjie Li #3264 / Yu Cheng #2323** 增补 #1430 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 06:0x · r611 · 06:00 时窗）**：作者 **3441** 人（编号最大 **3441**，本轮 **+11**）：`#1425 Mastering Atari with Discrete World Models` → 新 **Danijar Hafner #3431**（1；论文时 Google Research〔PDF 首页〕；X 已核验 @danijarh（见 X 台账 #49）；只建档；既有 **Timothy Lillicrap #1835 / Mohammad Norouzi #425 / Jimmy Ba #100** 增补 #1425 代表作）；`#1426 Video PreTraining (VPT)` → 新 **Ilge Akkaya #3432 / Peter Zhokhov #3433 / Joost Huizinga #3434 / Jie Tang #3435 / Brandon Houghton #3436 / Raul Sampedro #3437**（6；论文时 OpenAI〔Jeff Clune 兼 University of British Columbia〕〔PDF 首页〕；只建档；⚠️ Jie Tang #3435〔OpenAI〕与既有 #304/#414〔唐杰，清华〕同名不同机构未合并；既有 **Bowen Baker #2146 / Adrien Ecoffet #2149 / Jeff Clune #112** 增补 #1426 代表作）；`#1427 VIMA` → 新 **Agrim Gupta #3438 / Zichen Zhang #3439 / Yongqiang Dou #3440 / Yanjun Chen #3441**（4；论文时 Stanford University / Macalester College (now at Allen Institute for AI) / Tsinghua University〔PDF 首页〕；只建档；既有 **Yunfan Jiang #2626 / Guanzhi Wang #2625 / Fei-Fei Li #1795 / Anima Anandkumar #129 / Yuke Zhu #1827 / Jim Fan (Linxi Fan) #104** 增补 #1427 代表作）；均只建档，X **252** 不变（Danijar 已计入既有 @danijarh，其余未找到可核 X，不猜）；语言判据见各条 `语言=…(判据=…)`。
@@ -895,7 +896,7 @@
 |:--|:--|
 | 姓名 | Chunyuan Li（李春元；中文作者） |
 | 机构 | **Google DeepMind**（X bio：`Agentic Vision @Google DeepMind`；此前 xAI / Microsoft Research；LLaVA 发表时 MSR） |
-| 代表论文 | LLaVA（arXiv `2304.08485`，二作 / 通讯级）· LLaVA-Med · 多模态指令数据系列 |
+| 代表论文 | LLaVA（arXiv `2304.08485`，二作 / 通讯级）· LLaVA-Med · 多模态指令数据系列 · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 三作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | **lichunyuan24@gmail.com**（来源：`https://chunyuanli.github.io/` 页内 `mailto:`（percent-encoded），实测 `200` / 24,034 B） |
 | 主页 | <https://chunyuanli.github.io/>（实测 `200`） |
 | X 账号 | **@ChunyuanLi**（核验：主页 `href="https://twitter.com/ChunyuanLi"`；`x.com/ChunyuanLi` 实测 `200`，`bio` = `Agentic Vision @Google DeepMind | Previous: @xAI, @MSFTResearch`） |
@@ -2655,7 +2656,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -4767,7 +4768,7 @@
 |:--|:--|
 | 姓名 | Jiahui Yu（拼音姓名族属 ⇒ 中文发信；汉字名本轮未从官方页核到 ⇒ 不写） |
 | 机构 | **论文署名 Google Research / Brain**（Parti 一作）；本人 X 简介自述现已离开（Startup，此前 OpenAI / Meta Superintelligence Labs / Google DeepMind）⇒ **以论文机构为准并标注变化** |
-| 代表论文 | **Scaling Autoregressive Models for Content-Rich Text-to-Image Generation**（Parti，`2206.10789`，B 轨 #334，一作）· ViT-VQGAN（论文内引用，本线未单独立条）· **Conformer: Convolution-augmented Transformer for Speech Recognition**（**#1161** 六作；arXiv:2005.08100v1 / Interspeech 2020） |
+| 代表论文 | **Scaling Autoregressive Models for Content-Rich Text-to-Image Generation**（Parti，`2206.10789`，B 轨 #334，一作）· ViT-VQGAN（论文内引用，本线未单独立条）· **Conformer: Convolution-augmented Transformer for Speech Recognition**（**#1161** 六作；arXiv:2005.08100v1 / Interspeech 2020） · SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 二作；ICLR 2022，arXiv:2108.10904v3） |
 | 邮箱 | **jiahuiyu@google.com**（来源：ar5iv 全文页 `https://ar5iv.labs.arxiv.org/html/2206.10789` `200` / 613,481 B，首页作者邮箱块；⚠️ **2022 年论文内地址**，本人已离开 Google ⇒ 送达率不可验证，发信时须标注） |
 | 主页 | <https://jiahuiyu.com/>（`200` / 23,467 B，页内无明文邮箱） |
 | X 账号 | **@jiahuiyu**（`x.com/jiahuiyu` 经代理 `200` / 191,153 B；`og:title` = `Jiahui Yu (@jiahuiyu) on X`；`og:description` = `Startup. Previously co-founded TBD @Meta Superintelligence Labs; led Perception @OpenAI; co-led Gemini Multimodal @GoogleDeepMind.` ⇒ 双源核验） |
@@ -5017,7 +5018,7 @@
 |:--|:--|
 | 姓名 | Zirui Wang（`语言=中文(判据=拼音姓名族属「Zirui Wang」+ 论文英文与 Google 机构不改变族属判断；🚫 未因 gmail / 美国机构判英文)`） |
 | 机构 | **Google Research**（论文署名；ar5iv 作者块与 `jiahuiyu@google.com` 同页） |
-| 代表论文 | **CoCa: Contrastive Captioners are Image-Text Foundation Models**（`2205.01917`，B 轨 #357，**共同一作**） |
+| 代表论文 | **CoCa: Contrastive Captioners are Image-Text Foundation Models**（`2205.01917`，B 轨 #357，**共同一作**） · SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 一作；ICLR 2022，arXiv:2108.10904v3） |
 | 邮箱 | **ziruiw@google.com**（来源：ar5iv 全文页 `https://ar5iv.labs.arxiv.org/html/2205.01917` `HTTP 200` / **269,704 B** 作者块 `Email: ziruiw@google.com`；单源，未见主页第二源 ⇒ 标注「时效不可验证」） |
 | 主页 | **未找到**（本轮未取到可核个人主页） |
 | X 账号 | **未找到**（论文与 ar5iv 全文未挂 X 链接；不猜 handle） |
@@ -7119,7 +7120,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 三作/共同一作；CVPR 2023，arXiv:2208.10442v2）** |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 三作/共同一作；CVPR 2023，arXiv:2208.10442v2）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 九作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -25717,7 +25718,7 @@
 |:--|:--|
 | 姓名 | Jianfeng Gao（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） |
+| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十二作/末位；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `jfgao@microsoft.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27446,7 +27447,7 @@
 |:--|:--|
 | 姓名 | Adams Wei Yu（`语言=中文(判据=华人拼音姓名族属 + 美国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 五作；ICLR 2024，arXiv:2310.01798v2） |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 五作；ICLR 2024，arXiv:2310.01798v2） · SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 三作；ICLR 2022，arXiv:2108.10904v3） |
 | 邮箱 | PDF 首页未见个人邮箱明文（仅组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34784,7 +34785,7 @@
 |:--|:--|
 | 姓名 | Xi Yin（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构，按姓名族属优先)；未发信`） |
 | 机构 | 论文时 Meta AI (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 四作；ICLR 2023，arXiv:2209.14792v1） |
+| 代表论文 | Make-A-Video: Text-to-Video Generation without Text-Video Data（**#1293** 四作；ICLR 2023，arXiv:2209.14792v1） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 二作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | PDF 首页未见个人明文邮箱（仅通讯作者 `urielsinger@meta.com`）；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35174,7 +35175,7 @@
 |:--|:--|
 | 姓名 | Mohit Bansal（`语言=英文(判据=印度姓名族属 + 美国 UNC Chapel Hill 机构)；未发信`） |
 | 机构 | 论文时 Department of Computer Science, University of North Carolina at Chapel Hill (United States)〔PDF 首页〕；现况未核 |
-| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 六作；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） |
+| 代表论文 | Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning（**#1297** 六作；NeurIPS 2022 pp.1950–1965，DOI `10.52202/068431-0142`，arXiv:2205.05638v2） · LXMERT: Learning Cross-Modality Encoder Representations from Transformers（**#1434** 二作；EMNLP 2019 pp.5099–5110，DOI `10.18653/v1/D19-1514`，arXiv:1908.07490v3） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38750,7 +38751,7 @@
 |:--|:--|
 | 姓名 | Zihang Dai（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
-| 代表论文 | Pay Attention to MLPs（**#1332** 第 2 位共作（共 4 位）；NeurIPS 2021，arXiv:2105.08050v2） |
+| 代表论文 | Pay Attention to MLPs（**#1332** 第 2 位共作（共 4 位）；NeurIPS 2021，arXiv:2105.08050v2） · SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 四作；ICLR 2022，arXiv:2108.10904v3） |
 | 邮箱 | `zihangd@google.com` / B（PDF 首页分组写法 `{hanxiaol, zihangd, davidso, qvl}@google.com`，按用户名确定性还原；2021 旧邮箱，未核现行） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39270,7 +39271,7 @@
 |:--|:--|
 | 姓名 | Yejin Choi（`语言=韩文(判据=韩文姓名族属 + 美国 UW/AI2 机构)；未发信`） |
 | 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | PDF 首页明文 `yejinc@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43561,7 +43562,7 @@
 |:--|:--|
 | 姓名 | Lijuan Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 七作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `lijuanw@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -46993,7 +46994,7 @@
 |:--|:--|
 | 姓名 | Xiaowei Hu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Cloud and AI〔PDF 首页〕；现况未核 |
-| 代表论文 | GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 三作；TMLR 2022，arXiv:2205.14100v5） |
+| 代表论文 | GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 三作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 五作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
 | 邮箱 | PDF 首页明文 `xiaowei.hu@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47026,3 +47027,93 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：mip-NeRF 360（非有界 360° 场景 · contract 参数化 + 在线蒸馏 + 失真正则 · MSE ↓57% · 9 场景新数据集）→ serves vision / zhulong / harness / data / pretrain / designflow；未发信：无 xianlun 中文版（`/abs/2111.12077v1`–`v3` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
 
+### 3536. Hao Tan（待跟踪（只建档）· LXMERT #1434 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Tan（`语言=中文(判据=拼音姓名族属 + 美国 University of North Carolina at Chapel Hill 机构)；未发信`） |
+| 机构 | 论文时 University of North Carolina at Chapel Hill〔PDF 首页〕；现况未核 |
+| 代表论文 | LXMERT: Learning Cross-Modality Encoder Representations from Transformers（**#1434** 一作；EMNLP 2019 pp.5099–5110，DOI `10.18653/v1/D19-1514`，arXiv:1908.07490v3） |
+| 邮箱 | `haotan@cs.unc.edu`（PDF 首页明文分组 `{haotan, mbansal}@cs.unc.edu`；2019 旧邮箱，未核现行，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LXMERT（三编码器 + 五预训练任务 · 36 对象 · VQA 72.5 / GQA 60.3 / NLVR2 76.2）→ serves pretrain / vision / harness / data / zhulong；未发信：无 xianlun 中文版（`/abs/1908.07490v1`、`v3` 404 已核）。
+
+### 3537. Xiujun Li（待跟踪（只建档）· Oscar #1435 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiujun Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Oscar（对象标签锚点 + MTL/对比损失 · 6.5M 三元组 · ECCV 2020）→ serves vision / pretrain / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2004.06165v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3538. Pengchuan Zhang（待跟踪（只建档）· Oscar #1435 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pengchuan Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 四作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Oscar（对象标签锚点 + MTL/对比损失 · 6.5M 三元组 · ECCV 2020）→ serves vision / pretrain / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2004.06165v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3539. Lei Zhang（待跟踪（只建档）· Oscar #1435 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 六作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Oscar（对象标签锚点 + MTL/对比损失 · 6.5M 三元组 · ECCV 2020）→ serves vision / pretrain / data / harness / zhulong / designflow；⚠️ Lei Zhang 为常见同名，本档仅对应 Oscar #1435 六作（Microsoft Corporation / University of Washington），未与其它机构同名者合并；未发信：无 xianlun 中文版（`/abs/2004.06165v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3540. Houdong Hu（待跟踪（只建档）· Oscar #1435 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Houdong Hu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 八作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Oscar（对象标签锚点 + MTL/对比损失 · 6.5M 三元组 · ECCV 2020）→ serves vision / pretrain / data / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2004.06165v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3541. Yulia Tsvetkov（待跟踪（只建档）· SimVLM #1436 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yulia Tsvetkov（`语言=英文(判据=俄语姓名族属 + 美国 Carnegie Mellon University / University of Washington 机构；若发信按规则用俄语称谓问候 + 英文正文)；未发信`） |
+| 机构 | 论文时 Carnegie Mellon University / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 五作；ICLR 2022，arXiv:2108.10904v3） |
+| 邮箱 | `yuliats@cs.washington.edu`（PDF 首页明文；2021/2022 旧邮箱，未核现行，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SimVLM（单 PrefixLM · 1.8B ALIGN 弱监督 · VQA 80.34 首破 80% · ICLR 2022）→ serves vision / pretrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2108.10904v1`、`v3` 404 已核）。 |
+
+### 3542. Yuan Cao（待跟踪（只建档）· SimVLM #1436 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuan Cao（`语言=中文(判据=拼音姓名族属 + 美国 Google Research, Brain Team 机构)；未发信`） |
+| 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
+| 代表论文 | SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 六作；ICLR 2022，arXiv:2108.10904v3） |
+| 邮箱 | `yuancao@google.com`（PDF 首页明文；2021/2022 旧邮箱，未核现行，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SimVLM（单 PrefixLM · 1.8B ALIGN 弱监督 · VQA 80.34 首破 80% · ICLR 2022）→ serves vision / pretrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2108.10904v1`、`v3` 404 已核）。 |
