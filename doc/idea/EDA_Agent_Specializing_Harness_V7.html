@@ -39,7 +39,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <div class="thesis"><b>核心判断：</b>海外在文本之外用超额算力开辟了第二战场，模型研发的斜率可能因 RSI 继续变陡；我们不适合在同一条模型算力曲线上硬拼。在基模差距存在的前提下，能自主发力的是领域 Harness：同一国产基模下，领域化 Harness 能让任务通过率明显高于通用 Harness，从而缩小与海外 frontier + Harness 的差距。</div></header>
 <nav><a href="#gap">基模竞争分化</a><a href="#rsi">RSI 的启示</a><a href="#zhulong">烛龙实践</a><a href="#bench">三层评测</a><a href="#qiming">启明内核</a><a href="#slm">大小模型协作</a><a href="#vision">领域多模态感知</a><a href="#value">价值评价</a><a href="#learning">持续学习</a><a href="#direction">领域特化 Harness</a></nav>
 <section id="gap"><div class="no">01 / LANDSCAPE</div><h2>基模竞争正在分化：海外加速拓展，我们受算力约束</h2>
-<p class="lead">讨论 AI 技术路线，绕不开中美基础模型竞争条件的变化。差距的成因不是"文本能力退步"，而是海外用超额算力在文本之外开辟了第二战场，国内则被算力约束锁在文本战场。以下四个变化并非孤立，而是共同指向同一点——竞争条件已经分化。</p>
+<p class="lead">讨论 AI 技术路线，绕不开中美基础模型竞争条件的变化。差距的成因不在"文本能力退步"：海外用超额算力在文本之外开辟了第二战场，国内则被算力约束锁在文本战场。以下四个变化共同指向同一点：竞争条件已经分化。</p>
 <table id="gap-table"><thead><tr><th>变化</th><th>性质</th><th>关键证据与口径</th></tr></thead><tbody>
 <tr><td>算力受限</td><td>资源约束</td><td>"卡算力"后，DeepSeek 的算力可获取量约为 OpenAI / Anthropic 的 1/50（CT&amp;S）<sup>1</sup>；若按国家前五均值，美国约为中国的 10 倍。</td></tr>
 <tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称识别并归因约 2.4 万个欺诈账号（指向 DeepSeek / Moonshot / MiniMax）、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%<sup>2</sup>。这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
@@ -57,7 +57,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <tr><td>哪些结果值得保留？</td><td>什么信息值得进入上下文？</td></tr>
 <tr><td>哪些经验能改善后续研发？</td><td>哪些轨迹值得沉淀为 Skill？</td></tr>
 </tbody></table>
-<p>顺带一提，把"判断比生成更稀缺"搬到数据生产上也一样：探索型合成数据里最稀缺的不是生成，而是"人给出的判断"。</p>
+<p>顺带一提，把"判断比生成更稀缺"搬到数据生产上也一样：探索型合成数据里最稀缺的是"人给出的判断"，生成反倒不缺。</p>
 <div class="call teal"><b>我们的判断（Harness 正是把"判断"组织成系统能力的那一层）：</b>不在模型斜率上硬拼，把领域 Harness 做深。在基模差距不变的前提下，同一国产基模配领域 Harness，可以让任务通过率明显高于配通用 Harness，从而缩小与海外 frontier + Harness 的差距<sup>3</sup>。</div>
 <div class="diagram"><svg aria-label="三条线：基模差距与领域Harness的贡献" role="img" viewbox="0 0 900 360">
 <g font-family="sans-serif">
@@ -102,7 +102,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <p class="small"><b>注释</b>　<sup>1</sup> 运营数据来源：烛龙遥测数据日报（12月26日 10:02）。PDC_HF / PDC_SH / TYA 三团队合计，昨日活跃 628、本月活跃 1,518、昨日 token 消耗 22.63 B。<br/><sup>2</sup> Run, Read Back, Refine 的同轴旁证：ACCORD（Jiang et al., arXiv:2606.16432）以"动作前信息缺口"定义 grounding gap，在 AppWorld 上 GPT-5-mini 42.0%→62.6%（+20.6pp），且更强模型仍增益（Claude-4.5-sonnet +10.8pp、Qwen3.5-27B-FP8 +10.1pp）——接地收益不随模型变大而消失。</p>
 </section>
 <section id="bench"><div class="no">04 / BENCHMARK</div><h2>三层评测体系：从通用 coding 能力到 EDA 工作流编排</h2>
-<p class="lead">EDA Agent 的评测不能只看一个榜。我们构建了三层评测体系，分别对应三种不同的能力假设：通用 coding 能力可迁移、EDA 脚本能力可单独测、工作流编排能力必须在真实 trace 上测。三层不是并列的三个榜，而是递进的能力筛选<sup>1</sup>。</p>
+<p class="lead">EDA Agent 的评测不能只看一个榜。我们构建了三层评测体系，分别对应三种不同的能力假设：通用 coding 能力可迁移、EDA 脚本能力可单独测、工作流编排能力必须在真实 trace 上测。三层是递进的能力筛选<sup>1</sup>。</p>
 <div class="diagram"><svg aria-label="三层评测体系" role="img" viewbox="0 0 900 300"><g font-family="sans-serif" text-anchor="middle">
 <rect fill="#eaf0ff" height="72" rx="13" stroke="#8da8ed" width="780" x="60" y="20"></rect><text fill="#244eb6" font-size="17" font-weight="bold" x="450" y="50">L1 · 开源 coding agent 评测集</text><text fill="#52677e" font-size="12" x="450" y="73">SWE-bench Verified · Terminal-Bench · SWE-bench MM · DeepSWE</text><text fill="#3c6970" font-size="11" x="450" y="88">代理筛选信号：通用 coding 能力可迁移</text>
 <path d="M450 92V110" stroke="#71849a" stroke-width="2"></path><path d="M450 110l-5 -8h10z" fill="#71849a"></path>
@@ -115,7 +115,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <h3>L2：EDA 脚本评测集</h3>
 <p>共 449 题，跨越 PyAether、SKILL、TCL 三种脚本语言。L2 直接测 EDA 领域脚本生成与执行能力；烛龙论文的 158 个 PyAether 任务、MiniCPM5-2B 的 EDA-Eval-PyAether（43.3% ± 3.9%，5-run），都落在这一层<sup>3</sup>。</p>
 <h3>L3：EDA Agent 工作流编排能力</h3>
-<p>基于真实工程师 trace 构建 + 人工核验，有 Full 3300 题和 Lite 500 题两个版本。之所以必须基于真实 trace，是因为合成题会把真实环境里的断链、长尾和异常洗掉，从而系统性高估长程能力<sup>4</sup>。L3 测的不是单步脚本，而是多步工作流编排——这正是长程自主执行能力的直接度量。</p>
+<p>基于真实工程师 trace 构建 + 人工核验，有 Full 3300 题和 Lite 500 题两个版本。之所以必须基于真实 trace，是因为合成题会把真实环境里的断链、长尾和异常洗掉，从而系统性高估长程能力<sup>4</sup>。L3 测的是多步工作流编排，直接度量长程自主执行能力。</p>
 <p class="small"><b>注释</b>　<sup>1</sup> 评测若不同时披露 harness，分数会被系统性误归因给模型（Zhang et al., arXiv:2605.23950）——这也是我们坚持固定 harness、同一协议对比的理由。<br/><sup>2</sup> Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。<br/><sup>3</sup> L2 判分口径：代码在目标运行时沙盒无错执行且全部断言通过即 pass；Pass@1 为 5-run mean ± std，执行式评分、无需 LLM judge。449 = 158 PyAether + 157 SKILL + 77 WaveView Tcl + 57 Innovus Tcl，4 个商业运行时。<br/><sup>4</sup> L3 规范与抽样：1-trace-1-case 互斥、人工核验、submit.zip + ≥8 断言 + PreToolUse 防泄漏 hook、13 域覆盖 / 链长分层、保留必须看图的题、可离线复跑；重复 ≥3–5 次，对比用配对检验（McNemar / paired bootstrap）。合成题的三类偏差：分布失真（洗掉跨工具断链、长尾 API、异常状态、隐性契约）、难度降级（单步/自包含 ⇒ 高估长程能力）、多模态文字化（波形/版图/原理图退化成数值/CSV）。</p></section>
 <section id="qiming"><div class="no">05 / NEXT-GENERATION ENGINE</div><h2>从 Cline 到 Qiming：重新思考 Agent 引擎</h2>
 <p class="lead">烛龙是平台，Cline 是第一代引擎<sup>1</sup>。随着场景理解和工程实践不断深入，我们开始思考：下一代烛龙的 Harness 内核，是否可以更简单、更可控，也更适合与领域模型协作？</p>
@@ -135,54 +135,49 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <section id="slm"><div class="no">06 / MODEL COLLABORATION</div><h2>大 + 小 &gt; 大：构建专业化的模型协作体系</h2>
 <p class="lead">Qiming 的下一步，不只是一个更轻的 Agent Loop。我们更感兴趣的是：能否让大模型负责通用推理和复杂规划，让小模型承担高频、专用、贴近反馈的子任务，形成"大模型 + 多个专用小模型"的协作系统？</p>
 <div class="diagram"><svg aria-label="大模型与三类小模型协作" role="img" viewbox="0 0 900 310"><defs><marker id="b" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"></path></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect fill="#eaf0ff" height="62" rx="12" stroke="#8da8ed" width="260" x="320" y="15"></rect><text fill="#244eb6" font-size="18" font-weight="bold" x="450" y="42">LLM · 主模型</text><text fill="#52677e" font-size="12" x="450" y="62">复杂推理 · 规划 · 综合生成</text><path d="M450 77V105M150 105H750M150 105V132M450 105V132M750 105V132" fill="none" marker-end="url(#b)" stroke="#71849a"></path><rect fill="#e8f6f6" height="95" rx="12" stroke="#7bb9bd" width="230" x="35" y="138"></rect><text fill="#087e8b" font-size="17" font-weight="bold" x="150" y="170">小模型 Subagent</text><text fill="#3c6970" font-size="12" x="150" y="193">高频子任务 · 工具操作</text><text fill="#3c6970" font-size="12" x="150" y="213">降低成本与延迟</text><rect fill="#f3efff" height="95" rx="12" stroke="#b7a3e7" width="230" x="335" y="138"></rect><text fill="#6547a8" font-size="17" font-weight="bold" x="450" y="170">领域 MLLM</text><text fill="#67558e" font-size="12" x="450" y="193">波形 · 版图 · 原理图 · SEM</text><text fill="#67558e" font-size="12" x="450" y="213">感知工程状态</text><rect fill="#fff5e7" height="95" rx="12" stroke="#d9ad69" width="230" x="635" y="138"></rect><text fill="#92550d" font-size="17" font-weight="bold" x="750" y="170">价值评估模块</text><text fill="#8b641f" font-size="12" x="750" y="193">可信度 · 优先级 · 探索价值</text><text fill="#8b641f" font-size="12" x="750" y="213">评价行动与反馈</text><path d="M150 233V260H450M450 233V260M750 233V260H450V280" fill="none" marker-end="url(#b)" stroke="#71849a"></path><rect fill="#edf2f8" height="25" rx="8" stroke="#9aaabd" width="240" x="330" y="283"></rect><text fill="#34475d" font-size="12" font-weight="bold" x="450" y="301">Harness 统一编排与验证</text></g></svg><div class="caption">图 5｜三类小模型承担不同职责，由 Harness 组织协作。</div></div>
-<p>"大 + 小 &gt; 大"是有条件的：小模型只在边界清楚、高频、可拆的任务上专精才成立，收益来自"窄任务专精 + 把确定性决策移出模型"，而非协作本身<sup>1</sup>。</p>
+<p>"大 + 小 &gt; 大"是有条件的：小模型只在边界清楚、高频、可拆的任务上专精才成立，收益来自"窄任务专精 + 把确定性决策移出模型"；协作本身不产生这部分收益<sup>1</sup>。</p>
 <h3>方向一：小模型 Subagent</h3><p>一个 EDA 软件配一个 Subagent，长期驻守——熟悉该软件的 API、报错与状态语义，在单软件范围内专精即可（2B 训练便宜），后续用新轨迹持续更新参数<sup>2</sup>。</p>
 <h3>方向二：领域 MLLM</h3><p>芯片设计的关键信息常在图形里（波形、版图、原理图、SEM）——把"眼"和"脑"分开、按需调用专精多模态工具，详见第 7 节。</p>
 <h3>方向三：价值评估模块</h3><p>长程 Agent 每步都要选：先试哪个参数、哪条报错值得追、哪个结果可信，详见第 8 节。</p>
 <p class="small"><b>注释</b>　<sup>1</sup> 协作收益依赖任务可拆性与协调开销：single-agent 基线 &gt;45% 后多 agent 协作收益递减/为负（Kim et al., arXiv:2512.08296）；Perplexity（2026-12-14）实测"强模型委派子任务"分数≈强模型单独、成本约减半——赢在成本而非准度。<br/><sup>2</sup> MiniCPM5-2B（base）EDA-Eval-PyAether 158 题 Pass@1 43.3% ± 3.9%（5-run）；KEEL（arXiv:2612.27703）把确定性决策移入 harness 后 0.8–2B 模型 17–37%→75–85%，带 harness 的 1B（82.2%）高于裸 4B（67.8%）。</p></section>
 <section id="vision">
 <div class="no">07 / DOMAIN PERCEPTION</div>
-<h2>领域多模态感知：让 Agent 读懂工程世界</h2>
-<p class="lead">长程自主执行的前提，不是 Agent 能够连续调用工具，而是它能可靠理解每一轮执行产生的工程状态。EDA 的关键证据并不都存在于文本中：波形承载时序关系，原理图承载拓扑，版图承载几何与空间约束，SEM 图像承载局部形貌。若这些信息在进入模型前已经丢失，后续推理再强也只能在不完整的状态上决策。</p>
-<p>这里的分层是：先充分用前沿模型的<b>原生多模态 + 多模态思维链（MCoT）</b>，让主模型直接在图上推理，而不是先把图降级成文本；再按"证据本身是否结构化"决定走 API 还是走视觉；只有当主模型没有原生视觉、或需要精确测量与定位时，才落到领域 MLLM 专用感知器<sup>1</sup>。</p>
-<div class="diagram"><svg aria-label="工程结果感知到决策的闭环" role="img" viewbox="0 0 900 190"><defs><marker id="v7a" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"></path></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect fill="#eaf0ff" height="86" rx="10" stroke="#8da8ed" width="145" x="12" y="43"></rect><text fill="#244eb6" font-size="14" font-weight="bold" x="84" y="76">工程行动</text><text fill="#52677e" font-size="11" x="84" y="101">规划 · 调用工具</text><path d="M157 86H190" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#edf2f8" height="86" rx="10" stroke="#9aaabd" width="145" x="200" y="43"></rect><text fill="#34475d" font-size="14" font-weight="bold" x="272" y="76">环境反馈</text><text fill="#617080" font-size="11" x="272" y="101">波形 · 图像 · 状态</text><path d="M345 86H378" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#e8f6f6" height="108" rx="10" stroke="#7bb9bd" stroke-width="2" width="160" x="388" y="32"></rect><text fill="#087e8b" font-size="14" font-weight="bold" x="468" y="68">领域感知</text><text fill="#3c6970" font-size="11" x="468" y="91">提取结构化事实</text><text fill="#3c6970" font-size="11" x="468" y="112">标注不确定性</text><path d="M548 86H581" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#fff5e7" height="86" rx="10" stroke="#d9ad69" width="130" x="591" y="43"></rect><text fill="#92550d" font-size="14" font-weight="bold" x="656" y="76">价值判断</text><text fill="#8b641f" font-size="11" x="656" y="101">可信度 · 优先级</text><path d="M721 86H754" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#f3efff" height="86" rx="10" stroke="#b7a3e7" width="124" x="764" y="43"></rect><text fill="#6547a8" font-size="14" font-weight="bold" x="826" y="76">下一步决策</text><text fill="#67558e" font-size="11" x="826" y="101">继续 · 修正 · 停止</text><path d="M826 130V165H84V130" fill="none" marker-end="url(#v7a)" stroke="#9aaabd" stroke-dasharray="5 4" stroke-width="1.5"></path></g></svg><div class="caption">图 6｜感知不是独立的图像问答模块，而是把环境反馈转化为后续决策可用的工程事实。</div></div>
-<p>不同工程对象需要不同的表示方式——按证据本身是否结构化，选择保真度最高、验证成本最低的路径：</p>
-<table><thead><tr><th>工程对象</th><th>关键信息</th><th>优先技术路径</th><th>感知输出</th></tr></thead><tbody>
-<tr><td>波形 / 时序图</td><td>多变量时序、事件关系</td><td>优先读取原始采样与信号元数据；必要时结合时序模型和视觉理解</td><td>异常区间、跨信号关联、时序约束</td></tr>
-<tr><td>原理图</td><td>连接拓扑、器件角色、局部结构</td><td>网表 / 图结构解析与视觉编码互补</td><td>连接关系、器件及子电路语义</td></tr>
-<tr><td>版图</td><td>几何、邻近、层次与规则约束</td><td>版图数据库查询、空间计算与视觉模型结合</td><td>拥堵、对称、邻近及潜在违规区域</td></tr>
-<tr><td>SEM 图像</td><td>局部形貌、纹理与缺陷</td><td>领域视觉模型结合工艺条件和测量信息</td><td>形貌差异、缺陷候选及置信度</td></tr>
+<h2>领域感知：把非文本证据转成可核验的工程状态</h2>
+<p class="lead">EDA 的关键证据不都在文本里：波形、原理图、版图、SEM 图像在进入模型前若已丢失，后续推理再强也只能在不完整的状态上决策。</p>
+<p><b>我们的主张：感知由 Harness 按证据类型路由，并把结果沉淀成可核验的 Engineering State。</b>必要性在于结构化 API 读不到空间、形貌与异常；可行性在于前沿模型已有原生视觉与多模态思维链，领域感知器可按需调用。收益有三：结构化证据无损、只在必须看图时才付视觉成本、每次判断可回溯到具体证据。</p>
+<p>路由规则：<b>结构化证据（网表、时序数值、版图数据库）无损走 API</b>；<b>必须看图的证据（SEM 形貌，以及结构化读不到的空间、形貌与异常）先用前沿模型的原生多模态 + 多模态思维链（MCoT）在图上推理</b>；主模型没有原生视觉、或需要精确测量与定位时，才落到领域 MLLM 专用感知器<sup>1</sup>。</p>
+<div class="diagram"><svg aria-label="工程结果感知到决策的闭环" role="img" viewbox="0 0 900 190"><defs><marker id="v7a" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"></path></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect fill="#eaf0ff" height="86" rx="10" stroke="#8da8ed" width="145" x="12" y="43"></rect><text fill="#244eb6" font-size="14" font-weight="bold" x="84" y="76">工程行动</text><text fill="#52677e" font-size="11" x="84" y="101">规划 · 调用工具</text><path d="M157 86H190" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#edf2f8" height="86" rx="10" stroke="#9aaabd" width="145" x="200" y="43"></rect><text fill="#34475d" font-size="14" font-weight="bold" x="272" y="76">环境反馈</text><text fill="#617080" font-size="11" x="272" y="101">波形 · 图像 · 状态</text><path d="M345 86H378" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#e8f6f6" height="108" rx="10" stroke="#7bb9bd" stroke-width="2" width="160" x="388" y="32"></rect><text fill="#087e8b" font-size="14" font-weight="bold" x="468" y="68">领域感知</text><text fill="#3c6970" font-size="11" x="468" y="91">提取工程事实</text><text fill="#3c6970" font-size="11" x="468" y="112">标注不确定性</text><path d="M548 86H581" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#fff5e7" height="86" rx="10" stroke="#d9ad69" width="130" x="591" y="43"></rect><text fill="#92550d" font-size="14" font-weight="bold" x="656" y="76">价值判断</text><text fill="#8b641f" font-size="11" x="656" y="101">可信度 · 优先级</text><path d="M721 86H754" marker-end="url(#v7a)" stroke="#71849a" stroke-width="2"></path><rect fill="#f3efff" height="86" rx="10" stroke="#b7a3e7" width="124" x="764" y="43"></rect><text fill="#6547a8" font-size="14" font-weight="bold" x="826" y="76">下一步决策</text><text fill="#67558e" font-size="11" x="826" y="101">继续 · 修正 · 停止</text><path d="M826 130V165H84V130" fill="none" marker-end="url(#v7a)" stroke="#9aaabd" stroke-dasharray="5 4" stroke-width="1.5"></path></g></svg><div class="caption">图 6｜感知的闭环：把环境反馈转成下一步判断可用的、可追溯的工程状态。</div></div>
+<p>不同工程对象按保真度最高、验证成本最低的路径感知：</p>
+<table><thead><tr><th>工程对象</th><th>感知输出</th></tr></thead><tbody>
+<tr><td>波形 / 时序图</td><td>异常区间、跨信号关联、时序约束</td></tr>
+<tr><td>原理图</td><td>连接关系、器件及子电路语义</td></tr>
+<tr><td>版图</td><td>拥堵、对称、邻近及潜在违规区域</td></tr>
+<tr><td>SEM 图像</td><td>形貌差异、缺陷候选及置信度</td></tr>
 </tbody></table>
-<p>感知结果最好形成统一的 Engineering State，而不是只输出一段自然语言描述。最小状态记录可包括：观测事实及来源、关联的设计约束、异常位置或时间窗口、测量值与单位、置信度及尚未确认的假设。这样主模型可以据此诊断，Harness 也能在后续工具调用后比较状态变化，并追溯某个判断依据了哪条工程证据。</p>
-<p>落到这一层时，Harness 根据反馈类型和信息缺口按需调用感知器：感知器负责测量、识别和定位，返回可核验的事实与不确定性；主模型结合设计目标与领域知识做诊断和规划。对关键结果保留原始文件或工具查询入口，避免结构化摘要成为无法复核的新信息孤岛。</p>
-<div class="call purple"><b>验证标准：</b>不能只看图像问答准确率，还要验证感知输出是否改善后续诊断、减少错误归因和无效仿真，并最终提升 L3 工作流成功率、缩短收敛时间。DeepSeek 官方 ApexBench 测评中，加入视觉模块后 Pass@1 从 26.2 提升至 36.5，说明感知能力可能改变任务结果；EDA 场景仍需自己的任务证据。</div>
-<p class="small"><b>注释</b>　<sup>1</sup> 多模态思维链（MCoT）已有成熟路线：LLaVA-CoT（arXiv:2411.10440，ICCV 2025）四阶段结构化推理 + 阶段级回溯搜索，11B 超 Gemini-1.5-pro / GPT-4o-mini；Visual Sketchpad（arXiv:2406.09403，NeurIPS 2024）让模型画辅助线 / 框作"视觉 CoT"；Mulberry（arXiv:2412.18319，NeurIPS 2025）用集体 MCTS 训练 o1-like 反思。前沿模型已具备原生视觉：DeepSeek-V4.1-Flash-1214（2026-12-14）原生多模态、无需外挂视觉模块（其 V4-Pro 线不支持图像）。</p>
+<p>感知结果最好沉淀成统一的 Engineering State；只输出一段自然语言描述不够。最小状态记录可包括：观测事实及来源、关联的设计约束、异常位置或时间窗口、测量值与单位、置信度及尚未确认的假设。这样主模型可以据此诊断，Harness 也能在后续工具调用后比较状态变化，并追溯某个判断依据了哪条工程证据<sup>2</sup>。</p>
+<p class="small"><b>注释</b>　<sup>1</sup> 多模态思维链（MCoT）已有成熟路线：LLaVA-CoT（arXiv:2411.10440，ICCV 2025）四阶段结构化推理 + 阶段级回溯搜索，11B 超 Gemini-1.5-pro / GPT-4o-mini；Visual Sketchpad（arXiv:2406.09403，NeurIPS 2024）让模型画辅助线 / 框作"视觉 CoT"；Mulberry（arXiv:2412.18319，NeurIPS 2025）用集体 MCTS 训练 o1-like 反思。前沿模型已具备原生视觉：DeepSeek-V4.1-Flash-1214（2026-12-14）原生多模态、无需外挂视觉模块（其 V4-Pro 线不支持图像）。<br/><sup>2</sup> 验证标准：不能只看图像问答准确率，还要验证感知输出是否改善后续诊断、减少错误归因和无效仿真，并最终提升 L3 工作流成功率、缩短收敛时间。</p>
 </section>
 <section id="value">
 <div class="no">08 / VALUE EVALUATION</div>
-<h2>价值评价：判断什么值得做，也判断什么值得学</h2>
-<p class="lead">当 Agent 能调用更多工具、提出更多假设、生成更多候选方案时，瓶颈会从“能不能生成”转向“应该选择什么”。EDA 调试和仿真往往是长周期、多分支、成本不均的探索过程：一个方向可能看起来合理，却需要数小时仿真；另一个方向未必直接解决问题，却能快速排除关键假设。生成概率和语言上的自洽程度，都不等于工程行动的价值。</p>
-<p>长程 Agent 每步都面临选择：先试哪个参数、哪条报错值得追、哪个结果可信、哪条轨迹值得沉淀，目前靠主模型"顺手"做。Ilya Sutskever 把这种能力叫做"价值函数"：它不等到终局才给分，而是在途中就告诉你这一步好不好——"我可能并不总是能立刻告诉你做得好还是不好，但有时可以提前提醒"。下棋丢子，你立刻知道自己犯了个错误，不用等到被将死；"解得数学题或编程题时，在思考了一千步之后，你意识到这个方向没有希望"——价值函数"能把'这条路径不行'的信号反向传播回 1000 步之前"。</p>
-<p>这句话对 EDA Agent 是直接的：设计—仿真—分析是 24 小时到数天的长循环，如果只有终局的 pass/fail，前面上千步的轨迹就学不到东西。而失去情绪加工的人，连"选哪双袜子"都要想几小时——说明这种"提前的评分"不是奢侈品，是可行行动者的基本部件。Ilya 自己说价值函数"目前还没有完全做到，但将来肯定会用到"——目前我们把注意力放在模型和 harness 的其它部件上，对它的投入还远不够。</p>
-<p>我们在想，借用情绪的两个维度——唤醒、效价——把这两个维度落实为可计算的量，能否给排序提供一个独立于主模型临场判断的信号。一个切入点是长期记忆检索：给每条 API 记忆带上唤醒值，召回时按"相关性 × 唤醒"排序，而非纯相关性；先验证唤醒排序是否比纯相关性召回更有用。为什么是这两个维度而不是更复杂的模型？Ilya 提到"复杂度和鲁棒性的权衡"：简单机制在非常广泛的情境下都能起作用——情绪"并不算特别复杂"，却"在与祖先完全不同的现代世界里，还能继续很好地服务我们"。</p>
-<p>价值评价模块应贴近工程反馈。它可以先由规则、统计模型和轻量判别器构成，再根据实测收益决定是否训练专用小模型；重点不是给主模型的答案打分，而是为不同决策对象提供可操作的信号。</p>
-<div class="three">
-<div class="panel"><h3>状态评价</h3><p><b>现在发生了什么？</b></p><p>反馈是否可信？哪些观测最能改变当前判断，值得进入上下文？</p></div>
-<div class="panel"><h3>行动评价</h3><p><b>下一步应该做什么？</b></p><p>哪个调试、仿真或搜索方向最可能带来进展？预期收益是否值得成本与风险？</p></div>
-<div class="panel"><h3>学习评价</h3><p><b>这次实践留下什么？</b></p><p>哪些成功轨迹可迁移？哪些失败揭示了边界条件，值得作为反例保留？</p></div>
+<h2>价值评价：让轻量模块替主模型做判断</h2>
+<p class="lead">EDA 的长程探索里每一步都要选：先仿哪个方向、追哪条报错、信哪个结果、留哪条轨迹。这些判断目前由主模型在上下文里顺手做。</p>
+<p><b>我们的主张：把价值评价从主模型剥离，交给 Harness 里的轻量评价模块（规则 / 统计 → 小模型），让它成为主模型之外的第二套判断。</b>期望换来四样东西：</p>
+<div class="two">
+<div class="panel"><h3>省上下文</h3><p>候选与工具输出先经外部评价，只有高分项进入主模型上下文，token 留给推理。</p></div>
+<div class="panel"><h3>抗自评偏差</h3><p>独立信号不受主模型自偏好、位置与长度偏好影响。</p></div>
+<div class="panel"><h3>可训练</h3><p>信号来自 EDA 可验证反馈（断言、仿真异常、错误归因），可在任务内与跨任务两个时间尺度上训练和验证。</p></div>
+<div class="panel"><h3>可复用</h3><p>换基模或升级主模型后，评价模块与判据仍留在 Harness 里。</p></div>
 </div>
-<p>三类评价不能混成一个未经定义的总分。某次失败对当前任务没有帮助，却可能揭示 API 的边界条件；某次成功可以完成任务，却可能依赖偶然的初始状态，不适合直接沉淀为 Skill。任务内评价服务于当前决策，跨任务评价决定这次交互留下什么。</p>
-<h3>结构化决策是否优于直接生成？</h3>
-<p>一个值得验证的假设是：先生成多个候选，再比较其收益、成本和风险，可能比直接输出单一行动更稳定。但“列出三个选项”本身不等于获得了更好的判断，收益也可能来自候选覆盖率提高，而非评价能力增强。</p>
+<p>这个主张成立与否，取决于评价器能否在「主模型自评」之外带来增量。Ilya Sutskever 把这种中途评分叫价值函数：不等终局才给分，而在途中提前提示这一步好不好；过程级奖励在 agent RL 已有实证，但都在非 EDA 场景<sup>1</sup>。LLM-as-judge 的偏差也已实测<sup>2</sup>，外部评价因此要控制顺序、长度与候选集。</p>
+<p>用四组对照拆开「候选更多」与「评价器更好」：</p>
 <table><thead><tr><th>对照组</th><th>决策方式</th><th>要识别的贡献</th></tr></thead><tbody>
 <tr><td>A</td><td>主模型直接给出下一步行动</td><td>直接决策基线</td></tr>
 <tr><td>B</td><td>主模型生成至少三个候选，并自行比较后选择</td><td>多候选与模型自评的联合收益</td></tr>
 <tr><td>C</td><td>对同一候选集合使用规则或统计评分</td><td>外部评价信号的收益</td></tr>
 <tr><td>D</td><td>对同一候选集合使用独立价值模型评分</td><td>专用评价模型的增量收益</td></tr>
 </tbody></table>
-<p>比较时应尽量固定基模、任务状态、候选集合和推理预算；尤其要让 C、D 与 B 评价同一批候选，避免把候选质量差异误认为评价器贡献。主要观察 Top-1 决策质量、无效实验比例、目标达成步数、资源消耗及最终 L3 成功率。</p>
-<div class="call"><b>可检验的起点：</b>先建立规则或统计基线，再决定是否训练价值模型。若模块只提高自我解释的完整度，却没有改善行动结果、资源效率或学习质量，就不能认为它带来了工程价值。</div>
-<p class="small"><b>注释</b>　Ilya Sutskever 与 Dwarkesh Patel 对谈（2025-11-25）：价值函数定义、下棋丢子、"一千步之后才意识到这个方向没有希望"、编程中先走错路再回头改、复杂度和鲁棒性的权衡，均在 00:13:26 前后段落及其后；情绪中枢受损者"决定穿哪双袜子要花他几个小时"在 00:10:40 前后。"目前还没有完全做到，但将来肯定会用到"为 Ilya 对价值函数的预期；"唤醒/效价"两维是我们对情绪的工程借用（唤醒值随成功预测衰减、随意外升高；效价维度后加），不是访谈原话。</p>
+<p>固定基模、任务状态、候选集合与推理预算，让 C、D 与 B 评同一批候选；观察 Top-1 决策质量、无效实验比例、错误经验入库比例、目标达成步数、资源消耗与最终 L3 成功率。先在行动排序、反馈可信度和经验筛选三个环节建立规则或统计基线，再决定是否训练轻量价值模型；只提高解释完整度而不改善结果的模块不算数。</p>
+<p class="small"><b>注释</b>　<sup>1</sup> Ilya Sutskever 与 Dwarkesh Patel 对谈（2025-11-25，00:13:26 前后）：价值函数、下棋丢子、"一千步之后才意识到这个方向没有希望"、"目前还没有完全做到，但将来肯定会用到"。过程级奖励已有实证但均非 EDA：VPR（AAMAS 2026）把可验证 oracle 转成 turn 级奖励，优于 outcome-level 与 rollout PRM 基线；Progress Advantage（NeurIPS 2026）用后训练策略与参考策略的对数概率比做免训练过程奖励，在四个 agent 基准上超过 ThinkPRM-14B / WildReward-8B；PAGE（EMNLP 2026）的 checklist 进度奖励与分层优势把长程 GUI 成功率从 69.3% 提到 91.3%。<br/><sup>2</sup> LLM-as-judge 偏差实测：The Judge in the Mirror（2026）自偏好平均 +0.14、首位胜率 63%、长度与胜率相关 0.98；德国临床文本 judge 审计（PMC13737126, 2026-11）中替代专家使 41.7% 的 pairwise 胜者翻转、57.2% 的逐项分级改变。</p>
 </section>
 <section id="learning">
 <div class="no">09 / CONTINUAL LEARNING</div>
@@ -211,7 +206,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <div class="panel"><h3>跨任务积累</h3><p><b>持续发生</b></p><p>API Memory、Skill、Workflow，以及成功经验和失败反例的提炼、验证。</p><p class="small">目标：同类任务不再重复探索。</p></div>
 <div class="panel"><h3>参数内化</h3><p><b>周期性</b></p><p>基于高质量轨迹进行 SFT、偏好优化或 RL，更新领域模型和价值模型。</p><p class="small">目标：把经验转化为模型能力。</p></div>
 </div>
-<p><b>Memory 解决经验的外部积累，Training 解决经验的参数内化，Harness 决定什么经验值得积累、如何验证以及何时学习。</b>三者互补，而不是相互替代。</p>
+<p><b>Memory 解决经验的外部积累，Training 解决经验的参数内化，Harness 决定什么经验值得积累、如何验证以及何时学习。</b>三者互补，互不替代。</p>
 <h3>持续学习必须有治理，也必须有长期评测</h3>
 <p>每条经验都应保留来源、适用范围、验证状态和版本；新经验经过评测后才能进入生产知识库，并支持撤回和回滚。参数更新则需要训练集隔离、基准回归和能力退化监测。评测还应区分短期收益与长期副作用：某条经验可能减少当前任务的调用次数，却让系统在边界条件下更容易误判，因此需要同时观察未见任务表现和原有能力是否退化。</p>
 <p>在条件允许时，可以设置逐级对照：不提供历史经验、只提供原始轨迹检索、提供验证后的知识 / Skill、进一步加入策略更新或参数内化。各组使用相同的 held-out L3 任务和资源预算，比较成功率、完成时间、重复探索及错误经验触发情况，才能判断收益来自哪一种学习资产。</p>
@@ -222,13 +217,13 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <tr><td>重复探索减少率</td><td>是否减少已解决问题上的重复试错？</td><td>相似任务的重复调用、无效实验和耗时变化</td></tr>
 <tr><td>长期能力曲线</td><td>多轮学习后系统是否持续变好？</td><td>固定 L3 测试集上的滚动表现与回归情况</td></tr>
 </tbody></table>
-<div class="call purple"><b>本节的核心主张：</b>目标不是建立一个越来越大的 EDA 经验库，而是建立一个能从真实工程反馈中修正知识、改进策略，并在验证后更新模型能力的学习系统。学习是否发生，最终要由后续任务的迁移增益证明。</div>
+<div class="call purple"><b>本节的核心主张：</b>目标是一个能从真实工程反馈中修正知识、改进策略，并在验证后更新模型能力的学习系统；经验库大不大不是重点。学习是否发生，最终要由后续任务的迁移增益证明。</div>
 </section>
 <section id="direction">
 <div class="no">10 / SPECIALIZING HARNESS</div>
 <h2>领域特化 Harness：把感知、判断、学习组织成系统能力</h2>
 <p class="lead">第 7 节讨论如何理解工程状态，第 8 节讨论如何评价行动，第 9 节讨论如何积累和改进能力。它们不是彼此独立的功能模块，而应由领域特化 Harness 统一编排，围绕真实 EDA 任务的成功标准形成闭环。</p>
-<p><b>我们的目标不是训练一个懂 EDA 的 LLM，而是构建一个能够在 EDA 工程环境中持续学习和自我改进的智能系统。</b>模型后训练是手段之一；系统还必须知道调用什么工具、如何读取结果、怎样验证判断、何时继续探索或停止，以及哪些经验可以安全复用。它可以由通用 LLM、多种专用小模型和领域 MLLM 协作完成。</p>
+<p><b>我们的目标是构建一个能够在 EDA 工程环境中持续学习和自我改进的智能系统；单训练一个懂 EDA 的 LLM 不够。</b>模型后训练是手段之一；系统还必须知道调用什么工具、如何读取结果、怎样验证判断、何时继续探索或停止，以及哪些经验可以安全复用（通用 harness 不会默认具备 EDA 证据路由、API 知识库与断言验证）。它可以由通用 LLM、多种专用小模型和领域 MLLM 协作完成。</p>
 <div class="diagram"><svg aria-label="领域特化 Harness 系统架构与持续学习" role="img" viewbox="0 0 900 355"><defs><marker id="v9a" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#087e83" stroke-width="1.5"></path></marker></defs><g font-family="sans-serif" text-anchor="middle"><rect fill="#eaf0ff" height="46" rx="11" stroke="#8da8ed" width="400" x="250" y="8"></rect><text fill="#244eb6" font-size="16" font-weight="bold" x="450" y="37">基础模型生态 · 主 LLM / 专用小模型</text><path d="M450 54V73" stroke="#71849a" stroke-width="1.5"></path><rect fill="#fafbfd" height="175" rx="15" stroke="#9aaabd" width="804" x="48" y="76"></rect><text fill="#26384d" font-size="17" font-weight="bold" x="450" y="103">领域特化 Harness · EDA 场景内核</text><rect fill="#eaf0ff" height="82" rx="10" stroke="#8da8ed" width="170" x="70" y="121"></rect><text fill="#244eb6" font-size="14" font-weight="bold" x="155" y="151">状态与上下文</text><text fill="#52677e" font-size="11" x="155" y="176">任务状态 · 记忆 · Skill</text><rect fill="#e8f6f6" height="82" rx="10" stroke="#7bb9bd" width="170" x="260" y="121"></rect><text fill="#087e8b" font-size="14" font-weight="bold" x="345" y="151">领域感知</text><text fill="#3c6970" font-size="11" x="345" y="176">图形 · 波形 · 结构</text><rect fill="#fff5e7" height="82" rx="10" stroke="#d9ad69" width="170" x="450" y="121"></rect><text fill="#92550d" font-size="14" font-weight="bold" x="535" y="151">价值评价</text><text fill="#8b641f" font-size="11" x="535" y="176">可信度 · 优先级 · 学习价值</text><rect fill="#f3efff" height="82" rx="10" stroke="#b7a3e7" width="190" x="640" y="121"></rect><text fill="#6547a8" font-size="14" font-weight="bold" x="735" y="151">执行与验证</text><text fill="#67558e" font-size="11" x="735" y="176">工具调用 · 回读 · 校验</text><path d="M450 251V270" stroke="#71849a" stroke-width="1.5"></path><rect fill="#edf2f8" height="34" rx="9" stroke="#9aaabd" width="400" x="250" y="274"></rect><text fill="#34475d" font-size="13" font-weight="bold" x="450" y="296">真实 EDA 环境 · 仿真 · 验证 · 工程反馈</text><path d="M286 331H24V163H48" fill="none" marker-end="url(#v9a)" stroke="#087e83" stroke-dasharray="5 4" stroke-width="1.7"></path><rect fill="#eaf7f6" height="31" rx="8" stroke="#7bb9bd" width="328" x="286" y="316"></rect><text fill="#087e83" font-size="12" font-weight="bold" x="450" y="337">持续学习：经验提炼 · 验证治理 · 策略 / 参数更新</text></g></svg><div class="caption">图 8｜Harness 不仅组织单次执行，也把经过验证的工程经验回流到后续任务与模型迭代。</div></div>
 <h3>四个相互依赖的建设方向</h3>
 <div class="steps">
@@ -239,6 +234,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 </div>
 <p>这些模块必须在真实工程任务中协同工作：Subagent 降低成本却增加错误率，未必有价值；视觉模型识别更准却不能改善行动，也未必缩短任务时间；价值模型若不能改善决策，或经验库没有跨任务迁移增益，都不能仅凭模块本身的表现证明有效。</p>
 <p>从系统运行看，可以区分两个闭环。任务内闭环是“感知状态—提出候选—评价行动—执行工具—读取反馈”，目标是可靠完成当前任务；跨任务闭环是“记录轨迹—提炼经验—验证治理—更新知识、策略或模型—回归评测”，目标是改善未来任务。前者关注当前状态是否正确、下一步是否有效，后者关注经验是否可信、能力是否真正迁移。Harness 的关键作用，就是让两个闭环共享状态和证据，同时保留清晰的验证边界。</p>
+<p>长期看还有一条线：与国内模型企业合作，在它们的预训练数据里对我们关心的证据类型（波形 / 原理图 / 版图 / SEM）与"对称、匹配"等设计意图显式加权——让"品味"与领域感知，从我们自己的 Harness 补偿，逐步内化进国产基模本身，不必永远靠外围打补丁。</p>
 <table><thead><tr><th>评价维度</th><th>核心问题</th><th>建议观察指标</th></tr></thead><tbody>
 <tr><td>任务完成</td><td>能否完成真实工程任务？</td><td>Pass@1、任务成功率、人工接管率</td></tr>
 <tr><td>执行效率</td><td>用多少时间和资源完成？</td><td>token、工具调用数、墙钟时间、推理成本</td></tr>
@@ -273,6 +269,11 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <div class="ref"><b>Yushi Hu et al.</b>, <i>Visual Sketchpad: Sketching as a Visual Chain of Thought for Multimodal Language Models</i>, arXiv:2406.09403（NeurIPS 2024）。<a href="https://arxiv.org/abs/2406.09403" rel="noopener" target="_blank">论文页面</a></div>
 <div class="ref"><b>Huanjin Yao et al.</b>, <i>Mulberry: Empowering MLLM with o1-like Reasoning and Reflection via Collective Monte Carlo Tree Search</i>, arXiv:2412.18319（NeurIPS 2025）。<a href="https://arxiv.org/abs/2412.18319" rel="noopener" target="_blank">论文页面</a></div>
 <div class="ref"><b>DeepSeek</b>, <i>DeepSeek models</i>（2026-12，DeepSeek-V4.1-Flash-1214 原生视觉理解）。<a href="https://deepseek.ai/deepseek-models" rel="noopener" target="_blank">模型页</a></div>
+<div class="ref"><b>Huining Yuan et al.</b>, <i>Verifiable Process Rewards for Agentic Reasoning</i>, AAMAS 2026。<a href="https://openreview.net/pdf?id=DS6NHNcCRK" rel="noopener" target="_blank">论文页面</a></div>
+<div class="ref"><b>Changdae Oh et al.</b>, <i>Neglected Free Lunch from Post-training: Progress Advantage for LLM Agents</i>, arXiv:2606.26080（NeurIPS 2026）。<a href="https://arxiv.org/abs/2606.26080" rel="noopener" target="_blank">论文页面</a></div>
+<div class="ref"><b>PAGE</b>, <i>Progress-Aware Reinforcement Learning with Hierarchical Advantage for Long-Horizon Agent Tasks</i>, EMNLP 2026。</div>
+<div class="ref"><b>Han Kim（IOV Labs）</b>, <i>The Judge in the Mirror: Self-Preference in LLM Evaluators, Without Self-Recognition</i>（2026）。<a href="https://labs.iovstudio.kr/papers/self-preference.pdf" rel="noopener" target="_blank">论文 PDF</a></div>
+<div class="ref"><b>Cross-paradigm audit of large language model judges for clinical text evaluation</b>, PMC13737126（2026-11）。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13737126/" rel="noopener" target="_blank">文章页</a></div>
 </section>
 <div class="footer">CXMT/AIX/PI · EDA AGENT 烛龙 · 领域特化 Harness<br/>内部技术交流材料 · 2026.12</div>
 </div></body></html>
