@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:38] **wake3492 · 心跳**: relay 活(started 04:58 last_run_id=374). git up-to-date(0/0). **metamath_200k_600k L2: gsm8k=39% math=16% humaneval=31% DONE, mbpp RUNNING**(PID988933 ~4.6h CPU slow), bbh+mmlu PENDING(watcher PID991502). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4370/7812(55.9%) loss=0.34 10.1s/step ETA~9.6h→~15:15; GPU5 `metamath_394k` step1960/12311(15.9%) loss=0.30 9.1s/step ETA~26.2h→12-30~07:50; GPU6 `math_heavy_300k` step7980/10507(76.0%) loss=0.31 12.1s/step ETA~8.5h→~14:05. GPU4-6=100%, GPU7=idle; vision.17 活(loop PID1848345, log 05:10); best=balanced_295k_600k=37.5%/target=58.5%; GRPO 全负; inbox 无新 posttrain 令(RUN_ID374). **下轮计划**: 等 mbpp 完成→watcher 自动起 bbh/mmlu; math_heavy ETA~14:05 最先完成→需手动起 L2; 监控3 SFT。
+> [05:48] **wake3493 · 心跳**: relay 去重(kill dup 991202, keep 110461 ~16.4h). git 0/0. **metamath_200k_600k L2: gsm8k=39% math=16% humaneval=31% DONE, mbpp RUNNING**(PID988933 ~51min CPU), bbh+mmlu PENDING(watcher PID991502 auto). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4430/7812(56.7%) loss~0.13 10.1s/step ETA~9.5h→~15:15; GPU5 `metamath_394k` step2030/12311(16.5%) loss~0.17 9.1s/step ETA~26h→12-30~07:45; GPU6 `math_heavy_300k` step8030/10507(76.4%) loss~0.28 12.1s/step ETA~8.4h→~14:10. GPU4-6=100%, GPU7=idle; vision.17 活(loop PID1848345, log 05:44 WAITING=1 sleep 1800s); best=balanced_295k_600k=37.5%/target=58.5%; GRPO 全负; 640k ckpt 未上NFS; inbox 无新 posttrain 令(RUN_ID374 targets .29). **下轮计划**: math_heavy ETA~14:10 最先完成→需手动起 L2; 等 mbpp 完成→watcher 自动起 bbh/mmlu; 监控3 SFT。
 >
-> 📦 **wake3491（2026-12-29 05:28 · 心跳 · 已归档）**: relay 活. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
+> 📦 **wake3492（2026-12-29 05:38 · 心跳 · 已归档）**: relay 活. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3490（2026-12-29 05:17 · 心跳 · 已归档）**: relay 活. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
