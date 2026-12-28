@@ -1,11 +1,12 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-28 17:41 · **心跳·630k watcher 存活(etime~8h)·630k HF 仍未落盘 NFS(最新=600k Dec 25)·pretrain iter 634k→636k·SSH .12 仍超时(infra)·GPU7 idle·无新令**：
+> 🚀 opencode session 2026-12-28 19:30 · **心跳·630k watcher 存活(etime~9h47m)·630k HF 仍未落盘 NFS(最新=600k Dec 25)·ModelScope/HF 不可达(infra)·eval_rice.py 离线缓存修复已提交·GPU7 idle·无新令**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
-> ② **630k watcher PID 4086735 存活**（etime~08:02:17≈8h · `watch_630k_then_pipeline.sh` · cwd=baize2b_mllm_630k/）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**：AI2D/BLINK/ChartQA/CountBench/DocVQA/InfoVQA/MMMU/MMMU-Pro/MME/MMStar/OCRBench/RealWorldQA/WaveView）。`eval_rice.py` 14 loader 到位（7 旧+7 新）。
-> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 14:55）确认 iter 634000✅→636000 途中·raw ckpt 632000 ✅ on .12（10:22 Dec 28）·L1 630k DONE 59.88%·L2 630k DONE 25.83%·autoq sleep 300s 待 640000。**HF 转换+NFS 拷贝由 pretrain loop 自行完成**（SSH .12 port 22 超时=infra·非能力·无法触发；本机=.17·/nas_train 不可达）。
-> ④ **GPU**：0-3=sglang(92-95%,~45GB) · 4-5=posttrain(99-100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~176 · RAM 691GB avail · /nas_data 15TB free。
-> ⑤ **inbox 无 vision 令**。research 日报 12-28 vision 建议（Uspace 流式双头 MLLM #2612.41456）= 输入参考非新令，存档备查。
+> ② **630k watcher PID 4086735 存活**（etime~09:46:59≈9.8h · `watch_630k_then_pipeline.sh` · cwd=baze2b_mllm_630k/）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain iter 634k→636k 途中。SSH .12 port 22 超时=infra。
+> ④ **🔧 eval_rice.py 离线缓存修复**：ModelScope/HF 端点均不可达（infra）。已为 `_load_arrow_offline()` 加 `max_samples` 参数（避免全表 to_pylist 卡死），并给 6 个 loader（AI2D/BLINK/DocVQA/MME/OCRBench/MMStar）加 arrow cache 离线 fallback。BLINK 答案格式 `(A)` 已修为正则提取字母。9/13 benchmark 可离线加载（AI2D/BLINK/ChartQA/DocVQA/MMMU/MME/MMStar/OCRBench/WaveView），4 个缺失（CountBench/InfoVQA/MMMU-Pro/RealWorldQA）若 ModelScope 仍不可达将返回 0 samples。已测试 6 个 fallback 均成功加载 PIL Image。
+> ⑤ **GPU**：0-3=sglang(92-95%) · 4-5=posttrain(99-100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~176 · RAM 691GB avail · /nas_data 15TB free。
+> ⑥ **inbox 无 vision 令**。
 > **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管 · ETA 未知因 SSH .12 超时）。
 
 > 🔴 **用户令 · 2026-12-28 · 换评测集为 13 benchmark**：AI2D / BLINK / ChartQA / CountBench / DocVQA(val) / InfoVQA(val) / MMMU(val) / MMMU-Pro(std) / MMStar / OCRBench / RealWorldQA / MME + WaveView。`eval_rice.py` 已加 7 新 loader，`run_pipeline_630k.sh` 已更新。630k watcher PID 4086735 存活。详见 `BAIZE_VISION_TASK.md` 顶部。
