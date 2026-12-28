@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 10:0x · r615 · 10:00 时窗）**：作者 **3557** 人（编号最大 **3557**，本轮 **+15**）：`#1437 DINO` → 新 **Hao Zhang #3543 / Lei Zhang #3544 / Hang Su #3545 / Lionel M. Ni #3546 / Heung-Yeung Shum #3547**（5；论文时 HKUST / Tsinghua University / IDEA / HKUST (Guangzhou)〔PDF 首页〕；只建档；⚠️ Hao Zhang #3543 与既有 #2287〔Alpa / UC Berkeley〕同名不同机构未合并；⚠️ Lei Zhang #3544 与既有 #3539〔Oscar / Microsoft〕同名不同机构未合并；既有 **Feng Li #287 / Shilong Liu #293 / Jun Zhu #3118** 增补 #1437 代表作）；`#1438 FlexGen` → 新 **Ying Sheng #3548 / Binhang Yuan #3549 / Max Ryabinin #3550 / Zhiqiang Xie #3551 / Clark Barrett #3552 / Ce Zhang #3553**（6；论文时 Stanford University / ETH Zurich / Yandex / HSE University / Stanford / CMU 等〔PDF 首页〕；只建档；既有 **Lianmin Zheng #136 / Zhuohan Li #2286 / Daniel Y. Fu #3137 / Beidi Chen #68 / Joseph E. Gonzalez #1408 / Percy Liang #62・#524 / Christopher Ré #1424 / Ion Stoica #1003** 增补 #1438 代表作）；`#1439 Graphormer` → 新 **Chengxuan Ying #3554 / Shengjie Luo #3555 / Shuxin Zheng #3556 / Yanming Shen #3557**（4；论文时 Dalian University of Technology / Peking University / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Tianle Cai #246 / Guolin Ke #1303 / Di He #330 / Tie-Yan Liu #1310** 增补 #1439 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 09:0x · r614 · 09:00 时窗）**：作者 **3542** 人（编号最大 **3542**，本轮 **+7**）：`#1434 LXMERT` → 新 **Hao Tan #3536**（1；论文时 University of North Carolina at Chapel Hill〔PDF 首页〕；只建档；既有 **Mohit Bansal #2624** 增补 #1434 代表作）；`#1435 Oscar` → 新 **Xiujun Li #3537 / Pengchuan Zhang #3538 / Lei Zhang #3539 / Houdong Hu #3540**（4；论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；只建档；⚠️ Lei Zhang #3539 与其它机构同名者未合并；既有 **Xi Yin #2594 / Chunyuan Li #28 / Xiaowei Hu #3533 / Lijuan Wang #3269 / Li Dong #485 / Furu Wei #139 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1435 代表作）；`#1436 SimVLM` → 新 **Yulia Tsvetkov #3541 / Yuan Cao #3542**（2；论文时 Carnegie Mellon University / Google Research, Brain Team / University of Washington〔PDF 首页〕；只建档；既有 **Zirui Wang #324 / Jiahui Yu #305 / Adams Wei Yu #2040 / Zihang Dai #2899** 增补 #1436 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 08:0x · r613 · 08:00 时窗）**：作者 **3535** 人（编号最大 **3535**，本轮 **+78**）：`#1431 Ego4D` → 新 **Kristen Grauman #3458 / Andrew Westbury #3459 / … / Mingfei Yan #3532**（75；论文时 Facebook AI Research (FAIR) / UT Austin / University of Minnesota 等 20 机构〔PDF 首页〕；只建档；既有 **Rohit Girdhar #1674 / Dhruv Batra #621 / Christoph Feichtenhofer #2457 / Bernard Ghanem #314 / Aude Oliva #2073 / Jianbo Shi #1414 / Mike Zheng Shou #297 / Antonio Torralba #2074 / Lorenzo Torresani #627 / Jitendra Malik #1415** 增补 #1431 代表作）；`#1432 GIT` → 新 **Xiaowei Hu #3533**（1；论文时 Microsoft Cloud and AI〔PDF 首页〕；只建档；既有 **Jianfeng Wang #3266 / Zhengyuan Yang #3263 / Linjie Li #3264 / Kevin Lin #3265 / Zhe Gan #3456 / Zicheng Liu #3268 / Ce Liu #2454 / Lijuan Wang #3269** 增补 #1432 代表作）；`#1433 Mip-NeRF 360` → 新 **Dor Verbin #3534 / Peter Hedman #3535**（2；论文时 Google Research / Harvard University〔PDF 首页〕；只建档；既有 **Jonathan T. Barron #2298 / Ben Mildenhall #266 / Pratul P. Srinivasan #267** 增补 #1433 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 07:0x · r612 · 07:00 时窗）**：作者 **3457** 人（编号最大 **3457**，本轮 **+16**）：`#1428 PatchTST` → 新 **Yuqi Nie #3442 / Nam H. Nguyen #3443 / Phanwadee Sinthong #3444 / Jayant Kalagnanam #3445**（4；论文时 Princeton University / IBM Research〔PDF 首页〕；只建档）；`#1429 FNO` → 新 **Zongyi Li #3446 / Nikola Kovachki #3447 / Kamyar Azizzadenesheli #3448 / Burigede Liu #3449 / Kaushik Bhattacharya #3450 / Andrew Stuart #3451**（6；论文时 California Institute of Technology / Purdue University〔PDF 首页〕；只建档；既有 **Anima Anandkumar #129** 增补 #1429 代表作）；`#1430 UNITER` → 新 **Yen-Chun Chen #3452 / Licheng Yu #3453 / Ahmed El Kholy #3454 / Faisal Ahmed #3455 / Zhe Gan #3456 / Jingjing Liu #3457**（6；论文时 Microsoft Dynamics 365 AI Research〔PDF 首页〕；只建档；既有 **Linjie Li #3264 / Yu Cheng #2323** 增补 #1430 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -1348,7 +1349,7 @@
 |:--|:--|
 | 姓名 | Percy Liang |
 | 机构 | **Stanford University**（Computer Science 教授；Stanford NLP / CRFM；X bio 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute, ...`） |
-| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） |
+| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | **未找到**（本人主页 <https://cs.stanford.edu/~pliang/> 实测 `HTTP 200` / 4,395 B，页内**无可读邮箱**；`profiles.stanford.edu/percy-liang` 实测 `200` / 17,851 B，仅见**他人**信箱（页面维护者）⇒ 按令**不猜**） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（实测 `HTTP 200` / 4,395 B，2026-11-12 21:0x） |
 | X 账号 | **@percyliang**（核验：`x_fetch.py` 实测 `200`，`og:description` 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute`） |
@@ -1431,7 +1432,7 @@
 |:--|:--|
 | 姓名 | Beidi Chen（中文名 陈贝迪；按英文写） |
 | 机构 | **Carnegie Mellon University**（助理教授；X bio：`Asst. Prof @CarnegieMellon, @amazon Scholar, Prev: Visiting Researcher @Meta, Postdoc @Stanford, Ph.D. @RiceUniversity`） |
-| 代表论文 | H₂O（`2306.14048`，**末位作者 / 通讯圈**）· 稀疏注意力与高效推理系列（本轮未逐条核） |
+| 代表论文 | H₂O（`2306.14048`，**末位作者 / 通讯圈**）· 稀疏注意力与高效推理系列 · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 八作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | **beidic@andrew.cmu.edu**（来源：本人 CMU 主页 `https://www.andrew.cmu.edu/user/beidic/` 的 `mailto:`，实测 `HTTP 200` / 35,488 B） |
 | 主页 | <https://www.andrew.cmu.edu/user/beidic/>（实测 `HTTP 200`） |
 | X 账号 | **@BeidiChen**（核验：主页 `href="https://twitter.com/beidichen"`；`x.com/beidichen` 实测 `200` 且 `og:title` = `Beidi Chen (@BeidiChen) on X`，bio 与 CMU 教职一致 ⇒ 大小写差异不算换号） |
@@ -2616,7 +2617,7 @@
 |:--|:--|
 | 姓名 | Lianmin Zheng（中文拼音姓名族属 ⇒ 若发信应用**中文**） |
 | 机构 | 论文署名 **UC Berkeley**（SGLang 一作 / LMSYS 联合创始人）· X bio 现为 `Inference @meta`（Prev: @xAI, Ph.D. @UCBerkeley） |
-| 代表论文 | SGLang（arXiv `2312.07104`，一作，NeurIPS 2024，B 轨 #140）· Chatbot Arena / LMSYS 系列 · **Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（#1220 共同一作；OSDI 2022，arXiv:2201.12023v3）** |
+| 代表论文 | SGLang（arXiv `2312.07104`，一作，NeurIPS 2024，B 轨 #140）· Chatbot Arena / LMSYS 系列 · **Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（#1220 共同一作；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 二作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | **lianminzheng@gmail.com**（来源：本人主页 `lmzheng.net`（`HTTP 200` / 11,002 B）的 Cloudflare `email-protection#f39f…` 混淆串，按同一 key `0xf3` 逐字节 XOR 还原；`lianmin.org` 实测 `000` ⇒ 未采用。**来源可核，非猜测**） |
 | 主页 | <https://lmzheng.net/>（`200` / 11,002 B） |
 | X 账号 | **@lm_zheng**（`x.com/lm_zheng` `200` / 185,465 B；`og:title` = `Lianmin Zheng (@lm_zheng) on X`，`og:description` = `Inference @meta \| Prev: Engineer @xAI, Ph.D. @UCBerkeley, Co-founder @lmsysorg` ⇒ 身份可核） |
@@ -4058,7 +4059,7 @@
 |:--|:--|
 | 姓名 | Tianle Cai / 蔡天乐（中文姓名族属 ⇒ 若发信应用**中文全文**；人在 Princeton 不改判据） |
 | 机构 | **Princeton University**（PhD candidate，导师 Kai Li / Jason D. Lee；主页自述本科毕业于北京大学，师从 Liwei Wang / Di He；曾 part-time 在 Together.ai 与 Tri Dao 合作） |
-| 代表论文 | **Medusa**（`2401.10774`，B 轨 #267 一作）· 推理加速 / 解码方向 · **SnapKV: LLM Knows What You are Looking for Before Generation**（`2404.14469`，B 轨 **#1331**，第 7/9 作者，NeurIPS 2024） |
+| 代表论文 | **Medusa**（`2401.10774`，B 轨 #267 一作）· 推理加速 / 解码方向 · **SnapKV: LLM Knows What You are Looking for Before Generation**（`2404.14469`，B 轨 **#1331**，第 7/9 作者，NeurIPS 2024） · **Do Transformers Really Perform Bad for Graph Representation?（#1439 二作；NeurIPS 2021，arXiv:2106.05234v5）** |
 | 邮箱 | **tianle.cai@princeton.edu** / **B**（ar5iv 论文 HTML 作者块明文，2026-11-20 实测 `200`；本人主页 `https://tianle.website/` `200` / **6,114 B** 已核身份含「Tianle Cai (蔡天乐) … PhD candidate at Princeton University」，但页内**无 `mailto:`** ⇒ 不标 A） |
 | 主页 | <https://tianle.website/>（`200` / 6,114 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接；🚫 不猜） |
@@ -4534,7 +4535,7 @@
 |:--|:--|
 | 姓名 | Feng Li（拼音姓名族属 ⇒ 中文；汉字写法未核，不猜） |
 | 机构 | **香港科技大学（HKUST）**（主页域 `connect.ust.hk`） |
-| 代表论文 | **Mask DINO**（`2206.02777`，B 轨 #305，一作）· DINO 系列检测/分割 |
+| 代表论文 | **Mask DINO**（`2206.02777`，B 轨 #305，一作）· DINO 系列检测/分割 · **DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（#1437 二作；ICLR 2023，arXiv:2203.03605v4）** |
 | 邮箱 | `fliay@connect.ust.hk`（**A 级**：本人主页 `https://fengli-ust.github.io` 页内 `mailto:` 明文，2026-11-21 06:0x 实测 `HTTP 200` / 24,341 B；⚠️ 校内地址域，长期有效性未核） |
 | 主页 | <https://fengli-ust.github.io> |
 | X 账号 | **未找到**（主页未见 X 链接；🚫 不猜） |
@@ -4612,7 +4613,7 @@
 |:--|:--|
 | 姓名 | Shilong Liu（主页自写中文名「刘世隆」） |
 | 机构 | **Princeton AI Lab** 博士后（Peretsman Scully Postdoctoral Research Fellow / AI² Fellow）；**2027 秋入职 Columbia EE 助理教授**（主页原文：Incoming Tenure-track Assistant Professor, Department of Electrical Engineering, Columbia University, Fall 2027） |
-| 代表论文 | **Grounding DINO**（`2303.05499`，B 轨 #315，一作）· **Grounding DINO 1.5**（`2405.10300`，B 轨 #312）· Grounded-SAM 系列 |
+| 代表论文 | **Grounding DINO**（`2303.05499`，B 轨 #315，一作）· **Grounding DINO 1.5**（`2405.10300`，B 轨 #312）· Grounded-SAM 系列 · **DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（#1437 三作；ICLR 2023，arXiv:2203.03605v4）** |
 | 邮箱 | **A 级** `sl6222@columbia.edu`（本人主页 `https://lsl.zone/` 实测 `2026-11-21 15:0x`：`HTTP 200` / 26,074 B，页内 `mailto:` 明文；页面注明「University-related topics」用此地址、Princeton 邮箱已停用）；备用 `slongliu86@gmail.com`（同页 `mailto:`，非学术事务） |
 | 主页 | <https://lsl.zone/> |
 | X 账号 | **未找到**（主页外链指向 `twitter.com/atasteoff`，但 `x.com/atasteoff` 经代理实测 **`404`**（`og:title` = `User Profile Not Found - X | 404 Error`）⇒ 不记、不猜） |
@@ -5097,7 +5098,7 @@
 |:--|:--|
 | 姓名 | Di He 贺笛（`语言=中文(判据=中文姓名「贺笛」+ 中文主页标题 + 北京大学中文机构；🚫 未因论文英文 / 旧邮箱 @microsoft.com 判英文)`） |
 | 机构 | **Peking University**（本人主页 `https://dihe-pku.github.io/` `HTTP 200` / **27,555 B**，`<title>About me - Di He (贺笛)</title>`，页内 `Assistant Professor` + `Peking University`） |
-| 代表论文 | **On Layer Normalization in the Transformer Architecture**（`2002.04745`，B 轨 #364，第三作者 / 该工作核心作者之一）；相关工作：Transformer 训练稳定性 |
+| 代表论文 | **On Layer Normalization in the Transformer Architecture**（`2002.04745`，B 轨 #364，第三作者 / 该工作核心作者之一）；相关工作：Transformer 训练稳定性 · **Do Transformers Really Perform Bad for Graph Representation?（#1439 六作；NeurIPS 2021，arXiv:2106.05234v5）** |
 | 邮箱 | **di_he@pku.edu.cn**（来源：`dihe-pku.github.io` `200` / 27,555 B 页内明文；**当前机构主页地址**，未使用 ar5iv 全文里的旧地址 `dihe@microsoft.com`） |
 | 主页 | `https://dihe-pku.github.io/` `HTTP 200` / **27,555 B** |
 | X 账号 | **未找到**（主页无 x.com / twitter.com 外链；不猜 handle） |
@@ -7627,7 +7628,7 @@
 |:--|:--|
 | 姓名 | Percy Liang（`语言=英文(判据=given name Percy 非拼音、无中文主页信号 + 机构 Stanford 美国；英文兜底)`） |
 | 机构 | **Stanford University**（Sophia `2305.14342` 第 4 作者；ICLR 2024） |
-| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） |
+| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | **A 级** `pliang@cs.stanford.edu`（arXiv `2305.14342` PDF 首页明文 `{hliu99, zhiyuanli, dlwh, pliang, tengyuma}@cs.stanford.edu`；2026-12-02 09:0x 复核 PDF `200` / 3,204,564 B / `%PDF-` / `pdftotext`） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（`200`，本人页；未见本人 X 外链） |
 | X 账号 | **`@percyliang`**（**X 单源**：<https://x.com/percyliang> 只读 `<title>Percy Liang (@percyliang) / X</title>`，姓名精确匹配，2026-12-02；本人主页无 X 外链 ⇒ 未双源） |
@@ -13859,7 +13860,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -17758,7 +17759,7 @@
 |:--|:--|
 | 姓名 | Guolin Ke（`语言=中文/英文待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
-| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，一作） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，一作） · **Do Transformers Really Perform Bad for Graph Representation?（#1439 五作；NeurIPS 2021，arXiv:2106.05234v5）** |
 | 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `guolin.ke@microsoft.com`；GitHub 页 `https://guolinke.github.io/` `200` / 21,540 B 无明文；MSR 人物页 `404`）⇒ 只建档、不猜 |
 | 主页 | <https://guolinke.github.io/>（`HTTP 200` / 21,540 B，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -17849,7 +17850,7 @@
 |:--|:--|
 | 姓名 | Tie-Yan Liu（`语言=待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
-| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 末作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 末作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **Do Transformers Really Perform Bad for Graph Representation?（#1439 八作；NeurIPS 2021，arXiv:2106.05234v5）** |
 | 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `tie-yan.liu@microsoft.com`；MSRA 人物页 `https://www.microsoft.com/en-us/research/people/tyliu/` `HTTP 200` / 202,211 B 无明文邮箱）⇒ 只建档、不猜 |
 | 主页 | <https://www.microsoft.com/en-us/research/people/tyliu/>（`HTTP 200` / 202,211 B，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -19124,7 +19125,7 @@
 |:--|:--|
 | 姓名 | Joseph E. Gonzalez（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
 | 机构 | 论文时（2012）：Carnegie Mellon University；现：Associate Professor, UC Berkeley EECS |
-| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | **A 级** `jegonzal@eecs.berkeley.edu`（CV <https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf> `200` / `application/pdf` / 252,962 B，页内明文 `Email: jegonzal@eecs.berkeley.edu`；同日核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~jegonzal/>（`200`，跳转 101,421 B）/ <https://jegonzal.github.io/>（`200` / 12,823 B） |
 | X 账号 | 主页外链 `twitter.com/profjoeyg` ⇒ 单源 `@profjoeyg`（x.com 仅返回通用壳、无 og:title，**不计入已核验**；不猜） |
@@ -19332,7 +19333,7 @@
 |:--|:--|
 | 姓名 | Christopher Ré（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford；未发信)`） |
 | 机构 | 论文时/现：Stanford University, Computer Science（PDF 首页 / OpenAlex；官方主页 `https://cs.stanford.edu/~chrismre/`） |
-| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） · **Large Language Monkeys（#1265，六作；arXiv:2407.21787v3；论文时 Stanford）** · Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398**，六作；ICLR 2023，arXiv:2212.14052v3） |
+| 代表论文 | HiPPO: Recurrent Memory with Optimal Polynomial Projections（**#989**，NeurIPS 2020 vol 33 pp.1474–1487，五作） · **Large Language Monkeys（#1265，六作；arXiv:2407.21787v3；论文时 Stanford）** · Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398**，六作；ICLR 2023，arXiv:2212.14052v3） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十二作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | **A 级** `chrismre@cs.stanford.edu`（官方主页 <https://cs.stanford.edu/~chrismre/> `200` / 7,536 B 页内 `mailto:` 明文 + PDF 首页作者邮箱双源；2026-12-19 核验） |
 | 主页 | <https://cs.stanford.edu/~chrismre/>（`200` / 7,536 B） |
 | X 账号 | 未找到 X（主页未见 X 外链，不猜） |
@@ -30780,7 +30781,7 @@
 |:--|:--|
 | 姓名 | Zhuohan Li（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
-| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 共同一作；OSDI 2022，arXiv:2201.12023v3） |
+| 代表论文 | Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning（**#1220** 共同一作；OSDI 2022，arXiv:2201.12023v3） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 四作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | PDF 首页未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41600,7 +41601,7 @@
 |:--|:--|
 | 姓名 | Jun Zhu（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
 | 机构 | 论文时 Tsinghua University（Dept. of Comp. Sci. & Tech., Institute for AI, THBI Lab；通讯作者）〔PDF 首页〕；现况未核 |
-| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 末作 / 通讯；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） |
+| 代表论文 | DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps（**#1395** 末作 / 通讯；NeurIPS 2022 35:5775–5787，arXiv:2206.00927v3） · **DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（#1437 六作；ICLR 2023，arXiv:2203.03605v4）** |
 | 邮箱 | PDF 首页明文 `dcszj@tsinghua.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41847,7 +41848,7 @@
 |:--|:--|
 | 姓名 | Daniel Y. Fu（`语言=中文(判据=拼音姓名族属 Fu + 美国 Stanford 机构，姓名族属优先；未发信)`） |
 | 机构 | 论文时 Stanford University（Department of Computer Science）〔PDF 首页〕；现况未核 |
-| 代表论文 | Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398** 一作；ICLR 2023，arXiv:2212.14052v3） |
+| 代表论文 | Hungry Hungry Hippos: Towards Language Modeling with State Space Models（**#1398** 一作；ICLR 2023，arXiv:2212.14052v3） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 六作；ICML 2023，arXiv:2303.06865v2）** |
 | 邮箱 | PDF 首页明文 `danfu@cs.stanford.edu`（2023 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47117,3 +47118,198 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：SimVLM（单 PrefixLM · 1.8B ALIGN 弱监督 · VQA 80.34 首破 80% · ICLR 2022）→ serves vision / pretrain / data / harness / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2108.10904v1`、`v3` 404 已核）。 |
+
+### 3543. Hao Zhang（待跟踪（只建档）· DINO #1437 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Zhang（`语言=中文(判据=拼音姓名族属 + 中国香港/北京机构；未发信)`；⚠️ 常见同名，本条仅对应 DINO #1437 一作，与 #2287〔Alpa / UC Berkeley〕同名不同机构未合并） |
+| 机构 | 论文时 The Hong Kong University of Science and Technology / International Digital Economy Academy (IDEA)〔PDF 首页〕；现况未核 |
+| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 共同一作〔∗〕；ICLR 2023，arXiv:2203.03605v4） |
+| 邮箱 | PDF 首页分组明文 `hzhangcx@connect.ust.hk`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DINO 检测器（对比去噪 CDN + 混合查询选择 + look forward twice · 900 queries · COCO 49.4/51.3 AP · ICLR 2023）→ serves vision / harness / pretrain / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2203.03605v1`–`v4` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3544. Lei Zhang（待跟踪（只建档）· DINO #1437 四作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Zhang（`语言=中文(判据=拼音姓名族属 + 中国 IDEA 机构；未发信)`；⚠️ 常见同名，本条仅对应 DINO #1437 四作，与 #3539〔Oscar / Microsoft〕同名不同机构未合并） |
+| 机构 | 论文时 International Digital Economy Academy (IDEA)〔PDF 首页〕；现况未核 |
+| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 四作 / 通讯〔‡〕；ICLR 2023，arXiv:2203.03605v4） |
+| 邮箱 | PDF 首页明文 `leizhang@idea.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DINO 检测器（CDN + 混合查询选择 + look forward twice · 900 queries · COCO 49.4/51.3 AP · ICLR 2023）→ serves vision / harness / pretrain / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2203.03605v1`–`v4` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3545. Hang Su（待跟踪（只建档）· DINO #1437 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hang Su（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University（Dept. of CST., BNRist Center, Institute for AI）〔PDF 首页〕；现况未核 |
+| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 五作；ICLR 2023，arXiv:2203.03605v4） |
+| 邮箱 | PDF 首页分组明文 `suhangss@mail.tsinghua.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DINO 检测器（对比去噪 CDN + 混合查询选择 + look forward twice · 900 queries · ICLR 2023）→ serves vision / harness / pretrain / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2203.03605v1`–`v4` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3546. Lionel M. Ni（待跟踪（只建档）· DINO #1437 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lionel M. Ni（`语言=中文(判据=中文姓名族属/中文名倪明选 + 中国香港机构；未发信)`） |
+| 机构 | 论文时 The Hong Kong University of Science and Technology / The Hong Kong University of Science and Technology (Guangzhou)〔PDF 首页〕；现况未核 |
+| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 七作；ICLR 2023，arXiv:2203.03605v4） |
+| 邮箱 | PDF 首页分组明文 `ni@ust.hk`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DINO 检测器（CDN + 混合查询选择 + look forward twice · 900 queries · ICLR 2023）→ serves vision / harness / pretrain / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2203.03605v1`–`v4` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3547. Heung-Yeung Shum（待跟踪（只建档）· DINO #1437 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Heung-Yeung Shum（沈向洋；`语言=中文(判据=中文姓名族属/中文名沈向洋 + 中国香港机构；未发信)`） |
+| 机构 | 论文时 The Hong Kong University of Science and Technology / International Digital Economy Academy (IDEA)〔PDF 首页〕；现况未核 |
+| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 八作；ICLR 2023，arXiv:2203.03605v4） |
+| 邮箱 | PDF 首页分组明文 `hshum@ust.hk`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DINO 检测器（CDN + 混合查询选择 + look forward twice · 900 queries · ICLR 2023）→ serves vision / harness / pretrain / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2203.03605v1`–`v4` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3548. Ying Sheng（待跟踪（只建档）· FlexGen #1438 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ying Sheng（`语言=中文(判据=拼音姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 一作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 邮箱 | PDF 首页明文通讯邮箱 `ying1123@stanford.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FlexGen（GPU+CPU+磁盘三级 offloading · LP 策略搜索 · 4-bit group 64 量化 · 单 T4 OPT-175B 1 token/s batch 144 · ICML 2023）→ serves SLM / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2303.06865v1`–`v5` 404 已核）+ 2023 旧邮箱（仅记录）。 |
+
+### 3549. Binhang Yuan（待跟踪（只建档）· FlexGen #1438 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Binhang Yuan（`语言=中文(判据=拼音姓名族属 + 瑞士 ETH Zurich 机构；未发信)`） |
+| 机构 | 论文时 ETH Zurich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 三作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FlexGen（GPU+CPU+磁盘三级 offloading · LP 策略搜索 · 4-bit group 64 量化 · 单 T4 OPT-175B 1 token/s batch 144 · ICML 2023）→ serves SLM / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2303.06865v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3550. Max Ryabinin（待跟踪（只建档）· FlexGen #1438 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Max Ryabinin（`语言=英文(判据=俄语姓名族属 + 俄罗斯 Yandex / HSE University 机构；若发信按规则用俄语称谓问候 + 英文正文；未发信)`） |
+| 机构 | 论文时 Yandex / National Research University Higher School of Economics〔PDF 首页〕；现况未核 |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 五作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FlexGen（GPU+CPU+磁盘三级 offloading · LP 策略搜索 · 4-bit group 64 量化 · ICML 2023）→ serves SLM / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2303.06865v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3551. Zhiqiang Xie（待跟踪（只建档）· FlexGen #1438 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiqiang Xie（`语言=中文(判据=拼音姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 七作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FlexGen（GPU+CPU+磁盘三级 offloading · LP 策略搜索 · 4-bit group 64 量化 · ICML 2023）→ serves SLM / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2303.06865v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3552. Clark Barrett（待跟踪（只建档）· FlexGen #1438 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Clark Barrett（`语言=英文(判据=英语姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 九作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FlexGen（GPU+CPU+磁盘三级 offloading · LP 策略搜索 · 4-bit group 64 量化 · ICML 2023）→ serves SLM / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2303.06865v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3553. Ce Zhang（待跟踪（只建档）· FlexGen #1438 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ce Zhang（`语言=中文(判据=拼音姓名族属 + 瑞士 ETH Zurich 机构；未发信)`） |
+| 机构 | 论文时 ETH Zurich〔PDF 首页〕；现况未核 |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 十四作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FlexGen（GPU+CPU+磁盘三级 offloading · LP 策略搜索 · 4-bit group 64 量化 · ICML 2023）→ serves SLM / zhulong / harness / data；未发信：无 xianlun 中文版（`/abs/2303.06865v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+
+### 3554. Chengxuan Ying（待跟踪（只建档）· Graphormer #1439 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengxuan Ying（`语言=中文(判据=拼音姓名族属 + 中国 Dalian University of Technology 机构；未发信)`） |
+| 机构 | 论文时 Dalian University of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Do Transformers Really Perform Bad for Graph Representation?（Graphormer；**#1439** 一作；NeurIPS 2021 34:28877–28888，arXiv:2106.05234v5） |
+| 邮箱 | PDF 首页明文 `yingchengsyuan@gmail.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Graphormer（度中心性 + 最短路空间编码 + 边编码 · 超越 1-WL 表达力 · PCQM4M-LSC MAE 0.1234 / OGB-LSC 第一 · NeurIPS 2021）→ serves pretrain / designflow / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2106.05234v1`–`v5` 404 已核）+ 2021 旧邮箱（仅记录）。 |
+
+### 3555. Shengjie Luo（待跟踪（只建档）· Graphormer #1439 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shengjie Luo（`语言=中文(判据=拼音姓名族属 + 中国 Peking University 机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF 首页〕；现况未核 |
+| 代表论文 | Do Transformers Really Perform Bad for Graph Representation?（Graphormer；**#1439** 三作；NeurIPS 2021 34:28877–28888，arXiv:2106.05234v5） |
+| 邮箱 | PDF 首页明文 `luosj@stu.pku.edu.cn`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Graphormer（度中心性 + 最短路空间编码 + 边编码 · 超越 1-WL 表达力 · PCQM4M-LSC MAE 0.1234 / OGB-LSC 第一 · NeurIPS 2021）→ serves pretrain / designflow / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2106.05234v1`–`v5` 404 已核）+ 2021 旧邮箱（仅记录）。 |
+
+### 3556. Shuxin Zheng（待跟踪（只建档）· Graphormer #1439 四作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuxin Zheng（`语言=中文(判据=拼音姓名族属 + 中国 Microsoft Research Asia 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Do Transformers Really Perform Bad for Graph Representation?（Graphormer；**#1439** 四作 / 通讯〔†〕；NeurIPS 2021 34:28877–28888，arXiv:2106.05234v5） |
+| 邮箱 | PDF 首页分组明文 `shuz@microsoft.com`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Graphormer（度中心性 + 最短路空间编码 + 边编码 · 超越 1-WL 表达力 · PCQM4M-LSC MAE 0.1234 / OGB-LSC 第一 · NeurIPS 2021）→ serves pretrain / designflow / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2106.05234v1`–`v5` 404 已核）+ 2021 旧邮箱（仅记录）。 |
+
+### 3557. Yanming Shen（待跟踪（只建档）· Graphormer #1439 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanming Shen（`语言=中文(判据=拼音姓名族属 + 中国 Dalian University of Technology 机构；未发信)`） |
+| 机构 | 论文时 Dalian University of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Do Transformers Really Perform Bad for Graph Representation?（Graphormer；**#1439** 七作；NeurIPS 2021 34:28877–28888，arXiv:2106.05234v5） |
+| 邮箱 | PDF 首页明文 `shen@dlut.edu.cn`（2021 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Graphormer（度中心性 + 最短路空间编码 + 边编码 · 超越 1-WL 表达力 · PCQM4M-LSC MAE 0.1234 / OGB-LSC 第一 · NeurIPS 2021）→ serves pretrain / designflow / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2106.05234v1`–`v5` 404 已核）+ 2021 旧邮箱（仅记录）。 |
