@@ -2669,7 +2669,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十九作/末位；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十九作/末位；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 末位（八作）；arXiv preprint 2022，arXiv:2212.03533v2） |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -3209,7 +3209,7 @@
 |:--|:--|
 | 姓名 | Shuran Song（华人姓名族属；拼音可还原 ⇒ 中文） |
 | 机构 | **Stanford University**（助理教授；Diffusion Policy 末位作者） |
-| 代表论文 | **Diffusion Policy**（arXiv `2303.04137`，B 轨 #197；末位） |
+| 代表论文 | **Diffusion Policy**（arXiv `2303.04137`，B 轨 #197；末位） · **ShapeNet: An Information-Rich 3D Model Repository**（**#1478** 第 9 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
 | 邮箱 | **未找到公开邮箱**（主页 `shurans.github.io` `200` / 128,293 B，页内无 `mailto:` 与明文邮箱 ⇒ 不猜地址） |
 | 主页 | <https://shurans.github.io/>（`200`） |
 | X 账号 | **`@SongShuran`**（`x.com/SongShuran` `200`；`og:title` = `Shuran Song (@SongShuran) on X`，`og:description` = `Assistant Professor @Stanford University working on #Robotics #AI #ComputerVision` ⇒ 双源可核） |
@@ -25666,7 +25666,7 @@
 |:--|:--|
 | 姓名 | Daxin Jiang（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft STCA 机构；未发信)`） |
 | 机构 | 论文时 Microsoft STCA〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十七作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 十作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十七作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 十作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 第 6 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25692,7 +25692,7 @@
 |:--|:--|
 | 姓名 | Nan Yang（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 二作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） |
+| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 二作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3） · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 第 2 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `nanya@microsoft.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26017,7 +26017,7 @@
 |:--|:--|
 | 姓名 | Li Yi（`语言=中文(判据=拼音姓名族属 + 美国 Stanford 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 二作；NeurIPS 2017，arXiv:1706.02413v1） |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 二作；NeurIPS 2017，arXiv:1706.02413v1） · **ShapeNet: An Information-Rich 3D Model Repository**（**#1478** 第 12 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26030,7 +26030,7 @@
 |:--|:--|
 | 姓名 | Hao Su（`语言=中文(判据=拼音姓名族属 + 美国 Stanford / Johns Hopkins 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Stanford University / Johns Hopkins University〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 三作；NeurIPS 2017，arXiv:1706.02413v1）· **TD-MPC2: Scalable, Robust World Models for Continuous Control**（**#1464** 第 2 作者〔equal advising †〕；ICLR 2024，arXiv:2310.16828v2） |
+| 代表论文 | PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space（**#1142** 三作；NeurIPS 2017，arXiv:1706.02413v1）· **TD-MPC2: Scalable, Robust World Models for Continuous Control**（**#1464** 第 2 作者〔equal advising †〕；ICLR 2024，arXiv:2310.16828v2） · **ShapeNet: An Information-Rich 3D Model Repository**（**#1478** 第 10 作者〔联系作者 *〕；arXiv 技术报告 2015，arXiv:1512.03012v1） |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30663,7 +30663,7 @@
 |:--|:--|
 | 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） |
 | 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31924,7 +31924,7 @@
 |:--|:--|
 | 姓名 | Silvio Savarese（`语言=意大利语称谓+英文正文(判据=意大利姓名族属 Savarese + 美国 Salesforce/Stanford 机构；未发信)`） |
 | 机构 | 论文时 Salesforce Research〔PDF 首页〕；现况未核 |
-| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 七作；ICLR 2023，arXiv:2203.13474v5） |
+| 代表论文 | CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（**#1234** 七作；ICLR 2023，arXiv:2203.13474v5） · **ShapeNet: An Information-Rich 3D Model Repository**（**#1478** 第 7 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38218,7 +38218,7 @@
 |:--|:--|
 | 姓名 | Yaohui Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 58 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 58 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 5 作者；ICLR 2024，arXiv:2307.04725v2） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40739,7 +40739,7 @@
 |:--|:--|
 | 姓名 | Fisher Yu（`语言=中文(判据=拼音姓名族属 + 美国 Princeton University 机构；华人研究者)；未发信`） |
 | 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
-| 代表论文 | Multi-Scale Context Aggregation by Dilated Convolutions（**#1370** 一作（共 2 位）；ICLR 2016，arXiv:1511.07122v3） |
+| 代表论文 | Multi-Scale Context Aggregation by Dilated Convolutions（**#1370** 一作（共 2 位）；ICLR 2016，arXiv:1511.07122v3） · **ShapeNet: An Information-Rich 3D Model Repository**（**#1478** 第 13 作者〔末位〕；arXiv 技术报告 2015，arXiv:1512.03012v1） |
 | 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40883,7 +40883,7 @@
 |:--|:--|
 | 姓名 | Rangan Majumder（`语言=英文(判据=印度姓名族属 + 美国 Microsoft 机构；英文兜底)；未发信`） |
 | 机构 | 论文时 Microsoft AI & Research〔PDF 首页〕；现况未核 |
-| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 七作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） |
+| 代表论文 | MS MARCO: A Human Generated MAchine Reading COmprehension Dataset（**#1376** 七作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3） · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 第 7 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
 | 邮箱 | PDF 未列邮箱（仅记录无明文地址）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44680,7 +44680,7 @@
 |:--|:--|
 | 姓名 | Dahua Lin（`语言=中文(判据=拼音姓名族属 + 中国科学技术大学 / 上海人工智能实验室 机构；未发信)`） |
 | 机构 | 论文时 University of Science and Technology of China / Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 末位（八作，共 8 位，通讯作者）；ECCV 2024，arXiv:2311.12793v2） |
+| 代表论文 | ShareGPT4V: Improving Large Multi-Modal Models with Better Captions（**#1418** 末位（八作，共 8 位，通讯作者）；ECCV 2024，arXiv:2311.12793v2） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 8 作者；ICLR 2024，arXiv:2307.04725v2） |
 | 邮箱 | PDF 首页明文 `dhlin@ie.cuhk.edu.hk`（2023 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50069,3 +50069,255 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：mPLUG-Owl（模块化视觉编码器 + visual abstractor + 冻结 LLaMA-7B 两阶段训练 · OwlEval 82 题/50 图 · arXiv 2023） → serves vision / pretrain / posttrain / data / harness / zhulong / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2304.14178v1`、`v3` 404 已核）。 |
+
+
+### 3769. Yuwei Guo（待跟踪（只建档）· AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning #1476 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuwei Guo（`语言=中文(判据=拼音姓名族属 + 中国香港 The Chinese University of Hong Kong 机构)；未发信`） |
+| 机构 | 论文时 The Chinese University of Hong Kong〔PDF v2 首页〕；现况未核 |
+| 代表论文 | AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning（**#1476** 一作；ICLR 2024，arXiv:2307.04725v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AnimateDiff（即插即用时序 motion module + domain adapter + MotionLoRA · ICLR 2024） → serves **vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2307.04725v1`、`v2` 404 已核）。 |
+
+
+### 3770. Ceyuan Yang（待跟踪（只建档）· AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning #1476 第 2 作者〔通讯 †〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ceyuan Yang（`语言=中文(判据=拼音姓名族属 + 中国 上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning（**#1476** 第 2 作者〔通讯 †〕；ICLR 2024，arXiv:2307.04725v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AnimateDiff（即插即用时序 motion module + domain adapter + MotionLoRA · ICLR 2024） → serves **vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2307.04725v1`、`v2` 404 已核）。 |
+
+
+### 3771. Anyi Rao（待跟踪（只建档）· AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning #1476 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anyi Rao（`语言=中文(判据=拼音姓名族属 + 美国 Stanford University 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning（**#1476** 第 3 作者；ICLR 2024，arXiv:2307.04725v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AnimateDiff（即插即用时序 motion module + domain adapter + MotionLoRA · ICLR 2024） → serves **vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2307.04725v1`、`v2` 404 已核）。 |
+
+
+### 3772. Zhengyang Liang（待跟踪（只建档）· AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning #1476 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengyang Liang（`语言=中文(判据=拼音姓名族属 + 中国 上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning（**#1476** 第 4 作者；ICLR 2024，arXiv:2307.04725v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AnimateDiff（即插即用时序 motion module + domain adapter + MotionLoRA · ICLR 2024） → serves **vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2307.04725v1`、`v2` 404 已核）。 |
+
+
+### 3773. Maneesh Agrawala（待跟踪（只建档）· AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning #1476 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maneesh Agrawala（`语言=英文(判据=印度姓名族属 + 美国 Stanford University 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning（**#1476** 第 7 作者；ICLR 2024，arXiv:2307.04725v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AnimateDiff（即插即用时序 motion module + domain adapter + MotionLoRA · ICLR 2024） → serves **vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2307.04725v1`、`v2` 404 已核）。 |
+
+
+### 3774. Bo Dai（待跟踪（只建档）· AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning #1476 第 9 作者〔末位〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bo Dai（`语言=中文(判据=拼音姓名族属 + 中国 上海人工智能实验室 机构)；未发信`） |
+| 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning（**#1476** 第 9 作者〔末位〕；ICLR 2024，arXiv:2307.04725v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AnimateDiff（即插即用时序 motion module + domain adapter + MotionLoRA · ICLR 2024） → serves **vision / pretrain / data / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2307.04725v1`、`v2` 404 已核）。 |
+
+
+### 3775. Liang Wang（待跟踪（只建档）· Text Embeddings by Weakly-Supervised Contrastive Pre-training #1477 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liang Wang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Text Embeddings by Weakly-Supervised Contrastive Pre-training（**#1477** 一作；arXiv preprint 2022，arXiv:2212.03533v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：E5（CCPairs 弱监督文本对 + 一致性过滤 1.3B→270M + 对比预训练 · arXiv 2022） → serves **data / harness / pretrain / posttrain / zhulong / SLM / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2212.03533v1`、`v2` 404 已核）。 |
+
+
+### 3776. Xiaolong Huang（待跟踪（只建档）· Text Embeddings by Weakly-Supervised Contrastive Pre-training #1477 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaolong Huang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Text Embeddings by Weakly-Supervised Contrastive Pre-training（**#1477** 第 3 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：E5（CCPairs 弱监督文本对 + 一致性过滤 1.3B→270M + 对比预训练 · arXiv 2022） → serves **data / harness / pretrain / posttrain / zhulong / SLM / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2212.03533v1`、`v2` 404 已核）。 |
+
+
+### 3777. Binxing Jiao（待跟踪（只建档）· Text Embeddings by Weakly-Supervised Contrastive Pre-training #1477 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Binxing Jiao（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Text Embeddings by Weakly-Supervised Contrastive Pre-training（**#1477** 第 4 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：E5（CCPairs 弱监督文本对 + 一致性过滤 1.3B→270M + 对比预训练 · arXiv 2022） → serves **data / harness / pretrain / posttrain / zhulong / SLM / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2212.03533v1`、`v2` 404 已核）。 |
+
+
+### 3778. Linjun Yang（待跟踪（只建档）· Text Embeddings by Weakly-Supervised Contrastive Pre-training #1477 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linjun Yang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Text Embeddings by Weakly-Supervised Contrastive Pre-training（**#1477** 第 5 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：E5（CCPairs 弱监督文本对 + 一致性过滤 1.3B→270M + 对比预训练 · arXiv 2022） → serves **data / harness / pretrain / posttrain / zhulong / SLM / vision / designflow**；未发信：无 xianlun 中文版（`/abs/2212.03533v1`、`v2` 404 已核）。 |
+
+
+### 3779. Angel X. Chang（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Angel X. Chang（`语言=中文(判据=华人姓氏族属 Chang + 美国 Stanford University 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 一作；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3780. Thomas Funkhouser（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Funkhouser（`语言=英文(判据=英文姓名族属 + 美国 Princeton University 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Princeton University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 2 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3781. Leonidas Guibas（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Leonidas Guibas（`语言=英文(判据=希腊姓名族属 + 美国 Stanford University 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 3 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3782. Pat Hanrahan（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pat Hanrahan（`语言=英文(判据=英文姓名族属 + 美国 Stanford University 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 4 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3783. Qixing Huang（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qixing Huang（`语言=中文(判据=拼音姓名族属 + 美国 Toyota Technological Institute at Chicago 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Toyota Technological Institute at Chicago〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 5 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3784. Zimo Li（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zimo Li（`语言=中文(判据=拼音姓名族属 + 美国 Toyota Technological Institute at Chicago 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Toyota Technological Institute at Chicago〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 6 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3785. Manolis Savva（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 8 作者〔联系作者 *〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manolis Savva（`语言=英文(判据=希腊姓名族属 + 美国 Stanford University 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 8 作者〔联系作者 *〕；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页明文联系作者邮箱 `msavva@cs.stanford.edu`（2015 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
+
+
+### 3786. Jianxiong Xiao（待跟踪（只建档）· ShapeNet: An Information-Rich 3D Model Repository #1478 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianxiong Xiao（`语言=中文(判据=拼音姓名族属 + 美国 Princeton University 机构；机构在美国不改判据)；未发信`） |
+| 机构 | 论文时 Princeton University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | ShapeNet: An Information-Rich 3D Model Repository（**#1478** 第 11 作者；arXiv 技术报告 2015，arXiv:1512.03012v1） |
+| 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ShapeNet（大规模 3D CAD 模型库 + WordNet 分类 + 一致对齐/部件/对称/物理属性标注 · arXiv 2015） → serves **vision / data / harness / designflow / pretrain / posttrain / zhulong / SLM**；未发信：无 xianlun 中文版（`/abs/1512.03012v1` 404 已核）。 |
