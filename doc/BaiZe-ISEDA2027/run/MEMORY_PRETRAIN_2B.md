@@ -1,4 +1,5 @@
-> 📋 **心跳（11:1x·12-28·例行巡检·无新令）**：训练健康·**iter 632000 ✅ 落盘→634000 途中**（master.log mtime 11:06 活跃·step 7.80–8.34s≈8.0s·869–917 TFLOP/s/GPU·**0 真实 nan/0 skip**，grep 仅命中 config 字符串）·**`.12` 8 卡 util 95–100%·~75GB/卡**·**`.29` 8 卡 util 94–100% 全跑**·**`.12` 内存 used=1761G/2015G（avail 64G≈96.8%·S2 32-worker 固有·S2 期不动）**·**`.12` autoq=0 ✅**·**`.29` eval 630000：L1 ✅ DONE 59.88%；L2 gsm8k ✅ 9.0%·math ✅ 6.0%·humaneval ✅ 30.0%；mbpp 跑中 [92/100]（pass@1=2/92=2.2%）；余 bbh/mmlu 待 `.29` autoq 续跑**·**`.29` autoq 4 进程活（L1 睡 300s 等 634000 落盘·L2 跑 mbpp）✅**·**inbox 无新令（RUN 373/374 = harness `.29` 只读诊断，与 pretrain 无关）**。
+> 📋 **心跳（11:2x·12-28·例行巡检·无新令）**：训练健康·**iter 634000 途中**（master.log mtime 11:10 活跃·step 7.90–8.34s≈8.0s·870–917 TFLOP/s/GPU·0 真实 nan/0 skip）·**`.12` 8 卡 util 92–100%·~75GB/卡**·**`.29` 8 卡 util 94–100% 全跑**·**`.12` 内存 used=1762G/2015G（avail 63G≈96.9%·S2 32-worker 固有·S2 期不动）**·**`.12` autoq=0 ✅**·**`.29` eval 630000：L1 ✅ 59.88%；L2 gsm8k ✅ 9.0%·math ✅ 6.0%·humaneval ✅ 30.0%·mbpp 跑中[98/100]（pass@1=2.0%）；余 bbh/mmlu 待 `.29` autoq 续跑**·**inbox 无新令（RUN 373/374 = harness `.29` 只读诊断，与 pretrain 无关）**。
+> 📦 12-28 11:1x 例行巡检心跳（无新令·训练健康·iter 632000✅→634000 途中·L2 mbpp 跑中[92/100]）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 07:16~08:29 例行巡检心跳（均无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
 > 📦 12-28 06:10~07:05 例行巡检心跳（10 条·均无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
 > 📦 12-28 02:44 例行巡检心跳（无新令·训练健康·ckpt 628000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
@@ -54,7 +55,7 @@
 - **@600k ✅ COMPLETE**: Avg=22.33% · gsm8k=14.0%·math=1.0%·humaneval=31.0%·mbpp=4.0%·bbh=56.0%·mmlu=28.0%（六集全 DONE@16:41 落盘 `lm_eval_results/hf_iter_600000_l2/`）
 - **@610k ✅ COMPLETE**: Avg=13.67% · gsm8k=4.0%·math=5.0%·humaneval=33.0%·mbpp=0.0%·bbh=18.0%·mmlu=22.0%（六集全 DONE@14:13:29 落盘 `lm_eval_results/hf_iter_610000_l2/`）
 - **@620k ✅ COMPLETE**: Avg=12.83% · gsm8k=2.0%·math=6.0%·humaneval=24.0%·mbpp=0.0%·bbh=18.0%·mmlu=27.0%（六集全 DONE@12:04 落盘 `lm_eval_results/hf_iter_620000_l2/l2_summary.json`；⚠️ gsm8k 终值 2.0% 覆盖上轮预读 4.0%）
-- **@630k ⏳ 跑中**: gsm8k ✅ 9.0% · math ✅ 6.0% · humaneval ✅ 30.0%（10:19 落盘）· mbpp 跑中[92/100]（pass@1=2/92=2.2%）· 余 bbh/mmlu 待续（HF 后端·`.29` autoq L2）
+- **@630k ⏳ 跑中**: gsm8k ✅ 9.0% · math ✅ 6.0% · humaneval ✅ 30.0%（10:19 落盘）· mbpp 跑中[98/100]（pass@1=2.0%）· 余 bbh/mmlu 待续（HF 后端·`.29` autoq L2）
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 **下一步**: 监控训练健康·iter=632000 已落盘→634000（next ckpt 634000，~8.0s/步）·**L1 630000 ✅ DONE Avg=59.88%；L2 630000 gsm8k ✅ 9.0%·math ✅ 6.0%·humaneval ✅ 30.0%·mbpp 跑中[86/100]·余 bbh/mmlu 待续（HF 后端·`.29` autoq）**·无新令（inbox RUN 373/374 = harness `.29` 只读诊断，pretrain 无关）·**内存根治（S3/Decay 起训前改 dataloader 代码 3 条 + num_workers 4→2）为下一阶段待办，S2 期不动**·git 本线走 worktree 隔离提交
