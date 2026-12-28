@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [19:27] **wake3437 · 心跳**: relay 活(.17 PID110461 ppid1 RUN_ID374); **magicoder_245k L2 gsm8k DONE=33%**(NEW, 4-shot, CPU mamba-fallback ~56min, results.json 落盘 19:16), **math eval RUNNING**(PID456955 起19:16 CPU slow); **sft_combined_large_magicoder_final L2 6/6 DONE**(26.3%); **3 SFT 健康**: metamath_200k_600k GPU5 step4430/6250(70.9%) loss0.26 9.2s ETA~4.6h→12-29~00:00; math_heavy_300k_600k GPU6 step4960/10507(47.2%) loss1.39 12.1s ETA~18.6h→12-29 14:00; metamath_200k_openhermes_50k_600k GPU4 step750/7812(9.6%) loss0.28 10.1s ETA~19.8h→12-29 15:15; 3 wait_sft scripts alive(auto-L2 on done); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负; **vision.17 活**(loop PID1848345, opencode PID435676, GPU6 42GB 100%); inbox RUN_ID374 target=.29 harness 无新 posttrain 令. **下轮计划**: magicoder_245k math 等结果→续 humaneval/mbpp/bbh/mmlu; 3 SFT 继续监控.
+> [19:44] **wake3438 · 心跳**: relay 活(.17 PID110461 ppid1 RUN_ID374); **magicoder_245k L2 gsm8k DONE=33%**, **math eval RUNNING**(PID456955 29min CPU slow); **3 SFT 健康**: metamath_200k_600k GPU5 step4550/6250(72.8%) loss0.10 9.2s ETA~4.3h→12-29~00:00; math_heavy_300k_600k GPU6 step5050/10507(48.0%) loss0.49 12.1s ETA~18.3h→12-29 14:00; metamath_200k_openhermes_50k_600k GPU4 step860/7812(11.0%) loss0.29 10.2s ETA~19.7h→12-29 15:30; 3 wait_sft scripts alive; best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负; **vision.17 活**(loop PID1848345, MEMORY mtime 19:27); inbox RUN_ID374 target=.29 harness 无新 posttrain 令. **下轮计划**: magicoder_245k math 等结果→续 humaneval/mbpp/bbh/mmlu; 3 SFT 继续监控.
 >
-> 📦 **wake3436（2026-12-28 19:12 · 心跳 · 已归档）**：magicoder_245k L2 gsm8k RUNNING; sft_combined_large_magicoder_final L2 6/6 DONE(26.3%); 3 SFT 推进(metamath 69.3%/math_heavy 46.5%/openhermes 8.4%); vision.17 活; 无新令。
+> 📦 **wake3437（2026-12-28 19:27 · 心跳 · 已归档）**：magicoder_245k gsm8k=33% DONE; math eval running; 3 SFT 推进(metamath 70.9%/math_heavy 47.2%/openhermes 9.6%); vision.17 活; 无新令。
 >
 > 📦 **wake3435（2026-12-28 18:30 · 心跳 · 已归档）**：magicoder_245k L2 gsm8k RUNNING; sft_combined_large_magicoder_final L2 6/6 DONE(26.3%); L2 summary regenerated(42 ckpts); killed stale wait_3sft PIDs; 3 SFT 推进(metamath 64.8%/math_heavy 44.5%/openhermes 5.2%); vision.17 活; 无新令。
 >
