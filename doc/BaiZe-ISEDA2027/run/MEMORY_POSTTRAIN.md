@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [10:28] **wake3388 · 心跳**: relay 活(PID3866572); 3 SFT 健康(magicoder PID3162685 23.2h GPU4-100% step5950/7684=77.4% 13.9s/step ETA~6.7h→~17:10 loss0.26-0.45 / math_heavy PID3768580 7.8h GPU6-100% step2300/10507=21.9% 12.1s/step ETA~27.6h→12-29 14:00 loss0.20-0.46 / metamath PID3990778 2.5h GPU5-100% step920/6250=14.7% 9.3s/step ETA~13.8h→12-29 00:15 loss0.17-0.31); combined_math_80k_600k L2 math eval RUNNING(PID4076845 ~58min CPU, gsm8k=31% DONE, wait script PID3671888 alive chains 4 more); **vision.17 活**(loop log 10:13, MEMORY mtime 09:40); inbox 无新 posttrain 令(RUN_ID374→.29 harness); git 0/0(up-to-date); disk /nas_data 89% 15T free. 无新令·纯心跳.
+> [10:34] **wake3389 · 心跳**: relay 活(PID3866572 etime~5h35m); 3 SFT 健康(magicoder PID3162685 GPU4-100% step5980/7684=77.8% 13.9s/step ETA~6.6h→~17:10 loss0.27-0.45 / math_heavy PID3768580 GPU6-100% step2330/10507=22.2% 12.1s/step ETA~27.4h→12-29 14:00 loss0.19-0.22 / metamath PID3990778 GPU5-100% step970/6250=15.5% 9.3s/step ETA~13.6h→12-29 00:15 loss0.16-0.17); combined_math_80k_600k L2 math eval RUNNING(PID4076845 ~1h05m CPU, gsm8k=31% DONE, wait script PID3671888 alive chains 4 more); **vision.17 活**(loop PID1848345, MEMORY mtime 09:40); inbox 无新 posttrain 令(RUN_ID374→.29 harness); git 0/0(仅他线文件 M); disk /nas_data 89% 15T free. 无新令·纯心跳.
 >
-> 📦 **wake3384~3387（2026-12-28 09:56~10:25 · 心跳 · 已归档）**：relay 活; magicoder 75.5→77.4%; math_heavy 20.4→21.9%; metamath 11.5→14.7%; combined_math_80k_600k L2 gsm8k=31% DONE math RUNNING; vision.17 活; 无新令。
+> 📦 **wake3384~3388（2026-12-28 09:56~10:28 · 心跳 · 已归档）**：relay 活; magicoder 75.5→77.4%; math_heavy 20.4→21.9%; metamath 11.5→14.7%; combined_math_80k_600k L2 gsm8k=31% DONE math RUNNING; vision.17 活; 无新令。
 >
 > 📦 **wake3355~3383（2026-12-28 03:4x~09:48 · 心跳 · 已归档）**：relay restart/去重; magicoder 54.9%→75.5%; combined_math 46.0%→DONE→L2 gsm8k=31%; math_heavy 2.9%→20.4%; metamath 6/6(l2_avg=33.67%); openhermes 3/6(humaneval=37%); combined_math_80k_600k SFT DONE→L2 eval running(gsm8k CPU slow); vision.17 活; 无新令。
 
