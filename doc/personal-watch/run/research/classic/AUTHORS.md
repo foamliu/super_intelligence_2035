@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 13:0x · r618 · 13:00 时窗）**：作者 **3586** 人（编号最大 **3586**，本轮 **+13**）：`#1446 Bottom-Up and Top-Down Attention` → 新 **Peter Anderson #3574 / Xiaodong He #3575 / Chris Buehler #3576 / Damien Teney #3577 / Mark Johnson #3578 / Stephen Gould #3579**（6；论文时 Australian National University / JD AI Research / Microsoft Research / University of Adelaide / Macquarie University〔PDF 首页〕；只建档；既有 **Lei Zhang #3539** 增补 #1446 代表作〔同名同机构 Microsoft，疑似同一人未核〕）；`#1447 Regularized Evolution` → 新 **Esteban Real #3580 / Alok Aggarwal #3581**（2；论文时 Google Brain, Mountain View〔PDF 首页〕；只建档；既有 **Yanping Huang #2015 / Quoc V. Le #247・#446** 增补 #1447 代表作）；`#1448 nnU-Net` → 新 **Fabian Isensee #3582 / Paul F. Jäger #3583 / Simon A. A. Kohl #3584 / Jens Petersen #3585 / Klaus H. Maier-Hein #3586**（5；论文时 DKFZ / University of Heidelberg / Heidelberg University Hospital〔PDF v1 首页〕；只建档）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 12:0x · r617 · 12:00 时窗）**：作者 **3573** 人（编号最大 **3573**，本轮 **+5**）：`#1443 MASS` → 新 0（既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Jianfeng Lu #3053 / Tie-Yan Liu #1310** 增补 #1443 代表作）；`#1444 ENAS` → 新 **Hieu Pham #3569 / Melody Y. Guan #3570**（2；论文时 Google Brain / Language Technology Institute, Carnegie Mellon University / Department of Computer Science, Stanford University〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446 / Jeff Dean #92** 增补 #1444 代表作）；`#1445 HRNet` → 新 **Ke Sun #3571 / Dong Liu #3572 / Jingdong Wang #3573**（3；论文时 University of Science and Technology of China / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Bin Xiao #336** 增补 #1445 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 11:0x · r616 · 11:00 时窗）**：作者 **3568** 人（编号最大 **3568**，本轮 **+11**）：`#1440 Auto-CoT` → 新 **Zhuosheng Zhang #3558 / Aston Zhang #3559**（2；论文时 Shanghai Jiao Tong University / Amazon Web Services〔PDF 首页〕；只建档；既有 **Mu Li #599 / Alexander Smola #598** 增补 #1440 代表作）；`#1441 Plan-and-Solve` → 新 **Lei Wang #3560 / Wanyu Xu #3561 / Yihuai Lan #3562 / Zhiqiang Hu #3563 / Yunshi Lan #3564 / Roy Ka-Wei Lee #3565 / Ee-Peng Lim #3566**（7；论文时 Singapore Management University / Southwest Jiaotong University / Singapore University of Technology and Design / East China Normal University〔PDF 首页 / OpenAlex〕；只建档）；`#1442 COCO Captions` → 新 **Hao Fang #3567 / Saurabh Gupta #3568**（2；论文时 University of Washington / University of California, Berkeley〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Tsung-Yi Lin #407 / Ramakrishna Vedantam #2560 / Piotr Dollár #2231 / C. Lawrence Zitnick #1649** 增补 #1442 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 10:0x · r615 · 10:00 时窗）**：作者 **3557** 人（编号最大 **3557**，本轮 **+15**）：`#1437 DINO` → 新 **Hao Zhang #3543 / Lei Zhang #3544 / Hang Su #3545 / Lionel M. Ni #3546 / Heung-Yeung Shum #3547**（5；论文时 HKUST / Tsinghua University / IDEA / HKUST (Guangzhou)〔PDF 首页〕；只建档；⚠️ Hao Zhang #3543 与既有 #2287〔Alpa / UC Berkeley〕同名不同机构未合并；⚠️ Lei Zhang #3544 与既有 #3539〔Oscar / Microsoft〕同名不同机构未合并；既有 **Feng Li #287 / Shilong Liu #293 / Jun Zhu #3118** 增补 #1437 代表作）；`#1438 FlexGen` → 新 **Ying Sheng #3548 / Binhang Yuan #3549 / Max Ryabinin #3550 / Zhiqiang Xie #3551 / Clark Barrett #3552 / Ce Zhang #3553**（6；论文时 Stanford University / ETH Zurich / Yandex / HSE University / Stanford / CMU 等〔PDF 首页〕；只建档；既有 **Lianmin Zheng #136 / Zhuohan Li #2286 / Daniel Y. Fu #3137 / Beidi Chen #68 / Joseph E. Gonzalez #1408 / Percy Liang #62・#524 / Christopher Ré #1424 / Ion Stoica #1003** 增补 #1438 代表作）；`#1439 Graphormer` → 新 **Chengxuan Ying #3554 / Shengjie Luo #3555 / Shuxin Zheng #3556 / Yanming Shen #3557**（4；论文时 Dalian University of Technology / Peking University / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Tianle Cai #246 / Guolin Ke #1303 / Di He #330 / Tie-Yan Liu #1310** 增补 #1439 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -4074,7 +4075,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6615,7 +6616,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -27125,7 +27126,7 @@
 |:--|:--|
 | 姓名 | Yanping Huang（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域判英文；未发信)`） |
 | 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 六作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 五作；arXiv:2105.04663v2）** |
+| 代表论文 | ST-MoE: Designing Stable and Transferable Sparse Expert Models（**#1165** 五作；arXiv:2202.08906v2，2022-02-17 / v2 2022-04-29） · **Mixture-of-Experts with Expert Choice Routing（#1197，五作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 六作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 五作；arXiv:2105.04663v2）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 三作〔共同一作〕；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 仅见通讯 `{barretzoph,liamfedus}@google.com`〔旧邮箱〕） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47075,12 +47076,12 @@
 |:--|:--|
 | 姓名 | Lei Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 六作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 六作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 七作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3；论文时 Microsoft Research） |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Oscar（对象标签锚点 + MTL/对比损失 · 6.5M 三元组 · ECCV 2020）→ serves vision / pretrain / data / harness / zhulong / designflow；⚠️ Lei Zhang 为常见同名，本档仅对应 Oscar #1435 六作（Microsoft Corporation / University of Washington），未与其它机构同名者合并；未发信：无 xianlun 中文版（`/abs/2004.06165v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
+| 备注 | 价值点：Oscar（对象标签锚点 + MTL/对比损失 · 6.5M 三元组 · ECCV 2020）→ serves vision / pretrain / data / harness / zhulong / designflow；⚠️ Lei Zhang 为常见同名，本档仅对应 Oscar #1435 六作（Microsoft Corporation / University of Washington），未与其它机构同名者合并；另 #1446 七作亦署名 Lei Zhang（论文时 Microsoft Research，同机构集团，疑似同一人但未核），仅增补代表作、不新增条目；未发信：无 xianlun 中文版（`/abs/2004.06165v1`–`v5` 404 已核）+ 无 A 级明文现行邮箱（不猜）。 |
 
 ### 3540. Houdong Hu（待跟踪（只建档）· Oscar #1435 八作）
 
@@ -47523,3 +47524,172 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：HRNet（高分辨率表示 + 多尺度融合 · COCO val AP 76.3 / MPII 92.3 / PoseTrack mAP 74.9）→ serves vision / designflow / harness / data / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1902.09212v1` 404 已核）。 |
+
+### 3574. Peter Anderson（待跟踪（只建档）· Bottom-Up and Top-Down Attention #1446 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Anderson（`语言=英文(判据=英文姓名族属 + 澳大利亚 Australian National University 机构；未发信)`） |
+| 机构 | 论文时 Australian National University〔PDF 首页〕；现况未核 |
+| 代表论文 | Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 一作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3） |
+| 邮箱 | PDF 首页仅给 ANU 通用模式 `firstname.lastname@anu.edu.au`（2017/2018 旧；非个人明文，不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Up-Down 对象级 bottom-up 区域注意力 + top-down 任务上下文加权（Faster R-CNN / Visual Genome；CIDEr 120.1 / VQA v2 test-std 70.3%）→ serves vision / harness / data / designflow / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1707.07998v1`–`v3` 404 已核）。 |
+
+### 3575. Xiaodong He（待跟踪（只建档）· Bottom-Up and Top-Down Attention #1446 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaodong He（`语言=中文(判据=拼音姓名族属 + 中国 JD AI Research 机构；未发信)`） |
+| 机构 | 论文时 JD AI Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 二作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3） |
+| 邮箱 | PDF 首页明文 2017/2018 旧邮箱 `xiaodong.he@jd.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：区域级视觉注意力 / 多模态 VQA（Up-Down）→ serves vision / harness / data / designflow / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1707.07998v1`–`v3` 404 已核）。 |
+
+### 3576. Chris Buehler（待跟踪（只建档）· Bottom-Up and Top-Down Attention #1446 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Buehler（`语言=英文(判据=英文名 Chris + 美国 Microsoft Research 机构；姓氏 Buehler 德裔但判据冲突 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
+| 代表论文 | Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 三作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3） |
+| 邮箱 | PDF 首页明文 2017/2018 旧邮箱 `chris.buehler@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Up-Down 区域注意力（对象级视觉感知 · VQA/caption）→ serves vision / harness / data / designflow / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1707.07998v1`–`v3` 404 已核）。 |
+
+### 3577. Damien Teney（待跟踪（只建档）· Bottom-Up and Top-Down Attention #1446 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Damien Teney（`语言=英文(判据=英文名 Damien + 澳大利亚 University of Adelaide 机构；姓氏族属未定 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 University of Adelaide〔PDF 首页〕；现况未核 |
+| 代表论文 | Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 四作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3） |
+| 邮箱 | PDF 首页明文 2017/2018 旧邮箱 `damien.teney@adelaide.edu.au`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VQA / 视觉语言注意力与评测（Up-Down；VQA v2 70.3%）→ serves vision / harness / data / designflow / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1707.07998v1`–`v3` 404 已核）。 |
+
+### 3578. Mark Johnson（待跟踪（只建档）· Bottom-Up and Top-Down Attention #1446 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Johnson（`语言=英文(判据=英文姓名族属 + 澳大利亚 Macquarie University 机构；未发信)`） |
+| 机构 | 论文时 Macquarie University〔PDF 首页〕；现况未核 |
+| 代表论文 | Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 五作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3） |
+| 邮箱 | PDF 首页明文 2017/2018 旧邮箱 `mark.johnson@mq.edu.au`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Up-Down 区域注意力 / 视觉语言理解 → serves vision / harness / data / designflow / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1707.07998v1`–`v3` 404 已核）。 |
+
+### 3579. Stephen Gould（待跟踪（只建档）· Bottom-Up and Top-Down Attention #1446 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephen Gould（`语言=英文(判据=英文姓名族属 + 澳大利亚 Australian National University 机构；未发信)`） |
+| 机构 | 论文时 Australian National University〔PDF 首页〕；现况未核 |
+| 代表论文 | Bottom-Up and Top-Down Attention for Image Captioning and Visual Question Answering（**#1446** 六作；CVPR 2018 pp.6077–6086，arXiv:1707.07998v3） |
+| 邮箱 | PDF 首页仅给 ANU 通用模式 `firstname.lastname@anu.edu.au`（2017/2018 旧；非个人明文，不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉识别与区域级注意力（Up-Down）→ serves vision / harness / data / designflow / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1707.07998v1`–`v3` 404 已核）。 |
+
+### 3580. Esteban Real（待跟踪（只建档）· Regularized Evolution #1447 一作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Esteban Real（`语言=西班牙语称谓问候+英文正文(判据=西语名 Esteban + 姓氏 Real；机构美国 Google Brain；未发信)`） |
+| 机构 | 论文时 Google Brain, Mountain View, California, USA〔PDF 首页〕；现况未核 |
+| 代表论文 | Regularized Evolution for Image Classifier Architecture Search（**#1447** 一作〔共同一作〕；AAAI 2019 33(01):4780–4789，DOI `10.1609/aaai.v33i01.33014780`，arXiv:1802.01548v7） |
+| 邮箱 | PDF 首页明文通讯 2018/2019 旧邮箱 `ereal@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Aging Evolution / AmoebaNet-A（年龄偏置锦标赛 + NASNet 搜索空间 · ImageNet 83.9/96.6 · 450×K40×7 天）→ serves pretrain / vision / harness / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/1802.01548v1`–`v7` 404 已核）。 |
+
+### 3581. Alok Aggarwal（待跟踪（只建档）· Regularized Evolution #1447 二作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alok Aggarwal（`语言=英文(判据=英文/印度姓名族属 + 美国 Google Brain 机构；未发信)`） |
+| 机构 | 论文时 Google Brain, Mountain View, California, USA〔PDF 首页〕；现况未核 |
+| 代表论文 | Regularized Evolution for Image Classifier Architecture Search（**#1447** 二作〔共同一作〕；AAAI 2019 33(01):4780–4789，DOI `10.1609/aaai.v33i01.33014780`，arXiv:1802.01548v7） |
+| 邮箱 | PDF 首页仅列通讯 `ereal@google.com`（非本人；不猜本人地址） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Aging Evolution / AmoebaNet-A（进化架构搜索 · 搜索成本与跨数据集迁移）→ serves pretrain / vision / harness / data / SLM / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/1802.01548v1`–`v7` 404 已核）。 |
+
+### 3582. Fabian Isensee（待跟踪（只建档）· nnU-Net #1448 一作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fabian Isensee（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 德国 DKFZ 机构；未发信)`） |
+| 机构 | 论文时 Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg, Germany / Faculty of Biosciences, University of Heidelberg〔PDF v1 首页〕；现况未核 |
+| 代表论文 | nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation（**#1448** 一作〔共同一作〕；Nature Methods 18(2):203–211，2021，DOI `10.1038/s41592-020-01008-z`，arXiv:1904.08128v1/v2） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：nnU-Net 自配置分割框架（预处理/网络/训练/推理启发式 · 2D/3D/cascade · 19 竞赛/49 任务）→ serves vision / designflow / data / harness / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1904.08128v1`、`v2` 404 已核）。 |
+
+### 3583. Paul F. Jäger（待跟踪（只建档）· nnU-Net #1448 二作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul F. Jäger（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 德国 DKFZ 机构；未发信)`） |
+| 机构 | 论文时 Division of Medical Image Computing, German Cancer Research Center (DKFZ) / University of Heidelberg〔PDF v1 首页〕；现况未核 |
+| 代表论文 | nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation（**#1448** 共同一作；abs comment 明示 Isensee 与 Jäger share first authorship；PDF v1 作者序为 Isensee · Petersen · Kohl · Jäger · Maier-Hein，abs/出版序 Isensee · Jäger · Kohl · Petersen · Maier-Hein；Nature Methods 18(2):203–211，2021，arXiv:1904.08128v1/v2） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：nnU-Net 自配置分割框架（异构医学数据预处理/训练启发式）→ serves vision / designflow / data / harness / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1904.08128v1`、`v2` 404 已核）。 |
+
+### 3584. Simon A. A. Kohl（待跟踪（只建档）· nnU-Net #1448 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon A. A. Kohl（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 德国 DKFZ 机构；未发信)`） |
+| 机构 | 论文时 Division of Medical Image Computing, German Cancer Research Center (DKFZ)〔PDF v1 首页；脚注注记现属 Karlsruhe Institute of Technology 与 DeepMind〕；现况未核 |
+| 代表论文 | nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation（**#1448** 三作（abs/出版序；PDF v1 序第三）；Nature Methods 18(2):203–211，2021，DOI `10.1038/s41592-020-01008-z`，arXiv:1904.08128v1/v2） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：nnU-Net 自配置分割框架（与 DeepMind 相关；数据依赖启发式）→ serves vision / designflow / data / harness / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1904.08128v1`、`v2` 404 已核）。 |
+
+### 3585. Jens Petersen（待跟踪（只建档）· nnU-Net #1448 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jens Petersen（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 德国 DKFZ / Heidelberg University Hospital 机构；未发信)`） |
+| 机构 | 论文时 Division of Medical Image Computing, German Cancer Research Center (DKFZ) / Dept. of Neuroradiology, Heidelberg University Hospital〔PDF v1 首页〕；现况未核 |
+| 代表论文 | nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation（**#1448** 四作（abs/出版序；PDF v1 序第二）；Nature Methods 18(2):203–211，2021，DOI `10.1038/s41592-020-01008-z`，arXiv:1904.08128v1/v2） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：nnU-Net 自配置分割框架（医学影像预处理与训练）→ serves vision / designflow / data / harness / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1904.08128v1`、`v2` 404 已核）。 |
+
+### 3586. Klaus H. Maier-Hein（待跟踪（只建档）· nnU-Net #1448 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Klaus H. Maier-Hein（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 德国 DKFZ 机构；未发信)`） |
+| 机构 | 论文时 Division of Medical Image Computing, German Cancer Research Center (DKFZ), Heidelberg, Germany〔PDF v1 首页〕；现况未核 |
+| 代表论文 | nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation（**#1448** 末作；Nature Methods 18(2):203–211，2021，DOI `10.1038/s41592-020-01008-z`，arXiv:1904.08128v1/v2） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：nnU-Net 自配置分割框架（医学影像分割 · 规则化方法设计）→ serves vision / designflow / data / harness / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1904.08128v1`、`v2` 404 已核）。 |
