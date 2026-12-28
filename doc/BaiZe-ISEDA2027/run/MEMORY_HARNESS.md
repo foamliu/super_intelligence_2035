@@ -46,7 +46,7 @@ WAITING: 1
 ETA: Phase 10 五组 SWE + TB 全闭合（各 Pass@1 详见 run/reports/*.html + summary JSON；arm5 中文基线 = deepseek 402/500、kimi 259/500、glm 228/500、flash 205/500、qwen 280/500、TB 21/89）。timeout 口径核实(1800s vs 2400s，结论保持 1800s)已归档 → ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-23」节。
 ```
 PHASE:        Phase 10 · 五组并发评测 ✅ 5/5 全收口出报告 + 🔴 qiming 语言消融 ✅ + arm6=qiming 英文 500×5 组 ✅(7×500，qwen resume 串行中) + 🔴🔴 **10-way 扩 3 臂(arm7=opencode/arm8=pi/arm9=codex) canary✅ 全量 4 组×3 臂=12 predict 已起；glm arm7 ✅ eval 收口 72.8%** + 🔴 RSI 硬阻塞 BLOCKED(H200≥130GiB)
-                          当前动作:   12-28 11:53 · glm arm7=opencode eval 已收口(resolved=364/500=72.8%, infra=0)；predict 其余 11 臂推进(ds445/363/382·kimi345/347/372·glm501✅/389/378·flash414/466/320，各/500，codex arm9 ds/flash 慢=quota 自适应回退)；opencode worker 活、无 stuck>1800s；qwen arm6 qiming__ 500 json resume 串行补 infra；arm4 RCA 已交付；0 卡死 0 runaway。
+                          当前动作:   12-28 12:08 · glm arm7=opencode eval 已收口(resolved=364/500=72.8%, infra=0)；predict 其余 11 臂推进(ds448/363/384·kimi346/347/374·glm501✅/392/380·flash415/468/329，各/500，codex arm9 ds/flash 慢=quota 自适应回退)；opencode worker 活、无 stuck>1800s；qwen arm6 qiming__ 500 json resume 串行补 infra(剩15)；arm4 RCA 已交付；0 卡死 0 runaway。
                        下一步:   ① 10-way：glm arm7 ✅ 收口(Pass@1 72.8%)；其余 11 臂 predict 收口(含 infra/quota 空 patch resume)后逐臂 eval(🚫 部分收口的臂不 eval，等 500 再 eval)→ `gen_report_10way.py` 出 4 份 report_harness_10way_<model>_500_<run_tag>_zh.html + summary JSON。② qwen arm6 resume 收口(19 infra)→单路报告(第6/6路)→补 qwen 7-way。③ arm4 超时54题重跑(可选)。
                 阻塞:        ① RSI-Infra-Bench 硬阻塞=无 H200 级(≥130GiB) GPU。② codex arm9 白天 429/quota 重(自适应回退已生效，infra 空 patch 待 resume；codex 单题 token 极重烧配额，收口时需重点 resume)。③ qwen arm6 白天 429 配额风险(串行错峰)。
     ERROR_COUNT:  0
