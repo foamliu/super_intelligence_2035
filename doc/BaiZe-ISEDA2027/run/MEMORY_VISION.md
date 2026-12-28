@@ -1,5 +1,14 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-29 02:55 · **心跳·630k watcher 存活(etime~17h)·630k HF 仍未落盘 NFS·pretrain iter 638k→640k(ETA~01-03)·SSH .12 port22 超时(infra)·GPU7 idle·13/13 benchmark 就绪·无新令**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **630k watcher PID 4086735 存活**（etime 17h10m · `watch_630k_then_pipeline.sh`）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25）。pretrain origin/main 最新（02:47 Dec 29）：ckpt 638000✅·640000 推进中·step ~8.1s·L1 630k=59.88% ✅·L2 630k=25.83% ✅·ETA~2027-01-03。SSH .12 port 22 超时=infra·非能力。
+> ④ **13/13 benchmark 全部就绪**（9 原有 + 4 新下载：CountBench/InfoVQA/MMMU-Pro/RealWorldQA），pipeline 启动后无需外网即可评测。
+> ⑤ **GPU**：0-3=sglang(idle) · 4-5=posttrain(100%) · 6=占用(100%,42GB) · 7=空闲(0MiB)。load~194 · RAM ~691GB avail · /nas_data 15TB free。
+> ⑥ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。research 日报 12-28 vision 建议（Uspace 流式双头/联合训练消融）= 输入参考非新令。
+> **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管）。
+
 > 🚀 opencode session 2026-12-29 01:20 · **心跳·630k watcher 存活(etime~16h)·630k HF 仍未落盘 NFS·pretrain iter 638k→640k·SSH .12/.29 超时(infra)·GPU7 idle·✅ 4 缺失 benchmark 数据集已下载并缓存(13/13 就绪)**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
 > ② **630k watcher PID 4086735 存活**（etime~16h · `watch_630k_then_pipeline.sh`）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
