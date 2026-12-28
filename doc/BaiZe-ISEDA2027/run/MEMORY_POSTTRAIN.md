@@ -3,11 +3,11 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:55] **wake3499 · 心跳**: relay 死(PID110461 已退出)→**重启**(06:55:10). **metamath_200k_600k L2: 4/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3%), **bbh RUNNING**(PID1058928 48min in, 349% CPU mamba slow), mmlu PENDING(**wait_script PID3992694 活** 22h59m→bbh 完成后自动起 mmlu). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4840/7812(61.9%) loss=0.15 10.1s/step ETA~8.3h→~15:15; GPU5 `metamath_394k` step2490/12311(20.2%) loss=0.26 9.1s/step ETA~24.8h→12-30~07:45; GPU6 `math_heavy_300k` step8380/10507(79.8%) loss=0.95 12.1s/step ETA~7.1h→~14:05. vision.17 活(loop PID1848345). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). git 0/0. **下轮计划**: math_heavy ETA~14:05 最先完成→wait script 3840749 自动起 L2; bbh 完成→wait_script 3992694 自动起 mmlu; GPU4 ETA~15:15→wait script 起 L2; 监控3 SFT。
+> [07:07] **wake3500 · 心跳**: relay 去重(kill dup 1100873, keep 110461 活 17:47h). **metamath_200k_600k L2: 4/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3%), **bbh RUNNING**(PID1058928 ~52min in, mamba fallback slow, 06:14起), mmlu PENDING(**wait_script PID3992694 活** 23h→bbh 完成后自动起 mmlu). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4890/7812(62.6%) loss=0.29 10.1s/step ETA~8.2h→~15:15; GPU5 `metamath_394k` step2550/12311(20.7%) loss=0.25 9.1s/step ETA~24.7h→12-30~07:45; GPU6 `math_heavy_300k` step8420/10507(80.1%) loss=0.16 12.1s/step ETA~7.0h→~14:05. 3 wait scripts 活(593346/745880/3840749). vision.17 活(PID790764). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). git rebase ok(autostash 冲突已解). **下轮计划**: math_heavy ETA~14:05 最先完成→wait script 3840749 自动起 L2; bbh 完成→wait_script 3992694 自动起 mmlu; GPU4 ETA~15:15→wait script 起 L2; 监控3 SFT。
+>
+> 📦 **wake3499（2026-12-29 06:55 · 心跳 · 已归档）**: relay 死→重启. metamath_200k L2 4/6 DONE bbh RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3498（2026-12-29 06:42 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3497（2026-12-29 06:29 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING. 杀重复 watcher. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3496（2026-12-29 06:25 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING(dup procs). 3 SFT 健康. vision.17 活. inbox 无新令。
 >
