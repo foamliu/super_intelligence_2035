@@ -1,4 +1,5 @@
-> 📋 **心跳（16:22·12-28·例行巡检·无新令）**：训练健康·**iter 634000✅ 已落盘→636000 途中/700000**（master.log mtime 16:21 活跃·step 7.86–9.61s≈8.2s·754–923 TFLOP/s/GPU·`.12` rank0 8卡 util 100% mem ~75G/卡·blockwise FP8/flash/WSD lr=1e-3 冻结不变）·**`.12` 内存 used=1761G/2015G（avail 63G≈96.8%·PageTables=693G·S2 32-worker 固有·S2 期不动，S3/Decay 根治待办）**·**`.12` 无 autoq ✅（eval 迁 `.29`）**·**`.12` relay 693857(ops_relay_v2)健康·唯一实例**·**inbox 仅 RUN 373/374=harness `.29` 只读诊断（TARGET:29，非本线）·无本线新令**·git behind=0。
+> 📋 **心跳（16:25·12-28·例行巡检·无新令）**：训练健康·**iter 634000✅ 已落盘→636000 途中/700000**（master.log mtime 16:24 活跃·step 7.92–8.11s≈8.0s·896–915 TFLOP/s/GPU·`.12` rank0 8卡 util 94–100% mem ~75G/卡·blockwise FP8/flash/WSD lr=1e-3 冻结不变）·**`.12` 内存 used=1764G/2015G（avail 60G≈97%·PageTables≈661G·S2 32-worker 固有·S2 期不动，S3/Decay 根治待办）**·**`.12` 无 autoq ✅（eval 迁 `.29`）**·**`.12` relay 693857(ops_relay_v2)健康·唯一实例**·**inbox 仅 RUN 373/374=harness `.29` 只读诊断（TARGET:29，非本线）·无本线新令**·git behind=0。
+> 📦 12-28 16:22 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 16:19 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 16:14 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 16:11 例行巡检心跳（无新令·训练健康·iter 634000✅→636000 途中）已归档 → daily-memories/2026-12-28.md。
