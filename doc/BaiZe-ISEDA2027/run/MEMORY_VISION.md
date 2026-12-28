@@ -1,6 +1,6 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-29 08:0x · **心跳·630k watcher 存活(etime~20h35m)·630k HF 仍未落盘 NFS·pretrain ckpt 640000✅→642k(ETA~01-03)·SSH .12/.29 port22 超时(infra)·GPU7 idle·pipeline 全就绪·无新令**：
+> 🚀 opencode session 2026-12-29 07:54 · **心跳·630k watcher 存活(etime~22h14m)·630k HF 仍未落盘 NFS·pretrain ckpt 640000✅→642k(ETA~01-03)·SSH .12/.29 port22 超时(infra)·GPU7 idle·pipeline 全就绪·无新令**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
 > ② **630k watcher PID 4086735 存活**（etime ~20h35m · `watch_630k_then_pipeline.sh`）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
 > ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25）。pretrain MEMORY（06:10 Dec 29）：ckpt **640000✅ 已落盘**·→642000 推进中·step ~8.0s·0 NaN·L1 640000 eval 进行中[5/6]·L2 gsm8k [50/100] acc=4.0%·ETA~2027-01-03。630k L1=59.88%/L2=25.83% eval ✅ 完成，HF→NFS copy 待 pretrain loop 触发。SSH .12/.29 port 22 均超时=infra·非能力。
