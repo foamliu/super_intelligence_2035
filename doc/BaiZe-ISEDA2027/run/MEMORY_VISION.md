@@ -1,5 +1,14 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-28 09:39 · **心跳·全部活跃令 ✅ 已交付·610k watcher 已 kill(610k HF 被 pretrain 跳过)·630k watcher 已启动(PID 4086735·RiCEViT+新5 benchmark pipeline)·NFS 仍仅到 600k·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **610k watcher 已 kill + 630k watcher 已启动**：610k HF 大概率被 pretrain 永久跳过（pretrain 已推进到 iter 632k·raw ckpt 630000@05:42 落盘 .12 本地盘·L2 eval 630k 进行中）。旧 watcher PID 3701396(etime~8h37m)已 kill。**新 watcher PID 4086735**（`watch_630k_then_pipeline.sh`·cwd=baize2b_mllm_630k/）每 60s 轮询 `hf_iter_630000`，落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+6 benchmark：ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView·与 12-26 用户令同配置）。pipeline 基于 600k+RiCEViT 脚本，LLM base 改为 hf_iter_630000，对比 600k+RiCEViT 结果。
+> ③ **NFS 仍仅到 600k**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 09:4x）确认 iter 630000→632000·ckpt 630000 ✅ on .12 local disk·L1 630k DONE 59.88%·L2 630k gsm8k 9.0% math 6.0% humaneval 跑中。**HF 转换+NFS 拷贝由 pretrain loop 自行完成**（SSH .12/.29 port 22 均超时=infra·非能力·无法触发）。
+> ④ **GPU**：0-3=sglang(idle,0%,~45GB resid) · 4-5=posttrain(100%) · 6=posttrain(100%,40GB) · 7=空闲(0MiB)。load~189 · RAM 689GB avail · /nas_data 15TB free(89% used)。
+> ⑤ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> ⑥ research 日报 12-28 vision 建议（Uspace 流式双头 MLLM #2612.41456）= 输入参考非新令，存档备查。
+> **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管 · 630k HF 由 pretrain loop 转换+拷贝，ETA 未知因 SSH .12 超时）。
+
 > 🚀 opencode session 2026-12-28 08:38 · **心跳·全部活跃令 ✅ 已交付·610k watcher 存活(etime~7h30m)·610k HF ckpt 仍未落盘(NFS 仅到 600k)·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
 > ② **610k HF ckpt 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 08:25）确认 iter 630000→632000·ckpt 630000 ✅ on .12·L1 630k DONE 59.88%·L2 630k gsm8k 9.0% math 6.7% 余4集。**610k HF 大概率被跳过**（pretrain eval 直接做 620k/630k）。SSH .12/.29 port 22 均超时=infra·非能力。**watcher PID 3701396 存活（etime~7h30m · `bash watch_610k_then_pipeline.sh` · cwd=baize2b_mllm_610k/）**，每 60s 轮询 `hf_iter_610000`，落盘后自动启动 `run_pipeline_610k.sh`（GPU7·SigLIP·三阶段+6 benchmark）。
