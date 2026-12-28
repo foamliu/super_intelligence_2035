@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 04:0x · r633 · 04:00 时窗）**：作者 **3864** 人（编号最大 **3864**，本轮 **+35**）：`#1491 MME` → 新 **Peixian Chen #3830 / Yunhang Shen #3831 / Yulei Qin #3832 / Mengdan Zhang #3833 / Xu Lin #3834 / Jinrui Yang #3835 / Xiawu Zheng #3836 / Ke Li #3837 / Xing Sun #3838 / Yunsheng Wu #3839 / Rongrong Ji #3840 / Caifeng Shan #3841 / Ran He #3842**（13；论文时 Tencent Youtu Lab / Nanjing University / Xiamen University / CASIA〔PDF v5 首页〕；只建档；既有 **Chaoyou Fu #328** 增补 #1491 代表作）；`#1492 AgentDojo` → 新 **Edoardo Debenedetti #3843 / Jie Zhang #3844 / Mislav Balunović #3845 / Luca Beurer-Kellner #3846 / Marc Fischer #3847**（5；论文时 ETH Zurich / Invariant Labs〔PDF v3 首页〕；只建档；既有 **Florian Tramèr #1755** 增补 #1492 代表作）；`#1493 LiveBench` → 新 **Colin White #3848 / Samuel Dooley #3849 / Manley Roberts #3850 / Arka Pal #3851 / Benjamin Feuer #3852 / Siddhartha Jain #3853 / Ravid Shwartz-Ziv #3854 / Neel Jain #3855 / Khalid Saifullah #3856 / Sreemanti Dey #3857 / Shubh-Agrawal #3858 / Sandeep Singh Sandha #3859 / Siddartha Naidu #3860 / Chinmay Hegde #3861 / Tom Goldstein #3862 / Willie Neiswanger #3863 / Micah Goldblum #3864**（17；论文时 Abacus.AI / NYU / Nvidia / UMD / USC / Columbia〔PDF v2 首页〕；只建档；既有 **Yann LeCun #109** 增补 #1493 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
+
 > **当前计数（2026-12-29 03:0x · r632 · 03:00 时窗）**：作者 **3829** 人（编号最大 **3829**，本轮 **+14**）：`#1488 S5` → 新 **Jimmy T. H. Smith #3816 / Andrew Warrington #3817 / Scott W. Linderman #3818**（3；论文时 Stanford University〔PDF v3 首页〕；只建档）；`#1489 L2P` → 新 **Zifeng Wang #3819 / Chen-Yu Lee #3820 / Ruoxi Sun #3821 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825**（7；论文时 Northeastern University / Google Cloud AI / Google Research〔PDF v2 首页〕；只建档；既有 **Zizhao Zhang #1920 / Han Zhang #581 / Tomas Pfister #3687** 增补 #1489 代表作）；`#1490 Deep Generative Replay` → 新 **Hanul Shin #3826 / Jung Kwon Lee #3827 / Jaehong Kim #3828 / Jiwon Kim #3829**（4；论文时 MIT / SK T-Brain〔PDF v3 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 02:0x · r631 · 02:00 时窗）**：作者 **3815** 人（编号最大 **3815**，本轮 **+6**）：`#1485 iCaRL` → 新 **Sylvestre-Alvise Rebuffi #3810 / Alexander Kolesnikov #3811 / Georg Sperl #3812 / Christoph H. Lampert #3813**（4；论文时 University of Oxford / IST Austria〔PDF v2 首页〕；只建档）；`#1486 Synaptic Intelligence` → 新 **Friedemann Zenke #3814 / Surya Ganguli #3815**（2；论文时 Stanford University〔PDF v3 首页〕；只建档；既有 **Ben Poole #426** 增补 #1486 代表作）；`#1487 VinVL` → 0 新（8 位均已建档：**Pengchuan Zhang #3538 / Xiujun Li #3537 / Xiaowei Hu #3533 / Jianwei Yang #531 / Lei Zhang #3539 / Lijuan Wang #3269 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1487 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
@@ -2014,7 +2016,7 @@
 |:--|:--|
 | 姓名 | Yann LeCun（法国籍 ⇒ 信按英文写） |
 | 机构 | New York University（Silver Professor）· AMI Labs（Founder/Chair，据本人 X bio）· Meta（Ex-Chief AI Scientist，据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** · **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 七作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3）  · **V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning（#1359 末位；arXiv:2506.09985v1 / 2025）** |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，一作）· CNN / LeNet 系列（本表未单收）· **VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning（#1108，末位；arXiv:2105.04906v3 / ICLR 2022）** · **Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture（I-JEPA）**（**#1133** 七作；CVPR 2023 pp.15619–15629，arXiv:2301.08243v3）  · **V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning（#1359 末位；arXiv:2506.09985v1 / 2025）** · **LiveBench: A Challenging, Contamination-Limited LLM Benchmark（#1493 第 15 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight）** |
 | 邮箱 | **未找到**（本人主页 `https://cs.nyu.edu/~yann/` 实测 `HTTP 200` / 94,524 B，页内**无 `mailto:`**、无明文邮箱；`yann.lecun.com` 直连与走代理均 `000`）⇒ 按纪律**不猜邮箱、不发信** |
 | 主页 | <https://cs.nyu.edu/~yann/>（`200` / 94,524 B） |
 | X 账号 | **@ylecun**（核验：本人主页明文 `Twitter/X: @ylecun`（同页说明「I retweet and comment, but I no longer write posts on X」）+ `x.com/ylecun` 页面 `og:title` = `Yann LeCun (@ylecun) on X`） |
@@ -5089,7 +5091,7 @@
 |:--|:--|
 | 姓名 | Chaoyou Fu（`语言=中文(判据=拼音姓名族属「Chaoyou Fu」+ 南京大学中文机构 + 中文主页；🚫 未因论文英文判英文)`） |
 | 机构 | **Nanjing University**（arXiv HTML 作者块 `Affiliation: Nanjing University`） |
-| 代表论文 | **MemOnce: A Scalable Memory Architecture for Large Language Models**（`2611.27973`，A 轨本窗第 1 篇，共同一作 / Main Contact） |
+| 代表论文 | **MemOnce: A Scalable Memory Architecture for Large Language Models**（`2611.27973`，A 轨本窗第 1 篇，共同一作 / Main Contact） · **MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models**（**#1491** 第 1 作者/项目负责人；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
 | 邮箱 | **bradyfu24@gmail.com**（来源：同上 arXiv HTML `200` / 625,847 B 首页脚注 `Main Contact`；单源） |
 | 主页 | `https://bradyfu.github.io/` `HTTP 200` / **11,511 B**，`<title>Chaoyou Fu-Homepage`；页内挂 Google Scholar `4A1xYQwAAAAJ` |
 | X 账号 | **未找到**（主页无 X / Twitter 链接；不猜 handle） |
@@ -23757,8 +23759,8 @@
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Florian Tramèr（`语言=法文称谓问候+英文正文(判据=法语姓名族属；未发信)`） |
-| 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 二作；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 机构 | 论文时 Stanford University〔PDF 首页〕；现见 ETH Zurich / Invariant Labs（#1492 论文时）〔PDF v3 首页〕 |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 二作；arXiv:2012.07805v2 / USENIX Security 2021） · **AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents**（**#1492** 末位；arXiv:2406.13352v3 / NeurIPS 2024 D&B） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50885,4 +50887,459 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Deep Generative Replay（生成器/求解器联合训练）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）。 |
+
+### 3830. Peixian Chen（待跟踪（只建档）· MME #1491 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peixian Chen（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 2 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3831. Yunhang Shen（待跟踪（只建档）· MME #1491 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunhang Shen（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 3 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3832. Yulei Qin（待跟踪（只建档）· MME #1491 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yulei Qin（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 4 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3833. Mengdan Zhang（待跟踪（只建档）· MME #1491 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengdan Zhang（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 5 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3834. Xu Lin（待跟踪（只建档）· MME #1491 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Lin（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 6 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3835. Jinrui Yang（待跟踪（只建档）· MME #1491 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinrui Yang（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 7 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3836. Xiawu Zheng（待跟踪（只建档）· MME #1491 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiawu Zheng（`语言=中文(判据=拼音/华人姓名族属 + 中国厦门大学机构)；未发信`） |
+| 机构 | 论文时 Xiamen University〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 8 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3837. Ke Li（待跟踪（只建档）· MME #1491 第 9 作者（通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ke Li（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 9 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3838. Xing Sun（待跟踪（只建档）· MME #1491 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xing Sun（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 10 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3839. Yunsheng Wu（待跟踪（只建档）· MME #1491 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunsheng Wu（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
+| 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 11 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3840. Rongrong Ji（待跟踪（只建档）· MME #1491 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rongrong Ji（`语言=中文(判据=拼音/华人姓名族属 + 中国厦门大学机构)；未发信`） |
+| 机构 | 论文时 Xiamen University〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 12 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3841. Caifeng Shan（待跟踪（只建档）· MME #1491 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Caifeng Shan（`语言=中文(判据=拼音/华人姓名族属 + 中国南京大学机构)；未发信`） |
+| 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 13 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3842. Ran He（待跟踪（只建档）· MME #1491 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ran He（`语言=中文(判据=拼音/华人姓名族属 + 中国中科院自动化所机构)；未发信`） |
+| 机构 | 论文时 CASIA〔PDF 首页〕；现况未核 |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 14 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（感知 10 + 认知 4 子任务；成对 yes/no 与 accuracy+；1,187 图 / 2,374 题）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）。 |
+
+### 3843. Edoardo Debenedetti（待跟踪（只建档）· AgentDojo #1492 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edoardo Debenedetti（`语言=意大利文称谓问候+英文正文(判据=意大利语姓名族属 + 瑞士 ETH Zurich / Invariant Labs 机构)；未发信`） |
+| 机构 | 论文时 ETH Zurich〔PDF 首页〕；现况未核 |
+| 代表论文 | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（**#1492** 第 1 作者；arXiv:2406.13352v3 / NeurIPS 2024 D&B） |
+| 邮箱 | PDF v3 明文 `edoardo.debenedetti@inf.ethz.ch`（仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AgentDojo（4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例；Benign Utility / Utility Under Attack / Targeted ASR；tool filter 7.5%、PI detector 8%）→ serves **harness / designflow / data / zhulong / posttrain / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/2406.13352v1`/`v2`/`v3` 404 已核）。 |
+
+### 3844. Jie Zhang（待跟踪（只建档）· AgentDojo #1492 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Zhang（`语言=中文(判据=拼音/华人姓名族属 + 瑞士 ETH Zurich 机构)；未发信`） |
+| 机构 | 论文时 ETH Zurich〔PDF 首页〕；现况未核 |
+| 代表论文 | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（**#1492** 第 2 作者；arXiv:2406.13352v3 / NeurIPS 2024 D&B） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AgentDojo（4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例；确定性 state utility；tool filter 7.5%）→ serves **harness / designflow / data / zhulong / posttrain / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/2406.13352v1`/`v2`/`v3` 404 已核）。 |
+
+### 3845. Mislav Balunović（待跟踪（只建档）· AgentDojo #1492 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mislav Balunović（`语言=英文兜底(判据=克罗地亚/斯拉夫姓名族属 + 瑞士 ETH Zurich / Invariant Labs 机构)；未发信`） |
+| 机构 | 论文时 ETH Zurich / Invariant Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（**#1492** 第 3 作者；arXiv:2406.13352v3 / NeurIPS 2024 D&B） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AgentDojo（4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例；确定性 state utility；tool filter 7.5%）→ serves **harness / designflow / data / zhulong / posttrain / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/2406.13352v1`/`v2`/`v3` 404 已核）。 |
+
+### 3846. Luca Beurer-Kellner（待跟踪（只建档）· AgentDojo #1492 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luca Beurer-Kellner（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 瑞士 ETH Zurich / Invariant Labs 机构)；未发信`） |
+| 机构 | 论文时 ETH Zurich / Invariant Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（**#1492** 第 4 作者；arXiv:2406.13352v3 / NeurIPS 2024 D&B） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AgentDojo（4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例；pi detector 8%、tool filter 7.5%）→ serves **harness / designflow / data / zhulong / posttrain / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/2406.13352v1`/`v2`/`v3` 404 已核）。 |
+
+### 3847. Marc Fischer（待跟踪（只建档）· AgentDojo #1492 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc Fischer（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 瑞士 ETH Zurich / Invariant Labs 机构)；未发信`） |
+| 机构 | 论文时 ETH Zurich / Invariant Labs〔PDF 首页〕；现况未核 |
+| 代表论文 | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（**#1492** 第 5 作者；arXiv:2406.13352v3 / NeurIPS 2024 D&B） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AgentDojo（4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例；确定性 state utility；攻击下 utility −15–20%）→ serves **harness / designflow / data / zhulong / posttrain / pretrain / SLM / vision**；未发信：无 xianlun 中文版（`/abs/2406.13352v1`/`v2`/`v3` 404 已核）。 |
+
+### 3848. Colin White（待跟踪（只建档）· LiveBench #1493 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Colin White（`语言=英文兜底(判据=英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 1 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 明文 `crwhite@meta.com`（与标注机构不一致；仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；40–100 题/任务；客观 ground truth 无 LLM judge；月度更新 1000 题；40 模型 0.5B–405B）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3849. Samuel Dooley（待跟踪（只建档）· LiveBench #1493 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel Dooley（`语言=英文兜底(判据=英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 2 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 明文 `dooley@meta.com`（与标注机构不一致；仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth 无 LLM judge；月度更新 1000 题；顶级模型 30–70% 目标）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3850. Manley Roberts（待跟踪（只建档）· LiveBench #1493 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manley Roberts（`语言=英文兜底(判据=英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 3 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；40 模型 0.5B–405B；无模型 >70%）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3851. Arka Pal（待跟踪（只建档）· LiveBench #1493 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arka Pal（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 4 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3852. Benjamin Feuer（待跟踪（只建档）· LiveBench #1493 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Feuer（`语言=英文兜底(判据=姓名族属存疑 + 美国 NYU 机构)；未发信`） |
+| 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 5 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3853. Siddhartha Jain（待跟踪（只建档）· LiveBench #1493 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddhartha Jain（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 Nvidia 机构)；未发信`） |
+| 机构 | 论文时 Nvidia〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 6 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；无 LLM judge）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3854. Ravid Shwartz-Ziv（待跟踪（只建档）· LiveBench #1493 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ravid Shwartz-Ziv（`语言=英文兜底(判据=希伯来/以色列姓名族属 + 美国 NYU 机构)；未发信`） |
+| 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 7 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3855. Neel Jain（待跟踪（只建档）· LiveBench #1493 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neel Jain（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 UMD 机构)；未发信`） |
+| 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 8 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；无 LLM judge）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3856. Khalid Saifullah（待跟踪（只建档）· LiveBench #1493 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Khalid Saifullah（`语言=英文兜底(判据=阿拉伯/穆斯林姓名族属 + 美国 UMD 机构)；未发信`） |
+| 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 9 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3857. Sreemanti Dey（待跟踪（只建档）· LiveBench #1493 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sreemanti Dey（`语言=英文兜底(判据=印度/孟加拉姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 10 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3858. Shubh-Agrawal（待跟踪（只建档）· LiveBench #1493 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shubh-Agrawal（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 11 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；无 LLM judge）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3859. Sandeep Singh Sandha（待跟踪（只建档）· LiveBench #1493 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sandeep Singh Sandha（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 12 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3860. Siddartha Naidu（待跟踪（只建档）· LiveBench #1493 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siddartha Naidu（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 Abacus.AI 机构)；未发信`） |
+| 机构 | 论文时 Abacus.AI〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 13 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；无 LLM judge）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3861. Chinmay Hegde（待跟踪（只建档）· LiveBench #1493 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chinmay Hegde（`语言=英文兜底(判据=印度/英语姓名族属 + 美国 NYU 机构)；未发信`） |
+| 机构 | 论文时 New York University〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 14 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3862. Tom Goldstein（待跟踪（只建档）· LiveBench #1493 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tom Goldstein（`语言=英文兜底(判据=英语姓名族属 + 美国 UMD 机构)；未发信`） |
+| 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 16 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；无 LLM judge）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3863. Willie Neiswanger（待跟踪（只建档）· LiveBench #1493 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Willie Neiswanger（`语言=英文兜底(判据=英语姓名族属 + 美国 USC 机构)；未发信`） |
+| 机构 | 论文时 University of Southern California〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 17 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；月度更新 1000 题）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
+
+### 3864. Micah Goldblum（待跟踪（只建档）· LiveBench #1493 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Micah Goldblum（`语言=英文兜底(判据=英语姓名族属 + 美国 Columbia 机构)；未发信`） |
+| 机构 | 论文时 Columbia University〔PDF 首页〕；现况未核 |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 18 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 邮箱 | PDF v2 明文 `mig2132@columbia.edu`（按机构推断对应；仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；客观 ground truth；40 模型 0.5B–405B；无模型 >70%）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）。 |
 

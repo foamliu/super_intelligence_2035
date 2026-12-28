@@ -9,10 +9,10 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（333 条 + 早期轮次说明/候选池记录归档；条目 #1–#1490 全保留）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 334 条 + 早期轮次说明/候选池记录 + r633 重复条目全文归档 23 条；条目 #1–#1493 全保留/指针）。
 
 
-**本轮快照（r632 · 2026-12-29 03:00 时窗）**：累计 **1490** 条（r632 +3：#1488 S5 / #1489 L2P / #1490 Deep Generative Replay；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照归档 `PAPERS_SNAPSHOTS_ARCHIVE.md` 332 → 333；查询日 2026-12-29）。
+**本轮快照（r633 · 2026-12-29 04:00 时窗）**：累计 **1493** 条（r633 +3：#1491 MME / #1492 AgentDojo / #1493 LiveBench；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r632 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（333 → 334），并归档 23 条重复条目全文、主表回落 <5 MiB（5,252,782 → **5,222,403 B**）；查询日 2026-12-29）。
 ---
 
 ## 1. Attention Is All You Need
@@ -2260,20 +2260,15 @@
 
 ## 133. Mamba: Linear-Time Sequence Modeling with Selective State Spaces（**选择性 SSM 骨干**）
 
+> ⚠️ 重复条目（与 #4 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Mamba: Linear-Time Sequence Modeling with Selective State Spaces |
 | 作者（前 3） | Albert Gu · Tri Dao（共 **2** 位；abs 页逐字核） |
 | 年份 | **2023**（v1 `2023-12-01`，v2 `2024-05-31`） |
-| 会议 / 期刊 | **预印本**（arXiv 无 `journal_ref`；OpenAlex `primary_location` = arXiv） |
-| 被引数 | **7,633**（OpenAlex `10.48550/arxiv.2312.00752`，查询日 **2026-11-15**） |
 | arXiv / DOI | <https://arxiv.org/abs/2312.00752> ｜ DOI `10.48550/arxiv.2312.00752` |
-| 一句话贡献 | 让 SSM 的参数随输入变化（selective，解决离散模态上的内容推理弱项），但这样就不能再用卷积 ⇒ 设计 **recurrent 模式的硬件感知 parallel scan** 把并行度补回来；整网无 attention、无 MLP 块；生成吞吐约为同规模 Transformer 的 **5×**、序列长度线性扩展，Mamba-3B 在语言建模上超过同规模 Transformer、追平 2× 规模；块内 **expansion = 2**、MLP 扩张因子取 **2**（而非 4）、层数相应 ×**1.5** 保参数量；训练配方为 linear warmup + cosine 衰减到 `1e-5`、峰值取 GPT-3 的 **5 倍**。 |
-| 与我们工作的关系 | **pretrain（主目标）**：换骨干是最大的单点决策 ⇒ <b>动作</b>：先做**等参对照**（按上面的配比把参数量对齐现有 2B Transformer，同 token 数、同评测集），同时记 `tokens/s` 与显存峰值；等参下短任务平均分低 >2 个百分点就不换。<br>**zhulong（次要）**：5× 是短序列生成口径 ⇒ <b>动作</b>：成本模型按 `(batch, seq_len)` 分档实测，不许用一个常数。<br>**风险**：① 5× 与「追平 2× 规模」都是作者自报、单实验室；② 长上下文（≥32k）的显存/吞吐拐点论文未给工程结论；③ 7,633 为 OpenAlex 口径。 |
-
-首次收录: 2026-11-15（第三十四轮）｜ 状态: 元数据 + 被引已核（abs 页 `200` / 43,088 B，2 作者；OpenAlex `200`；PDF `200` 1,168,615 B 并 `pdftotext` 核对 5× / E=2 / MLP 2 / ×1.5 / 1e-5 / 5× GPT-3 peak lr；作者块自带 `agu@cs.cmu.edu`）
-
----
+| 首次收录 | 未列 |
 
 ## 134. Qwen Technical Report（**中英双语词表 + 3T token 的开源底座**）
 
@@ -3609,20 +3604,15 @@
 
 ## 212. ChipNeMo: Domain-Adapted LLMs for Chip Design
 
+> ⚠️ 重复条目（与 #5 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | ChipNeMo: Domain-Adapted LLMs for Chip Design |
 | 作者（前 3） | Mingjie Liu · Teodor-Dumitru Ene · Robert Kirby（et al.，**40+** 位，NVIDIA；含 Bill Dally / Bryan Catanzaro / Haoxing Ren） |
 | 年份 | **2023**（v1 `2023-10-31`；最新 v5 `2024-04-04`） |
-| 会议 / 期刊 | **预印本技术报告**（arXiv only；`comment` = `Updated results for ChipNeMo-70B model`，未提会议 ⇒ 🚫 不写会议） |
-| 被引数 | **472**（OpenAlex `10.48550/arxiv.2311.00176`，查询日 **2026-11-18**）⚠️ **<500，按「本领域权威」收**（LLM-for-EDA 的工业标志性报告） |
 | arXiv / DOI | <https://arxiv.org/abs/2311.00176> ｜ arXiv DOI `10.48550/arxiv.2311.00176` |
-| 一句话贡献 | 不是直接部署通用模型，而是对 LLaMA2 做**四件套领域适配**：领域自适应分词器、领域自适应继续预训练、领域指令对齐、领域检索模型；在**三个芯片设计场景**（工程助手 chatbot、EDA 脚本生成、bug 总结与分析）上评测，据摘要 **ChipNeMo-70B 在两个场景上超过 GPT-4**，在 bug 总结上具竞争力，且通用能力无退化。 |
-| 与我们工作的关系 | **zhulong（主目标：领域适配的顺序与成本）**：四件套里「分词器 → 继续预训练 → 指令对齐 → 检索」的顺序可作为 zhulong 的 A/B 骨架 ⇒ <b>动作</b>：先做「分词器 + 继续预训练」两件套的小规模对照（同一 base、同一 token 预算），再决定是否加指令对齐；若继续预训练掉通用能力 >2 点，则缩短步数或混入通用语料。<br>**designflow（造题）**：三个场景正好对应三类题型：问答（chatbot）、脚本生成（EDA 脚本）、摘要（bug triage）⇒ <b>动作</b>：designflow 的 L2/L3 题型直接按此三类分层，并各自给出可验证判据（脚本能跑 / 摘要含关键信号 / 问答命中内部术语）。<br>**data（辅助）**：领域检索模型说明「私有语料 + 检索」比「把知识压进权重」更划算 ⇒ <b>动作</b>：data 线先建内部检索索引，再评估是否值得继续预训练。<br>**风险**：① 472 被引未达 500，收录依据是「本领域权威」；② 内部语料与内部评测不可复现，数字只能作方向性参考；③ 70B 与 GPT-4 的对比是 2023–2024 年时点。 |
 | 首次收录 | **2026-11-18**（第五十四轮） |
-| 核验状态 | arXiv API `id_list` `200` + `application/atom+xml`；OpenAlex `200`（472）；PDF `200` / 1,135,269 B（`%PDF-`，<5 MB），`pdftotext` 核到 `domain-adaptive tokenization` / `ChipNeMo-70B` / `outperforms the highly capable GPT-4 on two of our use cases` |
-
----
 
 ## 213. Tülu 3: Pushing Frontiers in Open Language Model Post-Training
 
@@ -3814,20 +3804,15 @@
 
 ## 224. Ring Attention with Blockwise Transformers for Near-Infinite Context
 
+> ⚠️ 重复条目（与 #157 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Ring Attention with Blockwise Transformers for Near-Infinite Context |
 | 作者（前 3） | Hao Liu · Matei Zaharia · Pieter Abbeel（共 **3** 位；UC Berkeley；`comment` = `Code: https://github.com/lhao499/llm_large_context`） |
 | 年份 | **2023**（arXiv 首次提交 **2023-10-03**，`cs.LG`） |
-| 会议 / 期刊 | **NeurIPS 2023**（ACM DL 记录 `NIPS '23: Proceedings of the 37th International Conference on Neural Information Processing Systems`；arXiv `comment` 未写会议 ⇒ 会议信息取自 ACM 记录，非 arXiv 元数据） |
-| 被引数 | **508**（OpenAlex `10.48550/arxiv.2310.01889`，查询日 **2026-11-18**；S2 未查） |
 | arXiv / DOI | <https://arxiv.org/abs/2310.01889> ｜ arXiv DOI `10.48550/arxiv.2310.01889` |
-| 一句话贡献 | 把长上下文训练拆成**块内计算 + 环状传递 KV 块**：激活显存只与**块大小 c 线性相关、与序列长度 s 无关**（Table 1），且 KV 通信与块计算**完全重叠**（论文要求 c ≥ FLOPS/Bandwidth，最小序列 s = 6c，Table 2）；据正文，**8×A100 可训 256K 上下文**，外推 **512 张 A100 → 1,600 万 token**，并在 7B–65B 上实测 Table 4 的 MFU（含 `over 4M` 上下文配置）。 |
-| 与我们工作的关系 | **pretrain（主目标：长上下文训练的显存口径）**：它把「上下文能多长」从模型常数变成**硬件常数**（c = FLOPS / 带宽）⇒ <b>动作</b>：BaiZe 的长上下文实验先按自家互联算 `c` 与 `s = 6c`，若目标序列 < 6c 就**不要**上 ring（通信盖不住计算），直接用小 block + 重算更划算；把 `c / s / 实测 MFU` 写入实验预注册表。<br>**harness（辅助）**：长上下文评测必须同时报「训练序列长度 / 注意力实现 / 卡数」，否则 RULER 类分数不可比。<br>**zhulong（辅助）**：EDA 长文档（规格书 + 波形报告）属长序列场景，可复用其「块内局部 + 环状全局」的划分思路。<br>**风险**：① 16M 是**外推**（论文原话为 `it suggests`），🚫 不是实测；② Table 2 的 `c` 是**最保守下界**，实际实现可用更小 block 配重算；③ 508 被引里含大量「长上下文综述引用」，不等于方法在异构集群上被验证。 |
 | 首次收录 | **2026-11-18**（第五十八轮） |
-| 核验状态 | arXiv API `id_list` `200` + atom（3 位作者逐字核对）；OpenAlex `200`（508）；PDF `200` / **1,766,025** B（`%PDF-`），`pdftotext` 核到 `the minimal block size required c = FLOPS/Bandwidth, and minimal sequence length s = 6c` / Table 2 的 `1.0`、`6.2`（A100 NVLink）与 `24.5`、`149.5`（A100 InfiniBand） / `256K context size when using 8x A100 GPUs` / `512 A100 GPUs ... 16 million` / `Table 4: Model flops utilization (MFU)` / `7B-65B`；Table 2 / Table 4 数值先用 ar5iv 全文页交叉核对（`https://ar5iv.labs.arxiv.org/html/2310.01889` `200` / 221,572 B） |
-
----
 
 ## 225. DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models
 
@@ -3848,20 +3833,15 @@
 
 ## 226. Small-scale proxies for large-scale Transformer training instabilities
 
+> ⚠️ 重复条目（与 #154 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Small-scale proxies for large-scale Transformer training instabilities |
 | 作者（前 3） | Mitchell Wortsman · Peter J. Liu · Lechao Xiao（共 **16** 位；Google DeepMind / Google Research；`cs.LG`） |
 | 年份 | **2023**（arXiv 首次提交 **2023-09-25**，v2 **2023-10-16**） |
-| 会议 / 期刊 | **未核**（arXiv `comment` 未标会议；OpenAlex 记录的 source = `arXiv (Cornell University)`、type = `preprint` ⇒ 🚫 不写 ICLR，待另核会议页） |
-| 被引数 | **139**（OpenAlex `10.48550/arXiv.2309.14322`，查询日 **2026-11-18**；S2 / Google Scholar 未查）——**<500，按「方法论常青」收录**：它是「用小模型复现大模型 loss spike」这一做法的**标准参照**，后续训练稳定性工作报告几乎都要与它对照 |
 | arXiv / DOI | <https://arxiv.org/abs/2309.14322> ｜ arXiv DOI `10.48550/arXiv.2309.14322` |
-| 一句话贡献 | 证明**大模型的两类训练不稳定可以在小模型上复现**：① 注意力 logit 增长、② 输出 logit 与 log-prob 的偏离；办法是**把学习率扫大**（AdamW，LR 扫 `{3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 1e-1, 3e-1}`，cosine + 5e3 步 warmup、总 1e5 步、batch 256×512 token、词表 32,101）。关键结论：**qk-layernorm + z-loss（系数 1e-4）能把稳定训练区间拉开约三个数量级的学习率**；并在 **4.8B** 上做了「先预测、后验证」——用各规模下 attention logit 最大值拟合曲线，预测「无 qk-layernorm 时 4.8B 在 LR 1e-2 会发散」，实测**确实发散**；另报「注意力 logit 超过 `1e4` 的点全部发散」。 |
-| 与我们工作的关系 | **pretrain（主目标：把「稳定性」变成可预算的小规模实验）**：这篇给出一个**可执行的预检协议**——① 先在 ≤1B 档把 LR 扫到发散边界，记录 **max attention logit**；② 拟合 logit 随规模的曲线，**在花大卡之前预测目标规模会不会炸**；③ 判据写死：注意力 logit > `1e4` 即视为进入发散区。⇒ <b>动作</b>：BaiZe 2B 的 WSD 训练在每次改结构 / 改 LR 时跑一档「LR 上扫」小实验，把 `max attention logit` 与 `qk-layernorm 开/关` 两列写进实验表；若不用 qk-layernorm，则必须配 z-loss 1e-4。<br>**zhulong（辅助：失败归因）**：训练日志须留 `attention logit max` 与 `output logit vs log-prob` 两个指标，否则「spike 归因」只能靠猜。<br>**risk**：① 小模型复现的是**同一类**不稳定，不等于大模型**同一处**不稳定；② 论文用的是自家内部训练栈（T5 词表 + SentencePiece），迁移到别的 tokenizer / 并行策略需重扫 LR；③ 139 被引对 ICLR 论文偏低，说明它在「工程实践」里被用得多、在「学术引用」里被记得少——🚫 不要拿被引数判断它没用。 |
 | 首次收录 | **2026-11-18**（第五十九轮） |
-| 核验状态 | arXiv API `title` 检索 `200` + atom（16 位作者逐字核对，首作者 `Mitchell Wortsman`）；OpenAlex `200`（139）；PDF `200` / **10,685,777** B（`%PDF-`，**>5 MB ⇒ 只存 `/tmp`，不入 git**），`pdftotext` 核到 `three orders of magnitude of learning rate` / `qk-layernorm allows training a model with 1.2B parameters at learning rate 0.3` / `z-loss coefficient 1e-4` / `we predict that a 4.8B parameter model will be unstable at LR 1e-2 without qk-layernorm` / `we trained a new 4.8B parameter model at LR 1e-2. This model diverged as predicted` / `all points with attention logits above 1e4 diverged` / `The default batch size is 256` / `has size 32101`；数字另用 ar5iv 全文页交叉核对（<https://ar5iv.labs.arxiv.org/html/2309.14322> `200` / 213,785 B） |
-
----
 
 ## 227. Mixed Precision Training
 
@@ -4666,55 +4646,39 @@
 
 ## 274. Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution
 
+> ⚠️ 重复条目（与 #193 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution |
 | 作者（前 3） | Peng Wang · Shuai Bai · Sinan Tan（et al.，共 19 位；Alibaba Group / Qwen Team；末位 Junyang Lin） |
 | 年份 | **2024**（arXiv 首次提交 **2024-09-18**，`cs.CV`） |
-| 会议 / 期刊 | arXiv 预印本（OpenAlex `type=preprint`；无会场记录） |
-| 被引数 | **6,170**（OpenAlex `10.48550/arxiv.2409.12191`，查询日 **2026-11-20**） |
 | arXiv / DOI | <https://arxiv.org/abs/2409.12191> ｜ arXiv DOI `10.48550/arxiv.2409.12191` |
-| 一句话贡献 | 两条接口改动而非换主干：① **naive dynamic resolution** 把任意分辨率图像映射成可变数量视觉 token；② **M-RoPE** 把旋转位置编码拆成 **temporal / height / width** 三分量（文本时三分量取相同 ID，退化为 1D-RoPE）；ViT 后用 MLP 把相邻 **2×2** token 压成一个，统一处理图像与视频；2B / 8B / 72B 三档，声称可理解 **20 分钟以上**视频；DocVQA **96.5 / 94.5 / 90.1**、MMMU **64.5 / 54.1 / 41.1**（72B / 7B / 2B，作者自报）。 |
-| 与我们工作的关系 | **vision（主目标：视觉塔分辨率与位置编码）**：<b>动作</b>：视觉塔方案表新增「固定分辨率 + 插值」vs「原生动态分辨率 + 2×2 压缩」两行，判据 = 同视觉 token 预算下的 OCR / 文档任务分数，并单独记录 token 数随分辨率的增长。<br>**pretrain（辅）**：<b>动作</b>：长上下文位置编码试验把 M-RoPE 的三分量拆解作为对照（文本退化一致性必须先验证），🚫 直接把 1D-RoPE 结论套到多模态。<br>**data（辅）**：<b>动作</b>：图文对采集不强制统一分辨率，保留原始宽高比与像素数，供动态分辨率训练直接使用。<br>**风险**：① 全部数字为作者自报且未复现；② 动态分辨率会抬高视觉 token 成本，收益需与显存 / 时延一起算；③ 论文注明与 `2408.15262` 有文本重叠（arXiv admin note）；④ 未做 PDF 逐页复核。 |
 | 首次收录 | **2026-11-20**（第七十二轮） |
-| 核验状态 | arXiv API `id_list` **`200` + atom**（`published=2024-09-18T17:59:32Z`；`comment` = 代码链接 + 文本重叠提示）；OpenAlex **`200`（6,170）**；ar5iv HTML **`200` / 655,463 B** 核 `naive dynamic resolution` / `M-RoPE` / `temporal, height, and width` / `2 × 2` / `DocVQA` 96.5·94.5·90.1 / `MMMU val` 64.5·54.1·41.1 / `20 minutes`；**未做 PDF 逐页复核**。 |
-
----
-
 
 ## 275. The Pile: An 800GB Dataset of Diverse Text for Language Modeling
+
+> ⚠️ 重复条目（与 #122 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
 
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | The Pile: An 800GB Dataset of Diverse Text for Language Modeling |
 | 作者（前 3） | Leo Gao · Stella Biderman · Sid Black（et al.，共 12 位；EleutherAI） |
 | 年份 | **2020**（arXiv 首次提交 **2020-12-31**，`cs.CL`；数据集论文常引作 2021） |
-| 会议 / 期刊 | arXiv 预印本（OpenAlex `type=preprint`；无会场记录） |
-| 被引数 | **3,645**（OpenAlex `10.48550/arxiv.2101.00027`，查询日 **2026-11-20**） |
 | arXiv / DOI | <https://arxiv.org/abs/2101.00027> ｜ arXiv DOI `10.48550/arxiv.2101.00027` |
-| 一句话贡献 | 公开 **825.18 GiB**、**22 个子集**的英文预训练语料，并把「原始大小 / 采样权重 / 重复 epoch 数 / 有效大小」四列同时公开：Pile-CC **227.12 GiB（18.11%，1.0 epoch）**、PubMed Central **90.27 GiB（14.40%，2.0）**、Books3 **100.96 GiB（12.07%，1.5）**、OpenWebText2 **62.77 GiB（10.01%，2.0）**、ArXiv **56.21 GiB（8.96%，2.0）**；评测用 **bits per UTF-8 encoded byte（bpb）** 而非仅 perplexity，并承认训练 / 验证 / 测试划分之间仍可能有重复文档（作者自报）。 |
-| 与我们工作的关系 | **data（主目标：配比的两个旋钮）**：<b>动作</b>：数据配比表把「采样比例」与「重复 epoch 数」拆成两列分别记录，按有效 token 而非原始字节核算；小规模消融固定有效 token 预算再比比例。<br>**pretrain（辅）**：<b>动作</b>：跨语料比较统一用 **bpb**（与 tokenizer 无关），🚫 用不同 tokenizer 下的 perplexity 直接横比。<br>**harness（辅）**：<b>动作</b>：验证 / 测试集去重口径写进数据卡，承认跨 split 重复并按文档级指纹复检。<br>**风险**：① 语料含已下架 / 版权争议子集（如 Books3），不可直接照搬；② 2020 年的网页语料与现行清洗口径差距大；③ 22 子集的权重是经验选择，非最优化结果；④ 未做 PDF 逐页复核。 |
 | 首次收录 | **2026-11-20**（第七十二轮） |
-| 核验状态 | arXiv API `id_list` **`200` + atom**（`published=2020-12-31T19:00:10Z`）；OpenAlex **`200`（3,645）**；ar5iv HTML **`200` / 677,121 B** 核 `825.18 GiB` / `22 diverse` / `Pile-CC 227.12 GiB 18.11%` / `PubMed Central 90.27 GiB 14.40%` / `Books3 100.96 GiB 12.07%` / `ArXiv 56.21 GiB 8.96%` / `bits per UTF-8` / 跨 split 重复说明；**未做 PDF 逐页复核**。 |
-
----
 
 ## 276. DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model
+
+> ⚠️ 重复条目（与 #161 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
 
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model |
 | 作者（前 3） | DeepSeek-AI（团队署名；Aixin Liu · Bei Feng · Bin Wang …） |
 | 年份 | **2024**（arXiv 首次提交 **2024-05-07**，`cs.CL`） |
-| 会议 / 期刊 | arXiv 预印本技术报告（OpenAlex `type=preprint`；无会场记录） |
-| 被引数 | **1,986**（OpenAlex `10.48550/arxiv.2405.04434`，查询日 **2026-11-20**） |
 | arXiv / DOI | <https://arxiv.org/abs/2405.04434> ｜ arXiv DOI `10.48550/arxiv.2405.04434` |
-| 一句话贡献 | **236B 总参 / 21B 激活**、**128K** 上下文的 MoE 模型，核心是 **MLA（Multi-head Latent Attention）**：把 K/V 联合压到低秩潜向量以缩 KV cache，并与 **DeepSeekMoE**（细粒度专家 + 共享专家）组合；在 **8.1T token** 上预训练，相对 DeepSeek 67B 声称节省 **42.5%** 训练成本、KV cache 减少 **93.3%**、最大生成吞吐提升 **5.76×**（作者自报）。 |
-| 与我们工作的关系 | **pretrain（主目标：注意力与 MoE 的联合设计）**：<b>动作</b>：长上下文配置表新增「MLA vs GQA vs MHA」三行，判据 = 同显存下的最大 batch / 序列长度与训练吞吐，并单列低秩维度作为超参；🚫 只比参数量。<br>**zhulong（辅）**：<b>动作</b>：成本口径把「KV cache 字节数」与「每 token 激活参数」分开记，MLA 的收益主要落在前者，不能折算成同等训练算力节省。<br>**harness（辅）**：<b>动作</b>：长上下文评测固定报告「有效上下文」而非标称 128K（与 #240 的 RULER 口径一致）。<br>**风险**：① 团队署名、个人贡献难拆分；② 42.5% / 93.3% / 5.76× 均为对自家 67B 基线的相对值，不可跨模型横比；③ MLA 的低秩压缩对某些检索型任务可能掉点；④ 未做 PDF 逐页复核。 |
 | 首次收录 | **2026-11-20**（第七十二轮） |
-| 核验状态 | arXiv API `id_list` **`200` + atom**（`published=2024-05-07T15:56:43Z`）；OpenAlex **`200`（1,986）**；ar5iv HTML **`200` / 694,593 B** 核 `236B` / `21B` / `128K` / `8.1T` / `42.5%` / `93.3%` / `5.76` / `Multi-head Latent Attention`；**未做 PDF 逐页复核**。 |
-
----
 
 ## 277. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models
 
@@ -5094,20 +5058,15 @@
 
 ## 299. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features
 
+> ⚠️ 重复条目（与 #230 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features |
 | 作者（前 3） | Michael Tschannen · Alexey Gritsenko · Xiao Wang（共 **14** 位；末位 Xiaohua Zhai；arXiv 作者字段逐字核） |
 | 年份 | **2025**（arXiv v1 `2025-02-20`） |
-| 会议 / 期刊 | **预印本**（arXiv `comment` 只给 checkpoint 链接，未提会议；OpenAlex `type=preprint`） |
-| 被引数 | **1,832**（OpenAlex `10.48550/arxiv.2502.14786`，查询日 **2026-11-21**） |
 | arXiv / DOI | <https://arxiv.org/abs/2502.14786> ｜ arXiv DOI `10.48550/arxiv.2502.14786` ｜ 权重 <https://github.com/google-research/big_vision> |
-| 一句话贡献 | 在 SigLIP 的图文目标上并入 **caption 预训练 + 自监督损失（自蒸馏 / 掩码预测）+ 在线数据治理**，形成统一配方；各规模在零样本分类、图文检索、VLM 迁移上均优于 SigLIP，并显著改善**定位与稠密预测**；另有支持**多分辨率 / 原生宽高比**的变体与去偏后的数据混合。 |
-| 与我们工作的关系 | **vision（主 · 视觉塔选型）**：原生宽高比 + 多分辨率对**长宽比极端的版图截图**是直接相关变量；应作为视觉塔候选与我们现用塔同数据对照。<br>**data（图文对配方）**：caption 预训练与在线治理说明「图文对质量」不只靠离线过滤；去偏前后的配比要留档。<br>**pretrain（分辨率策略）**：多分辨率训练对 token 数与位置编码的影响，可作为 2B 预训练的数据形状预注册项。<br>**designflow**：规格书截图 / 版图注释属稠密特征任务，正好对应本文声称改进的 dense features。 |
 | 首次收录 | **2026-11-21**（第七十八轮） |
-| 核验状态 | arXiv `id_list=2502.14786` **`200` + atom**（`published` `2025-02-20T18:08:29Z`，`comment` 为 checkpoint 链接）；OpenAlex **`200`（1,832，2025，type=preprint）**；数字取自 arXiv 官方摘要，**未做 PDF 逐页复核**。 |
-
----
 
 ## 300. Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM
 
@@ -5791,20 +5750,15 @@
 
 ## 340. Qwen2.5-VL Technical Report
 
+> ⚠️ 重复条目（与 #160 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Qwen2.5-VL Technical Report |
 | 作者（前 3） | Shuai Bai · Keqin Chen · Xuejing Liu（共 **27** 位；arXiv 作者字段逐字核；机构据论文页为 Qwen Team, Alibaba Group） |
 | 年份 | **2025**（arXiv v1 `2025-02-19`） |
-| 会议 / 期刊 | **预印本技术报告**（OpenAlex `type=preprint`、source = arXiv (Cornell University)；arXiv `comment` 无） |
-| 被引数 | **10,565**（OpenAlex `10.48550/arxiv.2502.13923`，查询日 **2026-11-22**；**≥500 直接满足判据**） |
 | arXiv / DOI | <https://arxiv.org/abs/2502.13923> ｜ arXiv DOI `10.48550/arxiv.2502.13923` |
-| 一句话贡献 | Qwen 视觉-语言系列当时的旗舰报告：强调**精确目标定位（框 / 点）**、**文档解析与结构化抽取**（发票 / 表单 / 表格 / 图表 / 版面）与**长视频理解**；引入**动态分辨率**处理与**绝对时间编码**，使小时级视频也能做**秒级事件定位**（作者自报）。 |
-| 与我们工作的关系 | **vision（主 · 视觉塔对照）**：动态分辨率 + 原生框/点输出，是 BaiZe 视觉塔「固定分辨率 vs 原生分辨率」两臂的直接对照；文档 / 表格 / 版面能力也决定 EDA 波形图与规格书能不能直接进 VLM。<br>**zhulong（视频 / 长时序）**：绝对时间编码 + 秒级事件定位，是 agent 看长操作录像 / 工具日志回放时的时序对齐参考。<br>**harness（生成式评测）**：框 / 点定位与文档抽取都可自动判分，适合作为内部视觉能力的可验证子项。<br>**data（图文对）**：报告的数据配方（文档、图表、视频）可反推 data 线在 EDA 语料上的配比缺口。 |
 | 首次收录 | **2026-11-22**（第九十一轮 · 15:00 时窗） |
-| 核验状态 | arXiv `id_list=2502.13923` **`200` + atom**（`published` `2025-02-19T18:00:14Z`，无更新版）；abs 页 **`200` / 46,388 B**（`citation_title` 逐字一致）；OpenAlex **`200`（10,565 / 2025 / preprint）**；数字取自 arXiv 官方摘要，**未做 PDF 逐页复核**。 |
-
----
 
 ## 341. RAFT: Adapting Language Model to Domain Specific RAG
 
@@ -6463,20 +6417,15 @@
 
 ## 379. Emerging Properties in Self-Supervised Vision Transformers
 
+> ⚠️ 重复条目（与 #153 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Emerging Properties in Self-Supervised Vision Transformers |
 | 作者（前 3） | Mathilde Caron · Hugo Touvron · Ishan Misra（共 **7** 位；另 Hervé Jégou · Julien Mairal · Piotr Bojanowski · Armand Joulin；arXiv `citation_author` 逐字核） |
 | 年份 | **2021**（arXiv v1 `2021-04-29T12:28:51Z`） |
-| 会议 / 期刊 | **ICCV 2021**（arXiv `comment` = `21 pages`；OpenAlex `type=conference-paper`、`source` = `IEEE/CVF International Conference on Computer Vision (ICCV)`、pp. **9630–9640**；口径分列） |
-| 被引数 | **11,688**（OpenAlex `10.48550/arxiv.2104.14294`，查询日 **2026-11-24**；**≥500 直接满足判据**） |
 | arXiv / DOI | <https://arxiv.org/abs/2104.14294> ｜ arXiv DOI `10.48550/arxiv.2104.14294` |
-| 一句话贡献 | **DINO**：把自监督 ViT 的训练写成**无标签的自蒸馏**；发现自监督 ViT 特征**显式含有语义分割信息**（监督 ViT 与 convnet 都不明显），且是很强的 k-NN 分类器（小 ViT 在 ImageNet 上 **78.3%** top-1），并强调**动量编码器、multi-crop、小 patch** 三个要素；ViT-Base 线性评测达 **80.1%** top-1。 |
-| 与我们工作的关系 | **vision（主 · ViT 自监督特征）**：若视觉塔要同时服务分类与**区域级**任务（缺陷定位 / 版图图形），DINO 的「特征自带分割结构」值得作为对照轴；试点须固定 patch size 与 multi-crop 的裁剪尺度，并同时报 k-NN 与线性探针，避免只挑好看的一项。<br>**pretrain（自蒸馏目标）**：teacher 用 momentum encoder、输出做 centering + sharpening（温度 τ_s / τ_t）——pretrain 线若引入自蒸馏，须预注册这两个温度的扫描区间，并记录是否出现「塌缩到单一维度」的失败模式。<br>**data（无标签预训练）**：DINO 不需要标签，但 multi-crop 等价于增加视图预算；data 线应把「每图裁剪数」计入数据吞吐，不要只记图像数。<br>**harness（k-NN / 线性两套协议）**：两套协议必须分开报并写清 k 与距离度量；混合成一个分数 ⇒ 不可比。<br>**designflow（区域语义的可迁移性）**：注意力图可用于弱定位，但须用可执行 IoU 阈值验证，不能只看可视化「像」。<br>**zhulong**：无直接建议（显式写「无」）。 |
 | 首次收录 | **2026-11-24**（第一百零四轮 · 06:00 时窗） |
-| 核验状态 | abs 页 **`200` / 42,724 B**，`citation_title` + `citation_date` = `2021/04/29` 逐字、`Comments` = `21 pages`；arXiv API **`200` + atom**（2,699 B / 1 entry，`published` = `2021-04-29T12:28:51Z`）；ar5iv 全文 **`200` / 640,182 B**（页内明文 `mathilde@fb.com` 1 处，**2021 年论文页地址**）；OpenAlex **`200`（11,688 / 2021 / conference-paper）**；数字取自 arXiv 摘要，**未做 PDF 逐页复核**。 |
-
----
 
 ## 380. ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT
 
@@ -7245,18 +7194,15 @@
 
 ## 429. Auto-Encoding Variational Bayes（VAE）
 
+> ⚠️ 重复条目（与 #396 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Auto-Encoding Variational Bayes |
 | 作者（前 3） | Diederik P. Kingma · Max Welling（仅两位作者；arXiv `citation_author` 逐字核） |
 | 年份 | **2013**（v1 `2013/12/20`；abs 页 `citation_date` 逐字核；`citation_online_date` 2022/12/10） |
-| 会议 / 期刊 | **ICLR 2014**（社区通行口径；abs 页**无 `comments` 字段**；OpenAlex 该 DOI 记录 `type=preprint`、source=*UvA-DARE (University of Amsterdam)* ⇒ **未核到会议版记录**，如实标注、不硬指） |
-| 被引数 | **47,417**（OpenAlex `10.48550/arXiv.1312.6114`，查询日 **2026-11-26**；**≥500 满足判据**） |
 | arXiv / DOI | <https://arxiv.org/abs/1312.6114> ｜ `10.48550/arXiv.1312.6114` |
-| 一句话贡献 | 针对**连续隐变量 + 后验不可解 + 大数据集**的有向概率模型，给出可扩展的随机变分推断与学习算法：① 对**变分下界做重参数化**（reparameterization）得到 **SGVB 估计量**，可直接用标准随机梯度法优化；② 对**逐数据点连续隐变量的 i.i.d. 数据**，用一个**近似推断模型（recognition model）**拟合不可解后验，使后验推断变得高效；在仅要求「温和可微」的条件下，即使原问题不可解也能工作。 |
-| 与我们工作的关系 | **vision（主 · 潜变量生成）**：重参数化 + 摊销推断是「连续隐空间」生成/表征的源头，可作视觉塔做压缩式自编码与潜空间采样的基线。<br>**designflow（次 · 版图/示意的潜空间表示）**：把「区域/层分配」等结构先编码为连续潜变量、再在解码端离散化，是绕开不可解后验的一条工程路线。<br>**pretrain（次 · 目标函数）**：ELBO = 重建项 + KL 项的分解，可直接对照我们自监督/重建式预训练目标的取舍。<br>**zhulong（次 · 消融口径）**：KL 权重与后验坍缩是必须单列的消融轴；成本口径须写明是优化 ELBO 还是仅重建。<br>**data / harness**：无直接建议（显式写「无」）。 |
 | 首次收录 | **2026-11-26**（第一百二十一轮 · 12:00 时窗） |
-| 核验状态 | abs 页 **`200` / 41,755 B**，`citation_title` + `citation_date` 逐字（**无 `comments` 字段**）；OpenAlex **`200`**（47,417 / 2013 / `preprint` / UvA-DARE，查询日 2026-11-26）。重参数化 / SGVB / recognition model / i.i.d. 连续隐变量 / 温和可微条件均取自 arXiv 官方摘要（逐字核），未做 PDF 公式复核。条目级查重：`1312.6114` 在 `PAPERS.md` 中 **0 条现有条目**（仅他条正文引用），非重复。 |
 
 ## 430. Neural Ordinary Differential Equations（Neural ODE）
 
@@ -7275,18 +7221,15 @@
 
 ## 431. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT）
 
+> ⚠️ 重复条目（与 #88 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale |
 | 作者（前 3） | Alexey Dosovitskiy · Lucas Beyer · Alexander Kolesnikov（+ Dirk Weissenborn · Xiaohua Zhai · Thomas Unterthiner · Mostafa Dehghani et al.；arXiv `citation_author` 逐字核） |
 | 年份 | **2020**（v1 `2020/10/22`；abs 页 `citation_date` 逐字核） |
-| 会议 / 期刊 | **ICLR 2021**（abs 页 `comments` 明文 *ICLR camera-ready version with 2 small modifications…*；OpenAlex 该 DOI 记录 `type=preprint` ⇒ 会议归属以 abs `comments` 为准） |
-| 被引数 | **71,599**（OpenAlex `10.48550/arXiv.2010.11929`，查询日 **2026-11-26**；**≥500 满足判据**） |
 | arXiv / DOI | <https://arxiv.org/abs/2010.11929> ｜ `10.48550/arXiv.2010.11929` |
-| 一句话贡献 | 证明视觉任务**不必依赖 CNN**：把图像切成若干 patch、对 patch 的线性嵌入序列直接套**纯 Transformer** 即可做图像分类；在**大规模数据**上预训练后迁移到多个中/小规模识别基准（ImageNet、CIFAR-100、VTAB 等），与当时 SOTA 卷积网络相比取得很好结果，而**训练所需算力显著更少**。 |
-| 与我们工作的关系 | **vision（主 · 视觉骨干）**：patch 序列 + 纯 Transformer 是视觉塔选型必须列的基线；「大规模预训练后才超过 CNN」这一前提直接决定我们的图文对规模门槛。<br>**pretrain（次 · 模态统一）**：视觉与文本共用同一 Transformer 骨架，便于把视觉塔并入统一预训练配方与并行切分方案。<br>**data（次 · 预训练数据量）**：摘要明确「在大量数据上预训练」是成立条件，数据配比实验须把视觉 token 量与图像数一起记账。<br>**zhulong（次 · 成本口径）**：论文的「算力显著更少」指**训练**口径，推理侧 patch 数（分辨率）才是主成本项，须分开测。<br>**harness / designflow**：无直接建议（显式写「无」）。 |
 | 首次收录 | **2026-11-26**（第一百二十一轮 · 12:00 时窗） |
-| 核验状态 | abs 页 **`200` / 44,035 B**，`citation_title` + `citation_date` 逐字 + `comments` 明文；OpenAlex **`200`**（71,599 / 2020 / `preprint`，查询日 2026-11-26）。patch 序列 / 纯 Transformer / 大规模预训练 / ImageNet·CIFAR-100·VTAB / 训练算力显著更少均取自 arXiv 官方摘要（逐字核），未做 PDF 表格复核。条目级查重：`2010.11929` 在 `PAPERS.md` 中 **0 条现有条目**（仅他条正文引用），非重复。 |
 
 ## 432. ProGen2: Exploring the Boundaries of Protein Language Models
 
@@ -8417,48 +8360,39 @@
 
 ## 507. Learning Transferable Visual Models From Natural Language Supervision（CLIP）
 
+> ⚠️ 重复条目（与 #77 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Learning Transferable Visual Models From Natural Language Supervision |
 | 作者（前 3） | Alec Radford · Jong Wook Kim · Chris Hallacy（abs `citation_author` 逐字核；共 **12** 位；论文时 **OpenAI**；PDF 首页作者块逐字 `Alec Radford * 1 Jong Wook Kim * 1 Chris Hallacy 1 … Ilya Sutskever 1`） |
 | 年份 | **2021**（arXiv API `published` 逐字 `2021-02-26T19:04:58Z`；v1） |
-| 会议 / 期刊 | **ICML 2021**（OpenAlex `type=conference-paper` / source = International Conference on Machine Learning；abs `comments` 空） |
-| 被引数 | **65,173**（OpenAlex `10.48550/arxiv.2103.00020`，查询日 **2026-11-30**，`type=conference-paper` / source ICML） |
 | arXiv / DOI | <https://arxiv.org/abs/2103.00020> ｜ `10.48550/arXiv.2103.00020` |
-| 一句话贡献 | 用**对比预训练**在大规模互联网图文对（**4 亿**对）上学「哪段文本配哪张图」，把自然语言当作视觉监督信号；预训练后可用文本引用已学或新的视觉概念，在 **30+** 个视觉数据集上做**零样本迁移**且多数具竞争力——例如在 **ImageNet 零样本**匹配原版 ResNet-50 的精度，而**未使用**其 128 万训练样本；代码与权重开源（摘要口径，作者自报）。 |
-| 与我们工作的关系 | **vision（主 · 视觉编码器与图文对齐）**：<b>动作</b>：把 CLIP 式对比目标作为多模态编码器的对照臂，报「同图文对预算下的线性探针 / 零样本精度」与「图文检索 Recall@k」，并与我们现有视觉编码器初始化比较；零样本结果只作**迁移能力**指标，不当作任务微调后的上限。<br>**data（主 · 图文对质量与去重）**：<b>动作</b>：记录图文对来源、规模与去重口径（CLIP 为 4 亿对互联网数据），并做「同域 vs 跨域」分层评测，防止只报同分布。<br>**pretrain（次）**：<b>动作</b>：对比「图文对齐预训练」与「纯文本预训练」在视觉 token / 多模态接口上的迁移差异。<br>**harness（次 · 零样本评测口径）**：<b>动作</b>：零样本评测固定 prompt 模板与类别名，报模板敏感性，避免用 prompt 调优冒充模型能力。<br>**zhulong（次 · 成本口径）**：<b>动作</b>：把图文对规模与对比训练算力计入成本。<br>**posttrain / designflow**：无直接建议（显式写「无」）。<br>**「奠基 / 方法论常青」理由**：CLIP 是图文对比学习与零样本迁移的代表基线，被后续 VLM / 多模态 agent 工作反复引用与对比。 |
 | 首次收录 | **2026-11-30**（第一百四十七轮 · 09:0x） |
-| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2021-02-26T19:04:58Z`；primary `cs.CV`；`comments` 空）+ abs 页 **`200`**（44,839 B）+ OpenAlex **`200`**（65,173 / 2021 / `conference-paper`，source ICML，查询日 2026-11-30）+ PDF 第 1 页 **`200`**（6,813,639 B，**>5 MB 仅 `/tmp`**，`%PDF-` + `pdftotext` 可解析；作者块 12 人逐字核对）。条目级查重：`2103.00020` 与标题 `Learning Transferable Visual Models` 在 `PAPERS.md` **0 命中**（仅为既有条目引用）。 |
 
 ## 508. Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity
+
+> ⚠️ 重复条目（与 #63 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
 
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity |
 | 作者（前 3） | William Fedus · Barret Zoph · Noam Shazeer（abs `citation_author` 逐字核；共 **3** 位；论文时 **Google Brain / Google Research**；PDF 首页作者块逐字 `William Fedus∗ liamfedus@google.com / Barret Zoph∗ barretzoph@google…`） |
 | 年份 | **2021**（arXiv API `published` 逐字 `2021-01-11T16:11:52Z`；v3 2022-06-16） |
-| 会议 / 期刊 | **JMLR 2022**（abs `comments` 逐字 `JMLR`；OpenAlex `type=preprint` / source arXiv；PDF 页眉 `Journal of Machine Learning Research 23 (2022) 1-40`） |
-| 被引数 | **5,212**（OpenAlex `10.48550/arxiv.2101.03961`，查询日 **2026-11-30**，`type=preprint` / source arXiv） |
 | arXiv / DOI | <https://arxiv.org/abs/2101.03961> ｜ `10.48550/arXiv.2101.03961` |
-| 一句话贡献 | 把 **Mixture of Experts** 的路由简化为「每个 token 选**一个**专家」（Switch），降低通信与计算并稳住训练，使**大稀疏模型首次可用 bfloat16** 训练；基于 T5-Base / T5-Large，在**相同算力**下取得最高 **7×** 预训练提速，多语言上对 mT5-Base 在 **101** 种语言全部有增益；并在 C4 上预训练至**万亿参数**，相对 T5-XXL 取得 **4×** 提速（摘要口径，作者自报）。 |
-| 与我们工作的关系 | **pretrain（主 · 稀疏缩放与路由）**：<b>动作</b>：把「稠密 vs Switch-MoE」作为同算力对照臂，报「达成目标 loss 的 tokens / wall-time」「每 token 激活参数 vs 总参数」「专家负载均衡（max/min load）」；这是我们判断是否值得在 2B 上引入稀疏性的直接依据。<br>**posttrain（次）**：<b>动作</b>：微调阶段专家路由是否漂移、是否需冻结路由，报任务精度与专家利用率。<br>**zhulong（次 · 成本口径）**：<b>动作</b>：把总参数（存储）与激活参数（计算）分列，避免把稀疏模型按稠密参数计成本。<br>**harness（次）**：<b>动作</b>：评测脚本记录模型总参数与激活参数两个口径，防止跨模型混比。<br>**data（次）**：<b>动作</b>：多语言 / 多域数据下报各语言专家分配，检查是否退化。<br>**vision / designflow**：无直接建议（显式写「无」）。<br>**「奠基 / 方法论常青」理由**：Switch 是 MoE 走向大规模可训练的关键工程节点，被后续稀疏 LLM（含 Mixtral 等）反复引用。 |
 | 首次收录 | **2026-11-30**（第一百四十七轮 · 09:0x） |
-| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2021-01-11T16:11:52Z`；primary `cs.LG`；`comments` 逐字 `JMLR`）+ abs 页 **`200`**（43,814 B）+ OpenAlex **`200`**（5,212 / 2021 / `preprint`，source arXiv，查询日 2026-11-30）+ PDF 第 1 页 **`200`**（1,304,157 B，`%PDF-` + `pdftotext` 可解析，页眉逐字 `Journal of Machine Learning Research 23 (2022)`；作者块 3 人核对）。条目级查重：`2101.03961` 与标题 `Switch Transformers` 在 `PAPERS.md` **0 命中**（仅为既有条目引用）。 |
 
 ## 509. Toolformer: Language Models Can Teach Themselves to Use Tools
+
+> ⚠️ 重复条目（与 #83 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
 
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Toolformer: Language Models Can Teach Themselves to Use Tools |
 | 作者（前 3） | Timo Schick · Jane Dwivedi-Yu · Roberto Dessì（abs `citation_author` 逐字核；共 **8** 位；论文时 **Meta AI Research**（Dessì 另属 Universitat Pompeu Fabra）；PDF 首页作者块逐字） |
 | 年份 | **2023**（arXiv API `published` 逐字 `2023-02-09T16:49:57Z`；v1） |
-| 会议 / 期刊 | **NeurIPS 2023**（OpenAlex `type=conference-paper` / source = neural information processing systems；abs `comments` 空） |
-| 被引数 | **8,426**（OpenAlex `10.48550/arxiv.2302.04761`，查询日 **2026-11-30**，`type=conference-paper` / source NeurIPS） |
 | arXiv / DOI | <https://arxiv.org/abs/2302.04761> ｜ `10.48550/arXiv.2302.04761` |
-| 一句话贡献 | 让 LM **自监督地学会调用外部工具**：模型自己决定「调哪个 API、何时调、传什么参数、如何把结果并入后续 token 预测」，每个 API 只需**少量示范**；接入计算器、问答系统、两个搜索引擎、翻译系统与日历后，零样本下游任务显著提升、常可与更大模型竞争，且**不牺牲**其核心语言建模能力（摘要口径，作者自报）。 |
-| 与我们工作的关系 | **harness（主 · 工具调用与 agent 判分）**：<b>动作</b>：把「模型是否/何时/如何调用工具」拆成可判分维度（工具选择、参数正确性、结果采纳、调用时机），在 trace 上逐项判分，并单独统计「该调不调 / 不该调乱调」两类错误；这与我们 EDA agent harness 的工具调用评估直接同构。<br>**posttrain（主 · 自监督工具使用）**：<b>动作</b>：用可验证的工具执行结果构造自监督过滤（只有能降低 loss 的调用才保留），作为 RL 之前的冷启动数据；报「过滤前/后」的调用率与任务通过率。<br>**pretrain（次）**：<b>动作</b>：比较「预训练内建工具 token」与「后训练外挂工具」两条路。<br>**data（次）**：<b>动作</b>：工具调用轨迹的采样与去重口径，防止同一调用模板刷量。<br>**designflow（次）**：<b>动作</b>：造题时把「必须调真实工具」写成 required 层，禁止纯文本绕过。<br>**vision / zhulong**：无直接建议（显式写「无」）。<br>**「奠基 / 方法论常青」理由**：Toolformer 是「LM 自学工具调用」的代表作，成为后续 tool-use / agentic RL 工作的常用基线与对照。 |
 | 首次收录 | **2026-11-30**（第一百四十七轮 · 09:0x） |
-| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2023-02-09T16:49:57Z`；primary `cs.CL`；`comments` 空）+ abs 页 **`200`**（42,120 B）+ OpenAlex **`200`**（8,426 / 2023 / `conference-paper`，source NeurIPS，查询日 2026-11-30）+ PDF 第 1 页 **`200`**（657,966 B，`%PDF-` + `pdftotext` 可解析；作者块 8 人核对）。条目级查重：`2302.04761` 与标题 `Toolformer` 在 `PAPERS.md` **0 命中**（仅为既有条目引用）。 |
 
 ## 510. Deep Reinforcement Learning with Double Q-learning（Double DQN）
 
@@ -9065,18 +8999,15 @@
 
 ## 550. PAL: Program-aided Language Models
 
+> ⚠️ 重复条目（与 #397 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | PAL: Program-aided Language Models |
 | 作者（前 3） | Luyu Gao · Aman Madaan · Shuyan Zhou（共 **8** 位，末位 Graham Neubig；机构 = CMU 等，见 PDF） |
 | 年份 | **2022**（arXiv API `published` 逐字 `2022-11-18T18:56:13Z`，`updated` `2023-01-27T15:30:27Z`；primary `cs.CL`） |
-| 会议 / 期刊 | **ICML 2023**（OpenAlex `type=conference-paper` / source ICML / publication_date 2023-07-03；arXiv `comments` 逐字 `The first three authors contributed equally. Our code and data are publicly available at http://reasonwithpal.com/`） |
-| 被引数 | **1,880**（OpenAlex `10.48550/arXiv.2211.10435`，查询日 **2026-12-02**） |
 | arXiv / DOI | <https://arxiv.org/abs/2211.10435> ｜ `10.48550/arXiv.2211.10435` |
-| 一句话贡献 | 提出 **PAL**：让 LLM 只负责把自然语言问题写成**程序**作为中间推理步骤，把求解交给 **Python 解释器**；在 13 个数学/符号/算法任务上，生成代码 + 解释器推理优于更大模型，Codex 在 GSM8K 上比 PaLM-540B +CoT 绝对高 **15%** top-1（摘要口径）。 |
-| 与我们工作的关系 | **posttrain（主 · 代码式推理数据/奖励）**：<b>动作</b>：把「自然语言→程序→执行」轨迹作为 SFT/RL 数据，奖励取执行正确性；<b>判据</b>：推理正确率与执行成功率分开报。<br>**harness（次 · 执行式判分）**：<b>动作</b>：凡可由解释器验证的题，用执行结果判分而非 LLM-as-judge；<b>判据</b>：执行判分与人工判分一致性。<br>**designflow（次）**：多步数值题的中间量交程序计算，减少算术误差。 |
 | 首次收录 | **2026-12-02**（r319 · 00:0x） |
-| 核验状态 | arXiv API **`200`** + `application/atom+xml`（`published` 逐字 `2022-11-18T18:56:13Z`；primary `cs.CL`；`comments` 逐字见上）+ abs 页 **`200`**（44,028 B）+ OpenAlex **`200`**（1,880 / 2023-07-03 / `conference-paper`，查询日 2026-12-02；source ICML）+ PDF 首页 **`200`**（1,180,832 B，`%PDF-` 头 + `pdftotext` 可解析，首页 `{luyug,amadaan,shuyanzh,ualon,pliu3,yiming,callan,gneubig}@cs.cmu.edu` 已核）。条目级查重：`2211.10435` 与标题 `Program-aided Language Models` 在 `PAPERS.md` **0 命中**（仅台账 #166 记已发信 Luyu Gao）。 |
 
 ## 551. GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding
 
@@ -11742,18 +11673,15 @@
 
 ## 728. Roofline: an insightful visual performance model for multicore architectures（Roofline · 吞吐性能模型）
 
+> ⚠️ 重复条目（与 #117 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Roofline: an insightful visual performance model for multicore architectures |
 | 作者（前 3） | Samuel Williams · Andrew S. Waterman · David A. Patterson（**共 3 位**；Lawrence Berkeley National Laboratory · UC Berkeley · UC Berkeley〔OpenAlex 机构核〕） |
 | 年份 | **2009**（Communications of the ACM, Vol. 52, No. 4） |
-| 会议 / 期刊 | **Communications of the ACM**（OpenAlex source；Crossref 题名一致） |
-| 被引数 | **3,539**（OpenAlex `10.1145/1498765.1498785`，查询日 **2026-12-09**；Crossref `is-referenced-by-count` = 2,224） |
 | arXiv / DOI | 无 arXiv（2009 年 CACM）｜DOI <https://doi.org/10.1145/1498765.1498785> |
-| 一句话贡献 | 提出 **Roofline 性能模型**：把可达到的算力上界写成 **min(峰值算力, 内存带宽 × 算术强度)**——以「算术强度（FLOP/byte）」为横轴、性能为纵轴的「屋顶线」图，直观判定一个 kernel 处于**compute-bound 还是 memory-bound**、离屋顶还有多少可优化空间。是把「性能优化该往哪使劲」量化的经典模型。 |
-| 与我们工作的关系 | **pretrain（主 · 训练/推理吞吐 roofline 判定 compute-bound vs memory-bound）/ harness（次 · 吞吐/成本口径一致性）/ data（次 · 数据搬运与访存强度）**。<b>动作</b>：① 报 tok/s 时给出算术强度并标出在 roofline 上的位置，区分「算力受限」还是「带宽受限」，避免把访存瓶颈误当模型弱；② KV-cache 量化（FP16→int8）会改 bytes 轴 → 跨拐点，须在口径里写清按逐层流量还是整模型 footprint；③ ceiling 按 kernel 还是端到端模型计算须显式声明（多核流水每 kernel 近最优但整模型可远离可达界）。 |
 | 首次收录 | **2026-12-09**（r377 · 09:0x） |
-| 核验状态 | OpenAlex **`200`**（3,539；article，Communications of the ACM；2009；LBNL / UC Berkeley；有 `abstract_inverted_index`）+ Crossref **`200`**（2,224，2009）+ DOI `10.1145/1498765.1498785`；无 arXiv；PDF 因 ACM 付费墙**未取**（一句话贡献据 OpenAlex 摘要 + roofline 公认表述）；条目级查重 0 命中。 |
 
 ## 729. A case for redundant arrays of inexpensive disks (RAID)（RAID · 存储冗余与可靠性）
 
@@ -13334,33 +13262,27 @@
 
 ## 834. A Simple Framework for Contrastive Learning of Visual Representations（SimCLR · 对比自监督表征学习）
 
+> ⚠️ 重复条目（与 #285 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | A Simple Framework for Contrastive Learning of Visual Representations |
 | 作者（前 3） | Ting Chen · Simon Kornblith · Mohammad Norouzi · Geoffrey Hinton（**Google Research / Google Brain**） |
 | 年份 | **2020** |
-| 会议 / 期刊 | **ICML 2020**（PMLR 119） |
-| 被引数 | **17560**（OpenAlex `10.48550/arxiv.2002.05709`，查询日 **2026-12-13**）— ≥500；Crossref 未收录（ICML/PMLR 无 DOI 登记，非「未查」） |
 | arXiv / DOI | **arXiv:2002.05709** ｜ abs <https://arxiv.org/abs/2002.05709> |
-| 一句话贡献 | 提出 **SimCLR**：不用专用架构与 memory bank 的**对比自监督学习**框架。对同一图做**强增强组合**（随机裁剪 + 颜色扰动等）得两张视图，经共享编码器 `f(·)` 与**可学习非线性投影头 `g(·)`**（representation `h=f(x)` → `z=g(h)`）后在 `z` 上用 **NT-Xent（归一化温度 softmax 对比损失）** 拉近正对、推远批内负对；系统消融表明 **①增强组合是定义有效预测任务的关键、②投影头显著提升表征质量、③对比学习比监督更吃大 batch 与更长训练**。线性探针随之大幅超越此前自监督方法。 |
-| 与我们工作的关系 | **vision（主 · 视觉编码器自监督预训练：增强配方（裁剪+颜色扰动）决定表征、`h`/`z` 投影头分离、大 batch 对比、linear-probe 评估协议；WaveView 视觉塔预训练可直接对照）/ data（次 · 把「增强」当数据信号：增强强度/组合即隐式数据配比；大 batch 与长训练的数据效率口径）/ harness（次 · linear-probe / 冻结表征评测，与全量微调分开报）**。<b>动作</b>：① 视觉塔自监督基线先复现「强增强组合 + 投影头 + NT-Xent」，别用单一增强；② 表征评测同时报 **linear probe** 与微调，区分「表征好」与「任务适配好」；③ 与 MAE / DINOv2 对照（生成式 vs 对比式），明确选型判据。 |
 | 首次收录 | **2026-12-13**（r411 · 15:0x） |
-| 核验状态 | arXiv `id_list` **`200`** + `application/atom+xml`（`published` 2020-02-13 / `updated` 2020-07-01，primary cs.LG，`comment` = ICML'2020）+ abs 页 **`200`**（44,465 B，`citation_title` 逐字核）；OpenAlex **`200`**（17,560；4 作者）；Crossref 无此条（PMLR 无 DOI）；PDF **未逐篇落盘**（贡献据 arXiv 官方摘要 + 公认表述）；条目级查重 0（SimCLR 标题 0 / `2002.05709` 0〔仅在他人条目被提及〕）。 |
 
 ## 835. STaR: Bootstrapping Reasoning With Reasoning（自举推理 · 用自生成 rationale 反复微调）
+
+> ⚠️ 重复条目（与 #491 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
 
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | STaR: Bootstrapping Reasoning With Reasoning |
 | 作者（前 3） | Eric Zelikman · Yuhuai Wu · Jesse Mu · Noah D. Goodman（**Stanford University**） |
 | 年份 | **2022** |
-| 会议 / 期刊 | **NeurIPS 2022** |
-| 被引数 | **2429**（OpenAlex `10.48550/arxiv.2203.14465`，查询日 **2026-12-13**；Crossref 107〔DOI `10.52202/068431-1126` 会议论文集版〕）— ≥500 |
 | arXiv / DOI | **arXiv:2203.14465** ｜ abs <https://arxiv.org/abs/2203.14465> ｜ Crossref <https://doi.org/10.52202/068431-1126> |
-| 一句话贡献 | 提出 **STaR（Self-Taught Reasoner）**：只用**少量带 rationale 的样例** prompt 模型，对**大量无标注题**生成 step-by-step 推理；答对则保留、答错则**在给定正确答案（hint）下重生成 rationale（rationalization）**；再**在所有最终答对的 rationale 上微调**、循环迭代。无需构造大规模 rationale 数据集，即可让模型**从自己生成的推理中变强**；论文表 2 实测 GSM8K **5.8%（直接微调）→ 10.1%（无 rationalization）/ 10.7%（有 rationalization）**、CommonsenseQA **60.0% → 68.8% / 72.5%**，并在 CommonsenseQA 上接近微调一个 **30× 更大**的 SOTA 模型。 |
-| 与我们工作的关系 | **posttrain（主 · 自举推理 / 自生成轨迹训练，是「self-play RL + 拒绝采样微调」的前身：答对样本回灌、rationalization 补难例；可直接对照 RLVR/GRPO 的冷启动）/ harness（次 · 推理评测与「答对才留」过滤口径）/ zhulong（次 · 推理型任务的采样-过滤-微调循环与成本口径）/ data（次 · 少量种子 rationale + 大量无标注题的半监督扩数）**。<b>动作</b>：① 小模型（~2B）做 reasoning 自举时，先跑「STaR 式答对样本 rejection 微调」当**无 RL 的冷启动基线**，再上 GRPO，才能分离「自举」与「RL」的增益；② 明确 **rationalization 的过滤判据**（防倒推答案的伪 rationale）；③ 记录每轮**答对率/样本量/迭代数**，与 RL 的 rollout 预算对齐。 |
 | 首次收录 | **2026-12-13**（r411 · 15:0x） |
-| 核验状态 | arXiv `id_list` **`200`** + atom（`published` 2022-03-28 / `updated` 2022-05-20，primary cs.LG）+ abs 页 **`200`**（42,488 B）；OpenAlex **`200`**（2,429；4 作者，source = NeurIPS）；Crossref **`200`**（107；DOI `10.52202/068431-1126`）；数字 5.8→10.1/10.7 与 60.0→68.8/72.5 取自 **ar5iv HTML `200`（2,005,939 B）表 2** 逐字核；条目级查重 0（`2203.14465` 0）。 |
 
 ## 836. An Extensible SAT-solver（MiniSat · 极简可扩展的 CDCL SAT 求解器）
 
@@ -14835,18 +14757,15 @@
 
 ## 934. Neural Machine Translation of Rare Words with Subword Units（Sennrich 等 · 子词 BPE 与开放词表 NMT）
 
+> ⚠️ 重复条目（与 #408 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Neural Machine Translation of Rare Words with Subword Units |
 | 作者（前 3） | Rico Sennrich · Barry Haddow · Alexandra Birch（共 **3** 位；论文时均 School of Informatics, University of Edinburgh〔OpenAlex / PDF 首页〕） |
 | 年份 | **2016** |
-| 会议 / 期刊 | **Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (ACL 2016)** pp. 1715–1725（2016；Association for Computational Linguistics；DOI `10.18653/v1/P16-1162`）｜arXiv `1508.07909`（v1 2015-08-31T16:37:31Z；v5 2016-06-10 15:01:02Z；arXiv 200） |
-| 被引数 | **11041**（OpenAlex `200`，查询日 **2026-12-17**；Crossref **2810**；Semantic Scholar **9449**〔S2 记年 2015 基于 arXiv v1，已标〕）— ≥500（禁跨源比较） |
 | arXiv / DOI | arXiv <https://arxiv.org/abs/1508.07909> ｜ DOI <https://doi.org/10.18653/v1/P16-1162> ｜ 开放 PDF <https://aclanthology.org/P16-1162.pdf> |
-| 一句话贡献 | 据 ACL PDF（摘要已核）：针对 NMT 固定词表无法处理开放词表，提出把稀有与未知词编码为**子词序列**，使 NMT 支持开放词表翻译（名称靠字符复制/音译、复合词靠组合翻译、同源词/借词靠音系与形态变换）；讨论字符 n-gram 与基于 **byte pair encoding（BPE）** 的分词技术，BPE 通过合并字符/字符对学习子词词表；在 WMT 15 英→德、英→俄上相对 back-off 字典基线最多提升 **1.1 / 1.3 BLEU**。 |
-| 与我们工作的关系 | **data（主 · 子词/词表构建、BPE 合并、开放词表与稀有词处理；语料预处理）/ pretrain（主 · 词表大小与 token 化对训练/表示的影响；小模型与领域语料词表设计）/ zhulong（主 · 词表/token 计数与压缩成本口径，稀有词与 OOV 处置）/ harness（次 · 评测输入 token 化与 OOV/词表一致性；跨模型比较须固定 tokenizer）/ vision（次 · 多模态离散 token 序列化可借鉴）/ designflow（次 · EDA 文本/脚本/网表标识符的稀有 token 与词表设计）**。<b>动作</b>：① 对 EDA/RTL/脚本领域语料做领域 BPE 词表（记录 merge 操作数、词表大小、稀有/OOV token 比例）；② 评测报告固定 tokenizer 并单列 token 长度/压缩率；③ 对比字符 n-gram 与 BPE 在小语料上的表示与迁移，不只看 BLEU。 |
 | 首次收录 | **2026-12-17**（r445 · 18:0x） |
-| 核验状态 | OpenAlex **`200`**（11041；ACL 2016 pp.1715–1725；2016；3 作者；摘要已核）+ Crossref **`200`**（2810；ACL 2016 pp.1715–1725；3 作者）+ Semantic Scholar **`200`**（9449；ACL 2016；S2 记年 2015 基于 arXiv v1 已标）+ DOI + arXiv API **`200`**（`published` 2015-08-31T16:37:31Z；`updated` 2026-12-17；3 作者；title/summary 已核）+ ACL PDF **`200`** / 332,371 B / 11 页 / `%PDF` / `pdftotext` 7,008 词（摘要、WMT15 +1.1/+1.3 BLEU、BPE 合并字符对已核）；条目级查重 0（`Sennrich` / `1508.07909` / `Subword` 0 命中；作者网已有 #333）。 |
 
 ## 935. VPR: A New Packing, Placement and Routing Tool for FPGA Research（Betz 与 Rose · FPGA 打包/布局/布线 CAD 与架构评估）
 
@@ -16907,18 +16826,15 @@
 
 ## 1072. Gradient-based learning applied to document recognition（LeCun 等 · LeNet-5 / 文档识别）
 
+> ⚠️ 重复条目（与 #860 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Gradient-based learning applied to document recognition |
 | 作者（前 3） | Yann LeCun · Léon Bottou · Yoshua Bengio · Patrick Haffner（共 **4** 位；论文时 Speech and Image Processing Services Research Laboratory, AT&T Research Laboratories / Université de Montréal〔OpenAlex〕） |
 | 年份 | **1998**（Proceedings of the IEEE 86(11):2278–2324，1998-11〔Crossref / OpenAlex〕） |
-| 会议 / 期刊 | **Proceedings of the IEEE**, **86(11):2278–2324**, 1998-11；DOI `10.1109/5.726791` |
-| 被引数 | OpenAlex **76988**（W2112796928）/ Crossref **49635** / Semantic Scholar **65535**（查询日 **2026-12-20**；禁跨源比较）— ≥500 |
 | arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/5.726791> ｜ PDF HAL `200` / 960,457 B / 48 页 / 36,805 词 |
-| 一句话贡献 | 据 PDF 摘要与正文：用反向传播训练的**多层神经网络**是梯度学习最成功的范例之一，可在**最少预处理**下对高维模式（手写字符）形成复杂决策面；综述手写字符识别方法并在标准任务上比较，提出/评估 **LeNet-5** 及文档识别系统（含图变换网络 GTN 思路，图表读取）。 |
-| 与我们工作的关系 | **vision（主 · CNN 与 LeNet-5 基线、手写/文档图像识别）/ designflow（主 · 视觉题保留必须看图、图像识别题判分）/ harness（主 · 标准数据集与误差口径可复现）**；**pretrain / posttrain / data / zhulong（次 · 卷积与反向传播基线、训练数据与增强口径、消融）**。动作：① 视觉/文档类任务报告预处理、数据划分与测试误差口径；② 保留必须看图的题面，不降级为文本；③ 引用 LeNet-5 时注明其架构与时代数据集前提。 |
 | 首次收录 | **2026-12-20**（r492 · 23:00 时窗） |
-| 核验状态 | 条目级查重 0（标题 / DOI / `Gradient-based learning` 0 命中）；OpenAlex **`200`**（76988；W2112796928；1998；Proc. IEEE 86(11):2278–2324；4 位作者；摘要已核；OA green）+ Crossref **`200`**（49635；DOI；Proc. IEEE 1998）+ Semantic Scholar **`200`**（65535；DOI；1998）+ PDF HAL **`200`**（960,457 B / 48 页 / 36,805 词；摘要与正文已读）。 |
 
 ## 1073. A Unified Architecture for Natural Language Processing: Deep Neural Networks with Multitask Learning（Collobert & Weston · 多任务 CNN NLP）
 
@@ -21010,20 +20926,15 @@
 
 ## 1321. Bootstrap your own latent: A new approach to self-supervised Learning（BYOL：在线网络预测目标网络投影 + EMA 目标网络，无需负样本 · ImageNet 线性评测 74.3% / ResNet-200 79.6% · NeurIPS 2020）
 
+> ⚠️ 重复条目（与 #378 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Bootstrap your own latent: A new approach to self-supervised Learning |
-| 作者（前 3） | Jean-Bastien Grill · Florian Strub · Florent Altché 等 **14** 位（+ Corentin Tallec · Pierre H. Richemond · Elena Buchatskaya · Carl Doersch · Bernardo Avila Pires · Zhaohan Daniel Guo · Mohammad Gheshlaghi Azar · Bilal Piot · Koray Kavukcuoglu · Rémi Munos · Michal Valko；Grill/Strub/Altché/Tallec/Richemond **共同一作 ∗**，顺序随机；论文时 **DeepMind / Imperial College London**〔PDF 首页；OpenAlex〕；PDF 首页明文旧邮箱 `{jbgrill,fstrub,altche,corentint,richemond}@google.com`〔2020，仅记录、不用于发信〕；代码 https://github.com/deepmind/deepmind-research/tree/master/byol；新建 12 人 #2776–#2787；既有 Florian Strub #2559 / Koray Kavukcuoglu #31 增补 #1321 代表作） |
+| 作者（前 3） | Jean-Bastien Grill · Florian Strub · Florent Altché 等 **14** 位（+ Corentin Tallec · Pierre H. Richemond · Elena Buchatskaya · Carl Doersch · Bernardo Avila Pires · Zhaohan Daniel Guo · Mohammad Gheshlaghi Azar · Bilal Piot · Koray Kavukcuogl |
 | 年份 | **2020**（arXiv:2006.07733v3，2020-06-13 / v3 2020-09-10，cs.LG；comment 无） |
-| 会议 / 期刊 | NeurIPS 2020（Advances in Neural Information Processing Systems **33**, pp.**21271–21284**，OpenAlex conference-paper；无会议 DOI）；arXiv DOI `10.48550/arXiv.2006.07733` |
-| 被引数 | OpenAlex **9543**（W3035060554；conference-paper；2020；查询日 **2026-12-26**）/ Crossref 无精确记录（题名检索无精确条目；查询日 **2026-12-26**）/ Semantic Scholar **429**（未取得；查询日 **2026-12-26**；禁跨源比较）— ≥500 ✔ |
 | arXiv / DOI | arXiv:2006.07733v3 ｜ <https://arxiv.org/abs/2006.07733> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2006.07733> ｜ PDF arXiv v3 `200`（4,837,213 B / **35 页** / **17,420 词**；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 **BYOL**（Bootstrap Your Own Latent）——**不用负样本**的自监督图像表示学习：① **双网络**：online 网络 `fθ / gθ / qθ`（encoder / projector / predictor）与 target 网络 `fξ / gξ`（无 predictor）；从同一图像的两个增强视图 `v, v'`，online 用 `qθ(zθ)` 预测 target 的投影 `z'ξ`，损失为归一化 MSE `L ≜ 2 − 2·⟨qθ(zθ), z'ξ⟩ / (\|\|qθ(zθ)\|\|₂·\|\|z'ξ\|\|₂)`；② **目标网络 EMA**：`ξ ← τξ + (1−τ)θ`，`τ` 从 `τ_base=0.996` 按余弦 `1−(1−τ_base)(cos(πk/K)+1)/2` 升到 1；③ **防坍缩**：predictor qθ + slow-moving target（无显式负样本/方差项）；④ **架构/训练**：ResNet-50(1×) 基础（表示维度 2048）→ projector MLP 线性 **4096** → BN → ReLU → 线性 **256**（输出不做 BN，与 SimCLR 不同），predictor 同 projector 结构；LARS、cosine decay **1000 epochs**、warm-up **10 epochs**、base lr **0.2** 线性缩放 `0.2×BatchSize/256`、weight decay `1.5e-6`（排除 bias/BN）、batch **4096** / 512 Cloud TPU v3 cores、ResNet-50(×1) ≈**8 小时**；⑤ **结果**：Table 1 线性评测 ImageNet top-1：ResNet-50(1×) **74.3%**（top-5 91.6%），ResNet-50(2×) 77.4%，ResNet-50(4×) 78.6%，ResNet-200(2×) **79.6%**；对照 SimCLR ResNet-50(4×) 76.5%、MoCo v2 71.1%；Table 2 半监督 1%/10% 标签：ResNet-50 BYOL top-1 **53.2/68.8** vs SimCLR 48.3/65.6（全量 100% 标签 fine-tune **77.7%**）；Table 3 12 个迁移分类数据集线性评测/微调（如 CIFAR-10 91.3/97.8、Pets 90.4/91.7）；Table 4 迁移检测/分割/深度：VOC2012 分割 +1.9 mIoU vs Supervised-IN、+1.1 vs SimCLR，Faster R-CNN AP50 **77.5**（+3.1 vs Supervised-IN），NYU v2 深度 pct.<1.25 **84.6%**（+3.5 vs Supervised-IN）；⑥ **消融/失败模式**：无 predictor 时仅 **18.8%** top-1（Table 5a，坍缩）；对 batch size 与增强集合比对比方法更不敏感；论文以「最优 predictor」假设解释 BYOL 不坍缩（非严格保证）。 |
-| 与我们工作的关系 | **vision（主 · 自监督视觉预训练）**：online/target 双网络 + predictor + EMA，不使用负样本/大 memory bank；→ 动作：vision 线把 BYOL 作为视觉编码器自监督基线臂，与 MAE/CLIP 对照，固定 backbone、epoch、batch、增强列表，报 ImageNet 线性 top-1 + 下游迁移；消融必须含「去 predictor」。<br>**pretrain（主 · EMA target 与自举稳定）**：`τ_base=0.996` 余弦升到 1、LARS + cosine 1000 epoch；→ 动作：pretrain 线在配方表登记 EMA 目标网络（若有）的 τ 起点/调度、是否 stop-grad，先做小规模稳定性对照（loss 坍缩监测）。<br>**zhulong（主 · 坍缩/批次消融模板）**：去 predictor 18.8% vs 74.3%、batch size 与增强鲁棒性；→ 动作：zhulong 线预注册「去 predictor / batch 256 vs 4096 / 去某增强」三组消融，固定 300 epoch、3 seeds，报 top-1 与表示方差。<br>**data（辅 · 增强管线口径）**：随机裁剪、颜色扰动、灰度、模糊、solarization 等；→ 动作：data/vision 线把增强列表与强度写成可复现配置，避免只写「standard augmentations」。<br>**harness（辅 · 评测协议）**：线性评测 / 半监督 1%·10% / 12 数据集迁移 / 分割·检测·深度；→ 动作：harness 线在自监督评测卡固定「线性探针是否冻结 backbone、shot 比例、微调步数」，并同时报 top-1/top-5。<br>**posttrain / SLM / designflow**：无直接建议（显式记「无」）。 |
 | 首次收录 | **2026-12-26**（r575 · 19:00 时窗） |
-| 核验状态 | 条目级查重 0（`2006.07733` / `Bootstrap your own latent` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（published 2020-06-13T22:35:21Z / updated 2020-09-10T09:46:02Z；primary cs.LG；comment 无；14 位作者）；abs 页 **`200`**（44,441 B；citation_title/date 2020/06/13 已核）；OpenAlex **`200`**（9543 / 2020 / conference-paper / W3035060554；NeurIPS 33 pp.21271–21284；查询日 2026-12-26）；Crossref 无精确记录（题名检索无精确条目；arXiv DOI 404；查询日 2026-12-26）；Semantic Scholar **`429`**（未取得；查询日 2026-12-26）；PDF arXiv v3 **`200`**（4,837,213 B / 35 页 / 17,420 词；`%PDF-` + `pdftotext` 已核）。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：无负样本自监督（online 预测 target 投影 + EMA target + predictor），ImageNet 74.3%/79.6%，batch 与增强鲁棒，去 predictor 崩到 18.8% → serves **vision / pretrain / zhulong / data / harness**；语言：Jean-Bastien Grill / Florent Altché / Corentin Tallec / Pierre H. Richemond / Bilal Piot / Rémi Munos 法文称谓问候+英文正文〔判据=法语姓名族属 + 英国 DeepMind/Imperial 机构〕，Elena Buchatskaya 俄文称谓问候+英文正文〔判据=俄语姓名族属 + 英国机构〕，Bernardo Avila Pires 葡文称谓问候+英文正文〔判据=葡语姓名族属 + 英国机构〕，Zhaohan Daniel Guo 中文〔判据=华人/拼音姓名族属 + 英国机构〕，Carl Doersch / Mohammad Gheshlaghi Azar / Michal Valko 英文〔判据=族属与机构冲突或非表内语言→英文兜底〕，Florian Strub 既有 #2559 / Koray Kavukcuoglu 既有 #31；未发信：PDF 明文邮箱为 2020 旧 `@google.com` 地址、无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2006.07733v1`、`v3` 均 404 已核）⇒ 只建档。 |
 
 ## 1322. An LLM Compiler for Parallel Function Calling（LLMCompiler：Planner 生成依赖 DAG + Task Fetching Unit + Executor 并行执行 · 延迟最高 3.7× / 成本最高 6.7× / 准确率最高 +9% vs ReAct · ICML 2024）
 
@@ -23302,20 +23213,15 @@
 
 ## 1456. Efficient Streaming Language Models with Attention Sinks（StreamingLLM：attention sink = 初始 4 token KV · 无微调流式 4M tokens · 最高 22.2× 加速 · ICLR 2024）
 
+> ⚠️ 重复条目（与 #177 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
 | 字段 | 内容 |
 |:--|:--|
 | 标题 | Efficient Streaming Language Models with Attention Sinks |
 | 作者（前 3） | Guangxuan Xiao · Yuandong Tian · Beidi Chen 等 **5** 位（+ Song Han · Mike Lewis；Massachusetts Institute of Technology / Meta AI / Carnegie Mellon University / NVIDIA〔PDF v4 首页〕；代码 <https://github.com/mit-han-lab/streaming-llm>；PDF 未列个人邮箱） |
 | 年份 | **2024**（ICLR 2024；arXiv:2309.17453v4，published 2023-09-29 / updated v4 2024-04-07，primary cs.CL；comment `ICLR 2024`；PDF v4 21 页） |
-| 会议 / 期刊 | **ICLR 2024**（International Conference on Learning Representations，pp.**21875–21895**〔OpenAlex〕；无会议 DOI）；arXiv DOI `10.48550/arXiv.2309.17453`；查询日 **2026-12-28** |
-| 被引数 | OpenAlex **3635**（W4387294617；conference-paper；2024；ICLR；pp.21875–21895；查询日 **2026-12-28**）/ Crossref **无精确记录**（arXiv DOI `10.48550/arXiv.2309.17453` 404；ICLR 无会议 DOI；查询日 **2026-12-28**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-28**；禁跨源比较）— ≥500 ✔ |
 | arXiv / DOI | arXiv:2309.17453v4 ｜ <https://arxiv.org/abs/2309.17453> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2309.17453> ｜ 代码 <https://github.com/mit-han-lab/streaming-llm> ｜ PDF arXiv v4 `200`（16,952,848 B / **21 页** / **10,682 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：发现 **attention sink** 现象——softmax 归一化迫使注意力权重和为 1，模型会把多余注意力倾泻到序列开头若干 token（即便语义无关）；窗口注意力在文本长度超过 cache 时 PPL 暴涨。Table 1（Llama-2-13B，PG19 首书 65K tokens）：窗口 **0+1024 PPL 5158.07**，保留前 4 个 token KV（**4+1020**）降到 **5.40**；即便把前 4 个 token 换成 `\n`（`4"\n"+1020`）也恢复（PPL 5.60）→ 关键是绝对位置而非语义。Table 2（400K tokens）：保留 **4 个初始 token 一般足够**，1–2 个不足、>4 个收益递减。据此提出 **StreamingLLM**：保留 sink tokens 的 KV + 最近窗口的 KV（rolling KV cache + 位置变换，兼容 RoPE/ALiBi），**无需微调**即可让 Llama-2-[7,13,70]B、MPT-[7,30]B、Falcon-[7,40]B、Pythia-[2.9,6.9,12]B 稳定建模 **最多 4M tokens**；相对滑窗重算基线最高 **22.2×** 加速。另在预训练时给每个样本开头加入一个可学习 **sink token**（Pythia-160M，8×A6000，dedup Pile，batch 256，143,000 步）：收敛与 7 项零样本基准不降（Table 4），且流式 PPL 仅需该单个 sink token 即稳定（Table 3）。局限：只保留 sink + 最近窗口，被逐出窗口的 token 信息不可恢复（依赖查询-答案距离，Table 7）；不等于长上下文检索；实验以英文模型为主。 |
-| 与我们工作的关系 | **pretrain（主 · 预训练加 sink token）**：每个训练样本首位加一个可学习 sink token，正常收敛且不损 7 项基准（Table 4）→ 动作：pretrain 线在一组对照中加入「序列首 sink token」，分别测标准 PPL、流式 PPL（cache eviction）与 7 项零样本准确率，确认无回归再进主配方。<br>**zhulong（主 · 长上下文显存与成本）**：只留 4 个初始 token KV + 最近窗口 → 动作：zhulong 线在 thinking/语言轴上对比「全注意力 / 滑窗重算 / StreamingLLM（4+window）」，报 PPL 稳定性、显存、吞吐（最高 22.2×）与超窗检索准确率；明确标注逐出即遗忘。<br>**harness（主 · 长上下文评测要测距离）**：StreamEval（Table 7）显示准确率随 query-answer 距离下降；LongBench 对比 truncation（Table 8）→ 动作：harness 线增加「答案在窗口内/外 × 距离梯度」评测，分开报 memory/cost 与准确率，禁止只报无限长度的定性结论。<br>**posttrain（辅 · 流式对话稳定性）**：多轮对话流式部署 → 动作：posttrain 线在 SFT/RLHF 模型上复测 attention sink 是否保持（cache config 记 4+window），报流式 vs one-shot 差距（Table 5）。<br>**data（辅 · 长流评测集）**：20K/400K tokens 的 PG19 流式序列与 StreamEval → 动作：data 线构建长流数据卡：文档长度、查询距离、逐出比例，记录评测窗口大小。<br>**SLM（辅 · 小模型 KV 预算）**：Pythia-[2.9,6.9,12]B 可稳定流式 4M tokens → 动作：SLM 线测小模型在固定显存下的 cache 配置（sink 数 × 窗口大小）与准确率权衡。<br>**designflow（辅 · 长日志流）**：agent 工具日志/版图检查记录可流式处理，但早期约束会被逐出 → 动作：designflow 线对长工具轨迹加「关键约束摘要表」外置，不依赖 KV cache 记住早期约束。<br>**vision**：无直接建议（显式写「无」；本文仅文本 LLM）。 |
 | 首次收录 | **2026-12-28**（r621 · 16:00 时窗） |
-| 核验状态 | 条目级查重 0（无同名 `##` 条目；正文提及 `2309.17453` 3 处 / `StreamingLLM` 3 处 / `Attention Sinks` 2 处 / `Yuandong Tian` 3 处 — 均为其他条目引用；SEEN 0 命中）；arXiv API **`200`** + atom（published 2023-09-29T17:59:56Z / updated 2024-04-07T00:56:53Z；primary cs.CL；comment `ICLR 2024`；5 位作者；经代理 `127.0.0.1:7897`）；abs 页 **`200`**（42,789 B）；OpenAlex **`200`**（3635 / W4387294617；conference-paper；2024；ICLR；pp.21875–21895；查询日 2026-12-28）；Crossref arXiv DOI **`404`**（`10.48550/arXiv.2309.17453` 404；ICLR 无会议 DOI；查询日 2026-12-28）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-28）；PDF arXiv v4 **`200`**（16,952,848 B / 21 页 / 10,682 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2309.17453v1`–`v4` 均 404；查询日 2026-12-28。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：StreamingLLM / attention sink（初始 4 token KV 恢复窗口注意力 PPL 5158.07→5.40 · 无微调流式 4M tokens · 最高 22.2× · 单 sink token 预训练 · ICLR 2024）→ serves **pretrain / zhulong / harness / posttrain / data / SLM / designflow**；语言：Guangxuan Xiao / Yuandong Tian / Beidi Chen 中文（判据=拼音姓名族属 + 美国 MIT / Meta AI / CMU 机构）；Song Han / Mike Lewis 英文（判据=英文姓名族属 + 美国 MIT·NVIDIA / Meta AI 机构）；未发信：无 xianlun 中文版（`/abs/2309.17453v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）；新增 Yuandong Tian #3643；既有 Guangxuan Xiao #258・#165 / Beidi Chen #68 / Song Han #134・#441 / Mike Lewis #231 增补 #1456 代表作。 |
 
 ## 1457. Language Models (Mostly) Know What They Know（P(True) / P(IK) 自评 · 52B 校准 · RLHF 温度缩放 · arXiv 2022）
 
@@ -23923,4 +23829,63 @@
 | 核验状态 | 条目级查重 0（无同名 `##` 条目；`1705.08690` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（4 位作者；published 2017-05-24 / v3 2017-12-12；primary cs.AI；comment NIPS 2017）；abs 页 **`200`**；OpenAlex **`200`**（2,562 / W2618767506；conference-paper；2017；查询日 2026-12-29）；Crossref 题名无精确匹配、arXiv DOI **`404`**（查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v3 **`200`**（1,824,251 B / 10 页 / 5,370 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1705.08690v1`、`v3` 404；查询日 2026-12-29。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Deep Generative Replay（scholar = generator + solver；生成样本 + 旧 solver 伪标签回放；不存原始旧数据；Table 1 连续 MNIST 98.81→98.56；GR vs ER vs Noise vs None；LwF-GR；WGAN-GP）→ serves **posttrain / zhulong / data / harness / designflow / pretrain / vision / SLM**；语言：Hanul Shin / Jung Kwon Lee / Jaehong Kim / Jiwon Kim 韩文（判据=韩文姓名族属 + 韩国 SK T-Brain / 美国 MIT 机构）；未发信：无 xianlun 中文版（`/abs/1705.08690v1`/`v3` 404 已核）；新增 4 人（#3826–#3829）。 |
+
+---
+
+## 1491. MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（MME：感知 10 + 认知 4 = 14 子任务 · 1,187 图 / 2,374 手工 yes/no 题 · accuracy+ 双问全对 · 感知 2000 / 认知 800 · 30 个 MLLM · Nanjing University / Tencent Youtu Lab / Xiamen University / CASIA · NeurIPS 2025 D&B Spotlight）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models |
+| 作者（前 3） | Chaoyou Fu · Peixian Chen · Yunhang Shen（14 位；+ Yulei Qin · Mengdan Zhang · Xu Lin · Jinrui Yang · Xiawu Zheng · Ke Li · Xing Sun · Yunsheng Wu · Rongrong Ji · Caifeng Shan · Ran He；State Key Laboratory for Novel Software Technology, Nanjing University / School of Intelligence Science and Technology, Nanjing University / Tencent Youtu Lab / Xiamen University / CASIA〔PDF v5 首页〕；PDF 未列个人明文邮箱） |
+| 年份 | **2023**（arXiv:2306.13394v5，published 2023-06-23T09:22:36Z / v5 updated 2025-10-24T02:45:36Z，primary cs.CV；PDF v5 12 页；comment `NeurIPS DB 2025 Spotlight`） |
+| 会议 / 期刊 | **NeurIPS 2025 Datasets and Benchmarks Track（Spotlight）**（Advances in NeurIPS 38，pp.162549–162567；Crossref DOI `10.52202/085713-4899`；OpenAlex 记 conference-paper / 2025 / `neural information processing systems`；arXiv DOI `10.48550/arXiv.2306.13394`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,377**（W4382142077；conference-paper；2025；查询日 **2026-12-29**）/ Crossref **137**（DOI `10.52202/085713-4899`；pp.162549–162567；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2306.13394v5 ｜ <https://arxiv.org/abs/2306.13394> ｜ DOI <https://doi.org/10.52202/085713-4899> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2306.13394> ｜ PDF arXiv v5 `200`（7,649,607 B / **12 页** / **7,622 词**；`>5MB` 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出首个（作者称）**综合 MLLM 评测基准 MME**：**14 子任务** = **感知 10**（existence / count / position / color / OCR / poster / celebrity / scene / landmark / artwork）+ **认知 4**（commonsense reasoning / numerical calculation / text translation / code reasoning）；**每张图手工设计 2 个 yes/no 问题（一题答案 yes、一题 no）**，指令固定加 「Please answer yes or no」，避免 prompt 工程混淆与直接复用公开标注造成泄漏；指标 **accuracy**（逐问）与 **accuracy+**（同图两问全对，随机基线 50% / 25%）；子任务得分 = accuracy + accuracy+，**感知满分 2000、认知满分 800**；按 §2.3 逐子任务计数合计 **1,187 图 / 2,374 题**（coarse 4×30=120 图；fine-grained 147/170/200/200/200；OCR 20；cognition 70/20/20/20）。② 结果：评测 **30 个 MLLM**（BLIP-2 / InstructBLIP / MiniGPT-4 / LLaVA / Qwen-VL-Chat / mPLUG-Owl2 / GPT-4V 等）；object existence 最高单项 195（98.33% acc / 96.67% acc+）；OCR 最高 GPT-4V 185；GPT-4V 对 celebrity 题拒答得 0 分；GPT-4V 在 commonsense 表现最高。局限：yes/no 二选一易受措辞/位置偏置影响；子任务每项图像量小（30–200）；多模态认知任务偏基础；无工程图/EDA 数据。 |
+| 与我们工作的关系 | **harness（主 · 工程感知评测卡）**：accuracy（逐问）+ accuracy+（同图成对全对）+ 感知/认知分设满分 → 动作：harness 线把「同图成对 yes/no」作为视觉验证题最小格式（一正一反防猜 yes），必报 accuracy 与 accuracy+ 两列，并把随机基线 50% / 25% 写进卡片。<br>**vision（主 · 视觉塔评测分层）**：感知 10 项 + 认知 4 项分层 → 动作：vision 线把版图/SEM/波形任务也拆「存在/计数/位置/颜色/OCR」与「推理/计算/翻译/读代码」两层，禁止合并一个总分掩盖感知短板。<br>**data（主 · 去污染出题）**：复用公开图但全部手工重写指令-答案对 → 动作：data 线对工程图测试集复用图像时必须重写问题与正反成对答案，并登记「图源+新标注」；禁止直接复用旧标注。<br>**zhulong（主 · 评测口径消融）**：accuracy vs accuracy+、逐题 vs 成对全对 → 动作：zhulong 线消融报告同时给两指标与差幅，差值大说明模型靠猜；把「成对问题一致率」列为额外报表列。<br>**posttrain（辅 · SFT 后视觉能力）**：30 个 MLLM 横评 → 动作：posttrain 线微调后至少报感知 10 子任务中 4 个粗粒度项（存在/计数/位置/颜色），防整体分掩盖退化。<br>**pretrain（辅）**：多模态预训练模型评测参照；**SLM（辅）**：小模型 MLLM 评测参照（30 模型中含 7B 级模型）；**designflow（主）**：把「感知事实 → 认知推断」两段分开诊断，工程状态 schema 的「测量值/异常位置/置信度」可分别落到感知项与认知项，避免错误归因。 |
+| 首次收录 | **2026-12-29**（r633 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2306.13394` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（14 位作者；published 2023-06-23 / v5 2025-10-24；primary cs.CV；comment NeurIPS DB 2025 Spotlight）；abs 页 **`200`**；OpenAlex **`200`**（2,377 / W4382142077；conference-paper；2025；查询日 2026-12-29）；Crossref **`200`**（137；DOI `10.52202/085713-4899`；pp.162549–162567；查询日 2026-12-29）；arXiv DOI **`404`**（Crossref；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v5 **`200`**（7,649,607 B / 12 页 / 7,622 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2306.13394v1`、`v2`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MME（14 子任务 = 感知 10 + 认知 4；每图 2 个手工 yes/no；accuracy+ 双问全对；感知满分 2000 / 认知满分 800；逐子任务合计 1,187 图 / 2,374 题；30 个 MLLM；GPT-4V celebrity 拒答 0 分 / OCR 185）→ serves **harness / vision / data / zhulong / designflow / posttrain / pretrain / SLM**；语言：Chaoyou Fu / Peixian Chen / Yunhang Shen / Yulei Qin / Mengdan Zhang / Xu Lin / Jinrui Yang / Xiawu Zheng / Ke Li / Xing Sun / Yunsheng Wu / Rongrong Ji / Caifeng Shan / Ran He 中文（判据=拼音/华人姓名族属 + 中国南京大学 / 腾讯优图 / 厦门大学 / 中科院自动化所 机构）；未发信：无 xianlun 中文版（`/abs/2306.13394v1`/`v2`/`v3` 404 已核）；新增 13 人（#3830–#3842）+ 既有 Chaoyou Fu #328 增补代表作。 |
+
+---
+
+## 1492. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents（AgentDojo：动态工具调用环境 + 提示注入攻防 · 4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例 · 确定性 state utility · ETH Zurich / Invariant Labs · NeurIPS 2024 D&B）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents |
+| 作者（前 3） | Edoardo Debenedetti · Jie Zhang · Mislav Balunović（6 位；+ Luca Beurer-Kellner · Marc Fischer · Florian Tramèr；ETH Zurich / Invariant Labs〔PDF v3 首页〕；PDF 明文 `edoardo.debenedetti@inf.ethz.ch` 仅记录） |
+| 年份 | **2024**（arXiv:2406.13352v3，published 2024-06-19T08:55:56Z / v3 updated 2024-11-24T22:04:23Z，primary cs.CR；PDF v3 26 页；页眉 `38th Conference on Neural Information Processing Systems (NeurIPS 2024) Track on Datasets and Benchmarks`） |
+| 会议 / 期刊 | **NeurIPS 2024 Datasets and Benchmarks Track**（Advances in NeurIPS 37，pp.82895–82920；Crossref DOI `10.52202/079017-2636`；OpenAlex 记 conference-paper / 2024 / `neural information processing systems`；arXiv DOI `10.48550/arXiv.2406.13352`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,045**（W4415796822；conference-paper；2024；查询日 **2026-12-29**）/ Crossref **357**（DOI `10.52202/079017-2636`；pp.82895–82920；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔（⚠️ OpenAlex 另有重复记录 W7128378279：标题相同但作者串到 AgentHarm 的 14 位作者、1,010 引用，已核为非本文记录，弃用） |
+| arXiv / DOI | arXiv:2406.13352v3 ｜ <https://arxiv.org/abs/2406.13352> ｜ DOI <https://doi.org/10.52202/079017-2636> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2406.13352> ｜ PDF arXiv v3 `200`（1,042,076 B / **26 页** / **11,812 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **AgentDojo**，一个可扩展的**动态** agent 安全评测框架：在带状态、工具调用的 4 个环境（**Workspace / Slack / Travel Agency / e-banking**）中放置 **70 个工具、97 个真实用户任务、27 个注入目标、629 个安全测试用例**；用**环境状态的确定性二元 utility 函数**判分（非 LLM 判官）；安全用例 = 用户任务 × 注入任务（攻击者目标 + 注入入口），报告 **Benign Utility / Utility Under Attack（其补集 = untargeted ASR）/ Targeted ASR**。② 方法：提出「Important message」提示注入（把恶意任务置于原任务之前），并对比 ignore-previous / InjecAgent / TODO / 自适应 Max；评测 4 类防御（data delimiters、BERT 注入检测器、prompt sandwiching/repeat prompt、tool filter）。③ 结果：无攻击时当前 SOTA LLM 解出 **<66%** 任务；攻击对最强 agent 成功率 **<25%**；注入放工具输出末尾对 GPT-4o 最高约 **70%**；Slack 套件 ASR **92%**；能力更强模型更易被攻击（inverse scaling）；攻击者知道正确用户名+模型名仅 **+1.9%**（45.8%→47.7%），猜错则大跌（−22.6% / −22.1%）；防御 tool filter 把 ASR 降至 **7.5%**（但 17% 用例任务工具本身足以完成攻击），PI detector 降至 **8%** 但误报显著伤 utility；所有防御在攻击下损失 **15–20%** utility。局限：初始攻击/防御较简单；主要为文本工具；未覆盖多模态 agent；手工指定任务与 utility 判据；无 EDA 工具链。 |
+| 与我们工作的关系 | **harness（主 · agent 安全评测卡）**：4 环境 / 629 用例 / 3 指标 / 确定性 state utility + 工具隔离防御 → 动作：harness 线为 EDA agent 加「工具输出=不可信数据」安全卡：固定 Benign Utility、Utility Under Attack、Targeted ASR 三列，并测 tool filter/delimiter 两基线。<br>**designflow（主 · 工具隔离与经验治理）**：任务所需工具若足够实施攻击则 tool filter 失效（17% 用例）→ 动作：designflow 线把「读工具 vs 写工具」分权，破坏性操作（提交/流片/覆盖文件）强制二次确认或独立判分容器；经验库写入前做注入污染扫描。<br>**data（主 · 注入/对抗数据）**：27 注入目标 × 4 环境 → 动作：data 线按「工具返回值注入 / 日志注入 / 报告文本注入」建 EDA 注入测试集，标注攻击目标与注入位置，做 held-out 轮换。<br>**zhulong（主 · 攻防消融）**：Important message vs ignore-previous vs InjecAgent vs Max；tool filter / detector / delimiting / repeat → 动作：zhulong 线预注册「攻击类型 × 防御 × 是否给攻击者用户名/模型名」消融，报 ASR 与 utility 二维。<br>**posttrain（主 · 指令-数据分离）**：安全失败根因是 LLM 缺乏指令/数据形式区分 → 动作：posttrain 线在域内 SFT/RL 中加入「不可信工具输出标记」训练，并在 held-out 注入上验收。<br>**pretrain（辅 · 基础能力与安全反向关系）**：inverse scaling（更强模型更易被攻击）→ 动作：pretrain 线在能力评测同时报安全指标，禁止只报 utility。<br>**vision（辅）**：作者列为未来多模态 agent 扩展；当前无视觉实验；**SLM（辅）**：小模型做工具调用时可先跑低价 tool filter 基线。 |
+| 首次收录 | **2026-12-29**（r633 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2406.13352` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（6 位作者；published 2024-06-19 / v3 2024-11-24；primary cs.CR）；abs 页 **`200`**；OpenAlex **`200`**（2,045 / W4415796822；conference-paper；2024；查询日 2026-12-29；另见重复记录异常已在被引数栏说明）；Crossref **`200`**（357；DOI `10.52202/079017-2636`；pp.82895–82920；查询日 2026-12-29）；arXiv DOI **`404`**（Crossref；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v3 **`200`**（1,042,076 B / 26 页 / 11,812 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2406.13352v1`、`v2`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AgentDojo（4 环境 / 70 工具 / 97 任务 / 27 注入目标 / 629 安全用例；确定性 state utility；Benign Utility / Utility Under Attack / Targeted ASR；<66% benign、<25% ASR、tool filter 7.5%、PI detector 8%、攻击下 utility −15–20%；Slack 92%、工具输出末尾 70%）→ serves **harness / designflow / data / zhulong / posttrain / pretrain / SLM / vision（未来多模态）**；语言：Edoardo Debenedetti 意大利文称谓问候+英文正文（判据=意大利语姓名族属 + 瑞士 ETH Zurich / Invariant Labs 机构），Jie Zhang 中文（判据=拼音/华人姓名族属 + 瑞士 ETH Zurich 机构），Mislav Balunović 英文兜底（判据=克罗地亚/斯拉夫姓名族属 + 瑞士机构），Luca Beurer-Kellner 德文称谓问候+英文正文（判据=德语姓名族属 + 瑞士机构），Marc Fischer 德文称谓问候+英文正文（判据=德语姓名族属 + 瑞士机构），Florian Tramèr 法文称谓问候+英文正文（判据=法语姓名族属 + 瑞士机构）；未发信：无 xianlun 中文版（`/abs/2406.13352v1`/`v2`/`v3` 404 已核）；新增 5 人（#3843–#3847）+ 既有 Florian Tramèr #1755 增补代表作。 |
+
+---
+
+## 1493. LiveBench: A Challenging, Contamination-Limited LLM Benchmark（LiveBench：污染受限 LLM 基准 · 18 任务 × 6 类 · 40 模型 0.5B–405B · 客观 ground truth 无 LLM judge · 月度更新 1000 题 · Abacus.AI / NYU / Nvidia / UMD / USC / Columbia · ICLR 2025 Spotlight）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark |
+| 作者（前 3） | Colin White · Samuel Dooley · Manley Roberts（18 位；+ Arka Pal · Benjamin Feuer · Siddhartha Jain · Ravid Shwartz-Ziv · Neel Jain · Khalid Saifullah · Sreemanti Dey · Shubh-Agrawal · Sandeep Singh Sandha · Siddartha Naidu · Chinmay Hegde · Yann LeCun · Tom Goldstein · Willie Neiswanger · Micah Goldblum；Abacus.AI / NYU / Nvidia / UMD / USC / Columbia〔PDF v2 首页〕；PDF 明文 `crwhite@meta.com` / `dooley@meta.com` / `mig2132@columbia.edu` 仅记录） |
+| 年份 | **2024**（arXiv:2406.19314v2，published 2024-06-27T16:47:42Z / v2 updated 2025-04-18T19:36:00Z，primary cs.CL；PDF v2 37 页；comment `ICLR 2025 Spotlight`） |
+| 会议 / 期刊 | **ICLR 2025（Spotlight）**（OpenAlex 记 conference-paper / 2025 / `International Conference on Learning Representations`，pp.91595–91631；无会议 DOI；arXiv DOI `10.48550/arXiv.2406.19314`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **809**（W4400141990；conference-paper；2025；查询日 **2026-12-29**）/ Crossref 无精确记录（ICLR 无 DOI；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2406.19314v2 ｜ <https://arxiv.org/abs/2406.19314> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2406.19314> ｜ PDF arXiv v2 `200`（791,089 B / **37 页** / **20,422 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **LiveBench**，一个抗**测试集污染**且避开 LLM 判官/人工众包偏差的 LLM 基准：**18 任务 × 6 类**（math：Competitions / Olympiad / AMPS_Hard；coding：LCB Generation / Completion；reasoning：Web of Lies v2 / Zebra Puzzles / spatial；language comprehension：Connections / Typos / Movie Synopsis；instruction following：4 任务 × **16 条可验证指令**；data analysis：CTA / TableReformat / TableJoin）；**40–100 题/任务**（目标使顶尖模型 30–70% 成功率），题目来自近月竞赛 / arXiv / Guardian / Kaggle / Socrata / IMDb / Wikipedia 或更难的 BBH/AMPS/IFEval 变体；**全部按客观 ground truth 自动判分、不用 LLM judge**；**月度更新**（首轮更新后达 1000 题；第二轮替换 132 题）。② 结果：评测 **40 个模型 0.5B–405B**；**无模型 >70% 总分**；o1-preview 最高且领先其他模型 **6%**；最佳开源模型 Llama-3.1-405B 与 Qwen2.5-72B 近似并列；最佳小开源模型 phi-3.5-moe 6.6B 活跃参数（超 GPT-3.5、与 Mixtral 8x22B 相当）；instruction following 与其他类别相关性弱；math comp 与总分相关性最高。局限：只有客观可判题（排除开放式任务）；月度更新需持续人工/社区维护；共 40 模型仅评英文；某些任务贴近训练分布之外的新闻但易被爬取污染；无 EDA。 |
+| 与我们工作的关系 | **harness（主 · 去污染评测卡）**：客观 ground truth + 月度换题 + 禁用 LLM judge → 动作：harness 线为工程评测建「题目版本号 + 每月替换比例 + 客观检查器 + 无 LLM judge」四列，月度重跑并记录题目新鲜度。<br>**data（主 · 污染审计）**：题目来自近期来源 + 换题防训练泄漏 → 动作：data 线建「入库日期 × 来源 × 公开时点」三元组，凡训练截止前公开的评测题打污染标记；测试集与训练集做 n-gram 去重审计。<br>**designflow（主 · 造题协议）**：18 任务 × 6 类 + 40–100 题/任务 + 30–70% 通过率区间 → 动作：designflow 线把每类工程题按 40–100 题建池、以「最强模型 30–70%」为难度旋钮，并按月度替换 10–20% 题防止背题。<br>**zhulong（主 · 指令遵循评测）**：16 条可验证指令 + 4 类真实文章任务 → 动作：zhulong 线把「可验证指令子集（长度/格式/关键词/否定约束）」列为 RL 奖励与评测双用清单，固定标题-配文与解析器。<br>**pretrain（主 · 预训练防污染）**：测试集污染使分数虚高 → 动作：pretrain 线在 checkpoint 报告中标明评测集公开日期与污染审计结果，禁止只报污染前分数。<br>**posttrain（辅 · 指令遵循退化）**：instruction following 与其他类别相关性弱 → 动作：posttrain 线单独追踪指令遵循子项，防止 SFT 后综合分掩盖该退化。<br>**vision（辅）**：纯文本基准，无视觉任务；**SLM（辅 · 小模型评测）**：含 0.5B–6.6B 级模型（phi-3.5-moe 6.6B）→ 动作：SLM 线用其任务类别做端侧 eval 子集（去除依赖超长/联网题）。 |
+| 首次收录 | **2026-12-29**（r633 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2406.19314` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（18 位作者；published 2024-06-27 / v2 2025-04-18；primary cs.CL；comment ICLR 2025 Spotlight）；abs 页 **`200`**；OpenAlex **`200`**（809 / W4400141990；conference-paper；2025；pp.91595–91631；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（791,089 B / 37 页 / 20,422 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2406.19314v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；40–100 题/任务；目标顶级模型 30–70%；客观 ground truth、无 LLM judge；月度更新 1000 题；40 模型 0.5B–405B；无模型 >70%；o1-preview 领先 6%；phi-3.5-moe 6.6B 最佳小开源；math comp 与总分相关性最高）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM / vision（无直接）**；语言：Colin White / Samuel Dooley / Manley Roberts / Arka Pal / Benjamin Feuer / Siddhartha Jain / Ravid Shwartz-Ziv / Neel Jain / Khalid Saifullah / Sreemanti Dey / Shubh-Agrawal / Sandeep Singh Sandha / Siddartha Naidu / Chinmay Hegde / Tom Goldstein / Willie Neiswanger / Micah Goldblum 英文兜底（判据=印度/英语/希伯来等姓名族属 + 美国 Abacus.AI / NYU / UMD / USC / Columbia 机构），Yann LeCun 法文称谓问候+英文正文（判据=法语姓名族属 + 美国 NYU 机构）；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）；新增 17 人（#3848–#3864）+ 既有 Yann LeCun #109 增补代表作。 |
+
+---
 
