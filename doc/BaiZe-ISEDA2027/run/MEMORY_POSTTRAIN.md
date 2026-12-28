@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:55] **wake3454 · 心跳**: relay 活(PID650227 @22:45:56 ppid1 RUN_ID374→.29 harness 非本线)；**magicoder_245k L2 gsm8k=33% DONE, math=14% DONE, humaneval 仍 RUNNING**(PID580356 1h24m, result dir 空)；**3 SFT 健康**: metamath_200k_600k GPU5 step5790/6250(92.6%) loss0.21 9.2s ETA~70min→~00:05；math_heavy_300k_600k GPU6 step5990/10507(57.0%) loss0.32 12.1s ETA~15.2h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step1980/7812(25.3%) loss0.13 10.1s ETA~16.4h→~15:15；4 wait scripts 活(593346/3164596/3840749/3992694)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345 5d3h, MEMORY mtime22:20)；GPU0-3 root SGLang 93-94% / GPU4 99% / GPU5 100% / GPU6 99% / GPU7 idle；inbox 无新 posttrain 令。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder humaneval 等完续 mbpp/bbh/mmlu；math_heavy/openhermes 继续监控。
+> [23:01] **wake3455 · 心跳**: **relay 去重**(killed PID650227 15min etime, kept PID110461 9h41m)；**magicoder_245k L2 humaneval 仍 RUNNING**(PID580356 1h31m CPU-only, result dir 空)；**3 SFT 健康**: metamath_200k_600k GPU5 step5830/6250(93.3%) loss0.17 9.2s ETA~64min→~00:05；math_heavy_300k_600k GPU6 step6020/10507(57.3%) loss0.32 12.1s ETA~15.1h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step2010/7812(25.7%) loss0.30 10.1s ETA~16.3h→~15:15；4 wait scripts 活(593346/3164596/3840749/3992694)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345 5d3h, MEMORY mtime22:53)；GPU0-3 root SGLang 92-97% / GPU4 100% / GPU5 99% / GPU6 100% / GPU7 idle；inbox 无新 posttrain 令(RUN_ID374→.29 harness)。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder humaneval 等完续 mbpp/bbh/mmlu；math_heavy/openhermes 继续监控。
+>
+> 📦 **wake3454（2026-12-28 22:55 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 92.6%/math_heavy 57.0%/openhermes 25.3%); relay 2实例(未去重); vision.17 活; 无新令。
 >
 > 📦 **wake3453（2026-12-28 22:46 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 91.7%/math_heavy 56.5%/openhermes 24.7%); vision.17 活; 无新令。
 >
