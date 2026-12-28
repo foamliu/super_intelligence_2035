@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 17:0x · r622 · 17:00 时窗）**：作者 **3658** 人（编号最大 **3658**，本轮 **+8**）：`#1458 FrugalGPT` → 新 **Lingjiao Chen #3651**（1；论文时 Stanford University〔PDF v1 首页〕；只建档；既有 **Matei Zaharia #346 / James Zou #450** 增补 #1458 代表作）；`#1459 LLMLingua` → 新 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Yuqing Yang #3654 / Lili Qiu #3655**（4；论文时 Microsoft Corporation〔PDF v2 首页〕；只建档；既有 **Chin-Yew Lin #1645** 增补 #1459 代表作）；`#1460 Titans` → 新 **Ali Behrouz #3656 / Peilin Zhong #3657 / Vahab Mirrokni #3658**（3；论文时 Google Research〔PDF v1 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 16:0x · r621 · 16:00 时窗）**：作者 **3650** 人（编号最大 **3650**，本轮 **+43**）：`#1455 Super-NaturalInstructions` → 新 **Pegah Alipoormolabashi #3608 / Yeganeh Kordi #3609 / … / Daniel Khashabi #3642**（35；论文时 Sharif Univ. of Tech. / Tehran Polytechnic / Arizona State Univ. / … / Johns Hopkins Univ.〔PDF v3 首页〕；只建档）；`#1456 Efficient Streaming Language Models with Attention Sinks` → 新 **Yuandong Tian #3643**（1；论文时 Meta AI〔PDF v4 首页〕；只建档）；`#1457 Language Models (Mostly) Know What They Know` → 新 **Saurav Kadavath #3644 / Eli Tran-Johnson #3645 / Sheer El-Showk #3646 / Tristan Hume #3647 / Stanislav Fort #3648 / Josh Jacobson #3649 / Sam Ringer #3650**（7；论文时 Anthropic〔PDF v4 首页〕；只建档）；既有 Yizhong Wang #66 / Swaroop Mishra #2038 / Yejin Choi #2939 / Noah A. Smith #202・#3228 / Hannaneh Hajishirzi #206・#3229 / Guangxuan Xiao #258・#165 / Beidi Chen #68 / Song Han #134・#441 / Mike Lewis #231 / Tom Conerly #2243 / … / Jared Kaplan #34 增补 #1455–#1457 代表作；均只建档，X 未找到（不猜，X 252 不变）。
 > **当前计数（2026-12-28 15:0x · r620 · 15:00 时窗）**：作者 **3607** 人（编号最大 **3607**，本轮 **+12**）：`#1452 Locating and Editing Factual Associations in GPT（ROME）` → 新 **Kevin Meng #3596 / David Bau #3597 / Alex Andonian #3598 / Yonatan Belinkov #3599**（4；论文时 MIT CSAIL / Northeastern University / Technion – IIT〔PDF v5 首页〕；只建档）；`#1453 LLM+P` → 新 **Bo Liu #3600 / Yuqian Jiang #3601 / Xiaohan Zhang #3602 / Shiqi Zhang #3603 / Joydeep Biswas #3604 / Peter Stone #3605**（6；论文时 UT Austin CS / SUNY Binghamton CS / Sony AI〔PDF v3 首页〕；只建档；⚠️ Bo Liu #3600 与既有 #2831〔DeepSeek LLM 共作〕同名不同人，未合并；既有 **Qiang Liu #399** 增补 #1453 代表作）；`#1454 Language Models Don't Always Say What They Think` → 新 **Miles Turpin #3606 / Julian Michael #3607**（2；论文时 NYU Alignment Research Group / Cohere / Anthropic〔PDF v2 首页〕；只建档；既有 **Ethan Perez #2184 / Samuel R. Bowman #2178** 增补 #1454 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 14:0x · r619 · 14:00 时窗）**：作者 **3595** 人（编号最大 **3595**，本轮 **+9**）：`#1449 Cognitive Architectures for Language Agents` → 新 **Theodore R. Sumers #3587 / Thomas L. Griffiths #3588**（2；论文时 Princeton University〔PDF v3 首页〕；只建档；既有 **Shunyu Yao #9 / Karthik Narasimhan #29** 增补 #1449 代表作）；`#1450 AutoCodeRover` → 新 **Yuntong Zhang #3589 / Haifeng Ruan #3590 / Zhiyu Fan #3591 / Abhik Roychoudhury #3592**（4；论文时 National University of Singapore〔PDF v3 首页〕；只建档）；`#1451 Mixture-of-Agents` → 新 **Junlin Wang #3593 / Jue Wang #3594 / Ben Athiwaratkun #3595**（3；论文时 Duke University / Together AI / University of Chicago / Stanford University〔PDF v1 首页〕；只建档；既有 **Ce Zhang #3553** 增补 #1451 代表作〔同名同一人疑似：ETH Zurich → University of Chicago / Together AI，未核〕、**James Zou #450** 增补 #1451 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -5314,7 +5315,7 @@
 |:--|:--|
 | 姓名 | Matei Zaharia（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意葡荷北欧俄；机构美国 ⇒ 英文兜底)`） |
 | 机构 | **UC Berkeley**（Professor of EECS；Databricks co-founder & CTO；主页 `people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内自述） |
-| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· 另 MLflow 等项目作者 |
+| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· **FrugalGPT**（**#1458**，arXiv:2305.05176，二作）· 另 MLflow 等项目作者 |
 | 邮箱 | **matei@berkeley.edu**（本人主页 `https://people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内明文，**当前地址，2026-11-24 06:0x 复核**；未用论文页 2020 旧地址 `matei@cs.stanford.edu`） |
 | 主页 | <https://people.eecs.berkeley.edu/~matei/>（`HTTP 200` / 57,922 B） |
 | X 账号 | **`@matei_zaharia`**（本人主页外链 `https://twitter.com/matei_zaharia`；`https://x.com/matei_zaharia` `200` / 192,728 B，title=`Matei Zaharia (@matei_zaharia) / X`，双源核验，2026-12-15） |
@@ -6671,7 +6672,7 @@
 |:--|:--|
 | 姓名 | James Zou（中文姓氏「Zou / 邹」；机构美国 Stanford ⇒ **姓名族属优先 ⇒ 中文通信**） |
 | 机构 | **Stanford University**（Biomedical Data Science / Computer Science；Zou Group 负责人） |
-| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`）· Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 末作；ICLR 2025，arXiv:2406.04692v1） |
+| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`）· Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 末作；ICLR 2025，arXiv:2406.04692v1）· **FrugalGPT**（**#1458**，arXiv:2305.05176，末作） |
 | 邮箱 | **A 级** `jamesyzou@gmail.com`（Zou Group 官方联系页 <https://zou-group.github.io/contact/> `HTTP 200` / 7,083 B，页内明文 `Email: jamesyzou at gmail dot com`，2026-11-29 09:0x 当场复核） |
 | 主页 | <https://zou-group.github.io/>（`200` / 8,460 B）· 个人档案 <https://profiles.stanford.edu/james-zou>（`200` / 153,025 B） |
 | X 账号 | **`@james_y_zou`**（个人档案页外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X` ⇒ **双源已核验**） |
@@ -22255,7 +22256,7 @@
 |:--|:--|
 | 姓名 | Chin-Yew Lin（`语言=中文(判据=华人姓名族属 Chin-Yew Lin + 论文时 USC/ISI；未发信)`） |
 | 机构 | University of Southern California, Information Sciences Institute（论文时；PDF 首页）；现况未核 |
-| 代表论文 | ROUGE: A Package for Automatic Evaluation of Summaries（**#1057** 独著，ACL-04 Workshop pp.74–81） |
+| 代表论文 | ROUGE: A Package for Automatic Evaluation of Summaries（**#1057** 独著，ACL-04 Workshop pp.74–81）· **LLMLingua**（**#1459** 三作；EMNLP 2023，arXiv:2310.05736v2） |
 | 邮箱 | PDF 首页明文 `cyl@isi.edu`（2004 旧邮箱，不用于联系）；MSR profile 本轮 `200` 无明文个人邮箱 ⇒ 只建档 |
 | 主页 | Microsoft Research profile <https://www.microsoft.com/en-us/research/people/cyl/>（`200`，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -48528,3 +48529,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：校准 / P(True) / P(IK) 自评 → serves harness / posttrain / zhulong / data / pretrain / SLM / vision / designflow；未发信：无 xianlun 中文版（`/abs/2207.05221v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3651. Lingjiao Chen（待跟踪（只建档）· FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance #1458 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lingjiao Chen（`语言=中文(判据=拼音/华人姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance（**#1458** 第 1 作者；TMLR 2024，arXiv:2305.05176v1） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM API 成本优化（三类策略 + LLM cascade · 98.3% 降本）→ serves harness / zhulong / SLM / posttrain / data / designflow；未发信：无 xianlun 中文版（`/abs/2305.05176v1` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3652. Huiqiang Jiang（待跟踪（只建档）· LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models #1459 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huiqiang Jiang（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 1 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 邮箱 | PDF v2 首页明文 `hjiang@microsoft.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：prompt 压缩（budget controller + 迭代 token 压缩 + 指令微调分布对齐 · 最高 20×）→ serves harness / zhulong / SLM / pretrain / posttrain / data / designflow；未发信：无 xianlun 中文版（`/abs/2310.05736v1`–`v2` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3653. Qianhui Wu（待跟踪（只建档）· LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models #1459 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qianhui Wu（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 2 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 邮箱 | PDF v2 首页明文 `qianhuiwu@microsoft.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：prompt 压缩（budget controller + 迭代 token 压缩 + 指令微调分布对齐 · 最高 20×）→ serves harness / zhulong / SLM / pretrain / posttrain / data / designflow；未发信：无 xianlun 中文版（`/abs/2310.05736v1`–`v2` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3654. Yuqing Yang（待跟踪（只建档）· LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models #1459 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuqing Yang（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 4 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 邮箱 | PDF v2 首页明文 `yuqing.yang@microsoft.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：prompt 压缩（budget controller + 迭代 token 压缩 + 指令微调分布对齐 · 最高 20×）→ serves harness / zhulong / SLM / pretrain / posttrain / data / designflow；未发信：无 xianlun 中文版（`/abs/2310.05736v1`–`v2` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3655. Lili Qiu（待跟踪（只建档）· LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models #1459 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lili Qiu（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 5 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 邮箱 | PDF v2 首页明文 `liliqiu@microsoft.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：prompt 压缩（budget controller + 迭代 token 压缩 + 指令微调分布对齐 · 最高 20×）→ serves harness / zhulong / SLM / pretrain / posttrain / data / designflow；未发信：无 xianlun 中文版（`/abs/2310.05736v1`–`v2` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3656. Ali Behrouz（待跟踪（只建档）· Titans: Learning to Memorize at Test Time #1460 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali Behrouz（`语言=英文(判据=姓名族属非中/日/韩 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Titans: Learning to Memorize at Test Time（**#1460** 第 1 作者；NeurIPS 2025，arXiv:2501.00663v1） |
+| 邮箱 | PDF v1 首页明文 `alibehrouz@google.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：测试时学习的长时神经记忆（surprise 梯度 + 动量 + 遗忘 · MAC/MAG/MAL · >2M 上下文）→ serves pretrain / zhulong / harness / data / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2501.00663v1` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3657. Peilin Zhong（待跟踪（只建档）· Titans: Learning to Memorize at Test Time #1460 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peilin Zhong（`语言=中文(判据=拼音/华人姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Titans: Learning to Memorize at Test Time（**#1460** 第 2 作者；NeurIPS 2025，arXiv:2501.00663v1） |
+| 邮箱 | PDF v1 首页明文 `peilinz@google.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：测试时学习的长时神经记忆（surprise 梯度 + 动量 + 遗忘 · MAC/MAG/MAL · >2M 上下文）→ serves pretrain / zhulong / harness / data / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2501.00663v1` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3658. Vahab Mirrokni（待跟踪（只建档）· Titans: Learning to Memorize at Test Time #1460 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vahab Mirrokni（`语言=英文(判据=姓名族属非中/日/韩 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Titans: Learning to Memorize at Test Time（**#1460** 第 3 作者；NeurIPS 2025，arXiv:2501.00663v1） |
+| 邮箱 | PDF v1 首页明文 `mirrokni@google.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：测试时学习的长时神经记忆（surprise 梯度 + 动量 + 遗忘 · MAC/MAG/MAL · >2M 上下文）→ serves pretrain / zhulong / harness / data / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2501.00663v1` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
