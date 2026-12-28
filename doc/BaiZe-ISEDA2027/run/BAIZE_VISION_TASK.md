@@ -4,7 +4,33 @@
 
 ---
 
-### 🔴 用户令 · 2026-12-26（已交付 ✅）· **换评测集（ChartQA/DocVQA/MMMU/MME/OCRBench）+ RiCEViT 视觉编码器 + 600k 主干重训对比**
+### 🔴 用户令 · 2026-12-28 · **换评测集为 13 benchmark（12 通用 + WaveView）**
+
+> **用户原话**：「vision这边用这12个benchmark+WaveView吧：AI2D, BLINK, ChartQA, CountBench, DocVQA (val), InfoVQA (val), MMMU (val), MMMU-Pro (standard), MMStar, OCRBench, RealWorldQA, MME」
+
+> **任务**：
+>
+> #### 1. 评测集更换为 13 个 benchmark
+> - **12 个通用 VLM benchmark**：AI2D、BLINK、ChartQA、CountBench、DocVQA (val)、InfoVQA (val)、MMMU (val)、MMMU-Pro (standard)、MMStar、OCRBench、RealWorldQA、MME
+> - **+ WaveView**（领域波形 VQA，保留）
+> - 替代上一轮的 6 benchmark 集（ChartQA/DocVQA/MMMU/MME/OCRBench/WaveView）
+> - 口径沿用：每 benchmark 同采样/同 prompt/同判分，报告写明 model / stage / benchmark / n / 评测脚本路径
+>
+> #### 2. 适用范围
+> - 当前 630k+RiCEViT pipeline（watcher 存活，等 hf_iter_630000 落盘 NFS）已更新为 13 benchmark
+> - `eval_rice.py` 已新增 7 个 loader（ai2d/blink/countbench/infovqa/mmmu_pro/mmstar/realworldqa）
+> - 后续所有新 ckpt 的 pipeline 均使用这 13 benchmark
+>
+> #### 3. 交付
+> - [ ] 630k+RiCEViT 三阶段训练完成后，13 benchmark 评测出分
+> - [ ] 与 600k+RiCEViT（6 benchmark）对比时，至少 6 个重叠 benchmark 可比；新增 7 个 benchmark 作为扩展基线
+> - [ ] 中文 HTML 报告 + 原始 JSON 落盘
+> - [ ] 负结果照写
+> - [ ] `MEMORY_VISION.md` 顶部更新 + daily 记录
+>
+> **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 存活轮询中）
+
+---
 
 > **用户原话**：「把评测集从 TextVQA、MMBench、VQAv2 换成 ChartQA、DocVQA、MMMU、MME、OCRBench。用 600k 做主干，RiCEViT 做视觉编码器重新训练，再次对比。」
 
