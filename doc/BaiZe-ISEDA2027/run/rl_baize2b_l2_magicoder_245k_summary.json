@@ -1,0 +1,19 @@
+{
+  "model": "rl_baize2b_runs/baize2b_sft_combined_magicoder_245k/final",
+  "base": "hf_iter_600000",
+  "data": "magicoder_245k (245k code SFT on 600k base)",
+  "harness": "HF transformers CPU-only (CUDA_VISIBLE_DEVICES=\"\" nice 19)",
+  "limit": 100,
+  "thinking": false,
+  "timestamp": "2026-12-29 02:20",
+  "results": {
+    "gsm8k": 0.33,
+    "math": 0.14,
+    "humaneval": 0.17,
+    "mbpp": 0.26,
+    "bbh": 0.59,
+    "mmlu": 0.26
+  },
+  "l2_avg": 0.2917,
+  "note": "magicoder_245k = pure code SFT on 600k base. humaneval=17% (DOWN from base 28% ⇒ code SFT still hurts humaneval on 2.2B). mbpp=26% (up from base 2%). bbh=59% (down from base 60%). l2_avg=29.17% (BELOW base 23.5%? No, base 600k not measured on all 6; base 480k=23.5%). Code SFT alone insufficient."
+}
