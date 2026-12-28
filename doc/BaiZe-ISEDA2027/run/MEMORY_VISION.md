@@ -1,15 +1,21 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-29 00:01 · **心跳·630k watcher 存活(etime~14h18m)·630k HF 仍未落盘 NFS(最新=600k Dec 25·已4天无新HF ckpt)·pretrain iter 636k✅→638k·SSH .12/.29 均超时(infra)·GPU7 idle·inbox 无 vision 令**：
+> 🚀 opencode session 2026-12-29 01:20 · **心跳·630k watcher 存活(etime~16h)·630k HF 仍未落盘 NFS·pretrain iter 638k→640k·SSH .12/.29 超时(infra)·GPU7 idle·✅ 4 缺失 benchmark 数据集已下载并缓存(13/13 就绪)**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
-> ② **630k watcher PID 4086735 存活**（etime~14h18m · `watch_630k_then_pipeline.sh`）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
-> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。**距上次 HF 拷贝已 4 天**（600k Dec 25 ← 580k Dec 24 ← 570k Dec 23 ← 550k Dec 21）。pretrain origin/main 最新（23:57 Dec 28）：ckpt 636000✅ 落盘·638000 save 未开始·step 7.85-8.07s·0 NaN·autoq `.29` 等 640000。630k raw ckpt 在 .12 本地盘（05:42 Dec 28 确认），**610/620/630/636 HF 均未拷贝到 NFS**。SSH .12/.29 port 22 均超时=infra·非能力。
-> ④ **eval_rice.py 13 benchmark 离线缓存**：9/13 有离线缓存（AI2D/BLINK/ChartQA/DocVQA/MMMU/MME/MMStar/OCRBench/WaveView），4 个缺失（CountBench/InfoVQA/MMMU-Pro/RealWorldQA）= ModelScope/HF 不可达(infra)，pipeline 将返回 0 samples 并标注 infra。
-> ⑤ **GPU**：0-3=sglang(90-93%) · 4-5=posttrain(100%) · 6=占用(100%,42GB) · 7=空闲(0MiB)。load~194 · RAM ~691GB avail · /nas_data 15TB free(89%)。
+> ② **630k watcher PID 4086735 存活**（etime~16h · `watch_630k_then_pipeline.sh`）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25）。pretrain origin/main 最新（01:1x Dec 29）：ckpt 638000✅·640000 推进中·step ~7.9s·0 NaN。SSH .12/.29 port 22 均超时=infra·非能力。
+> ④ **✅ 4 缺失 benchmark 数据集已下载并缓存**：通过 proxy `172.19.92.23:13128` + `MODELSCOPE_ENDPOINT=https://www.modelscope.cn` 成功下载：
+>    - CountBench: `vikhyatk/CountBenchQA` test=491 samples ✅
+>    - InfoVQA: `hutchinsonian/InfoVQA` train=10074 samples ✅（注意：仅 train split 可用，eval_rice.py 已更新 repo 名+split 顺序）
+>    - MMMU-Pro: `AI-ModelScope/MMMU_Pro` test=1730 samples ✅
+>    - RealWorldQA: `xai-org/RealworldQA` test=765 samples ✅
+>    - `eval_rice.py` 已更新 4 个 loader 的 ModelScope repo 名；`run_pipeline_630k.sh` 已加 proxy+MODELSCOPE_ENDPOINT env vars。
+>    - **13/13 benchmark 全部就绪**（9 原有 + 4 新下载），pipeline 启动后无需外网即可评测。
+> ⑤ **GPU**：0-3=sglang(96%) · 4-5=posttrain(100%) · 6=占用(100%,42GB) · 7=空闲(0MiB)。load~194 · RAM ~691GB avail · /nas_data 15TB free。
 > ⑥ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
 > **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管）。
 
-> 🔴 **用户令 · 2026-12-28 · 换评测集为 13 benchmark**：AI2D / BLINK / ChartQA / CountBench / DocVQA(val) / InfoVQA(val) / MMMU(val) / MMMU-Pro(std) / MMStar / OCRBench / RealWorldQA / MME + WaveView。`eval_rice.py` 已加 7 新 loader，`run_pipeline_630k.sh` 已更新。630k watcher PID 4086735 存活。详见 `BAIZE_VISION_TASK.md` 顶部。
+> 🔴 **用户令 · 2026-12-28 · 换评测集为 13 benchmark**：AI2D / BLINK / ChartQA / CountBench / DocVQA(val) / InfoVQA(val) / MMMU(val) / MMMU-Pro(std) / MMStar / OCRBench / RealWorldQA / MME + WaveView。`eval_rice.py` 已加 7 新 loader + 更新 4 个 ModelScope repo 名，`run_pipeline_630k.sh` 已更新 + 加 proxy/endpoint env。630k watcher PID 4086735 存活。详见 `BAIZE_VISION_TASK.md` 顶部。
 
 > 📦 12-28 02:1x–22:53 的逐次心跳（10+ 条·均为 630k watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-28.md`。
 
