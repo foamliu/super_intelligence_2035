@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 11:0x · r616 · 11:00 时窗）**：作者 **3568** 人（编号最大 **3568**，本轮 **+11**）：`#1440 Auto-CoT` → 新 **Zhuosheng Zhang #3558 / Aston Zhang #3559**（2；论文时 Shanghai Jiao Tong University / Amazon Web Services〔PDF 首页〕；只建档；既有 **Mu Li #599 / Alexander Smola #598** 增补 #1440 代表作）；`#1441 Plan-and-Solve` → 新 **Lei Wang #3560 / Wanyu Xu #3561 / Yihuai Lan #3562 / Zhiqiang Hu #3563 / Yunshi Lan #3564 / Roy Ka-Wei Lee #3565 / Ee-Peng Lim #3566**（7；论文时 Singapore Management University / Southwest Jiaotong University / Singapore University of Technology and Design / East China Normal University〔PDF 首页 / OpenAlex〕；只建档）；`#1442 COCO Captions` → 新 **Hao Fang #3567 / Saurabh Gupta #3568**（2；论文时 University of Washington / University of California, Berkeley〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Tsung-Yi Lin #407 / Ramakrishna Vedantam #2560 / Piotr Dollár #2231 / C. Lawrence Zitnick #1649** 增补 #1442 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 10:0x · r615 · 10:00 时窗）**：作者 **3557** 人（编号最大 **3557**，本轮 **+15**）：`#1437 DINO` → 新 **Hao Zhang #3543 / Lei Zhang #3544 / Hang Su #3545 / Lionel M. Ni #3546 / Heung-Yeung Shum #3547**（5；论文时 HKUST / Tsinghua University / IDEA / HKUST (Guangzhou)〔PDF 首页〕；只建档；⚠️ Hao Zhang #3543 与既有 #2287〔Alpa / UC Berkeley〕同名不同机构未合并；⚠️ Lei Zhang #3544 与既有 #3539〔Oscar / Microsoft〕同名不同机构未合并；既有 **Feng Li #287 / Shilong Liu #293 / Jun Zhu #3118** 增补 #1437 代表作）；`#1438 FlexGen` → 新 **Ying Sheng #3548 / Binhang Yuan #3549 / Max Ryabinin #3550 / Zhiqiang Xie #3551 / Clark Barrett #3552 / Ce Zhang #3553**（6；论文时 Stanford University / ETH Zurich / Yandex / HSE University / Stanford / CMU 等〔PDF 首页〕；只建档；既有 **Lianmin Zheng #136 / Zhuohan Li #2286 / Daniel Y. Fu #3137 / Beidi Chen #68 / Joseph E. Gonzalez #1408 / Percy Liang #62・#524 / Christopher Ré #1424 / Ion Stoica #1003** 增补 #1438 代表作）；`#1439 Graphormer` → 新 **Chengxuan Ying #3554 / Shengjie Luo #3555 / Shuxin Zheng #3556 / Yanming Shen #3557**（4；论文时 Dalian University of Technology / Peking University / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Tianle Cai #246 / Guolin Ke #1303 / Di He #330 / Tie-Yan Liu #1310** 增补 #1439 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 09:0x · r614 · 09:00 时窗）**：作者 **3542** 人（编号最大 **3542**，本轮 **+7**）：`#1434 LXMERT` → 新 **Hao Tan #3536**（1；论文时 University of North Carolina at Chapel Hill〔PDF 首页〕；只建档；既有 **Mohit Bansal #2624** 增补 #1434 代表作）；`#1435 Oscar` → 新 **Xiujun Li #3537 / Pengchuan Zhang #3538 / Lei Zhang #3539 / Houdong Hu #3540**（4；论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；只建档；⚠️ Lei Zhang #3539 与其它机构同名者未合并；既有 **Xi Yin #2594 / Chunyuan Li #28 / Xiaowei Hu #3533 / Lijuan Wang #3269 / Li Dong #485 / Furu Wei #139 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1435 代表作）；`#1436 SimVLM` → 新 **Yulia Tsvetkov #3541 / Yuan Cao #3542**（2；论文时 Carnegie Mellon University / Google Research, Brain Team / University of Washington〔PDF 首页〕；只建档；既有 **Zirui Wang #324 / Jiahui Yu #305 / Adams Wei Yu #2040 / Zihang Dai #2899** 增补 #1436 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 08:0x · r613 · 08:00 时窗）**：作者 **3535** 人（编号最大 **3535**，本轮 **+78**）：`#1431 Ego4D` → 新 **Kristen Grauman #3458 / Andrew Westbury #3459 / … / Mingfei Yan #3532**（75；论文时 Facebook AI Research (FAIR) / UT Austin / University of Minnesota 等 20 机构〔PDF 首页〕；只建档；既有 **Rohit Girdhar #1674 / Dhruv Batra #621 / Christoph Feichtenhofer #2457 / Bernard Ghanem #314 / Aude Oliva #2073 / Jianbo Shi #1414 / Mike Zheng Shou #297 / Antonio Torralba #2074 / Lorenzo Torresani #627 / Jitendra Malik #1415** 增补 #1431 代表作）；`#1432 GIT` → 新 **Xiaowei Hu #3533**（1；论文时 Microsoft Cloud and AI〔PDF 首页〕；只建档；既有 **Jianfeng Wang #3266 / Zhengyuan Yang #3263 / Linjie Li #3264 / Kevin Lin #3265 / Zhe Gan #3456 / Zicheng Liu #3268 / Ce Liu #2454 / Lijuan Wang #3269** 增补 #1432 代表作）；`#1433 Mip-NeRF 360` → 新 **Dor Verbin #3534 / Peter Hedman #3535**（2；论文时 Google Research / Harvard University〔PDF 首页〕；只建档；既有 **Jonathan T. Barron #2298 / Ben Mildenhall #266 / Pratul P. Srinivasan #267** 增补 #1433 代表作）；X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -6104,7 +6105,7 @@
 |:--|:--|
 | 姓名 | Tsung-Yi Lin（林宗毅；华人姓名 ⇒ `语言=中文`，判据=姓名族属） |
 | 机构 | **NVIDIA Research**（Principal Research Scientist；主页自述前 Google Research / Brain Team；PhD Cornell，导师 Serge Belongie） |
-| 代表论文 | **Focal Loss for Dense Object Detection**（`1708.02002`，B 轨 #439，一作） · **DropBlock: A regularization method for convolutional networks**（#1271 二作；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） |
+| 代表论文 | **Focal Loss for Dense Object Detection**（`1708.02002`，B 轨 #439，一作） · **DropBlock: A regularization method for convolutional networks**（#1271 二作；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 三作；arXiv:1504.00325v2，2015；论文时 Cornell NYC Tech）** |
 | 邮箱 | **`tsungyil@nvidia.com`**（本人当前主页 <https://tsungyilin.info/> `HTTP 200` / **23,343 B**，页内 `mailto:tsungyil@nvidia.com`；**A 级**） |
 | 主页 | <https://tsungyilin.info/>（`200` / 23,343 B；title = `Tsung-Yi Lin`） |
 | X 账号 | **`@TsungYiLinCV`**（主页 `href="https://twitter.com/TsungYiLinCV"` 外链；代理抓 `x.com/TsungYiLinCV` `200` / 181,529 B，`og:title` = `Tsung-Yi Lin (@TsungYiLinCV) on X` ⇒ **双源**；本轮 X +1 → 160） |
@@ -8136,7 +8137,7 @@
 |:--|:--|
 | 姓名 | Xinlei Chen（拼音姓名；中文写法**未核**，登记以英文名为准） |
 | 机构 | **Meta AI / FAIR**（SimSiam PDF 作者块与 arXiv 元数据；具体现职未逐页核） |
-| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，一作；arXiv 2020，tech report） · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 共同一作；arXiv:2104.02057v4 / ICCV 2021 Oral；论文时 Facebook AI Research）** |
+| 代表论文 | Exploring Simple Siamese Representation Learning（SimSiam，arXiv `2011.10566`，B 轨 **#601**，一作，CVPR 2021）；MoCo 系列（与 Kaiming He 合作）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，一作；arXiv 2020，tech report） · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 共同一作；arXiv:2104.02057v4 / ICCV 2021 Oral；论文时 Facebook AI Research）** · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 一作；arXiv:1504.00325v2，2015；论文时 Carnegie Mellon University）** |
 | 邮箱 | **未找到明文邮箱**（该版 PDF 首页未给个人邮箱；不臆造） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（未发现可核验账号；不猜 handle） |
@@ -8592,7 +8593,7 @@
 |:--|:--|
 | 姓名 | Alexander Smola（Alex Smola；`语言=德/奥地利姓名族属 + 美国机构 ⇒ 未来发信走「德文问候 + 英文正文」`） |
 | 机构 | **Boson AI**（X bio 自述 `AI for humans`）· Deep Sets 发表时为 Carnegie Mellon University / Google Research |
-| 代表论文 | **Deep Sets**（`1703.06114`，B 轨 **#635**，**末位**，NIPS 2017）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，共同作者；论文时 CMU and Google）· **Feature Hashing for Large Scale Multitask Learning**（**#1130** 末位；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`） |
+| 代表论文 | **Deep Sets**（`1703.06114`，B 轨 **#635**，**末位**，NIPS 2017）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，共同作者；论文时 CMU and Google）· **Feature Hashing for Large Scale Multitask Learning**（**#1130** 末位；ICML 2009 pp.1113–1120，DOI `10.1145/1553374.1553516`） · **Automatic Chain of Thought Prompting in Large Language Models（#1440 四作；ICLR 2023，arXiv:2210.03493v1）** |
 | 邮箱 | 未找到（`smola.ai` `000`、`cs.cmu.edu/~smola` `404` 均实测 ⇒ 不猜） |
 | 主页 | 未核到（同上） |
 | X 账号 | **@smolix**（`x.com/smolix` 经代理 `200`；`og:title` = `Alex Smola (@smolix) on X`；bio = `AI for humans at ... AutoML at ..., learn ML with ...` ⇒ 姓名 + 领域/履历一致） |
@@ -8605,7 +8606,7 @@
 |:--|:--|
 | 姓名 | Mu Li（李沐；中文作者 ⇒ 未来发信走中文） |
 | 机构 | **BosonAI**（联合创始人 / Cofounder；论文发表时为 Amazon Web Services） |
-| 代表论文 | **Bag of Tricks for Image Classification with Convolutional Neural Networks**（`1812.01187`，B 轨 **#636**，末位作者，CVPR 2019）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，一作；论文时 Carnegie Mellon University and Baidu） |
+| 代表论文 | **Bag of Tricks for Image Classification with Convolutional Neural Networks**（`1812.01187`，B 轨 **#636**，末位作者，CVPR 2019）· **Scaling Distributed Machine Learning with the Parameter Server**（**#931**，OSDI '14 pp. 583–598，2014，一作；论文时 Carnegie Mellon University and Baidu） · **Automatic Chain of Thought Prompting in Large Language Models（#1440 三作；ICLR 2023，arXiv:2210.03493v1）** |
 | 邮箱 | 未定位 A 级公开邮箱（BosonAI 主页 `200` 未列个人邮箱；不猜旧 `mli@amazon.com`） |
 | 主页 | <https://www.boson.ai/>（`200`）；另为《Dive into Deep Learning》(d2l.ai) 作者 |
 | X 账号 | **@mli65**（`x.com/mli65` 经代理 `200`；`og:title` = `Mu Li (@mli65) on X`；`og:description` = `Cofounder of BosonAI` ⇒ 姓名 + 履历一致） |
@@ -22305,7 +22306,7 @@
 |:--|:--|
 | 姓名 | C. Lawrence Zitnick（`语言=英文(判据=英语姓名族属 + 论文时机构未列；未发信)`） |
 | 机构 | 论文时机构未在 PDF 首页列出（arXiv:1505.00468v7）；现况未核 |
-| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 五作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **CIDEr: Consensus-based Image Description Evaluation**（**#1288** 二作；CVPR 2015 pp.4566–4575，arXiv:1411.5726v2，论文时 Microsoft Research） |
+| 代表论文 | VQA: Visual Question Answering（**#1058** 六作，ICCV 2015 pp.2425–2433）· **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 五作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **CIDEr: Consensus-based Image Description Evaluation**（**#1288** 二作；CVPR 2015 pp.4566–4575，arXiv:1411.5726v2，论文时 Microsoft Research） · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 七作；arXiv:1504.00325v2，2015；论文时 Microsoft Research）** |
 | 邮箱 | 无 A 级明文现行页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30021,7 +30022,7 @@
 |:--|:--|
 | 姓名 | Piotr Dollár（`英文(判据=波兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
-| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） · **Rethinking ImageNet Pre-training（#1237，三作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
+| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） · **Rethinking ImageNet Pre-training（#1237，三作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 六作；arXiv:1504.00325v2，2015；论文时 Facebook AI Research）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34344,7 +34345,7 @@
 |:--|:--|
 | 姓名 | Ramakrishna Vedantam（`语言=英文(判据=南亚姓名族属→英文兜底 + Virginia Tech 美国机构)；未发信`） |
 | 机构 | 论文时 Virginia Tech〔PDF 首页〕；现况未核 |
-| 代表论文 | CIDEr: Consensus-based Image Description Evaluation（**#1288** 一作；CVPR 2015 pp.4566–4575，arXiv:1411.5726v2） |
+| 代表论文 | CIDEr: Consensus-based Image Description Evaluation（**#1288** 一作；CVPR 2015 pp.4566–4575，arXiv:1411.5726v2） · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 四作；arXiv:1504.00325v2，2015）** |
 | 邮箱 | 仅记录 2014 旧邮箱 `vrama91@vt.edu`〔不用于发信〕；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47313,3 +47314,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Graphormer（度中心性 + 最短路空间编码 + 边编码 · 超越 1-WL 表达力 · PCQM4M-LSC MAE 0.1234 / OGB-LSC 第一 · NeurIPS 2021）→ serves pretrain / designflow / harness / data / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2106.05234v1`–`v5` 404 已核）+ 2021 旧邮箱（仅记录）。 |
+
+### 3558. Zhuosheng Zhang（待跟踪（只建档）· Auto-CoT #1440 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhuosheng Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Shanghai Jiao Tong University 机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University（Amazon Web Services 实习期间完成）〔PDF 首页〕；现况未核 |
+| 代表论文 | Automatic Chain of Thought Prompting in Large Language Models（Auto-CoT；**#1440** 一作；ICLR 2023，arXiv:2210.03493v1） |
+| 邮箱 | PDF 首页明文 `zhangzs@sjtu.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Auto-CoT（Sentence-BERT + k-means 多样性选样 + Zero-Shot-CoT 自动造链 · 10 任务追平 Manual-CoT · ICLR 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2210.03493v1` 404 已核）+ 2022 旧邮箱（仅记录）。 |
+
+### 3559. Aston Zhang（待跟踪（只建档）· Auto-CoT #1440 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aston Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Amazon Web Services 机构；未发信)`） |
+| 机构 | 论文时 Amazon Web Services〔PDF 首页〕；现况未核 |
+| 代表论文 | Automatic Chain of Thought Prompting in Large Language Models（Auto-CoT；**#1440** 二作；ICLR 2023，arXiv:2210.03493v1） |
+| 邮箱 | PDF 首页明文 `astonz@amazon.com`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Auto-CoT（Sentence-BERT + k-means 多样性选样 + Zero-Shot-CoT 自动造链 · 10 任务追平 Manual-CoT · ICLR 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2210.03493v1` 404 已核）+ 2022 旧邮箱（仅记录）。 |
+
+### 3560. Lei Wang（待跟踪（只建档）· Plan-and-Solve #1441 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Wang（`语言=中文(判据=拼音姓名族属 + 新加坡 Singapore Management University 机构；未发信)`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 一作；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3561. Wanyu Xu（待跟踪（只建档）· Plan-and-Solve #1441 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wanyu Xu（`语言=中文(判据=拼音姓名族属 + 中国 Southwest Jiaotong University 机构；未发信)`） |
+| 机构 | 论文时 Southwest Jiaotong University〔PDF 首页〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 二作；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3562. Yihuai Lan（待跟踪（只建档）· Plan-and-Solve #1441 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yihuai Lan（`语言=中文(判据=拼音姓名族属 + 中国/新加坡机构；未发信)`） |
+| 机构 | 论文时 East China Normal University〔OpenAlex；PDF 首页上标未清晰〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 三作；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3563. Zhiqiang Hu（待跟踪（只建档）· Plan-and-Solve #1441 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiqiang Hu（`语言=中文(判据=拼音姓名族属 + 新加坡 Singapore University of Technology and Design 机构；未发信)`） |
+| 机构 | 论文时 Singapore University of Technology and Design〔PDF 首页〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 四作；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3564. Yunshi Lan（待跟踪（只建档）· Plan-and-Solve #1441 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunshi Lan（`语言=中文(判据=拼音姓名族属 + 中国 East China Normal University 机构；未发信)`） |
+| 机构 | 论文时 East China Normal University〔PDF 首页〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 五作；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3565. Roy Ka-Wei Lee（待跟踪（只建档）· Plan-and-Solve #1441 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Roy Ka-Wei Lee（`语言=中文(判据=华人姓名族属 Lee/Ka-Wei + 新加坡 Singapore University of Technology and Design 机构；英文名 Roy 不单独判英文；未发信)`） |
+| 机构 | 论文时 Singapore University of Technology and Design〔PDF 首页〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 六作；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3566. Ee-Peng Lim（待跟踪（只建档）· Plan-and-Solve #1441 七作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ee-Peng Lim（`语言=中文(判据=华人姓名族属 Lim/Ee-Peng〔闽南/新加坡华人〕 + 新加坡 Singapore Management University 机构；未发信)`） |
+| 机构 | 论文时 Singapore Management University〔PDF 首页〕；现况未核 |
+| 代表论文 | Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models（**#1441** 七作 / 通讯〔∗〕；ACL 2023 pp.2609–2634，arXiv:2305.04091v3） |
+| 邮箱 | PDF v3 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Plan-and-Solve（PS/PS+ · 先计划再执行 + 变量/中间量/计算子句 · 6 数学基准均分 76.7% · ACL 2023）→ serves posttrain / harness / zhulong / designflow / data；未发信：无 xianlun 中文版（`/abs/2305.04091v1`–`v3` 404 已核）。 |
+
+### 3567. Hao Fang（待跟踪（只建档）· Microsoft COCO Captions #1442 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Fang（`语言=中文(判据=拼音姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | Microsoft COCO Captions: Data Collection and Evaluation Server（**#1442** 二作；arXiv:1504.00325v2，2015） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Microsoft COCO Captions（330K 图 / 1.5M 字幕 · 5 独立人工字幕 · AMT 采集规则 · 统一评测服务器 BLEU/ROUGE/METEOR/CIDEr-D · arXiv 2015）→ serves vision / data / harness / pretrain / designflow；未发信：无 xianlun 中文版（`/abs/1504.00325v1`、`v2` 404 已核）。 |
+
+### 3568. Saurabh Gupta（待跟踪（只建档）· Microsoft COCO Captions #1442 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saurabh Gupta（`语言=英文(判据=南亚姓名族属→英文兜底 + 美国 University of California, Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Microsoft COCO Captions: Data Collection and Evaluation Server（**#1442** 五作；arXiv:1504.00325v2，2015） |
+| 邮箱 | PDF 未见邮箱明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Microsoft COCO Captions（330K 图 / 1.5M 字幕 · 5 独立人工字幕 · AMT 采集规则 · 统一评测服务器 BLEU/ROUGE/METEOR/CIDEr-D · arXiv 2015）→ serves vision / data / harness / pretrain / designflow；未发信：无 xianlun 中文版（`/abs/1504.00325v1`、`v2` 404 已核）。 |
