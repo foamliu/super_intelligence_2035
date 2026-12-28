@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [06:42] **wake3498 · 心跳**: relay 活(PID110461, 17h24m). **metamath_200k_600k L2: 4/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3%), **bbh RUNNING**(PID1058928 33min in, CPU mamba slow), mmlu PENDING(wait_script 3992694 自动接续). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4750/7812(60.9%) loss=0.20 10.1s/step ETA~8.6h→~15:15; GPU5 `metamath_394k` step2390/12311(19.4%) loss=0.32 9.1s/step ETA~25.1h→12-30~07:45; GPU6 `math_heavy_300k` step8300/10507(79.0%) loss=0.43 12.1s/step ETA~7.4h→~14:05. vision.17 活(loop PID1848345, MEMORY mtime 06:19). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). git: 清理 stuck .git/rebase-apply, 0/0. **下轮计划**: math_heavy ETA~14:05 最先完成→wait script 3840749 自动起 L2; 等 bbh 完成→wait_script 自动起 mmlu; GPU4 ETA~15:15 次完成→wait script 593346 起 L2; 监控3 SFT。
+> [06:55] **wake3499 · 心跳**: relay 死(PID110461 已退出)→**重启**(06:55:10). **metamath_200k_600k L2: 4/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3%), **bbh RUNNING**(PID1058928 48min in, 349% CPU mamba slow), mmlu PENDING(**wait_script PID3992694 活** 22h59m→bbh 完成后自动起 mmlu). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4840/7812(61.9%) loss=0.15 10.1s/step ETA~8.3h→~15:15; GPU5 `metamath_394k` step2490/12311(20.2%) loss=0.26 9.1s/step ETA~24.8h→12-30~07:45; GPU6 `math_heavy_300k` step8380/10507(79.8%) loss=0.95 12.1s/step ETA~7.1h→~14:05. vision.17 活(loop PID1848345). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). git 0/0. **下轮计划**: math_heavy ETA~14:05 最先完成→wait script 3840749 自动起 L2; bbh 完成→wait_script 3992694 自动起 mmlu; GPU4 ETA~15:15→wait script 起 L2; 监控3 SFT。
+>
+> 📦 **wake3498（2026-12-29 06:42 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3497（2026-12-29 06:29 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING. 杀重复 watcher. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
