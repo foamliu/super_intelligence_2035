@@ -9,10 +9,10 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 336 条 + 早期轮次说明/候选池记录 + r633 重复条目全文归档 23 条 + r635 重复条目指针短表归档 23 条；条目 #1–#1499 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 337 条 + 早期说明 + r633/r635/r636 归档；条目 #1–#1502 全保留/指针）。
 
 
-**本轮快照（r635 · 2026-12-29 06:00 时窗）**：累计 **1499** 条（r635 +3：#1497 Deep Unsupervised Learning using Nonequilibrium Thermodynamics / #1498 Conceptual 12M / #1499 Teaching Machines to Read and Comprehend；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r634 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（335 → 336），另压缩归档 23 条重复条目指针短表；查询日 2026-12-29）。
+**本轮快照（r636 · 2026-12-29 07:00 时窗）**：累计 **1502** 条（r636 +3：#1500 BEVFormer / #1501 PointPillars / #1502 Planning-oriented Autonomous Driving（UniAD）；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；r635 快照与重复条目 #169 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`；查询日 2026-12-29）。
 
 ---
 
@@ -2866,18 +2866,7 @@
 
 ## 169. VerilogEval: Evaluating Large Language Models for Verilog Code Generation
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | VerilogEval: Evaluating Large Language Models for Verilog Code Generation（ICCAD 版标题带 `Invited Paper:` 前缀） |
-| 作者（前 3） | Mingjie Liu · Nathaniel Pinckney · Brucek Khailany（共 **4** 位，末位 Haoxing Ren；arXiv abs 页逐字核；机构 NVIDIA） |
-| 年份 | **2023**（v1 `2023-09-14`；v2 `2023-12-10`） |
-| 会议 / 期刊 | **ICCAD 2023（Invited Paper）**（arXiv `comment` 原文；DOI `10.1109/iccad57390.2023.10323812`；⚠️ OpenAlex 该条 `primary_location.source` 为空，会场取自 arXiv `comment` 与 DOI） |
-| 被引数 | **359**（OpenAlex `10.48550/arxiv.2309.07544`，查询日 **2026-11-16**；⚠️ <500，按「本领域权威」收） |
-| arXiv / DOI | <https://arxiv.org/abs/2309.07544> ｜ DOI `10.48550/arxiv.2309.07544` |
-| 一句话贡献 | 从 HDLBits 整理 **156 道** Verilog 题（含人工改写的自然语言描述，解决原题描述歧义），用**仿真器自动判功能正确**，以 `pass@k`（k=1/5/10，nucleus sampling `top_p=0.95`）报告；并证明「用 LLM 生成题目描述 + 解答」做监督微调，可让较小模型在 pass@1 上持续提升，而 pass@5/10 在训练后期反而退化。 |
-| 与我们工作的关系 | **designflow（判分可验证性，主目标）**：156 题 + 仿真判分 = 可复现的「过仿真」层 ⇒ <b>动作</b>：designflow 的 RTL 题统一采用「题目描述 + testbench + 参考解」三件套，判分先跑仿真再谈质量。<br>**harness（pass@k 口径）**：k=1/5/10 与采样温度必须一起报 ⇒ <b>动作</b>：agent 评测表加「采样预算 n / 温度 / top_p」三列，否则跨模型不可比。<br>**data（合成题面）**：用 LLM 改写题面解决歧义 ⇒ <b>动作</b>：数据线做「题面改写 + 人工抽检」流程，抽检不过关不进正式集。<br>**风险**：① 359 引用，且 156 题规模有限；② 判分只到「功能正确」，不覆盖时序/面积（与 RTLLM 互补）；③ 论文自述早期版本 gpt-4 数字有误（v2 已更正）⇒ 引用必须用 v2 及以后。 |
-
-首次收录: 2026-11-16（第四十三轮）｜ 状态: 元数据 + 被引已核（arXiv abs 页 `200` / 41,893 B：4 作者、`Submitted on 14 Sep 2023 (v1), last revised 10 Dec 2023 (v2)`、`comment` 原文含 ICCAD 2023 Invited；OpenAlex `200` 359；PDF `200` 671,101 B，`pdftotext` 核对 `156 problems` / `HDLBits` / `pass@k` / `top p = 0.95` / `functional correctness`）
+> ⚠️ 重复条目（与 #7 同题；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r636 · 2026-12-29）」；编号保留，条目计数不变）。
 
 ---
 
@@ -23819,5 +23808,59 @@
 | 核验状态 | 条目级查重 0（`1506.03340` / 标题 0 命中）；arXiv API **`200`** + atom（7 作者；published 2015-06-10 / v3 2015-11-19；cs.CL）；abs **`200`**；OpenAlex **`200`**（4,001 / W1544827683；conference-paper；2015）；Crossref 无精确记录（arXiv DOI **404**）；S2 **`429`**；PDF v3 **`200`**（6,335,053 B / 14 页 / 6,086 词；>5MB 仅 /tmp）；xianlun `/abs/1506.03340v1`、`v3` 404；查询日 2026-12-29。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：CNN/Daily Mail 阅读理解（~1M 数据点；CNN 90,266 / DM 196,961 训练文档；实体匿名化 + 随机重排 Cloze；Attentive CNN 63.0 / DM 69.0 test；注意力可解释）→ serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM / vision（无直接）**；语言：Karl Moritz Hermann 德文称谓问候+英文正文（判据=德语姓名族属 + 英国 DeepMind 机构），Tomáš Kočiský 英文兜底（判据=捷克姓名族属 + 英国机构），Edward Grefenstette 英文兜底（法/英美混合族属），Lasse Espeholt 英文（丹麦族属+英国机构），Will Kay / Mustafa Suleyman / Phil Blunsom 英文；未发信：无 xianlun 中文版 + 仅 2015 旧 group 邮箱；新增 6 人（#3874–#3879）+ 既有 Lasse Espeholt #2386 增补 #1499 代表作。 |
+
+---
+
+
+
+
+## 1500. BEVFormer（多相机 BEV 时空 Transformer · ECCV 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | BEVFormer: Learning Bird's-Eye-View Representation from Multi-Camera Images via Spatiotemporal Transformers |
+| 作者（前 3） | Zhiqi Li · Wenhai Wang · Hongyang Li（等 8 位；Nanjing University / Shanghai AI Laboratory / The University of Hong Kong） |
+| 年份 | **2022**（arXiv:2203.17270v2，2022-03-31 / v2 2022-07-13，cs.CV） |
+| 会议 / 期刊 | **ECCV 2022**（LNCS pp.1–18；DOI `10.1007/978-3-031-20077-9_1`） |
+| 被引数 | OpenAlex **2,576** / Crossref **1,489** / S2 429 — ≥500 ✔ |
+| arXiv / DOI | arXiv:2203.17270v2 ｜ <https://arxiv.org/abs/2203.17270> ｜ DOI <https://doi.org/10.1007/978-3-031-20077-9_1> ｜ PDF v2 20 页 / 9,663 词 / 4,739,748 B |
+| 一句话贡献 | 网格 BEV query + 空间交叉注意力 + 时序自注意力（递归融合历史 BEV，免深度估计）；nuScenes test **56.9 NDS / 48.1 mAP**（DETR3D 47.9），val 51.7/41.6（BEVFormer-S 44.8/37.5）；Waymo +3.2 NDS/+5.2 AP。 |
+| 与我们工作的关系 | **vision（主）** 多视角 BEV；**harness（主）** NDS/mAP；**zhulong（主）** 时序 vs 静态；**pretrain（辅）** 时空 Transformer；**data（辅）** 多视角标注；**designflow/SLM/posttrain**：无直接。 |
+| 首次收录 | **2026-12-29**（r636） |
+| 状态 | **待跟踪（只建档）** |
+
+---
+
+## 1501. PointPillars（pillar 编码 + 2D CNN/SSD · CVPR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PointPillars: Fast Encoders for Object Detection from Point Clouds |
+| 作者（前 3） | Alex H. Lang · Sourabh Vora · Holger Caesar（等 6 位；nuTonomy: an APTIV company） |
+| 年份 | **2019**（arXiv:1812.05784v2，2018-12-14 / v2 2019-05-07，cs.LG） |
+| 会议 / 期刊 | **CVPR 2019**（pp.12689–12697；DOI `10.1109/CVPR.2019.01298`） |
+| 被引数 | OpenAlex **6,427** / Crossref **4,440** / S2 429 — ≥500 ✔ |
+| arXiv / DOI | arXiv:1812.05784v2 ｜ <https://arxiv.org/abs/1812.05784> ｜ DOI <https://doi.org/10.1109/CVPR.2019.01298> ｜ PDF v2 9 页 / 6,882 词 / 5,451,923 B（>5MB） |
+| 一句话贡献 | 点云 x-y 平面分 pillar（0.16m；P=12,000，N=100），PointNet 学逐 pillar 特征 + 伪图 + 2D CNN（SSD 头），免 3D 卷积；KITTI test **BEV 66.19 / 3D 59.20 @62Hz**（快版 105Hz）；Adam 2e−4、160 epochs、focal + SmoothL1。 |
+| 与我们工作的关系 | **vision（主）** 点云 pillar 编码；**harness（主）** KITTI BEV/3D+吞吐；**zhulong（主）** pillar/P/N 消融；**SLM（辅）** 边缘低延迟；**pretrain（辅）** 3D 表征；**data（辅）** 点云增强；**designflow/posttrain**：无直接。 |
+| 首次收录 | **2026-12-29**（r636） |
+| 状态 | **待跟踪（只建档）** |
+
+---
+
+## 1502. Planning-oriented Autonomous Driving（UniAD · CVPR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Planning-oriented Autonomous Driving |
+| 作者（前 3） | Yihan Hu · Jiazhi Yang · Li Chen（等 16 位；Shanghai AI Laboratory / Wuhan University / SenseTime Research） |
+| 年份 | **2023**（arXiv:2212.10156v2，2022-12-20 / v2 2023-03-23，cs.CV；comment CVPR 2023 award candidate） |
+| 会议 / 期刊 | **CVPR 2023**（pp.17853–17862；DOI `10.1109/CVPR52729.2023.01712`） |
+| 被引数 | OpenAlex **2,559** / Crossref **1,242** / S2 **2,000** — ≥500 ✔ |
+| arXiv / DOI | arXiv:2212.10156v2 ｜ <https://arxiv.org/abs/2212.10156> ｜ DOI <https://doi.org/10.1109/CVPR52729.2023.01712> ｜ PDF v2 24 页 / 15,774 词 / 6,934,559 B（>5MB） |
+| 一句话贡献 | 以最终规划组织感知/预测：TrackFormer + MapFormer + MotionFormer + OccFormer + Planner 统一查询；BEVFormer 骨干、两阶段训练；nuScenes **planning avg L2 1.03m / collision 0.31%**（ST-P3 2.11m/0.71%）；motion minADE 0.71 / minFDE 1.02。 |
+| 与我们工作的关系 | **designflow（主）** 规划导向任务编排+消融；**vision（主）** 跟踪/建图/占用/运动；**harness（主）** 分任务指标+规划 L2/碰撞率；**zhulong（主）** 逐模块消融；**posttrain（辅）** 端到端；**pretrain（辅）** 共享骨干；**data（辅）** nuScenes；**SLM**：无直接。 |
+| 首次收录 | **2026-12-29**（r636） |
+| 状态 | **待跟踪（只建档）** |
 
 ---

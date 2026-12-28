@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 07:0x · r636 · 07:00 时窗）**：作者 **3900** 人（编号最大 **3900**，本轮 **+21**）：`#1500 BEVFormer` → 新 **Zhiqi Li #3880 / Hongyang Li #3881 / Enze Xie #3882 / Chonghao Sima #3883**（4；论文时 Nanjing University / Shanghai AI Laboratory / The University of Hong Kong；只建档；既有 **Wenhai Wang #182 / Tong Lu #2541 / Yu Qiao #2276 / Jifeng Dai #181** 增补 #1500 代表作）；`#1501 PointPillars` → 新 **Alex H. Lang #3884 / Sourabh Vora #3885 / Holger Caesar #3886 / Lubing Zhou #3887 / Jiong Yang #3888 / Oscar Beijbom #3889**（6；论文时 nuTonomy: an APTIV company；只建档）；`#1502 Planning-oriented Autonomous Driving（UniAD）` → 新 **Yihan Hu #3890 / Jiazhi Yang #3891 / Li Chen #3892 / Keyu Li #3893 / Xizhou Zhu #3894 / Siqi Chai #3895 / Senyao Du #3896 / Tianwei Lin #3897 / Lewei Lu #3898 / Xiaosong Jia #3899 / Qiang Liu #3900**（11；论文时 Shanghai AI Laboratory / Wuhan University / SenseTime Research；只建档；既有 **Chonghao Sima #3883 / Wenhai Wang #182 / Jifeng Dai #181 / Yu Qiao #2276 / Hongyang Li #3881** 增补 #1502 代表作；⚠️ #3900 Qiang Liu 武汉大学与 #399 UT Austin / #2687 Microsoft 同名不同人，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
+
 > **当前计数（2026-12-29 06:0x · r635 · 06:00 时窗）**：作者 **3879** 人（编号最大 **3879**，本轮 **+9**）：`#1497 Deep Unsupervised Learning using Nonequilibrium Thermodynamics` → 新 **Eric A. Weiss #3871 / Niru Maheswaranathan #3872**（2；论文时 Stanford University / UC Berkeley；只建档；既有 **Jascha Sohl-Dickstein #2670 / Surya Ganguli #3815** 增补 #1497 代表作）；`#1498 Conceptual 12M` → 新 **Soravit Changpinyo #3873**（1；论文时 Google Research；只建档；既有 **Piyush Sharma #2932 / Nan Ding #2933 / Radu Soricut #2935** 增补 #1498 代表作）；`#1499 Teaching Machines to Read and Comprehend` → 新 **Karl Moritz Hermann #3874 / Tomáš Kočiský #3875 / Edward Grefenstette #3876 / Will Kay #3877 / Mustafa Suleyman #3878 / Phil Blunsom #3879**（6；论文时 Google DeepMind / University of Oxford；只建档；既有 **Lasse Espeholt #2386** 增补 #1499 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
 > **当前计数（2026-12-29 05:0x · r634 · 05:00 时窗）**：作者 **3870** 人（编号最大 **3870**，本轮 **+6**）：`#1494 MEMIT` → 新 **Arnab Sen Sharma #3865**（1；论文时 Northeastern University〔PDF v2 首页〕；只建档；既有 **Kevin Meng #3596 / Alex Andonian #3598 / Yonatan Belinkov #3599 / David Bau #3597** 增补 #1494 代表作）；`#1495 Task Arithmetic` → 新 **Suchin Gururangan #3866**（1；论文时 University of Washington〔PDF v3 首页〕；只建档；既有 **Gabriel Ilharco #1909 / Marco Tulio Ribeiro #568 / Mitchell Wortsman #208 / Ludwig Schmidt #1916 / Hannaneh Hajishirzi #206 / Ali Farhadi #205** 增补 #1495 代表作）；`#1496 RND` → 新 **Yuri Burda #3867 / Harrison Edwards #3868 / Amos Storkey #3869 / Oleg Klimov #3870**（4；论文时 OpenAI / University of Edinburgh〔PDF v1 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -3233,7 +3235,7 @@
 |:--|:--|
 | 姓名 | Jifeng Dai（代季峰；华人姓名族属 ⇒ 中文信） |
 | 机构 | **清华大学电子工程系 副教授**（本人主页自述 `Associate Professor, Department of Electronic Engineering, Tsinghua University`；InternVL 末位作者，论文时为 Shanghai AI Lab） |
-| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；末位作者）· **Deformable Convolutional Networks**（**#1187** 共同一作；ICCV 2017，arXiv:1703.06211v3）· **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（**#1275** 一作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research Asia）· Deformable DETR / 检测与视觉基础模型线 |
+| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；末位作者）· **Deformable Convolutional Networks**（**#1187** 共同一作；ICCV 2017，arXiv:1703.06211v3）· **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（**#1275** 一作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research Asia）· Deformable DETR / 检测与视觉基础模型线 · **BEVFormer**（**#1500** 末位/通讯；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十四作；CVPR 2023） |
 | 邮箱 | **`daijifeng@tsinghua.edu.cn`**（双源：本人主页 `jifengdai.org` 的 `mailto:` **明文**，`HTTP 200` / 44,389 B；同页正文亦写 `tsinghua.edu.cn` 邮箱；**且 PDF 首页通讯作者块给出同一地址**，`pdftotext` 逐字核） |
 | 主页 | <https://jifengdai.org/>（`200` / 44,389 B） |
 | X 账号 | **未找到 X**（主页无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -3246,7 +3248,7 @@
 |:--|:--|
 | 姓名 | Wenhai Wang（王文海；华人姓名族属 ⇒ 中文信） |
 | 机构 | **香港中文大学 MMLab 博士后** + 与 **Shanghai AI Laboratory** 合作（本人主页自述；博士毕业于南京大学，导师 Tong Lu） |
-| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；三作）· 视觉-语言与 OCR 基础模型线 · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 一作；arXiv:2102.12122v2 / ICCV 2021；论文时 Nanjing University） |
+| 代表论文 | **InternVL**（arXiv `2312.14238`，B 轨 #199；三作）· 视觉-语言与 OCR 基础模型线 · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 一作；arXiv:2102.12122v2 / ICCV 2021；论文时 Nanjing University） · **BEVFormer**（**#1500** 二作；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十作；CVPR 2023） |
 | 邮箱 | **`whwang@ie.cuhk.edu.hk`**（本人主页 `whai362.github.io` `HTTP 200` / 48,946 B 以 `whwang[at]ie.cuhk.edu.hk` 反爬写法给出；按页面规则还原，**属拼装而非 `mailto:` 明文** ⇒ 发送前须再核） |
 | 主页 | <https://whai362.github.io/>（`200`） |
 | X 账号 | **未找到 X**（页内仅 GitHub `github.com/whai362`，无 twitter / x.com 链接 ⇒ 不猜 handle） |
@@ -30674,7 +30676,7 @@
 |:--|:--|
 | 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） · **BEVFormer**（**#1500** 七作；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十五作；CVPR 2023） |
 | 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34120,7 +34122,7 @@
 |:--|:--|
 | 姓名 | Tong Lu（`语言=中文(判据=拼音姓名族属 Tong Lu + 南京大学中国机构；未发信)`） |
 | 机构 | 论文时 Nanjing University〔PDF 首页〕；现况未核 |
-| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 七作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 七作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） · **BEVFormer**（**#1500** 六作；ECCV 2022，arXiv:2203.17270v2） |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51541,3 +51543,277 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：CNN/Daily Mail 阅读理解语料 + 注意力 Reader → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |
+
+
+### 3880. Zhiqi Li（待跟踪（只建档）· BEVFormer #1500 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiqi Li（`语言=中文(判据=华人姓名族属 + 南京大学/上海 AI Lab 机构)`） |
+| 机构 | 论文时 Nanjing University（实习于 Shanghai AI Laboratory）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | BEVFormer: Learning Bird's-Eye-View Representation from Multi-Camera Images via Spatiotemporal Transformers（**#1500** 一作/共 8 位；ECCV 2022，arXiv:2203.17270v2） |
+| 邮箱 | PDF v2 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多相机 BEV 时空编码 → serves **vision / harness / zhulong / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2203.17270v1`、`v2` 404）+ 无 A 级明文邮箱。 |
+
+### 3881. Hongyang Li（待跟踪（只建档）· BEVFormer #1500 三作 / UniAD #1502 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongyang Li（`语言=中文(判据=华人姓名族属 + 上海 AI Lab 机构)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | BEVFormer（**#1500** 三作；ECCV 2022，arXiv:2203.17270v2）· Planning-oriented Autonomous Driving（**#1502** 末位/共 16 位；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEV 时空感知 + 规划导向自动驾驶 → serves **vision / designflow / harness / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3882. Enze Xie（待跟踪（只建档）· BEVFormer #1500 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Enze Xie（`语言=中文(判据=华人姓名族属 + 香港大学机构)`） |
+| 机构 | 论文时 The University of Hong Kong〔PDF v2 首页〕；现况未核 |
+| 代表论文 | BEVFormer（**#1500** 四作；ECCV 2022，arXiv:2203.17270v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多相机 BEV 编码 → serves **vision / harness / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3883. Chonghao Sima（待跟踪（只建档）· BEVFormer #1500 五作 / UniAD #1502 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chonghao Sima（`语言=中文(判据=华人姓名族属 + 上海 AI Lab 机构)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | BEVFormer（**#1500** 五作；ECCV 2022）· Planning-oriented Autonomous Driving（**#1502** 五作；CVPR 2023） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEV 感知 + 规划导向自动驾驶 → serves **vision / designflow / harness / zhulong / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3884. Alex H. Lang（待跟踪（只建档）· PointPillars #1501 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex H. Lang（`语言=英文(判据=英文姓名族属 + 美国 nuTonomy 机构)`） |
+| 机构 | 论文时 nuTonomy: an APTIV company〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PointPillars: Fast Encoders for Object Detection from Point Clouds（**#1501** 一作/共 6 位；CVPR 2019，arXiv:1812.05784v2） |
+| 邮箱 | PDF 首页明文 group 邮箱 `alex@nutonomy.com`（2019 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：pillar 编码 + 2D CNN 快速点云检测 → serves **vision / harness / zhulong / SLM / pretrain / data**；未发信：无 xianlun 中文版 + 仅 2019 旧 group 邮箱。 |
+
+### 3885. Sourabh Vora（待跟踪（只建档）· PointPillars #1501 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sourabh Vora（`语言=英文兜底(判据=印度姓名族属 + 美国 nuTonomy 机构)`） |
+| 机构 | 论文时 nuTonomy: an APTIV company〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PointPillars（**#1501** 二作；CVPR 2019，arXiv:1812.05784v2） |
+| 邮箱 | PDF 首页明文 group 邮箱 `sourabh@nutonomy.com`（2019 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：pillar 编码 + 2D CNN 快速点云检测 → serves **vision / harness / zhulong / SLM / pretrain / data**；未发信：无 xianlun 中文版 + 仅 2019 旧 group 邮箱。 |
+
+### 3886. Holger Caesar（待跟踪（只建档）· PointPillars #1501 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Holger Caesar（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 nuTonomy 机构)`） |
+| 机构 | 论文时 nuTonomy: an APTIV company〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PointPillars（**#1501** 三作；CVPR 2019，arXiv:1812.05784v2） |
+| 邮箱 | PDF 首页明文 group 邮箱 `holger@nutonomy.com`（2019 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：pillar 编码 + 2D CNN 快速点云检测 → serves **vision / harness / zhulong / SLM / pretrain / data**；未发信：无 xianlun 中文版 + 仅 2019 旧 group 邮箱。 |
+
+### 3887. Lubing Zhou（待跟踪（只建档）· PointPillars #1501 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lubing Zhou（`语言=中文(判据=华人姓名族属 + 美国 nuTonomy 机构)`） |
+| 机构 | 论文时 nuTonomy: an APTIV company〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PointPillars（**#1501** 四作；CVPR 2019，arXiv:1812.05784v2） |
+| 邮箱 | PDF 首页明文 group 邮箱 `lubing@nutonomy.com`（2019 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：pillar 编码 + 2D CNN 快速点云检测 → serves **vision / harness / zhulong / SLM / pretrain / data**；未发信：无 xianlun 中文版 + 仅 2019 旧 group 邮箱。 |
+
+### 3888. Jiong Yang（待跟踪（只建档）· PointPillars #1501 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiong Yang（`语言=中文(判据=华人姓名族属 + 美国 nuTonomy 机构)`） |
+| 机构 | 论文时 nuTonomy: an APTIV company〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PointPillars（**#1501** 五作；CVPR 2019，arXiv:1812.05784v2） |
+| 邮箱 | PDF 首页明文 group 邮箱 `jiong.yang@nutonomy.com`（2019 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：pillar 编码 + 2D CNN 快速点云检测 → serves **vision / harness / zhulong / SLM / pretrain / data**；未发信：无 xianlun 中文版 + 仅 2019 旧 group 邮箱。 |
+
+### 3889. Oscar Beijbom（待跟踪（只建档）· PointPillars #1501 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oscar Beijbom（`语言=瑞典语称谓问候+英文正文(判据=瑞典姓名族属 + 美国 nuTonomy 机构)`） |
+| 机构 | 论文时 nuTonomy: an APTIV company〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PointPillars（**#1501** 末位/共 6 位；CVPR 2019，arXiv:1812.05784v2） |
+| 邮箱 | PDF 首页明文 group 邮箱 `oscar@nutonomy.com`（2019 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：pillar 编码 + 2D CNN 快速点云检测 → serves **vision / harness / zhulong / SLM / pretrain / data**；未发信：无 xianlun 中文版 + 仅 2019 旧 group 邮箱。 |
+
+### 3890. Yihan Hu（待跟踪（只建档）· UniAD #1502 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yihan Hu（`语言=中文(判据=华人姓名族属 + 上海 AI Lab/武汉大学机构)`） |
+| 机构 | 论文时 OpenDriveLab & OpenGVLab, Shanghai AI Laboratory / Wuhan University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 一作/共 16 位；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3891. Jiazhi Yang（待跟踪（只建档）· UniAD #1502 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiazhi Yang（`语言=中文(判据=华人姓名族属 + 上海 AI Lab 机构)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 二作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3892. Li Chen（待跟踪（只建档）· UniAD #1502 三作/project lead）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Chen（`语言=中文(判据=华人姓名族属 + 上海 AI Lab/武汉大学机构)`） |
+| 机构 | 论文时 Shanghai AI Laboratory / Wuhan University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 三作/project lead；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3893. Keyu Li（待跟踪（只建档）· UniAD #1502 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keyu Li（`语言=中文(判据=华人姓名族属 + 上海 AI Lab 机构)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 四作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3894. Xizhou Zhu（待跟踪（只建档）· UniAD #1502 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xizhou Zhu（`语言=中文(判据=华人姓名族属 + 商汤/上海 AI Lab 机构)`） |
+| 机构 | 论文时 SenseTime Research / Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 六作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3895. Siqi Chai（待跟踪（只建档）· UniAD #1502 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Siqi Chai（`语言=中文(判据=华人姓名族属 + 武汉大学机构)`） |
+| 机构 | 论文时 Wuhan University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 七作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3896. Senyao Du（待跟踪（只建档）· UniAD #1502 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Senyao Du（`语言=中文(判据=华人姓名族属 + 武汉大学机构)`） |
+| 机构 | 论文时 Wuhan University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 八作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3897. Tianwei Lin（待跟踪（只建档）· UniAD #1502 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianwei Lin（`语言=中文(判据=华人姓名族属 + 武汉大学机构)`） |
+| 机构 | 论文时 Wuhan University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 九作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3898. Lewei Lu（待跟踪（只建档）· UniAD #1502 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lewei Lu（`语言=中文(判据=华人姓名族属 + 商汤机构)`） |
+| 机构 | 论文时 SenseTime Research〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 十一作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3899. Xiaosong Jia（待跟踪（只建档）· UniAD #1502 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaosong Jia（`语言=中文(判据=华人姓名族属 + 上海 AI Lab 机构)`） |
+| 机构 | 论文时 Shanghai AI Laboratory〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 十二作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3900. Qiang Liu（待跟踪（只建档）· UniAD #1502 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiang Liu（`语言=中文(判据=华人姓名族属 + 武汉大学机构)`） |
+| 机构 | 论文时 Wuhan University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Planning-oriented Autonomous Driving（**#1502** 十三作；CVPR 2023，arXiv:2212.10156v2） |
+| 邮箱 | PDF 无明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | ⚠️ 与既有 #399 Qiang Liu（UT Austin）/ #2687 Qiang Liu（Microsoft）同名不同人，未合并；价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |

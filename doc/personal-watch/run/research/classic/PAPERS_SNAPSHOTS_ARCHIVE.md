@@ -1159,3 +1159,28 @@
 | 年份 | **2024**（ICLR 2024；arXiv:2309.17453v4，published 2023-09-29 / updated v4 2024-04-07，primary cs.CL；comment `ICLR 2024`；PDF v4 21 页） |
 | arXiv / DOI | arXiv:2309.17453v4 ｜ <https://arxiv.org/abs/2309.17453> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2309.17453> ｜ 代码 <https://github.com/mit-han-lab/streaming-llm> ｜ PDF arXiv v4 `200`（16,952,848 B / **21 页** / **10,682 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
 | 首次收录 | **2026-12-28**（r621 · 16:00 时窗） |
+
+---
+
+## 重复条目全文归档（r636 · 2026-12-29）
+
+## 169. VerilogEval: Evaluating Large Language Models for Verilog Code Generation
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | VerilogEval: Evaluating Large Language Models for Verilog Code Generation（ICCAD 版标题带 `Invited Paper:` 前缀） |
+| 作者（前 3） | Mingjie Liu · Nathaniel Pinckney · Brucek Khailany（共 **4** 位，末位 Haoxing Ren；arXiv abs 页逐字核；机构 NVIDIA） |
+| 年份 | **2023**（v1 `2023-09-14`；v2 `2023-12-10`） |
+| 会议 / 期刊 | **ICCAD 2023（Invited Paper）**（arXiv `comment` 原文；DOI `10.1109/iccad57390.2023.10323812`；⚠️ OpenAlex 该条 `primary_location.source` 为空，会场取自 arXiv `comment` 与 DOI） |
+| 被引数 | **359**（OpenAlex `10.48550/arxiv.2309.07544`，查询日 **2026-11-16**；⚠️ <500，按「本领域权威」收） |
+| arXiv / DOI | <https://arxiv.org/abs/2309.07544> ｜ DOI `10.48550/arxiv.2309.07544` |
+| 一句话贡献 | 从 HDLBits 整理 **156 道** Verilog 题（含人工改写的自然语言描述，解决原题描述歧义），用**仿真器自动判功能正确**，以 `pass@k`（k=1/5/10，nucleus sampling `top_p=0.95`）报告；并证明「用 LLM 生成题目描述 + 解答」做监督微调，可让较小模型在 pass@1 上持续提升，而 pass@5/10 在训练后期反而退化。 |
+| 与我们工作的关系 | **designflow（判分可验证性，主目标）**：156 题 + 仿真判分 = 可复现的「过仿真」层 ⇒ <b>动作</b>：designflow 的 RTL 题统一采用「题目描述 + testbench + 参考解」三件套，判分先跑仿真再谈质量。<br>**harness（pass@k 口径）**：k=1/5/10 与采样温度必须一起报 ⇒ <b>动作</b>：agent 评测表加「采样预算 n / 温度 / top_p」三列，否则跨模型不可比。<br>**data（合成题面）**：用 LLM 改写题面解决歧义 ⇒ <b>动作</b>：数据线做「题面改写 + 人工抽检」流程，抽检不过关不进正式集。<br>**风险**：① 359 引用，且 156 题规模有限；② 判分只到「功能正确」，不覆盖时序/面积（与 RTLLM 互补）；③ 论文自述早期版本 gpt-4 数字有误（v2 已更正）⇒ 引用必须用 v2 及以后。 |
+
+首次收录: 2026-11-16（第四十三轮）｜ 状态: 元数据 + 被引已核（arXiv abs 页 `200` / 41,893 B：4 作者、`Submitted on 14 Sep 2023 (v1), last revised 10 Dec 2023 (v2)`、`comment` 原文含 ICCAD 2023 Invited；OpenAlex `200` 359；PDF `200` 671,101 B，`pdftotext` 核对 `156 problems` / `HDLBits` / `pass@k` / `top p = 0.95` / `functional correctness`）
+
+---
+
+## 旧快照归档（r636 · 2026-12-29）
+
+**本轮快照（r635 · 2026-12-29 06:00 时窗）**：累计 **1499** 条（r635 +3：#1497 Deep Unsupervised Learning using Nonequilibrium Thermodynamics / #1498 Conceptual 12M / #1499 Teaching Machines to Read and Comprehend；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r634 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（335 → 336），另压缩归档 23 条重复条目指针短表；查询日 2026-12-29）。
