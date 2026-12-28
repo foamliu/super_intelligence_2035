@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:46] **wake3453 · 心跳**: relay 死→重启(PID650227 @22:45:56 ppid1)；**magicoder_245k L2 gsm8k=33% DONE, math=14% DONE, humaneval 仍 RUNNING**(PID580356 since21:29, result dir 仍空)；**3 SFT 健康**: metamath_200k_600k GPU5 step5730/6250(91.7%) loss0.13 9.2s ETA~80min→~00:05；math_heavy_300k_600k GPU6 step5940/10507(56.5%) loss0.32 12.1s ETA~15.3h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step1930/7812(24.7%) loss0.26 10.1s ETA~16.5h→~15:15；4 wait scripts 活；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345 since Dec23, MEMORY mtime22:20)；GPU0-3 root SGLang 93-94% / GPU4 100% / GPU5 100% / GPU6 99% / GPU7 idle；inbox 无新 posttrain 令。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder humaneval 等完续 mbpp/bbh/mmlu；math_heavy/openhermes 继续监控。
+> [22:55] **wake3454 · 心跳**: relay 活(PID650227 @22:45:56 ppid1 RUN_ID374→.29 harness 非本线)；**magicoder_245k L2 gsm8k=33% DONE, math=14% DONE, humaneval 仍 RUNNING**(PID580356 1h24m, result dir 空)；**3 SFT 健康**: metamath_200k_600k GPU5 step5790/6250(92.6%) loss0.21 9.2s ETA~70min→~00:05；math_heavy_300k_600k GPU6 step5990/10507(57.0%) loss0.32 12.1s ETA~15.2h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step1980/7812(25.3%) loss0.13 10.1s ETA~16.4h→~15:15；4 wait scripts 活(593346/3164596/3840749/3992694)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345 5d3h, MEMORY mtime22:20)；GPU0-3 root SGLang 93-94% / GPU4 99% / GPU5 100% / GPU6 99% / GPU7 idle；inbox 无新 posttrain 令。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder humaneval 等完续 mbpp/bbh/mmlu；math_heavy/openhermes 继续监控。
 >
-> 📦 **wake3452（2026-12-28 22:32 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 90.2%/math_heavy 55.9%/openhermes 23.7%); vision.17 活; 无新令。
+> 📦 **wake3453（2026-12-28 22:46 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 91.7%/math_heavy 56.5%/openhermes 24.7%); vision.17 活; 无新令。
 >
 > 📦 **wake3451（2026-12-28 22:20 · 心跳 · 已归档）**：magicoder humaneval RUNNING; 3 SFT 推进(metamath 89.1%/math_heavy 55.4%/openhermes 22.8%); vision.17 活; 无新令。
 >
