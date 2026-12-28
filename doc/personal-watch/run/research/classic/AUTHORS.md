@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 12:0x · r617 · 12:00 时窗）**：作者 **3573** 人（编号最大 **3573**，本轮 **+5**）：`#1443 MASS` → 新 0（既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Jianfeng Lu #3053 / Tie-Yan Liu #1310** 增补 #1443 代表作）；`#1444 ENAS` → 新 **Hieu Pham #3569 / Melody Y. Guan #3570**（2；论文时 Google Brain / Language Technology Institute, Carnegie Mellon University / Department of Computer Science, Stanford University〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446 / Jeff Dean #92** 增补 #1444 代表作）；`#1445 HRNet` → 新 **Ke Sun #3571 / Dong Liu #3572 / Jingdong Wang #3573**（3；论文时 University of Science and Technology of China / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Bin Xiao #336** 增补 #1445 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 11:0x · r616 · 11:00 时窗）**：作者 **3568** 人（编号最大 **3568**，本轮 **+11**）：`#1440 Auto-CoT` → 新 **Zhuosheng Zhang #3558 / Aston Zhang #3559**（2；论文时 Shanghai Jiao Tong University / Amazon Web Services〔PDF 首页〕；只建档；既有 **Mu Li #599 / Alexander Smola #598** 增补 #1440 代表作）；`#1441 Plan-and-Solve` → 新 **Lei Wang #3560 / Wanyu Xu #3561 / Yihuai Lan #3562 / Zhiqiang Hu #3563 / Yunshi Lan #3564 / Roy Ka-Wei Lee #3565 / Ee-Peng Lim #3566**（7；论文时 Singapore Management University / Southwest Jiaotong University / Singapore University of Technology and Design / East China Normal University〔PDF 首页 / OpenAlex〕；只建档）；`#1442 COCO Captions` → 新 **Hao Fang #3567 / Saurabh Gupta #3568**（2；论文时 University of Washington / University of California, Berkeley〔PDF 首页〕；只建档；既有 **Xinlei Chen #563 / Tsung-Yi Lin #407 / Ramakrishna Vedantam #2560 / Piotr Dollár #2231 / C. Lawrence Zitnick #1649** 增补 #1442 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 10:0x · r615 · 10:00 时窗）**：作者 **3557** 人（编号最大 **3557**，本轮 **+15**）：`#1437 DINO` → 新 **Hao Zhang #3543 / Lei Zhang #3544 / Hang Su #3545 / Lionel M. Ni #3546 / Heung-Yeung Shum #3547**（5；论文时 HKUST / Tsinghua University / IDEA / HKUST (Guangzhou)〔PDF 首页〕；只建档；⚠️ Hao Zhang #3543 与既有 #2287〔Alpa / UC Berkeley〕同名不同机构未合并；⚠️ Lei Zhang #3544 与既有 #3539〔Oscar / Microsoft〕同名不同机构未合并；既有 **Feng Li #287 / Shilong Liu #293 / Jun Zhu #3118** 增补 #1437 代表作）；`#1438 FlexGen` → 新 **Ying Sheng #3548 / Binhang Yuan #3549 / Max Ryabinin #3550 / Zhiqiang Xie #3551 / Clark Barrett #3552 / Ce Zhang #3553**（6；论文时 Stanford University / ETH Zurich / Yandex / HSE University / Stanford / CMU 等〔PDF 首页〕；只建档；既有 **Lianmin Zheng #136 / Zhuohan Li #2286 / Daniel Y. Fu #3137 / Beidi Chen #68 / Joseph E. Gonzalez #1408 / Percy Liang #62・#524 / Christopher Ré #1424 / Ion Stoica #1003** 增补 #1438 代表作）；`#1439 Graphormer` → 新 **Chengxuan Ying #3554 / Shengjie Luo #3555 / Shuxin Zheng #3556 / Yanming Shen #3557**（4；论文时 Dalian University of Technology / Peking University / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Tianle Cai #246 / Guolin Ke #1303 / Di He #330 / Tie-Yan Liu #1310** 增补 #1439 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 09:0x · r614 · 09:00 时窗）**：作者 **3542** 人（编号最大 **3542**，本轮 **+7**）：`#1434 LXMERT` → 新 **Hao Tan #3536**（1；论文时 University of North Carolina at Chapel Hill〔PDF 首页〕；只建档；既有 **Mohit Bansal #2624** 增补 #1434 代表作）；`#1435 Oscar` → 新 **Xiujun Li #3537 / Pengchuan Zhang #3538 / Lei Zhang #3539 / Houdong Hu #3540**（4；论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；只建档；⚠️ Lei Zhang #3539 与其它机构同名者未合并；既有 **Xi Yin #2594 / Chunyuan Li #28 / Xiaowei Hu #3533 / Lijuan Wang #3269 / Li Dong #485 / Furu Wei #139 / Yejin Choi #2939 / Jianfeng Gao #1907** 增补 #1435 代表作）；`#1436 SimVLM` → 新 **Yulia Tsvetkov #3541 / Yuan Cao #3542**（2；论文时 Carnegie Mellon University / Google Research, Brain Team / University of Washington〔PDF 首页〕；只建档；既有 **Zirui Wang #324 / Jiahui Yu #305 / Adams Wei Yu #2040 / Zihang Dai #2899** 增补 #1436 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -1748,7 +1749,7 @@
 |:--|:--|
 | 姓名 | Jeff Dean（按英文写） |
 | 机构 | Discovery Loop（联合创始人 & CEO；X bio 原文 `Co-founder & CEO of Discovery Loop. Former Chief Scientist, Google.` —— ⚠️ 与论文发表时机构不同，**以 bio 现职为准**） |
-| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，三作）· TensorFlow / MapReduce 等系统工作（bio 自述参与）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 六作；arXiv:2202.08906v2） |
+| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，三作）· TensorFlow / MapReduce 等系统工作（bio 自述参与）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 六作；arXiv:2202.08906v2） · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 五作/末作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
 | 邮箱 | **未找到**（未取到其个人页；Google 系公开信箱不作为个人地址使用 ⇒ 不猜） |
 | 主页 | 未核验（本轮未取到） |
 | X 账号 | **@JeffDean**（核验：`x.com/JeffDean` 实测 `HTTP 200` / 177,704 B，`og:title` = `Jeff Dean (@JeffDean) on X`，bio 含 `Former Chief Scientist, Google` ⇒ 身份可证） |
@@ -4073,7 +4074,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5179,7 +5180,7 @@
 |:--|:--|
 | 姓名 | Bin Xiao（`语言=中文(判据=拼音姓名族属「Bin Xiao」可还原中文名 + 主页自述现职 Microsoft；姓名族属优先于美国机构)`） |
 | 机构 | **Microsoft Superintelligence Team**（本人主页 `200` / 30,195 B 自述 `Member of Technical Staff · Microsoft Superintelligence Team · Redmond, WA`；论文署名时为 Microsoft） |
-| 代表论文 | **Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks**（`2311.06242`，B 轨 #369，一作；主页列 Florence-1 / Florence-2 / Phi-3 Vision / CvT / HRNet） |
+| 代表论文 | **Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks**（`2311.06242`，B 轨 #369，一作；主页列 Florence-1 / Florence-2 / Phi-3 Vision / CvT / HRNet） · **Deep High-Resolution Representation Learning for Human Pose Estimation（HRNet；#1445 二作〔共同一作〕；CVPR 2019 pp.5686–5696，arXiv:1902.09212v1；论文时 Microsoft Research Asia）** |
 | 邮箱 | **无公开明文地址**（主页 `https://leoxiaobin.github.io/` `200` / 30,195 B 仅外链 GitHub / HuggingFace / Scholar，**无 `mailto:`**；Google Scholar 仅显示 `Verified email at microsoft.com`，不公开明文 ⇒ **不猜** `@microsoft.com` 前缀） |
 | 主页 | <https://leoxiaobin.github.io/>（`200` / 30,195 B；另有 `github.com/leoxiaobin`、`huggingface.co/leoxiaobin` 外链） |
 | X 账号 | **未找到**（主页无 x.com / twitter.com 外链；不猜 handle） |
@@ -6601,7 +6602,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph（英文姓名族属 ⇒ 英文信） |
 | 机构 | **Thinking Machines**（co-founder & CTO；曾任 OpenAI VP of Research (Post-Training)、Google Brain Staff Research Scientist） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 二作（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，一作，B 轨 **#479**）· **ST-MoE: Designing Stable and Transferable Sparse Expert Models**（**#1165** 共同一作；arXiv:2202.08906v2）· 稀疏大模型 / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 二作（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 三作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
 | 邮箱 | **A 级** `barretzoph@gmail.com`（本人主页 <https://barretzoph.github.io/> 实测 `HTTP 200` / 27,657 B，页内 `mailto:` 明文；页面最后更新 2023-02 ⇒ 时效已标注） |
 | 主页 | <https://barretzoph.github.io/>（`200` / 27,657 B） |
 | X 账号 | **`@barret_zoph`**（双源：① 本人主页外链 `twitter.com/barret_zoph`；② 代理抓 `x.com/barret_zoph` `200` / 183,541 B，`og:title` = `Barret Zoph (@barret_zoph) on X`） |
@@ -6614,7 +6615,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -8905,7 +8906,7 @@
 |:--|:--|
 | 姓名 | Barret Zoph |
 | 机构 | **Thinking Machines（Co-founder & CTO）× 前 OpenAI（VP of Research, Post-Training）× 前 Google Brain**（AutoAugment `1805.09501` 共同一作 `*`；B 轨 #659） |
-| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 二作（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） |
+| 代表论文 | **AutoAugment: Learning Augmentation Policies from Data**（`1805.09501`，B 轨 #659，共同一作，CVPR 2019）；ST-MoE（**#1165** 共同一作，稀疏专家）；NAS / AutoML 方向 · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 一作；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 二作（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 三作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** |
 | 邮箱 | **barretzoph@gmail.com**（A 级：本人主页 <https://barretzoph.github.io/> `mailto:` 明文，2026-12-06 实测；主页注 Last update Feb 2023） |
 | 主页 | <https://barretzoph.github.io/>（`200`） |
 | X 账号 | **@barret_zoph**（双源：本人主页外链 `twitter.com/barret_zoph` + `x.com/barret_zoph` `200`，`og:title`=`Barret Zoph (@barret_zoph) on X`） |
@@ -17851,7 +17852,7 @@
 |:--|:--|
 | 姓名 | Tie-Yan Liu（`语言=待核(判据=拼音姓名族属 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | 论文时 **Microsoft Research**（PDF 首页脚注 / NIPS 2017） |
-| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 末作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **Do Transformers Really Perform Bad for Graph Representation?（#1439 八作；NeurIPS 2021，arXiv:2106.05234v5）** |
+| 代表论文 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree（**#947**，NIPS 2017，八作） · **FastSpeech: Fast, Robust and Controllable Text to Speech**（**#1311** 七作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 末作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **Do Transformers Really Perform Bad for Graph Representation?（#1439 八作；NeurIPS 2021，arXiv:2106.05234v5）** · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 五作/末作；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Microsoft Research）** |
 | 邮箱 | 无 A 级明文现行页（PDF 首页仅 2017 旧 `tie-yan.liu@microsoft.com`；MSRA 人物页 `https://www.microsoft.com/en-us/research/people/tyliu/` `HTTP 200` / 202,211 B 无明文邮箱）⇒ 只建档、不猜 |
 | 主页 | <https://www.microsoft.com/en-us/research/people/tyliu/>（`HTTP 200` / 202,211 B，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -34072,7 +34073,7 @@
 |:--|:--|
 | 姓名 | Kaitao Song（`语言=中文(判据=拼音姓名族属 Kaitao Song + 中国机构；未发信)`） |
 | 机构 | 论文时 Nanjing University of Science and Technology〔PDF 首页〕；现况未核 |
-| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 五作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 一作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Nanjing University of Science and Technology） |
+| 代表论文 | Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（**#1279** 五作；DOI 10.1109/ICCV48922.2021.00061 / ICCV 2021 / arXiv:2102.12122v2） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 一作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Nanjing University of Science and Technology） · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 一作〔共同一作〕；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Nanjing University of Science and Technology / Microsoft Research）** |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 无明文邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36102,7 +36103,7 @@
 |:--|:--|
 | 姓名 | Xu Tan（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 三作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 二作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 三作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 二作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 二作〔共同一作〕；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Microsoft Research）** |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `xuta@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36115,7 +36116,7 @@
 |:--|:--|
 | 姓名 | Tao Qin（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 三作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 三作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 三作 / 通讯；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Microsoft Research）** |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `taoqin@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40754,7 +40755,7 @@
 |:--|:--|
 | 姓名 | Jianfeng Lu（`语言=中文(判据=拼音姓名族属 + 中国 Nanjing University of Science and Technology 机构；未发信)`） |
 | 机构 | 论文时 Nanjing University of Science and Technology〔PDF 首页〕；现况未核 |
-| 代表论文 | MPNet: Masked and Permuted Pre-training for Language Understanding（**#1373** 四作（共 5 位）；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Nanjing University of Science and Technology） |
+| 代表论文 | MPNet: Masked and Permuted Pre-training for Language Understanding（**#1373** 四作（共 5 位）；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Nanjing University of Science and Technology） · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 四作；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Nanjing University of Science and Technology）** |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `{kt.song,lujf}@njust.edu.cn`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47457,3 +47458,68 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Microsoft COCO Captions（330K 图 / 1.5M 字幕 · 5 独立人工字幕 · AMT 采集规则 · 统一评测服务器 BLEU/ROUGE/METEOR/CIDEr-D · arXiv 2015）→ serves vision / data / harness / pretrain / designflow；未发信：无 xianlun 中文版（`/abs/1504.00325v1`、`v2` 404 已核）。 |
+
+### 3569. Hieu Pham（待跟踪（只建档）· ENAS #1444 一作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hieu Pham（`语言=英文(判据=越南姓名族属→英文兜底 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Google Brain / Language Technology Institute, Carnegie Mellon University〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Neural Architecture Search via Parameter Sharing（ENAS；**#1444** 一作〔共同一作〕；ICML 2018 pp.4095–4104，arXiv:1802.03268v2） |
+| 邮箱 | PDF 首页明文 2018 旧邮箱 `hhyhieu@cmu.edu`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ENAS（DAG 子图 + 共享权重 + LSTM 控制器策略梯度 · 单 GPU <16h · PTB PPL 55.8 / CIFAR-10 2.89% · 比 NAS 少 >1000× GPU-hours）→ serves harness / designflow / pretrain / vision / SLM / zhulong / data；未发信：无 xianlun 中文版（`/abs/1802.03268v1`、`v2` 404 已核）。 |
+
+### 3570. Melody Y. Guan（待跟踪（只建档）· ENAS #1444 二作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Melody Y. Guan（`语言=中文(判据=姓氏族属 Guan + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science, Stanford University〔PDF 首页〕；现况未核 |
+| 代表论文 | Efficient Neural Architecture Search via Parameter Sharing（ENAS；**#1444** 二作〔共同一作〕；ICML 2018 pp.4095–4104，arXiv:1802.03268v2） |
+| 邮箱 | PDF 首页明文 2018 旧邮箱 `mguan@stanford.edu`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ENAS（共享权重子图搜索 · 单 GPU <16h · PTB 55.8 / CIFAR-10 2.89%）→ serves harness / designflow / pretrain / vision / SLM / zhulong / data；未发信：无 xianlun 中文版（`/abs/1802.03268v1`、`v2` 404 已核）。 |
+
+### 3571. Ke Sun（待跟踪（只建档）· HRNet #1445 一作〔共同一作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ke Sun（`语言=中文(判据=拼音姓名族属 + 中国 University of Science and Technology of China 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China / Microsoft Research Asia〔PDF 首页；PDF 注记工作完成于 MSR 实习〕；现况未核 |
+| 代表论文 | Deep High-Resolution Representation Learning for Human Pose Estimation（HRNet；**#1445** 一作〔共同一作〕；CVPR 2019 pp.5686–5696，arXiv:1902.09212v1） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `sunk@ustc.edu.cn`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HRNet（全程高分辨率 + 并行多分辨率 + 反复 exchange · COCO val AP 75.8 / test-dev 75.5 / MPII 92.3）→ serves vision / designflow / harness / data / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1902.09212v1` 404 已核）。 |
+
+### 3572. Dong Liu（待跟踪（只建档）· HRNet #1445 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dong Liu（`语言=中文(判据=拼音姓名族属 + 中国 University of Science and Technology of China 机构；未发信)`） |
+| 机构 | 论文时 University of Science and Technology of China〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep High-Resolution Representation Learning for Human Pose Estimation（HRNet；**#1445** 三作；CVPR 2019 pp.5686–5696，arXiv:1902.09212v1） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `dongeliu@ustc.edu.cn`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HRNet（高分辨率表示 + 多尺度融合 · COCO/MPII/PoseTrack）→ serves vision / designflow / harness / data / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1902.09212v1` 404 已核）。 |
+
+### 3573. Jingdong Wang（待跟踪（只建档）· HRNet #1445 四作〔末作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingdong Wang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research Asia 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep High-Resolution Representation Learning for Human Pose Estimation（HRNet；**#1445** 四作〔末作〕；CVPR 2019 pp.5686–5696，arXiv:1902.09212v1） |
+| 邮箱 | PDF 首页明文 2019 旧邮箱 `jingdw@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HRNet（高分辨率表示 + 多尺度融合 · COCO val AP 76.3 / MPII 92.3 / PoseTrack mAP 74.9）→ serves vision / designflow / harness / data / pretrain / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/1902.09212v1` 404 已核）。 |
