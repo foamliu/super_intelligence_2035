@@ -1,11 +1,12 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-28 20:37 · **心跳·630k watcher 存活(etime~10h54m)·630k HF 仍未落盘 NFS(最新=600k Dec 25)·SSH .12 超时(infra)·GPU7 idle·无新令**：
+> 🚀 opencode session 2026-12-28 21:45 · **心跳·630k watcher 存活(etime~12h)·630k HF 仍未落盘 NFS(最新=600k Dec 25)·pretrain iter 636k→638k·SSH .12 超时(infra)·ModelScope+HF 均不可达(infra)·GPU7 idle·无新令**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
-> ② **630k watcher PID 4086735 存活**（etime~10:54:45 · `watch_630k_then_pipeline.sh` · cwd=baze2b_mllm_630k/）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。630k raw ckpt 已确认在 .12 local disk（05:42 Dec 28），待 pretrain loop HF 转换+拷贝到 NFS。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
-> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。SSH .12 port 22 超时=infra·非能力。pretrain MEMORY origin/main 无 630k HF 转换记录。
-> ④ **GPU**：0-3=sglang(0%,~45GB resid) · 4-5=posttrain(100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~187 · RAM 691GB avail · /nas_data 15TB free。
-> ⑤ **inbox 无 vision 令**（最近 vision 相关=RUN_ID 372「600k 就绪」已交付）。
+> ② **630k watcher PID 4086735 存活**（etime~12h · `watch_630k_then_pipeline.sh`）每 60s 轮询 `hf_iter_630000/config.json`+safetensors。630k raw ckpt 已确认在 .12 local disk（05:42 Dec 28），待 pretrain loop HF 转换+拷贝到 NFS。落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**）。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain origin/main 确认 iter 636k→638k·L1 630k=59.88%/L2 630k=25.83% DONE·autoq 等 640k。SSH .12 port 22 超时=infra·非能力。
+> ④ **ModelScope+HF 均不可达**（curl timeout=infra）：9/13 benchmark 有离线缓存可跑（AI2D/BLINK/ChartQA/DocVQA/MMMU/MME/MMStar/OCRBench/WaveView），4 个缺失（CountBench/InfoVQA/MMMU-Pro/RealWorldQA）若仍不可达将返回 0 samples，报告中标注 infra。
+> ⑤ **GPU**：0-3=sglang(0%,~45GB resid) · 4-5=posttrain(99-100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~190 · RAM ~691GB avail · /nas_data 15TB free。
+> ⑥ **inbox 无 vision 令**（RUN_ID 373/374=TARGET .29 harness 只读诊断，与 vision 无关）。
 > **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管）。
 
 > 📦 12-28 05:04–19:30 的逐次心跳已归档至 `daily-memories-vision/2026-12-28.md`。
