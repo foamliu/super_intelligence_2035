@@ -14,7 +14,7 @@ from collections import defaultdict, Counter
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 REPORTS = os.path.join(BASE, "reports")
-SUMMARY_DIR = os.path.join(BASE, "harness", "reports")
+SUMMARY_DIR = os.path.join(BASE, "reports")
 
 # ── 1. Load summary JSONs (token + pass rate) ──
 models_swe = {}
