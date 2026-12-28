@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [07:20] **wake3501 · 心跳**: relay 活(PID110461 ppid=1). **metamath_200k_600k L2: 5/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3% **bbh=63%** NEW), **mmlu RUNNING**(PID1119979 起07:16, wait_script PID3992694 活). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step4960/7812(63.5%) loss=0.13 10.1s/step ETA~8.0h→~15:17; GPU5 `metamath_394k` step2630/12311(21.4%) loss=0.38 9.1s/step ETA~24.5h→12-30~07:48; GPU6 `math_heavy_300k` step8480/10507(80.7%) loss=0.35 12.1s/step ETA~6.8h→~14:05. 3 wait scripts 活(593346/745880/3840749). vision.17 活(loop PID1848345). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). git rebase ok. **下轮计划**: math_heavy ETA~14:05 最先完成→wait script 3840749 自动起 L2; mmlu 完成后 metamath_200k_600k 6/6 全闭; GPU4 ETA~15:17→wait script 起 L2; 监控3 SFT。
+> [07:25] **wake3502 · 心跳**: relay 活(PID110461 ppid=1). **metamath_200k_600k L2: 5/6 DONE**(gsm8k=39% math=16% humaneval=31% mbpp=3% bbh=63%), **mmlu RUNNING**(PID1119979 起07:16, model loaded+evaluating, ~9min elapsed, mamba fallback slow). 3 SFT 健康: GPU4 `metamath_200k_openhermes_50k` step5000/7812(64.0%) loss=0.32 10.1s/step ETA~7.9h→~15:17; GPU5 `metamath_394k` step2670/12311(21.7%) loss=0.31 9.1s/step ETA~24.4h→12-30~07:48; GPU6 `math_heavy_300k` step8510/10507(81.0%) loss=0.30 12.1s/step ETA~6.7h→~14:02. 4 wait scripts 活(593346/745880/3840749/3992694). vision.17 活(loop PID1848345, between invocations, GPU7 idle). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374 targets .29). git 0 behind. **下轮计划**: math_heavy ETA~14:02 最先完成→wait script 3840749 自动起 L2; mmlu 完成后 metamath_200k_600k 6/6 全闭; GPU4 ETA~15:17→wait script 起 L2; 监控3 SFT。
+>
+> 📦 **wake3501（2026-12-29 07:20 · 心跳 · 已归档）**: relay 活. metamath_200k L2 5/6 DONE bbh=63% NEW, mmlu RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3499（2026-12-29 06:55 · 心跳 · 已归档）**: relay 死→重启. metamath_200k L2 4/6 DONE bbh RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
 >
