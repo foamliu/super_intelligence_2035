@@ -1,5 +1,13 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-28 08:38 · **心跳·全部活跃令 ✅ 已交付·610k watcher 存活(etime~7h30m)·610k HF ckpt 仍未落盘(NFS 仅到 600k)·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **610k HF ckpt 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 08:25）确认 iter 630000→632000·ckpt 630000 ✅ on .12·L1 630k DONE 59.88%·L2 630k gsm8k 9.0% math 6.7% 余4集。**610k HF 大概率被跳过**（pretrain eval 直接做 620k/630k）。SSH .12/.29 port 22 均超时=infra·非能力。**watcher PID 3701396 存活（etime~7h30m · `bash watch_610k_then_pipeline.sh` · cwd=baize2b_mllm_610k/）**，每 60s 轮询 `hf_iter_610000`，落盘后自动启动 `run_pipeline_610k.sh`（GPU7·SigLIP·三阶段+6 benchmark）。
+> ③ **GPU**：0-3=sglang(idle,0%,~45GB resid) · 4-5=posttrain(100%) · 6=posttrain(100%,40GB) · 7=空闲(0MiB)。load~181 · RAM 689GB avail · /nas_data 15TB free(89% used)。
+> ④ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> ⑤ research 日报 12-28 vision 建议（Uspace 流式双头 MLLM #2612.41456）= 输入参考非新令，与当前文档/图表/波形理解管线无直接迁移，存档备查。
+> **WAITING: 1**（610k HF ckpt 待落盘 · watcher 自动接管 · 注：610k 可能被 pretrain 跳过，若需用更新 ckpt 训 MLLM 待用户令或 watcher 改目标）。
+
 > 🚀 opencode session 2026-12-28 06:53 · **心跳·全部活跃令 ✅ 已交付·610k watcher 存活(etime~5h52m)·610k HF ckpt 仍未落盘(NFS 仅到 600k)·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
 > ② **610k HF ckpt 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38），无 610k/620k/630k HF 目录。pretrain MEMORY（origin/main 06:48）确认 iter≈630k→632k·ckpt 630000 ✅ on .12·**.29 eval 已推进到 630k**（L2 gsm8k 06:48 acc 5.0%·L1/L2 autoq 活）。**610k HF 大概率被跳过**（pretrain eval 直接做 620k/630k）。SSH .12/.29 port 22 均超时=infra·非能力。**watcher PID 3701396 存活（etime~5h52m · `bash watch_610k_then_pipeline.sh` · cwd=baize2b_mllm_610k/）**，每 60s 轮询 `hf_iter_610000`，落盘后自动启动 `run_pipeline_610k.sh`（GPU7·SigLIP·三阶段+6 benchmark）。
