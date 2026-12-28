@@ -3,6 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
+> [15:34] **wake3421 · 心跳**: relay 活(PID3605103 ppid1 etime~17h started13:19 RUN_ID374 ops_relay_v2.sh); 3 SFT 健康(magicoder GPU4 step7270/7684=94.6% loss0.42 13.9s ETA~96min→~17:10 / metamath_200k GPU5 step2900/6250=46.4% loss0.37 9.3s ETA~8.6h→12-29 00:15 / math_heavy_300k GPU6 step3810/10507=36.3% loss0.32 12.1s ETA~22.5h→12-29 14:00); 3 wait_sft_l2 活(PID3164596/3840749/3992694); combined_math_80k_600k L2 6/6 DONE(l2_avg=33.0% gsm8k31/math17/humaneval37/mbpp3/bbh78/mmlu32); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负(32.67%~33.67%); **vision.17 活**(loop PID1848345, MEMORY mtime 13:59); inbox 无新 posttrain 令; GPU0-3 root SGLang 97% / GPU4 100% / GPU5 99% / GPU6 100% / GPU7 idle; git 0/0. 无新令·纯心跳.
+>
 > [15:22] **wake3420 · 心跳**: relay 活(PID110461 ppid1 etime~2h started13:19 RUN_ID374 非本线); 3 SFT 健康(magicoder GPU4 step7220/7684=94.0% loss0.37 13.9s ETA~1.8h→~17:10 / metamath_200k GPU5 step2820/6250=45.1% loss0.11-0.24 9.3s ETA~8.9h→12-29 00:15 / math_heavy_300k GPU6 step3750/10507=35.7% loss0.16-0.91 12.1s ETA~22.7h→12-29 14:00); 3 wait_sft_l2 活(PID3164596/3840749/3992694); combined_math_80k_600k L2 6/6 DONE(l2_avg=33.0% bbh=78%); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负(32.67%~33.67%); **vision.17 活**(loop PID1848345, MEMORY mtime 13:59); inbox 无新 posttrain 令; GPU0-3 root SGLang 97% / GPU4 100% / GPU5 100% / GPU6 100% / GPU7 idle; git 0/0. 无新令·纯心跳.
 >
 > 📦 **wake3405~3419（2026-12-28 13:0x~15:2x · 心跳 · 已归档）**：relay 活/重启(PID110461); 3 SFT 推进(magicoder 86→94.0% / metamath 30.4→45.1% / math_heavy 29.1→35.7%); combined_math_80k_600k L2 6/6 DONE(bbh=78% NEW BEST, mmlu=32%, l2_avg=33.0%); vision.17 活; 无新令。
