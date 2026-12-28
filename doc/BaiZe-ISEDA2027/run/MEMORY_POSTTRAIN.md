@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:3x] **wake3441 · 心跳**: relay 活(.17 PID110461 ppid1 RUN_ID374); **magicoder_245k L2 gsm8k=33% DONE**, **math eval RUNNING**(PID456955 1h18m CPU mamba-fallback slow, results dir empty); **3 SFT 健康**: metamath_200k_600k GPU5 step4870/6250(77.9%) loss0.13 9.2s ETA~3.5h→12-29~00:05; math_heavy_300k_600k GPU6 step5290/10507(50.3%) loss0.15 12.1s ETA~17.5h→12-29 14:00; metamath_200k_openhermes_50k_600k GPU4 step1150/7812(14.7%) loss0.12 10.2s ETA~18.9h→12-29 15:20; **3 wait_sft scripts alive**(PID3164596/3840749/3992694); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负; **vision.17 活**(loop PID1848345, MEMORY mtime 20:00); inbox RUN_ID374 target=.29 harness 无新 posttrain 令. **下轮计划**: magicoder_245k math 等结果→续 humaneval/mbpp/bbh/mmlu; 3 SFT 继续监控.
+> [20:4x] **wake3442 · 心跳**: relay 活(.17 PID110461 ppid1 RUN_ID374); **magicoder_245k L2 gsm8k=33% DONE**, **math eval RUNNING**(PID456955 ~1h15m CPU mamba-fallback slow, results dir still empty); **3 SFT 健康**: metamath_200k_600k GPU5 step4910/6250(78.6%) loss0.25 9.2s ETA~3.4h→12-29~00:05; math_heavy_300k_600k GPU6 step5320/10507(50.6%) loss0.40 12.1s ETA~17.4h→12-29 14:04; metamath_200k_openhermes_50k_600k GPU4 step1180/7812(15.1%) loss0.14 10.1s ETA~18.7h→12-29 15:15; **3 wait_sft scripts alive**(PID3164596/3840749/3992694, 各自 SFT done 后链 6 集 L2); best=balanced_295k_600k=37.5% / target=58.5%; GRPO 全负; **vision.17 活**(loop PID1848345, MEMORY mtime 20:37); git 0/0; inbox RUN_ID374 target=.29 harness 无新 posttrain 令. **下轮计划**: magicoder_245k math 等结果→续 humaneval/mbpp/bbh/mmlu; 3 SFT 继续监控; metamath_200k_600k 最接近完成(ETA~3.4h)→下轮可能需起 L2.
+>
+> 📦 **wake3441（2026-12-28 20:3x · 心跳 · 已归档）**：magicoder gsm8k=33% DONE, math RUNNING; 3 SFT 推进(metamath 77.9%/math_heavy 50.3%/openhermes 14.7%); vision.17 活; 无新令。
 >
 > 📦 **wake3437~3440（2026-12-28 19:27~20:2x · 心跳 · 已归档）**：magicoder_245k gsm8k=33% DONE; math eval running; 3 SFT 推进(metamath 70.9→77.9%/math_heavy 47.2→50.3%/openhermes 9.6→14.7%); vision.17 活; 无新令。
 >
