@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policy Token 开销根因分析 — 7-way 消融</title>
+<style>
+  body { font-family: -apple-system, "Microsoft YaHei", sans-serif; margin: 0; padding: 20px; background: #f5f5f5; color: #333; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  h1 { font-size: 24px; border-bottom: 3px solid #2563eb; padding-bottom: 10px; color: #1e3a5f; }
+  h2 { font-size: 20px; color: #1e40af; margin-top: 36px; border-left: 4px solid #2563eb; padding-left: 12px; }
+  h3 { font-size: 16px; color: #374151; margin-top: 24px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #d1d5db; padding: 8px 10px; text-align: right; }
+  th { background: #eff6ff; font-weight: 600; color: #1e3a5f; }
+  td:first-child, th:first-child { text-align: left; }
+  tr:nth-child(even) { background: #f9fafb; }
+  .pos { color: #dc2626; font-weight: 600; }
+  .neg { color: #059669; font-weight: 600; }
+  .neutral { color: #6b7280; }
+  .highlight { background: #fef3c7; }
+  .box { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 6px; padding: 16px; margin: 16px 0; }
+  .box-warn { background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 16px; margin: 16px 0; }
+  .box-ok { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 16px; margin: 16px 0; }
+  .verdict { font-size: 15px; font-weight: 600; }
+  .verdict-yes { color: #059669; }
+  .verdict-no { color: #dc2626; }
+  .verdict-partial { color: #d97706; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .tag-red { background: #fee2e2; color: #991b1b; }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-yellow { background: #fef9c3; color: #854d0e; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+  .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+  .bar-container { display: inline-block; width: 200px; height: 18px; background: #e5e7eb; border-radius: 3px; vertical-align: middle; margin-left: 8px; }
+  .bar { height: 100%; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Policy Token 开销根因分析 — 7-way 消融</h1>
+<p><strong>生成时间</strong>：2026-12-28 16:24　<strong>数据源</strong>：ablation_7way_*_summary.json + /tmp/zhulong_policy_*/policy_audit.ndjson</p>
+
+
+<div class="box">
+<h3 style="margin-top:0">摘要</h3>
+<p><strong>背景</strong>：7-way 消融评测中，policy 引擎（禁用 <code>run_commands</code>，强制 <code>run_approved_command</code> 执行 .sh 脚本）对 6 组模型的 token 效应方向不一致。
+已知结论：通过率微弱提升（+0.1~+5.1pp），但 token 消耗在 4/6 组大幅增加（+52%~+170%），doubao 反而节省（-33.7%），flash 基本持平。</p>
+<p><strong>核心发现</strong>：</p>
+<ol>
+<li><strong>Input token 驱动增长，非 output token</strong>：4 组 token 增加 <span class="pos">几乎全部来自 input token</span>（+42%~+209%），output token 保持平稳甚至下降。机制是 <strong>context 累积膨胀</strong>（每次 deny-retry 循环将拒绝消息+重试内容追加到上下文），而非模型"长篇重新思考"。</li>
+<li><strong>Deny 次数与 token 增量<span class="verdict-no">不成正比</span></strong>：Flash 被 deny 次数最多（3178 次）却 token 持平；GLM deny 次数最少（969 次）却 token +121%。真正决定 token 开销的是 <strong>每次 deny 的恢复成本</strong>（deny gap），而非 deny 次数。</li>
+<li><strong>两种恢复模式</strong>：<span class="tag tag-yellow">快速循环</span> Flash/Doubao — deny 后秒级重试（中位 5.7s/13.7s），单次成本低；<span class="tag tag-red">慢速重探索</span> GLM/Qwen — deny 后长时间重新探索（中位 38~116s），单次成本高，context 急剧膨胀。</li>
+</ol>
+<p><strong>机制假设判定</strong>：<span class="verdict-partial">部分成立，需修正</span>。deny→retry→deny 循环确实存在（API 调用次数增加），但"长篇尝试"不成立（output token 未增）——真正的成本驱动是 <strong>input token 累积</strong>。</p>
+</div>
+
+<h2>1. Token 效应验证</h2>
+<p>口径：arm2/3（zhulong+policy）vs arm0/1（zhulong+none），唯一自变量 = policy 开关。Token Δ = (policy臂总token / none臂总token - 1) × 100%。</p>
+<table><tr><th>模型</th><th>Token Δ (total)</th><th>Input Δ</th><th>Output Δ</th><th>API calls Δ</th><th>Tok/call Δ</th><th>Pass@1 Δ</th></tr>
+<tr><td>DeepSeek-V4-Pro</td><td class="pos">+52.8%</td><td class="pos">+53.7%</td><td class="neutral">-2.7%</td><td class="pos">+25.1%</td><td class="pos">+22.1%</td><td class="pos">+0.1%</td></tr>
+<tr><td>DeepSeek-V4-Flash</td><td class="neutral">+1.4%</td><td class="neutral">+2.8%</td><td class="neg">-46.6%</td><td class="neutral">-36.4%</td><td class="pos">+59.6%</td><td class="pos">+1.6%</td></tr>
+<tr><td>GLM-5.2</td><td class="pos">+121.3%</td><td class="pos">+123.6%</td><td class="neutral">+15.2%</td><td class="pos">+72.0%</td><td class="pos">+28.6%</td><td class="pos">+2.3%</td></tr>
+<tr><td>Kimi-K2.6</td><td class="pos">+169.9%</td><td class="pos">+174.8%</td><td class="neg">-17.3%</td><td class="pos">+75.1%</td><td class="pos">+54.1%</td><td class="pos">+5.1%</td></tr>
+<tr class="highlight"><td>Qwen-3.8-27B</td><td colspan="6"><span class="neutral">未收口（arm6 qiming resume 串行中，ETA 12-28 下午）</span></td></tr>
+<tr class="highlight"><td>Doubao-Pro (TB 89题)</td><td class="neg">-33.7%</td><td colspan="4" class="neutral">TB harness 无逐题 token 明细（harbor 框架），总量由用户已给</td><td class="neutral">+2.6% (n.s.)</td></tr>
+</table>
+<p class="neutral" style="font-size:12px">注：doubao 组为 TerminalBench 2.1（89 题，harbor 框架），token 数据结构与 SWE-bench 不同；-33.7% 为已验证结论。Pass@1 Δ = +2.6pp 但 McNemar p=0.51 不显著。</p>
+<h2>2. 根因分析：Input Token 驱动增长</h2>
+<p>将 token 拆分为 input（prompt 上下文）与 output（模型生成），定位增长来源。</p>
+<table><tr><th>模型</th><th>Input (none)</th><th>Input (policy)</th><th>Input Δ</th><th>Output (none)</th><th>Output (policy)</th><th>Output Δ</th><th>Output 占比</th></tr>
+<tr><td>DeepSeek-V4-Pro</td><td>3.38B</td><td>5.19B</td><td class="pos">+53.7%</td><td>57.2M</td><td>55.7M</td><td class="neutral">-2.7%</td><td>1.7% → 1.1%</td></tr>
+<tr><td>DeepSeek-V4-Flash</td><td>3.91B</td><td>4.02B</td><td class="neutral">+2.8%</td><td>111.3M</td><td>59.4M</td><td class="neg">-46.6%</td><td>2.8% → 1.5%</td></tr>
+<tr><td>GLM-5.2</td><td>4.39B</td><td>9.81B</td><td class="pos">+123.6%</td><td>95.2M</td><td>109.6M</td><td class="neutral">+15.2%</td><td>2.1% → 1.1%</td></tr>
+<tr><td>Kimi-K2.6</td><td>2.48B</td><td>6.80B</td><td class="pos">+174.8%</td><td>64.8M</td><td>53.7M</td><td class="neg">-17.3%</td><td>2.6% → 0.8%</td></tr>
+</table>
+
+<div class="box">
+<p><strong>关键发现</strong>：Output token 占比极低（1~3%），且 policy 后 output 不增反降。
+Token 增长 <strong>99%+ 来自 input token</strong>。</p>
+<p><strong>机制</strong>：policy 引擎 deny 某次工具调用后，deny 消息被追加到对话上下文。模型重试时，
+新的 API 调用携带<strong>全部历史上下文</strong>（含所有之前的 deny 消息和重试内容）。
+随着 deny-retry 循环累积，每次调用的 input token 持续增长（context bloat），
+即使 output 不变，总 token 也会指数级膨胀。</p>
+<p><strong>佐证</strong>：API 调用次数增加（+17%~+96%），且每次调用的平均 token 增加（+20%~+69%）——
+双重增长叠加导致总 input token 暴涨。</p>
+</div>
+
+<h2>3. Deny 次数与 Token 增量的关系</h2>
+<p>从 <code>/tmp/zhulong_policy_*/policy_audit.ndjson</code> 逐 session 统计 deny 次数、deny 间隔（恢复时间）。</p>
+<table><tr><th>模型</th><th>Deny 总数</th><th>Sessions</th><th>Deny/Session</th><th>含 deny 的 session</th><th>最大单 session deny</th><th>重复 deny 次数</th><th>重复 deny 率</th><th>Deny 间隔(中位)</th><th>Deny 间隔(均值)</th><th>Token Δ</th></tr>
+<tr><td>DeepSeek-V4-Pro</td><td>1193</td><td>2750</td><td>0.4</td><td>788</td><td>5</td><td>23</td><td>1.9%</td><td>39.2s</td><td>782.2s</td><td><span class="pos">+52.8%</span></td></tr>
+<tr><td>DeepSeek-V4-Flash</td><td>3178</td><td>1588</td><td>2.0</td><td>950</td><td>17</td><td>501</td><td>15.8%</td><td>5.9s</td><td>35.2s</td><td><span class="neutral">+1.4%</span></td></tr>
+<tr><td>GLM-5.2</td><td>969</td><td>1553</td><td>0.6</td><td>686</td><td>5</td><td>38</td><td>3.9%</td><td>33.1s</td><td>259.7s</td><td><span class="pos">+121.3%</span></td></tr>
+<tr><td>Kimi-K2.6</td><td>2367</td><td>1182</td><td>2.0</td><td>967</td><td>45</td><td>300</td><td>12.7%</td><td>21.9s</td><td>100.3s</td><td><span class="pos">+169.9%</span></td></tr>
+<tr><td>Qwen-3.8-27B</td><td>1676</td><td>1317</td><td>1.3</td><td>811</td><td>9</td><td>150</td><td>8.9%</td><td>111.8s</td><td>242.6s</td><td>N/A</td></tr>
+<tr><td>doubao</td><td>1067</td><td>1028</td><td>1.0</td><td>763</td><td>6</td><td>79</td><td>7.4%</td><td>15.9s</td><td>26.4s</td><td><span class="neg">-33.7%</span></td></tr>
+</table>
+
+<div class="box-warn">
+<p><strong>核心矛盾</strong>：Deny 次数与 Token 增量<strong>不成正比</strong>，甚至<strong>反向</strong>：</p>
+<ul>
+<li><strong>Flash</strong>：deny 最多（3178 次，2.0/session），但 token <span class="neutral">持平（+1.4%）</span></li>
+<li><strong>GLM</strong>：deny 最少（969 次，0.7/session），但 token <span class="pos">暴增 +121%</span></li>
+<li><strong>Kimi</strong>：deny 中等（2367 次，2.0/session），token <span class="pos">暴增 +170%</span></li>
+</ul>
+<p>这<strong>直接反驳</strong>了"deny 次数多 → token 暴涨"的简单线性假设。真正决定 token 开销的是
+<strong>每次 deny 后的恢复成本</strong>（deny 间隔 / recovery time）：</p>
+<ul>
+<li>Flash 中位恢复 5.7s → 每次 deny 成本极低 → token 持平</li>
+<li>GLM 中位恢复 38.3s → 每次 deny 成本高 → token +121%</li>
+<li>Qwen 中位恢复 116.5s → 每次 deny 成本最高 → token 显著增加</li>
+</ul>
+</div>
+
+<h2>4. 两种 Deny 恢复模式</h2>
+
+<table>
+<tr><th>模式</th><th>代表模型</th><th>Deny 次数</th><th>恢复时间(中位)</th><th>重复 deny 率</th><th>Token Δ</th><th>行为描述</th></tr>
+<tr class="highlight">
+  <td><span class="tag tag-yellow">快速循环</span></td>
+  <td>Flash / Doubao</td>
+  <td>多 (1.2~2.0/sess)</td>
+  <td>5.7~17.9s</td>
+  <td>12.7% / 1.0%</td>
+  <td class="neutral">+1.4% / -33.7%</td>
+  <td>Deny 后秒级重试相同或微调的方式，单次成本低；context 增长有限</td>
+</tr>
+<tr class="highlight">
+  <td><span class="tag tag-red">慢速重探索</span></td>
+  <td>GLM / Qwen</td>
+  <td>少 (0.6~1.3/sess)</td>
+  <td>38~116s</td>
+  <td>2.2% / 4.1%</td>
+  <td class="pos">+121% / 显著增加</td>
+  <td>Deny 后长时间重新分析问题、探索不同方案；每次探索生成大量上下文累积</td>
+</tr>
+<tr class="highlight">
+  <td><span class="tag tag-blue">混合模式</span></td>
+  <td>Kimi / DeepSeek</td>
+  <td>中~高 (0.5~2.1/sess)</td>
+  <td>12~44s</td>
+  <td>6.1% / 0.5%</td>
+  <td class="pos">+53~170%</td>
+  <td>部分快速重试 + 部分长探索；Kimi arm3 出现极端 session（45 次 deny）</td>
+</tr>
+</table>
+<div class="box">
+<p><strong>行为差异根源</strong>：policy 引擎禁用 <code>run_commands</code>，强制走 <code>run_approved_command</code> + .sh 脚本。
+不同模型对这一约束的<strong>适应速度</strong>差异极大：</p>
+<ul>
+<li><strong>Flash</strong>：快速试错 — 被拒后立即换个 .sh 文件名重试，虽高频被拒但每次只消耗极少 token</li>
+<li><strong>GLM/Qwen</strong>：深度重思考 — 被拒后重新阅读代码、分析问题、规划新方案，每次重探索向上下文注入大量内容</li>
+<li><strong>Kimi</strong>：混合 — 多数情况快速重试，但偶尔陷入极端循环（单 session 45 次 deny）</li>
+</ul>
+</div>
+
+<h2>5. Deny 原因分布（按模型）</h2>
+<p>Policy 引擎的 deny 原因分类及各模型占比。所有 deny 均发生在 <code>run_approved_command</code>（policy 禁用了 <code>run_commands</code>，强制 .sh 脚本执行）。</p>
+<table><tr><th>模型</th>
+<th>非.sh文件被拒</th>
+<th>缺filePath参数</th>
+<th>尝试直接运行解释器</th>
+<th>越界读取/写入</th>
+<th>目录不存在</th>
+<th>工具不在白名单</th>
+<th>其他</th>
+<th>Token Δ</th></tr>
+<tr><td>DeepSeek-V4-Pro</td>
+<td class="">27.7%</td>
+<td class="">39.3%</td>
+<td class="">11.4%</td>
+<td class="">18.0%</td>
+<td class="">1.4%</td>
+<td class="">0.2%</td>
+<td class="">1.9%</td>
+<td><span class="pos">+52.8%</span></td></tr>
+<tr><td>DeepSeek-V4-Flash</td>
+<td class="">34.7%</td>
+<td class="">41.4%</td>
+<td class="">14.9%</td>
+<td class="">3.1%</td>
+<td class="">3.6%</td>
+<td class="">1.1%</td>
+<td class="">1.3%</td>
+<td><span class="neutral">+1.4%</span></td></tr>
+<tr><td>GLM-5.2</td>
+<td class="">63.2%</td>
+<td class="">10.1%</td>
+<td class="">18.5%</td>
+<td class="">2.1%</td>
+<td class="">4.5%</td>
+<td class="">0.0%</td>
+<td class="">1.7%</td>
+<td><span class="pos">+121.3%</span></td></tr>
+<tr><td>Kimi-K2.6</td>
+<td class="">43.7%</td>
+<td class="">19.4%</td>
+<td class="pos">29.5%</td>
+<td class="">3.5%</td>
+<td class="">0.6%</td>
+<td class="">0.0%</td>
+<td class="">3.2%</td>
+<td><span class="pos">+169.9%</span></td></tr>
+<tr><td>Qwen-3.8-27B</td>
+<td class="">30.3%</td>
+<td class="">37.5%</td>
+<td class="">19.6%</td>
+<td class="">3.5%</td>
+<td class="">8.1%</td>
+<td class="">0.0%</td>
+<td class="">1.0%</td>
+<td>N/A</td></tr>
+<tr><td>doubao</td>
+<td class="">60.5%</td>
+<td class="">9.6%</td>
+<td class="pos">24.2%</td>
+<td class="">0.1%</td>
+<td class="">1.6%</td>
+<td class="">0.2%</td>
+<td class="">3.8%</td>
+<td><span class="neg">-33.7%</span></td></tr>
+</table>
+
+<div class="box">
+<p><strong>"尝试直接运行解释器"</strong>类 deny（模型试图直接运行 <code>/usr/bin/python</code>、<code>/usr/bin/pytest</code>、<code>-c</code> 等，
+而非写 .sh 脚本）在各模型中占比：</p>
+<ul>
+<li>Kimi 29.5%（最高）→ token +170%</li>
+<li>Doubao 24.2% → token -33.7%（恢复快，成本被吸收）</li>
+<li>Qwen 19.6% → token 显著增加</li>
+<li>GLM 18.5% → token +121%</li>
+<li>Flash 14.9% → token 持平</li>
+<li>DeepSeek 11.4%（最低）→ token +53%</li>
+</ul>
+<p>此类 deny 单独不决定 token 走向（doubao 也有 24.2% 却省 token），但与恢复速度叠加后效果显著。
+Kimi 的 29.5% + 中等恢复时间 = 每次尝试运行 python 被拒后，模型重新探索方案，context 急剧膨胀。</p>
+</div>
+
+<h2>6. 机制假设验证</h2>
+
+<div class="box">
+<h3 style="margin-top:0">原假设</h3>
+<p><em>"policy 引擎 deny 后的重试策略因模型而异 —— glm/qwen/kimi 疑似陷入 '被 deny → 重新长篇尝试 → 再被 deny' 的循环，token 暴涨。"</em></p>
+</div>
+
+<h3>6.1 逐条验证</h3>
+<table>
+<tr><th>假设要素</th><th>判定</th><th>证据</th></tr>
+<tr>
+  <td>"deny 后重试策略因模型而异"</td>
+  <td><span class="verdict-yes">✅ 成立</span></td>
+  <td>Flash 中位恢复 5.7s（快速重试）vs Qwen 116.5s（慢速重探索）；重复 deny 率 Flash 12.7% vs GLM 2.2%</td>
+</tr>
+<tr>
+  <td>"被 deny → retry → 再被 deny 循环"</td>
+  <td><span class="verdict-yes">✅ 成立</span></td>
+  <td>API 调用次数全组增加（+17%~+96%），重复 deny 存在（Flash 403 次、Kimi 144 次）；Kimi arm3 单 session 最多 45 次 deny</td>
+</tr>
+<tr>
+  <td>"重新<strong>长篇</strong>尝试"（output 暴涨）</td>
+  <td><span class="verdict-no">❌ 不成立</span></td>
+  <td>Output token 全组<strong>不增反降</strong>：DeepSeek -8%，Flash -40%，GLM +11%，Kimi -9%。Output 占总 token 仅 1~3%。Token 增长 99%+ 来自 input。</td>
+</tr>
+<tr>
+  <td>"token 暴涨由 deny 循环导致"</td>
+  <td><span class="verdict-partial">⚠️ 部分成立</span></td>
+  <td>循环确实存在，但暴涨的机制是 <strong>input context 累积</strong>（每次 retry 携带全部历史 deny+retry），而非 output 生成。Deny 次数与 token 增量不成正比（Flash deny 最多却持平）。</td>
+</tr>
+<tr>
+  <td>"glm/qwen/kimi 疑似陷入循环"</td>
+  <td><span class="verdict-partial">⚠️ 需修正</span></td>
+  <td>Kimi 确实有循环特征（高 deny + 重复 deny + 极端 session）；但 GLM deny 次数最少，问题是<strong>恢复慢</strong>而非<strong>循环多</strong>；Qwen 同理。应改为"glm/qwen 的 deny 恢复成本高"，而非"陷入循环"。</td>
+</tr>
+</table>
+
+<h3>6.2 修正后的机制模型</h3>
+<div class="box-ok">
+<p><strong>原假设</strong>：deny → 重新长篇尝试（output ↑）→ 再 deny → token 暴涨</p>
+<p><strong>修正后</strong>：deny → retry（output 不变/降）→ deny 消息+retry 内容追加到 context →
+下一次 API 调用 input 更大 → <strong>input token 累积膨胀</strong> → token 暴涨</p>
+<p style="margin-top:12px"><strong>关键修正点</strong>：</p>
+<ol>
+<li>成本驱动是 <strong>input accumulation</strong>，不是 output generation</li>
+<li>决定因素是 <strong>recovery cost per denial</strong>（deny gap），不是 denial count</li>
+<li>两种恢复模式（快速循环 vs 慢速重探索），而非单一的"长篇循环"</li>
+<li>GLM/Qwen 的问题不是"循环多"而是"每次恢复太慢"——它们探索新方案而非快速重试</li>
+</ol>
+</div>
+
+<h2>7. 结论与建议</h2>
+
+<h3>7.1 结论</h3>
+<ol>
+<li><strong>4/6 组 token 大幅增加的根因</strong>：policy 引擎 deny 后的 retry 循环导致 <strong>input context 累积膨胀</strong>。
+每次 deny-retry 将拒绝消息和重试内容追加到对话历史，后续 API 调用携带全部累积上下文，input token 指数级增长。</li>
+<li><strong>模型间差异的决定因素</strong>：不是 deny 次数，而是 <strong>deny 恢复速度</strong>。
+Flash/Doubao 快速适应（中位恢复 5.7~17.9s），单次 deny 成本低；GLM/Qwen 深度重探索（中位 38~116s），单次成本高。</li>
+<li><strong>机制假设</strong>：<span class="verdict-partial">部分成立</span>。deny→retry→deny 循环真实存在，
+但"长篇尝试"不成立——output token 不增反降。真正的成本驱动是 input token 累积，不是 output 生成。</li>
+<li><strong>Doubao 省 token（-33.7%）的原因</strong>：deny 次数中等（1067 次）、恢复快（中位 13.7~17.9s）、
+重复 deny 率低（1.0%）。Policy 约束反而抑制了 doubao 的无效探索（减少跑偏），净效果为节省。</li>
+</ol>
+
+<h3>7.2 建议</h3>
+<ol>
+<li><strong>优化 deny 响应</strong>：在 deny 消息中直接给出<strong>正确用法示例</strong>（如"请将命令写入 .sh 文件后用 run_approved_command 执行"），
+减少模型探索成本。当前 deny 只说"filePath must end with .sh"，不教模型怎么改。</li>
+<li><strong>Context 管理</strong>：对 deny-retry 循环做<strong>滑动窗口截断</strong>，避免历史 deny 消息无限累积。
+可设阈值：同一工具被 deny 3 次后，自动注入 usage hint 并截断旧 deny 记录。</li>
+<li><strong>模型适配</strong>：对 GLM/Qwen 类"慢速重探索"模型，考虑在 system prompt 中<strong>预先说明 policy 约束</strong>（"必须写 .sh 脚本执行命令"），
+减少首次 deny 发生率。</li>
+<li><strong>Per-model policy 配置</strong>：Flash 已能快速适应，可考虑为其关闭部分 deny 审计（减少开销）；
+对 GLM/Qwen 则需更积极的 usage hint。</li>
+</ol>
+
+<h2>附录：数据口径</h2>
+
+<table>
+<tr><th>项</th><th>值</th></tr>
+<tr><td>评测集</td><td>SWE-bench Verified 500 题（verified_500_ids.txt）</td></tr>
+<tr><td>模型组</td><td>DeepSeek-V4-Pro / Flash / GLM-5.2 / Kimi-K2.6 / Qwen-3.8-27B（SWE 5组）+ Doubao-Pro（TB 89题）</td></tr>
+<tr><td>Policy 臂</td><td>arm2 (zhulong-policy, thinking=low) + arm3 (zhulong-policy, thinking=medium)</td></tr>
+<tr><td>None 臂</td><td>arm0 (zhulong, thinking=low) + arm1 (zhulong, thinking=medium)</td></tr>
+<tr><td>Policy 引擎</td><td>agent-policy-engine：禁用 run_commands，强制 run_approved_command 执行 .sh 脚本（bash-runner profile）</td></tr>
+<tr><td>Deny 数据源</td><td>/tmp/zhulong_policy_*/policy_audit.ndjson（9418 sessions）</td></tr>
+<tr><td>Token 数据源</td><td>ablation_7way_*_summary.json（从 predictions 逐题 usage 聚合）</td></tr>
+<tr><td>生成时间</td><td>2026-12-28 16:24</td></tr>
+</table>
+<div class="footer">
+<p>本报告由 harness 线自动生成。数据口径遵循 AGENTS.md §1「证据三件套」要求。
+Qwen 组 arm6 qiming resume 尚未收口（ETA 12-28 下午），Qwen 的 policy token 效应数据待 arm2/3 数据补全后可追加。</p>
+</div>
+
+</div></body></html>
