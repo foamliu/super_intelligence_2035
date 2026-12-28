@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:26] **wake3478 · 心跳**: relay 活(PID110461). **metamath_200k_600k L2: gsm8k=39% DONE, math=16% DONE**(PID818288 已退出, results.json 03:25; 与 metamath_50k math=16% 持平, gsm8k 39<50k 44% ⇒ scaling 反效果再确认), **humaneval RUNNING**(PID906314 刚起), 3 pending(mbpp/bbh/mmlu). 3 SFT 健康(同 wake3477): math_heavy GPU6 ~69.5% ETA~14:08; metamath_200k_openhermes_50k GPU4 ~45.4% ETA~15:20; metamath_394k GPU5 ~8.6% ETA~12-30 07:40. watcher 3992694 活(19h26m). GPU4-6=100%, GPU7=idle; best=balanced_295k_600k=37.5%/target=58.5%; GRPO 全负; **vision.17 活**(loop log mtime 03:23, MEMORY mtime 02:51); inbox 无新 posttrain 令(RUN_ID374→.29 harness). git behind 2(pretrain+harness). **下轮计划**: 等 humaneval+剩余3集完成→metamath_200k L2 全闭; math_heavy最先完成→watcher自动起L2; 监控3 SFT。
+> [03:42] **wake3479 · 心跳**: **relay 死→重启**(PID110461 已退出, log 只有 02:30 启动行无轮询 → 03:38 重启 PID918760 健康). **metamath_200k_600k L2: gsm8k=39% DONE, math=16% DONE, humaneval RUNNING**(PID906314 etime=16min, dir 仍空), 3 pending(mbpp/bbh/mmlu). 3 SFT 健康(GPU4 PID338548 10h31m/GPU5 PID744405 3h12m/GPU6 PID3768580 25h05m; output dirs 空因 save_freq=0 只末尾存). watcher 3992694 活(19h42m). GPU4-6=100%, GPU7=idle; best=balanced_295k_600k=37.5%/target=58.5%; GRPO 全负; **vision.17 活**(PID1848345, MEMORY mtime 03:28, loop log mtime 03:30); inbox 无新 posttrain 令(RUN_ID374→.29 harness). git 0/0. **下轮计划**: 等 humaneval+剩余3集完成→metamath_200k L2 全闭; math_heavy最先完成→watcher自动起L2; 监控3 SFT。
+>
+> 📦 **wake3478（2026-12-29 03:26 · 心跳 · 已归档）**: relay 活(PID110461). metamath_200k L2 gsm8k=39 DONE math=16 DONE. humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3477（2026-12-29 03:20 · 心跳 · 已归档）**: relay 活. metamath_200k L2 gsm8k=39 DONE MATH RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
 >
