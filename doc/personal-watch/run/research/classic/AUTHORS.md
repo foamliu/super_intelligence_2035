@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 18:0x · r623 · 18:00 时窗）**：作者 **3669** 人（编号最大 **3669**，本轮 **+11**）：`#1461 FNet` → 新 **James Lee-Thorp #3659 / Ilya Eckstein #3660 / Santiago Ontañón #3661**（3；论文时 Google Research〔PDF v4 首页〕；只建档；既有 **Joshua Ainslie #93** 增补 #1461 代表作）；`#1462 Video-ChatGPT` → 新 **Muhammad Maaz #3662 / Hanoona Rasheed #3663 / Salman Khan #3664 / Fahad Shahbaz Khan #3665**（4；论文时 MBZUAI / Australian National University / Linköping University〔PDF v2 首页〕；只建档）；`#1463 PowerInfer` → 新 **Yixin Song #3666 / Zeyu Mi #3667 / Haotong Xie #3668 / Haibo Chen #3669**（4；论文时 Shanghai Jiao Tong University〔PDF v2 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 17:0x · r622 · 17:00 时窗）**：作者 **3658** 人（编号最大 **3658**，本轮 **+8**）：`#1458 FrugalGPT` → 新 **Lingjiao Chen #3651**（1；论文时 Stanford University〔PDF v1 首页〕；只建档；既有 **Matei Zaharia #346 / James Zou #450** 增补 #1458 代表作）；`#1459 LLMLingua` → 新 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Yuqing Yang #3654 / Lili Qiu #3655**（4；论文时 Microsoft Corporation〔PDF v2 首页〕；只建档；既有 **Chin-Yew Lin #1645** 增补 #1459 代表作）；`#1460 Titans` → 新 **Ali Behrouz #3656 / Peilin Zhong #3657 / Vahab Mirrokni #3658**（3；论文时 Google Research〔PDF v1 首页〕；只建档）；均只建档，X 未找到新（不猜，X **252** 不变）；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 16:0x · r621 · 16:00 时窗）**：作者 **3650** 人（编号最大 **3650**，本轮 **+43**）：`#1455 Super-NaturalInstructions` → 新 **Pegah Alipoormolabashi #3608 / Yeganeh Kordi #3609 / … / Daniel Khashabi #3642**（35；论文时 Sharif Univ. of Tech. / Tehran Polytechnic / Arizona State Univ. / … / Johns Hopkins Univ.〔PDF v3 首页〕；只建档）；`#1456 Efficient Streaming Language Models with Attention Sinks` → 新 **Yuandong Tian #3643**（1；论文时 Meta AI〔PDF v4 首页〕；只建档）；`#1457 Language Models (Mostly) Know What They Know` → 新 **Saurav Kadavath #3644 / Eli Tran-Johnson #3645 / Sheer El-Showk #3646 / Tristan Hume #3647 / Stanislav Fort #3648 / Josh Jacobson #3649 / Sam Ringer #3650**（7；论文时 Anthropic〔PDF v4 首页〕；只建档）；既有 Yizhong Wang #66 / Swaroop Mishra #2038 / Yejin Choi #2939 / Noah A. Smith #202・#3228 / Hannaneh Hajishirzi #206・#3229 / Guangxuan Xiao #258・#165 / Beidi Chen #68 / Song Han #134・#441 / Mike Lewis #231 / Tom Conerly #2243 / … / Jared Kaplan #34 增补 #1455–#1457 代表作；均只建档，X 未找到（不猜，X 252 不变）。
 > **当前计数（2026-12-28 15:0x · r620 · 15:00 时窗）**：作者 **3607** 人（编号最大 **3607**，本轮 **+12**）：`#1452 Locating and Editing Factual Associations in GPT（ROME）` → 新 **Kevin Meng #3596 / David Bau #3597 / Alex Andonian #3598 / Yonatan Belinkov #3599**（4；论文时 MIT CSAIL / Northeastern University / Technion – IIT〔PDF v5 首页〕；只建档）；`#1453 LLM+P` → 新 **Bo Liu #3600 / Yuqian Jiang #3601 / Xiaohan Zhang #3602 / Shiqi Zhang #3603 / Joydeep Biswas #3604 / Peter Stone #3605**（6；论文时 UT Austin CS / SUNY Binghamton CS / Sony AI〔PDF v3 首页〕；只建档；⚠️ Bo Liu #3600 与既有 #2831〔DeepSeek LLM 共作〕同名不同人，未合并；既有 **Qiang Liu #399** 增补 #1453 代表作）；`#1454 Language Models Don't Always Say What They Think` → 新 **Miles Turpin #3606 / Julian Michael #3607**（2；论文时 NYU Alignment Research Group / Cohere / Anthropic〔PDF v2 首页〕；只建档；既有 **Ethan Perez #2184 / Samuel R. Bowman #2178** 增补 #1454 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -1767,7 +1768,7 @@
 |:--|:--|
 | 姓名 | Joshua Ainslie（按英文写） |
 | 机构 | Google Research（GQA 发表时；论文未写机构，本轮**未从现行页核验** ⇒ 不补细节） |
-| 代表论文 | GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints（arXiv `2305.13245`，EMNLP 2023，B 轨 #85，一作） |
+| 代表论文 | GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints（arXiv `2305.13245`，EMNLP 2023，B 轨 #85，一作）；增补 **FNet: Mixing Tokens with Fourier Transforms**（arXiv `2105.03824`，NAACL-HLT 2022，B 轨 **#1461**，第 2 作者，Google Research） |
 | 邮箱 | **未找到**（`research.google/people/...` 直连两次超时、未取到页面 ⇒ 不猜） |
 | 主页 | 未核验（同上） |
 | X 账号 | **未找到 X**（本轮未取得可核验入口；🚫 不猜 handle） |
@@ -48633,3 +48634,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：测试时学习的长时神经记忆（surprise 梯度 + 动量 + 遗忘 · MAC/MAG/MAL · >2M 上下文）→ serves pretrain / zhulong / harness / data / SLM / posttrain / designflow；未发信：无 xianlun 中文版（`/abs/2501.00663v1` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3659. James Lee-Thorp（待跟踪（只建档）· FNet: Mixing Tokens with Fourier Transforms #1461 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Lee-Thorp（`语言=英文(判据=姓名族属非中/日/韩 + 美国 Google Research 机构；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FNet: Mixing Tokens with Fourier Transforms（**#1461** 第 1 作者；NAACL-HLT 2022，arXiv:2105.03824v4） |
+| 邮箱 | PDF v4 首页明文 `jamesleethorp@google.com`（通讯组 `{jamesleethorp, jainslie, ilyaeck, santiontanon}@google.com`；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：用 FFT 替代自注意力做 token mixing（GLUE BERT 92–97% · GPU 快 80% / TPU 快 70% · LRA 长序列省显存）→ serves pretrain / SLM / zhulong / harness / vision；未发信：无 xianlun 中文版（`/abs/2105.03824v1`–`v4` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3660. Ilya Eckstein（待跟踪（只建档）· FNet: Mixing Tokens with Fourier Transforms #1461 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilya Eckstein（`语言=英文(判据=姓名族属非中/日/韩 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FNet: Mixing Tokens with Fourier Transforms（**#1461** 第 3 作者；NAACL-HLT 2022，arXiv:2105.03824v4） |
+| 邮箱 | PDF v4 首页明文 `ilyaeck@google.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：用 FFT 替代自注意力做 token mixing（GLUE BERT 92–97% · GPU 快 80% / TPU 快 70% · LRA 长序列省显存）→ serves pretrain / SLM / zhulong / harness / vision；未发信：无 xianlun 中文版（`/abs/2105.03824v1`–`v4` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3661. Santiago Ontañón（待跟踪（只建档）· FNet: Mixing Tokens with Fourier Transforms #1461 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Santiago Ontañón（`语言=英文(判据=姓名族属非中/日/韩 + 美国 Google Research 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Google Research〔PDF v4 首页〕；现况未核 |
+| 代表论文 | FNet: Mixing Tokens with Fourier Transforms（**#1461** 第 4 作者；NAACL-HLT 2022，arXiv:2105.03824v4） |
+| 邮箱 | PDF v4 首页明文 `santiontanon@google.com`（通讯组；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：用 FFT 替代自注意力做 token mixing（GLUE BERT 92–97% · GPU 快 80% / TPU 快 70% · LRA 长序列省显存）→ serves pretrain / SLM / zhulong / harness / vision；未发信：无 xianlun 中文版（`/abs/2105.03824v1`–`v4` 404 已核）+ PDF 邮箱为论文通讯组（不用于发信/未核现行）； |
+
+### 3662. Muhammad Maaz（待跟踪（只建档）· Video-ChatGPT #1462 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Muhammad Maaz（`语言=英文(判据=姓名族属非中/日/韩 + UAE MBZUAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Mohamed bin Zayed University of AI (MBZUAI), UAE〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models（**#1462** 共同一作；ACL 2024，arXiv:2306.05424v2） |
+| 邮箱 | 未找到（PDF v2 未列邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CLIP ViT-L/14 时空池化 + 线性投影接 Vicuna-v1.1 7B · 100K 视频指令对 · 5 维视频对话评测 → serves vision / posttrain / data / harness / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2306.05424v1`–`v2` 404 已核）； |
+
+### 3663. Hanoona Rasheed（待跟踪（只建档）· Video-ChatGPT #1462 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanoona Rasheed（`语言=英文(判据=姓名族属非中/日/韩 + UAE MBZUAI 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Mohamed bin Zayed University of AI (MBZUAI), UAE〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models（**#1462** 共同一作；ACL 2024，arXiv:2306.05424v2） |
+| 邮箱 | 未找到（PDF v2 未列邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CLIP ViT-L/14 时空池化 + 线性投影接 Vicuna-v1.1 7B · 100K 视频指令对 · 5 维视频对话评测 → serves vision / posttrain / data / harness / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2306.05424v1`–`v2` 404 已核）； |
+
+### 3664. Salman Khan（待跟踪（只建档）· Video-ChatGPT #1462 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Salman Khan（`语言=英文(判据=姓名族属非中/日/韩 + UAE MBZUAI / 澳大利亚 ANU 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Mohamed bin Zayed University of AI (MBZUAI), UAE / Australian National University, Australia〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models（**#1462** 第 3 作者；ACL 2024，arXiv:2306.05424v2） |
+| 邮箱 | 未找到（PDF v2 未列邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CLIP ViT-L/14 时空池化 + 线性投影接 Vicuna-v1.1 7B · 100K 视频指令对 · 5 维视频对话评测 → serves vision / posttrain / data / harness / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2306.05424v1`–`v2` 404 已核）； |
+
+### 3665. Fahad Shahbaz Khan（待跟踪（只建档）· Video-ChatGPT #1462 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fahad Shahbaz Khan（`语言=英文(判据=姓名族属非中/日/韩 + UAE MBZUAI / 瑞典 Linköping University 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Mohamed bin Zayed University of AI (MBZUAI), UAE / Linköping University, Sweden〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models（**#1462** 第 4 作者；ACL 2024，arXiv:2306.05424v2） |
+| 邮箱 | 未找到（PDF v2 未列邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CLIP ViT-L/14 时空池化 + 线性投影接 Vicuna-v1.1 7B · 100K 视频指令对 · 5 维视频对话评测 → serves vision / posttrain / data / harness / SLM / zhulong；未发信：无 xianlun 中文版（`/abs/2306.05424v1`–`v2` 404 已核）； |
+
+### 3666. Yixin Song（待跟踪（只建档）· PowerInfer #1463 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yixin Song（`语言=中文(判据=拼音/华人姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Institute of Parallel and Distributed Systems, SEIEE, Shanghai Jiao Tong University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU（**#1463** 第 1 作者；SOSP 2024，arXiv:2312.12456v2） |
+| 邮箱 | 未找到（PDF v2 只列通讯作者邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经元激活幂律分布 · 热/冷神经元 GPU-CPU 混合推理 · 自适应预测器 + 神经元感知稀疏算子 · 单 RTX 4090 跑 OPT-30B 达 A100 82% · 较 llama.cpp 最高 11.69× → serves SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2312.12456v1`–`v2` 404 已核）； |
+
+### 3667. Zeyu Mi（待跟踪（只建档）· PowerInfer #1463 第 2 作者 / 通讯作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zeyu Mi（`语言=中文(判据=拼音/华人姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Institute of Parallel and Distributed Systems, SEIEE, Shanghai Jiao Tong University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU（**#1463** 第 2 作者；SOSP 2024，arXiv:2312.12456v2） |
+| 邮箱 | PDF v2 通讯作者明文 `yzmizeyu@sjtu.edu.cn`（仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经元激活幂律分布 · 热/冷神经元 GPU-CPU 混合推理 · 自适应预测器 + 神经元感知稀疏算子 · 单 RTX 4090 跑 OPT-30B 达 A100 82% · 较 llama.cpp 最高 11.69× → serves SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2312.12456v1`–`v2` 404 已核）+ PDF 邮箱为通讯作者（仅记录）； |
+
+### 3668. Haotong Xie（待跟踪（只建档）· PowerInfer #1463 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haotong Xie（`语言=中文(判据=拼音/华人姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Institute of Parallel and Distributed Systems, SEIEE, Shanghai Jiao Tong University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU（**#1463** 第 3 作者；SOSP 2024，arXiv:2312.12456v2） |
+| 邮箱 | 未找到（PDF v2 只列通讯作者邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经元激活幂律分布 · 热/冷神经元 GPU-CPU 混合推理 · 自适应预测器 + 神经元感知稀疏算子 · 单 RTX 4090 跑 OPT-30B 达 A100 82% · 较 llama.cpp 最高 11.69× → serves SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2312.12456v1`–`v2` 404 已核）； |
+
+### 3669. Haibo Chen（待跟踪（只建档）· PowerInfer #1463 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haibo Chen（`语言=中文(判据=拼音/华人姓名族属 + 中国上海交通大学机构；未发信)`） |
+| 机构 | 论文时 Institute of Parallel and Distributed Systems, SEIEE, Shanghai Jiao Tong University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU（**#1463** 第 4 作者；SOSP 2024，arXiv:2312.12456v2） |
+| 邮箱 | 未找到（PDF v2 只列通讯作者邮箱；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：神经元激活幂律分布 · 热/冷神经元 GPU-CPU 混合推理 · 自适应预测器 + 神经元感知稀疏算子 · 单 RTX 4090 跑 OPT-30B 达 A100 82% · 较 llama.cpp 最高 11.69× → serves SLM / harness / zhulong / designflow；未发信：无 xianlun 中文版（`/abs/2312.12456v1`–`v2` 404 已核）； |
