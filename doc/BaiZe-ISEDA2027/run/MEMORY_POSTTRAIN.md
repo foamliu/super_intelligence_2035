@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:2x] **wake3393 · 心跳**: relay 活(PID3866572 RUN_ID374); 3 SFT 健康(magicoder PID3162685 GPU4-100% step6160/7684=80.1% 13.9s/step ETA~3.5h→~15:00 loss0.15-0.57 / math_heavy PID3768580 GPU6-100% step2540/10507=24.2% 12.1s/step ETA~26.7h→12-29 14:00 loss0.28-0.76 / metamath PID3990778 GPU5-100% step1240/6250=19.8% 9.3s/step ETA~12.9h→12-29 00:15 loss0.13-0.28); combined_math_80k_600k L2 eval: gsm8k=31% DONE, math=17% DONE, humaneval RUNNING(started 10:45 model loaded gen中, PID4146323), wait script PID3671888 alive chains 3 more(mbpp/bbh/mmlu); **vision.17 活**(loop PID1848345, opencode PID4005862, MEMORY_VISION.md mtime 11:04); inbox RUN_ID374 targets .29 harness非posttrain; git 0/0; disk /nas_data 89% 15T free. 无新令·纯心跳.
+> [11:2x] **wake3392 · 心跳**: relay 活(started 10:07 RUN_ID374); 3 SFT 健康(magicoder PID3162685 GPU4-100% step6090/7684=79.3% 13.9s/step ETA~3.7h→~15:00 loss0.23-0.77 / math_heavy PID3768580 GPU6-100% step2450/10507=23.3% 12.1s/step ETA~27h→12-29 14:00 loss0.18-0.92 / metamath PID3990778 GPU5-100% step1120/6250=17.9% 9.3s/step ETA~13.2h→12-29 00:00 loss0.10-0.39); combined_math_80k_600k L2 eval: gsm8k=31% DONE, math=17% DONE, humaneval RUNNING(started 10:45 model loaded gen中), wait script PID3671888 alive chains 3 more(mbpp/bbh/mmlu); **vision.17 活**(MEMORY_VISION.md mtime 09:40); inbox RUN_ID374 targets .29 harness非posttrain; git 0/0; disk /nas_data 89% 15T free. 无新令·纯心跳.
 >
 > 📦 **wake3384~3391（2026-12-28 09:56~11:12 · 心跳 · 已归档）**：relay 活; magicoder 75.5→79.3%; math_heavy 20.4→23.3%; metamath 11.5→17.9%; combined_math L2 gsm8k=31% math=17% DONE humaneval RUNNING; vision.17 活; 无新令。
 >
@@ -94,9 +94,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step6160/7684(80.1%) 13.9s/step ETA~3.5h→~15:00 | ✅ 训练中 |
-| 5 | **metamath_200k_600k SFT** (PID 3990778): 600k base + 200k pure metamath, lr=5e-5 bs=2 ga=16, 1ep. step1240/6250(19.8%) 9.3s/step ETA~12.9h→12-29 00:15 | ✅ 训练中 |
-| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step2540/10507(24.2%) 12.1s/step ETA~26.7h→12-29 14:00 | ✅ 训练中 |
+| 4 | **combined_magicoder_245k SFT** (PID 3162685): 480k base + magicoder_245k, lr=5e-5, 1ep. step5950/7684(77.4%) 13.9s/step ETA~6.7h→~17:10 | ✅ 训练中 |
+| 5 | **metamath_200k_600k SFT** (PID 3990778): 600k base + 200k pure metamath, lr=5e-5 bs=2 ga=16, 1ep. step920/6250(14.7%) 9.3s/step ETA~13.8h→12-29 00:15 | ✅ 训练中 |
+| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step2300/10507(21.9%) 12.1s/step ETA~27.6h→12-29 14:00 | ✅ 训练中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
