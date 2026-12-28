@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [23:33] **wake3458 · 心跳**: **3 SFT 健康**: metamath_200k_600k GPU5 step6050/6250(96.8%) loss0.07-0.24 9.2s ETA~30min→~00:05；math_heavy_300k_600k GPU6 step6190/10507(58.9%) loss0.15-0.47 12.1s ETA~14.3h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step2210/7812(28.3%) loss0.07-0.75 10.1s ETA~15.7h→~15:15；**4 wait scripts 活**(3992694/3840749/593346/3164596)；**magicoder_245k L2**: gsm8k=33%/math=14%/humaneval=17% DONE, **mbpp RUNNING**(PID668235 29min CPU mamba-fallback), bbh/mmlu 未起；relay 活(PID110461 ppid1 started23:08)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345, MEMORY mtime22:53)；inbox 无新 posttrain 令(RUN_ID374→.29 harness)；git pull --rebase 有 MEMORY_PRETRAIN_2B.md 冲突→已 resolve(theirs)。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder mbpp 等完续 bbh/mmlu；math_heavy/openhermes 继续监控。
+> [23:51] **wake3459 · 心跳**: **3 SFT 健康**: metamath_200k_600k GPU5 step6160/6250(98.6%) loss0.14 9.2s ETA~14min→~00:05；math_heavy_300k_600k GPU6 step6270/10507(59.7%) loss0.13 12.1s ETA~14h→~14:00；metamath_200k_openhermes_50k_600k GPU4 step2320/7812(29.7%) loss0.14 10.1s ETA~15.4h→~15:15；**4 wait scripts 活**(3992694/3840749/593346/3164596)；**magicoder_245k L2**: gsm8k=33%/math=14%/humaneval=17% DONE, **mbpp RUNNING**(PID668235 46min CPU mamba-fallback), bbh/mmlu 未起；relay 活(PID110461 ppid1 etime10.5h)；best=balanced_295k_600k=37.5% / target=58.5%；GRPO 全负；**vision.17 活**(loop PID1848345, MEMORY mtime22:53)；inbox 无新 posttrain 令(RUN_ID374→.29 harness)；git 0/0。**下轮计划**: metamath_200k_600k 即将完成→wait_sft 自动起 L2；magicoder mbpp 等完续 bbh/mmlu；math_heavy/openhermes 继续监控。
+>
+> 📦 **wake3458（2026-12-28 23:33 · 心跳 · 已归档）**：3 SFT 推进(metamath 96.8%/math_heavy 58.9%/openhermes 28.3%); magicoder mbpp RUNNING; 4 wait scripts alive; vision.17 活; 无新令。
 >
 > 📦 **wake3457（2026-12-28 23:24 · 心跳 · 已归档）**：relay 去重; magicoder mbpp RUNNING; 3 SFT 推进(metamath 95.7%/math_heavy 58.4%/openhermes 27.6%); vision.17 活; 无新令。
 >
