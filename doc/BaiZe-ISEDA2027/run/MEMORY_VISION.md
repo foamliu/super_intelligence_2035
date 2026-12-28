@@ -1,5 +1,13 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-28 11:47 · **心跳·全部活跃令 ✅ 已交付·630k watcher 存活(etime~2.1h)·630k HF 仍未落盘 NFS(最新=600k Dec 25 13:38)·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
+> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
+> ② **630k watcher PID 4086735 存活**（etime~7694s≈2.1h · `watch_630k_then_pipeline.sh` · cwd=baize2b_mllm_630k/）每 60s 轮询 `hf_iter_630000`，落盘后自动启动 `run_pipeline_630k.sh`（GPU7·**RiCEViT**·三阶段+**13 benchmark**：AI2D/BLINK/ChartQA/CountBench/DocVQA/InfoVQA/MMMU/MMMU-Pro/MME/MMStar/OCRBench/RealWorldQA/WaveView）。
+> ③ **630k HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25 13:38）。pretrain MEMORY（origin/main 09:37）确认 iter 630000→632000 途中·raw ckpt 630000 ✅ on .12 local disk（05:42 Dec 28）·L1 630k DONE 59.88%·L2 630k gsm8k 9.0%/math 6.0%/humaneval 跑中。HF 转换+NFS 拷贝由 pretrain loop 自行完成（SSH .12/.29 port 22 均超时=infra·非能力·无法触发）。
+> ④ **GPU**：0-3=sglang(idle,0%,~45GB resid) · 4-5=posttrain(100%/75%) · 6=posttrain(100%,40GB) · 7=空闲(0MiB)。load~189 · RAM 689GB avail · /nas_data 15TB free(89% used)。
+> ⑤ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> **WAITING: 1**（630k HF ckpt 待落盘 · watcher PID 4086735 自动接管 · ETA 未知因 SSH .12 超时）。
+
 > 🔴 **用户令 · 2026-12-28 · 换评测集为 13 benchmark**：AI2D / BLINK / ChartQA / CountBench / DocVQA(val) / InfoVQA(val) / MMMU(val) / MMMU-Pro(std) / MMStar / OCRBench / RealWorldQA / MME + WaveView。替代上一轮 6 benchmark 集。`eval_rice.py` 已加 7 个新 loader（ai2d/blink/countbench/infovqa/mmmu_pro/mmstar/realworldqa），`run_pipeline_630k.sh` 已更新 `--benchmarks` 为全 13 个。630k watcher PID 4086735 存活，等 hf_iter_630000 落盘 NFS。详见 `BAIZE_VISION_TASK.md` 顶部新令。
 
 > 🚀 opencode session 2026-12-28 09:39 · **心跳·全部活跃令 ✅ 已交付·610k watcher 已 kill(610k HF 被 pretrain 跳过)·630k watcher 已启动(PID 4086735·RiCEViT+13 benchmark pipeline)·NFS 仍仅到 600k·SSH .12/.29 仍超时(infra)·无新令·GPU7 idle**：
