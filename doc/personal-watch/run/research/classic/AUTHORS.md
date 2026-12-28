@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-28 15:0x · r620 · 15:00 时窗）**：作者 **3607** 人（编号最大 **3607**，本轮 **+12**）：`#1452 Locating and Editing Factual Associations in GPT（ROME）` → 新 **Kevin Meng #3596 / David Bau #3597 / Alex Andonian #3598 / Yonatan Belinkov #3599**（4；论文时 MIT CSAIL / Northeastern University / Technion – IIT〔PDF v5 首页〕；只建档）；`#1453 LLM+P` → 新 **Bo Liu #3600 / Yuqian Jiang #3601 / Xiaohan Zhang #3602 / Shiqi Zhang #3603 / Joydeep Biswas #3604 / Peter Stone #3605**（6；论文时 UT Austin CS / SUNY Binghamton CS / Sony AI〔PDF v3 首页〕；只建档；⚠️ Bo Liu #3600 与既有 #2831〔DeepSeek LLM 共作〕同名不同人，未合并；既有 **Qiang Liu #399** 增补 #1453 代表作）；`#1454 Language Models Don't Always Say What They Think` → 新 **Miles Turpin #3606 / Julian Michael #3607**（2；论文时 NYU Alignment Research Group / Cohere / Anthropic〔PDF v2 首页〕；只建档；既有 **Ethan Perez #2184 / Samuel R. Bowman #2178** 增补 #1454 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 14:0x · r619 · 14:00 时窗）**：作者 **3595** 人（编号最大 **3595**，本轮 **+9**）：`#1449 Cognitive Architectures for Language Agents` → 新 **Theodore R. Sumers #3587 / Thomas L. Griffiths #3588**（2；论文时 Princeton University〔PDF v3 首页〕；只建档；既有 **Shunyu Yao #9 / Karthik Narasimhan #29** 增补 #1449 代表作）；`#1450 AutoCodeRover` → 新 **Yuntong Zhang #3589 / Haifeng Ruan #3590 / Zhiyu Fan #3591 / Abhik Roychoudhury #3592**（4；论文时 National University of Singapore〔PDF v3 首页〕；只建档）；`#1451 Mixture-of-Agents` → 新 **Junlin Wang #3593 / Jue Wang #3594 / Ben Athiwaratkun #3595**（3；论文时 Duke University / Together AI / University of Chicago / Stanford University〔PDF v1 首页〕；只建档；既有 **Ce Zhang #3553** 增补 #1451 代表作〔同名同一人疑似：ETH Zurich → University of Chicago / Together AI，未核〕、**James Zou #450** 增补 #1451 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 13:0x · r618 · 13:00 时窗）**：作者 **3586** 人（编号最大 **3586**，本轮 **+13**）：`#1446 Bottom-Up and Top-Down Attention` → 新 **Peter Anderson #3574 / Xiaodong He #3575 / Chris Buehler #3576 / Damien Teney #3577 / Mark Johnson #3578 / Stephen Gould #3579**（6；论文时 Australian National University / JD AI Research / Microsoft Research / University of Adelaide / Macquarie University〔PDF 首页〕；只建档；既有 **Lei Zhang #3539** 增补 #1446 代表作〔同名同机构 Microsoft，疑似同一人未核〕）；`#1447 Regularized Evolution` → 新 **Esteban Real #3580 / Alok Aggarwal #3581**（2；论文时 Google Brain, Mountain View〔PDF 首页〕；只建档；既有 **Yanping Huang #2015 / Quoc V. Le #247・#446** 增补 #1447 代表作）；`#1448 nnU-Net` → 新 **Fabian Isensee #3582 / Paul F. Jäger #3583 / Simon A. A. Kohl #3584 / Jens Petersen #3585 / Klaus H. Maier-Hein #3586**（5；论文时 DKFZ / University of Heidelberg / Heidelberg University Hospital〔PDF v1 首页〕；只建档）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
 > **当前计数（2026-12-28 12:0x · r617 · 12:00 时窗）**：作者 **3573** 人（编号最大 **3573**，本轮 **+5**）：`#1443 MASS` → 新 0（既有 **Kaitao Song #2539 / Xu Tan #2695 / Tao Qin #2696 / Jianfeng Lu #3053 / Tie-Yan Liu #1310** 增补 #1443 代表作）；`#1444 ENAS` → 新 **Hieu Pham #3569 / Melody Y. Guan #3570**（2；论文时 Google Brain / Language Technology Institute, Carnegie Mellon University / Department of Computer Science, Stanford University〔PDF 首页〕；只建档；既有 **Barret Zoph #445・#622 / Quoc V. Le #247・#446 / Jeff Dean #92** 增补 #1444 代表作）；`#1445 HRNet` → 新 **Ke Sun #3571 / Dong Liu #3572 / Jingdong Wang #3573**（3；论文时 University of Science and Technology of China / Microsoft Research Asia〔PDF 首页〕；只建档；既有 **Bin Xiao #336** 增补 #1445 代表作）；均只建档，X **252** 不变〔新作者均未找到可核 X，不猜〕；语言判据见各条 `语言=…(判据=…)`。
@@ -6004,7 +6005,7 @@
 |:--|:--|
 | 姓名 | Qiang Liu（拼音名；汉字未核，不猜）（`语言=中文(判据=华人姓名族属 Liu Qiang)`） |
 | 机构 | **University of Texas at Austin**（Computer Science，Associate Professor；本人主页 2026-11-26 在线） |
-| 代表论文 | **Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow**（`2209.03003`，B 轨 #434，末位作者 / 资深） |
+| 代表论文 | **Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow**（`2209.03003`，B 轨 #434，末位作者 / 资深） · **LLM+P: Empowering Large Language Models with Optimal Planning Proficiency**（**#1453** 四作；arXiv:2304.11477v3，2023 预印本） |
 | 邮箱 | **`lqiang@cs.utexas.edu`**（本人主页 <https://www.cs.utexas.edu/~lqiang/> `HTTP 200` / **12,333 B**，页内反爬空格明文 `lqiang @ cs.utex as .edu` ⇒ 还原；另有 `qiang.liu.research@gmail.com`，本次未用；**A 级**） |
 | 主页 | <https://www.cs.utexas.edu/~lqiang/>（`200` / 12,333 B） |
 | X 账号 | **未找到 X**（主页仅有 `x.com/s` 分享链接，无本人 handle；不猜） |
@@ -29286,7 +29287,7 @@
 |:--|:--|
 | 姓名 | Samuel R. Bowman（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十二作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十二作；arXiv:2401.05566v3（2024 预印本）） · **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**（**#1454** 末作；NeurIPS 2023，arXiv:2305.04388v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29370,7 +29371,7 @@
 |:--|:--|
 | 姓名 | Ethan Perez（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） · Red Teaming Language Models with Language Models（**#1315** 一作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） · Red Teaming Language Models with Language Models（**#1315** 一作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） · **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**（**#1454** 三作；NeurIPS 2023，arXiv:2305.04388v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） · Red Teaming Language Models with Language Models PDF 首页 2022 明文 `perez@nyu.edu`（仅记录、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47811,3 +47812,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MoA（多 LLM 聚合 + 评测/成本分析）→ serves posttrain / harness / SLM / zhulong / data / pretrain / vision / designflow；未发信：无 xianlun 中文版（`/abs/2406.04692v1` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3596. Kevin Meng（待跟踪（只建档）· Locating and Editing Factual Associations in GPT（ROME）#1452 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kevin Meng（`语言=中文(判据=拼音姓名族属 + 美国 MIT CSAIL 机构；未发信)`） |
+| 机构 | 论文时 MIT CSAIL〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 共同一作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 邮箱 | PDF v5 首页明文 `mengk@mit.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ROME（因果追踪定位 + 秩一权重编辑 · CounterFact / zsRE）→ serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2202.05262v1`–`v5` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3597. David Bau（待跟踪（只建档）· Locating and Editing Factual Associations in GPT（ROME）#1452 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Bau（`语言=英文(判据=英文姓名族属 + 美国 Northeastern University 机构；未发信)`） |
+| 机构 | 论文时 Northeastern University〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 共同一作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 邮箱 | PDF v5 首页明文 `davidbau@northeastern.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ROME / 模型编辑与可解释性 → serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2202.05262v1`–`v5` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3598. Alex Andonian（待跟踪（只建档）· Locating and Editing Factual Associations in GPT（ROME）#1452 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Andonian（`语言=英文(判据=亚美尼亚/美国姓名族属 + 美国 MIT CSAIL 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 MIT CSAIL〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 三作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 邮箱 | PDF v5 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ROME 模型编辑 → serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2202.05262v1`–`v5` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3599. Yonatan Belinkov（待跟踪（只建档）· Locating and Editing Factual Associations in GPT（ROME）#1452 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yonatan Belinkov（`语言=英文(判据=希伯来姓名族属 + 以色列 Technion – IIT 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Technion – IIT〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Locating and Editing Factual Associations in GPT（**#1452** 末作；NeurIPS 2022，arXiv:2202.05262v5） |
+| 邮箱 | PDF v5 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ROME 模型编辑 / 因果分析 → serves posttrain / data / harness / zhulong / pretrain / SLM / designflow；未发信：无 xianlun 中文版（`/abs/2202.05262v1`–`v5` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3600. Bo Liu（待跟踪（只建档）· LLM+P #1453 共同一作；⚠️ 同名不同人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bo Liu（`语言=中文(判据=拼音姓名族属 + 美国 UT Austin 机构；未发信)`） |
+| 机构 | 论文时 The University of Texas at Austin, Department of Computer Science〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM+P: Empowering Large Language Models with Optimal Planning Proficiency（**#1453** 共同一作；arXiv:2304.11477v3，2023 预印本） |
+| 邮箱 | PDF v3 首页明文 `bliu@cs.utexas.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM+P（NL→PDDL→经典规划器）→ serves designflow / harness / zhulong / data / pretrain / SLM / posttrain；⚠️ 与既有 #2831 Bo Liu（DeepSeek LLM 共作）同名不同机构人员，**未合并**；未发信：无 xianlun 中文版（`/abs/2304.11477v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3601. Yuqian Jiang（待跟踪（只建档）· LLM+P #1453 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuqian Jiang（`语言=中文(判据=拼音姓名族属 + 美国 UT Austin 机构；未发信)`） |
+| 机构 | 论文时 The University of Texas at Austin, Department of Computer Science〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM+P: Empowering Large Language Models with Optimal Planning Proficiency（**#1453** 共同一作；arXiv:2304.11477v3，2023 预印本） |
+| 邮箱 | PDF v3 首页明文 `jiangyuqian@utexas.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM+P（结构化规划）→ serves designflow / harness / zhulong / data / pretrain / SLM / posttrain；未发信：无 xianlun 中文版（`/abs/2304.11477v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3602. Xiaohan Zhang（待跟踪（只建档）· LLM+P #1453 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaohan Zhang（`语言=中文(判据=拼音姓名族属 + 美国 SUNY Binghamton 机构；未发信)`） |
+| 机构 | 论文时 State University of New York at Binghamton, Department of Computer Science〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM+P: Empowering Large Language Models with Optimal Planning Proficiency（**#1453** 三作；arXiv:2304.11477v3，2023 预印本） |
+| 邮箱 | PDF v3 首页明文 `xzhan244@binghamton.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM+P（机器人规划）→ serves designflow / harness / zhulong / data / pretrain / SLM / posttrain；未发信：无 xianlun 中文版（`/abs/2304.11477v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3603. Shiqi Zhang（待跟踪（只建档）· LLM+P #1453 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shiqi Zhang（`语言=中文(判据=拼音姓名族属 + 美国 SUNY Binghamton 机构；未发信)`） |
+| 机构 | 论文时 State University of New York at Binghamton, Department of Computer Science〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM+P: Empowering Large Language Models with Optimal Planning Proficiency（**#1453** 五作；arXiv:2304.11477v3，2023 预印本） |
+| 邮箱 | PDF v3 首页明文 `zhangs@binghamton.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM+P / 机器人规划 → serves designflow / harness / zhulong / data / pretrain / SLM / posttrain；未发信：无 xianlun 中文版（`/abs/2304.11477v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3604. Joydeep Biswas（待跟踪（只建档）· LLM+P #1453 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joydeep Biswas（`语言=英文(判据=印度姓名族属 + 美国 UT Austin 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 The University of Texas at Austin, Department of Computer Science〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM+P: Empowering Large Language Models with Optimal Planning Proficiency（**#1453** 六作；arXiv:2304.11477v3，2023 预印本） |
+| 邮箱 | PDF v3 首页明文 `joydeep@cs.utexas.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM+P / 机器人规划 → serves designflow / harness / zhulong / data / pretrain / SLM / posttrain；未发信：无 xianlun 中文版（`/abs/2304.11477v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3605. Peter Stone（待跟踪（只建档）· LLM+P #1453 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peter Stone（`语言=英文(判据=英文姓名族属 + 美国 UT Austin / Sony AI 机构；未发信)`） |
+| 机构 | 论文时 The University of Texas at Austin, Department of Computer Science / Sony AI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM+P: Empowering Large Language Models with Optimal Planning Proficiency（**#1453** 末作；arXiv:2304.11477v3，2023 预印本） |
+| 邮箱 | PDF v3 首页明文 `pstone@cs.utexas.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM+P / 机器人 / 多 agent → serves designflow / harness / zhulong / data / pretrain / SLM / posttrain；未发信：无 xianlun 中文版（`/abs/2304.11477v1`–`v3` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3606. Miles Turpin（待跟踪（只建档）· Language Models Don't Always Say What They Think #1454 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miles Turpin（`语言=英文(判据=英文姓名族属 + 美国 NYU / Cohere 机构；未发信)`） |
+| 机构 | 论文时 NYU Alignment Research Group / Cohere〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting（**#1454** 一作；NeurIPS 2023，arXiv:2305.04388v2） |
+| 邮箱 | PDF v2 首页明文 `miles.turpin@nyu.edu`（2023 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CoT 忠实性（BBH + BBQ）→ serves harness / posttrain / zhulong / data / pretrain / vision / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2305.04388v1`–`v2` 404 已核）+ 无现行邮箱核实（不猜）。 |
+
+### 3607. Julian Michael（待跟踪（只建档）· Language Models Don't Always Say What They Think #1454 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julian Michael（`语言=英文(判据=英文姓名族属 + 美国 NYU Alignment Research Group 机构；未发信)`） |
+| 机构 | 论文时 NYU Alignment Research Group〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting（**#1454** 二作；NeurIPS 2023，arXiv:2305.04388v2） |
+| 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CoT 忠实性 / 评测 → serves harness / posttrain / zhulong / data / pretrain / vision / designflow / SLM；未发信：无 xianlun 中文版（`/abs/2305.04388v1`–`v2` 404 已核）+ 无现行邮箱核实（不猜）。 |
