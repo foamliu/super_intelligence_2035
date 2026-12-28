@@ -1,5 +1,5 @@
-> 📋 **心跳（19:50·12-28·无新令·训练健康）**：训练**未崩**·iter **636000✅ 已落盘**→638000 途中·step 尾段 8s 档（8.16/7.84/9.55/9.20s，mean≈8.5s）·**0 NaN/0 skip**（recent 300 行 grep nan/skip=0）·`.12` 8 卡 util 96/96/95/100/94/100/87/100%（全跑）·relay 693857 健康（`ops_relay_v2.sh` ppid=1 唯一实例）·`latest_checkpointed_iteration.txt`=636000·无本线新令（inbox RUN 373/374=TARGET 29 harness 只读诊断，pretrain 无关）·`.29` autoq L1/L2 活跃 sleep 等 640000·**不越界 kill harness 进程**。
-> 📦 12-28 19:47 例行巡检心跳（无新令·训练健康·iter 636000✅→638000 途中）已归档 → daily-memories/2026-12-28.md。
+> 📋 **心跳（19:52·12-28·无新令·训练健康）**：训练**未崩**·iter **636000✅ 已落盘**→638000 途中（master.log mtime 19:52 仍写）·step 尾段 8s 档（7.84–10.13s，mean≈8.5s）·**0 NaN/0 skip**（recent 400 行 grep=0）·`.12` 8 卡 util 96/96/100/100/95/100/100/98%（全跑·~75G/卡）·relay 693857 健康（ppid=1·etime 12d）·`latest_checkpointed_iteration.txt`=636000·无本线新令（inbox RUN 373/374=TARGET 29 harness 只读诊断，pretrain 无关）·`.12` 无 autoq（已迁 `.29`；本机 pgrep 命中的是自身 opencode cmdline 含 TASK 文本的误报）·**不越界 kill harness 进程**。
+> 📦 12-28 19:50/19:47 例行巡检心跳（无新令·训练健康·iter 636000✅→638000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 19:35 例行巡检心跳（无新令·训练健康·iter 634000→636000 途中）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 19:22 例行巡检心跳已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 19:17 例行巡检心跳（无新令·训练健康·step 劣化持续·634000→636000 途中）已归档 → daily-memories/2026-12-28.md。
