@@ -1,4 +1,4 @@
-> 📋 **心跳（11:54·12-28·例行巡检·无新令）**：训练健康·**iter 632000✅(10:22落盘)→634000 途中**（master.log mtime 11:52 活跃·step 8.07–8.35s≈8.2s·868–899 TFLOP/s/GPU·0 真实 nan/0 skip）·**`.12` relay v2 PID 693857 健康**·**L2 630000 ✅ 全部六集 COMPLETE**：gsm8k 9.0%·math 6.0%·humaneval 30.0%·mbpp 2.0%·bbh 77.0%·**mmlu 31.0%（11:53 落盘）→ Avg=25.83%**（l2_summary.json 已再生）·**inbox 无新令（RUN 373/374 = harness `.29` 只读诊断，与 pretrain 无关）**。
+> 📋 **心跳（11:57·12-28·例行巡检·无新令）**：训练健康·**iter 632000✅(10:22落盘)→634000 途中**（master.log mtime 11:56 活跃·step 7.81–8.50s≈8.2s·853–928 TFLOP/s/GPU·0 真实 nan/0 skip·两机 16 卡全跑）·**`.12` relay v2 PID 693857 健康（etime 11d17h）**·**L2 630000 ✅ 全部六集 COMPLETE**：gsm8k 9.0%·math 6.0%·humaneval 30.0%·mbpp 2.0%·bbh 77.0%·mmlu 31.0%→**Avg=25.83%**（l2_summary.json 已再生）·**inbox 无新令（RUN 373/374 = harness `.29` 只读诊断，与 pretrain 无关）**。
 > 📦 12-28 11:38 例行巡检心跳（无新令·训练健康·iter 632000→634000 途中·L2 bbh 跑中[61/100]≈78.7%）已归档 → daily-memories/2026-12-28.md。
 > 📦 12-28 07:16~08:29 例行巡检心跳（均无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
 > 📦 12-28 06:10~07:05 例行巡检心跳（10 条·均无新令·训练健康·ckpt 630000✅）已归档 → daily-memories/2026-12-28.md（不重复贴正文）。
