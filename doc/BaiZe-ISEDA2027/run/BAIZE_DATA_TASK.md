@@ -1,5 +1,23 @@
 # BAIZE_DATA_TASK.md
 
+> 🔴 **用户令 · 2026-12-28 — decay（D1+D2）训练前数据就绪终检 + 收尾补齐**
+>
+> **背景**：pretrain S2 训练 iter≈630k→700k，**ETA ≈ 2027-01-03 收尾**，随即进入 decay 阶段（D1 能力退火 200B + D2 长上下文 37.5B）。`DECAY_D1D2_PLAN.md` 的 D1/D2 数据自 **2026-12-07** 最后一次 `gen_blend --verify` PASS 后已 **~3 周未复验**（期间 data 线在忙其它任务、且有多轮磁盘清理 / git 事故），现在 decay 临近，需要对 decay 数据做一次**端到端就绪终检 + 收尾补齐**，确保 pretrain 在 S2 结束后能直接拉起 decay。
+>
+> **任务（4 项，逐项可执行，带判据）**：
+>
+> 1. **D1/D2 blend 就绪终检**：对 `code/baize-llm/configs/blend_d1_template.tsv`、`blend_d1_transition_50_50.tsv`、`blend_d2_template.tsv` 三个 blend 逐一重跑 `gen_blend --verify`，确认：① 所有 TSV 引用的 tokenized 目录（`.bin/.idx`）仍在盘且可解析；② `weight_sum` 精确 = 1.000000；③ 无 shard 缺失 / `.incomplete` 残留。交付：一份 verify 结果 JSON（落 `run/data/`）+ MEMORY 一行（3 blend 各自 PASS/FAIL + weight_sum + shard 数）。
+>
+> 2. **补齐 2 类 LLM 生成合成检索数据**：`run/data/generate_synthetic_retrieval.py` 的 `multihop` / `nolima` 两个 stub（此前「待 deepseek-v4-pro API」，12-16 已换 deepseek-v4-pro-cloud，现在可用）。生成后过 13-gram 污染黑名单 → 分词 → 入 `blend_d2` 的 synth_retrieval（或单列子源）→ 重跑 `gen_blend --verify`。**不阻塞**：若 API 额度/时间不允许，写 `TODO(BLOCKED: 原因)`（模板 3 类 636M tok 已在 blend 内）。
+>
+> 3. **D2 packing 文档边界隔离复核**：确认 D2 长文档 `.bin/.idx` 的 EOD 分隔 + attention mask 隔离与 `run/data/d2_packing.patch` 一致，给 pretrain 一句话可复现结论（D2 起训前要不要 apply patch、怎么 apply）。
+>
+> 4. **交付 decay 切换交接包**（给 pretrain 的 runbook，1 页，落 `run/data/blendswitch/DECAY_SWITCH_RUNBOOK.md`）：decay 数据路径 / 3 个 blend TSV 路径 / **S2→D1 过渡**（前 250 步 50:50 → 后 250 步 0:100，blend_switcher 二值切换）/ D1→D2 切换点 / 各源 epoch 口径 / gen_blend --verify 结果 / 与 pretrain 协调「内存根治 dataloader 改 `.idx` mmap」是否影响 data 产物（`.idx` 格式不变 ⇒ 无需 data 重产）。
+>
+> **纪律**：纯 CPU / 只读为主（`gen_blend --verify` 只读；合成检索生成用 `nice -n 19` + `ionice -c 3`，不抢 S2 训练 I/O）；不改 pretrain 的文件、不碰训练；数字追到落盘文件。**WAITING: 0**。
+>
+> ---
+
 > 🔴 **用户令 · 2026-12-27 — 在 `.29` 机器上复测 Baize-2B 的 CPU 8 线程推理速度，写一份简单的中文 HTML 报告**
 >
 > **背景**：V4 文档 §06 注释原写「2B 模型 CPU 8 线程解码约 30 token/s」，但全库找不到任何实测记录（data 线自己的 v4 改进报告也把它标为「待实测核」）。目前唯一可溯源的 CPU 8 线程实测是 2026-11-04 #1355 的 `llama-bench: F16 CPU 8线程 pp128=82 / tg64=21 t/s`（Baize-2B，F16 GGUF）——已先写进 V4 注释。**本条令要求：在 `.29` 上把这个数字复测一遍，给出可复现的实测值与完整环境口径。**
