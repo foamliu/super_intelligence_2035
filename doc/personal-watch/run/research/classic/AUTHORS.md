@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 06:0x · r635 · 06:00 时窗）**：作者 **3879** 人（编号最大 **3879**，本轮 **+9**）：`#1497 Deep Unsupervised Learning using Nonequilibrium Thermodynamics` → 新 **Eric A. Weiss #3871 / Niru Maheswaranathan #3872**（2；论文时 Stanford University / UC Berkeley；只建档；既有 **Jascha Sohl-Dickstein #2670 / Surya Ganguli #3815** 增补 #1497 代表作）；`#1498 Conceptual 12M` → 新 **Soravit Changpinyo #3873**（1；论文时 Google Research；只建档；既有 **Piyush Sharma #2932 / Nan Ding #2933 / Radu Soricut #2935** 增补 #1498 代表作）；`#1499 Teaching Machines to Read and Comprehend` → 新 **Karl Moritz Hermann #3874 / Tomáš Kočiský #3875 / Edward Grefenstette #3876 / Will Kay #3877 / Mustafa Suleyman #3878 / Phil Blunsom #3879**（6；论文时 Google DeepMind / University of Oxford；只建档；既有 **Lasse Espeholt #2386** 增补 #1499 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
+
 > **当前计数（2026-12-29 05:0x · r634 · 05:00 时窗）**：作者 **3870** 人（编号最大 **3870**，本轮 **+6**）：`#1494 MEMIT` → 新 **Arnab Sen Sharma #3865**（1；论文时 Northeastern University〔PDF v2 首页〕；只建档；既有 **Kevin Meng #3596 / Alex Andonian #3598 / Yonatan Belinkov #3599 / David Bau #3597** 增补 #1494 代表作）；`#1495 Task Arithmetic` → 新 **Suchin Gururangan #3866**（1；论文时 University of Washington〔PDF v3 首页〕；只建档；既有 **Gabriel Ilharco #1909 / Marco Tulio Ribeiro #568 / Mitchell Wortsman #208 / Ludwig Schmidt #1916 / Hannaneh Hajishirzi #206 / Ali Farhadi #205** 增补 #1495 代表作）；`#1496 RND` → 新 **Yuri Burda #3867 / Harrison Edwards #3868 / Amos Storkey #3869 / Oleg Klimov #3870**（4；论文时 OpenAI / University of Edinburgh〔PDF v1 首页〕；只建档）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
 > **当前计数（2026-12-29 04:0x · r633 · 04:00 时窗）**：作者 **3864** 人（编号最大 **3864**，本轮 **+35**）：`#1491 MME` → 新 **Peixian Chen #3830 / Yunhang Shen #3831 / Yulei Qin #3832 / Mengdan Zhang #3833 / Xu Lin #3834 / Jinrui Yang #3835 / Xiawu Zheng #3836 / Ke Li #3837 / Xing Sun #3838 / Yunsheng Wu #3839 / Rongrong Ji #3840 / Caifeng Shan #3841 / Ran He #3842**（13；论文时 Tencent Youtu Lab / Nanjing University / Xiamen University / CASIA〔PDF v5 首页〕；只建档；既有 **Chaoyou Fu #328** 增补 #1491 代表作）；`#1492 AgentDojo` → 新 **Edoardo Debenedetti #3843 / Jie Zhang #3844 / Mislav Balunović #3845 / Luca Beurer-Kellner #3846 / Marc Fischer #3847**（5；论文时 ETH Zurich / Invariant Labs〔PDF v3 首页〕；只建档；既有 **Florian Tramèr #1755** 增补 #1492 代表作）；`#1493 LiveBench` → 新 **Colin White #3848 / Samuel Dooley #3849 / Manley Roberts #3850 / Arka Pal #3851 / Benjamin Feuer #3852 / Siddhartha Jain #3853 / Ravid Shwartz-Ziv #3854 / Neel Jain #3855 / Khalid Saifullah #3856 / Sreemanti Dey #3857 / Shubh-Agrawal #3858 / Sandeep Singh Sandha #3859 / Siddartha Naidu #3860 / Chinmay Hegde #3861 / Tom Goldstein #3862 / Willie Neiswanger #3863 / Micah Goldblum #3864**（17；论文时 Abacus.AI / NYU / Nvidia / UMD / USC / Columbia〔PDF v2 首页〕；只建档；既有 **Yann LeCun #109** 增补 #1493 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -32101,7 +32103,7 @@
 |:--|:--|
 | 姓名 | Lasse Espeholt（`语言=英文(判据=丹麦姓名族属 Espeholt + 英国 Google DeepMind 机构；无对应母语栏 ⇒ 英文兜底；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Conditional Image Generation with PixelCNN Decoders（**#1239** 四作；arXiv:1606.05328v2；NeurIPS 2016） |
+| 代表论文 | Conditional Image Generation with PixelCNN Decoders（**#1239** 四作；arXiv:1606.05328v2；NeurIPS 2016） · Teaching Machines to Read and Comprehend（**#1499** 四作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
 | 邮箱 | PDF 首页明文 `espeholt@google.com`（2016 旧邮箱，仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35795,7 +35797,7 @@
 |:--|:--|
 | 姓名 | Jascha Sohl-Dickstein（`语言=英文(判据=英文/德语姓名族属 + 美国 Google Brain；未发信)`） |
 | 机构 | 论文时 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | Density estimation using Real NVP（**#1305** 二作；ICLR 2017，arXiv:1605.08803v3） |
+| 代表论文 | Density estimation using Real NVP（**#1305** 二作；ICLR 2017，arXiv:1605.08803v3） · Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 一作/共 4 位；ICML 2015，arXiv:1503.03585v8） |
 | 邮箱 | PDF 首页未见明文本人邮箱 ⇒ 只建档（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39202,7 +39204,7 @@
 |:--|:--|
 | 姓名 | Piyush Sharma（`语言=英文(判据=印度裔姓名族属 + 美国 Google AI 机构)；未发信`） |
 | 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
-| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **一作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **一作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） · Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（**#1498** 二作/共 4 位；CVPR 2021，DOI 10.1109/CVPR46437.2021.00356，arXiv:2102.08981v2） |
 | 邮箱 | PDF 首页明文 `piyushsharma@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39215,7 +39217,7 @@
 |:--|:--|
 | 姓名 | Nan Ding（`语言=中文(判据=拼音姓名族属 + 美国 Google AI 机构)；未发信`） |
 | 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
-| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **二作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **二作**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） · Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（**#1498** 三作/共 4 位；CVPR 2021，DOI 10.1109/CVPR46437.2021.00356，arXiv:2102.08981v2） |
 | 邮箱 | PDF 首页明文 `dingnan@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39241,7 +39243,7 @@
 |:--|:--|
 | 姓名 | Radu Soricut（`语言=英文(判据=罗马尼亚姓名族属；非表内语言→英文兜底 + 美国 Google AI 机构)；未发信`） |
 | 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
-| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **末位**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **末位**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） · Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（**#1498** 末位/共 4 位；CVPR 2021，DOI 10.1109/CVPR46437.2021.00356，arXiv:2102.08981v2） |
 | 邮箱 | PDF 首页明文 `rsoricut@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -42941,39 +42943,39 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：晶体结构联合扩散 + 材料设计 → serves **vision / designflow / zhulong / data / pretrain**；未发信：旧邮箱（仅记录）+ 无 xianlun 中文版。 |
-### 3220. Nathan Lambert（待跟踪（只建档）· #1407 #1407/1409 第 一作 作者）
+### 3220. Nathan Lambert（待跟踪（只建档）· #1407 #1407/1409 一作）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Nathan Lambert（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 一作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 一作；arXiv:2403.13787v2 / Findings of NAACL 2025） |
 | 邮箱 | PDF 首页明文 `nathanl@allenai.org`（按 PDF 原样记录，仅对应作者） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
 
-### 3221. Valentina Pyatkin（待跟踪（只建档）· #1407 #1407/1409 第 二作 作者）
+### 3221. Valentina Pyatkin（待跟踪（只建档）· #1407 #1407/1409 二作）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Valentina Pyatkin（`语言=英文(判据=姓氏族属不确定〔疑俄/犹〕+ AllenAI/UW 机构；英文兜底)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 二作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 二作；arXiv:2403.13787v2 / Findings of NAACL 2025） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：RLHF 奖励模型评测（四子集 2,985 题 + 17.2k prior sets + 80+ 模型）→ serves **posttrain / harness / data / zhulong / SLM**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
 
-### 3222. Jacob Morrison（待跟踪（只建档）· #1407 #1407/1409 第 三作 作者）
+### 3222. Jacob Morrison（待跟踪（只建档）· #1407 #1407/1409 三作）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Jacob Morrison（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 三作 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 三作；arXiv:2403.13787v2 / Findings of NAACL 2025） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43383,13 +43385,13 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MCTS 自动过程监督（二分定位首个错误 + 75× 数据效率 + PRM 加权自一致）→ serves **posttrain / zhulong / harness / data**；未发信：无 xianlun 中文版 + 无 A 级明文现行邮箱（不猜）。 |
 
-### 3254. Rosanne Liu（待跟踪（只建档）· #1409 #1407/1409 第 三作 作者）
+### 3254. Rosanne Liu（待跟踪（只建档）· #1409 #1407/1409 三作）
 
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Rosanne Liu（`语言=中文(判据=拼音姓名族属 Liu + Google DeepMind 机构；华人学者在海外也写中文)`） |
 | 机构 | 论文时 Google DeepMind / Google〔PDF 首页〕〔PDF 首页〕；现况未核 |
-| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 第 三作 作者；arXiv:2406.06592v2 / arXiv preprint 2024） |
+| 代表论文 | Improve Mathematical Reasoning in Language Models by Automated Process Supervision（**#1409** 三作；arXiv:2406.06592v2 / arXiv preprint 2024） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50701,7 +50703,7 @@
 |:--|:--|
 | 姓名 | Surya Ganguli（`语言=英文兜底(判据=印度姓名族属 + 美国 Stanford University 机构)；未发信`） |
 | 机构 | 论文时 Stanford University〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） |
+| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） · Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 末位/共 4 位；ICML 2015，arXiv:1503.03585v8） |
 | 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51422,3 +51424,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：RND 探索奖励 / Atari 稀疏奖励评测 → serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）。 |
+
+### 3871. Eric A. Weiss（待跟踪（只建档）· Deep Unsupervised Learning using Nonequilibrium Thermodynamics 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric A. Weiss（`语言=英文(判据=英文姓名族属 + 美国 University of California, Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v8 首页〕；现况未核 |
+| 代表论文 | Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 二作/共 4 位；ICML 2015，arXiv:1503.03585v8） |
+| 邮箱 | PDF v8 明文 `eaweiss@berkeley.edu`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：扩散概率模型起点（前向扩散+反向去噪）→ serves **vision / pretrain / harness / zhulong / data / designflow / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1503.03585v1` 404 已核）+ 仅 2015 旧邮箱。 |
+
+### 3872. Niru Maheswaranathan（待跟踪（只建档）· Deep Unsupervised Learning using Nonequilibrium Thermodynamics 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Niru Maheswaranathan（`语言=英文兜底(判据=南亚姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v8 首页〕；现况未核 |
+| 代表论文 | Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 三作/共 4 位；ICML 2015，arXiv:1503.03585v8） |
+| 邮箱 | PDF v8 明文 `nirum@stanford.edu`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：扩散概率模型起点（前向扩散+反向去噪）→ serves **vision / pretrain / harness / zhulong / data / designflow / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1503.03585v1` 404 已核）+ 仅 2015 旧邮箱。 |
+
+### 3873. Soravit Changpinyo（待跟踪（只建档）· Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soravit Changpinyo（`语言=英文兜底(判据=泰语姓名族属 + 美国 Google Research 机构)；未发信`） |
+| 机构 | 论文时 Google Research〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（**#1498** 一作/共 4 位；CVPR 2021，DOI 10.1109/CVPR46437.2021.00356，arXiv:2102.08981v2） |
+| 邮箱 | PDF v2 明文 `schangpi@google.com`（2021 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CC12M 12.4M 图文对 / 长尾视觉概念 / 过滤 precision-recall 权衡 → serves **vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2102.08981v1` 404 已核）+ 仅 2021 旧邮箱。 |
+
+### 3874. Karl Moritz Hermann（待跟踪（只建档）· Teaching Machines to Read and Comprehend 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karl Moritz Hermann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 英国 Google DeepMind 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 一作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 邮箱 | PDF v3 明文 group 邮箱 `kmh@google.com`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解语料（~1M 数据点）+ 实体匿名化 Cloze + 注意力 Reader → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |
+
+### 3875. Tomáš Kočiský（待跟踪（只建档）· Teaching Machines to Read and Comprehend 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tomáš Kočiský（`语言=英文兜底(判据=捷克/斯拉夫姓名族属 + 英国 Google DeepMind / University of Oxford 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 二作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 邮箱 | PDF v3 明文 group 邮箱 `tkocisky@google.com`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解语料 + 实体匿名化 Cloze → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |
+
+### 3876. Edward Grefenstette（待跟踪（只建档）· Teaching Machines to Read and Comprehend 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Edward Grefenstette（`语言=英文兜底(判据=法语/英美混合姓名族属 + 英国 Google DeepMind 机构；判据不唯一)；未发信`） |
+| 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 三作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 邮箱 | PDF v3 明文 group 邮箱 `etg@google.com`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解语料 + 注意力 Reader → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |
+
+### 3877. Will Kay（待跟踪（只建档）· Teaching Machines to Read and Comprehend 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Will Kay（`语言=英文(判据=英文姓名族属 + 英国 Google DeepMind 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 五作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 邮箱 | PDF v3 明文 group 邮箱 `wkay@google.com`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解语料 + 注意力 Reader → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |
+
+### 3878. Mustafa Suleyman（待跟踪（只建档）· Teaching Machines to Read and Comprehend 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mustafa Suleyman（`语言=英文兜底(判据=阿拉伯/英美姓名族属 + 英国 Google DeepMind 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 六作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 邮箱 | PDF v3 明文 group 邮箱 `mustafasul@google.com`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解语料 + 注意力 Reader → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |
+
+### 3879. Phil Blunsom（待跟踪（只建档）· Teaching Machines to Read and Comprehend 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Phil Blunsom（`语言=英文(判据=英文姓名族属 + 英国 Google DeepMind / University of Oxford 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind / University of Oxford〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 末位/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 邮箱 | PDF v3 明文 group 邮箱 `pblunsom@google.com`（2015 旧邮箱，仅记录不用于发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解语料 + 注意力 Reader → serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/1506.03340v1` 404 已核）+ 仅 2015 旧 group 邮箱。 |

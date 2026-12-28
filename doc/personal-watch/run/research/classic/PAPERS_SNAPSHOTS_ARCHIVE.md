@@ -1,9 +1,11 @@
 # 经典论文清单（B 轨）· 历史「本轮快照」归档
 
 > 2026-12-27 r598 滚动 + 2026-12-28 r621 滚动 + 2026-12-28 r624 滚动 + 2026-12-28 r625 滚动 + 2026-12-28 r626 滚动 + 2026-12-28 r627 滚动 + 2026-12-28 r628 滚动 + 2026-12-29 r629 滚动 + 2026-12-29 r630 滚动 + 2026-12-29 r631 滚动 + 2026-12-29 r632 滚动 + 2026-12-29 r633 滚动：`PAPERS.md` 接近 5 MiB 红线，将较早的逐轮快照行（**非论文条目**；论文条目 #1–#1493 全保留/指针在 `PAPERS.md`）移入本文件。
-> 归档条数：逐轮快照 334 → 335（r634 加 r633 快照 1 条；另有 r633 重复条目全文 23 条，见文末「重复条目全文归档」）；原口径 333（r598: 277；r621: 39；r624: 6；r625: 2；r626: 2；r627: 2；r628: 1；r629: 1；r630: 1；r631: 1；r632: 1）；来源：`research/classic/PAPERS.md`；不删旧条目、不改变结论。另：r630 追加归档 `PAPERS.md` 早期轮次说明/候选池记录（2026-11-15 ~ 2026-11-22，原文不改）。
+> 归档条数：逐轮快照 334 → 336（r635 加 r634 快照 1 条；另有 r633 重复条目全文 23 条，见文末「重复条目全文归档」；r635 另归档 23 条重复条目指针短表，见文末「重复条目指针短表归档」）；原口径 333（r598: 277；r621: 39；r624: 6；r625: 2；r626: 2；r627: 2；r628: 1；r629: 1；r630: 1；r631: 1；r632: 1）；来源：`research/classic/PAPERS.md`；不删旧条目、不改变结论。另：r630 追加归档 `PAPERS.md` 早期轮次说明/候选池记录（2026-11-15 ~ 2026-11-22，原文不改）。
 
 ---
+
+**本轮快照（r634 · 2026-12-29 05:00 时窗）**：累计 **1496** 条（r634 +3：#1494 MEMIT / #1495 Task Arithmetic / #1496 RND；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r633 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（334 → 335）；查询日 2026-12-29）。
 
 **本轮快照（r633 · 2026-12-29 04:00 时窗）**：累计 **1493** 条（r633 +3：#1491 MME / #1492 AgentDojo / #1493 LiveBench；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r632 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（333 → 334），并归档 23 条重复条目全文、主表回落 <5 MiB（5,252,782 → **5,222,403 B**）；查询日 2026-12-29）。
 
@@ -875,3 +877,285 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：StreamingLLM / attention sink（初始 4 token KV 恢复窗口注意力 PPL 5158.07→5.40 · 无微调流式 4M tokens · 最高 22.2× · 单 sink token 预训练 · ICLR 2024）→ serves **pretrain / zhulong / harness / posttrain / data / SLM / designflow**；语言：Guangxuan Xiao / Yuandong Tian / Beidi Chen 中文（判据=拼音姓名族属 + 美国 MIT / Meta AI / CMU 机构）；Song Han / Mike Lewis 英文（判据=英文姓名族属 + 美国 MIT·NVIDIA / Meta AI 机构）；未发信：无 xianlun 中文版（`/abs/2309.17453v1`–`v4` 404 已核）+ 无现行邮箱核实（不猜）；新增 Yuandong Tian #3643；既有 Guangxuan Xiao #258・#165 / Beidi Chen #68 / Song Han #134・#441 / Mike Lewis #231 增补 #1456 代表作。 |
 
+---
+
+# 重复条目指针短表归档（r635 · 2026-12-29）
+
+> 说明：以下 23 条为 `PAPERS.md` 中重复条目的短表指针块（原文不改整块移入本归档；`PAPERS.md` 保留编号与一行短指针）；条目计数不变。
+
+
+## 133. Mamba: Linear-Time Sequence Modeling with Selective State Spaces（**选择性 SSM 骨干**）
+
+> ⚠️ 重复条目（与 #4 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Mamba: Linear-Time Sequence Modeling with Selective State Spaces |
+| 作者（前 3） | Albert Gu · Tri Dao（共 **2** 位；abs 页逐字核） |
+| 年份 | **2023**（v1 `2023-12-01`，v2 `2024-05-31`） |
+| arXiv / DOI | <https://arxiv.org/abs/2312.00752> ｜ DOI `10.48550/arxiv.2312.00752` |
+| 首次收录 | 未列 |
+
+## 212. ChipNeMo: Domain-Adapted LLMs for Chip Design
+
+> ⚠️ 重复条目（与 #5 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ChipNeMo: Domain-Adapted LLMs for Chip Design |
+| 作者（前 3） | Mingjie Liu · Teodor-Dumitru Ene · Robert Kirby（et al.，**40+** 位，NVIDIA；含 Bill Dally / Bryan Catanzaro / Haoxing Ren） |
+| 年份 | **2023**（v1 `2023-10-31`；最新 v5 `2024-04-04`） |
+| arXiv / DOI | <https://arxiv.org/abs/2311.00176> ｜ arXiv DOI `10.48550/arxiv.2311.00176` |
+| 首次收录 | **2026-11-18**（第五十四轮） |
+
+## 224. Ring Attention with Blockwise Transformers for Near-Infinite Context
+
+> ⚠️ 重复条目（与 #157 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Ring Attention with Blockwise Transformers for Near-Infinite Context |
+| 作者（前 3） | Hao Liu · Matei Zaharia · Pieter Abbeel（共 **3** 位；UC Berkeley；`comment` = `Code: https://github.com/lhao499/llm_large_context`） |
+| 年份 | **2023**（arXiv 首次提交 **2023-10-03**，`cs.LG`） |
+| arXiv / DOI | <https://arxiv.org/abs/2310.01889> ｜ arXiv DOI `10.48550/arxiv.2310.01889` |
+| 首次收录 | **2026-11-18**（第五十八轮） |
+
+## 226. Small-scale proxies for large-scale Transformer training instabilities
+
+> ⚠️ 重复条目（与 #154 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Small-scale proxies for large-scale Transformer training instabilities |
+| 作者（前 3） | Mitchell Wortsman · Peter J. Liu · Lechao Xiao（共 **16** 位；Google DeepMind / Google Research；`cs.LG`） |
+| 年份 | **2023**（arXiv 首次提交 **2023-09-25**，v2 **2023-10-16**） |
+| arXiv / DOI | <https://arxiv.org/abs/2309.14322> ｜ arXiv DOI `10.48550/arXiv.2309.14322` |
+| 首次收录 | **2026-11-18**（第五十九轮） |
+
+## 274. Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution
+
+> ⚠️ 重复条目（与 #193 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution |
+| 作者（前 3） | Peng Wang · Shuai Bai · Sinan Tan（et al.，共 19 位；Alibaba Group / Qwen Team；末位 Junyang Lin） |
+| 年份 | **2024**（arXiv 首次提交 **2024-09-18**，`cs.CV`） |
+| arXiv / DOI | <https://arxiv.org/abs/2409.12191> ｜ arXiv DOI `10.48550/arxiv.2409.12191` |
+| 首次收录 | **2026-11-20**（第七十二轮） |
+
+## 275. The Pile: An 800GB Dataset of Diverse Text for Language Modeling
+
+> ⚠️ 重复条目（与 #122 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Pile: An 800GB Dataset of Diverse Text for Language Modeling |
+| 作者（前 3） | Leo Gao · Stella Biderman · Sid Black（et al.，共 12 位；EleutherAI） |
+| 年份 | **2020**（arXiv 首次提交 **2020-12-31**，`cs.CL`；数据集论文常引作 2021） |
+| arXiv / DOI | <https://arxiv.org/abs/2101.00027> ｜ arXiv DOI `10.48550/arxiv.2101.00027` |
+| 首次收录 | **2026-11-20**（第七十二轮） |
+
+## 276. DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model
+
+> ⚠️ 重复条目（与 #161 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model |
+| 作者（前 3） | DeepSeek-AI（团队署名；Aixin Liu · Bei Feng · Bin Wang …） |
+| 年份 | **2024**（arXiv 首次提交 **2024-05-07**，`cs.CL`） |
+| arXiv / DOI | <https://arxiv.org/abs/2405.04434> ｜ arXiv DOI `10.48550/arxiv.2405.04434` |
+| 首次收录 | **2026-11-20**（第七十二轮） |
+
+## 299. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features
+
+> ⚠️ 重复条目（与 #230 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features |
+| 作者（前 3） | Michael Tschannen · Alexey Gritsenko · Xiao Wang（共 **14** 位；末位 Xiaohua Zhai；arXiv 作者字段逐字核） |
+| 年份 | **2025**（arXiv v1 `2025-02-20`） |
+| arXiv / DOI | <https://arxiv.org/abs/2502.14786> ｜ arXiv DOI `10.48550/arxiv.2502.14786` ｜ 权重 <https://github.com/google-research/big_vision> |
+| 首次收录 | **2026-11-21**（第七十八轮） |
+
+## 340. Qwen2.5-VL Technical Report
+
+> ⚠️ 重复条目（与 #160 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Qwen2.5-VL Technical Report |
+| 作者（前 3） | Shuai Bai · Keqin Chen · Xuejing Liu（共 **27** 位；arXiv 作者字段逐字核；机构据论文页为 Qwen Team, Alibaba Group） |
+| 年份 | **2025**（arXiv v1 `2025-02-19`） |
+| arXiv / DOI | <https://arxiv.org/abs/2502.13923> ｜ arXiv DOI `10.48550/arxiv.2502.13923` |
+| 首次收录 | **2026-11-22**（第九十一轮 · 15:00 时窗） |
+
+## 379. Emerging Properties in Self-Supervised Vision Transformers
+
+> ⚠️ 重复条目（与 #153 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Emerging Properties in Self-Supervised Vision Transformers |
+| 作者（前 3） | Mathilde Caron · Hugo Touvron · Ishan Misra（共 **7** 位；另 Hervé Jégou · Julien Mairal · Piotr Bojanowski · Armand Joulin；arXiv `citation_author` 逐字核） |
+| 年份 | **2021**（arXiv v1 `2021-04-29T12:28:51Z`） |
+| arXiv / DOI | <https://arxiv.org/abs/2104.14294> ｜ arXiv DOI `10.48550/arxiv.2104.14294` |
+| 首次收录 | **2026-11-24**（第一百零四轮 · 06:00 时窗） |
+
+## 429. Auto-Encoding Variational Bayes（VAE）
+
+> ⚠️ 重复条目（与 #396 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Auto-Encoding Variational Bayes |
+| 作者（前 3） | Diederik P. Kingma · Max Welling（仅两位作者；arXiv `citation_author` 逐字核） |
+| 年份 | **2013**（v1 `2013/12/20`；abs 页 `citation_date` 逐字核；`citation_online_date` 2022/12/10） |
+| arXiv / DOI | <https://arxiv.org/abs/1312.6114> ｜ `10.48550/arXiv.1312.6114` |
+| 首次收录 | **2026-11-26**（第一百二十一轮 · 12:00 时窗） |
+
+## 431. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT）
+
+> ⚠️ 重复条目（与 #88 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale |
+| 作者（前 3） | Alexey Dosovitskiy · Lucas Beyer · Alexander Kolesnikov（+ Dirk Weissenborn · Xiaohua Zhai · Thomas Unterthiner · Mostafa Dehghani et al.；arXiv `citation_author` 逐字核） |
+| 年份 | **2020**（v1 `2020/10/22`；abs 页 `citation_date` 逐字核） |
+| arXiv / DOI | <https://arxiv.org/abs/2010.11929> ｜ `10.48550/arXiv.2010.11929` |
+| 首次收录 | **2026-11-26**（第一百二十一轮 · 12:00 时窗） |
+
+## 507. Learning Transferable Visual Models From Natural Language Supervision（CLIP）
+
+> ⚠️ 重复条目（与 #77 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning Transferable Visual Models From Natural Language Supervision |
+| 作者（前 3） | Alec Radford · Jong Wook Kim · Chris Hallacy（abs `citation_author` 逐字核；共 **12** 位；论文时 **OpenAI**；PDF 首页作者块逐字 `Alec Radford * 1 Jong Wook Kim * 1 Chris Hallacy 1 … Ilya Sutskever 1`） |
+| 年份 | **2021**（arXiv API `published` 逐字 `2021-02-26T19:04:58Z`；v1） |
+| arXiv / DOI | <https://arxiv.org/abs/2103.00020> ｜ `10.48550/arXiv.2103.00020` |
+| 首次收录 | **2026-11-30**（第一百四十七轮 · 09:0x） |
+
+## 508. Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity
+
+> ⚠️ 重复条目（与 #63 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity |
+| 作者（前 3） | William Fedus · Barret Zoph · Noam Shazeer（abs `citation_author` 逐字核；共 **3** 位；论文时 **Google Brain / Google Research**；PDF 首页作者块逐字 `William Fedus∗ liamfedus@google.com / Barret Zoph∗ barretzoph@google…`） |
+| 年份 | **2021**（arXiv API `published` 逐字 `2021-01-11T16:11:52Z`；v3 2022-06-16） |
+| arXiv / DOI | <https://arxiv.org/abs/2101.03961> ｜ `10.48550/arXiv.2101.03961` |
+| 首次收录 | **2026-11-30**（第一百四十七轮 · 09:0x） |
+
+## 509. Toolformer: Language Models Can Teach Themselves to Use Tools
+
+> ⚠️ 重复条目（与 #83 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Toolformer: Language Models Can Teach Themselves to Use Tools |
+| 作者（前 3） | Timo Schick · Jane Dwivedi-Yu · Roberto Dessì（abs `citation_author` 逐字核；共 **8** 位；论文时 **Meta AI Research**（Dessì 另属 Universitat Pompeu Fabra）；PDF 首页作者块逐字） |
+| 年份 | **2023**（arXiv API `published` 逐字 `2023-02-09T16:49:57Z`；v1） |
+| arXiv / DOI | <https://arxiv.org/abs/2302.04761> ｜ `10.48550/arXiv.2302.04761` |
+| 首次收录 | **2026-11-30**（第一百四十七轮 · 09:0x） |
+
+## 550. PAL: Program-aided Language Models
+
+> ⚠️ 重复条目（与 #397 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PAL: Program-aided Language Models |
+| 作者（前 3） | Luyu Gao · Aman Madaan · Shuyan Zhou（共 **8** 位，末位 Graham Neubig；机构 = CMU 等，见 PDF） |
+| 年份 | **2022**（arXiv API `published` 逐字 `2022-11-18T18:56:13Z`，`updated` `2023-01-27T15:30:27Z`；primary `cs.CL`） |
+| arXiv / DOI | <https://arxiv.org/abs/2211.10435> ｜ `10.48550/arXiv.2211.10435` |
+| 首次收录 | **2026-12-02**（r319 · 00:0x） |
+
+## 728. Roofline: an insightful visual performance model for multicore architectures（Roofline · 吞吐性能模型）
+
+> ⚠️ 重复条目（与 #117 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Roofline: an insightful visual performance model for multicore architectures |
+| 作者（前 3） | Samuel Williams · Andrew S. Waterman · David A. Patterson（**共 3 位**；Lawrence Berkeley National Laboratory · UC Berkeley · UC Berkeley〔OpenAlex 机构核〕） |
+| 年份 | **2009**（Communications of the ACM, Vol. 52, No. 4） |
+| arXiv / DOI | 无 arXiv（2009 年 CACM）｜DOI <https://doi.org/10.1145/1498765.1498785> |
+| 首次收录 | **2026-12-09**（r377 · 09:0x） |
+
+## 834. A Simple Framework for Contrastive Learning of Visual Representations（SimCLR · 对比自监督表征学习）
+
+> ⚠️ 重复条目（与 #285 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Simple Framework for Contrastive Learning of Visual Representations |
+| 作者（前 3） | Ting Chen · Simon Kornblith · Mohammad Norouzi · Geoffrey Hinton（**Google Research / Google Brain**） |
+| 年份 | **2020** |
+| arXiv / DOI | **arXiv:2002.05709** ｜ abs <https://arxiv.org/abs/2002.05709> |
+| 首次收录 | **2026-12-13**（r411 · 15:0x） |
+
+## 835. STaR: Bootstrapping Reasoning With Reasoning（自举推理 · 用自生成 rationale 反复微调）
+
+> ⚠️ 重复条目（与 #491 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | STaR: Bootstrapping Reasoning With Reasoning |
+| 作者（前 3） | Eric Zelikman · Yuhuai Wu · Jesse Mu · Noah D. Goodman（**Stanford University**） |
+| 年份 | **2022** |
+| arXiv / DOI | **arXiv:2203.14465** ｜ abs <https://arxiv.org/abs/2203.14465> ｜ Crossref <https://doi.org/10.52202/068431-1126> |
+| 首次收录 | **2026-12-13**（r411 · 15:0x） |
+
+## 934. Neural Machine Translation of Rare Words with Subword Units（Sennrich 等 · 子词 BPE 与开放词表 NMT）
+
+> ⚠️ 重复条目（与 #408 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Neural Machine Translation of Rare Words with Subword Units |
+| 作者（前 3） | Rico Sennrich · Barry Haddow · Alexandra Birch（共 **3** 位；论文时均 School of Informatics, University of Edinburgh〔OpenAlex / PDF 首页〕） |
+| 年份 | **2016** |
+| arXiv / DOI | arXiv <https://arxiv.org/abs/1508.07909> ｜ DOI <https://doi.org/10.18653/v1/P16-1162> ｜ 开放 PDF <https://aclanthology.org/P16-1162.pdf> |
+| 首次收录 | **2026-12-17**（r445 · 18:0x） |
+
+## 1072. Gradient-based learning applied to document recognition（LeCun 等 · LeNet-5 / 文档识别）
+
+> ⚠️ 重复条目（与 #860 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Gradient-based learning applied to document recognition |
+| 作者（前 3） | Yann LeCun · Léon Bottou · Yoshua Bengio · Patrick Haffner（共 **4** 位；论文时 Speech and Image Processing Services Research Laboratory, AT&T Research Laboratories / Université de Montréal〔OpenAlex〕） |
+| 年份 | **1998**（Proceedings of the IEEE 86(11):2278–2324，1998-11〔Crossref / OpenAlex〕） |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1109/5.726791> ｜ PDF HAL `200` / 960,457 B / 48 页 / 36,805 词 |
+| 首次收录 | **2026-12-20**（r492 · 23:00 时窗） |
+
+## 1321. Bootstrap your own latent: A new approach to self-supervised Learning（BYOL：在线网络预测目标网络投影 + EMA 目标网络，无需负样本 · ImageNet 线性评测 74.3% / ResNet-200 79.6% · NeurIPS 2020）
+
+> ⚠️ 重复条目（与 #378 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Bootstrap your own latent: A new approach to self-supervised Learning |
+| 作者（前 3） | Jean-Bastien Grill · Florian Strub · Florent Altché 等 **14** 位（+ Corentin Tallec · Pierre H. Richemond · Elena Buchatskaya · Carl Doersch · Bernardo Avila Pires · Zhaohan Daniel Guo · Mohammad Gheshlaghi Azar · Bilal Piot · Koray Kavukcuogl |
+| 年份 | **2020**（arXiv:2006.07733v3，2020-06-13 / v3 2020-09-10，cs.LG；comment 无） |
+| arXiv / DOI | arXiv:2006.07733v3 ｜ <https://arxiv.org/abs/2006.07733> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2006.07733> ｜ PDF arXiv v3 `200`（4,837,213 B / **35 页** / **17,420 词**；`%PDF-` + `pdftotext` 已核） |
+| 首次收录 | **2026-12-26**（r575 · 19:00 时窗） |
+
+## 1456. Efficient Streaming Language Models with Attention Sinks（StreamingLLM：attention sink = 初始 4 token KV · 无微调流式 4M tokens · 最高 22.2× 加速 · ICLR 2024）
+
+> ⚠️ 重复条目（与 #177 同题；本条为后收录重复）；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r633 · 2026-12-29）」；编号保留，条目计数不变。
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficient Streaming Language Models with Attention Sinks |
+| 作者（前 3） | Guangxuan Xiao · Yuandong Tian · Beidi Chen 等 **5** 位（+ Song Han · Mike Lewis；Massachusetts Institute of Technology / Meta AI / Carnegie Mellon University / NVIDIA〔PDF v4 首页〕；代码 <https://github.com/mit-han-lab/streaming-llm>；PDF 未列个人邮箱） |
+| 年份 | **2024**（ICLR 2024；arXiv:2309.17453v4，published 2023-09-29 / updated v4 2024-04-07，primary cs.CL；comment `ICLR 2024`；PDF v4 21 页） |
+| arXiv / DOI | arXiv:2309.17453v4 ｜ <https://arxiv.org/abs/2309.17453> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2309.17453> ｜ 代码 <https://github.com/mit-han-lab/streaming-llm> ｜ PDF arXiv v4 `200`（16,952,848 B / **21 页** / **10,682 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 首次收录 | **2026-12-28**（r621 · 16:00 时窗） |
