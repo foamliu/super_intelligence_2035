@@ -516,5 +516,66 @@
       "priority": "P2",
       "note": "CVPR 2025 Oral，已在 LLaVA-OV 上验证有效"
     }
-  ]
+  ],
+  "extended_search_log_20261230": [
+    {
+      "query": "DPO RLHF preference optimization for vision language models 2025 2026",
+      "tool": "cimi_search",
+      "key_findings": "4 methods found: (1) OPA-DPO CVPR 2025 Oral - on-policy alignment, 4.8k data SOTA; (2) rDPO (Huawei) - rubric-based per-instance criteria, macro avg 82.69 vs 75.82; (3) MISP-DPO (UCSD) - multi-negative via CLIP+sparse autoencoder, Plackett-Luce; (4) Emu3-DPO (Nature 2026) - DPO for both generation and understanding. OmniAlign-V (ACL 2025) provides 200K SFT+DPO data, LLaVA-Next-32B SFT+DPO beats Qwen2VL-72B.",
+      "source_urls": [
+        "https://arxiv.org/abs/2501.09695",
+        "https://arxiv.org/html/2604.13029v1",
+        "https://openreview.net/pdf/43d70e32e570f77cef2ff55761b2e425f561e7d0.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12893917/",
+        "https://arxiv.org/abs/2502.18411"
+      ]
+    },
+    {
+      "query": "model merging techniques for multimodal vision language models 2025",
+      "tool": "cimi_search",
+      "key_findings": "4 methods: (1) OptMerge - first MLLM merging benchmark (VQA/geometric/chart/OCR/grounding), SVD denoising, +2.48% avg, 100x faster than mixed training; (2) AdaMMS (CVPR 2025) - heterogeneous MLLM merging, no labeled data needed; (3) HYMA (MPI-IS) - hypernetwork generates connectors, 10x cheaper than grid search, NDCG@5>0.96; (4) Chain-of-Merging (CVPR 2026) - adaptive layer matching + dynamic weights, Qwen2.5-VL-7B+Math-7B +4.4%.",
+      "source_urls": [
+        "https://alphaxiv.org/zh/overview/2505.19892v2",
+        "https://openaccess.thecvf.com/content/CVPR2025/html/Du_AdaMMS_Model_Merging_for_Heterogeneous_Multimodal_Large_Language_Models_with_CVPR_2025_paper.html",
+        "https://arxiv.org/abs/2507.10015v3",
+        "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Beyond_Layer-Wise_Merging_Chain-of-Merging_for_Vision-Language_Models_CVPR_2026_paper.pdf"
+      ]
+    },
+    {
+      "query": "CLIP ConvNeXt vision encoder performance comparison ViT 2025",
+      "tool": "cimi_search",
+      "key_findings": "Battle of the Backbones (1500+ runs): supervised ConvNeXt-Base outperforms ViT-Base on most tasks; CLIP ViT-Base best among vanilla ViTs but worse than ConvNeXt-Base/SwinV2-Base. ConvNeXt advantages: better calibration, robustness, feature invariance. CLIP ConvNeXt (LAION, ModelScope 2.84GB, 76.9% ImageNet) combines ConvNeXt architecture + CLIP alignment. Limitation: insufficient validation on OCR/document/dense text; mainstream high-score MLLMs all use ViT-based encoders.",
+      "source_urls": [
+        "https://arxiv.org/pdf/2310.19909v1",
+        "https://europepmc.org/article/view/PMC12025319/table/bioengineering-12-00369-t007/version/1"
+      ]
+    },
+    {
+      "query": "open source VLM SFT instruction tuning datasets 2025 2026 multimodal",
+      "tool": "cimi_search",
+      "key_findings": "5 datasets found: (1) OmniAlign-V (ACL 2025, 200K, includes Chart/Poster/Diagram + DPO pairs); (2) VLM SFT Mix en-ko (42.7M rows, 175 configs, includes ChartQA/GQA/TextCaps); (3) EVisRAG-Train (ModelScope, 4.27GB, Apache-2.0, ChartQA+InfographicVQA+MMLongBench-Doc); (4) WanJuan multimodal (2TB+, OpenDataLab); (5) LLaVA-OV-1.5 training data (85M+22M, same RiCEViT encoder, fully open source). Key insight: LLaVA-OV-1.5 data is most directly applicable since it uses the same vision encoder.",
+      "source_urls": [
+        "https://arxiv.org/abs/2502.18411",
+        "https://huggingface.co/datasets/KETI-AI/vlm-sft-mix-en-ko-26-06",
+        "https://modelscope.cn/datasets/OpenBMB/EVisRAG-Train",
+        "https://opendatalab.com/",
+        "https://arxiv.org/abs/2509.23661"
+      ]
+    }
+  ],
+  "updated_roadmap_20261230": {
+    "P0": [
+      {"action": "评测脚本修复", "status": "done", "result": "CountBench 0→14%, OCRBench 0→1%, InfoVQA=0% confirmed"},
+      {"action": "训练数据扩充 (LLaVA-OV-1.5 85M+22M + EVisRAG + OmniAlign-V)", "status": "planned", "expected": "main driver - same encoder 8B reaches OCRBench=82.9%"},
+      {"action": "动态分辨率训练 (anyres 1×1~6×6)", "status": "planned", "expected": "high - resolution is dominant lever"}
+    ],
+    "P1": [
+      {"action": "OPA-DPO 偏好优化 (4.8k data)", "status": "planned", "expected": "reduce hallucination +3-5pp"},
+      {"action": "模型合并 OptMerge (LoRA per-task → merge)", "status": "planned", "expected": "multi-skill combine, 0.22h cost"}
+    ],
+    "P2": [
+      {"action": "换 encoder InternViT-300M-448px", "status": "backup", "expected": "if data+resolution insufficient"},
+      {"action": "CLIP ConvNeXt", "status": "low-priority", "expected": "OCR validation insufficient"}
+    ]
+  }
 }

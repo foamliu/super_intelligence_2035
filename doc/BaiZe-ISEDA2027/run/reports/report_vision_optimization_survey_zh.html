@@ -257,8 +257,81 @@ P0：生成参数调优（立即可做，0 成本）；P1：DPO 减少幻觉；P
 </ul>
 </div>
 
+<h2>10. 扩展调研：DPO/RLHF · 模型合并 · CLIP ConvNeXt · VLM SFT 数据集（2025-2026）</h2>
+
+<h3>10.1 DPO / 偏好优化 for VLM（2025-2026 最新进展）</h3>
+<div class="card">
+<table>
+<tr><th>方法</th><th>来源</th><th>核心思路</th><th>数据量</th><th>关键结果</th><th>适用性</th></tr>
+<tr><td><strong>OPA-DPO</strong></td><td>CVPR 2025 Oral · <a href="https://arxiv.org/abs/2501.09695">arXiv</a></td><td>On-Policy Alignment：先 LoRA-SFT 对齐专家修改，再 DPO。解决 off-policy 数据导致梯度消失问题</td><td>4.8k</td><td>LLaVA-1.5-7B/13B 多指标 SOTA；仅 4.8k 数据超越 16k 基线</td><td><span class="badge badge-green">高</span> 已有 SFT ckpt 后可直接用</td></tr>
+<tr><td><strong>rDPO</strong></td><td>Huawei · <a href="https://arxiv.org/html/2604.13029v1">arXiv</a></td><td>Rubric-based 偏好优化：每条 image-instruct 生成 checklist rubric，用 rubric judge 替代粗粒度打分</td><td>on-policy</td><td>macro avg 82.69 vs outcome-based 75.82；30B judge 接近 GPT-5.4</td><td><span class="badge badge-yellow">中</span> 需 rubric 生成管线</td></tr>
+<tr><td><strong>MISP-DPO</strong></td><td>UCSD · <a href="https://openreview.net/pdf/43d70e32e570f77cef2ff55761b2e425f561e7d0.pdf">OpenReview</a></td><td>Multi-negative DPO：用 CLIP + sparse autoencoder 选语义多样负例，Plackett-Luce 目标</td><td>5K+</td><td>5 benchmark 一致提升 multimodal alignment</td><td><span class="badge badge-yellow">中</span> 需 CLIP 空间采样</td></tr>
+<tr><td><strong>Emu3-DPO</strong></td><td>Nature 2026 · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12893917/">PMC</a></td><td>纯 next-token 预测统一框架，DPO 用于视觉生成对齐 + 视觉理解两阶段后训练</td><td>-</td><td>12 benchmark 匹配 diffusion + compositional 架构</td><td><span class="badge badge-yellow">低</span> 需重新预训练</td></tr>
+<tr><td><strong>OmniAlign-V</strong></td><td>ACL 2025 · <a href="https://arxiv.org/abs/2502.18411">arXiv</a></td><td>200K 高质量多模态 SFT + DPO 数据集；发现多模态 SFT 后语言对齐退化 60-90%</td><td>200K</td><td>LLaVA-Next-32B SFT+DPO 超越 Qwen2VL-72B</td><td><span class="badge badge-green">高</span> 数据开源，直接可用</td></tr>
+</table>
+<div class="recommendation">
+<strong>P0 可行</strong>：OPA-DPO 需要数据量极小（4.8k），且已有 SFT ckpt 可直接接 DPO。建议在 BaiZe2B SFT 后用 OPA-DPO 做一轮偏好优化，预期减少幻觉、提升 OCR/Counting 任务的准确率。OmniAlign-V 的 200K 数据集可直接作为 SFT 补充数据。
+</div>
+</div>
+
+<h3>10.2 模型合并 for MLLM（2025-2026）</h3>
+<div class="card">
+<table>
+<tr><th>方法</th><th>来源</th><th>核心思路</th><th>关键结果</th><th>适用性</th></tr>
+<tr><td><strong>OptMerge</strong></td><td>arXiv:2505.19892 · <a href="https://alphaxiv.org/zh/overview/2505.19892v2">alphaXiv</a></td><td>首个 MLLM 合并基准（VQA/几何/图表/OCR/定位）；SVD 降噪 + 优化合并向量</td><td>比基线 +2.48%；计算效率比混合训练高 100x（0.22h vs 25.38h）</td><td><span class="badge badge-green">高</span> 支持全量微调和 LoRA</td></tr>
+<tr><td><strong>AdaMMS</strong></td><td>CVPR 2025 · <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Du_AdaMMS_Model_Merging_for_Heterogeneous_Multimodal_Large_Language_Models_with_CVPR_2025_paper.html">CVF</a></td><td>首个异构 MLLM 合并方法（不同架构/参数空间）；映射→合并→搜索三步</td><td>无需标注数据，优于同构合并方法</td><td><span class="badge badge-yellow">中</span> 需同基座的不同微调模型</td></tr>
+<tr><td><strong>HYMA</strong></td><td>MPI-IS · <a href="https://arxiv.org/abs/2507.10015v3">arXiv</a></td><td>超网络自动生成 connector 参数；10x 计算成本找最优模型组合</td><td>NDCG@5>0.96；比网格搜索快 10x</td><td><span class="badge badge-yellow">中</span> 适合 encoder 选型</td></tr>
+<tr><td><strong>Chain-of-Merging</strong></td><td>CVPR 2026 · <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Beyond_Layer-Wise_Merging_Chain-of-Merging_for_Vision-Language_Models_CVPR_2026_paper.pdf">CVF</a></td><td>自适应层匹配 + 动态权重合并 VLM+LLM</td><td>Qwen2.5-VL-7B + Qwen2.5-Math-7B 数学 +4.4%</td><td><span class="badge badge-yellow">中</span> 需同架构 VLM+LLM</td></tr>
+</table>
+<div class="recommendation">
+<strong>P1 可行</strong>：OptMerge 对 LoRA 场景支持好，计算成本极低（0.22h/2.62GB）。可在 OCR/chart/counting 三个短板分别 LoRA 微调后用 OptMerge 合并，预期以极低成本获得多能力组合。HYMA 可用于自动选最优 vision encoder + connector 组合。
+</div>
+</div>
+
+<h3>10.3 CLIP ConvNeXt vs ViT 对比</h3>
+<div class="card">
+<ul>
+<li><strong>Battle of the Backbones</strong>（arXiv:2310.19909, 1500+ runs）：监督 ConvNeXt-Base 在多数任务上优于 ViT-Base；CLIP ViT-Base 在 vanilla ViT 中最佳，但弱于 ConvNeXt-Base/SwinV2-Base。<span class="tag tag-verified">已核验</span></li>
+<li><strong>ConvNeXt 优势</strong>：校准更好、对数据变换更鲁棒、特征不变性更强、合成数据表现更好（多个 2025 PMC 研究）。</li>
+<li><strong>CLIP ConvNeXt</strong>：LAION 开源 <code>CLIP-convnext_large_d_320</code>（ModelScope 2.84GB, 76.9% ImageNet），结合了 ConvNeXt 架构优势 + CLIP 视觉-语言对齐。</li>
+<li><strong>局限</strong>：ConvNeXt 在 <strong>OCR/文档/密集文本</strong> 场景的验证不足；主流高分 MLLM（InternVL/Qwen-VL/LLaVA-OV）均用 ViT 系 encoder，生态更成熟。</li>
+</ul>
+<div class="recommendation">
+<strong>P2 备选</strong>：CLIP ConvNeXt 在通用分类上强，但在 OCR/文档/图表场景缺乏验证。RiCEViT（ViT 系）已有 LLaVA-OV-1.5 8B 验证可达 OCRBench=82.9%，优先保持 ViT 系 encoder，通过数据+分辨率优化补短板。
+</div>
+</div>
+
+<h3>10.4 开源 VLM SFT 数据集（2025-2026）</h3>
+<div class="card">
+<table>
+<tr><th>数据集</th><th>规模</th><th>内容</th><th>来源</th><th>可用性</th></tr>
+<tr><td><strong>OmniAlign-V</strong></td><td>200K</td><td>知识/推理/创作/信息图（Chart/Poster/Diagram）+ DPO 偏好对</td><td><a href="https://arxiv.org/abs/2502.18411">ACL 2025</a> · <a href="https://github.com/PhoenixZ810/OmniAlign-V">GitHub</a></td><td><span class="badge badge-green">开源</span> 直接补 OCR/Chart 短板</td></tr>
+<tr><td><strong>VLM SFT Mix (en-ko)</strong></td><td>42.7M rows / 175 configs</td><td>VQAv2/ShareGPT4V/ChartQA/GQA/A-OKVQA/TextCaps + 纯文本指令</td><td><a href="https://huggingface.co/datasets/KETI-AI/vlm-sft-mix-en-ko-26-06">HuggingFace</a></td><td><span class="badge badge-green">开源</span> 含 ChartQA/TextCaps 子集</td></tr>
+<tr><td><strong>EVisRAG-Train</strong></td><td>4.27GB</td><td>ChartQA + InfographicVQA + MMLongBench-Doc</td><td><a href="https://modelscope.cn/datasets/OpenBMB/EVisRAG-Train">ModelScope</a></td><td><span class="badge badge-green">开源</span> Apache-2.0，直击 InfoVQA/ChartQA 短板</td></tr>
+<tr><td><strong>WanJuan 多模态</strong></td><td>2TB+</td><td>图文/视频多模态语料，含 SFT 指令微调数据</td><td><a href="https://opendatalab.com/">OpenDataLab</a></td><td><span class="badge badge-green">开源</span> 中文多模态</td></tr>
+<tr><td><strong>LLaVA-OV-1.5 mid-training</strong></td><td>85M + 22M</td><td>完整 mid-training + SFT recipe（同样用 RiCEViT）</td><td><a href="https://arxiv.org/abs/2509.23661">arXiv</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5">GitHub</a></td><td><span class="badge badge-green">开源</span> 最直接相关</td></tr>
+</table>
+<div class="recommendation">
+<strong>P0 强烈推荐</strong>：LLaVA-OV-1.5 同样用 RiCEViT，其 85M+22M 训练数据可直接用于补我们的 558K+3M+780K 不足。EVisRAG-Train 直击 InfoVQA/ChartQA 短板。OmniAlign-V 的 200K 含 Chart/Poster/Diagram 子集，可专项补 OCR/图表能力。这些数据均在 ModelScope/HF 可达。
+</div>
+</div>
+
+<h2>11. 更新后的优化路线图（按 ROI 排序）</h2>
+<div class="card" style="border-left:3px solid var(--green);">
+<table>
+<tr><th>优先级</th><th>方向</th><th>具体行动</th><th>预期增益</th><th>成本</th></tr>
+<tr><td><strong>P0</strong></td><td>评测脚本修复</td><td>已修复：CountBench 0→14%, OCRBench 0→1%。InfoVQA 确认 0%=能力不足</td><td>均值 19.3%→20.49%</td><td>已完成</td></tr>
+<tr><td><strong>P0</strong></td><td>训练数据扩充</td><td>用 LLaVA-OV-1.5 的 85M+22M 数据补当前 4.3M；加 EVisRAG-Train 补 InfoVQA/ChartQA；加 OmniAlign-V 200K 补 OCR/图表</td><td>主要增益来源（LLaVA-OV-1.5 8B 用同 encoder 达 OCRBench=82.9%）</td><td>中（数据下载+训练时间）</td></tr>
+<tr><td><strong>P0</strong></td><td>动态分辨率训练</td><td>从固定 560px 改为 anyres（1×1~6×6 tiles），对齐 LLaVA-OV-1.5 的 native resolution</td><td>高（分辨率是主导杠杆）</td><td>中（需改 data loader）</td></tr>
+<tr><td><strong>P1</strong></td><td>OPA-DPO 偏好优化</td><td>SFT 后用 4.8k OPA-DPO 数据做一轮偏好优化</td><td>减少幻觉，提升准确率</td><td>低（数据量小）</td></tr>
+<tr><td><strong>P1</strong></td><td>模型合并（OptMerge）</td><td>OCR/chart/counting 各 LoRA 微调后用 OptMerge 合并</td><td>多能力组合，0.22h</td><td>极低</td></tr>
+<tr><td><strong>P2</strong></td><td>换 encoder（InternViT-300M）</td><td>若数据+分辨率优化后仍不够，换 InternViT-300M-448px（动态高分 1-12 tiles）</td><td>中（encoder 本身差异不大）</td><td>高（需重训）</td></tr>
+<tr><td><strong>P2</strong></td><td>CLIP ConvNeXt</td><td>备选，OCR 场景验证不足</td><td>不确定</td><td>高</td></tr>
+</table>
+</div>
+
 <div class="footer">
-vision agent · 2026-12-29 · 更新: 评测bug已修复验证（CountBench 0%→14%, OCRBench 0%→1%, InfoVQA 确认0%）· 修正后13集均值 20.49% · 负结果照写 · 引用可核验
+vision agent · 2026-12-30 · 更新: 补充 DPO/RLHF(OPOA-DPO/rDPO/MISP-DPO/Emu3) · 模型合并(OptMerge/AdaMMS/HYMA/CoM) · CLIP ConvNeXt 对比 · VLM SFT 数据集(OmniAlign-V/EVisRAG/VLM-SFT-Mix) · 修正后13集均值 20.49% · 负结果照写 · 引用可核验
 </div>
 
 </body>

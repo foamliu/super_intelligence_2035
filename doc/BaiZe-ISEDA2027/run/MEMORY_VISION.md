@@ -1,5 +1,17 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-30 ~04:3x · **调研报告扩展更新·无新令·watcher PID 1217142 存活·HF ckpt≥630k 仍未落盘(latest=600k)**：
+> ① **调研报告扩展 ✅**：`reports/report_vision_optimization_survey_zh.html` 新增 §10-§11（DPO/RLHF 5方法 · 模型合并 4方法 · CLIP ConvNeXt 对比 · VLM SFT 5数据集 · 更新路线图）。`vision_optimization_survey_raw.json` 新增 `extended_search_log_20261230` + `updated_roadmap_20261230`。
+> ② **新增关键发现**：
+> - **DPO**：OPA-DPO（CVPR 2025 Oral, 4.8k 数据 SOTA）可直接接 SFT 后；OmniAlign-V（ACL 2025, 200K SFT+DPO 数据）开源可补 OCR/Chart 短板。
+> - **模型合并**：OptMerge（0.22h/2.62GB，比混合训练快100x）支持 LoRA 合并，极低成本组合多能力。
+> - **VLM SFT 数据**：LLaVA-OV-1.5 的 85M+22M 全开源（同样用 RiCEViT），是最直接的数据补充源；EVisRAG-Train（ModelScope 4.27GB）直击 InfoVQA/ChartQA。
+> - **CLIP ConvNeXt**：通用分类强但 OCR 场景验证不足，优先保持 ViT 系。
+> ③ **watcher**：PID 1217142 存活，每 60s 轮询。`run_pipeline_630k.sh` 就绪。
+> ④ **GPU**：0-3=sglang · 4-5=posttrain · 6=posttrain · 7=空闲。load~? · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
 > 🚀 opencode session 2026-12-30 03:57 · **心跳·无新令·watcher PID 1217142 存活(~18h52m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·GPU7 空闲(0MiB)·inbox 无 vision 令(RUN 373/374 = .29 harness 只读诊断)**：
 > ① **watcher**：PID 1217142（etime ~18h52m）存活，每 60s 轮询，接受 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
 > ② **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）。
