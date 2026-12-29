@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:0x] **wake3618 · 心跳**: 所有任务健康推进中。**metamath_200k_oh_600k L2 bbh RUNNING**(PID1801719 CPU 3.4h outdir 仍空, bbh CPU-only 慢正常)→bbh done 后 wait script 自动起 mmlu。**metamath_394k_600k SFT** GPU5 PID744405 step9620/12311=78.1% loss=0.13 9.1s/step ETA~6.8h→~07:50。**focused_150k_600k SFT** GPU4 PID1489653 step2730/4687=58.2% loss=0.15 12.5s/step ETA~6.8h→~07:50。relay 活(PID1725645 ppid=1 etime=3h14m)。wait_l2_remaining_v3.sh(PID1522275)活。loop 活(PID1546627)。GPU0-3=root(95%) GPU4=30.6GB/100% GPU5=28.7GB/100% GPU6-7=idle。vision.17 活(loop PID1848345, MEMORY mtime 00:56)。best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp)。inbox RUN_ID374→.29 harness 无 posttrain 令。pretrain iter=650k/700k ETA~2027-01-03。git 0/0。**下轮计划**: 等 bbh+mmlu→metamath_200k_oh 6/6 闭(算 l2_avg); 等 2 SFT(~12-30 08:00)→wait script 自动起 L2 6/6。
+> [01:1x] **wake3619 · 心跳**: 所有任务健康推进中。**relay 死→重启**(PID1837629 ppid=1)。**metamath_200k_oh_600k L2 4/6 DONE**(gsm8k=38% math=28% humaneval=43% mbpp=0%), **bbh RUNNING**(PID1801719 CPU 3.7h outdir 仍空, bbh CPU-only 慢正常)→bbh done 后 wait script 自动起 mmlu。**metamath_394k_600k SFT** GPU5 PID744405 step9660/12311=78.5% loss=0.05-0.17 9.1s/step ETA~6.6h→~07:50。**focused_150k_600k SFT** GPU4 PID1489653 step2760/4687=58.9% loss=0.19-0.97 12.4s/step ETA~6.6h→~07:50。wait_l2_remaining_v3.sh(PID1522275)活。loop 活(PID1546627)。GPU0-3=root(94-99%) GPU4=30.6GB/100% GPU5=28.7GB/100% GPU6-7=idle。vision.17 活(loop PID1848345 etime=6d06h, MEMORY mtime ~16min ago)。best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp)。inbox RUN_ID374→.29 harness 无 posttrain 令。pretrain iter=650k/700k ETA~2027-01-03。git 0/0。**下轮计划**: 等 bbh+mmlu→metamath_200k_oh 6/6 闭(算 l2_avg); 等 2 SFT(~12-30 08:00)→wait script 自动起 L2 6/6。
 >
-> 📦 **wake3571~3617（2026-12-29 17:2x~12-30 01:0x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→78.1%; focused_150k 10.2%→58.2%; math_heavy 5/6→6/6 DONE(l2_avg=32.67%); metamath_200k_oh 4/6→5/6(bbh RUNNING 3.4h CPU slow, humaneval=43% 新高); aggregate_l2.py bug 修+symlink; 无新令。
+> 📦 **wake3571~3618（2026-12-29 17:2x~12-30 01:0x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→78.5%; focused_150k 10.2%→58.9%; math_heavy 5/6→6/6 DONE(l2_avg=32.67%); metamath_200k_oh 4/6→5/6(bbh RUNNING, humaneval=43% 新高); aggregate_l2.py bug 修+symlink; 无新令。
 >
 > 📦 **wake3473~3570（2026-12-29 02:4x~17:12 · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; math_heavy SFT DONE(14:10)→L2 GSM8K=32%; metamath_200k_oh SFT DONE(15:20)→L2 GSM8K RUNNING; metamath_394k 6.6%→53.2%; focused_150k started GPU4(10.2%); metamath_200k_600k L2 6/6 DONE(30.17% gsm8k=39<50k的44); magicoder L2 6/6 DONE(29.17%); combined_math_80k L2 6/6 DONE(33.0%); vision.17 活; 无新令。
 >
@@ -96,8 +96,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **focused_150k_600k SFT** (PID 1489653): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep. step2600/4687(55.5%) loss~0.30-0.74 12.4s/step ETA~7.2h→12-30~07:45 | ✅ 训练中 |
-| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step9430/12311(76.6%) loss~0.07-0.20 9.1s/step ETA~7.3h→12-30~08:00 | ✅ 训练中 |
+| 4 | **focused_150k_600k SFT** (PID 1489653): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep. step2760/4687(58.9%) loss~0.19-0.97 12.4s/step ETA~6.6h→12-30~07:50 | ✅ 训练中 |
+| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step9660/12311(78.5%) loss~0.05-0.17 9.1s/step ETA~6.6h→12-30~07:50 | ✅ 训练中 |
 | 6 | metamath_200k_oh L2: bbh RUNNING(PID1801719), mmlu PENDING. CPU-only. math_heavy_300k 6/6 DONE(l2_avg=32.67%). | ✅ eval 中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
