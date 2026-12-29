@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:55] **wake3652 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step1700/12311=13.8% 9.2s/step loss=0.10-0.30 ETA~27.0h→~09:00 12-31, ckpt@500+@1000+@1500) / focused_150k(GPU4 PID1845519 step1250/4687=26.7% 12.5s/step loss=0.37-0.86 ETA~11.9h→~18:00 12-30, ckpt@500+@1000)。wait_l2_v4(PID1867676) 活。relay(PID1987110 started 05:32) 活。posttrain loop 活(PID1883074)。vision.17 活(loop PID1848345 + GPU6 13.7GB, MEMORY mtime 05:45)。GPU0-3=root(45GB) GPU4=30.6GB GPU5=28.7GB GPU6=13.7GB(vision) GPU7=idle。inbox RUN_ID374→.29 harness, 无 posttrain 令。git 0/0。base L2=23.5%, best SFT=balanced_295k_600k=37.5%, target=58.5%(MiniCPM5-2B)。**下轮计划**: 监控 2 SFT; focused done(~18:00 12-30)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
+> [06:02] **wake3653 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step1750/12311=14.2% 9.2s/step loss=0.08-0.35 ETA~26.9h→~09:00 12-31, ckpt@500+@1000+@1500) / focused_150k(GPU4 PID1845519 step1280/4687=27.3% 12.5s/step loss=0.21-0.86 ETA~11.8h→~18:00 12-30, ckpt@500+@1000)。wait_l2_v4(PID1867676) 活。relay(PID1987110 started 05:32) 活。posttrain loop 活(PID1883074)。vision.17 活(loop PID1848345 + GPU6 23.2GB)。GPU0-3=root(45GB) GPU4=30.6GB GPU5=28.7GB GPU6=23.2GB(vision) GPU7=idle。inbox RUN_ID374→.29 harness, 无 posttrain 令。git 0/0。base L2=23.5%, best SFT=balanced_295k_600k=37.5%, target=58.5%(MiniCPM5-2B)。**下轮计划**: 监控 2 SFT; focused done(~18:00 12-30)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
 >
 > 📦 **wake3624~3651（2026-12-30 02:1x~05:50 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→1700 / focused step190→1250); ckpt@500+@1000+@1500(metamath) 落盘; relay 多次重启+去重; loop/vision.17 活; 无新令。
 >
