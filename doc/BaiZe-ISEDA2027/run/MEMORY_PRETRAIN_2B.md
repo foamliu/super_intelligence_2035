@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（23:24·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅ 已落盘（23:24:27 save 完成）**→**650000 推进中/700000**（master.log 23:24:27 仍写·step 稳态 **7.77–8.12s≈7.9s**·TFLOP/s 893–934·**0 NaN**（tail 2000=0）·launcher/worker 全在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 活·sleep 300s 等 650000）·`.12` relay v2 活（PID **693857**）·`.12` 无 autoq ✅（已迁 `.29`）·mem available 48G（S2 32-worker 固有·令 B 待 S3/Decay）·next ckpt/eval **650000**
+> 📋 **心跳（23:28·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅ 已落盘（23:24:27）**→**650000 推进中/700000**（master.log 23:27:09 仍写·step 稳态 **7.77–8.29s≈7.9s**·TFLOP/s 875–933·**0 NaN**（tail 3000=0）·launcher/worker 全在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·RUN 372=通知 posttrain/vision·`.last_run_id.12`=372 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 活 L1 97595/L2 142835·sleep 300s 等 650000）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·`.12` 无 autoq ✅（已迁 `.29`）·next ckpt/eval **650000**
+> 📦 23:24 巡检心跳已归档 → daily-memories/2026-12-29.md。
 > 📦 22:53 巡检心跳已归档 → daily-memories/2026-12-29.md。
 > 📦 22:34 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中）已归档 → daily-memories/2026-12-29.md。
 > 📦 22:24 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中·step≈8.3s·L1 640000=59.25%/L2 640000=20.50%）已归档 → daily-memories/2026-12-29.md。
