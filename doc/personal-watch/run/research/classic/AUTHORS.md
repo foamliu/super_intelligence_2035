@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 03:0x · r652 · 03:00 时窗）**：作者 **4128** 人（编号最大 **4128**，本轮 **+8**）：`#1524 Triton` → 新 **Philippe Tillet #4121 / David Daniel Cox #4122**（2；论文时 Harvard University / IBM〔OpenAlex authorships〕；只建档；既有 **H. T. Kung #853** 增补 #1524 代表作）；`#1525 DeepSpeed Inference` → 新 **Ammar Ahmad Awan #4123 / Cheng Li #4124 / Du Li #4125 / Elton Zheng #4126**（4；论文时 Microsoft Corporation, Redmond〔OpenAlex authorships〕；只建档；既有 **Reza Yazdani Aminabadi #1735 / Samyam Rajbhandari #1734 / Minjia Zhang #1738 / Jeff Rasley #2547 / Shaden Smith #2548 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1525 代表作）；`#1526 RePlAce` → 新 **Chung-Kuan Cheng #4127 / Ilgweon Kang #4128**（2；论文时 University of California, San Diego〔OpenAlex authorships〕；只建档；既有 **Andrew B. Kahng #74・#554 / Lutong Wang #655** 增补 #1526 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 02:0x · r651 · 02:00 时窗）**：作者 **4120** 人（编号最大 **4120**，本轮 **+79**）：`#1521 gem5 Simulator: Version 20.0+` → 新 **Jason Lowe-Power #4042 / Abdul Mutaal Ahmad #4043 / Ayaz Akram #4044 / Mohammad Alian #4045 / Rico Amslinger #4046 / Matteo Andreozzi #4047 / Adrià Armejach #4048 / Nils Asmussen #4049 / Brad Beckmann #4050 / Srikant Bharadwaj #4051 / Gabe Black #4052 / Gedare Bloom #4053 / Bobby R. Bruce #4054 / Daniel Rodrigues Carvalho #4055 / Jeronimo Castrillon #4056 / Lizhong Chen #4057 / Nicolas Derumigny #4058 / Stephan Diestelhorst #4059 / Wendy Elsasser #4060 / Carlos Escuin #4061 / Marjan Fariborz #4062 / Amin Farmahini-Farahani #4063 / Pouya Fotouhi #4064 / Ryan Gambord #4065 / Jayneel Gandhi #4066 / Dibakar Gope #4067 / Thomas Grass #4068 / Anthony Gutierrez #4069 / Bagus Hanindhito #4070 / Andreas Hansson #4071 / Swapnil Haria #4072 / Austin Harris #4073 / Timothy Hayes #4074 / Adrian Herrera #4075 / Matthew Horsnell #4076 / Syed Ali Raza Jafri #4077 / Radhika Jagtap #4078 / Hanhwi Jang #4079 / Reiley Jeyapaul #4080 / Timothy M. Jones #4081 / Matthias Jung #4082 / Subash Kannoth #4083 / Hamidreza Khaleghzadeh #4084 / Yuetsu Kodama #4085 / Tommaso Marinelli #4086 / Christian Menard #4087 / Andrea Mondelli #4088 / Miquel Moreto #4089 / Tiago Mück #4090 / Omar Naji #4091 / Krishnendra Nathella #4092 / Hoa Nguyen #4093 / Nikos Nikoleris #4094 / Lena E. Olson #4095 / Marc Orr #4096 / Binh Pham #4097 / Pablo Prieto #4098 / Trivikram Reddy #4099 / Alec Roelke #4100 / Mahyar Samani #4101 / Andreas Sandberg #4102 / Javier Setoain #4103 / Boris Shingarov #4104 / Matthew D. Sinclair #4105 / Tuan Ta #4106 / Rahul Thakur #4107 / Giacomo Travaglini #4108 / Michael Upton #4109 / Ilias Vougioukas #4110 / William Wang #4111 / Zhengrong Wang #4112 / Norbert Wehn #4113 / Christian Weis #4114 / Hongil Yoon #4115 / Éder F. Zulian #4116**（75；论文时 gem5 community，PDF 未逐一列机构；只建档；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作）；`#1522 The Case for Learned Index Structures` → 新 **Tim Kraska #4117 / Alex Beutel #4118 / Ed H. Chi #4119 / Neoklis Polyzotis #4120**（4；论文时 MIT / Google, Inc., Mountain View〔PDF v3 首页〕；只建档；既有 **Jeffrey Dean #883・#919** 增补 #1522 代表作）；`#1523 ProxylessNAS` → 0 新（**Han Cai #2010 / Ligeng Zhu #1807 / Song Han #134** 均已建档，增补 #1523 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 01:0x · r650 · 01:00 时窗）**：作者 **4041** 人（编号最大 **4041**，本轮 **+12**）：`#1518 KIVI` → 新 **Zirui Liu #4030 / Jiayi Yuan #4031 / Hongye Jin #4032 / Shaochen (Henry) Zhong #4033 / Zhaozhuo Xu #4034 / Vladimir Braverman #4035 / Xia Hu #4036**（7；论文时 Rice University / Texas A&M University / Stevens Institute of Technology / Carnegie Mellon University〔PDF v2 首页〕；只建档；既有 **Beidi Chen #68** 增补 #1518 代表作）；`#1519 P-Tuning v2` → 新 **Yicheng Fu #4037**（1；论文时 Tsinghua University / Beijing Academy of Artificial Intelligence (BAAI)〔PDF v2 首页〕；只建档；既有 **Xiao Liu #2633 / Kaixuan Ji #1802 / Weng Lam Tam #2762 / Zhengxiao Du #2755 / Zhilin Yang #352 / Jie Tang #304** 增补 #1519 代表作）；`#1520 DoLa` → 新 **Yung-Sung Chuang #4038 / Yujia Xie #4039 / Hongyin Luo #4040 / James Glass #4041**（4；论文时 Massachusetts Institute of Technology / Microsoft〔PDF v2 首页〕；只建档；既有 **Yoon Kim #1935 / Pengcheng He #350** 增补 #1520 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 00:0x · r649 · 00:00 时窗）**：作者 **4029** 人（编号最大 **4029**，本轮 **+22**）：`#1515 Quest` → 新 **Jiaming Tang #4008 / Yilong Zhao #4009 / Kan Zhu #4010 / Baris Kasikci #4011**（4；论文时 Shanghai Jiao Tong University / MIT / University of Washington / NVIDIA〔PDF v2 首页〕；只建档；既有 **Guangxuan Xiao #258・#165 / Song Han #134** 增补 #1515 代表作）；`#1516 MInference 1.0` → 新 **Yucheng Li #4012 / Chengruidong Zhang #4013 / Xufang Luo #4014 / Surin Ahn #4015 / Zhenhua Han #4016 / Amir H. Abdi #4017 / Dongsheng Li #4018**（7；论文时 Microsoft Corporation / University of Surrey〔PDF v2 首页〕；只建档；既有 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Chin-Yew Lin #1645 / Yuqing Yang #3654 / Lili Qiu #3655** 增补 #1516 代表作）；`#1517 AlphaEvolve` → 新 **Ngân Vũ #4019 / Marvin Eisenberger #4020 / Po-Sen Huang #4021 / Adam Zsolt Wagner #4022 / Sergey Shirobokov #4023 / Borislav Kozlovskii #4024 / Abbas Mehrabian #4025 / M. Pawan Kumar #4026 / Swarat Chaudhuri #4027 / Alex Davies #4028 / Sebastian Nowozin #4029**（11；论文时 Google DeepMind〔PDF v1 首页〕；只建档；既有 **Alexander Novikov #1574 / Emilien Dupont #1577 / Francisco J. R. Ruiz #1578 / Abigail See #1670 / George Holland #2493 / Pushmeet Kohli #1582 / Matej Balog #1575** 增补 #1517 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1544,7 +1545,7 @@
 |:--|:--|
 | 姓名 | Andrew B. Kahng（非中文姓名 ⇒ 信按英文写） |
 | 机构 | **University of California, San Diego**（CSE 与 ECE 教授；主页自述 `Professor of CSE and ECE`）· OpenROAD / TILOS 项目核心 |
-| 代表论文 | Toward an Open-Source Digital Flow: First Learnings from the OpenROAD Project（DAC 2019，**21 位作者中的资深作者**，B 轨 #68）· 版图 / 布局布线方向长期工作（本轮未逐条核） |
+| 代表论文 | Toward an Open-Source Digital Flow: First Learnings from the OpenROAD Project（DAC 2019，**21 位作者中的资深作者**，B 轨 #68）· 版图 / 布局布线方向长期工作（本轮未逐条核） · **RePlAce: Advancing Solution Quality and Routability Validation in Global Placement（#1526，二作；IEEE TCAD 38(9):1717–1730，DOI 10.1109/TCAD.2018.2859220）** |
 | 邮箱 | **abk@ucsd.edu**（来源：UCSD 现行主页 `https://vlsicad.ucsd.edu/~abk/index.html`，实测 `HTTP 200`，页内 `mailto:abk@ucsd.edu` 逐字；`cseweb.ucsd.edu/~abk/` 为指向同一主页的重定向页，亦含该地址。**非论文 PDF 旧地址**） |
 | 主页 | <https://vlsicad.ucsd.edu/~abk/>（实测 `HTTP 200`） |
 | X 账号 | **未找到**（`x.com/AndrewKahng` 实测 `200` 但 `<title>` 仅 `andrewkahng (@andrewkahng) / X`、**0 followers / 无 bio / 2025-05 注册** ⇒ 身份不可证，按纪律**不登记**；🚫 不试猜其他 handle） |
@@ -8051,7 +8052,7 @@
 |:--|:--|
 | 姓名 | Andrew B. Kahng（`语言=英文(判据=英文姓名 Kahng + 美国机构 UC San Diego)`） |
 | 机构 | **UC San Diego**（CSE 与 ECE 教授，VLSI CAD 实验室；EDA 领域权威） |
-| 代表论文 | DG-RePlAce: A Dataflow-Driven GPU-Accelerated Analytical Global Placement Framework for Machine Learning Accelerators（arXiv `2404.13049`，B 轨 **#590**，IEEE TCAD 2024） |
+| 代表论文 | DG-RePlAce: A Dataflow-Driven GPU-Accelerated Analytical Global Placement Framework for Machine Learning Accelerators（arXiv `2404.13049`，B 轨 **#590**，IEEE TCAD 2024） · **RePlAce: Advancing Solution Quality and Routability Validation in Global Placement（#1526，二作；IEEE TCAD 38(9):1717–1730，DOI 10.1109/TCAD.2018.2859220）** |
 | 邮箱 | **A 级** `abk@ucsd.edu`（本人主页 <https://cseweb.ucsd.edu/~abk/> `HTTP 200` / 483 B，页面明文 `abk@ucsd.edu`；2026-12-03 复核） |
 | 主页 | <https://cseweb.ucsd.edu/~abk/>（`200` / 483 B，`<title>`=`Andrew B. Kahng's Home Page`） |
 | X 账号 | **未找到 X**（本人主页无 x/twitter 外链；不猜 handle） |
@@ -9366,7 +9367,7 @@
 |:--|:--|
 | 姓名 | Lutong Wang（`语言=中文(判据=拼音姓名族属 + 美国机构 UC San Diego)`） |
 | 机构 | **University of California San Diego（UCSD）**（TritonRoute 共同作者；OpenAlex `authorships` 机构） |
-| 代表论文 | **TritonRoute: The Open-Source Detailed Router**（`10.1109/tcad.2020.3003234`，B 轨 #692，共同作者 / 共 3 人，IEEE TCAD 2020，被引 69） |
+| 代表论文 | **TritonRoute: The Open-Source Detailed Router**（`10.1109/tcad.2020.3003234`，B 轨 #692，共同作者 / 共 3 人，IEEE TCAD 2020，被引 69） · **RePlAce（#1526，末位；IEEE TCAD 38(9):1717–1730，DOI 10.1109/TCAD.2018.2859220）** |
 | 邮箱 | 未核（不猜；论文为 IEEE 付费墙，PDF 未取；如需发信先查 UCSD 主页） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -11942,7 +11943,7 @@
 |:--|:--|
 | 姓名 | H. T. Kung（`语言=英文(判据=华人拼音姓名但无中文本人页佐证，长期美国机构，英文兜底)`） |
 | 机构 | **Carnegie Mellon University**（论文时）→ **Harvard University SEAS**（现，未逐字核） |
-| 代表论文 | Why Systolic Architectures?（Computer 1982，**#800**，独著）；脉动阵列/并行计算先驱 |
+| 代表论文 | Why Systolic Architectures?（Computer 1982，**#800**，独著）；脉动阵列/并行计算先驱 · **Triton: an intermediate language and compiler for tiled neural network computations（#1524，二作；MAPL@PLDI 2019，DOI 10.1145/3315508.3329973）** |
 | 邮箱 | 未找到（主页 `people.seas.harvard.edu/~htk/` `200`〔→`www.eecs.harvard.edu/htk/`〕，contact 页为 JS 渲染、无明文邮箱 ⇒ 不猜） |
 | 主页 | **<http://www.eecs.harvard.edu/htk/>**（`200`，本轮直连；未见明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -23500,7 +23501,7 @@
 |:--|:--|
 | 姓名 | Samyam Rajbhandari（`语言=英文(判据=南亚姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 一作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 一作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，二作；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | PDF 首页明文 `samyamr@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23513,7 +23514,7 @@
 |:--|:--|
 | 姓名 | Reza Yazdani Aminabadi（`语言=英文(判据=伊朗/波斯姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 二作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 二作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（#1525，一作；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | PDF 首页明文 `yazdani.reza@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23526,7 +23527,7 @@
 |:--|:--|
 | 姓名 | Olatunji Ruwase（`语言=英文(判据=尼日利亚/约鲁巴姓名族属 + Microsoft 机构；英语兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 四作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 二作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 四作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 二作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，第 10 作；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | PDF 首页明文 `olruwase@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23552,7 +23553,7 @@
 |:--|:--|
 | 姓名 | Minjia Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 三作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 三作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed Inference（#1525，arXiv 第 3 作 / SC 第 9 作；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | PDF 首页明文 `minjiaz@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23578,7 +23579,7 @@
 |:--|:--|
 | 姓名 | Yuxiong He（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 五作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 五作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，末位 / 通讯；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | PDF 首页明文 `yuxhe@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34207,7 +34208,7 @@
 |:--|:--|
 | 姓名 | Jeff Rasley（`语言=英文(判据=英文姓名族属 + Microsoft 美国机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 三作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 三作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，第 8 作；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `jerasley@microsoft.com` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34220,7 +34221,7 @@
 |:--|:--|
 | 姓名 | Shaden Smith（`语言=英文(判据=英文姓名族属 + Microsoft 美国机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 四作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） |
+| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 四作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，第 9 作；SC 2022，arXiv:2207.00032v1）** |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `shsmit@microsoft.com` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55063,5 +55064,126 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：学习型索引 / RMI / 数据分布与误差界 → serves **zhulong / data / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+
+### 4121. Philippe Tillet（待跟踪（只建档）· Triton #1524 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philippe Tillet（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Harvard 机构)；未发信`） |
+| 机构 | 论文时 Harvard University, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | Triton: an intermediate language and compiler for tiled neural network computations（**#1524** 一作；MAPL@PLDI 2019，pp.10–19，DOI `10.1145/3315508.3329973`） |
+| 邮箱 | 未找到（无 arXiv、PDF 未取〔ACM DL 403〕，不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：tile 级 DSL/编译器（LLVM IR + tile 优化 pass + 可移植 GPU kernel）→ serves **pretrain / harness / zhulong / data / designflow**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4122. David Daniel Cox（待跟踪（只建档）· Triton #1524 末位作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Daniel Cox（`语言=英文(判据=英语姓名族属 + 美国 Harvard/IBM 机构)；未发信`） |
+| 机构 | 论文时 Harvard University, USA / IBM, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | Triton: an intermediate language and compiler for tiled neural network computations（**#1524** 末位；MAPL@PLDI 2019，pp.10–19，DOI `10.1145/3315508.3329973`） |
+| 邮箱 | 未找到（无 arXiv、PDF 未取〔ACM DL 403〕，不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：tile 级 DSL/编译器 / 神经网计算编译 → serves **pretrain / harness / zhulong / data / designflow**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4123. Ammar Ahmad Awan（待跟踪（只建档）· DeepSpeed Inference #1525 第 4 作〔SC 第 3 作〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ammar Ahmad Awan（`语言=英文兜底(判据=南亚姓名族属 + 美国 Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation, Redmond, WA, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（**#1525** arXiv 第 4 作 / SC 第 3 作；SC 2022，arXiv:2207.00032v1） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多 GPU / 异构推理系统（DeepSpeed Inference）→ serves **pretrain / harness / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2207.00032v1`–`v3` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4124. Cheng Li（待跟踪（只建档）· DeepSpeed Inference #1525 第 5 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cheng Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation, Redmond, WA, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（**#1525** 第 5 作；SC 2022，arXiv:2207.00032v1） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多 GPU / 异构推理系统（DeepSpeed Inference）→ serves **pretrain / harness / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2207.00032v1`–`v3` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4125. Du Li（待跟踪（只建档）· DeepSpeed Inference #1525 第 6 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Du Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation, Redmond, WA, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（**#1525** 第 6 作；SC 2022，arXiv:2207.00032v1） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多 GPU / 异构推理系统（DeepSpeed Inference）→ serves **pretrain / harness / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2207.00032v1`–`v3` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4126. Elton Zheng（待跟踪（只建档）· DeepSpeed Inference #1525 第 7 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elton Zheng（`语言=中文(判据=华人姓氏族属 Zheng + 美国 Microsoft 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Microsoft Corporation, Redmond, WA, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（**#1525** 第 7 作；SC 2022，arXiv:2207.00032v1） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多 GPU / 异构推理系统（DeepSpeed Inference）→ serves **pretrain / harness / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2207.00032v1`–`v3` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4127. Chung-Kuan Cheng（待跟踪（只建档）· RePlAce #1526 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chung-Kuan Cheng（`语言=中文(判据=华人/拼音姓名族属 + 美国 UC San Diego 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Department of Computer Science and Engineering, University of California at San Diego, La Jolla, CA, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | RePlAce: Advancing Solution Quality and Routability Validation in Global Placement（**#1526** 一作；IEEE TCAD 38(9):1717–1730，DOI `10.1109/TCAD.2018.2859220`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 未取，不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：解析式全局布局（Nesterov + 局部平滑 + 动态步长）→ serves **designflow / zhulong / harness / data / pretrain**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4128. Ilgweon Kang（待跟踪（只建档）· RePlAce #1526 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilgweon Kang（`语言=한국어(判据=韩文姓名族属 Kang + 美国 UC San Diego 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Department of Computer Science and Engineering, University of California at San Diego, La Jolla, CA, USA〔OpenAlex authorships〕；现况未核 |
+| 代表论文 | RePlAce: Advancing Solution Quality and Routability Validation in Global Placement（**#1526** 三作；IEEE TCAD 38(9):1717–1730，DOI `10.1109/TCAD.2018.2859220`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 未取，不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：解析式全局布局（约束导向局部平滑 + 动态步长）→ serves **designflow / zhulong / harness / data / pretrain**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱 ⇒ 只建档。 |
 
 ---

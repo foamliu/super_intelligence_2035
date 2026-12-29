@@ -16,13 +16,13 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r651（2026-12-30 02:0x 时窗）: A 轨今日 5/5 已满（r649）⇒ 0 新收（papers 577）；B 轨 **+3 → 1523**（#1521 gem5 Simulator 20.0+（OA 557；PDF 21 页）/ #1522 The Case for Learned Index Structures（OA 1,568；PDF 30 页）/ #1523 ProxylessNAS（OA 2,091；PDF 13 页）；归档 r650 快照 → ARCHIVE）；AUTHORS **+79 → 4120**（X 252）；发信 413；IMAP 120（无增；实质 27/26 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%〔31/413〕）。
+已完成:      r652（2026-12-30 03:0x 时窗）: A 轨今日 5/5 已满（r649）⇒ 0 新收（papers 577）；B 轨 **+3 → 1526**（#1524 Triton（OA 1,480；无 arXiv；PDF 未取）/ #1525 DeepSpeed Inference（OA 961；SC 2022；PDF 13 页）/ #1526 RePlAce（OA 333；IEEE TCAD；PDF 未取）；归档 #1470/#1471/#1472 全文 + r651 快照 → ARCHIVE）；AUTHORS **+8 → 4128**（X 252）；发信 413；IMAP 120（无增；实质 27/26 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%〔31/413〕）。
+  上轮（r651 · 2026-12-30 02:00 时窗）: A 0 新收；B +3 → 1523（gem5 / Learned Index / ProxylessNAS）；作者网 +79 → 4120；IMAP 120。
   上轮（r650 · 2026-12-30 01:00 时窗）: A 0 新收；B +3 → 1520（KIVI / P-Tuning v2 / DoLa）；作者网 +12 → 4041；IMAP 120。
-  上轮（r649 · 2026-12-30 00:00 时窗）: A 新日 5/5（SEEN +5，papers 572 → 577）；B +3 → 1517（Quest / MInference / AlphaEvolve）；作者网 +22 → 4029；IMAP 120。
-  下一步:        （下一时窗 03:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 余 13,792 B，应先归档再追加）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun 200 + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办（12-26 待发布）；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r651（A 0 新收 papers 577；B +3 → 1523；作者网 +79 → 4120；发信 413；IMAP 120；PAPERS 5,229,088 B）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,229,088 B < 5 MiB（余 13,792 B）；AUTHORS.md 4,802,523 B；PAPERS_SNAPSHOTS_ARCHIVE.md 966,381 B。
-  ERROR_COUNT:  189（r651：无新事故）
+  下一步:        （下一时窗 04:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 余 17,352 B，可先归档再追加）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun 200 + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办（12-26 待发布）；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r652（A 0 新收 papers 577；B +3 → 1526；作者网 +8 → 4128；发信 413；IMAP 120；PAPERS 5,225,528 B）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,225,528 B < 5 MiB（余 17,352 B）；AUTHORS.md 4,812,890 B；PAPERS_SNAPSHOTS_ARCHIVE.md 989,244 B。
+  ERROR_COUNT:  189（r652：无新事故）
 ```
 ```
 ---
@@ -59,12 +59,14 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **577 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-30）A 轨 5/5 已于 r649 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1523 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**4120 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 32 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 120；与 r650 一致、无增；msg119 张晋源回 #305 / ARG `2612.11646` 已落盘；msg115 Renjie Zhao 回 #377 / PCBUnit `2612.27211` 已落盘；msg120 Facebook 营销）** ⇒ 实质 **27 封/26 人 ≈6.54%** + 婉拒 4 + 自动 1 = **31 封/30 人 ≈7.51%**（31/413），退信 27、无应答(>14d) 31、未到期 323（27+4+1+27+31+323=413 ✔）。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1526 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**4128 人**关系网，X 已核验 **252** + 发信/回信记录）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 32 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 120；与 r651 一致、无增；msg119 张晋源回 #305 / ARG `2612.11646` 已落盘；msg115 Renjie Zhao 回 #377 / PCBUnit `2612.27211` 已落盘；msg120 Facebook 营销）** ⇒ 实质 **27 封/26 人 ≈6.54%** + 婉拒 4 + 自动 1 = **31 封/30 人 ≈7.51%**（31/413），退信 27、无应答(>14d) 31、未到期 323（27+4+1+27+31+323=413 ✔）。
 
 ---
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-30（本地 03:0x · 03:00 时窗 · r652 · 今日第四轮）**：隔离 worktree `/tmp/wt_research_r652`（基于 origin/main `46542848798e`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收（papers 577）。② B **+3 → 1526**（#1524 Triton / #1525 DeepSpeed Inference / #1526 RePlAce；OA 1,480 / 961 / 333；CR 409 / 346 / 219；S2 1,357 / 804 / 281；PDF 仅 #1525 取到 13 页；条目级查重 0）。③ 作者网 **+8 → 4128**（X 252；新 #4121–#4128；既有 11 位增补代表作）。④ 发信 **+0 → 413**（今日 0/36；DeepSpeed xianlun 404，Triton/RePlAce 无 arXiv）。⑤ IMAP 只读 INBOX **120**（无增；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%）。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：#1470/#1471/#1472 全文 + r651 快照移入 ARCHIVE；PAPERS.md **5,225,528 B** < 5 MiB（余 17,352 B）；AUTHORS.md **4,812,890 B**；ARCHIVE 989,244 B。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/INDEX/research 2026-12-30.md/daily HTML+note/MEMORY/本文件。
 
 - **2026-12-30（本地 02:0x · 02:00 时窗 · r651 · 今日第三轮）**：隔离 worktree `/tmp/wt_research_r651`（基于 origin/main `b519db172136`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收（papers 577）。② B **+3 → 1523**（#1521 gem5 Simulator 20.0+ / #1522 The Case for Learned Index Structures / #1523 ProxylessNAS；OA 557 / 1,568 / 2,091；S2 495 / 429 / 429；PDF 21 / 30 / 13 页；条目级查重 0）。③ 作者网 **+79 → 4120**（X 252；新 #4042–#4120；既有 8 位增补代表作）。④ 发信 **+0 → 413**（今日 0/36；新 B 三篇 xianlun 均 404）。⑤ IMAP 只读 INBOX **120**（无增；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%）。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r650 快照移入 ARCHIVE；PAPERS.md 5,211,188 → **5,229,088 B** < 5 MiB；AUTHORS.md **4,802,523 B**。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/INDEX/research 2026-12-30.md/daily HTML+note/MEMORY/本文件。
 
