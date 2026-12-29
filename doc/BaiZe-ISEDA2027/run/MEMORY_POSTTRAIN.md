@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:04] **wake3534 · 心跳**: relay 活(PID110461). 3 SFT 健康: GPU4 `metamath_200k_oh` step6650/7812(85.1%) loss=0.12~0.89 10.1s/step ETA~2.0h→~14:00; GPU5 `metamath_394k` step4490/12311(36.5%) loss=0.13~0.22 9.1s/step ETA~19.7h→12-30~07:45; GPU6 `math_heavy_300k` step9890/10507(94.1%) loss=0.28~0.62 12.1s/step ETA~2.1h→~14:10. wait_3sft_then_l2_v2 活(PID1350516, 3 watchers). L2 eval 无运行. vision.17 活(loop PID1848345, MEMORY mtime 11:57). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374→.29 harness). **下轮计划**: math_heavy+metamath_200k_oh ETA~14:00-14:10 接近完成→wait v2 等 metamath_394k 完成后自动起 L2; 监控3 SFT。
+> [12:14] **wake3535 · 心跳**: relay 活(PID110461). 3 SFT 健康: GPU4 `metamath_200k_oh` step6720/7812(86.0%) loss=0.10~0.57 10.1s/step ETA~3.0h→~15:20; GPU5 `metamath_394k` step4570/12311(37.1%) loss=0.11~0.23 9.1s/step ETA~19.6h→12-30~07:50; GPU6 `math_heavy_300k` step9940/10507(94.6%) loss=0.11~0.78 12.1s/step ETA~1.9h→~14:05. wait_3sft_then_l2_v2 活(PID1350516, 3 watchers). L2 eval 无运行. vision.17 活(loop PID1848345, MEMORY mtime 11:57). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(RUN_ID374→.29 harness). **下轮计划**: math_heavy ETA~14:05 即将完成→wait v2 等 metamath_394k 完成后自动起 L2; 监控3 SFT。
 >
-> 📦 **wake3533（2026-12-29 11:55 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
+> 📦 **wake3534（2026-12-29 12:04 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3531（2026-12-29 11:43 · 心跳 · 已归档）**: relay 去重. 3 SFT 健康. 3 wait scripts 活(旧). vision.17 活. inbox 无新令。
 >
