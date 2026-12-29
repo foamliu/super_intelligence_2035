@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 20:0x · r646 · 20:00 时窗）**：作者 **3929** 人（编号最大 **3929**，本轮 **+14**）：`#1506 The Curse of Recursion` → 新 **Ilia Shumailov #3916 / Zakhar Shumaylov #3917 / Yiren Zhao #3918 / Ross Anderson #3919**（4；论文时 University of Oxford / University of Cambridge / Imperial College London〔PDF v3 首页〕；只建档；既有 **Yarin Gal #619 / Nicolas Papernot #2794** 增补 #1506 代表作）；`#1507 LLM in a flash` → 新 **Keivan Alizadeh #3920 / Iman Mirzadeh #3921 / Dmitry Belenko #3922 / S. Karen Khatamifard #3923 / Minsik Cho #3924 / Carlo C Del Mundo #3925 / Mehrdad Farajtabar #3926**（7；论文时 Apple〔PDF v3 首页〕；只建档；既有 **Mohammad Rastegari #2284** 增补 #1507 代表作）；`#1508 Beyond Neural Scaling Laws` → 新 **Ben Sorscher #3927 / Robert Geirhos #3928 / Shashank Shekhar #3929**（3；论文时 Stanford University / University of Tübingen / Meta AI (FAIR)〔PDF v6 首页〕；只建档；既有 **Surya Ganguli #3815 / Ari S. Morcos #1913** 增补 #1508 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 19:0x · r645 · 19:00 时窗）**：作者 **3915** 人（编号最大 **3915**，本轮 **+15**）：`#1503 Experience Replay for Continual Learning（CLEAR）` → 新 **David Rolnick #3901 / Arun Ahuja #3902 / Jonathan Schwarz #3903 / Greg Wayne #3904**（4；论文时 University of Pennsylvania / DeepMind〔PDF v2 首页〕；只建档；既有 **Timothy P. Lillicrap #1729** 增补 #1503 代表作）；`#1504 PlotQA` → 新 **Nitesh Methani #3905 / Pritha Ganguly #3906 / Mitesh M. Khapra #3907 / Pratyush Kumar #3908**（4；论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；只建档）；`#1505 Online Continual Learning with Maximally Interfered Retrieval（MIR）` → 新 **Rahaf Aljundi #3909 / Lucas Caccia #3910 / Eugene Belilovsky #3911 / Massimo Caccia #3912 / Laurent Charlin #3913 / Tinne Tuytelaars #3914 / Min Lin #3915**（7；论文时 KU Leuven / Mila〔PDF v3 首页〕；只建档；⚠️ #3915 Min Lin〔Mila〕与既有 #1716 Min Lin〔NUS / Network in Network〕同名不同机构，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 07:0x · r636 · 07:00 时窗）**：作者 **3900** 人（编号最大 **3900**，本轮 **+21**）：`#1500 BEVFormer` → 新 **Zhiqi Li #3880 / Hongyang Li #3881 / Enze Xie #3882 / Chonghao Sima #3883**（4；论文时 Nanjing University / Shanghai AI Laboratory / The University of Hong Kong；只建档；既有 **Wenhai Wang #182 / Tong Lu #2541 / Yu Qiao #2276 / Jifeng Dai #181** 增补 #1500 代表作）；`#1501 PointPillars` → 新 **Alex H. Lang #3884 / Sourabh Vora #3885 / Holger Caesar #3886 / Lubing Zhou #3887 / Jiong Yang #3888 / Oscar Beijbom #3889**（6；论文时 nuTonomy: an APTIV company；只建档）；`#1502 Planning-oriented Autonomous Driving（UniAD）` → 新 **Yihan Hu #3890 / Jiazhi Yang #3891 / Li Chen #3892 / Keyu Li #3893 / Xizhou Zhu #3894 / Siqi Chai #3895 / Senyao Du #3896 / Tianwei Lin #3897 / Lewei Lu #3898 / Xiaosong Jia #3899 / Qiang Liu #3900**（11；论文时 Shanghai AI Laboratory / Wuhan University / SenseTime Research；只建档；既有 **Chonghao Sima #3883 / Wenhai Wang #182 / Jifeng Dai #181 / Yu Qiao #2276 / Hongyang Li #3881** 增补 #1502 代表作；⚠️ #3900 Qiang Liu 武汉大学与 #399 UT Austin / #2687 Microsoft 同名不同人，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
@@ -8891,7 +8892,7 @@
 |:--|:--|
 | 姓名 | Yarin Gal（职业名全英文；族属以色列 / 英国，本线不臆断中文名） |
 | 机构 | **University of Oxford, Department of Computer Science（OATML group）**（Dropout as a Bayesian Approximation `1506.02142` 一作，PDF 上标 Oxford） |
-| 代表论文 | **Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning**（`1506.02142`，B 轨 **#657**，一作，ICML 2016）；不确定性估计 / Bayesian deep learning 方向 |
+| 代表论文 | **Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning**（`1506.02142`，B 轨 **#657**，一作，ICML 2016）；不确定性估计 / Bayesian deep learning 方向 · The Curse of Recursion: Training on Generated Data Makes Models Forget（**#1506** 四作/共 6 位；Nature 631:755–759, 2024；arXiv:2305.17493v3） |
 | 邮箱 | **yarin@cs.ox.ac.uk**（A 级：本人主页 <https://www.cs.ox.ac.uk/people/yarin.gal/website/> `200` 明文，2026-12-06 实测） |
 | 主页 | <https://www.cs.ox.ac.uk/people/yarin.gal/website/>（`200`；`yarin.co` 302 跳同一页） |
 | X 账号 | **@yaringal**（双源：本人主页外链 `twitter.com/yaringal` + 代理抓 `x.com/yaringal` `200`，`og:title`=`Yarin (@yaringal) on X`） |
@@ -25823,7 +25824,7 @@
 |:--|:--|
 | 姓名 | Ari S. Morcos（`语言=英文(判据=姓名族属不明确 + 美国 Meta AI Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Meta AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30781,7 +30782,7 @@
 |:--|:--|
 | 姓名 | Mohammad Rastegari（`语言=英文(判据=波斯语族姓名 + 美国 Allen Institute for AI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
-| 代表论文 | XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（**#1219** 一作；ECCV 2016，DOI 10.1007/978-3-319-46493-0_32，arXiv:1603.05279v4） |
+| 代表论文 | XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（**#1219** 一作；ECCV 2016，DOI 10.1007/978-3-319-46493-0_32，arXiv:1603.05279v4） · LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 七作/共 8 位；ACL 2024，pp.12562–12584；arXiv:2312.11514v3；论文时 Apple） |
 | 邮箱 | PDF 首页明文 `mohammadr@allenai.org`（2016；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37413,7 +37414,7 @@
 |:--|:--|
 | 姓名 | Nicolas Papernot（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | MixMatch: A Holistic Approach to Semi-Supervised Learning（**#1324** 四作；NeurIPS 2019，arXiv:1905.02249v2） |
+| 代表论文 | MixMatch: A Holistic Approach to Semi-Supervised Learning（**#1324** 四作；NeurIPS 2019，arXiv:1905.02249v2） · The Curse of Recursion: Training on Generated Data Makes Models Forget（**#1506** 五作/共 6 位；Nature 631:755–759, 2024；arXiv:2305.17493v3；论文时 University of Toronto & Vector Institute〔PDF v3 首页〕） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `papernot@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50706,7 +50707,7 @@
 |:--|:--|
 | 姓名 | Surya Ganguli（`语言=英文兜底(判据=印度姓名族属 + 美国 Stanford University 机构)；未发信`） |
 | 机构 | 论文时 Stanford University〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） · Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 末位/共 4 位；ICML 2015，arXiv:1503.03585v8） |
+| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） · Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 末位/共 4 位；ICML 2015，arXiv:1503.03585v8） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 四作/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6） |
 | 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -52013,3 +52014,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | ⚠️ 与既有 **#1716 Min Lin**（新加坡 NUS；Network in Network #1094 一作）同名不同机构，未合并；价值点：在线持续学习 / 干扰度检索 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3916. Ilia Shumailov（待跟踪（只建档）· The Curse of Recursion #1506 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilia Shumailov（`语言=英文兜底(判据=斯拉夫/希伯来姓名族属与英国 Oxford 机构冲突；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Curse of Recursion: Training on Generated Data Makes Models Forget（**#1506** 一作/共同一作；Nature 631:755–759, 2024；arXiv:2305.17493v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Model Collapse / 递归训练数据污染 → serves **data / zhulong / pretrain / harness**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2305.17493v1`–`v3` 404 已核）。 |
+
+### 3917. Zakhar Shumaylov（待跟踪（只建档）· The Curse of Recursion #1506 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zakhar Shumaylov（`语言=英文兜底(判据=斯拉夫姓名族属 + 英国 Cambridge 机构；未发信)`） |
+| 机构 | 论文时 University of Cambridge〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Curse of Recursion: Training on Generated Data Makes Models Forget（**#1506** 二作/共同一作；Nature 631:755–759, 2024；arXiv:2305.17493v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Model Collapse / 递归训练理论 → serves **data / zhulong / pretrain / harness**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2305.17493v1`–`v3` 404 已核）。 |
+
+### 3918. Yiren Zhao（待跟踪（只建档）· The Curse of Recursion #1506 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiren Zhao（`语言=中文(判据=拼音姓名族属 + 英国 Imperial College London 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Imperial College London〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Curse of Recursion: Training on Generated Data Makes Models Forget（**#1506** 三作；Nature 631:755–759, 2024；arXiv:2305.17493v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Model Collapse / 递归训练 → serves **data / zhulong / pretrain / harness**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2305.17493v1`–`v3` 404 已核）。 |
+
+### 3919. Ross Anderson（待跟踪（只建档）· The Curse of Recursion #1506 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ross Anderson（`语言=英文(判据=英语姓名族属 + 英国 Cambridge/Edinburgh 机构；未发信)`） |
+| 机构 | 论文时 University of Cambridge & University of Edinburgh〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Curse of Recursion: Training on Generated Data Makes Models Forget（**#1506** 末位/共 6 位；Nature 631:755–759, 2024；arXiv:2305.17493v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Model Collapse / 数据污染 → serves **data / zhulong / pretrain / harness**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2305.17493v1`–`v3` 404 已核）。 |
+
+### 3920. Keivan Alizadeh（待跟踪（只建档）· LLM in a flash #1507 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keivan Alizadeh（`语言=英文兜底(判据=波斯语姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 一作；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `kalizadehvahid@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DRAM/flash 分层 LLM 推理 / windowing + row-column bundling → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3921. Iman Mirzadeh（待跟踪（只建档）· LLM in a flash #1507 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Iman Mirzadeh（`语言=英文兜底(判据=波斯语姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 二作；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `imirzadeh@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：受限内存 LLM 推理 / 稀疏加载 → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3922. Dmitry Belenko（待跟踪（只建档）· LLM in a flash #1507 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dmitry Belenko（`语言=英文兜底(判据=斯拉夫姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 三作；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `d_belenko@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：受限内存 LLM 推理 / 存储层次 → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3923. S. Karen Khatamifard（待跟踪（只建档）· LLM in a flash #1507 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. Karen Khatamifard（`语言=英文兜底(判据=波斯语姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 四作；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `skhatamifard@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DRAM/flash 推理成本模型 / 硬件感知 → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3924. Minsik Cho（待跟踪（只建档）· LLM in a flash #1507 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minsik Cho（`语言=한국어(判据=韩文姓名族属 + 美国 Apple 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 五作；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `minsik@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：受限内存 LLM 推理 / 稀疏与量化 → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3925. Carlo C Del Mundo（待跟踪（只建档）· LLM in a flash #1507 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carlo C Del Mundo（`语言=英文兜底(判据=西语/菲律宾姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 六作；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `cdelmundo@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：受限内存 LLM 推理 → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3926. Mehrdad Farajtabar（待跟踪（只建档）· LLM in a flash #1507 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mehrdad Farajtabar（`语言=英文兜底(判据=波斯语姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | 论文时 Apple〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 末位/共 8 位；ACL 2024，pp.12562–12584；arXiv:2312.11514v3） |
+| 邮箱 | PDF 首页明文 `farajtabar@apple.com`（2024 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：受限内存 LLM 推理 / 稀疏激活与存储层次 → serves **harness / zhulong / pretrain / designflow**；未发信：2024 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）。 |
+
+### 3927. Ben Sorscher（待跟踪（只建档）· Beyond Neural Scaling Laws #1508 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Sorscher（`语言=英文(判据=英语姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University（Department of Applied Physics）〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 一作/共同一作；NeurIPS 2022 Outstanding Paper；arXiv:2206.14486v6） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据剪枝 / 指数 scaling / 剪枝指标基准 → serves **data / pretrain / harness / zhulong**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2206.14486v1`–`v6` 404 已核）。 |
+
+### 3928. Robert Geirhos（待跟踪（只建档）· Beyond Neural Scaling Laws #1508 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Geirhos（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 University of Tübingen 机构；未发信)`） |
+| 机构 | 论文时 University of Tübingen〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 二作/共同一作；NeurIPS 2022 Outstanding Paper；arXiv:2206.14486v6） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据剪枝 / 表征鲁棒 / 指标设计 → serves **data / pretrain / harness / zhulong**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2206.14486v1`–`v6` 404 已核）。 |
+
+### 3929. Shashank Shekhar（待跟踪（只建档）· Beyond Neural Scaling Laws #1508 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shashank Shekhar（`语言=英文兜底(判据=南亚姓名族属 + 美国 Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR)〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 三作；NeurIPS 2022 Outstanding Paper；arXiv:2206.14486v6） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：数据剪枝 / ImageNet 指标基准 → serves **data / pretrain / harness / zhulong**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2206.14486v1`–`v6` 404 已核）。 |
