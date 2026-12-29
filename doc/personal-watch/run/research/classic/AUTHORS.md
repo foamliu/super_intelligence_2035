@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 05:00 时窗 · r656）**：作者 **4205** 人（编号最大 **4205**，本轮 **+10**）：`#1536 The Reversible Residual Network（RevNet）` → 新 **#4196 Aidan N. Gomez / #4197 Mengye Ren / #4198 Raquel Urtasun**（3；论文时 University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；只建档；既有 **Roger B. Grosse #1817** 增补 #1536 代表作）；`#1537 C-Pack` → 新 **#4199 Shitao Xiao / #4200 Zheng Liu / #4201 Peitian Zhang / #4202 Defu Lian / #4203 Jian-Yun Nie**（5；论文时 Beijing Academy of AI (BAAI) / Renmin University of China / USTC / University of Montreal〔PDF v5 首页〕；只建档；既有 **Niklas Muennighoff #67/#236/#576** 增补 #1537 代表作）；`#1538 Ignore Previous Prompt` → 新 **#4204 Fábio Perez / #4205 Ian Ribeiro**（2；论文时 AE Studio〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 04:00 时窗 · r655）**：作者 **4195** 人（编号最大 **4195**，本轮 **+15**）：`#1533 Orca` → 新 **#4181 Gyeong-In Yu / #4182 Joo Seong Jeong / #4183 Geon-Woo Kim / #4184 Soojeong Kim / #4185 Byung-Gon Chun**（5；论文时 Seoul National University / FriendliAI〔PDF 首页〕；只建档）；`#1534 DiskANN` → 新 **#4186 Suhas Jayaram Subramanya / #4187 Fnu Devvrit / #4188 Harsha Vardhan Simhadri / #4189 Ravishankar Krishnawamy / #4190 Rohan Kadekodi**（5；论文时 Carnegie Mellon University / University of Texas at Austin / Microsoft Research India〔PDF 首页 + NeurIPS 页面〕；只建档）；`#1535 Grounded Language-Image Pre-training（GLIP）` → 新 **#4191 Liunian Harold Li / #4192 Haotian Zhang / #4193 Yiwu Zhong / #4194 Lu Yuan / #4195 Jenq-Neng Hwang**（5；论文时 UCLA / Microsoft Research / University of Washington / University of Wisconsin-Madison / Microsoft Cloud and AI / International Digital Economy Academy〔PDF v2 首页〕；只建档；既有 **Pengchuan Zhang #3538 / Jianwei Yang #531 / Chunyuan Li #28 / Lijuan Wang #3269 / Lei Zhang #3544 / Kai-Wei Chang #4174 / Jianfeng Gao #1907** 增补 #1535 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 03:1x 实际时窗 · r654）**：作者 **4180** 人（编号最大 **4180**，本轮 **+9**）：`#1530 ScienceQA` → 新 **#4172 Tony Xia / #4173 Liang Qiu / #4174 Kai-Wei Chang / #4175 Song-Chun Zhu / #4176 Oyvind Tafjord / #4177 Ashwin Kalyan**（6；论文时 University of California, Los Angeles / Allen Institute for AI〔PDF v2 首页〕；只建档；既有 **Pan Lu #520 / Swaroop Mishra #2038 / Peter Clark #511** 增补 #1530 代表作）；`#1531 Efficient Guided Generation for Large Language Models` → 新 **#4178 Brandon T. Willard / #4179 Rémi Louf**（2；论文时 Normal Computing〔PDF v4 首页〕；只建档）；`#1532 InstructPix2Pix` → 新 **#4180 Aleksander Holynski**（1；论文时 University of California, Berkeley〔PDF v2 首页〕；只建档；既有 **Tim Brooks #53 / Alexei A. Efros #404** 增补 #1532 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 04:0x · r653 · 04:00 时窗）**：作者 **4171** 人（编号最大 **4171**，本轮 **+43**）：`#1527 Humanity's Last Exam（HLE）` → 新 **#4151–#4171**（21；组织团队 Long Phan / Alice Gatti / Ziwen Han / Nathaniel Li / Josephina Hu / Hugh Zhang / Chen Bo Calvin Zhang / Mohamed Shaaban / John Ling / Sean Shi / Michael Choi / Anish Agrawal / Arnav Chopra / Adam Khoja / Ryan Kim / Richard Ren / Jason Hausenloy / Oliver Zhang / Mantas Mazeika / Summer Yue / Alexandr Wang；论文时 Center for AI Safety / Scale AI；只建档；既有 **Dan Hendrycks #187/#545**）；`#1528 Terminal-Bench` → 新 **#4135–#4150**（16；Mike A. Merrill / Alexander G. Shaw / Boxuan Li / Harsh Raj / Ivan Bercovich / Lin Shi / Jeong Yeon Shin / Thomas Walshe / E. Kelly Buchanan / Junhong Shen / Guanghao Ye / Haowei Lin / Jason Poulos / Maoyu Wang / Marianna Nezhurina / Di Lu；论文时 Stanford / Laude Institute / Anthropic / Independent / UCSB / Cornell / Snorkel AI / Reflection AI / CMU / MIT / Peking / LAION / JSC FZJ / Tencent；只建档；既有 **Nicholas Carlini #1754 / Ludwig Schmidt #1916 / Andy Konwinski #1185 / Jenia Jitsev #3146 / Terry Yue Zhuo #2411** 增补代表作）；`#1529 Scaling deep learning for materials discovery（GNoME）` → 新 **#4129–#4134**（6；Amil Merchant / Simon Batzner / Samuel S. Schoenholz / Muratahan Aykol / Gowoon Cheon / Ekin Dogus Cubuk；论文时 Google DeepMind / Google Research〔Europe PMC / PubMed 机构〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1455,7 +1456,7 @@
 |:--|:--|
 | 姓名 | Niklas Muennighoff（德国人 ⇒ 信按英文写） |
 | 机构 | **Stanford / SpaceX**（X bio 自述 `ai/llms @spacex @stanford`；KTO 发表时为 Stanford） |
-| 代表论文 | KTO（`2402.01306`，**三作**）· BLOOM / StarCoder 数据相关工作（本轮未逐条核）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | KTO（`2402.01306`，**三作**）· BLOOM / StarCoder 数据相关工作（本轮未逐条核）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） · C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 四作；SIGIR 2024，DOI `10.1145/3626772.3657878`，arXiv:2309.07597v5） |
 | 邮箱 | **n.muennighoff@gmail.com**（来源：本人主页 `https://muennighoff.github.io/` 的 `mailto:`，实测 `HTTP 200` / 47,863 B） |
 | 主页 | <https://muennighoff.github.io/>（实测 `HTTP 200`） |
 | X 账号 | **@Muennighoff**（核验：主页链接列表含 `x.com/Muennighoff` + X 页 `og:title` = `Niklas Muennighoff (@Muennighoff) on X`，`og:description` = `ai/llms @spacex @stanford`） |
@@ -8341,7 +8342,7 @@
 |:--|:--|
 | 姓名 | Niklas Muennighoff |
 | 机构 | **BigCode（协作项目；OctoPack 论文署名）**（paper 首页；另有 Hugging Face 生态合作者） |
-| 代表论文 | OctoPack: Instruction Tuning Code Large Language Models（arXiv `2308.07124`，B 轨 **#613**，一作，ICLR 2024）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | OctoPack: Instruction Tuning Code Large Language Models（arXiv `2308.07124`，B 轨 **#613**，一作，ICLR 2024）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） · C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 四作；SIGIR 2024，arXiv:2309.07597v5） |
 | 邮箱 | **`n.muennighoff@gmail.com`**（paper 首页明文，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **`@Muennighoff`**（代理抓 `x.com/Muennighoff` `200`，`og:title`=`Niklas Muennighoff (@Muennighoff) on X`、`og:description`=`ai/llms`；姓名 + handle 双证） |
@@ -24585,7 +24586,7 @@
 |:--|:--|
 | 姓名 | Roger Grosse（`语言=英文(判据=德裔姓名族属 + 加拿大多伦多大学机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, University of Toronto〔PDF 首页〕；现况未核 |
-| 代表论文 | Optimizing Neural Networks with Kronecker-factored Approximate Curvature（**#1123** 二作；ICML 2015 / PMLR 37:2408–2417，arXiv:1503.05671v7） · **Sleeper Agents（#1199，二十四作；arXiv:2401.05566v3，2024 预印本）** |
+| 代表论文 | Optimizing Neural Networks with Kronecker-factored Approximate Curvature（**#1123** 二作；ICML 2015 / PMLR 37:2408–2417，arXiv:1503.05671v7） · **Sleeper Agents（#1199，二十四作；arXiv:2401.05566v3，2024 预印本）** · The Reversible Residual Network: Backpropagation Without Storing Activations（**#1536** 四作/末位；NeurIPS 2017，arXiv:1707.04585v1） |
 | 邮箱 | PDF v7 首页明文 `rgrosse@cs.toronto.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱 |
 | 主页 | <https://www.cs.toronto.edu/~rgrosse/>（本轮 `200` / 9,569 B；页内无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -56197,5 +56198,157 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：视觉-语言检测 / 多媒体 → serves **vision / data / harness**；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+---
+
+### 4196. Aidan N. Gomez（待跟踪（只建档）· The Reversible Residual Network #1536 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aidan N. Gomez（`语言=英文(判据=英语姓名族属 + 加拿大 University of Toronto 机构；未发信)`） |
+| 机构 | 论文时 University of Toronto〔PDF 首页〕；现况未核 |
+| 代表论文 | The Reversible Residual Network: Backpropagation Without Storing Activations（**#1536** 共同一作；NeurIPS 2017，arXiv:1707.04585v1） |
+| 邮箱 | PDF 首页明文 `aidan@cs.toronto.edu`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可逆网络 / 激活重计算 / 显存高效训练 → serves **pretrain / SLM / vision / zhulong / harness / data / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1707.04585v1`–`v4` 404 已核）+ PDF 未列 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4197. Mengye Ren（待跟踪（只建档）· The Reversible Residual Network #1536 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengye Ren（`语言=中文(判据=拼音姓名族属 + 加拿大 University of Toronto / Uber Advanced Technologies Group 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；现况未核 |
+| 代表论文 | The Reversible Residual Network: Backpropagation Without Storing Activations（**#1536** 共同一作；NeurIPS 2017，arXiv:1707.04585v1） |
+| 邮箱 | PDF 首页明文 `mren@cs.toronto.edu`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：可逆网络 / 记忆高效深度学习 → serves **pretrain / SLM / vision / zhulong / harness / data / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1707.04585v1`–`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4198. Raquel Urtasun（待跟踪（只建档）· The Reversible Residual Network #1536 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raquel Urtasun（`语言=英文兜底(判据=西班牙语姓名族属 + 加拿大 University of Toronto / Uber ATG 英语机构 ⇒ 判据冲突；未发信)`） |
+| 机构 | 论文时 University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；现况未核 |
+| 代表论文 | The Reversible Residual Network: Backpropagation Without Storing Activations（**#1536** 三作；NeurIPS 2017，arXiv:1707.04585v1） |
+| 邮箱 | PDF 首页明文 `urtasun@cs.toronto.edu`（2017 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：高效深度学习 / 自动驾驶感知 → serves **vision / pretrain / SLM / zhulong / harness / data / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/1707.04585v1`–`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4199. Shitao Xiao（待跟踪（只建档）· C-Pack #1537 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shitao Xiao（`语言=中文(判据=拼音姓名族属 + 中国 Beijing Academy of AI (BAAI) 机构；未发信)`） |
+| 机构 | 论文时 Beijing Academy of AI (BAAI)〔PDF v5 首页〕；现况未核 |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 共同一作；SIGIR 2024，DOI `10.1145/3626772.3657878`，arXiv:2309.07597v5） |
+| 邮箱 | PDF v5 首页明文 `stxiao@baai.ac.cn`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文文本嵌入 / 检索数据与基准 → serves **data / harness / zhulong / pretrain / SLM / vision / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/2309.07597v1`–`v5` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4200. Zheng Liu（待跟踪（只建档）· C-Pack #1537 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zheng Liu（`语言=中文(判据=拼音姓名族属 + 中国 Beijing Academy of AI (BAAI) 机构；⚠️ 常见同名，本条仅对应 C-Pack #1537；未发信)`） |
+| 机构 | 论文时 Beijing Academy of AI (BAAI)〔PDF v5 首页〕；现况未核 |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 共同一作；SIGIR 2024，arXiv:2309.07597v5） |
+| 邮箱 | PDF v5 首页明文 `zhengliu1026@gmail.com`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文嵌入训练与评测 → serves **data / harness / zhulong / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2309.07597v1`–`v5` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4201. Peitian Zhang（待跟踪（只建档）· C-Pack #1537 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peitian Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Renmin University of China / BAAI 机构；未发信)`） |
+| 机构 | 论文时 Renmin University of China / Beijing Academy of AI (BAAI)〔PDF v5 首页〕；现况未核 |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 三作；SIGIR 2024，arXiv:2309.07597v5） |
+| 邮箱 | PDF v5 首页明文 `namespace.pt@gmail.com`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：中文文本嵌入 / 基准构建 → serves **data / harness / zhulong / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2309.07597v1`–`v5` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4202. Defu Lian（待跟踪（只建档）· C-Pack #1537 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Defu Lian（`语言=中文(判据=拼音姓名族属 + 中国 USTC 机构；未发信)`） |
+| 机构 | 论文时 USTC〔PDF v5 首页〕；现况未核 |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 五作；SIGIR 2024，arXiv:2309.07597v5） |
+| 邮箱 | PDF v5 首页明文 `liandefu@ustc.edu.cn`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：推荐系统 / 表示学习 / 中文嵌入 → serves **data / harness / zhulong / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2309.07597v1`–`v5` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4203. Jian-Yun Nie（待跟踪（只建档）· C-Pack #1537 六作/末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jian-Yun Nie（`语言=中文(判据=华人拼音姓名族属 + 加拿大 University of Montreal 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of Montreal〔PDF v5 首页〕；现况未核 |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 六作/末位；SIGIR 2024，arXiv:2309.07597v5） |
+| 邮箱 | PDF v5 首页明文 `nie@iro.umontreal.ca`（2024 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：信息检索 / 中文检索与嵌入评测 → serves **data / harness / zhulong / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2309.07597v1`–`v5` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4204. Fábio Perez（待跟踪（只建档）· Ignore Previous Prompt #1538 一作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fábio Perez（`语言=葡萄牙语称谓问候+英文正文(判据=葡语姓名族属 + 美国 AE Studio 机构；未发信)`） |
+| 机构 | 论文时 AE Studio〔PDF 首页〕；现况未核 |
+| 代表论文 | Ignore Previous Prompt: Attack Techniques For Language Models（**#1538** 共同一作；NeurIPS 2022 ML Safety Workshop，arXiv:2211.09527v1） |
+| 邮箱 | PDF 首页明文 `fperez@ae.studio`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：提示注入攻防 / LLM 安全评测 → serves **harness / posttrain / designflow / zhulong / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2211.09527v1`–`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4205. Ian Ribeiro（待跟踪（只建档）· Ignore Previous Prompt #1538 二作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Ribeiro（`语言=英文兜底(判据=英语名 + 葡语姓族属冲突 + 美国 AE Studio 机构；未发信)`） |
+| 机构 | 论文时 AE Studio〔PDF 首页〕；现况未核 |
+| 代表论文 | Ignore Previous Prompt: Attack Techniques For Language Models（**#1538** 共同一作；NeurIPS 2022 ML Safety Workshop，arXiv:2211.09527v1） |
+| 邮箱 | PDF 首页明文 `ian.ribeiro@ae.studio`（2022 旧邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：提示注入攻防 / LLM 安全评测 → serves **harness / posttrain / designflow / zhulong / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2211.09527v1`–`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---
