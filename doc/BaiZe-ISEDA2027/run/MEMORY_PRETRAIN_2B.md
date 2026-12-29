@@ -1,6 +1,6 @@
 WAITING: 0
-> 📋 **心跳（01:38·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅→650000 推进中/700000**（master.log **仍写** 01:37·step 稳态 **7.8–8.7s≈8.1s**·偶发 spike 10–19s（ckpt save/eval 叠加）·TFLOP/s **837–917**·**0 真 NaN/skip/overflow**（grep 仅命中 NCCL "INFO" 字样，非真 NaN）·node_rank0=.12/node_rank1=.29 双机核验✅·16 卡全 ~100%/~75G）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372 非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 双 daemon 活 L1 97595/L2 142835·sleeping 300s 等 650000·`.12` 无 autoq ✅）·650000 ckpt 未落盘（~03:3x）·`.12` 内存 available **~46G**（S2 32-worker 固有）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·git fetch 后 0/0·next ckpt/eval **650000**
-> 📦 01:36/01:33/01:25 巡检心跳已归档 → daily-memories/2026-12-30.md。
+> 📋 **心跳（01:42·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅→650000 推进中/700000**（master.log 01:42 仍写·step **7.92–8.70s≈8.1s**·TFLOP/s **833–915**·**0 NaN/skip**（tail 400=0）·worker 43 进程在·node_rank0=.12/rank1=.29 双机）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372 非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 活·sleeping 300s 等 650000·`.12` 无 autoq ✅）·650000 ckpt 未落盘（~03:3x）·`.12` 内存 available **~50G**（S2 32-worker 固有）·`.12` relay v2 活（PID **693857**·ppid=1）·git 0/0·next ckpt/eval **650000**
+> 📦 01:38/01:36/01:33 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 01:12/01:08/01:03 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 00:22~00:38 巡检心跳（6 条·均无新令·训练健康·ckpt 648000✅→650000 途中）已归档 → daily-memories/2026-12-30.md。
 > 📦 00:12 巡检心跳已归档 → daily-memories/2026-12-30.md。
