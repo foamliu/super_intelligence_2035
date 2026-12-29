@@ -400,15 +400,19 @@ def is_predicted(harness: str, iid: str) -> bool:
             rate_limited = rec.get("_rate_limited", False)
             quota_blocked = rec.get("_quota_blocked", False)
             timed_out = rec.get("_timeout", False)
-            # If the run took >10s, the model actually ran (ability issue)
-            if wall > 10:
-                return True
-            # Silent exit (<10s) — might be 429-poison
-            # Allow rerun if rate-limited or quota-blocked, but cap at 2 reruns
+            # Allow rerun for quota/rate-limit infra regardless of wall time,
+            # capped at 2 reruns.
             rerun_count = rec.get("_rerun_count", 0) or 0
             if rerun_count >= 2:
                 return True
-            if rate_limited or quota_blocked or rc_val != 0:
+            if quota_blocked or rate_limited:
+                return False
+            # If the run took >10s and wasn't quota/rate limited, the model
+            # actually ran (ability issue).
+            if wall > 10:
+                return True
+            # Silent exit (<10s) — might be 429-poison or a non-zero rc.
+            if rc_val != 0:
                 return False
             # rc=0, wall<10, not rate-limited = silent exit without infra cause
             # = likely ability issue (model started but produced nothing)
