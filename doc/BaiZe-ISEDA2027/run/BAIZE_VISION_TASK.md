@@ -4,6 +4,61 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-29 · **调研：如何持续优化 MLLM 在 13 benchmark 上的表现**
+
+> **用户原话**：「安排 vision 做下调研，可否持续优化。比如是否有其他 vision encoder 可以替换，是否有更好的训练数据等」
+
+> **背景**：600k+RiCEViT Stage2 的 13 benchmark 基线已出（13 avg = 19.3%；BLINK 48%、MME 58%、MMStar 37% 为亮点；OCRBench/CountBench/InfoVQA = 0% 为短板）。用户要求调研可行的持续优化方向。
+
+> **任务**：用 `cimi_search` / `cimi_fetch` 做系统性调研，产出**可落地的优化方案**（不是泛泛综述，每条建议要附「具体怎么做 + 预期收益方向 + 来源」）。
+
+> #### 调研方向（至少覆盖以下，不限于）
+
+1. **Vision Encoder 替代方案**
+   - 当前用 RiCEViT（rice-vit-large-patch14-560）。调研其他 SOTA vision encoder：
+     - **SigLIP2**（google/siglip2-so400m-patch16-384 等）— 与 SigLIP1 相比有哪些改进？是否兼容当前 LLaVA 架构？
+     - **CLIP ConvNeXt**（openai/clip-convnext-large 等）
+     - **EVA-02**（OFA-Sys/eva-clip-*）
+     - **InternViT**（OpenGVLab/InternViT-*）
+     - **其他 2025-2026 新出的 vision encoder**
+   - 对比维度：参数量、分辨率/patch size、是否有 OCR/文档/图表特化、是否在 ModelScope 可下载（HF 不可达）、与 LLaVA-OneVision 架构兼容性
+   - 特别关注：哪些 encoder 对当前短板（OCRBench=0%、DocVQA=4%、InfoVQA=0%、CountBench=0%）可能有提升
+
+2. **训练数据优化**
+   - 当前三阶段数据：Stage1=LLaVA-558K、Stage1.5=LLaVA-OneVision-1.5-Mid-3M、Stage2=LLaVA-NeXT-780K
+   - 调研是否有更好的数据组合，特别是：
+     - **OCR/文档理解专用数据**（当前 OCRBench/DocVQA/InfoVQA 几乎为 0）
+     - **图表理解专用数据**（ChartQA 仅 8%）
+     - **计数任务数据**（CountBench = 0%）
+     - LLaVA-OneVision 官方推荐的完整数据配方 vs 我们用的精简版差了什么
+   - 是否有开源的高质量 VLM SFT 数据集（2025-2026 新出的）
+
+3. **训练策略优化**
+   - Stage2 数据量是否不够（780K 偏少）？是否需要加更多 instruction tuning 数据
+   - 是否需要更高分辨率训练（当前 560px）— 对 OCR/文档类任务影响大
+   - 是否需要多阶段混合训练（先通用后领域）
+   - LoRA vs full fine-tune：当前 Stage1.5/2 用了什么策略？是否有改进空间
+
+4. **评测优化**
+   - 当前 OCRBench/CountBench/InfoVQA = 0% 是否是评测脚本问题（判分逻辑、prompt 格式）而非纯模型能力问题
+   - 检查这些 0% benchmark 的 response 是否为空或格式不匹配
+
+5. **其他方向**
+   - 是否有 DPO / RLHF 之类后训练方法可进一步提升 VLM 表现
+   - 是否有 model merging / ensemble 技巧
+   - 2025-2026 有哪些 2B-3B 级别的小 VLM 做得好的，他们用了什么关键技巧
+
+> #### 交付
+> - `reports/report_vision_optimization_survey_zh.html`（中文 HTML：分方向对照表 + 可落地建议 + 来源 URL）
+> - 落盘原始调研 JSON（每条：query / 结论 / 来源 URL / 可落地性评估）
+> - 更新 `MEMORY_VISION.md` 顶部 + daily 记录
+> - 负结果照写（某方向不可行就写不可行及原因）
+> - 不编造文献：引用必须可核验（标题+年份+会议/arXiv），不确定标「二手·未核」
+
+> **WAITING: 0（立即执行）**
+
+---
+
 ### 🔴 用户令 · 2026-12-28 · **换评测集为 13 benchmark（12 通用 + WaveView）**
 
 > **用户原话**：「vision这边用这12个benchmark+WaveView吧：AI2D, BLINK, ChartQA, CountBench, DocVQA (val), InfoVQA (val), MMMU (val), MMMU-Pro (standard), MMStar, OCRBench, RealWorldQA, MME」
