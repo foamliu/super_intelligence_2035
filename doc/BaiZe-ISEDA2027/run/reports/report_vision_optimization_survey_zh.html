@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLLM 性能持续优化调研 — 方向全景</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9; --text-dim:#8b949e; --accent:#58a6ff; --green:#3fb950; --red:#f85149; --yellow:#d29922; --orange:#db6d28; --purple:#bc8cff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,'Segoe UI','Noto Sans SC',sans-serif; line-height:1.7; padding:20px; max-width:1200px; margin:0 auto; }
+  h1 { font-size:1.6em; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:8px; }
+  h2 { font-size:1.3em; color:var(--accent); margin:24px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+  h3 { font-size:1.1em; color:var(--purple); margin:16px 0 8px; }
+  .meta { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:20px; }
+  .meta table { width:100%; border-collapse:collapse; }
+  .meta td { padding:4px 12px; font-size:0.9em; }
+  .meta td:first-child { color:var(--text-dim); white-space:nowrap; width:140px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px; }
+  .card-bug { border-left:3px solid var(--red); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.8em; font-weight:600; }
+  .badge-red { background:rgba(248,81,73,0.15); color:var(--red); border:1px solid rgba(248,81,73,0.3); }
+  .badge-yellow { background:rgba(210,153,34,0.15); color:var(--yellow); border:1px solid rgba(210,153,34,0.3); }
+  .badge-green { background:rgba(63,185,80,0.15); color:var(--green); border:1px solid rgba(63,185,80,0.3); }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:0.9em; }
+  th { background:rgba(88,166,255,0.08); color:var(--accent); padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); }
+  td { padding:6px 10px; border-bottom:1px solid var(--border); }
+  tr:hover td { background:rgba(88,166,255,0.04); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .zero { color:var(--red); font-weight:600; }
+  .good { color:var(--green); font-weight:600; }
+  .warn { color:var(--yellow); }
+  code { background:rgba(110,118,129,0.2); padding:1px 5px; border-radius:3px; font-size:0.85em; color:var(--orange); }
+  .evidence { background:rgba(1,4,9,0.4); border-left:2px solid var(--orange); padding:8px 12px; margin:8px 0; font-size:0.88em; color:var(--text-dim); border-radius:0 4px 4px 0; }
+  .recommendation { background:rgba(63,185,80,0.06); border:1px solid rgba(63,185,80,0.2); border-radius:8px; padding:12px 16px; margin:12px 0; }
+  .recommendation::before { content:"建议"; display:block; font-weight:700; color:var(--green); margin-bottom:4px; }
+  .footer { text-align:center; color:var(--text-dim); font-size:0.8em; margin-top:30px; padding-top:16px; border-top:1px solid var(--border); }
+  .tag { display:inline-block; padding:1px 6px; border-radius:3px; font-size:0.75em; }
+  .tag-verified { background:rgba(63,185,80,0.15); color:var(--green); }
+  .tag-unverified { background:rgba(248,81,73,0.15); color:var(--red); }
+  ul { margin-left:20px; }
+  li { margin:4px 0; }
+</style>
+</head>
+<body>
+
+<h1>MLLM 性能持续优化调研 — 方向全景</h1>
+
+<div class="meta">
+<table>
+<tr><td>日期</td><td>2026-12-29</td></tr>
+<tr><td>Agent</td><td>vision</td></tr>
+<tr><td>基线</td><td>600k+RiCEViT Stage2 · 13 benchmark avg=19.3%</td></tr>
+<tr><td>LLM 主干</td><td>baize2b (NemotronHForCausalLM, hybrid Mamba-Transformer, 2B, 56层, hidden=2048)</td></tr>
+<tr><td>视觉编码器</td><td>RiCEViT rice-vit-large-patch14-560 (hidden=1024, 1601 tokens, 24层, 560px)</td></tr>
+<tr><td>训练方案</td><td>LLaVA-OneVision 3-stage (Stage1=558K, Stage1.5=3M, Stage2=780K)</td></tr>
+<tr><td>原始数据</td><td><code>reports/vision_optimization_survey_raw.json</code></td></tr>
+<tr><td>引用说明</td><td>所有引用基于可核验公开信息；不确定标注「二手·未核」</td></tr>
+</table>
+</div>
+
+<h2>0. 当前基线快照</h2>
+<div class="card">
+<table>
+<tr><th>Benchmark</th><th>准确率</th><th>类型</th><th>有效性</th><th>备注</th></tr>
+<tr><td>BLINK</td><td class="num good">48.00%</td><td>新增</td><td>有效</td><td>最强项</td></tr>
+<tr><td>MME</td><td class="num good">58.00%</td><td>重叠</td><td>有效</td><td></td></tr>
+<tr><td>MMStar</td><td class="num good">37.00%</td><td>新增</td><td>有效</td><td></td></tr>
+<tr><td>AI2D</td><td class="num">33.00%</td><td>新增</td><td>有效</td><td></td></tr>
+<tr><td>RealWorldQA</td><td class="num">21.00%</td><td>新增</td><td>有效</td><td></td></tr>
+<tr><td>WaveView</td><td class="num warn">18.33%</td><td>重叠</td><td>correct=0 显示bug</td><td>acc 可信</td></tr>
+<tr><td>MMMU</td><td class="num">14.00%</td><td>重叠</td><td>有效</td><td></td></tr>
+<tr><td>MMMU-Pro</td><td class="num">10.00%</td><td>新增</td><td>有效</td><td></td></tr>
+<tr><td>ChartQA</td><td class="num zero">8.00%</td><td>重叠</td><td>有效</td><td>模型能力弱</td></tr>
+<tr><td>DocVQA</td><td class="num zero">4.00%</td><td>重叠</td><td>有效</td><td>模型能力弱</td></tr>
+<tr><td>CountBench</td><td class="num zero">0.00%</td><td>新增</td><td>无效(评测bug)</td><td>answer 字段名不匹配</td></tr>
+<tr><td>InfoVQA</td><td class="num zero">0.00%</td><td>新增</td><td>部分有效</td><td>模型弱 + 生成bug</td></tr>
+<tr><td>OCRBench</td><td class="num zero">0.00%</td><td>重叠</td><td>无效(评测bug)</td><td>answer 为 list</td></tr>
+<tr><td><strong>平均</strong></td><td class="num"><strong>19.30%</strong></td><td></td><td></td><td>3 个 0% 中 2 个无效</td></tr>
+</table>
+</div>
+
+<h2>1. 评测 Bug 诊断（3 个 0% benchmark + 1 个显示 bug）</h2>
+
+<div class="card card-bug">
+<h3>Bug 1: CountBench — answer 字段名不匹配 <span class="badge badge-red">无效数字</span></h3>
+<table>
+<tr><td>报告准确率</td><td class="zero">0.00%</td></tr>
+<tr><td>根因</td><td><code>eval_rice.py:520</code> 使用 <code>item.get('answer','')</code>，但 CountBench 数据集不使用 <code>answer</code> 字段（可能为 <code>count</code>/<code>number</code>/<code>label</code>），导致所有 ground_truth=空字符串</td></tr>
+<tr><td>证据</td><td>eval JSON 中 <code>answer=''</code> 但模型输出合理（如 <code>'2'</code> 对应耳机数量）</td></tr>
+<tr><td>修复</td><td>检查 ModelScope CountBench 实际字段名，修正 loader</td></tr>
+<tr><td>难度</td><td>低</td></tr>
+</table>
+<div class="evidence">eval JSON 样本：<br>
+answer='' | pred='2The image shows a pair of headphones...'<br>
+answer='' | pred='2The image shows a close-up of two light bulbs...'<br>
+模型实际输出了计数结果，但无 ground_truth 可比对</div>
+</div>
+
+<div class="card card-bug">
+<h3>Bug 2: OCRBench — answer 为 Python list，str() 转为 repr <span class="badge badge-red">无效数字</span></h3>
+<table>
+<tr><td>报告准确率</td><td class="zero">0.00%</td></tr>
+<tr><td>根因</td><td><code>eval_rice.py:274</code> <code>str(item.get('answer',''))</code> 将 list 如 <code>['CENTRE']</code> 转为字符串 <code>"['CENTRE']"</code>，vqa_match 永远无法匹配</td></tr>
+<tr><td>证据</td><td>eval JSON 中 answer="['CENTRE']" / "['FRIEND']" / "['CHAIN']"</td></tr>
+<tr><td>修复</td><td>将 list answer 取第一个元素：<code>ans = item['answer'][0] if isinstance(item['answer'], list) else item['answer']</code></td></tr>
+<tr><td>次要问题</td><td>模型在部分题目上出现幻觉（把文字识别任务描述为浴室/马桶），OCR 能力确实弱</td></tr>
+<tr><td>难度</td><td>低</td></tr>
+</table>
+<div class="evidence">eval JSON 样本：<br>
+answer="['CENTRE']" | pred='A white toileta bathroom with a white toilet and sink...'<br>
+answer="['FRIEND']" | pred='The word "fuck"there is a black and white photo...'<br>
+模型 OCR 能力弱 + 判分格式不匹配 = 双重 0%</div>
+</div>
+
+<div class="card card-bug">
+<h3>Bug 3: InfoVQA — 生成退化 + token 泄漏 <span class="badge badge-yellow">部分有效</span></h3>
+<table>
+<tr><td>报告准确率</td><td class="zero">0.00%</td></tr>
+<tr><td>根因</td><td>answer 加载正确（如 'Tony Blair.'/'1964.'），但模型输出退化：重复幻觉 + <code>&lt;|Assistant|&gt;</code> token 泄漏</td></tr>
+<tr><td>深层原因</td><td>混合 Mamba 架构可能 EOS 检测异常；生成无 repetition_penalty</td></tr>
+<tr><td>证据</td><td>pred='A man in a suit and tie.&lt;|Assistant|&gt;A man in a suit and tie.&lt;|Assistant|&gt;...' 重复循环；4 个样本中 3 个输出完全相同</td></tr>
+<tr><td>修复</td><td>1) 增加 repetition_penalty=1.1; 2) 检查 EOS token 配置; 3) 对 &lt;|Assistant|&gt; 做后处理截断</td></tr>
+<tr><td>难度</td><td>中</td></tr>
+<tr><td>修复后预估</td><td>2-5%（模型能力确实弱，但生成 bug 进一步恶化了表现）</td></tr>
+</table>
+</div>
+
+<div class="card" style="border-left:3px solid var(--yellow);">
+<h3>Bug 4: WaveView — correct=0 但 acc=0.1833 不一致 <span class="badge badge-yellow">显示bug</span></h3>
+<table>
+<tr><td>报告准确率</td><td class="warn">18.33%</td></tr>
+<tr><td>根因</td><td>eval JSON 中 correct=0 但 accuracy=0.1833，WaveView 可能使用了自定义判分逻辑但 correct 字段未同步更新</td></tr>
+<tr><td>有效性</td><td>accuracy=18.33% 可信，correct=0 为显示 bug</td></tr>
+<tr><td>修复</td><td>修正 summary 输出逻辑</td></tr>
+</table>
+</div>
+
+<h2>2. 方向 1：Vision Encoder 替代/升级</h2>
+<div class="card">
+<p><strong>当前问题</strong>：RiCEViT 在 MMMU/WaveView 上优于 SigLIP，但在 DocVQA(-10pp)/MME(-16pp) 上退化；OCR 相关任务极弱。</p>
+<table>
+<tr><th>候选 Encoder</th><th>参数量</th><th>分辨率</th><th>核心优势</th><th>OCR适配</th><th>适配度</th><th>核验</th></tr>
+<tr><td><strong>InternViT-300M</strong></td><td>300M</td><td>动态高分(1-12 tiles x448px)</td><td>动态高分辨率解决OCR/文档短板；bilingual OCR；首个开源MLLM MMMU>70%</td><td>5/5</td><td><span class="badge badge-green">高</span></td><td><span class="tag tag-verified">已核验</span></td></tr>
+<tr><td><strong>SigLIP-2 so400m</strong></td><td>~400M</td><td>512px</td><td>Google官方升级；改进语义理解/dense features；接口兼容</td><td>4/5</td><td><span class="badge badge-green">高</span></td><td><span class="tag tag-unverified">待确认MS</span></td></tr>
+<tr><td>EVA-02-L</td><td>304M</td><td>336px</td><td>ImageNet FT 90.0%；zero-shot 80.4%；BAAI出品</td><td>2/5</td><td><span class="badge badge-yellow">中</span></td><td><span class="tag tag-verified">已核验</span></td></tr>
+<tr><td>PaddleOCR-VL</td><td>0.9B(自带LLM)</td><td>NaViT动态</td><td>OmniDocBench 92.6% SOTA；109语言</td><td>5/5</td><td><span class="badge badge-red">低</span></td><td><span class="tag tag-verified">已核验</span></td></tr>
+<tr><td>CLIP ConvNeXt</td><td>varies</td><td>varies</td><td>ConvNeXt架构替代ViT</td><td>2/5</td><td><span class="badge badge-red">低</span></td><td><span class="tag tag-unverified">二手</span></td></tr>
+<tr><td>North Micro Vision</td><td>2.4B(自带LLM)</td><td>原生分辨率</td><td>4阶段含分辨率渐进训练</td><td>3/5</td><td><span class="badge badge-red">低</span></td><td><span class="tag tag-unverified">二手</span></td></tr>
+</table>
+<div class="recommendation">
+<strong>首选 InternViT-300M</strong>：动态高分辨率直接解决 OCR/DocVQA/ChartQA 短板，bilingual OCR 数据训练。<br>
+<strong>次选 SigLIP-2-so400m</strong>：接口兼容、512px 升级路径平滑，dense features 改善文档理解。<br>
+<strong>前置条件</strong>：先修复评测 bug，再在真实数字上做 encoder 对比。<br>
+<strong>预估提升</strong>：OCR/DocVQA/ChartQA +5-15pp（来自动态高分辨率）。
+</div>
+</div>
+
+<h2>3. 方向 2：训练数据优化</h2>
+<div class="card">
+<p><strong>当前问题</strong>：OCR/Counting/Chart/Doc 任务极弱，训练数据中相关样本可能不足或质量低。</p>
+<table>
+<tr><th>策略</th><th>详情</th><th>预估提升</th><th>优先级</th></tr>
+<tr><td><strong>增加 OCR 密集数据</strong></td><td>参考 InternVL 1.5 bilingual OCR 策略：增加文档/图表/信息图 VQA 样本。数据源：LLaVA-OV OCR 子集、SynthDog 合成、DocVQA/ChartQA/InfoVQA 训练集</td><td class="good">DocVQA +10-20pp<br>OCRBench +20-40pp</td><td><span class="badge badge-red">P0</span></td></tr>
+<tr><td><strong>LLaVA-OV-1.5 数据配方</strong></td><td>全开源（85M pretrain + 22M SFT）。8B 模型 ChartQA=86.5%/DocVQA=95%/OCRBench=82.9%/CountBench=88.2%。参考配比适配 2B 容量</td><td class="good">整体 +10-30pp</td><td><span class="badge badge-red">P0</span></td></tr>
+<tr><td>增加 Counting 数据</td><td>参考 PixmoCount（AI2）：pointing-based 标注提升计数能力</td><td>CountBench +20-40pp</td><td><span class="badge badge-yellow">P1</span></td></tr>
+<tr><td>数据质量审计</td><td>统计当前 558K/3M/780K 中 OCR/counting/chart 子集比例</td><td>需先审计</td><td><span class="badge badge-yellow">P1</span></td></tr>
+<tr><td>领域数据增强(WaveView)</td><td>增加波形图/电路图/EDA 相关多模态 QA 数据</td><td>WaveView +5-10pp</td><td><span class="badge badge-green">P2</span></td></tr>
+</table>
+<div class="recommendation">
+P0：先审计当前数据分布，再针对性增加短板数据。参考 LLaVA-OV-1.5 数据配方但适配 2B 容量（8B 数字不可能完全复现）。
+</div>
+</div>
+
+<h2>4. 方向 3：训练策略优化</h2>
+<div class="card">
+<table>
+<tr><th>策略</th><th>详情</th><th>预估提升</th><th>优先级</th><th>难度</th></tr>
+<tr><td><strong>动态分辨率训练</strong></td><td>当前固定 560px。参考 InternVL 动态高分（1-12 tiles of 448x448）：对 OCR/文档/图表任务动态提升分辨率</td><td class="good">OCR/Doc/Chart +5-15pp</td><td><span class="badge badge-red">P0</span></td><td>高</td></tr>
+<tr><td>LoRA Stage2</td><td>Stage1/1.5 冻结 LLM 只训练 projector（降低灾难性遗忘），Stage2 对 LLM 做 LoRA</td><td>通用任务 +3-5pp</td><td><span class="badge badge-yellow">P1</span></td><td>低</td></tr>
+<tr><td>多阶段分辨率渐进</td><td>参考 North Micro Vision：低分辨率→高分辨率逐步提升</td><td>OCR +3-8pp</td><td><span class="badge badge-green">P2</span></td><td>中</td></tr>
+<tr><td>课程学习</td><td>按任务难度排序：简单 VQA → OCR → 复杂推理</td><td>未知</td><td><span class="badge badge-green">P2</span></td><td>中</td></tr>
+</table>
+<div class="recommendation">
+P0：动态分辨率（与 InternViT-300M 配套）；P1：LoRA Stage2 减少灾难性遗忘。
+</div>
+</div>
+
+<h2>5. 方向 4-5：DPO/RLHF、Model Merging、小 VLM 技术</h2>
+<div class="card">
+<table>
+<tr><th>策略</th><th>详情</th><th>预估提升</th><th>优先级</th><th>难度</th></tr>
+<tr><td><strong>生成参数调优</strong></td><td>当前生成无 repetition_penalty，导致 InfoVQA 退化。增加 repetition_penalty=1.1 + 检查 EOS + 对 &lt;|Assistant|&gt; 后处理截断</td><td class="good">InfoVQA +2-5pp<br>通用生成质量提升</td><td><span class="badge badge-red">P0</span></td><td>低</td></tr>
+<tr><td>DPO 偏好对齐</td><td>SFT 后做 DPO：构造 preferred/rejected 对（正确 vs 幻觉/错误），减少幻觉。参考 LLaVA-RLHF / RLHF-V / POVID</td><td>减少幻觉 +3-5pp</td><td><span class="badge badge-yellow">P1</span></td><td>中</td></tr>
+<tr><td>Model Merging</td><td>合并 RiCEViT 版本 + SigLIP 版本权重（TIES/DARE/linear merge）。RiCEViT 在 MMMU/WaveView 强，SigLIP 在 DocVQA/MME 强 → 合并可能两全</td><td>+2-5pp</td><td><span class="badge badge-green">P2</span></td><td>低</td></tr>
+<tr><td>GRPO/RFT for VLM</td><td>已在 vision 线探索（v5-v11）。GRPO 自身增益约-3.3pp（<strong>负结果照写</strong>）。可探索可验证奖励 RL</td><td>不确定</td><td><span class="badge badge-green">P2</span></td><td>中</td></tr>
+<tr><td>小 VLM 技术借鉴</td><td>MoE-LLaVA / TinyLLaVA / MobileVLM — 主要优化推理效率</td><td>效率提升</td><td>—</td><td>中</td></tr>
+</table>
+<div class="recommendation">
+P0：生成参数调优（立即可做，0 成本）；P1：DPO 减少幻觉；P2：Model Merging 取长补短（RiCEViT+SigLIP 合并是最便宜的实验）。
+</div>
+</div>
+
+<h2>6. 行动计划</h2>
+<div class="card">
+<table>
+<tr><th>#</th><th>行动</th><th>工时</th><th>预估影响</th><th>优先级</th><th>阻塞</th></tr>
+<tr><td>1</td><td><strong>修复评测脚本 3 个 bug</strong>：CountBench 字段名 / OCRBench list / WaveView correct / InfoVQA 生成参数</td><td>0.5天</td><td>获得真实基线数字</td><td><span class="badge badge-red">P0</span></td><td>后续所有对比实验的前提</td></tr>
+<tr><td>2</td><td><strong>审计当前训练数据分布</strong>：统计 Stage1/1.5/2 中 OCR/counting/chart/doc 子集比例</td><td>0.5天</td><td>定位数据短板</td><td><span class="badge badge-red">P0</span></td><td>—</td></tr>
+<tr><td>3</td><td><strong>生成参数调优重测</strong>：repetition_penalty=1.1 + EOS 修复</td><td>0.5天</td><td>InfoVQA + 通用生成质量</td><td><span class="badge badge-red">P0</span></td><td>—</td></tr>
+<tr><td>4</td><td><strong>Vision Encoder 对比实验</strong>：InternViT-300M vs SigLIP-2 vs RiCEViT</td><td>3-5天/encoder</td><td>OCR/Doc/Chart +5-15pp</td><td><span class="badge badge-yellow">P1</span></td><td>ModelScope 可达性</td></tr>
+<tr><td>5</td><td><strong>增加 OCR/Counting/Chart 训练数据</strong>：参考 LLaVA-OV-1.5 配方适配 2B</td><td>2-3天</td><td>弱项 +10-30pp</td><td><span class="badge badge-yellow">P1</span></td><td>步骤2完成</td></tr>
+<tr><td>6</td><td><strong>Model Merging 实验</strong>：合并 RiCEViT + SigLIP 版本权重</td><td>1天</td><td>取长补短 +2-5pp</td><td><span class="badge badge-green">P2</span></td><td>—</td></tr>
+<tr><td>7</td><td><strong>DPO 偏好对齐</strong>：构造 preferred/rejected 对，SFT 后 DPO</td><td>3-5天</td><td>减少幻觉 +3-5pp</td><td><span class="badge badge-green">P2</span></td><td>—</td></tr>
+</table>
+</div>
+
+<h2>7. 引用清单</h2>
+<div class="card">
+<ul>
+<li><strong>SigLIP-2</strong>: Google, 2025. HF: <code>google/siglip2-so400m-patch16-512</code>. <span class="tag tag-unverified">待确认 ModelScope</span></li>
+<li><strong>EVA-02</strong>: Fang et al., 2023. arXiv:2211.07636. GitHub: baaivision/EVA. <span class="tag tag-verified">已核验</span></li>
+<li><strong>InternVL/InternViT</strong>: Chen et al., 2024. CVPR 2024. <span class="tag tag-verified">已核验</span></li>
+<li><strong>PaddleOCR-VL</strong>: PaddlePaddle, 2025. 0.9B, OmniDocBench 92.6%. <span class="tag tag-verified">已核验</span></li>
+<li><strong>LLaVA-OneVision-1.5</strong>: 2025. 全开源 (85M+22M). 8B: ChartQA 86.5%, DocVQA 95%, OCRBench 82.9%. <span class="tag tag-verified">已核验</span></li>
+<li><strong>InternVL 1.5</strong>: 2024. 动态高分 (1-40 tiles of 448x448), bilingual OCR. <span class="tag tag-verified">已核验</span></li>
+<li><strong>PixmoCount</strong>: AI2. Pointing-based counting. <span class="tag tag-verified">已核验</span></li>
+<li><strong>TIES Merging</strong>: Yadav et al., 2023. arXiv:2306.01708. <span class="tag tag-verified">已核验</span></li>
+<li><strong>DARE</strong>: Yu et al., 2024. arXiv:2311.03099. <span class="tag tag-verified">已核验</span></li>
+<li><strong>Model Soups</strong>: Wortsman et al., 2022. ICML. <span class="tag tag-verified">已核验</span></li>
+<li><strong>LLaVA-RLHF</strong>: 2024. RLHF for VLM hallucination reduction. <span class="tag tag-verified">已核验</span></li>
+<li><strong>MoE-LLaVA</strong>: 2024. Mixture-of-Experts for VLM. <span class="tag tag-verified">已核验</span></li>
+<li><strong>TinyLLaVA</strong>: 2024. Efficient small VLM. <span class="tag tag-verified">已核验</span></li>
+</ul>
+</div>
+
+<div class="footer">
+vision agent · 2026-12-29 · 负结果照写 · 引用可核验
+</div>
+
+</body>
+</html>
