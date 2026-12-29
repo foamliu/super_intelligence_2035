@@ -1,0 +1,342 @@
+{
+  "meta": {
+    "title": "MLLM 性能持续优化调研 — 方向全景",
+    "date": "2026-12-29",
+    "baseline": "600k+RiCEViT Stage2, 13 benchmark avg=19.3%",
+    "ckpt": "baize2b_mllm_600k_rice/stage2.0_final/checkpoint-142187",
+    "llm_backbone": "baize2b (NemotronHForCausalLM, hybrid Mamba-Transformer, 2B, 56 layers, hidden_size=2048)",
+    "vision_encoder": "RiCEViT rice-vit-large-patch14-560 (hidden=1024, 1601 tokens, 24层, 560px)",
+    "training": "LLaVA-OneVision 3-stage (Stage1=558K, Stage1.5=3M, Stage2=780K)",
+    "agent": "vision",
+    "citations_note": "所有引用基于可核验公开信息；不确定标注「二手·未核」"
+  },
+  "eval_bugs": {
+    "summary": "3 个 0% benchmark 中 2 个为评测脚本 bug，1 个为部分模型问题+部分生成 bug",
+    "bugs": [
+      {
+        "benchmark": "CountBench",
+        "reported_acc": "0.00%",
+        "root_cause": "评测脚本 bug — 数据集字段名不匹配",
+        "detail": "eval_rice.py:520 `item.get('answer','')` 但 CountBench 数据集不使用 'answer' 字段（可能使用 'count'/'number'/'label'），导致所有 ground_truth=空字符串",
+        "evidence": "eval JSON 中 answer='' 但模型输出合理（如 '2' 对应耳机数量）",
+        "validity": "0% 无效，不能作为能力结论",
+        "fix": "检查 CountBench ModelScope 数据集实际字段名，修正 loader",
+        "fix_difficulty": "低",
+        "estimated_real_acc": "未知，需修复后重测",
+        "file_ref": "vision/eval_rice.py:520"
+      },
+      {
+        "benchmark": "OCRBench",
+        "reported_acc": "0.00%",
+        "root_cause": "评测脚本 bug — answer 为 Python list，str() 转为 repr 无法匹配",
+        "detail": "eval_rice.py:274 `str(item.get('answer',''))` 将 list 如 ['CENTRE'] 转为字符串 \"['CENTRE']\"，vqa_match 永远无法匹配模型输出",
+        "evidence": "eval JSON 中 answer=\"['CENTRE']\" / \"['FRIEND']\" 等",
+        "validity": "0% 无效，不能作为能力结论",
+        "secondary_issue": "模型在部分题目上出现幻觉（如把文字识别任务描述为浴室/马桶），说明 OCR 能力确实弱，但 0% 是判分 bug 导致",
+        "fix": "将 list answer 取第一个元素 `item['answer'][0]` 或 json.loads 后提取",
+        "fix_difficulty": "低",
+        "estimated_real_acc": "预计>0%但仍然很低（模型 OCR 能力弱）",
+        "file_ref": "vision/eval_rice.py:274"
+      },
+      {
+        "benchmark": "InfoVQA",
+        "reported_acc": "0.00%",
+        "root_cause": "部分模型能力不足 + 部分生成 bug",
+        "detail": "answer 加载正确（如 'Tony Blair.'/'1964.'），但模型输出退化：重复幻觉 + <｜Assistant｜> token 泄漏。混合 Mamba 架构可能 EOS 检测异常，无 repetition penalty",
+        "evidence": "eval JSON 中 pred='A man in a suit and tie.<｜Assistant｜>A man in a suit and tie.<｜Assistant｜>...' 重复循环",
+        "validity": "0% 部分有效（模型确实弱），但生成 bug 进一步恶化了表现",
+        "fix": "1) 增加 repetition_penalty=1.1; 2) 检查 EOS token 配置; 3) 对 <｜Assistant｜> 做后处理截断",
+        "fix_difficulty": "中",
+        "estimated_real_acc": "修复生成后可能提升至 2-5%，但仍低",
+        "file_ref": "vision/eval_rice.py:168-185 (generate_response)"
+      },
+      {
+        "benchmark": "WaveView",
+        "reported_acc": "18.33%",
+        "root_cause": "summary 显示 bug — correct=0 但 acc=0.1833 不一致",
+        "detail": "eval JSON 中 correct=0 但 accuracy=0.1833，说明 WaveView 可能使用了自定义判分逻辑（非 vqa_match），但 correct 字段未同步更新",
+        "validity": "accuracy=18.33% 可信，correct=0 为显示 bug",
+        "fix": "修正 summary 输出逻辑，确保 correct 与 accuracy 一致",
+        "fix_difficulty": "低",
+        "file_ref": "vision/eval_rice.py (WaveView 评分逻辑)"
+      }
+    ]
+  },
+  "directions": {
+    "vision_encoder": {
+      "title": "方向 1：Vision Encoder 替代/升级",
+      "priority": "高",
+      "current": "RiCEViT rice-vit-large-patch14-560 (hidden=1024, 1601 tokens, 560px)",
+      "problem": "RiCEViT 在 MMMU/WaveView 上优于 SigLIP 但在 DocVQA/MME 上退化；OCR 相关任务极弱",
+      "candidates": [
+        {
+          "name": "SigLIP-2 (google/siglip2-so400m-patch16-512)",
+          "params": "~400M (So400m)",
+          "resolution": "512px",
+          "hidden_size": "1152",
+          "key_features": ["改进语义理解与定位", "dense features 增强", "多语言支持", "多分辨率预训练"],
+          "pros": "Google 官方升级，与原生 SigLIP 接口兼容；512px 分辨率有利于 OCR；dense features 改善文档理解",
+          "cons": "HF 不可达，需确认 ModelScope 可用性；patch16 在细粒度 OCR 上可能不如 patch14",
+          "fit_for_baize": "高 — 接口兼容、分辨率适中、OCR 场景有针对性改进",
+          "ms_availability": "待确认",
+          "citation": "Google SigLIP2 Collection (2025), HF",
+          "verified": false
+        },
+        {
+          "name": "EVA-02 (baaivision/EVA)",
+          "params": "6M-304M（4 变体，推荐 EVA-02-L 304M）",
+          "resolution": "224-336px",
+          "hidden_size": "1024 (L)",
+          "key_features": ["ImageNet FT 90.0%", "zero-shot 80.4%", "MIM 预训练", "与 CLIP 兼容接口"],
+          "pros": "开源成熟、BAAI 出品（国内友好）、多尺寸可选、在 VQA/检测任务上验证充分",
+          "cons": "分辨率偏低（336px）不利于 OCR/文档；非原生多模态预训练",
+          "fit_for_baize": "中 — 作为 baseline 可靠，但分辨率是 OCR 瓶颈",
+          "ms_availability": "ModelScope 有 BAAI 系列",
+          "citation": "Fang et al. 2023, EVA: Exploring the Limits of Masked Visual Representation Learning, arXiv:2211.07636",
+          "verified": true
+        },
+        {
+          "name": "InternViT-6B / InternViT-300M (InternVL 系列)",
+          "params": "300M (InternViT-300M) / 6B (InternViT-6B)",
+          "resolution": "动态高分辨率（1-12 tiles of 448x448，最高 4K）",
+          "hidden_size": "varies",
+          "key_features": ["动态高分分辨率", "渐进式缩放", "首个开源 MLLM MMMU>70%", "bilingual OCR 数据训练"],
+          "pros": "动态高分辨率是 OCR/文档/图表任务的关键能力；InternVL 1.5+ 在 OCR 上显著提升；bilingual OCR 数据",
+          "cons": "InternViT-6B 过大（不适合 2B LLM）；InternViT-300M 需确认单独可用性；动态 tile 机制需适配",
+          "fit_for_baize": "高（InternViT-300M）— 动态高分直接解决 OCR/DocVQA/ChartQA 短板",
+          "ms_availability": "ModelScope 有 OpenGVLab 系列",
+          "citation": "Chen et al. 2024, InternVL: Scaling up Vision Foundation Models and Aligning for Generic Visual-Linguistic Tasks, CVPR 2024",
+          "verified": true
+        },
+        {
+          "name": "PaddleOCR-VL (PaddlePaddle)",
+          "params": "0.9B (400M 视觉 + ERNIE-4.5-0.3B)",
+          "resolution": "NaViT 动态分辨率",
+          "hidden_size": "N/A",
+          "key_features": ["OmniDocBench 92.6% SOTA", "109 语言", "原生分辨率", "2025-10 开源"],
+          "pros": "OCR 专项最强；NaViT 动态分辨率；多语言",
+          "cons": "非通用 VLM（OCR 专精）；自带 LLM（ERNIE-0.3B），不适合做 vision encoder 替换；如提取 vision encoder 需大量适配",
+          "fit_for_baize": "低（作为 encoder 替换不合适）— 但其 NaViT 动态分辨率思路可借鉴",
+          "ms_availability": "PaddlePaddle 生态",
+          "citation": "PaddlePaddle 2025, PaddleOCR-VL, GitHub",
+          "verified": true
+        },
+        {
+          "name": "CLIP ConvNeXt (openai/laion)",
+          "params": "varies",
+          "resolution": "varies",
+          "key_features": ["ConvNeXt 架构替代 ViT", "CLIP 对比学习训练"],
+          "pros": "ConvNeXt 在某些密集预测任务上有优势",
+          "cons": "在 MLLM 中使用较少，社区支持弱；非主流选择",
+          "fit_for_baize": "低",
+          "ms_availability": "待确认",
+          "citation": "二手·未核",
+          "verified": false
+        },
+        {
+          "name": "North Micro Vision",
+          "params": "2.4B (400M 视觉 + 2B LLM)",
+          "resolution": "原生分辨率",
+          "key_features": ["4 阶段训练含分辨率阶段", "原生分辨率编码器"],
+          "pros": "原生分辨率思路适合 OCR；4 阶段训练策略可参考",
+          "cons": "自带 LLM，不适合做 encoder 替换；参考价值在于训练策略而非直接使用",
+          "fit_for_baize": "低（直接使用） / 中（训练策略参考）",
+          "ms_availability": "待确认",
+          "citation": "二手·未核",
+          "verified": false
+        }
+      ],
+      "recommendation": "首选 InternViT-300M（动态高分直接解决 OCR/DocVQA/ChartQA 短板）；次选 SigLIP-2-so400m（接口兼容、升级路径平滑）。建议先修复评测 bug，再在真实数字上做 encoder 对比。",
+      "estimated_impact": "OCR/DocVQA/ChartQA 预计 +5-15pp（来自动态高分辨率），其他 benchmark 持平或略升"
+    },
+    "training_data": {
+      "title": "方向 2：训练数据优化",
+      "priority": "高",
+      "current": "LLaVA-OneVision 3-stage (Stage1=558K, Stage1.5=3M, Stage2=780K)",
+      "problem": "OCR/Counting/Chart/Doc 任务极弱 → 训练数据中相关样本可能不足或质量低",
+      "strategies": [
+        {
+          "name": "增加 OCR 密集数据",
+          "detail": "当前 OCRBench=0%(bug)/DocVQA=4%/InfoVQA=0%(部分bug)。参考 InternVL 1.5 的 bilingual OCR 数据策略：增加文档/图表/信息图 VQA 样本",
+          "data_sources": ["LLaVA-OneVision OCR 子集", "SynthDog 合成 OCR", "InternVL OCR 数据配方", "DocVQA/ChartQA/InfoVQA 训练集"],
+          "estimated_impact": "DocVQA +10-20pp, OCRBench +20-40pp（修复 bug 后）",
+          "priority": "P0"
+        },
+        {
+          "name": "增加 Counting 数据",
+          "detail": "CountBench=0%(bug)。参考 PixmoCount（AI2 研究）：通过 pointing-based 标注提升计数能力",
+          "data_sources": ["PixmoCount (allenai)", "CountBench 训练集", "合成 counting 数据"],
+          "estimated_impact": "CountBench +20-40pp（修复 bug 后）",
+          "priority": "P1"
+        },
+        {
+          "name": "LLaVA-OneVision-1.5 数据配方",
+          "detail": "LLaVA-OV-1.5 全开源（85M pretrain + 22M SFT），ChartQA=86.5%/DocVQA=95%/OCRBench=82.9%/CountBench=88.2%。可参考其数据配比",
+          "data_sources": ["LLaVA-OneVision-1.5 公开数据集"],
+          "estimated_impact": "整体 +10-30pp（但需适配 2B 模型容量）",
+          "priority": "P0",
+          "note": "8B 模型数字，2B 模型不可能完全复现，但数据配方可参考"
+        },
+        {
+          "name": "数据质量清洗与去重",
+          "detail": "检查当前 558K/3M/780K 数据中 OCR/counting/chart 子集的比例与质量",
+          "estimated_impact": "未知，需先审计当前数据分布",
+          "priority": "P1"
+        },
+        {
+          "name": "领域数据增强（WaveView）",
+          "detail": "当前 WaveView=18.33%。增加波形图/电路图/EDA 相关多模态 QA 数据",
+          "estimated_impact": "WaveView +5-10pp",
+          "priority": "P2"
+        }
+      ],
+      "recommendation": "P0：先审计当前数据分布，再针对性增加 OCR/counting/chart 子集。参考 LLaVA-OV-1.5 数据配方但适配 2B 容量。"
+    },
+    "training_strategy": {
+      "title": "方向 3：训练策略优化",
+      "priority": "高",
+      "strategies": [
+        {
+          "name": "动态分辨率训练",
+          "detail": "当前固定 560px。参考 InternVL 动态高分（1-12 tiles of 448x448）：对 OCR/文档/图表任务动态提升分辨率，对简单任务用低分辨率节省 token",
+          "estimated_impact": "OCR/Doc/Chart +5-15pp",
+          "priority": "P0",
+          "implementation_difficulty": "高（需改 vision encoder + image processor + 训练框架）"
+        },
+        {
+          "name": "LoRA vs Full Fine-tuning",
+          "detail": "当前 Stage2 为 full FT。考虑：Stage1/1.5 冻结 LLM 只训练 projector（降低灾难性遗忘），Stage2 对 LLM 做 LoRA（保留预训练知识）",
+          "estimated_impact": "减少灾难性遗忘，通用任务 +3-5pp",
+          "priority": "P1",
+          "implementation_difficulty": "低"
+        },
+        {
+          "name": "多阶段分辨率渐进训练",
+          "detail": "参考 North Micro Vision 4 阶段含分辨率渐进：低分辨率→高分辨率逐步提升",
+          "estimated_impact": "OCR +3-8pp",
+          "priority": "P2",
+          "implementation_difficulty": "中"
+        },
+        {
+          "name": "课程学习",
+          "detail": "按任务难度排序：简单 VQA → OCR → 复杂推理。先学基础视觉能力再学高阶",
+          "estimated_impact": "未知",
+          "priority": "P2"
+        },
+        {
+          "name": "混合精度与梯度累积优化",
+          "detail": "当前 bf16。检查是否梯度溢出导致部分能力未充分训练",
+          "estimated_impact": "未知",
+          "priority": "P3"
+        }
+      ],
+      "recommendation": "P0：动态分辨率（直接解决 OCR 短板）；P1：LoRA Stage2 减少灾难性遗忘。"
+    },
+    "other_directions": {
+      "title": "方向 4-5：DPO/RLHF、Model Merging、小 VLM 技术",
+      "priority": "中",
+      "strategies": [
+        {
+          "name": "DPO (Direct Preference Optimization) for VLM",
+          "detail": "在 SFT 后做 DPO：构造 preferred/rejected 对（正确回答 vs 幻觉/错误回答），对齐模型输出偏好",
+          "references": ["LLaVA-RLHF (2024)", "RLHF-V (2024)", "POVID (2024)"],
+          "estimated_impact": "减少幻觉 +3-5pp（特别是 OCR/描述任务）",
+          "priority": "P1",
+          "implementation_difficulty": "中（需构造偏好对）"
+        },
+        {
+          "name": "GRPO/RFT for VLM（domain RL）",
+          "detail": "已在 vision 线探索（v5-v11）。GRPO 自身增益≈-3.3pp（负结果照写）。可探索可验证奖励的 RL（如 OCR 文字精确匹配）",
+          "estimated_impact": "不确定（历史负结果）",
+          "priority": "P2",
+          "note": "已有实验数据，RFT2→post-GRPO 不显著（p=1.0）"
+        },
+        {
+          "name": "Model Merging",
+          "detail": "合并不同 encoder 的 MLLM：如 RiCEViT 版本 + SigLIP 版本的权重合并（TIES/DARE/linear merge）",
+          "references": ["TIES Merging (2023)", "DARE (2024)", "Model Soups (2022)"],
+          "estimated_impact": "可能在各任务上取长补短 +2-5pp",
+          "priority": "P2",
+          "implementation_difficulty": "低（权重空间操作，不需重训）",
+          "note": "RiCEViT 在 MMMU/WaveView 强，SigLIP 在 DocVQA/MME 强 → 合并可能两全"
+        },
+        {
+          "name": "小 VLM 技术借鉴",
+          "detail": "参考 2B 级 VLM 的技术：MoE-LLaVA（混合专家）、TinyLLaVA（高效架构）、mobileVLM（轻量投影层）",
+          "references": ["MoE-LLaVA (2024)", "TinyLLaVA (2024)", "MobileVLM (2024)"],
+          "estimated_impact": "推理效率提升，质量可能持平或略降",
+          "priority": "P3",
+          "note": "对质量提升有限，主要优化推理效率"
+        },
+        {
+          "name": "生成参数调优",
+          "detail": "当前生成无 repetition_penalty，导致 InfoVQA 退化。增加 repetition_penalty=1.1, 检查 EOS token 配置, 对 <｜Assistant｜> 做后处理截断",
+          "estimated_impact": "InfoVQA +2-5pp, 减少 <｜Assistant｜> 泄漏",
+          "priority": "P0",
+          "implementation_difficulty": "低"
+        }
+      ],
+      "recommendation": "P0：生成参数调优（立即可做）；P1：DPO 减少幻觉；P2：Model Merging 取长补短。"
+    }
+  },
+  "action_plan": [
+    {
+      "step": 1,
+      "action": "修复评测脚本 3 个 bug",
+      "detail": "CountBench 字段名、OCRBench list 格式、WaveView correct 显示、InfoVQA 生成参数",
+      "effort": "0.5 天",
+      "impact": "获得真实基线数字",
+      "priority": "P0",
+      "blocking": "后续所有对比实验的前提"
+    },
+    {
+      "step": 2,
+      "action": "审计当前训练数据分布",
+      "detail": "统计 Stage1/1.5/2 中 OCR/counting/chart/doc 子集比例",
+      "effort": "0.5 天",
+      "impact": "定位数据短板",
+      "priority": "P0"
+    },
+    {
+      "step": 3,
+      "action": "生成参数调优重测",
+      "detail": "repetition_penalty=1.1 + EOS 修复 + <｜Assistant｜> 截断",
+      "effort": "0.5 天",
+      "impact": "InfoVQA + 通用生成质量",
+      "priority": "P0"
+    },
+    {
+      "step": 4,
+      "action": "Vision Encoder 对比实验",
+      "detail": "InternViT-300M vs SigLIP-2 vs RiCEViT（需先确认 ModelScope 可用性）",
+      "effort": "3-5 天/encoder",
+      "impact": "OCR/Doc/Chart +5-15pp",
+      "priority": "P1",
+      "blocking": "ModelScope 可达性确认"
+    },
+    {
+      "step": 5,
+      "action": "增加 OCR/Counting/Chart 训练数据",
+      "detail": "参考 LLaVA-OV-1.5 数据配方，适配 2B 容量",
+      "effort": "2-3 天",
+      "impact": "弱项 +10-30pp",
+      "priority": "P1"
+    },
+    {
+      "step": 6,
+      "action": "Model Merging 实验",
+      "detail": "合并 RiCEViT 版本 + SigLIP 版本权重",
+      "effort": "1 天",
+      "impact": "取长补短 +2-5pp",
+      "priority": "P2"
+    },
+    {
+      "step": 7,
+      "action": "DPO 偏好对齐",
+      "detail": "构造 preferred/rejected 对，SFT 后 DPO",
+      "effort": "3-5 天",
+      "impact": "减少幻觉 +3-5pp",
+      "priority": "P2"
+    }
+  ]
+}

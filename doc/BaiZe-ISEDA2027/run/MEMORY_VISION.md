@@ -1,5 +1,28 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-29 15:0x · **MLLM 性能持续优化调研报告交付 ✅ · 4 bug 诊断 + 5 方向调研 + 7 步行动计划**：
+> **交付物**：
+> - `reports/report_vision_optimization_survey_zh.html` ✅ 中文 HTML 报告（20KB）
+> - `reports/vision_optimization_survey_raw.json` ✅ 原始 JSON（全部调研数据 + 引用）
+>
+> **4 个评测 Bug 诊断**（3 个 0% benchmark 中 2 个为评测脚本 bug）：
+> 1. **CountBench 0%=无效**：`eval_rice.py:520` `item.get('answer','')` 字段名不匹配，所有 ground_truth=''，但模型实际输出了计数结果（如 '2' 对应耳机）。
+> 2. **OCRBench 0%=无效**：`eval_rice.py:274` `str(item.get('answer',''))` 将 list `['CENTRE']` 转为 `"['CENTRE']"`，vqa_match 永远无法匹配。模型 OCR 能力也弱（幻觉）。
+> 3. **InfoVQA 0%=部分有效**：answer 加载正确但模型生成退化——重复幻觉 + `<|Assistant|>` token 泄漏。混合 Mamba 架构 EOS 检测异常 + 无 repetition_penalty。
+> 4. **WaveView correct=0 显示 bug**：acc=0.1833 可信，correct 字段未同步。
+>
+> **5 个优化方向**：
+> | 方向 | 首选方案 | 预估提升 | 优先级 |
+> |:--|:--|:--|:--|
+> | Vision Encoder | InternViT-300M（动态高分） / SigLIP-2 | OCR/Doc/Chart +5-15pp | P1 |
+> | 训练数据 | 增加 OCR/counting/chart 子集（参考 LLaVA-OV-1.5 配方） | 弱项 +10-30pp | P0-P1 |
+> | 训练策略 | 动态分辨率 + LoRA Stage2 | OCR +5-15pp / 通用 +3-5pp | P0-P1 |
+> | 生成参数 | repetition_penalty=1.1 + EOS 修复 | InfoVQA +2-5pp | P0 |
+> | 其他 | DPO / Model Merging (RiCEViT+SigLIP) | +2-5pp | P1-P2 |
+>
+> **7 步行动计划**：① 修复评测 bug (0.5天) → ② 审计数据分布 (0.5天) → ③ 生成参数调优 (0.5天) → ④ Encoder 对比 (3-5天/个) → ⑤ 增加训练数据 (2-3天) → ⑥ Model Merging (1天) → ⑦ DPO (3-5天)。
+> 详见报告全文。**WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
 > 🚀 opencode session 2026-12-29 13:3x · **心跳·watcher PID 1217142 存活(~4.5h)·HF ckpt≥630k 仍未落盘(latest=600k)·pretrain iter 642000→644000·无新令**：
 > ① **watcher**：PID 1217142（etime ~4.5h）存活，每 60s 轮询，接受任意 iter≥630k。日志 `/tmp/watch_any_ckpt.log` 仅 start 行（静默轮询中）。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
 > ② **pretrain**（远程 MEMORY 13:28）：ckpt **642000✅ 已落盘→644000 推进中**·step ~8.0s·ETA ~2027-01-03。SSH .12/.29 port 22 超时=infra。
