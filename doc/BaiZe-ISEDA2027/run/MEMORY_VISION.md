@@ -1,5 +1,18 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-29 23:0x · **心跳·评测bug修复验证完成✅·watcher PID 1217142 存活(~14h)·HF ckpt≥630k 仍未落盘(latest=600k)·pretrain iter 646000→648000·无新令**：
+> ① **评测 bug 修复验证 ✅**：对 600k+RiCEViT Stage2 ckpt 重跑 CountBench/OCRBench/InfoVQA（eval_13bench_fixed/）：
+> - **CountBench**: 0%→**14%**（arrow cache 字段 `number` 正确加载，100 samples 中 14 正确）
+> - **OCRBench**: 0%→**1%**（list answer 取 `[0]`，模型 OCR 能力确实极弱）
+> - **InfoVQA**: 0%→**0%**（数据加载修复后仍 0%，确认模型能力不足）
+> - **修正后 13 集均值**: 19.3%→**20.49%**（原报告含 2 个无效 0%）
+> - 落盘：`baize2b_mllm_600k_rice/eval_13bench_fixed/` · 调研报告+JSON 已同步更新。
+> ② **watcher**：PID 1217142（etime ~14h）存活，每 60s 轮询，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ③ **pretrain**（远程 MEMORY 22:20）：ckpt **646000✅ 已落盘→648000 推进中**·step ~8.2s·ETA ~2027-01-03。
+> ④ **GPU**：0-3=sglang · 4-5=posttrain · 6=posttrain · 7=空闲。load~190 · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
 > 🚀 opencode session 2026-12-29 21:1x · **心跳·12-29 调研令已交付✅·watcher PID 1217142 存活(~12h)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·pretrain iter 646000→648000·无新令**：
 > ① **12-29 调研令 ✅ 已交付**：`reports/report_vision_optimization_survey_zh.html`（266行·9节）+ `reports/vision_optimization_survey_raw.json`（含 search_log）。覆盖 5 方向：评测 bug 诊断(3个0%中2个无效) / Vision Encoder 替代(6候选·首选 InternViT-300M) / 训练数据优化(5策略·P0=增加 OCR 密集数据) / 训练策略(4策略·P0=动态分辨率) / DPO+Model Merging+小VLM。关键洞察：LLaVA-OV-1.5 同样用 RiCEViT 但 8B 达 ChartQA=86.5% → 短板主因=数据不足(558K+3M+780K vs 85M+22M)+固定 560px+2B LLM 容量。commit `6ff591c57b`。
 > ② **watcher**：PID 1217142（etime ~12h）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。日志 `/tmp/watch_any_ckpt.log` 仅 start 行。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。

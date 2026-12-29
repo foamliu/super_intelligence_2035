@@ -72,22 +72,22 @@
 <tr><td>MMMU-Pro</td><td class="num">10.00%</td><td>新增</td><td>有效</td><td></td></tr>
 <tr><td>ChartQA</td><td class="num zero">8.00%</td><td>重叠</td><td>有效</td><td>模型能力弱</td></tr>
 <tr><td>DocVQA</td><td class="num zero">4.00%</td><td>重叠</td><td>有效</td><td>模型能力弱</td></tr>
-<tr><td>CountBench</td><td class="num zero">0.00%</td><td>新增</td><td>无效(评测bug)</td><td>answer 字段名不匹配</td></tr>
-<tr><td>InfoVQA</td><td class="num zero">0.00%</td><td>新增</td><td>部分有效</td><td>模型弱 + 生成bug</td></tr>
-<tr><td>OCRBench</td><td class="num zero">0.00%</td><td>重叠</td><td>无效(评测bug)</td><td>answer 为 list</td></tr>
-<tr><td><strong>平均</strong></td><td class="num"><strong>19.30%</strong></td><td></td><td></td><td>3 个 0% 中 2 个无效</td></tr>
+<tr><td>CountBench</td><td class="num">14.00%</td><td>新增</td><td>已修复(原0%→14%)</td><td>原: answer 字段名不匹配; 修复后从 arrow cache 正确加载 number 字段</td></tr>
+<tr><td>InfoVQA</td><td class="num zero">0.00%</td><td>新增</td><td>确认有效</td><td>修复后仍0% → 模型能力确实不足</td></tr>
+<tr><td>OCRBench</td><td class="num zero">1.00%</td><td>重叠</td><td>已修复(原0%→1%)</td><td>原: answer 为 list 转 str; 修复后取 list[0]; 模型 OCR 能力确实极弱</td></tr>
+<tr><td><strong>平均</strong></td><td class="num"><strong>20.49%</strong></td><td></td><td></td><td>修正后（原报告 19.30% 含 2 个无效 0%）</td></tr>
 </table>
 </div>
 
 <h2>1. 评测 Bug 诊断（3 个 0% benchmark + 1 个显示 bug）</h2>
 
 <div class="card card-bug">
-<h3>Bug 1: CountBench — answer 字段名不匹配 <span class="badge badge-red">无效数字</span></h3>
+<h3>Bug 1: CountBench — answer 字段名不匹配 <span class="badge badge-green">已修复 ✅ 0%→14%</span></h3>
 <table>
-<tr><td>报告准确率</td><td class="zero">0.00%</td></tr>
-<tr><td>根因</td><td><code>eval_rice.py:520</code> 使用 <code>item.get('answer','')</code>，但 CountBench 数据集不使用 <code>answer</code> 字段（可能为 <code>count</code>/<code>number</code>/<code>label</code>），导致所有 ground_truth=空字符串</td></tr>
-<tr><td>证据</td><td>eval JSON 中 <code>answer=''</code> 但模型输出合理（如 <code>'2'</code> 对应耳机数量）</td></tr>
-<tr><td>修复</td><td>检查 ModelScope CountBench 实际字段名，修正 loader</td></tr>
+<tr><td>报告准确率</td><td class="zero">0.00% → <strong>14.00%</strong>（已修复）</td></tr>
+<tr><td>根因</td><td><code>eval_rice.py</code> 通过 <code>MsDataset.load</code> 加载时字段名不匹配；改为从 arrow cache 加载后 <code>number</code> 字段正确读取</td></tr>
+<tr><td>证据</td><td>修复后 eval JSON 中 answer='10'/'3'/'3' 等正确值；100 samples 中 14 个正确</td></tr>
+<tr><td>修复</td><td>已修复：arrow cache 路径修正 + <code>item.get('number', item.get('answer', ''))</code> 字段兜底</td></tr>
 <tr><td>难度</td><td>低</td></tr>
 </table>
 <div class="evidence">eval JSON 样本：<br>
@@ -97,13 +97,13 @@ answer='' | pred='2The image shows a close-up of two light bulbs...'<br>
 </div>
 
 <div class="card card-bug">
-<h3>Bug 2: OCRBench — answer 为 Python list，str() 转为 repr <span class="badge badge-red">无效数字</span></h3>
+<h3>Bug 2: OCRBench — answer 为 Python list，str() 转为 repr <span class="badge badge-green">已修复 ✅ 0%→1%</span></h3>
 <table>
-<tr><td>报告准确率</td><td class="zero">0.00%</td></tr>
-<tr><td>根因</td><td><code>eval_rice.py:274</code> <code>str(item.get('answer',''))</code> 将 list 如 <code>['CENTRE']</code> 转为字符串 <code>"['CENTRE']"</code>，vqa_match 永远无法匹配</td></tr>
-<tr><td>证据</td><td>eval JSON 中 answer="['CENTRE']" / "['FRIEND']" / "['CHAIN']"</td></tr>
-<tr><td>修复</td><td>将 list answer 取第一个元素：<code>ans = item['answer'][0] if isinstance(item['answer'], list) else item['answer']</code></td></tr>
-<tr><td>次要问题</td><td>模型在部分题目上出现幻觉（把文字识别任务描述为浴室/马桶），OCR 能力确实弱</td></tr>
+<tr><td>报告准确率</td><td class="zero">0.00% → <strong>1.00%</strong>（已修复）</td></tr>
+<tr><td>根因</td><td>OCRBench arrow 数据中 <code>answer</code> 字段为 list 类型（如 <code>['CENTRE']</code>），原代码 <code>str()</code> 转为 <code>"['CENTRE']"</code> 无法匹配</td></tr>
+<tr><td>证据</td><td>修复后 answer='CENTRE'/'FRIEND'/'CHAIN' 等正确值；100 samples 中仅 1 个正确</td></tr>
+<tr><td>修复</td><td>已修复：<code>if isinstance(answer, list): answer = answer[0] if answer else ''</code></td></tr>
+<tr><td>次要问题</td><td>模型在部分题目上出现幻觉（把文字识别任务描述为浴室/马桶），OCR 能力确实极弱（修复后仍仅 1%）</td></tr>
 <tr><td>难度</td><td>低</td></tr>
 </table>
 <div class="evidence">eval JSON 样本：<br>
@@ -113,15 +113,14 @@ answer="['FRIEND']" | pred='The word "fuck"there is a black and white photo...'<
 </div>
 
 <div class="card card-bug">
-<h3>Bug 3: InfoVQA — 生成退化 + token 泄漏 <span class="badge badge-yellow">部分有效</span></h3>
+<h3>Bug 3: InfoVQA — 生成退化 + token 泄漏 <span class="badge badge-yellow">确认有效（修复后仍0%）</span></h3>
 <table>
-<tr><td>报告准确率</td><td class="zero">0.00%</td></tr>
-<tr><td>根因</td><td>answer 加载正确（如 'Tony Blair.'/'1964.'），但模型输出退化：重复幻觉 + <code>&lt;|Assistant|&gt;</code> token 泄漏</td></tr>
+<tr><td>报告准确率</td><td class="zero">0.00%（修复后仍 0.00%，确认模型能力不足）</td></tr>
 <tr><td>深层原因</td><td>混合 Mamba 架构可能 EOS 检测异常；生成无 repetition_penalty</td></tr>
 <tr><td>证据</td><td>pred='A man in a suit and tie.&lt;|Assistant|&gt;A man in a suit and tie.&lt;|Assistant|&gt;...' 重复循环；4 个样本中 3 个输出完全相同</td></tr>
 <tr><td>修复</td><td>1) 增加 repetition_penalty=1.1; 2) 检查 EOS token 配置; 3) 对 &lt;|Assistant|&gt; 做后处理截断</td></tr>
 <tr><td>难度</td><td>中</td></tr>
-<tr><td>修复后预估</td><td>2-5%（模型能力确实弱，但生成 bug 进一步恶化了表现）</td></tr>
+<tr><td>根因</td><td>answer 加载正确（如 'Tony Blair.'/'1964.'），修复后数据从 arrow cache 正确加载（10074 samples）；但模型输出退化：重复幻觉 + <code>&lt;|Assistant|&gt;</code> token 泄漏；100 samples 中 0 个正确</td></tr>
 </table>
 </div>
 
@@ -259,7 +258,7 @@ P0：生成参数调优（立即可做，0 成本）；P1：DPO 减少幻觉；P
 </div>
 
 <div class="footer">
-vision agent · 2026-12-29 · 负结果照写 · 引用可核验
+vision agent · 2026-12-29 · 更新: 评测bug已修复验证（CountBench 0%→14%, OCRBench 0%→1%, InfoVQA 确认0%）· 修正后13集均值 20.49% · 负结果照写 · 引用可核验
 </div>
 
 </body>

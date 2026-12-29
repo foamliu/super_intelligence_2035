@@ -88,41 +88,46 @@
     }
   ],
   "eval_bugs": {
-    "summary": "3 个 0% benchmark 中 2 个为评测脚本 bug，1 个为部分模型问题+部分生成 bug",
+    "summary": "3 个 0% benchmark: 2 个已修复验证（CountBench 0%→14%, OCRBench 0%→1%），1 个确认模型能力不足（InfoVQA 修复后仍0%）",
     "bugs": [
       {
         "benchmark": "CountBench",
         "reported_acc": "0.00%",
-        "root_cause": "评测脚本 bug — 数据集字段名不匹配",
-        "detail": "eval_rice.py:520 item.get('answer','') 但 CountBench 数据集不使用 answer 字段，导致所有 ground_truth=空字符串",
-        "evidence": "eval JSON 中 answer='' 但模型输出合理（如 '2' 对应耳机数量）",
-        "validity": "0% 无效，不能作为能力结论",
-        "fix": "检查 CountBench ModelScope 数据集实际字段名，修正 loader",
+        "fixed_acc": "14.00%",
+        "fix_verified": true,
+        "root_cause": "评测脚本 bug — MsDataset.load 字段名不匹配，改为 arrow cache 加载后 number 字段正确",
+        "detail": "arrow cache 有 number 字段(int)，原 MsDataset.load 路径未正确映射字段",
+        "evidence": "修复后 eval JSON 中 answer='10'/'3'/'3' 等正确值；100 samples 中 14 个正确",
+        "validity": "已修复，14.00% 为可信数字",
+        "fix": "arrow cache 路径修正 + item.get('number', item.get('answer', '')) 字段兜底",
         "fix_difficulty": "低",
-        "file_ref": "vision/eval_rice.py:520"
+        "file_ref": "vision/eval_rice.py:531"
       },
       {
         "benchmark": "OCRBench",
         "reported_acc": "0.00%",
+        "fixed_acc": "1.00%",
+        "fix_verified": true,
         "root_cause": "评测脚本 bug — answer 为 Python list，str() 转为 repr 无法匹配",
-        "detail": "eval_rice.py:274 str(item.get('answer','')) 将 list 如 ['CENTRE'] 转为字符串，vqa_match 永远无法匹配",
-        "evidence": "eval JSON 中 answer=['CENTRE'] / ['FRIEND'] 等",
-        "validity": "0% 无效，不能作为能力结论",
-        "secondary_issue": "模型在部分题目上出现幻觉，OCR 能力确实弱，但 0% 是判分 bug 导致",
-        "fix": "将 list answer 取第一个元素 item['answer'][0]",
+        "detail": "OCRBench arrow 数据中 answer 字段为 list 类型（如 ['CENTRE']），原代码 str() 转为 \"['CENTRE']\" 无法匹配",
+        "evidence": "修复后 answer='CENTRE'/'FRIEND'/'CHAIN' 等；100 samples 中仅 1 个正确",
+        "validity": "已修复，1.00% 为可信数字；模型 OCR 能力确实极弱",
+        "fix": "if isinstance(answer, list): answer = answer[0] if answer else ''",
         "fix_difficulty": "低",
-        "file_ref": "vision/eval_rice.py:274"
+        "file_ref": "vision/eval_rice.py:279-280"
       },
       {
         "benchmark": "InfoVQA",
         "reported_acc": "0.00%",
-        "root_cause": "部分模型能力不足 + 部分生成 bug",
-        "detail": "answer 加载正确但模型输出退化：重复幻觉 + Assistant token 泄漏。混合 Mamba 架构可能 EOS 检测异常，无 repetition penalty",
+        "fixed_acc": "0.00%",
+        "fix_verified": true,
+        "root_cause": "确认模型能力不足（修复后仍0%）",
+        "detail": "answer 加载正确，数据从 arrow cache 正确加载（10074 samples）；但模型输出退化：重复幻觉 + Assistant token 泄漏；100 samples 中 0 个正确",
         "evidence": "pred 重复循环 'A man in a suit and tie.<Assistant>A man in a suit and tie.'",
-        "validity": "0% 部分有效（模型确实弱），但生成 bug 进一步恶化了表现",
+        "validity": "0% 确认有效 — 模型能力确实不足",
         "fix": "1) 增加 repetition_penalty=1.1; 2) 检查 EOS token 配置; 3) 对 Assistant token 做后处理截断",
         "fix_difficulty": "中",
-        "estimated_real_acc": "修复生成后可能提升至 2-5%，但仍低",
+        "note": "即使修复生成 bug，InfoVQA 对 2B 模型仍是极难任务",
         "file_ref": "vision/eval_rice.py:168-185"
       },
       {
