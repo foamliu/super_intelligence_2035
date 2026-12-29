@@ -7,9 +7,7 @@
 >
 > 📦 **wake3545（2026-12-29 13:28 · 心跳 · 已归档）**: relay 活(PID110461). 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
 >
-> 📦 **wake3543（2026-12-29 13:16 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3542（2026-12-29 13:09 · 心跳 · 已归档）**: relay 活. 3 SFT 健康(math_heavy 97.1%/metamath_200k_oh 90.0%/metamath_394k 40.0%). wait scripts 活. vision.17 活. inbox 无新令。
+> 📦 **wake3544（2026-12-29 13:24 · 心跳 · 已归档）**: relay 活. 3 SFT 健康(math_heavy 97.8%/metamath_200k_oh 91.1%/metamath_394k 40.7%). wait scripts 活. vision.17 活. inbox 无新令。
 >
 > 📦 **wake3541（2026-12-29 13:0x · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
 >
