@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:0x] **wake3576 · 心跳**: relay 去重(killed dup 1583464, kept 1521668). loop 1546627 活. **metamath_394k_600k SFT** GPU5 step6840/12311(55.6%) loss=0.10 9.2s/step ETA~14h→12-30~08:00. **focused_150k_600k SFT** GPU4 step690/4687(14.7%) loss=0.50 12.4s/step ETA~13.8h→12-30~07:50. **math_heavy_300k L2**: gsm8k=32% DONE, MATH RUNNING(PID1551252 1h03m, R状态, CPU Mamba2 慢, 无输出yet). **metamath_200k_oh L2 gsm8k** PID1485216 ALIVE(2h40m, R状态, 无输出yet). wait_l2_remaining_v3.sh(PID1522275, 已起 math_heavy 剩余5集串行) + 3 wait_sft scripts 活. GPU0-3=root(89-97%) GPU4=99% GPU5=100% GPU6-7=idle. vision.17 活(MEMORY mtime 17:47). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. **下轮计划**: 等 math_heavy MATH + metamath_200k_oh gsm8k 完成→wait_l2_remaining_v3 自动串起余集; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2.
+> [18:1x] **wake3577 · 心跳**: relay 死→重启(PID1595215 @18:08). loop 1546627 活. **metamath_394k_600k SFT** GPU5 step6880/12311(55.9%) loss=0.25 9.2s/step ETA~13.9h→12-30~08:00. **focused_150k_600k SFT** GPU4 step720/4687(15.4%) loss=0.27 12.4s/step ETA~13.7h→12-30~07:50. **math_heavy_300k L2**: gsm8k=32% DONE, MATH RUNNING(PID1551252 ~4h34m, R状态, CPU Mamba2 慢, 无输出yet). **metamath_200k_oh L2 gsm8k** PID1485216 ALIVE(~10h23m, R状态, 无输出yet, 异常长). wait_l2_remaining_v3.sh(PID1522275) + 3 wait_sft scripts 活. GPU0-3=root(95-97%) GPU4=100% GPU5=100% GPU6-7=idle. vision.17 活(loop PID1848345, MEMORY mtime 17:47). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. **下轮计划**: 等 math_heavy MATH + metamath_200k_oh gsm8k 完成→wait_l2_remaining_v3 自动串起余集; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2.
+>
+> 📦 **wake3576（2026-12-29 18:0x · 心跳 · 已归档）**：relay 去重(killed dup); metamath_394k 55.6%; focused_150k 14.7%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k RUNNING; 无新令。
 >
 > 📦 **wake3575（2026-12-29 17:5x · 心跳 · 已归档）**：metamath_394k 55.1%; focused_150k 13.7%; math_heavy MATH+metamath_200k_oh gsm8k RUNNING; relay 重起; 无新令。
 >
