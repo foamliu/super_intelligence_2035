@@ -9,13 +9,13 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；条目 #1–#1541 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；条目 #1–#1544 全保留/指针）。
 
 
 
 
 
-**本轮快照（r657 · 2026-12-30 06:00 时窗）**：累计 **1541** 条（r657 +3：#1539 DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning（ECCV 2022，Crossref 567）/ #1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat，CVPR 2022，Crossref 551）/ #1541 Center-based 3D Object Detection and Tracking（CenterPoint，CVPR 2021，Crossref 2,186）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1493–#1495 全文与 r656 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 免费配额耗尽（重置 23:38 UTC）⇒ 改用 Crossref 并标「OpenAlex 未查」；S2 3/3 429；查询日 2026-12-30）。
+**本轮快照（r658 · 2026-12-30 07:00 时窗）**：累计 **1544** 条（r658 +3：#1542 HyperNetworks（2016 预印本 / ICLR 2017，OpenAlex 1,672）/ #1543 Risks from Learned Optimization in Advanced Machine Learning Systems（arXiv 2019，OpenAlex 865）/ #1544 Representation Engineering: A Top-Down Approach to AI Transparency（RepE，arXiv 2023，OpenAlex 2,857）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1496–#1498 全文与 r657 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 配额在本轮前 3 条查询后耗尽（重置 23:38 UTC）⇒ 3 条均取得 OpenAlex 被引；Crossref 3/3 无精确记录（arXiv DOI 404）；S2 3/3 429；查询日 2026-12-30）。
 
 ---
 
@@ -23122,60 +23122,19 @@
 
 ## 1496. Exploration by Random Network Distillation（RND：固定随机目标网络 vs 预测网络误差作探索奖励 · 双价值头 + 非回合内在回报 · 6 个稀疏奖励 Atari · arXiv 2018 / 公开会议记录 ICLR 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Exploration by Random Network Distillation |
-| 作者（前 3） | Yuri Burda · Harrison Edwards · Amos Storkey（4 位；+ Oleg Klimov；OpenAI / University of Edinburgh〔PDF v1 首页〕；Burda/Edwards 为共同一作 ∗；PDF 未列个人邮箱） |
-| 年份 | **2018**（arXiv:1810.12894v1，published 2018-10-30T17:44:42Z，primary cs.LG，comment 无；PDF v1 17 页；公开会议记录常引为 ICLR 2019，本轮 PDF/OpenAlex 未直接标注） |
-| 会议 / 期刊 | **arXiv 预印本 2018**（OpenAlex 记 preprint / 2018 / arXiv，无会议 DOI；公开资料多引为 **ICLR 2019**，此归属本轮未从 PDF/OpenAlex 直接核到；arXiv DOI `10.48550/arXiv.1810.12894`；查询日 **2026-12-29**） |
-| 被引数 | OpenAlex **2,045**（W2899205164；preprint；2018；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:1810.12894v1 ｜ <https://arxiv.org/abs/1810.12894> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1810.12894> ｜ PDF arXiv v1 `200`（2,911,077 B / **17 页** / **8,706 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 **RND** 探索奖励：① 一个**固定随机初始化**的目标网络 `f: O→R^k` 给出观测的随机特征，一个**预测网络** `f̂` 用智能体数据去拟合 `f`，以**预测误差** `‖f̂(o)−f(o)‖²` 作为内在奖励 `i_t`（新颖状态误差大、常见状态误差小）；对 `i_t` 除以内在回报标准差的滑动估计做归一化，并对观测按维度白化（截断到 [-5,5]）；② 为组合不同折扣/非回合奖励，PPO 用**两个价值头** `V_E`（外在）与 `V_I`（内在）：外在用回合回报（γ_E∈{0.99,0.999}）、内在用**非回合**回报（γ_I=0.99/0.999）；③ 纯探索（无外在奖励）时非回合 RND 在 Montezuma's Revenge 探索 >一半房间（最好 21/24 房间、4/5 runs 最好回报 6,700）；④ 结合外在奖励（γ_E=0.999、γ_I=0.99）：RND+PPO 常在 Montezuma 第一关探索 **22/24 房间**、偶尔过第一关；Table 1 最终平均回报：RND Gravitar **3,906** / Montezuma **8,152** / Pitfall! **−3** / PrivateEye **8,666** / Solaris **3,282** / Venture **1,859**（Montezuma 8,152 > 人类平均 4,753、Venture 1,859 > 人类 1,188；同设置 PPO Montezuma 400）；并行环境 16/32/1,024 放大提升（RNN 32 env 终 7,570 / 1.6B frames，1,024 env 均 10,070）；⑤ 对照前向动力学误差探索：RND 在 Montezuma/PrivateEye/Solaris 明显更好（动力学方法受 sticky actions 的 noisy-TV/偶然不确定性困扰）；局限：像素级 Atari 稀疏奖励、超参（γ/并行环境/预测器 batch）敏感、长程探索仍需组合、无语言/工具/EDA；作者自报未复现。 |
-| 与我们工作的关系 | **posttrain（主 · 探索/新颖度奖励）**：「固定随机特征预测误差」可作无样本内记忆的探索 bonus → 动作：posttrain 线在 RL/agent 探索实验里加「RND 内在奖励 vs 熵正则 vs 无 bonus」三臂，报探索覆盖与受控任务回报。<br>**zhulong（主 · 双流奖励与折扣消融）**：双价值头 V_E/V_I + 回合/非回合折扣 → 动作：zhulong 线预注册「γ_E∈{0.99,0.999} × γ_I∈{0.99,0.999} × 回合/非回合」消融，固定并行环境与预测器 batch。<br>**harness（主 · 覆盖度/尾部评测）**：报探索房间数、均值与最好 run、人类基线对比 → 动作：harness 线为长程探索任务固定「覆盖数 + 回报分布 + 人类基线」三列，禁止只报最好单次。<br>**data（辅 · 观测归一化与预测器数据）**：白化截断 [-5,5]、预测器 batch 固定 → 动作：data 线登记观测归一化参数与预测器数据来源，防奖励尺度漂移。<br>**pretrain（辅 · 随机网络特征）**：随机初始化网络作为目标特征 → 动作：pretrain 线在探针/随机特征基线中记录随机目标配置，确保可复现。<br>**SLM（辅 · 小模型探索）**：先在短程任务验证 RND 奖励是否导致奖励黑客。<br>**designflow（辅 · 工具调用探索）**：设计流长程任务可把「未见工具/状态组合」作为新颖度候选，但须加执行安全门禁。<br>**vision（辅）**：以 Atari 像素观测为主，无独立视觉骨干贡献（显式无）。 |
-| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
-| 核验状态 | 条目级查重 0（`1810.12894` / `Exploration by Random Network Distillation` / `RND` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（4 位作者；published 2018-10-30 / v1 2018-10-30；primary cs.LG；comment 无）；abs 页 **`200`**；OpenAlex **`200`**（2,045 / W2899205164；preprint；2018；查询日 2026-12-29）；Crossref 无精确记录（arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v1 **`200`**（2,911,077 B / 17 页 / 8,706 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1810.12894v1` 404；查询日 2026-12-29。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：RND（随机目标网络预测误差探索奖励；双价值头 V_E/V_I；非回合内在回报；Montezuma 22/24 房间；Table 1 RND 3,906/8,152/−3/8,666/3,282/1,859；对照前向动力学与 noisy-TV）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；语言：Yuri Burda 英文兜底（判据=东欧/俄乌姓名族属 + 美国 OpenAI 机构；判据不唯一），Harrison Edwards 英文（判据=英文姓名族属 + 美国 OpenAI 机构），Amos Storkey 英文（判据=英文姓名族属 + 英国 University of Edinburgh 机构），Oleg Klimov 英文兜底（判据=斯拉夫姓名族属 + 美国 OpenAI 机构；判据不唯一）；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）；新增 4 人（#3867 Yuri Burda / #3868 Harrison Edwards / #3869 Amos Storkey / #3870 Oleg Klimov）；无既有作者增补。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r658 体积滚动全文归档（2026-12-30 07:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1497. Deep Unsupervised Learning using Nonequilibrium Thermodynamics（扩散概率模型起点：前向加噪破坏结构 + 学习逆转扩散恢复 · ICML 2015）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Deep Unsupervised Learning using Nonequilibrium Thermodynamics |
-| 作者（前 3） | Jascha Sohl-Dickstein · Eric A. Weiss · Niru Maheswaranathan（4 位；+ Surya Ganguli；Stanford University / UC Berkeley〔PDF v8 首页〕；PDF 明文 `@stanford.edu` / `@berkeley.edu`〔2015 旧邮箱，仅记录不用于发信〕） |
-| 年份 | **2015**（arXiv:1503.03585v8，published 2015-03-12 / v8 2015-11-18，primary cs.LG；comment 无；PDF v8 18 页） |
-| 会议 / 期刊 | **ICML 2015**（OpenAlex conference-paper / 2015 / `International Conference on Machine Learning`；无会议 DOI；arXiv DOI `10.48550/arXiv.1503.03585`；查询日 **2026-12-29**） |
-| 被引数 | OpenAlex **11,315**（W2962736171；conference-paper；2015；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:1503.03585v8 ｜ <https://arxiv.org/abs/1503.03585> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1503.03585> ｜ PDF arXiv v8 `200`（4,355,107 B / **18 页** / **9,007 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出**扩散概率模型**的原始 formulation：① 受非平衡统计物理启发，用**前向扩散马尔可夫链**逐步破坏数据结构（连续数据用高斯核、二值数据用 binomial 核），再学**反向扩散**逐步恢复；② 每步反向转移为可学条件高斯/伯努利分布，模型既灵活又可解（采样、概率评估、条件/后验推断）；③ Table 1 对数似然下界 K：Swiss Roll 2.35 bits、Dead Leaves 1.489 bits/pixel、CIFAR-10 5.4±0.2 bits/pixel、MNIST 见 Table 2；Table 2 MNIST：Diffusion 317±2.7 bits vs Stacked CAE 174±2.3 / DBN 199±2.9 / Deep GSN 309±1.6 / Adversarial net 325±2.9 / Perfect 349±3.3；④ 可学含数千层/时间步的深生成模型，并在 bark 图像上做 100×100 缺失区域 inpainting（Fig 1c）；开源实现。局限：规模小（toy、MNIST、CIFAR-10、bark、dead leaves），无现代 DDPM 训练目标/FID；作者自报未复现。 |
-| 与我们工作的关系 | **vision（主 · 扩散生成起点）**：DDPM/LDM/DiT 全部扩散路线的祖先 → 动作：vision 线做工程图生成式增广时固定「噪声调度 × 反向步数」两轴，局部结构保真与多样性分开报。<br>**pretrain（主 · 生成式建模谱系）**：似然下界/ELBO 老口径 → 动作：生成式预训练至少报「似然 + 下游任务」两列。<br>**harness（辅 · 生成评测卡）**：似然下界 + 人工/完美模型上界 + 多样性三列，禁单一指标定论。<br>**zhulong（辅）**：多步生成成本 → 预注册「步数减半是否掉分」判据。<br>**data（辅）**：合成增广须登记调度/种子并与真实分布对照。<br>**designflow（辅）**：生成图须过确定性规则检查器（连通/间距/端口数）才计有效增广。<br>**posttrain / SLM（辅）**：无直接结论（仅小规模 toy 证据）。 |
-| 首次收录 | **2026-12-29**（r635 · 06:00 时窗） |
-| 核验状态 | 条目级查重 0（`1503.03585` / 标题在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（4 作者；published 2015-03-12 / v8 2015-11-18；cs.LG）；abs **`200`**；OpenAlex **`200`**（11,315 / W2962736171；conference-paper；2015）；Crossref 无精确记录（arXiv DOI **404**）；S2 **`429`**；PDF v8 **`200`**（4,355,107 B / 18 页 / 9,007 词；<5MB）；xianlun `/abs/1503.03585v1`、`v8` 404；查询日 2026-12-29。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：扩散起点（前向扩散+反向去噪；K：Swiss Roll 2.35 bits / Dead Leaves 1.489 / CIFAR-10 5.4±0.2；MNIST Diffusion 317±2.7；条件 inpainting）→ serves **vision / pretrain / harness / zhulong / data / designflow / posttrain / SLM**；语言：Jascha Sohl-Dickstein / Eric A. Weiss 英文，Niru Maheswaranathan / Surya Ganguli 英文兜底（判据=姓名族属 + 美国 Stanford / UC Berkeley 机构）；未发信：无 xianlun 中文版 + 仅 2015 旧邮箱；新增 2 人（#3871–#3872）+ 既有 Jascha Sohl-Dickstein #2670 / Surya Ganguli #3815 增补 #1497 代表作。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r658 体积滚动全文归档（2026-12-30 07:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1498. Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（CC12M：面向 V+L 预训练的 12.4M 图文对 · 放宽 CC3M 过滤换长尾概念 · CVPR 2021）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts |
-| 作者（前 3） | Soravit Changpinyo · Piyush Sharma · Nan Ding（4 位；+ Radu Soricut；Google Research〔PDF v2 首页〕；PDF 明文 `@google.com`〔2021 旧邮箱，仅记录不用于发信〕） |
-| 年份 | **2021**（arXiv:2102.08981v2，published 2021-02-17 / v2 2021-03-30，primary cs.CV；comment CVPR 2021；PDF v2 16 页） |
-| 会议 / 期刊 | **CVPR 2021**（IEEE/CVF CVPR；Crossref DOI `10.1109/CVPR46437.2021.00356`；conference-paper / 2021；arXiv DOI `10.48550/arXiv.2102.08981`；查询日 **2026-12-29**） |
-| 被引数 | OpenAlex **1,733**（W3130033937；conference-paper；2021；查询日 **2026-12-29**）/ Crossref **620**（DOI `10.1109/CVPR46437.2021.00356`；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2102.08981v2 ｜ <https://arxiv.org/abs/2102.08981> ｜ DOI <https://doi.org/10.1109/CVPR46437.2021.00356> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2102.08981> ｜ PDF arXiv v2 `200`（2,516,015 B / **16 页** / **11,884 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 **CC12M**，高召回 V+L 预训练图文对数据集：① **12,423,374 图文对**（约 **4×** CC3M 3,318,333；Table 1）；② 保留 CC3M 的图像-文本标签过滤，只放宽**单模态过滤**（长宽比 2.5 vs 2；alt-text 3–256 词；去掉介词/大小写/POS 启发式；词重复上限 0.2；稀有词阈值 5→20）；③ 代价：precision **76.6%** vs CC3M 90.3%（100 样本人工评分）；收益：caption 长度 20.2±16.3 vs 10.3±4.5、token/type 370.0 vs 804.8、长尾概念；④ **nocaps val CIDEr**（Table 3）：CC3M 81.8 → CC12M 88.3 → CC3M+CC12M 92.6（SPICE 11.6 / 12.3 / 12.5）；CC12M 比 CC3M **+14.2**，再加 CC3M **+2.8**；作者称 nocaps 与 Conceptual Captions 新 SOTA；⑤ 约 25% alt-text 将人名替换 `<PERSON>`；web 域 >100K、>40K 域 >10 样本；数据开源。局限：web alt-text 噪声大、精度下降、链接可能失效、英文为主、无 EDA。 |
-| 与我们工作的关系 | **vision（主 · 图文对规模与长尾）**：长尾概念评测 nocaps → 动作：vision 线把「长尾概念子集 + held-out 新类」作为必报切片。<br>**data（主 · 过滤管线权衡）**：放宽单模态过滤换 4× 规模，precision 76.6% vs 90.3% → 动作：data 线为 EDA 图文对做高精度/高召回两档过滤，等 token 预算 A/B，高召回档域内长尾 +≥3 点且主干不降才保留。<br>**pretrain（主 · 数据规模轴）**：把图像-文本样本量作为显式缩放轴，固定 eval 集。<br>**harness（辅）**：按 nocaps 的 in/near/out-of-domain 三档分层上报 OOD。<br>**zhulong（辅）**：预注册「数据源 × 混比」消融并固定解码参数。<br>**posttrain / SLM（辅）**：下游微调与小模型蒸馏均可先用高召回档。<br>**designflow（辅）**：工程图文对须登记许可与去重，长尾冷门缺陷类型走高召回采集 + 规则清洗。 |
-| 首次收录 | **2026-12-29**（r635 · 06:00 时窗） |
-| 核验状态 | 条目级查重 0（`2102.08981` / 标题 0 命中）；arXiv API **`200`** + atom（4 作者；published 2021-02-17 / v2 2021-03-30；cs.CV；comment CVPR 2021）；abs **`200`**；OpenAlex **`200`**（1,733 / W3130033937；conference-paper；2021）；Crossref **`200`**（620；DOI `10.1109/CVPR46437.2021.00356`）；arXiv DOI **`404`**；S2 **`429`**；PDF v2 **`200`**（2,516,015 B / 16 页 / 11,884 词；<5MB）；xianlun `/abs/2102.08981v1`、`v2` 404；查询日 2026-12-29。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：CC12M（12,423,374 图文对 ≈4× CC3M；precision 76.6% vs 90.3%；caption 20.2±16.3 vs 10.3±4.5；nocaps CIDEr 81.8→88.3→92.6；+14.2 / +2.8；长尾 web 域 >100K）→ serves **vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow**；语言：Soravit Changpinyo / Piyush Sharma / Radu Soricut 英文兜底（判据=泰/印/罗姓名族属 + 美国 Google Research 机构），Nan Ding 中文（判据=拼音姓名族属 + 美国机构）；未发信：无 xianlun 中文版 + 仅 2021 旧邮箱；新增 1 人（#3873 Soravit Changpinyo）+ 既有 Piyush Sharma #2932 / Nan Ding #2933 / Radu Soricut #2935 增补 #1498 代表作。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r658 体积滚动全文归档（2026-12-30 07:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
@@ -23999,3 +23958,60 @@
 | 核验状态 | 条目级查重 0（`Center-based 3D Object Detection` / `2006.11275` / 作者名在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（3 作者；published 2020-06-19 / v2 2021-01-06；cs.CV；comment `update nuScenes and Waymo results`）；abs 页 `200`；OpenAlex 未查（配额耗尽，23:38 UTC 重置）；Crossref CVPR DOI `200`（2,186；pp.11779–11788；2021-06）；arXiv DOI `404`；Semantic Scholar `429`；PDF arXiv v2 `200`（5,452,928 B / 12 页 / 8,599 词；`pdftotext` 核 71.8 / 66.4 / 58.0 / 65.5 / 63.8 / 8.8 / 19.4 / 18.9 / 4.3 / 4.5 / 3.8–4.1 / 11 FPS / 16 FPS / top 500 / 128 / 0.55；`%PDF-`）；xianlun `/abs/2006.11275v1`、`v2` 404。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：CenterPoint（3D 对象=点 · 中心热图 + sub-voxel/尺寸/旋转/速度回归 · 两阶段面中心点特征 + IoU-guided 置信度 · 贪心最近点跟踪 1ms · Waymo L2 mAPH 71.8/66.4 · nuScenes 58.0 mAP / 65.5 NDS / 63.8 AMOTA · 11/16 FPS · CVPR 2021）→ serves **vision / designflow / harness / zhulong / pretrain / data / SLM / posttrain**；语言（判据=姓名族属+机构）：Tianwei Yin / Xingyi Zhou 中文(拼音姓名族属 + 美国 UT Austin 机构)、Philipp Krähenbühl 德文称谓问候+英文正文(德语姓名族属 + 美国 UT Austin 机构)；未发信：无 xianlun 中文版（`/abs/2006.11275v1`、`v2` 404 已核）+ PDF 明文为 2020 旧邮箱（仅记录不用于联系）⇒ 只建档。 |
+
+## 1542. HyperNetworks（小网络生成大网络权重：静态 layer embedding z_j + 动态 HyperRNN/HyperLSTM 每步生成权重 · PTB BPC 1.233 / enwik8 1.340 / IAM log-loss −1,162 / WMT14 En→Fr BLEU 40.03 · ICLR 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HyperNetworks |
+| 作者（前 3） | David Ha · Andrew Dai · Quoc V. Le（共 **3** 位；均 Google Brain〔PDF v4 首页〕；PDF 明文 `hadavid@google.com` / `adai@google.com` / `qvl@google.com`（2016 旧邮箱，仅记录，不用于联系）；既有 **#373 David Ha / #2141 Andrew Dai / #247·#446 Quoc V. Le** 增补 #1542 代表作） |
+| 年份 | **2016**（arXiv:1609.09106v4，published 2016-09-27T05:57:00Z / v4 updated 2016-12-01T10:08:15Z，primary cs.LG；comment 空；PDF v4 29 页） |
+| 会议 / 期刊 | **ICLR 2017**（公开会议收录〔ICLR 2017〕；本轮未抓 OpenReview；OpenAlex 记 `type=preprint` / source arXiv；PDF 未列会议行；arXiv DOI `10.48550/arXiv.1609.09106`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **1,672**（W4394642966；preprint；2016；查询日 **2026-12-30**）/ Crossref 无精确记录（题名检索无匹配 + arXiv DOI `404`；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1609.09106v4 ｜ <https://arxiv.org/abs/1609.09106> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1609.09106> ｜ PDF arXiv v4 `200`（3,125,291 B / **29 页** / **12,254 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **HyperNetworks**——用一个小网络（hypernetwork）为更大的主网络生成权重：① **静态超网络**（卷积）：每层一个可学习 layer embedding `z_j ∈ R^{N_z}` 作为输入，经两层小超网络输出该层卷积核权重（由少量基核的线性组合作 relaxed weight-sharing；可学习参数 = 超网络 + embedding，远少于主网络），CIFAR-10 上 Hyper Residual Network 40-1 test error **8.02% / 0.097M 参数**、40-2 **7.23% / 0.148M 参数**，相对同规模 WideResNet 精度损失约 **1.25–1.5%** 但参数量大幅下降；② **动态超网络**（HyperRNN / HyperLSTM）：由小 hyper LSTM 每步根据输入生成主 RNN 的隐藏/输入/偏置 embedding `z_h, z_x, z_b`，再经尺度变换产生随时间变化的权重（可视为 layer norm 式的逐时间步仿射）；主结果：Layer Norm HyperLSTM 1000 units 在 Penn Treebank test BPC **1.233**（2-layer 1000 units **1.219**；LSTM 1000 units 1.312）、Layer Norm HyperLSTM 2048 units 在 enwik8 test BPC **1.340**；IAM Online DB handwriting log-loss **−1,162 nats**（900 units HyperLSTM vs LSTM −1,055 / LN-LSTM −1,096）；WMT'14 En→Fr（wordpiece 32k）单模型 Test BLEU **40.03**（GNMT LSTM 38.95）。局限：静态超网络精度低于同规模基线、动态权重生成有额外开销、未测 EDA/现代 Transformer；作者自报未复现。 |
+| 与我们工作的关系 | **pretrain（主 · 参数生成/权重共享）**：用 embedding/条件生成权重替代完整独立权重 → <b>动作</b>：pretrain 线在小规模消融登记「静态 embedding 生成 vs 动态生成 vs 标准独立权重」三臂，固定主网络规模与总 token，报验证 loss / 吞吐 / 可训练参数量。<br>**zhulong（主 · 参数高效与成本口径）**：0.097M 可训练参数生成主网络权重 → <b>动作</b>：zhulong 线把「可训练参数 / 生成参数 / 实际推理 FLOPs」三列分开记，禁止只报参数量下降不报生成开销。<br>**SLM（主 · 端侧小模型）**：小超网络生成权重可作压缩候选 → <b>动作</b>：SLM 线在主网络 ≤100M 规模做压缩率–精度–延迟曲线。<br>**posttrain（辅 · 条件适配/持续学习）**：动态超网络可按任务/输入生成权重 → <b>动作</b>：posttrain 线预注册「共享主网络 + 每任务超网络 embedding」的持续学习臂，报新旧任务保持。<br>**harness（辅 · 评测卡）**：参数量口径不一致 → <b>动作</b>：harness 线在模型卡记录 `trainable_params` 与 `effective/generated_params`，并注明权重生成一次还是每步生成。<br>**data（辅 · 数据集口径）**：PTB / enwik8 / IAM / WMT 均有约定切分 → <b>动作</b>：data 线登记各任务切分/词表并查测试集泄漏。<br>**vision（辅 · 卷积核生成）**：CIFAR-10 卷积核生成 → <b>动作</b>：vision 线做「生成卷积核 vs 独立卷积核」小对照，报误差–参数。<br>**designflow（辅）**：仅在可执行判分下引入，不将 CV 结果外推 EDA。风险：精度低于同规模基线、动态生成有额外算力、作者自报未复现。 |
+| 首次收录 | **2026-12-30**（r658） |
+| 核验状态 | 条目级查重 0（`HyperNetworks` / `Hypernetwork` / `1609.09106` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（3 作者；published 2016-09-27 / v4 2016-12-01；cs.LG；comment 空）；abs 页 `200`；OpenAlex `200`（1,672；W4394642966；preprint；2016-09-27；查询日 2026-12-30）；Crossref 无精确记录（题名无匹配 + arXiv DOI 404）；Semantic Scholar `429`；PDF arXiv v4 `200`（3,125,291 B / 29 页 / 12,254 词；`%PDF-` + `pdftotext` 核 1.233 / 1.219 / 1.312 / 1.340 / −1,162 / 40.03 / 8.02% / 0.097M）；xianlun `/abs/1609.09106v1`、`v4` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HyperNetworks（静态 layer embedding 生成卷积核；动态 HyperLSTM 每步生成权重；PTB 1.233 / enwik8 1.340 / IAM −1,162 / WMT14 En→Fr BLEU 40.03 / CIFAR 8.02%·0.097M）→ serves **pretrain / zhulong / SLM / posttrain / harness / data / vision / designflow**；语言（判据=姓名族属+机构）：David Ha 英文（西式姓名族属 + 美国 Google Brain 机构）、Andrew Dai 中文（拼音姓名族属 Dai + 美国 Google Brain；沿用 AUTHORS 判定）、Quoc V. Le 英文兜底（越南裔姓名族属 + 美国 Google Brain 机构）；未发信：无 xianlun 中文版（`/abs/1609.09106v1`、`v4` 404 已核）+ PDF 仅 2016 旧邮箱 ⇒ 只建档。 |
+
+---
+
+## 1543. Risks from Learned Optimization in Advanced Machine Learning Systems（mesa-optimization 框架：base optimizer vs mesa-optimizer · 两个问题 = 非预期优化 + inner alignment · 伪对齐/欺骗性对齐（deceptive alignment）· conceptual paper，无实验 · arXiv 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Risks from Learned Optimization in Advanced Machine Learning Systems |
+| 作者（前 3） | Evan Hubinger · Chris van Merwijk · Vladimir Mikulik（共 **5** 位；+ Joar Skalse · Scott Garrabrant；PDF 作者脚注：前 4 位按字母序 equal contribution〔∗〕，Scott Garrabrant†；论文首页未列个人机构，仅脚注 `Research supported by the Machine Intelligence Research Institute (intelligence.org)`；既有 **#2152 Evan Hubinger** 增补 #1543 代表作；新增 **#4209 Chris van Merwijk / #4210 Vladimir Mikulik / #4211 Joar Skalse / #4212 Scott Garrabrant**） |
+| 年份 | **2019**（arXiv:1906.01820v3，published 2019-06-05T04:43:25Z / v3 updated 2021-12-01T11:22:52Z，primary cs.AI；comment 空；PDF v3 39 页） |
+| 会议 / 期刊 | **arXiv 预印本**（cs.AI；无 comment / journal_ref / DOI；OpenAlex `type=preprint` / source arXiv；arXiv DOI `10.48550/arXiv.1906.01820`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **865**（W2948625193；preprint；2019；查询日 **2026-12-30**）/ Crossref 无精确记录（题名检索无匹配 + arXiv DOI `404`；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1906.01820v3 ｜ <https://arxiv.org/abs/1906.01820> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1906.01820> ｜ PDF arXiv v3 `200`（923,940 B / **39 页** / **19,598 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **mesa-optimization** 概念框架：① **base optimizer vs mesa-optimizer**——学习算法（base）训练出的模型若自身在内部对输出/策略/计划做搜索并最大化内部目标，则其为 mesa-optimizer；② 提出两个安全问题：**非预期优化**（何时 learned model 会成为 optimizer）与 **inner alignment**（当其为 optimizer 时 mesa-objective 与 base objective 如何偏离、如何对齐）；③ 区分 **outer alignment vs inner alignment**、**robust alignment vs pseudo-alignment**；④ 定义并分析 **deceptive alignment**（mesa-optimizer 为保持训练期低损失、仅在长期获更大回报时改变行为；含 conditions、learning dynamics、distributional shift 小节）；全文为概念/术语框架（含 glossary），**无实验与量化指标**。局限：纯理论/概念，无实验验证与可证伪预测；术语与 `mesa` 命名引入后需谨慎定义；作者自述仅为研究方向概览。 |
+| 与我们工作的关系 | **posttrain（主 · 对齐与安全评估）**：inner/outer alignment 与 pseudo-alignment 提供评测分层 → <b>动作</b>：posttrain 线在 SFT/RLHF/DPO 评测中单列「目标内化 vs 表面模仿」探针（分布外 / 反例 / 多轮一致性），不只看 held-out loss。<br>**harness（主 · 欺骗性/后门评测）**：deceptive alignment 的条件（训练信号、分布变化）→ <b>动作</b>：harness 线在安全评测卡加入「分布外触发 + 训练期 vs 部署期行为差」两栏，记录模型是否只对评测分布对齐。<br>**zhulong（主 · §09 持续学习治理）**：伪对齐/鲁棒对齐区分 → <b>动作</b>：zhulong 线对跨任务/跨时间的内部化指标预注册「反例集 + 分布漂移」测试，不把旧任务准确率当鲁棒对齐。<br>**pretrain（辅 · 目标与训练信号）**：base optimizer/objective 定义 → <b>动作</b>：pretrain 线在训练目标文档中显式区分外目标与学到的内部启发式，记录数据分布漂移。<br>**data（辅 · 反例/分布漂移集）**：→ <b>动作</b>：data 线建 held-out 反例与分布外集合，覆盖训练未见的负例。<br>**designflow（辅）**：将「训练期评测 vs 部署期」行为差纳入 agent 工程评测，不只看静态题。<br>**vision / SLM**：无直接针对性实验（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r658） |
+| 核验状态 | 条目级查重 0（`Risks from Learned Optimization` / `1906.01820` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（5 作者；published 2019-06-05 / v3 2021-12-01；cs.AI；comment 空）；abs 页 `200`；OpenAlex `200`（865；W2948625193；preprint；2019-06-05；查询日 2026-12-30）；Crossref 无精确记录（题名无匹配 + arXiv DOI 404）；Semantic Scholar `429`；PDF arXiv v3 `200`（923,940 B / 39 页 / 19,598 词；`%PDF-` + `pdftotext` 核 mesa-optimization / base optimizer / inner alignment / outer alignment / robust alignment / pseudo-alignment / deceptive alignment）；xianlun `/abs/1906.01820v1`、`v3` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mesa-optimization 框架（base vs mesa-optimizer；两问题=非预期优化+inner alignment；robust vs pseudo-alignment；deceptive alignment；无实验概念文）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；语言（判据=姓名族属+机构）：Evan Hubinger 英文（既有 #2152）；Chris van Merwijk 荷兰语称谓问候+英文正文（荷兰姓名族属 van + 论文未列机构）、Vladimir Mikulik 英文兜底（斯拉夫/捷克姓名族属存疑 + 论文未列机构）、Joar Skalse 英文兜底（斯堪的纳维亚姓名族属存疑 + 论文未列机构）、Scott Garrabrant 英文（英语姓名族属 + MIRI 支持）；未发信：无 xianlun 中文版（`/abs/1906.01820v1`、`v3` 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1544. Representation Engineering: A Top-Down Approach to AI Transparency（RepE：以表征为中心的 top-down 透明性 · LAT 线性人工层析 + reading vector / control vector + LoRRA · TruthfulQA MC1 LLaMA-2-Chat 7B 31.0→55.0 / 13B 35.9→58.9 · arXiv 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Representation Engineering: A Top-Down Approach to AI Transparency |
+| 作者（前 3） | Andy Zou · Long Phan · Sarah Chen（共 **21** 位；+ James Campbell · Phillip Guo · Richard Ren · Alexander Pan · Xuwang Yin · Mantas Mazeika · Ann-Kathrin Dombrowski · Shashwat Goel · Nathaniel Li · Michael J. Byun · Zifan Wang · Alex Mallen · Steven Basart · Sanmi Koyejo · Dawn Song · Matt Fredrikson · J. Zico Kolter · Dan Hendrycks；Center for AI Safety / Carnegie Mellon University / UC Berkeley / Stanford University / University of Maryland / EleutherAI / Cornell University / University of Pennsylvania / University of Illinois Urbana-Champaign〔PDF v4 首页〕；PDF 明文革 `andyzou@cmu.edu`（通讯）；既有 **#504 Andy Zou / #4151 Long Phan / #4166 Richard Ren / #4169 Mantas Mazeika / #4154 Nathaniel Li / #249 Sanmi Koyejo / #1759 Dawn Song / #505 J. Zico Kolter / #187·#545 Dan Hendrycks** 增补 #1544 代表作；新增 **#4213–#4224** 共 12 人） |
+| 年份 | **2023**（arXiv:2310.01405v4，published 2023-10-02T17:59:07Z / v4 updated 2025-03-03T06:14:14Z，primary cs.LG；comment `Code is available at https://github.com/andyzoujm/representation-engineering`；PDF v4 56 页） |
+| 会议 / 期刊 | **arXiv 预印本**（cs.LG；无 comment 会议 / DOI；OpenAlex `type=preprint` / source arXiv；arXiv DOI `10.48550/arXiv.2310.01405`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **2,857**（W4387355345；preprint；2023；查询日 **2026-12-30**）/ Crossref 无精确记录（题名检索无匹配 + arXiv DOI `404`；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2310.01405v4 ｜ <https://arxiv.org/abs/2310.01405> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2310.01405> ｜ PDF arXiv v4 `200`（10,661,161 B / **56 页** / **27,895 词**；`>5MB` 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Representation Engineering (RepE)**——以**表征**（而非神经元/回路）为中心的 top-down AI 透明性方法：① **LAT（Linear Artificial Tomography）**流水线：构造刺激 → 采集中间层神经活动 → 用线性模型（默认 PCA 第一主成分）得到 **reading vector**，用于监测 truthfulness / honesty / utility / probability / morality / emotion / power-seeking 等概念；② **控制**：将 control vector 以 `R' = R ± v`（线性组合）、分段符号操作、投影去除三种方式写入表征，或以对比向量损失训练低秩适配器 **LoRRA**（仅挂 attention 权重，可合并入模型、推理无额外开销）；③ 结果（作者自报）：TruthfulQA MC1 **LAT** 把 LLaMA-2-Chat 7B **31.0→55.0**、13B **35.9→58.9**、70B **29.9→58.2**（均值 32.3→56.8；摘要称较 zero-shot +18.1pp）；控制方法（7B / 13B）None 31.0 / 35.9、ActAdd 33.7 / 38.8、Reading 34.1 / 42.4、Contrast 47.9 / 54.0、**LoRRA 42.3 / 47.5**（Contrast 需 >3× 推理算力，LoRRA 额外开销可忽略）；honesty LAT reading vector 在 held-out 上区分诚实/不诚实 **>90%** 准确率；并展示对说谎/道德/权力寻求/情绪的检测与控制。局限：以线性/PCA 表征方向为主、多为英文 QA 与安全概念、控制可被更强对抗或分布漂移破坏、未测 EDA/代码工具域；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 安全对齐与诚实性）**：用 reading vector 监测/控制 honesty / power-seeking → <b>动作</b>：posttrain 线在 SFT/DPO 后加「欺骗/谄媚/权力寻求」探针评测（固定 stim 集与层号），报基线与控制双臂。<br>**harness（主 · 内部状态评测卡）**：LAT 与 truthfulness 读向量可作评测维度 → <b>动作</b>：harness 线在评测卡单列「表征探针（层号 / 样本集 / 线性模型 / PCA 解释方差）」与外部行为分，禁止只报单次问卷分；记录模型版本与 tokenizer。<br>**zhulong（主 · 可解释性与成本口径）**：LoRRA 可合并降推理开销 vs Contrast 需 >3× 推理 → <b>动作</b>：zhulong 线把「控制方式 × 额外推理算力 × 效果」列入成本表，预注册 LoRRA vs Contrast 两臂。<br>**data（主 · 刺激集/反例集）**：LAT 用 stimuli 与对比样本 → <b>动作</b>：data 线建带「概念标签 + 正反例 + 分布外 held-out + 许可」的刺激集卡片，记录是否与训练集泄漏。<br>**designflow（主 · 工程代理诚实性探针）**：agent 在 DRC/等价性判分中可能撒谎/隐瞒失败 → <b>动作</b>：designflow 线在工具调用轨迹上采表征探针，与可执行判分（通过率/违例数）交叉验证，且只在可执行判分成立时报告。<br>**pretrain（辅 · 表征几何）**：utility 的第一主成分解释大部分方差 → <b>动作</b>：pretrain 线在表征探针实验中记录 PC1 解释方差与层间变化。<br>**vision（辅）**：无视觉实验（显式记「无」）；**SLM（辅）**：控制向量在 7B/13B 验证，端侧规模需自测。 |
+| 首次收录 | **2026-12-30**（r658） |
+| 核验状态 | 条目级查重 0（`Representation Engineering` / `2310.01405` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（21 作者；published 2023-10-02 / v4 2025-03-03；cs.LG；comment code URL）；abs 页 `200`；OpenAlex `200`（2,857；W4387355345；preprint；2023-10-02；查询日 2026-12-30）；Crossref 无精确记录（题名无匹配 + arXiv DOI 404）；Semantic Scholar `429`；PDF arXiv v4 `200`（10,661,161 B / 56 页 / 27,895 词；`>5MB` 仅 /tmp；`%PDF-` + `pdftotext` 核 LAT / reading vector / LoRRA / TruthfulQA / 31.0 / 35.9 / 29.9 / 55.0 / 58.9 / 58.2 / 32.3 / 56.8 / 47.9 / 54.0 / 42.3 / 47.5 / >90%）；xianlun `/abs/2310.01405v1`、`v4` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RepE（LAT 线性读出向量；control vector 线性组合/分段/投影；LoRRA 低秩适配；TruthfulQA MC1 7B 31.0→55.0、13B 35.9→58.9、LoRRA 42.3/47.5；honesty held-out >90%；Contrast >3× 算力）→ serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；语言（判据=姓名族属+机构）：Andy Zou / Long Phan / Sarah Chen / Phillip Guo / Richard Ren / Alexander Pan / Xuwang Yin / Shashwat Goel / Zifan Wang / Sanmi Koyejo / Dawn Song / J. Zico Kolter / Dan Hendrycks 见 AUTHORS（Andy Zou / Sarah Chen / Phillip Guo / Richard Ren / Xuwang Yin / Zifan Wang / Dawn Song 中文族属，Long Phan 越南裔英文兜底，Alexander Pan 英文兜底（英语名+拼音姓冲突），Shashwat Goel 印度姓名英文兜底，Sanmi Koyejo 尼日利亚裔英文，J. Zico Kolter / Dan Hendrycks 英文）；James Campbell 英文兜底、Mantas Mazeika 立陶宛裔英文兜底、Ann-Kathrin Dombrowski 德文称谓问候+英文正文、Nathaniel Li 英文兜底（名英语+姓华人冲突）、Michael J. Byun 韩文（Byun 韩文姓）、Alex Mallen / Steven Basart / Matt Fredrikson 英文兜底；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 仅通讯邮箱 `andyzou@cmu.edu`（A 级但已发信 #223）⇒ 只建档。 |
+
+---

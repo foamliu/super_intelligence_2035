@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 07:00 时窗 · r658）**：作者 **4224** 人（编号最大 **4224**，本轮 **+16**）：`#1542 HyperNetworks` → 0 新（David Ha #373 / Andrew Dai #2141 / Quoc V. Le #247·#446 均既有，增补 #1542 代表作）；`#1543 Risks from Learned Optimization` → 新 **#4209 Chris van Merwijk / #4210 Vladimir Mikulik / #4211 Joar Skalse / #4212 Scott Garrabrant**（4；论文未列个人机构，仅脚注 MIRI 资助；只建档；既有 **Evan Hubinger #2152** 增补 #1543 代表作）；`#1544 Representation Engineering（RepE）` → 新 **#4213 Sarah Chen / #4214 James Campbell / #4215 Phillip Guo / #4216 Alexander Pan / #4217 Xuwang Yin / #4218 Ann-Kathrin Dombrowski / #4219 Shashwat Goel / #4220 Michael J. Byun / #4221 Zifan Wang / #4222 Alex Mallen / #4223 Steven Basart / #4224 Matt Fredrikson**（12；论文时 Center for AI Safety / CMU / UC Berkeley / Stanford / UMD / EleutherAI / Cornell / UPenn / UIUC〔PDF v4 首页〕；只建档；既有 **Andy Zou #504 / Long Phan #4151 / Richard Ren #4166 / Mantas Mazeika #4169 / Nathaniel Li #4154 / Sanmi Koyejo #249 / Dawn Song #1759 / J. Zico Kolter #505 / Dan Hendrycks #187·#545** 增补 #1544 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 06:00 时窗 · r657）**：作者 **4208** 人（编号最大 **4208**，本轮 **+3**）：`#1539 DualPrompt` → 新 **#4206 Sayna Ebrahimi**（1；论文时 Google Cloud AI〔PDF v2 首页〕；只建档；既有 **Zifeng Wang #3819 / Zizhao Zhang #1920 / Ruoxi Sun #3821 / Han Zhang #581 / Chen-Yu Lee #3820 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825 / Tomas Pfister #3687** 增补 #1539 代表作）；`#1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat）` → 新 **#4207 Chao-Yuan Wu**（1；论文时 Facebook AI Research (FAIR)〔PDF v2 首页〕；只建档；既有 **Chen Wei #2132 / Haoqi Fan #2317 / Saining Xie #3077 / Alan Yuille #2136 / Christoph Feichtenhofer #2457** 增补 #1540 代表作）；`#1541 Center-based 3D Object Detection and Tracking（CenterPoint）` → 新 **#4208 Tianwei Yin**（1；论文时 University of Texas at Austin〔PDF v2 首页〕；只建档；既有 **Xingyi Zhou #3045 / Philipp Krähenbühl #3047** 增补 #1541 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 05:00 时窗 · r656）**：作者 **4205** 人（编号最大 **4205**，本轮 **+10**）：`#1536 The Reversible Residual Network（RevNet）` → 新 **#4196 Aidan N. Gomez / #4197 Mengye Ren / #4198 Raquel Urtasun**（3；论文时 University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；只建档；既有 **Roger B. Grosse #1817** 增补 #1536 代表作）；`#1537 C-Pack` → 新 **#4199 Shitao Xiao / #4200 Zheng Liu / #4201 Peitian Zhang / #4202 Defu Lian / #4203 Jian-Yun Nie**（5；论文时 Beijing Academy of AI (BAAI) / Renmin University of China / USTC / University of Montreal〔PDF v5 首页〕；只建档；既有 **Niklas Muennighoff #67/#236/#576** 增补 #1537 代表作）；`#1538 Ignore Previous Prompt` → 新 **#4204 Fábio Perez / #4205 Ian Ribeiro**（2；论文时 AE Studio〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 04:00 时窗 · r655）**：作者 **4195** 人（编号最大 **4195**，本轮 **+15**）：`#1533 Orca` → 新 **#4181 Gyeong-In Yu / #4182 Joo Seong Jeong / #4183 Geon-Woo Kim / #4184 Soojeong Kim / #4185 Byung-Gon Chun**（5；论文时 Seoul National University / FriendliAI〔PDF 首页〕；只建档）；`#1534 DiskANN` → 新 **#4186 Suhas Jayaram Subramanya / #4187 Fnu Devvrit / #4188 Harsha Vardhan Simhadri / #4189 Ravishankar Krishnawamy / #4190 Rohan Kadekodi**（5；论文时 Carnegie Mellon University / University of Texas at Austin / Microsoft Research India〔PDF 首页 + NeurIPS 页面〕；只建档）；`#1535 Grounded Language-Image Pre-training（GLIP）` → 新 **#4191 Liunian Harold Li / #4192 Haotian Zhang / #4193 Yiwu Zhong / #4194 Lu Yuan / #4195 Jenq-Neng Hwang**（5；论文时 UCLA / Microsoft Research / University of Washington / University of Wisconsin-Madison / Microsoft Cloud and AI / International Digital Economy Academy〔PDF v2 首页〕；只建档；既有 **Pengchuan Zhang #3538 / Jianwei Yang #531 / Chunyuan Li #28 / Lijuan Wang #3269 / Lei Zhang #3544 / Kai-Wei Chang #4174 / Jianfeng Gao #1907** 增补 #1535 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -3326,7 +3327,7 @@
 |:--|:--|
 | 姓名 | Dan Hendrycks（英语姓名族属 ⇒ 英文信） |
 | 机构 | **Center for AI Safety（CAIS）主任**（`safe.ai` 首页 `200` / 70,168 B 原文 `Dan Hendrycks` / `Director, Center for AI Safety`）；论文时为 UC Berkeley |
-| 代表论文 | **MATH**（arXiv `2103.03874`，B 轨 #206；**一作**）· 另为 CAIS 多篇安全评测报告作者（`safe.ai` 首页可见署名）· Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026） |
+| 代表论文 | **MATH**（arXiv `2103.03874`，B 轨 #206；**一作**）· 另为 CAIS 多篇安全评测报告作者（`safe.ai` 首页可见署名）· Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 末位；arXiv:2310.01405v4；论文时 Center for AI Safety） |
 | 邮箱 | **未找到现行地址**（`hendrycks.me` 直连与代理均 `000`；PDF 首页 `hendrycks@berkeley.edu` 为 **2021 年**地址 ⇒ 按「不用旧地址」纪律**不采用**） |
 | 主页 | <https://hendrycks.me/>（**本轮不可达 `000`**）· 机构页 <https://safe.ai/>（`200`，仅列姓名与职务、无邮箱） |
 | X 账号 | **未找到 X**（`x.com/DanHendrycks` 实测 **`404`**，`og:title`=`User Profile Not Found - X` ⇒ 不换猜变体） |
@@ -4110,7 +4111,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** · **HyperNetworks**（**#1542** 末位（共 3 位）；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -4136,7 +4137,7 @@
 |:--|:--|
 | 姓名 | Sanmi Koyejo（尼日利亚裔，机构美国 ⇒ 英文） |
 | 机构 | **Stanford University**（CS，Associate Professor） |
-| 代表论文 | **Are Emergent Abilities of Large Language Models a Mirage?**（`2304.15004`，B 轨 #272，末位 / 通讯）· 可信机器学习与评测方向 |
+| 代表论文 | **Are Emergent Abilities of Large Language Models a Mirage?**（`2304.15004`，B 轨 #272，末位 / 通讯）· 可信机器学习与评测方向 · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 十七作；arXiv:2310.01405v4；论文时 Stanford University） |
 | 邮箱 | **sanmi@cs.stanford.edu** / **A**（**本人主页** `https://cs.stanford.edu/~sanmi/` 页内明文 `sanmi[at]cs.stanford.edu`，2026-11-20 实测 `200` / 7,785 B） |
 | 主页 | <https://cs.stanford.edu/~sanmi/> |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5700,7 +5701,7 @@
 |:--|:--|
 | 姓名 | David Ha（`语言=英文(判据=西式姓名族属 David Ha + 日本机构 Sakana AI；未发信)`） |
 | 机构 | **Sakana AI**（Co-Founder & CEO，X bio 自述）· 前 **Google Brain** / **Stability AI**；World Models 一作 |
-| 代表论文 | **World Models**（`1803.10122`，B 轨 #407，一作） · **Learning Latent Dynamics for Planning from Pixels（#1468 五作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** |
+| 代表论文 | **World Models**（`1803.10122`，B 轨 #407，一作） · **Learning Latent Dynamics for Planning from Pixels（#1468 五作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** · **HyperNetworks**（**#1542** 一作；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） |
 | 邮箱 | **未找到可信当前地址**（`hardmaru.github.io` 经直连与代理均 `404`；无可读明文邮箱 ⇒ 🚫 不猜、不发信） |
 | 主页 | 未找到可访问当前主页（`hardmaru.github.io` `404`） |
 | X 账号 | **@hardmaru**（代理抓 `x.com/hardmaru` `HTTP 200` / 197,717 B，`og:title` = `hardmaru (@hardmaru) on X`、`og:description` = `Co-Founder and CEO @SakanaAILabs 🎏` ⇒ 双源） |
@@ -6651,7 +6652,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** · **HyperNetworks**（**#1542** 末位（共 3 位）；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -7406,7 +7407,7 @@
 |:--|:--|
 | 姓名 | Andy Zou（`语言=中文(判据=姓氏族属 Zou 为汉语拼音 + 华人学者)`） |
 | 机构 | **Carnegie Mellon University + Center for AI Safety**（PhD student；GCG `2307.15043` 一作） |
-| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，**一作**；共 6 位） |
+| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，**一作**；共 6 位） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 一作/共同一作∗；arXiv:2310.01405v4；论文时 Center for AI Safety / CMU） |
 | 邮箱 | **A 级** `andyzou@cmu.edu`（本人主页 <https://andyzoujm.github.io/> `200` / 27,212 B 明文；2026-12-01 15:0x 复核；未用猜测地址） |
 | 主页 | <https://andyzoujm.github.io/>（`200`；⚠️ `andyzou.com` 属**同名的喜剧导演**，X bio=`Comedy director & creative tech nerd` ⇒ 已排除、不采用） |
 | X 账号 | **`@andyzou_jiaming`**（本人主页外链 `twitter.com/andyzou_jiaming` + 代理抓 `x.com/andyzou_jiaming` `200`，`og:title`=`Andy Zou (@andyzou_jiaming) on X`、`og:description`=`PhD student at CMU, working on AI Safety and Security` ⇒ 双源可核） |
@@ -7419,7 +7420,7 @@
 |:--|:--|
 | 姓名 | J. Zico Kolter（`语言=英文(判据=英文姓名族属)`） |
 | 机构 | **Carnegie Mellon University**（ML 系教授/系主任；OpenAI 董事、Qualcomm 董事、GraySwanAI 首席科学家〔X bio〕；GCG `2307.15043` 作者之一） |
-| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，第 5 作者；共 6 位） · **An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（TCN）**（**#1276** 二作；arXiv:1803.01271v2 / 预印本 2018；论文时 Carnegie Mellon University） |
+| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，第 5 作者；共 6 位） · **An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（TCN）**（**#1276** 二作；arXiv:1803.01271v2 / 预印本 2018；论文时 Carnegie Mellon University） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 二十作；arXiv:2310.01405v4；论文时 Carnegie Mellon University） |
 | 邮箱 | **A 级** `zkolter@cs.cmu.edu`（本人主页 <https://zicokolter.com> `200` / 7,237 B 明文；2026-12-01 15:0x 复核） |
 | 主页 | <https://zicokolter.com>（`200`，页内外链 `twitter.com/zicokolter`） |
 | X 账号 | **`@zicokolter`**（本人主页外链 + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源可核） |
@@ -7940,7 +7941,7 @@
 |:--|:--|
 | 姓名 | Dan Hendrycks（`语言=英文(判据=非中/日/韩姓名 + 美国机构)`） |
 | 机构 | 论文时 **UC Berkeley**；现 **Center for AI Safety**（Director；据公开信息，伯克利主页仍挂） |
-| 代表论文 | Measuring Coding Challenge Competence With APPS（arXiv `2105.09938`，B 轨 **#579**，**一作**，NeurIPS 2021；共 11 位）· Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026） |
+| 代表论文 | Measuring Coding Challenge Competence With APPS（arXiv `2105.09938`，B 轨 **#579**，**一作**，NeurIPS 2021；共 11 位）· Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 末位；arXiv:2310.01405v4；论文时 Center for AI Safety） |
 | 邮箱 | **未采用**：旧 PDF `hendrycks@berkeley.edu`（2021）时效存疑；现行伯克利主页 <https://people.eecs.berkeley.edu/~hendrycks/> `200` / 71,308 B **无明文邮箱** ⇒ 无 A 级地址，**不发信** |
 | 主页 | <https://people.eecs.berkeley.edu/~hendrycks/>（2026-12-03 实测 `200`；`hendrycks.me` 仍 `000`） |
 | X 账号 | **未认定**：主页外链 `twitter.com/danhendrycks`，但代理抓 `x.com/danhendrycks` **`404`**（`User Profile Not Found`）⇒ 疑已改名/停用，**不猜新 handle** |
@@ -23831,7 +23832,7 @@
 |:--|:--|
 | 姓名 | Dawn Song（宋晓冬；`语言=中文(判据=华人姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105**；arXiv:2012.07805v2 / USENIX Security 2021） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 十八作；arXiv:2310.01405v4；论文时 UC Berkeley） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28802,7 +28803,7 @@
 |:--|:--|
 | 姓名 | Andrew Dai（`语言=中文(判据=拼音姓名族属 Dai + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 七作；NeurIPS 2022，arXiv:2202.09368v2） |
+| 代表论文 | Mixture-of-Experts with Expert Choice Routing（**#1197** 七作；NeurIPS 2022，arXiv:2202.09368v2） · **HyperNetworks**（**#1542** 二作；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） |
 | 邮箱 | PDF 首页 `adai@google.com`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28956,7 +28957,7 @@
 |:--|:--|
 | 姓名 | Evan Hubinger（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 一作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 一作；arXiv:2401.05566v3（2024 预印本）） · **Risks from Learned Optimization in Advanced Machine Learning Systems**（**#1543** 一作/共同一作〔equal contribution∗，字母序〕；arXiv:1906.01820v3） |
 | 邮箱 | PDF 首页 `evan@anthropic.com`（2024 通讯，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55531,7 +55532,7 @@
 |:--|:--|
 | 姓名 | Long Phan（`语言=英文兜底(判据=越南裔姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
 | 机构 | 论文时 Center for AI Safety〔PDF v12 首页；共同一作〕；现况未核 |
-| 代表论文 | Humanity's Last Exam（**#1527** 一作/共同一作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 代表论文 | Humanity's Last Exam（**#1527** 一作/共同一作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 二作/共同一作∗；arXiv:2310.01405v4；论文时 Center for AI Safety） |
 | 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55576,7 +55577,7 @@
 |:--|:--|
 | 姓名 | Nathaniel Li（`语言=英文兜底(判据=名 Nathaniel 英语 + 姓 Li 华人姓氏，判据冲突按英文兜底)；未发信`） |
 | 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
-| 代表论文 | Humanity's Last Exam（**#1527** 四作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 代表论文 | Humanity's Last Exam（**#1527** 四作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 十二作；arXiv:2310.01405v4；论文时 Center for AI Safety / UC Berkeley） |
 | 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55756,7 +55757,7 @@
 |:--|:--|
 | 姓名 | Richard Ren（`语言=中文(判据=拼音姓名族属 + 美国 Center for AI Safety 机构；姓名族属优先)；未发信`） |
 | 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
-| 代表论文 | Humanity's Last Exam（**#1527** 第 16 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 16 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 六作/共同一作∗；arXiv:2310.01405v4；论文时 University of Pennsylvania） |
 | 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55801,7 +55802,7 @@
 |:--|:--|
 | 姓名 | Mantas Mazeika（`语言=英文兜底(判据=立陶宛姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
 | 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
-| 代表论文 | Humanity's Last Exam（**#1527** 第 19 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 19 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 九作；arXiv:2310.01405v4；论文时 Center for AI Safety / UIUC） |
 | 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56398,5 +56399,247 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：3D 目标检测与跟踪 / 中心点表征 → serves **vision / designflow / harness / zhulong / pretrain / data / SLM / posttrain**；未发信：PDF 有 2020 旧明文邮箱 + 无 xianlun 中文版（`/abs/2006.11275v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+---
+
+### 4209. Chris van Merwijk（待跟踪（只建档）· Risks from Learned Optimization #1543 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris van Merwijk（`语言=荷兰语称谓问候+英文正文(判据=荷兰姓名族属 van + 论文未列个人机构；未发信)`） |
+| 机构 | 论文未列个人机构（仅脚注 Research supported by MIRI）；现况未核 |
+| 代表论文 | Risks from Learned Optimization in Advanced Machine Learning Systems（**#1543** 共同一作〔equal contribution∗，字母序〕；arXiv:1906.01820v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mesa-optimization / inner alignment / deceptive alignment 概念框架 → serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/1906.01820v1`、`v3` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4210. Vladimir Mikulik（待跟踪（只建档）· Risks from Learned Optimization #1543 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vladimir Mikulik（`语言=英文兜底(判据=斯拉夫/捷克姓名族属存疑 + 论文未列个人机构；未发信)`） |
+| 机构 | 论文未列个人机构（仅脚注 Research supported by MIRI）；现况未核 |
+| 代表论文 | Risks from Learned Optimization in Advanced Machine Learning Systems（**#1543** 共同一作〔equal contribution∗，字母序〕；arXiv:1906.01820v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mesa-optimization / inner alignment / deceptive alignment 概念框架 → serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/1906.01820v1`、`v3` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4211. Joar Skalse（待跟踪（只建档）· Risks from Learned Optimization #1543 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joar Skalse（`语言=英文兜底(判据=斯堪的纳维亚姓名族属存疑 + 论文未列个人机构；未发信)`） |
+| 机构 | 论文未列个人机构（仅脚注 Research supported by MIRI）；现况未核 |
+| 代表论文 | Risks from Learned Optimization in Advanced Machine Learning Systems（**#1543** 共同一作〔equal contribution∗，字母序〕；arXiv:1906.01820v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mesa-optimization / inner alignment / deceptive alignment 概念框架 → serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/1906.01820v1`、`v3` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4212. Scott Garrabrant（待跟踪（只建档）· Risks from Learned Optimization #1543 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Garrabrant（`语言=英文(判据=英语姓名族属 + MIRI 资助；未发信)`） |
+| 机构 | 论文未列个人机构（仅脚注 Research supported by MIRI）；现况未核 |
+| 代表论文 | Risks from Learned Optimization in Advanced Machine Learning Systems（**#1543** 五作〔† 脚注〕；arXiv:1906.01820v3） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：mesa-optimization / inner alignment / deceptive alignment 概念框架 → serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/1906.01820v1`、`v3` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4213. Sarah Chen（待跟踪（只建档）· Representation Engineering #1544 三作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sarah Chen（`语言=中文(判据=拼音姓名族属 + 美国 Center for AI Safety / Stanford 机构；未发信)`） |
+| 机构 | 论文时 Center for AI Safety / Stanford University〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 三作/共同一作∗；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4214. James Campbell（待跟踪（只建档）· Representation Engineering #1544 四作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Campbell（`语言=英文兜底(判据=英语姓名族属 + 美国 EleutherAI 机构；未发信)`） |
+| 机构 | 论文时 EleutherAI〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 四作/共同一作∗；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4215. Phillip Guo（待跟踪（只建档）· Representation Engineering #1544 五作/共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Phillip Guo（`语言=中文(判据=拼音姓氏族属 Guo + 美国 Cornell 机构；未发信)`） |
+| 机构 | 论文时 Cornell University〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 五作/共同一作∗；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4216. Alexander Pan（待跟踪（只建档）· Representation Engineering #1544 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Pan（`语言=英文兜底(判据=名 Alexander 英语 + 姓 Pan 拼音族属冲突 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 七作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4217. Xuwang Yin（待跟踪（只建档）· Representation Engineering #1544 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuwang Yin（`语言=中文(判据=拼音姓名族属 + 美国 Center for AI Safety 机构；未发信)`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 八作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4218. Ann-Kathrin Dombrowski（待跟踪（只建档）· Representation Engineering #1544 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ann-Kathrin Dombrowski（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Center for AI Safety 机构；未发信)`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4219. Shashwat Goel（待跟踪（只建档）· Representation Engineering #1544 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shashwat Goel（`语言=英文兜底(判据=印度姓名族属 + 美国 Center for AI Safety 机构；未发信)`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十一作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4220. Michael J. Byun（待跟踪（只建档）· Representation Engineering #1544 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael J. Byun（`语言=한국어(判据=韩文姓氏族属 Byun + 美国 Stanford 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十三作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4221. Zifan Wang（待跟踪（只建档）· Representation Engineering #1544 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zifan Wang（`语言=中文(判据=拼音姓名族属 + 美国 Center for AI Safety 机构；未发信)`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十四作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4222. Alex Mallen（待跟踪（只建档）· Representation Engineering #1544 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Mallen（`语言=英文兜底(判据=英语姓名族属 + 美国 University of Maryland 机构；未发信)`） |
+| 机构 | 论文时 University of Maryland〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十五作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4223. Steven Basart（待跟踪（只建档）· Representation Engineering #1544 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Basart（`语言=英文兜底(判据=荷兰语姓名族属存疑 + 美国 Center for AI Safety 机构；未发信)`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十六作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4224. Matt Fredrikson（待跟踪（只建档）· Representation Engineering #1544 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matt Fredrikson（`语言=英文兜底(判据=英语/北欧姓名族属存疑 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Representation Engineering: A Top-Down Approach to AI Transparency（RepE；**#1544** 十九作；arXiv:2310.01405v4） |
+| 邮箱 | PDF 仅通讯 `andyzou@cmu.edu`（不据此发信）；未找到个人 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---

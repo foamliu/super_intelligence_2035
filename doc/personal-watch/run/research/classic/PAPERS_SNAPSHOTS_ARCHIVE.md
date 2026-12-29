@@ -2167,3 +2167,71 @@
 
 
 **本轮快照（r656 · 2026-12-30 05:00 时窗）**：累计 **1538** 条（r656 +3：#1536 The Reversible Residual Network（RevNet，NeurIPS 2017，S2 734）/ #1537 C-Pack: Packed Resources For General Chinese Embeddings（SIGIR 2024，Crossref 587）/ #1538 Ignore Previous Prompt: Attack Techniques For Language Models（NeurIPS 2022 ML Safety Workshop，S2 1,400）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1487–#1492 全文与 r655 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 免费配额耗尽（重置 23:38 UTC）⇒ 改用 Crossref+S2 并标「OpenAlex 未查」；查询日 2026-12-30）。
+
+
+---
+
+## r658 体积滚动全文归档（2026-12-30 07:00 时窗）
+
+## 1496. Exploration by Random Network Distillation（RND：固定随机目标网络 vs 预测网络误差作探索奖励 · 双价值头 + 非回合内在回报 · 6 个稀疏奖励 Atari · arXiv 2018 / 公开会议记录 ICLR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Exploration by Random Network Distillation |
+| 作者（前 3） | Yuri Burda · Harrison Edwards · Amos Storkey（4 位；+ Oleg Klimov；OpenAI / University of Edinburgh〔PDF v1 首页〕；Burda/Edwards 为共同一作 ∗；PDF 未列个人邮箱） |
+| 年份 | **2018**（arXiv:1810.12894v1，published 2018-10-30T17:44:42Z，primary cs.LG，comment 无；PDF v1 17 页；公开会议记录常引为 ICLR 2019，本轮 PDF/OpenAlex 未直接标注） |
+| 会议 / 期刊 | **arXiv 预印本 2018**（OpenAlex 记 preprint / 2018 / arXiv，无会议 DOI；公开资料多引为 **ICLR 2019**，此归属本轮未从 PDF/OpenAlex 直接核到；arXiv DOI `10.48550/arXiv.1810.12894`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,045**（W2899205164；preprint；2018；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1810.12894v1 ｜ <https://arxiv.org/abs/1810.12894> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1810.12894> ｜ PDF arXiv v1 `200`（2,911,077 B / **17 页** / **8,706 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **RND** 探索奖励：① 一个**固定随机初始化**的目标网络 `f: O→R^k` 给出观测的随机特征，一个**预测网络** `f̂` 用智能体数据去拟合 `f`，以**预测误差** `‖f̂(o)−f(o)‖²` 作为内在奖励 `i_t`（新颖状态误差大、常见状态误差小）；对 `i_t` 除以内在回报标准差的滑动估计做归一化，并对观测按维度白化（截断到 [-5,5]）；② 为组合不同折扣/非回合奖励，PPO 用**两个价值头** `V_E`（外在）与 `V_I`（内在）：外在用回合回报（γ_E∈{0.99,0.999}）、内在用**非回合**回报（γ_I=0.99/0.999）；③ 纯探索（无外在奖励）时非回合 RND 在 Montezuma's Revenge 探索 >一半房间（最好 21/24 房间、4/5 runs 最好回报 6,700）；④ 结合外在奖励（γ_E=0.999、γ_I=0.99）：RND+PPO 常在 Montezuma 第一关探索 **22/24 房间**、偶尔过第一关；Table 1 最终平均回报：RND Gravitar **3,906** / Montezuma **8,152** / Pitfall! **−3** / PrivateEye **8,666** / Solaris **3,282** / Venture **1,859**（Montezuma 8,152 > 人类平均 4,753、Venture 1,859 > 人类 1,188；同设置 PPO Montezuma 400）；并行环境 16/32/1,024 放大提升（RNN 32 env 终 7,570 / 1.6B frames，1,024 env 均 10,070）；⑤ 对照前向动力学误差探索：RND 在 Montezuma/PrivateEye/Solaris 明显更好（动力学方法受 sticky actions 的 noisy-TV/偶然不确定性困扰）；局限：像素级 Atari 稀疏奖励、超参（γ/并行环境/预测器 batch）敏感、长程探索仍需组合、无语言/工具/EDA；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 探索/新颖度奖励）**：「固定随机特征预测误差」可作无样本内记忆的探索 bonus → 动作：posttrain 线在 RL/agent 探索实验里加「RND 内在奖励 vs 熵正则 vs 无 bonus」三臂，报探索覆盖与受控任务回报。<br>**zhulong（主 · 双流奖励与折扣消融）**：双价值头 V_E/V_I + 回合/非回合折扣 → 动作：zhulong 线预注册「γ_E∈{0.99,0.999} × γ_I∈{0.99,0.999} × 回合/非回合」消融，固定并行环境与预测器 batch。<br>**harness（主 · 覆盖度/尾部评测）**：报探索房间数、均值与最好 run、人类基线对比 → 动作：harness 线为长程探索任务固定「覆盖数 + 回报分布 + 人类基线」三列，禁止只报最好单次。<br>**data（辅 · 观测归一化与预测器数据）**：白化截断 [-5,5]、预测器 batch 固定 → 动作：data 线登记观测归一化参数与预测器数据来源，防奖励尺度漂移。<br>**pretrain（辅 · 随机网络特征）**：随机初始化网络作为目标特征 → 动作：pretrain 线在探针/随机特征基线中记录随机目标配置，确保可复现。<br>**SLM（辅 · 小模型探索）**：先在短程任务验证 RND 奖励是否导致奖励黑客。<br>**designflow（辅 · 工具调用探索）**：设计流长程任务可把「未见工具/状态组合」作为新颖度候选，但须加执行安全门禁。<br>**vision（辅）**：以 Atari 像素观测为主，无独立视觉骨干贡献（显式无）。 |
+| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
+| 核验状态 | 条目级查重 0（`1810.12894` / `Exploration by Random Network Distillation` / `RND` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（4 位作者；published 2018-10-30 / v1 2018-10-30；primary cs.LG；comment 无）；abs 页 **`200`**；OpenAlex **`200`**（2,045 / W2899205164；preprint；2018；查询日 2026-12-29）；Crossref 无精确记录（arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v1 **`200`**（2,911,077 B / 17 页 / 8,706 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/1810.12894v1` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RND（随机目标网络预测误差探索奖励；双价值头 V_E/V_I；非回合内在回报；Montezuma 22/24 房间；Table 1 RND 3,906/8,152/−3/8,666/3,282/1,859；对照前向动力学与 noisy-TV）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；语言：Yuri Burda 英文兜底（判据=东欧/俄乌姓名族属 + 美国 OpenAI 机构；判据不唯一），Harrison Edwards 英文（判据=英文姓名族属 + 美国 OpenAI 机构），Amos Storkey 英文（判据=英文姓名族属 + 英国 University of Edinburgh 机构），Oleg Klimov 英文兜底（判据=斯拉夫姓名族属 + 美国 OpenAI 机构；判据不唯一）；未发信：无 xianlun 中文版（`/abs/1810.12894v1` 404 已核）；新增 4 人（#3867 Yuri Burda / #3868 Harrison Edwards / #3869 Amos Storkey / #3870 Oleg Klimov）；无既有作者增补。 |
+
+---
+
+---
+
+## 1497. Deep Unsupervised Learning using Nonequilibrium Thermodynamics（扩散概率模型起点：前向加噪破坏结构 + 学习逆转扩散恢复 · ICML 2015）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Unsupervised Learning using Nonequilibrium Thermodynamics |
+| 作者（前 3） | Jascha Sohl-Dickstein · Eric A. Weiss · Niru Maheswaranathan（4 位；+ Surya Ganguli；Stanford University / UC Berkeley〔PDF v8 首页〕；PDF 明文 `@stanford.edu` / `@berkeley.edu`〔2015 旧邮箱，仅记录不用于发信〕） |
+| 年份 | **2015**（arXiv:1503.03585v8，published 2015-03-12 / v8 2015-11-18，primary cs.LG；comment 无；PDF v8 18 页） |
+| 会议 / 期刊 | **ICML 2015**（OpenAlex conference-paper / 2015 / `International Conference on Machine Learning`；无会议 DOI；arXiv DOI `10.48550/arXiv.1503.03585`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **11,315**（W2962736171；conference-paper；2015；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1503.03585v8 ｜ <https://arxiv.org/abs/1503.03585> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1503.03585> ｜ PDF arXiv v8 `200`（4,355,107 B / **18 页** / **9,007 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出**扩散概率模型**的原始 formulation：① 受非平衡统计物理启发，用**前向扩散马尔可夫链**逐步破坏数据结构（连续数据用高斯核、二值数据用 binomial 核），再学**反向扩散**逐步恢复；② 每步反向转移为可学条件高斯/伯努利分布，模型既灵活又可解（采样、概率评估、条件/后验推断）；③ Table 1 对数似然下界 K：Swiss Roll 2.35 bits、Dead Leaves 1.489 bits/pixel、CIFAR-10 5.4±0.2 bits/pixel、MNIST 见 Table 2；Table 2 MNIST：Diffusion 317±2.7 bits vs Stacked CAE 174±2.3 / DBN 199±2.9 / Deep GSN 309±1.6 / Adversarial net 325±2.9 / Perfect 349±3.3；④ 可学含数千层/时间步的深生成模型，并在 bark 图像上做 100×100 缺失区域 inpainting（Fig 1c）；开源实现。局限：规模小（toy、MNIST、CIFAR-10、bark、dead leaves），无现代 DDPM 训练目标/FID；作者自报未复现。 |
+| 与我们工作的关系 | **vision（主 · 扩散生成起点）**：DDPM/LDM/DiT 全部扩散路线的祖先 → 动作：vision 线做工程图生成式增广时固定「噪声调度 × 反向步数」两轴，局部结构保真与多样性分开报。<br>**pretrain（主 · 生成式建模谱系）**：似然下界/ELBO 老口径 → 动作：生成式预训练至少报「似然 + 下游任务」两列。<br>**harness（辅 · 生成评测卡）**：似然下界 + 人工/完美模型上界 + 多样性三列，禁单一指标定论。<br>**zhulong（辅）**：多步生成成本 → 预注册「步数减半是否掉分」判据。<br>**data（辅）**：合成增广须登记调度/种子并与真实分布对照。<br>**designflow（辅）**：生成图须过确定性规则检查器（连通/间距/端口数）才计有效增广。<br>**posttrain / SLM（辅）**：无直接结论（仅小规模 toy 证据）。 |
+| 首次收录 | **2026-12-29**（r635 · 06:00 时窗） |
+| 核验状态 | 条目级查重 0（`1503.03585` / 标题在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（4 作者；published 2015-03-12 / v8 2015-11-18；cs.LG）；abs **`200`**；OpenAlex **`200`**（11,315 / W2962736171；conference-paper；2015）；Crossref 无精确记录（arXiv DOI **404**）；S2 **`429`**；PDF v8 **`200`**（4,355,107 B / 18 页 / 9,007 词；<5MB）；xianlun `/abs/1503.03585v1`、`v8` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：扩散起点（前向扩散+反向去噪；K：Swiss Roll 2.35 bits / Dead Leaves 1.489 / CIFAR-10 5.4±0.2；MNIST Diffusion 317±2.7；条件 inpainting）→ serves **vision / pretrain / harness / zhulong / data / designflow / posttrain / SLM**；语言：Jascha Sohl-Dickstein / Eric A. Weiss 英文，Niru Maheswaranathan / Surya Ganguli 英文兜底（判据=姓名族属 + 美国 Stanford / UC Berkeley 机构）；未发信：无 xianlun 中文版 + 仅 2015 旧邮箱；新增 2 人（#3871–#3872）+ 既有 Jascha Sohl-Dickstein #2670 / Surya Ganguli #3815 增补 #1497 代表作。 |
+
+---
+
+## 1498. Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（CC12M：面向 V+L 预训练的 12.4M 图文对 · 放宽 CC3M 过滤换长尾概念 · CVPR 2021）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts |
+| 作者（前 3） | Soravit Changpinyo · Piyush Sharma · Nan Ding（4 位；+ Radu Soricut；Google Research〔PDF v2 首页〕；PDF 明文 `@google.com`〔2021 旧邮箱，仅记录不用于发信〕） |
+| 年份 | **2021**（arXiv:2102.08981v2，published 2021-02-17 / v2 2021-03-30，primary cs.CV；comment CVPR 2021；PDF v2 16 页） |
+| 会议 / 期刊 | **CVPR 2021**（IEEE/CVF CVPR；Crossref DOI `10.1109/CVPR46437.2021.00356`；conference-paper / 2021；arXiv DOI `10.48550/arXiv.2102.08981`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **1,733**（W3130033937；conference-paper；2021；查询日 **2026-12-29**）/ Crossref **620**（DOI `10.1109/CVPR46437.2021.00356`；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2102.08981v2 ｜ <https://arxiv.org/abs/2102.08981> ｜ DOI <https://doi.org/10.1109/CVPR46437.2021.00356> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2102.08981> ｜ PDF arXiv v2 `200`（2,516,015 B / **16 页** / **11,884 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **CC12M**，高召回 V+L 预训练图文对数据集：① **12,423,374 图文对**（约 **4×** CC3M 3,318,333；Table 1）；② 保留 CC3M 的图像-文本标签过滤，只放宽**单模态过滤**（长宽比 2.5 vs 2；alt-text 3–256 词；去掉介词/大小写/POS 启发式；词重复上限 0.2；稀有词阈值 5→20）；③ 代价：precision **76.6%** vs CC3M 90.3%（100 样本人工评分）；收益：caption 长度 20.2±16.3 vs 10.3±4.5、token/type 370.0 vs 804.8、长尾概念；④ **nocaps val CIDEr**（Table 3）：CC3M 81.8 → CC12M 88.3 → CC3M+CC12M 92.6（SPICE 11.6 / 12.3 / 12.5）；CC12M 比 CC3M **+14.2**，再加 CC3M **+2.8**；作者称 nocaps 与 Conceptual Captions 新 SOTA；⑤ 约 25% alt-text 将人名替换 `<PERSON>`；web 域 >100K、>40K 域 >10 样本；数据开源。局限：web alt-text 噪声大、精度下降、链接可能失效、英文为主、无 EDA。 |
+| 与我们工作的关系 | **vision（主 · 图文对规模与长尾）**：长尾概念评测 nocaps → 动作：vision 线把「长尾概念子集 + held-out 新类」作为必报切片。<br>**data（主 · 过滤管线权衡）**：放宽单模态过滤换 4× 规模，precision 76.6% vs 90.3% → 动作：data 线为 EDA 图文对做高精度/高召回两档过滤，等 token 预算 A/B，高召回档域内长尾 +≥3 点且主干不降才保留。<br>**pretrain（主 · 数据规模轴）**：把图像-文本样本量作为显式缩放轴，固定 eval 集。<br>**harness（辅）**：按 nocaps 的 in/near/out-of-domain 三档分层上报 OOD。<br>**zhulong（辅）**：预注册「数据源 × 混比」消融并固定解码参数。<br>**posttrain / SLM（辅）**：下游微调与小模型蒸馏均可先用高召回档。<br>**designflow（辅）**：工程图文对须登记许可与去重，长尾冷门缺陷类型走高召回采集 + 规则清洗。 |
+| 首次收录 | **2026-12-29**（r635 · 06:00 时窗） |
+| 核验状态 | 条目级查重 0（`2102.08981` / 标题 0 命中）；arXiv API **`200`** + atom（4 作者；published 2021-02-17 / v2 2021-03-30；cs.CV；comment CVPR 2021）；abs **`200`**；OpenAlex **`200`**（1,733 / W3130033937；conference-paper；2021）；Crossref **`200`**（620；DOI `10.1109/CVPR46437.2021.00356`）；arXiv DOI **`404`**；S2 **`429`**；PDF v2 **`200`**（2,516,015 B / 16 页 / 11,884 词；<5MB）；xianlun `/abs/2102.08981v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CC12M（12,423,374 图文对 ≈4× CC3M；precision 76.6% vs 90.3%；caption 20.2±16.3 vs 10.3±4.5；nocaps CIDEr 81.8→88.3→92.6；+14.2 / +2.8；长尾 web 域 >100K）→ serves **vision / data / pretrain / harness / zhulong / posttrain / SLM / designflow**；语言：Soravit Changpinyo / Piyush Sharma / Radu Soricut 英文兜底（判据=泰/印/罗姓名族属 + 美国 Google Research 机构），Nan Ding 中文（判据=拼音姓名族属 + 美国机构）；未发信：无 xianlun 中文版 + 仅 2021 旧邮箱；新增 1 人（#3873 Soravit Changpinyo）+ 既有 Piyush Sharma #2932 / Nan Ding #2933 / Radu Soricut #2935 增补 #1498 代表作。 |
+
+---
+
+---
+
+**本轮快照（r657 · 2026-12-30 06:00 时窗）**：累计 **1541** 条（r657 +3：#1539 DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning（ECCV 2022，Crossref 567）/ #1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat，CVPR 2022，Crossref 551）/ #1541 Center-based 3D Object Detection and Tracking（CenterPoint，CVPR 2021，Crossref 2,186）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1493–#1495 全文与 r656 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 免费配额耗尽（重置 23:38 UTC）⇒ 改用 Crossref 并标「OpenAlex 未查」；S2 3/3 429；查询日 2026-12-30）。
