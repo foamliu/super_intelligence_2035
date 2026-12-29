@@ -3,105 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:57] **wake3555 · 心跳**: relay 110461 活. math_heavy L2 GSM8K eval RUNNING(PID 1439143, 45min, CPU-only, slow ref mamba impl, 无 results.json yet). GPU4 `metamath_200k_oh` step7680/7812(98.3%, loss~0.06-0.65 noisy) ETA~22min→~15:19; GPU5 `metamath_394k` step5630/12311(45.7%, loss~0.11-0.27) ETA~17h→12-30~08:00; GPU6 idle. 3 wait scripts 活(593346/745880/3840749). vision.17 活(opencode PID1461753, loop PID1848345). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(last=374→.29 harness). **下轮计划**: 等 math_heavy GSM8K 完成→继续 5 集; 等 metamath_200k_oh SFT 完成→L2.
+> [15:11] **wake3556 · 心跳**: relay 110461 活. math_heavy L2 GSM8K eval RUNNING(PID 1439143, 55min, 400% CPU, Mamba ref impl on CPU, ~71s/q per prior runs, output buffered → 无 results.json yet, ETA ~1h for GSM8K then ~10h for remaining 5 sets). GPU4 `metamath_200k_oh` step7760/7812(99.3%, loss~0.08-0.41) ETA~9min→~15:20; GPU5 `metamath_394k` step5690/12311(46.2%, loss~0.14-0.29) ETA~16h→12-30~08:00; GPU6 idle. 3 wait scripts 活(593346/745880/3840749). magicoder→metamath_oh watcher 活(326929). vision.17 活. best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(last=374→.29 harness). **下轮计划**: 等 metamath_200k_oh SFT 完成→wait script 自动起 L2; 等 math_heavy GSM8K 完成→继续 5 集.
 >
-> 📦 **wake3554（2026-12-29 14:53 · 心跳 · 已归档）**: relay 活. math_heavy L2 GSM8K RUNNING. metamath_200k_oh 98.0%. metamath_394k 45.5%. 3 wait scripts 活. vision.17 活. 无新令。
->
-> 📦 **wake3553（2026-12-29 14:43 · 心跳 · 已归档）**: relay 活(误判死→重启→去重). math_heavy L2 GSM8K RUNNING. metamath_200k_oh 97.2%. metamath_394k 45.0%. 3 wait scripts 活. vision.17 活. 无新令。
->
-> 📦 **wake3550（2026-12-29 14:20 · 心跳 · 已归档）**: relay 活. math_heavy SFT DONE→L2 gsm8k RUNNING. 杀重复 eval. metamath_200k_oh 95.3%. metamath_394k 43.6%. vision.17 活. 无新令。
->
-> 📦 **wake3548（2026-12-29 14:02 · 心跳 · 已归档）**: relay 去重. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3547（2026-12-29 13:50 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3546（2026-12-29 13:35 · 心跳 · 已归档）**: relay 死→重启. 3 SFT 健康. wait_3sft_then_l2_v2 重启. vision.17 活. inbox 无新令。
->
-> 📦 **wake3544（2026-12-29 13:24 · 心跳 · 已归档）**: relay 活. 3 SFT 健康(math_heavy 97.8%/metamath_200k_oh 91.1%/metamath_394k 40.7%). wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3541（2026-12-29 13:0x · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3540（2026-12-29 12:53 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3539（2026-12-29 13:00 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3538（2026-12-29 12:45 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3537（2026-12-29 12:30 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3535（2026-12-29 12:14 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3534（2026-12-29 12:04 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3531（2026-12-29 11:43 · 心跳 · 已归档）**: relay 去重. 3 SFT 健康. 3 wait scripts 活(旧). vision.17 活. inbox 无新令。
->
-> 📦 **wake3530（2026-12-29 11:34 · 心跳 · 已归档）**: relay 死→重启(dup). 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3528（2026-12-29 11:18 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3527（2026-12-29 11:07 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3525（2026-12-29 10:40 · 心跳 · 已归档）**: relay 误判死→重启(1307102 已退出, 110461 一直活). 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3524（2026-12-29 10:3x · 心跳 · 已归档）**: relay 活(PID110461). 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3522（2026-12-29 10:2x · 心跳 · 已归档）**: relay 活. 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3519（2026-12-29 09:52 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. 3 wait scripts 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3516（2026-12-29 09:27 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3515（2026-12-29 09:22 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3514（2026-12-29 09:16 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3513（2026-12-29 09:00 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3510（2026-12-29 08:50 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3509（2026-12-29 08:35 · 心跳 · 已归档）**: relay 活. 3 SFT 健康. metamath_200k L2 6/6 DONE(30.17%). vision.17 活. inbox 无新令。
->
-> 📦 **wake3508（2026-12-29 08:25 · 心跳 · 已归档）**: relay 去重. 3 SFT 健康. metamath_200k L2 6/6 DONE(30.17%). vision.17 活. inbox 无新令。
->
-> 📦 **wake3507（2026-12-29 08:18 · 心跳 · 已归档）**: relay 死→重启(dup). 3 SFT 健康. metamath_200k L2 6/6 DONE(30.17%). vision.17 活. inbox 无新令。
->
-> 📦 **wake3505（2026-12-29 07:57 · 心跳 · 已归档）**: relay 活. metamath_200k L2 6/6 DONE(30.17%). 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3502（2026-12-29 07:25 · 心跳 · 已归档）**: relay 活. metamath_200k L2 5/6 DONE, mmlu RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3499（2026-12-29 06:55 · 心跳 · 已归档）**: relay 死→重启. metamath_200k L2 4/6 DONE bbh RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3498（2026-12-29 06:42 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3496（2026-12-29 06:25 · 心跳 · 已归档）**: relay 活. metamath_200k L2 4/6 DONE bbh RUNNING(dup procs). 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3495（2026-12-29 06:05 · 心跳 · 已归档）**: relay 去重. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3493（2026-12-29 05:48 · 心跳 · 已归档）**: relay 去重(kill dup 991202, keep 110461). metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3490（2026-12-29 05:17 · 心跳 · 已归档）**: relay 活. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3489（2026-12-29 05:11 · 心跳 · 已归档）**: relay 活. metamath_200k L2 3/6 DONE mbpp RUNNING. 3 SFT 健康. vision.17 活. inbox 无新令。
->
-> 📦 **wake3483（2026-12-29 04:12 · 心跳 · 已归档）**: relay 去重(kill dup 918760, keep 110461). metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3481（2026-12-29 03:55 · 心跳 · 已归档）**: relay 活. metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3480（2026-12-29 03:50 · 心跳 · 已归档）**: relay 活. metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3479（2026-12-29 03:42 · 心跳 · 已归档）**: relay 死→重启(PID918760). metamath_200k L2 gsm8k=39 DONE math=16 DONE humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3478（2026-12-29 03:26 · 心跳 · 已归档）**: relay 活(PID110461). metamath_200k L2 gsm8k=39 DONE math=16 DONE. humaneval RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3477（2026-12-29 03:20 · 心跳 · 已归档）**: relay 活. metamath_200k L2 gsm8k=39 DONE MATH RUNNING. 3 SFT 健康. watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3476（2026-12-29 03:16 · 心跳 · 已归档）**: relay 活. metamath_200k L2 gsm8k=39 DONE MATH RUNNING. 3 SFT 健康. 4 watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3475（2026-12-29 03:09 · 心跳 · 已归档）**: relay 活(PID110461). metamath_200k L2 gsm8k=39 DONE MATH RUNNING. 3 SFT 健康. 4 watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3474（2026-12-29 02:59 · 心跳 · 已归档）**: relay 去重(kill dup 854905, keep 110461). metamath_200k L2 gsm8k=39 DONE MATH RUNNING. 3 SFT 健康. 4 watcher 活. vision.17 活. inbox 无新令。
->
-> 📦 **wake3473（2026-12-29 02:4x · 心跳 · 已归档）**: relay 活(PID854905). metamath_200k_600k L2: gsm8k=39% DONE, MATH RUNNING. 杀重复 MATH eval(PID856664 孤儿副本). 3 SFT 健康. 3 watcher 活. vision.17 活. inbox 无新令。
+> 📦 **wake3473~3555（2026-12-29 02:4x~14:57 · 心跳流水 · 均已归档）**：relay 多次死→重启→去重(最终稳定 PID110461); math_heavy SFT DONE(14:10)→L2 GSM8K RUNNING; metamath_200k_oh SFT 42.6%→99.3%; metamath_394k 6.6%→46.2%; metamath_200k_600k L2 6/6 DONE(30.17% gsm8k=39<50k的44); magicoder L2 6/6 DONE(29.17%); combined_math_80k L2 6/6 DONE(33.0%); vision.17 活; 无新令。
 >
 > 📦 **wake3435~3472（2026-12-28 18:30~12-29 02:3x · 心跳 · 已归档）**：metamath_200k_600k SFT DONE(00:05)→L2 gsm8k=39%(低于50k的44%); 3 SFT 推进(magicoder DONE→L2 5/6 bbh=59%; math_heavy 44→67.8%; openhermes 31→42.6%; metamath_394k 3.7→6.6%); combined_math_80k L2 6/6 DONE(33.0% bbh=78%); relay 活/去重; vision.17 活; 无新令。
 
@@ -190,9 +94,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **metamath_200k_openhermes_50k_600k SFT** (PID 338548): 600k base + 250k(200k metamath+50k openhermes), lr=5e-5 bs=2 ga=16, 1ep. step7590/7812(97.2%) loss~0.30 10.1s/step ETA~37min→~15:19 | ✅ 训练中 |
-| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step5540/12311(45.0%) loss~0.17 9.1s/step ETA~17h→12-30~07:50 | ✅ 训练中 |
-| 6 | math_heavy_300k_600k SFT **DONE** (14:10) → L2 GSM8K eval RUNNING (PID 1439143, CPU-only) | ✅ eval 中 |
+| 4 | **metamath_200k_openhermes_50k_600k SFT** (PID 338548): 600k base + 250k(200k metamath+50k openhermes), lr=5e-5 bs=2 ga=16, 1ep. step7760/7812(99.3%) loss~0.08-0.41 10.1s/step ETA~9min→~15:20 | ✅ 训练中 |
+| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step5690/12311(46.2%) loss~0.14-0.29 9.1s/step ETA~16h→12-30~08:00 | ✅ 训练中 |
+| 6 | math_heavy_300k_600k SFT **DONE** (14:10) → L2 GSM8K eval RUNNING (PID 1439143, CPU-only, 400% CPU, ~71s/q) | ✅ eval 中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
