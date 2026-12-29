@@ -7,6 +7,7 @@
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
 > **当前计数（2026-12-29 21:0x · r647 · 21:00 时窗）**：作者 **3937** 人（编号最大 **3937**，本轮 **+8**）：`#1509 Gated Delta Networks` → 新 **Songlin Yang #3930 / Jan Kautz #3931 / Ali Hatamizadeh #3932**（3；论文时 MIT CSAIL / NVIDIA〔PDF v3 首页〕；只建档）；`#1510 Large Language Models as Optimizers（OPRO）` → 新 **Chengrun Yang #3933 / Yifeng Lu #3934**（2；论文时 Google DeepMind〔PDF v3 首页〕；只建档；既有 **Xuezhi Wang #16 / Hanxiao Liu #1684 / Quoc V. Le #247・#446 / Denny Zhou #17 / Xinyun Chen #507** 增补 #1510 代表作）；`#1511 The AI Scientist` → 新 **Chris Lu #3935 / Cong Lu #3936 / Robert Tjarko Lange #3937**（3；论文时 Sakana AI / FLAIR, University of Oxford / University of British Columbia / Vector Institute / Canada CIFAR AI Chair〔PDF v3 首页〕；只建档；既有 **Jakob Foerster #2509 / Jeff Clune #112 / David Ha #373** 增补 #1511 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
+> **当前计数（2026-12-29 23:0x · r648 · 23:00 时窗）**：作者 **4007** 人（编号最大 **4007**，本轮 **+70**）：`#1512 Beyond Human Data` → 新 **Avi Singh #3938 / John D. Co-Reyes #3939 / Rishabh Agarwal #3940 / Ankesh Anand #3941 / Piyush Patil #3942 / Xavier Garcia #3943 / James Harrison #3944 / Jaehoon Lee #3945 / Aaron Parisi #3946 / Abhishek Kumar #3947 / Alex Rizkowsky #3948 / Azade Nova #3949 / Ben Adlam #3950 / Bernd Bohnet #3951 / Gamaleldin Elsayed #3952 / Hanie Sedghi #3953 / Isabelle Simpson #3954 / Izzeddin Gur #3955 / Jiri Hron #3956 / Kathleen Kenealy #3957 / Kshiteej Mahajan #3958 / Laura Culp #3959 / Lechao Xiao #3960 / Maxwell L. Bileschi #3961 / Roman Novak #3962 / Tris Warkentin #3963 / Yundi Qian #3964 / Noah Fiedel #3965**（28；论文时 Google DeepMind / Mila〔PDF v4 首页〕；只建档）；`#1513 Molmo and PixMo` → 新 **Matt Deitke #3966 / Christopher Clark #3967 / Sangho Lee #3968 / Rohun Tripathi #3969 / Yue Yang #3970 / Jae Sung Park #3971 / Mohammadreza Salehi #3972 / Kyle Lo #3973 / Taira Anderson #3974 / Erin Bransom #3975 / Kiana Ehsani #3976 / Huong Ngo #3977 / YenSung Chen #3978 / Ajay Patel #3979 / Mark Yatskar #3980 / Chris Callison-Burch #3981 / Andrew Head #3982 / Rose Hendrix #3983 / Favyen Bastani #3984 / Eli VanderBilt #3985 / Yvonne Chou #3986 / Arnavi Chheda #3987 / Jenna Sparks #3988 / Sam Skjonsberg #3989 / Michael Schmitz #3990 / Aaron Sarnat #3991 / Byron Bischoff #3992 / Pete Walsh #3993 / Chris Newell #3994 / Piper Wolters #3995 / Tanmay Gupta #3996 / Kuo-Hao Zeng #3997 / Jon Borchardt #3998 / Dirk Groeneveld #3999 / Crystal Nam #4000 / Sophie Lebrecht #4001 / Caitlin Wittlif #4002 / Carissa Schoenick #4003 / Oscar Michel #4004 / Luca Weihs #4005 / Aniruddha Kembhavi #4006**（41；论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；只建档）；`#1514 LESS` → 新 **Mengzhou Xia #4007**（1；论文时 Princeton Language and Intelligence (PLI), Princeton University〔PDF v3 首页〕；只建档）；既有作者已在网（不重复建档、原条目未改）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 20:0x · r646 · 20:00 时窗）**：作者 **3929** 人（编号最大 **3929**，本轮 **+14**）：`#1506 The Curse of Recursion` → 新 **Ilia Shumailov #3916 / Zakhar Shumaylov #3917 / Yiren Zhao #3918 / Ross Anderson #3919**（4；论文时 University of Oxford / University of Cambridge / Imperial College London〔PDF v3 首页〕；只建档；既有 **Yarin Gal #619 / Nicolas Papernot #2794** 增补 #1506 代表作）；`#1507 LLM in a flash` → 新 **Keivan Alizadeh #3920 / Iman Mirzadeh #3921 / Dmitry Belenko #3922 / S. Karen Khatamifard #3923 / Minsik Cho #3924 / Carlo C Del Mundo #3925 / Mehrdad Farajtabar #3926**（7；论文时 Apple〔PDF v3 首页〕；只建档；既有 **Mohammad Rastegari #2284** 增补 #1507 代表作）；`#1508 Beyond Neural Scaling Laws` → 新 **Ben Sorscher #3927 / Robert Geirhos #3928 / Shashank Shekhar #3929**（3；论文时 Stanford University / University of Tübingen / Meta AI (FAIR)〔PDF v6 首页〕；只建档；既有 **Surya Ganguli #3815 / Ari S. Morcos #1913** 增补 #1508 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 19:0x · r645 · 19:00 时窗）**：作者 **3915** 人（编号最大 **3915**，本轮 **+15**）：`#1503 Experience Replay for Continual Learning（CLEAR）` → 新 **David Rolnick #3901 / Arun Ahuja #3902 / Jonathan Schwarz #3903 / Greg Wayne #3904**（4；论文时 University of Pennsylvania / DeepMind〔PDF v2 首页〕；只建档；既有 **Timothy P. Lillicrap #1729** 增补 #1503 代表作）；`#1504 PlotQA` → 新 **Nitesh Methani #3905 / Pritha Ganguly #3906 / Mitesh M. Khapra #3907 / Pratyush Kumar #3908**（4；论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；只建档）；`#1505 Online Continual Learning with Maximally Interfered Retrieval（MIR）` → 新 **Rahaf Aljundi #3909 / Lucas Caccia #3910 / Eugene Belilovsky #3911 / Massimo Caccia #3912 / Laurent Charlin #3913 / Tinne Tuytelaars #3914 / Min Lin #3915**（7；论文时 KU Leuven / Mila〔PDF v3 首页〕；只建档；⚠️ #3915 Min Lin〔Mila〕与既有 #1716 Min Lin〔NUS / Network in Network〕同名不同机构，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 07:0x · r636 · 07:00 时窗）**：作者 **3900** 人（编号最大 **3900**，本轮 **+21**）：`#1500 BEVFormer` → 新 **Zhiqi Li #3880 / Hongyang Li #3881 / Enze Xie #3882 / Chonghao Sima #3883**（4；论文时 Nanjing University / Shanghai AI Laboratory / The University of Hong Kong；只建档；既有 **Wenhai Wang #182 / Tong Lu #2541 / Yu Qiao #2276 / Jifeng Dai #181** 增补 #1500 代表作）；`#1501 PointPillars` → 新 **Alex H. Lang #3884 / Sourabh Vora #3885 / Holger Caesar #3886 / Lubing Zhou #3887 / Jiong Yang #3888 / Oscar Beijbom #3889**（6；论文时 nuTonomy: an APTIV company；只建档）；`#1502 Planning-oriented Autonomous Driving（UniAD）` → 新 **Yihan Hu #3890 / Jiazhi Yang #3891 / Li Chen #3892 / Keyu Li #3893 / Xizhou Zhu #3894 / Siqi Chai #3895 / Senyao Du #3896 / Tianwei Lin #3897 / Lewei Lu #3898 / Xiaosong Jia #3899 / Qiang Liu #3900**（11；论文时 Shanghai AI Laboratory / Wuhan University / SenseTime Research；只建档；既有 **Chonghao Sima #3883 / Wenhai Wang #182 / Jifeng Dai #181 / Yu Qiao #2276 / Hongyang Li #3881** 增补 #1502 代表作；⚠️ #3900 Qiang Liu 武汉大学与 #399 UT Austin / #2687 Microsoft 同名不同人，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -52301,5 +52302,1055 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：演化计算 / 自动科研 / 实验流程自动化 → serves **harness / zhulong / designflow**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2408.06292v1`–`v4` 404 已核）。 |
+
+---
+
+### 3938. Avi Singh（待跟踪（只建档）· Beyond Human Data #1512 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Avi Singh（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 一作；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 首页明示通讯邮箱 `singhavi@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3939. John D. Co-Reyes（待跟踪（只建档）· Beyond Human Data #1512 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John D. Co-Reyes（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 二作；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 首页明示通讯邮箱 `jcoreyes@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3940. Rishabh Agarwal（待跟踪（只建档）· Beyond Human Data #1512 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rishabh Agarwal（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 三作；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 首页明示通讯邮箱 `rishabhagarwal@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3941. Ankesh Anand（待跟踪（只建档）· Beyond Human Data #1512 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ankesh Anand（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 4 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3942. Piyush Patil（待跟踪（只建档）· Beyond Human Data #1512 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Piyush Patil（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 5 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3943. Xavier Garcia（待跟踪（只建档）· Beyond Human Data #1512 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xavier Garcia（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 6 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3944. James Harrison（待跟踪（只建档）· Beyond Human Data #1512 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Harrison（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 8 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3945. Jaehoon Lee（待跟踪（只建档）· Beyond Human Data #1512 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jaehoon Lee（`语言=한국어(判据=韩语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 9 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3946. Aaron Parisi（待跟踪（只建档）· Beyond Human Data #1512 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron Parisi（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 11 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3947. Abhishek Kumar（待跟踪（只建档）· Beyond Human Data #1512 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhishek Kumar（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 12 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3948. Alex Rizkowsky（待跟踪（只建档）· Beyond Human Data #1512 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Rizkowsky（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 14 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3949. Azade Nova（待跟踪（只建档）· Beyond Human Data #1512 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Azade Nova（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 15 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3950. Ben Adlam（待跟踪（只建档）· Beyond Human Data #1512 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Adlam（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 16 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3951. Bernd Bohnet（待跟踪（只建档）· Beyond Human Data #1512 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bernd Bohnet（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 17 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3952. Gamaleldin Elsayed（待跟踪（只建档）· Beyond Human Data #1512 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gamaleldin Elsayed（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 18 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3953. Hanie Sedghi（待跟踪（只建档）· Beyond Human Data #1512 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanie Sedghi（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 19 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3954. Isabelle Simpson（待跟踪（只建档）· Beyond Human Data #1512 第 21 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Isabelle Simpson（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 21 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3955. Izzeddin Gur（待跟踪（只建档）· Beyond Human Data #1512 第 22 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Izzeddin Gur（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 22 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3956. Jiri Hron（待跟踪（只建档）· Beyond Human Data #1512 第 25 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiri Hron（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 25 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3957. Kathleen Kenealy（待跟踪（只建档）· Beyond Human Data #1512 第 26 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kathleen Kenealy（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 26 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3958. Kshiteej Mahajan（待跟踪（只建档）· Beyond Human Data #1512 第 28 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kshiteej Mahajan（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 28 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3959. Laura Culp（待跟踪（只建档）· Beyond Human Data #1512 第 29 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Laura Culp（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 29 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3960. Lechao Xiao（待跟踪（只建档）· Beyond Human Data #1512 第 30 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lechao Xiao（`语言=中文(判据=拼音姓名族属 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 30 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3961. Maxwell L. Bileschi（待跟踪（只建档）· Beyond Human Data #1512 第 31 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maxwell L. Bileschi（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 31 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3962. Roman Novak（待跟踪（只建档）· Beyond Human Data #1512 第 33 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Roman Novak（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 33 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3963. Tris Warkentin（待跟踪（只建档）· Beyond Human Data #1512 第 35 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tris Warkentin（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 35 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3964. Yundi Qian（待跟踪（只建档）· Beyond Human Data #1512 第 36 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yundi Qian（`语言=中文(判据=拼音姓名族属 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 36 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3965. Noah Fiedel（待跟踪（只建档）· Beyond Human Data #1512 第 41 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Noah Fiedel（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Google DeepMind / Mila 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind / Mila〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（**#1512** 第 41 作者；arXiv:2312.06585v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Beyond Human Data → serves **posttrain / data / zhulong / harness / SLM / pretrain**；未发信：无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3966. Matt Deitke（待跟踪（只建档）· Molmo and PixMo #1513 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matt Deitke（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 一作；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3967. Christopher Clark（待跟踪（只建档）· Molmo and PixMo #1513 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christopher Clark（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 二作；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3968. Sangho Lee（待跟踪（只建档）· Molmo and PixMo #1513 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sangho Lee（`语言=한국어(判据=韩语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 三作；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3969. Rohun Tripathi（待跟踪（只建档）· Molmo and PixMo #1513 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rohun Tripathi（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 4 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3970. Yue Yang（待跟踪（只建档）· Molmo and PixMo #1513 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Yang（`语言=中文(判据=拼音姓名族属 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 5 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3971. Jae Sung Park（待跟踪（只建档）· Molmo and PixMo #1513 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jae Sung Park（`语言=한국어(判据=韩语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 6 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3972. Mohammadreza Salehi（待跟踪（只建档）· Molmo and PixMo #1513 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammadreza Salehi（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 7 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3973. Kyle Lo（待跟踪（只建档）· Molmo and PixMo #1513 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kyle Lo（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 9 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3974. Taira Anderson（待跟踪（只建档）· Molmo and PixMo #1513 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Taira Anderson（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 12 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3975. Erin Bransom（待跟踪（只建档）· Molmo and PixMo #1513 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erin Bransom（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 13 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3976. Kiana Ehsani（待跟踪（只建档）· Molmo and PixMo #1513 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kiana Ehsani（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 14 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3977. Huong Ngo（待跟踪（只建档）· Molmo and PixMo #1513 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huong Ngo（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 15 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3978. YenSung Chen（待跟踪（只建档）· Molmo and PixMo #1513 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | YenSung Chen（`语言=中文(判据=拼音姓名族属 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 16 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3979. Ajay Patel（待跟踪（只建档）· Molmo and PixMo #1513 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ajay Patel（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 17 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3980. Mark Yatskar（待跟踪（只建档）· Molmo and PixMo #1513 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Yatskar（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 18 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3981. Chris Callison-Burch（待跟踪（只建档）· Molmo and PixMo #1513 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Callison-Burch（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 19 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3982. Andrew Head（待跟踪（只建档）· Molmo and PixMo #1513 第 20 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Head（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 20 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3983. Rose Hendrix（待跟踪（只建档）· Molmo and PixMo #1513 第 21 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rose Hendrix（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 21 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3984. Favyen Bastani（待跟踪（只建档）· Molmo and PixMo #1513 第 22 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Favyen Bastani（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 22 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3985. Eli VanderBilt（待跟踪（只建档）· Molmo and PixMo #1513 第 23 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eli VanderBilt（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 23 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3986. Yvonne Chou（待跟踪（只建档）· Molmo and PixMo #1513 第 25 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yvonne Chou（`语言=中文(判据=拼音姓名族属 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 25 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3987. Arnavi Chheda（待跟踪（只建档）· Molmo and PixMo #1513 第 26 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arnavi Chheda（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 26 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3988. Jenna Sparks（待跟踪（只建档）· Molmo and PixMo #1513 第 27 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jenna Sparks（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 27 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3989. Sam Skjonsberg（待跟踪（只建档）· Molmo and PixMo #1513 第 28 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sam Skjonsberg（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 28 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3990. Michael Schmitz（待跟踪（只建档）· Molmo and PixMo #1513 第 29 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Schmitz（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 29 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3991. Aaron Sarnat（待跟踪（只建档）· Molmo and PixMo #1513 第 30 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron Sarnat（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 30 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3992. Byron Bischoff（待跟踪（只建档）· Molmo and PixMo #1513 第 31 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Byron Bischoff（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 31 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3993. Pete Walsh（待跟踪（只建档）· Molmo and PixMo #1513 第 32 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pete Walsh（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 32 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3994. Chris Newell（待跟踪（只建档）· Molmo and PixMo #1513 第 33 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Newell（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 33 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3995. Piper Wolters（待跟踪（只建档）· Molmo and PixMo #1513 第 34 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Piper Wolters（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 34 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3996. Tanmay Gupta（待跟踪（只建档）· Molmo and PixMo #1513 第 35 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tanmay Gupta（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 35 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3997. Kuo-Hao Zeng（待跟踪（只建档）· Molmo and PixMo #1513 第 36 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kuo-Hao Zeng（`语言=中文(判据=拼音姓名族属 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 36 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3998. Jon Borchardt（待跟踪（只建档）· Molmo and PixMo #1513 第 37 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jon Borchardt（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 37 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 3999. Dirk Groeneveld（待跟踪（只建档）· Molmo and PixMo #1513 第 38 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dirk Groeneveld（`语言=荷兰文称谓问候+英文正文(判据=荷兰语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 38 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4000. Crystal Nam（待跟踪（只建档）· Molmo and PixMo #1513 第 39 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Crystal Nam（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 39 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4001. Sophie Lebrecht（待跟踪（只建档）· Molmo and PixMo #1513 第 40 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sophie Lebrecht（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 40 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4002. Caitlin Wittlif（待跟踪（只建档）· Molmo and PixMo #1513 第 41 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Caitlin Wittlif（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 41 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4003. Carissa Schoenick（待跟踪（只建档）· Molmo and PixMo #1513 第 42 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carissa Schoenick（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 42 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4004. Oscar Michel（待跟踪（只建档）· Molmo and PixMo #1513 第 43 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oscar Michel（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 43 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4005. Luca Weihs（待跟踪（只建档）· Molmo and PixMo #1513 第 45 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luca Weihs（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 45 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4006. Aniruddha Kembhavi（待跟踪（只建档）· Molmo and PixMo #1513 第 50 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aniruddha Kembhavi（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 50 作者；arXiv:2409.17146v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Molmo and PixMo → serves **vision / data / pretrain / SLM / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2409.17146v1`–`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4007. Mengzhou Xia（待跟踪（只建档）· LESS #1514 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengzhou Xia（`语言=中文(判据=拼音姓名族属 + Princeton Language and Intelligence (PLI), Princeton University 机构；未发信)`） |
+| 机构 | 论文时 Princeton Language and Intelligence (PLI), Princeton University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | LESS: Selecting Influential Data for Targeted Instruction Tuning（**#1514** 一作；arXiv:2402.04333v3） |
+| 邮箱 | PDF v3 首页明示通讯邮箱 `mengzhou@princeton.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LESS → serves **data / zhulong / posttrain / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/2402.04333v1`–`v3` 404 已核）⇒ 只建档。 |
 
 ---
