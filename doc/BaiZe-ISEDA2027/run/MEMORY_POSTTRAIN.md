@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:29] **wake3551 · 心跳**: relay 110461 活. math_heavy L2 GSM8K eval RUNNING(PID 1439143, 17min, 无 results.json yet, CPU-only). GPU4 `metamath_200k_oh` step7510/7812(96.1%, loss~0.13) ETA~50min→~15:19; GPU5 `metamath_394k` step5450/12311(44.3%, loss~0.05) ETA~17.3h→12-30~07:50; GPU6 idle. 3 wait scripts 活(593346/745880/3840749). vision.17 活(loop PID1848345, log 14:11). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(last=374→.29 harness). **下轮计划**: 等 math_heavy GSM8K 完成→继续 5 集; 等 metamath_200k_oh SFT 完成→L2.
+> [14:36] **wake3552 · 心跳**: relay 110461 活. math_heavy L2 GSM8K eval RUNNING(PID 1439143, 23min, 无 results.json yet, CPU-only). GPU4 `metamath_200k_oh` step7550/7812(96.6%, loss~0.10) ETA~44min→~15:19; GPU5 `metamath_394k` step5490/12311(44.6%, loss~0.21) ETA~17.3h→12-30~07:50; GPU6 idle. 3 wait scripts 活(593346/745880/3840749). vision.17 活(loop PID1848345, log 14:11). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(last=374→.29 harness). **下轮计划**: 等 math_heavy GSM8K 完成→继续 5 集; 等 metamath_200k_oh SFT 完成→L2.
+>
+> 📦 **wake3551（2026-12-29 14:29 · 心跳 · 已归档）**: relay 活. math_heavy L2 GSM8K RUNNING. metamath_200k_oh 96.1%. metamath_394k 44.3%. 3 wait scripts 活. vision.17 活. 无新令。
 >
 > 📦 **wake3550（2026-12-29 14:20 · 心跳 · 已归档）**: relay 活. math_heavy SFT DONE→L2 gsm8k RUNNING. 杀重复 eval. metamath_200k_oh 95.3%. metamath_394k 43.6%. vision.17 活. 无新令。
 >
