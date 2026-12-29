@@ -1,15 +1,15 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-29 09:02 · **心跳·watcher 升级为灵活版(accept any hf_iter≥630k)·630k HF 仍未落盘·pretrain 640k✅→642k·SSH .12/.29 port22 超时(infra)·GPU7 idle·无新令**：
+> 🚀 opencode session 2026-12-29 09:36 · **心跳·watcher PID 1217142 存活(34m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·pretrain 640k✅→642k·SSH .12/.29 超时(infra)·GPU7 idle·无新令**：
 > ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
-> ② **watcher 升级**：旧 watcher PID 4086735（只认 hf_iter_630000）已 kill → 新 watcher PID **1217142**（`watch_any_ckpt_then_pipeline.sh`）每 60s 扫描 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630000 的 HF ckpt（含 640k/650k/...）。原因：pretrain 已过 630k（当前 640k→642k），可能跳过 630k HF 转换直接做 640k HF → 旧 watcher 会永久空转。`run_pipeline_630k.sh` 已改为接受 `LLM_CKPT` env var（默认 630k，实际由 watcher 传入找到的 ckpt 路径）。
-> ③ **630k+ HF 仍未落盘 NFS**：`/nas_data/app.e0031982/models/baize2b/` 最新仍为 `hf_iter_600000`（Dec 25）。610k/620k/630k HF 均被 pretrain 跳过。pretrain MEMORY（07:45 Dec 29）：ckpt **640000✅ 已落盘**·→642000 推进中·step ~8.0s·0 NaN·L1 640000 eval DONE Avg=59.25%·L2 640000 gsm8k DONE acc=6.0%→math 进行中·ETA~2027-01-03。SSH .12/.29 port 22 均超时=infra·非能力。
-> ④ **pipeline 全就绪**：RiCEViT model ✅ · stage1/1.5/2 data ✅ · `run_pipeline_630k.sh` 验证通过（13 benchmark · GPU7 · RiCEViT-L/14@560px · LLM_CKPT env var）。13/13 benchmark 全部就绪，启动后无需外网。
-> ⑤ **GPU**：0-3=sglang(0%) · 4-5=posttrain(100%) · 6=占用(100%,42GB) · 7=空闲(0MiB)。load~192 · RAM ~688GB avail · /nas_data 15TB free。
+> ② **watcher**：PID **1217142**（etime 34m）每 60s 扫描 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。旧 watcher 4086735 已 kill。
+> ③ **HF ckpt 仍未落盘**：`/nas_data/.../baize2b/` 最新 = `hf_iter_600000`（Dec 25）。610k/620k/630k HF 被 pretrain 跳过，640k HF 尚未转换/拷贝到 NFS。pretrain MEMORY（07:45 Dec 29）：ckpt **640000✅**·→642000·step ~8.0s·L1 640k DONE 59.25%·L2 640k gsm8k 6.0%→math 进行中·ETA~2027-01-03。SSH .12/.29 port 22 超时=infra。
+> ④ **pipeline 全就绪**：RiCEViT ✅ · stage1/1.5/2 data ✅ · `run_pipeline_630k.sh` ✅（13 benchmark · GPU7 · LLM_CKPT env var）。13/13 benchmark 就绪，无需外网。
+> ⑤ **GPU**：0-3=sglang(0%) · 4-5=posttrain(100%) · 6=占用(100%,42GB) · 7=空闲(0MiB)。load~192 · RAM ~688GB · /nas_data 15TB free。
 > ⑥ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
-> **WAITING: 1**（HF ckpt≥630k 待落盘 · 新 watcher PID 1217142 自动接管）。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
 
-> 📦 12-29 01:20~06:0x 心跳（6 条·均为 630k watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-29.md`。
+> 📦 12-29 01:20~09:02 心跳（7 条·均为 watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-29.md`。
 
 > 🔴 **用户令 · 2026-12-28 · 换评测集为 13 benchmark**：AI2D / BLINK / ChartQA / CountBench / DocVQA(val) / InfoVQA(val) / MMMU(val) / MMMU-Pro(std) / MMStar / OCRBench / RealWorldQA / MME + WaveView。`eval_rice.py` 已加 7 新 loader + 更新 4 个 ModelScope repo 名，`run_pipeline_630k.sh` 已更新 + 加 proxy/endpoint env。630k watcher PID 4086735 存活。详见 `BAIZE_VISION_TASK.md` 顶部。
 
