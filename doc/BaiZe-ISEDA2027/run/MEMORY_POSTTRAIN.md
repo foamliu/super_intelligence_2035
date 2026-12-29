@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:3x] **wake3579 · 心跳**: relay 死→重启(PID1614026 @18:38). loop 1546627 活. **metamath_394k_600k SFT** GPU5 step7090/12311(57.6%) loss=0.07-0.41 9.2s/step ETA~13.4h→12-30~08:00. **focused_150k_600k SFT** GPU4 step880/4687(18.8%) loss=0.23-0.90 12.4s/step ETA~12.9h→12-30~07:30. **math_heavy_300k L2**: gsm8k=32% DONE, MATH RUNNING(PID1551252 ~1h41m, CPU 392%, 无输出yet). **metamath_200k_oh L2**: gsm8k=38% DONE, MATH RUNNING(PID1601927 ~19m, 无输出yet). wait_l2_remaining_v3.sh(PID1522275) 活. GPU0-3=root(97-98%) GPU4=100% GPU5=100% GPU6-7=idle. vision.17(MEMORY mtime 17:47). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k). **下轮计划**: 等 2 MATH eval 完成→wait_l2 自动串起余 4 集; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
+> [18:46] **wake3580 · 心跳**: relay 死→重启(PID1619109 @18:46). loop 1546627 活. **metamath_394k_600k SFT** GPU5 step7130/12311(57.9%) loss=0.07-0.41 9.2s/step ETA~13.2h→12-30~08:00. **focused_150k_600k SFT** GPU4 step910/4687(19.4%) loss=0.22-0.97 12.4s/step ETA~13.0h→12-30~07:46. **math_heavy_300k L2**: gsm8k=32% DONE, MATH RUNNING(PID1551252 ~1h49m, CPU Mamba2 ref fallback 慢, 无输出yet). **metamath_200k_oh L2**: gsm8k=38% DONE, MATH RUNNING(PID1602519 ~26m, 同 CPU fallback 慢). wait_l2_remaining_v3.sh(PID1522275) 活. GPU0-3=root(97%) GPU4=100% GPU5=93% GPU6-7=idle. vision.17(MEMORY mtime 17:47). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k). **下轮计划**: 等 2 MATH eval 完成→wait_l2 自动串起余 4 集; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
+>
+> 📦 **wake3579（2026-12-29 18:3x · 心跳 · 已归档）**：relay 重启; metamath_394k 57.6%; focused_150k 18.8%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k=38% DONE MATH RUNNING; 无新令。
 >
 > 📦 **wake3577（2026-12-29 18:1x · 心跳 · 已归档）**：relay 重启; metamath_394k 55.9%; focused_150k 15.4%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k RUNNING(异常长); 无新令。
 >
