@@ -169,7 +169,7 @@
       "l2_backend": "llama.cpp (llama-server, GGUF F16, CPU generation)",
       "limit": 100,
       "l1_avg": 0.66125,
-      "l2_avg": 3374.9,
+      "l2_avg": 58.5,
       "l1_results": {
         "arc_challenge": {
           "acc": 0.44,
@@ -243,7 +243,7 @@
         "l2": "llama-server -m /nas_train/app.e0031982/models/baize2b_gguf/minicpm5-2b-f16.gguf -t 8 -c 8192 --parallel 2 --port 8193 && python3 pretrain/minicpm5_2b_l2_llamacpp.py --base-url http://127.0.0.1:8193 --limit 100 --outdir <out>"
       },
       "generated_at": "2026-12-11 14:42:48",
-      "n_done": 3
+      "n_done": 6
     },
     "sft_metamath_magicoder_final": {
       "gsm8k": 0.18,
@@ -329,36 +329,89 @@
       "note": "combined_large_200k 2-epoch lr=5e-5, ck22 — 2ep≈1ep(30.3%), no gain from 2nd epoch"
     },
     "sft_balanced_295k_600k_final": {
-      "gsm8k": 0.37, "math": 0.27, "humaneval": 0.27, "mbpp": 0.28, "bbh": 0.70, "mmlu": 0.36,
-      "l2_avg": 37.5, "n_done": 6, "note": "600k base + balanced_295k lr=5e-5 — BEST"
+      "gsm8k": 0.37,
+      "math": 0.27,
+      "humaneval": 0.27,
+      "mbpp": 0.28,
+      "bbh": 0.7,
+      "mmlu": 0.36,
+      "l2_avg": 37.5,
+      "n_done": 6,
+      "note": "600k base + balanced_295k lr=5e-5 — BEST"
     },
     "sft_metamath_50k_600k_final": {
-      "gsm8k": 0.44, "math": 0.16, "humaneval": 0.35, "mbpp": 0.00, "bbh": 0.72, "mmlu": 0.35,
-      "l2_avg": 33.67, "n_done": 6
+      "gsm8k": 0.44,
+      "math": 0.16,
+      "humaneval": 0.35,
+      "mbpp": 0.0,
+      "bbh": 0.72,
+      "mmlu": 0.35,
+      "l2_avg": 33.67,
+      "n_done": 6
     },
     "sft_openhermes_50k_600k_final": {
-      "gsm8k": 0.25, "math": 0.19, "humaneval": 0.37, "mbpp": 0.00, "bbh": 0.71, "mmlu": 0.30,
-      "l2_avg": 30.33, "n_done": 6
+      "gsm8k": 0.25,
+      "math": 0.19,
+      "humaneval": 0.37,
+      "mbpp": 0.0,
+      "bbh": 0.71,
+      "mmlu": 0.3,
+      "l2_avg": 30.33,
+      "n_done": 6
     },
     "sft_combined_math_80k_600k_final": {
-      "gsm8k": 0.31, "math": 0.17, "humaneval": 0.37, "mbpp": 0.03, "bbh": 0.78, "mmlu": 0.32,
-      "l2_avg": 33.0, "n_done": 6
+      "gsm8k": 0.31,
+      "math": 0.17,
+      "humaneval": 0.37,
+      "mbpp": 0.03,
+      "bbh": 0.78,
+      "mmlu": 0.32,
+      "l2_avg": 33.0,
+      "n_done": 6
     },
     "sft_metamath_200k_600k_final": {
-      "gsm8k": 0.39, "math": 0.16, "humaneval": 0.31, "mbpp": 0.03, "bbh": 0.63, "mmlu": 0.29,
-      "l2_avg": 30.17, "n_done": 6, "note": "more metamath data (200k>50k) but gsm8k drops 44→39"
+      "gsm8k": 0.39,
+      "math": 0.16,
+      "humaneval": 0.31,
+      "mbpp": 0.03,
+      "bbh": 0.63,
+      "mmlu": 0.29,
+      "l2_avg": 30.17,
+      "n_done": 6,
+      "note": "more metamath data (200k>50k) but gsm8k drops 44→39"
     },
     "sft_magicoder_245k_final": {
-      "gsm8k": 0.33, "math": 0.14, "humaneval": 0.17, "mbpp": 0.26, "bbh": 0.59, "mmlu": 0.26,
-      "l2_avg": 29.17, "n_done": 6, "note": "pure code SFT hurts humaneval (base 28→17)"
+      "gsm8k": 0.33,
+      "math": 0.14,
+      "humaneval": 0.17,
+      "mbpp": 0.26,
+      "bbh": 0.59,
+      "mmlu": 0.26,
+      "l2_avg": 29.17,
+      "n_done": 6,
+      "note": "pure code SFT hurts humaneval (base 28→17)"
     },
     "sft_math_heavy_300k_600k_final": {
-      "gsm8k": 0.32, "math": 0.33, "humaneval": 0.36, "mbpp": 0.02, "bbh": 0.66, "mmlu": 0.27,
-      "l2_avg": 32.67, "n_done": 6, "note": "336k (200k metamath+50k openmath2+31k numinamath+15k real_math+41k openhermes, no code)"
+      "gsm8k": 0.32,
+      "math": 0.33,
+      "humaneval": 0.36,
+      "mbpp": 0.02,
+      "bbh": 0.66,
+      "mmlu": 0.27,
+      "l2_avg": 32.67,
+      "n_done": 6,
+      "note": "336k (200k metamath+50k openmath2+31k numinamath+15k real_math+41k openhermes, no code)"
     },
     "sft_metamath_200k_oh_600k_final": {
-      "gsm8k": 0.38, "math": 0.28, "humaneval": 0.43, "mbpp": 0.00, "bbh": null, "mmlu": null,
-      "l2_avg": 27.25, "n_done": 4, "note": "bbh RUNNING, mmlu PENDING"
+      "gsm8k": 0.38,
+      "math": 0.28,
+      "humaneval": 0.43,
+      "mbpp": 0.0,
+      "bbh": 0.73,
+      "mmlu": 0.3,
+      "l2_avg": 35.33,
+      "n_done": 6,
+      "note": "200k metamath + 50k openhermes, 600k base; openhermes boosts humaneval+15pp/bbh+13pp vs pure metamath_200k"
     }
   }
 }
