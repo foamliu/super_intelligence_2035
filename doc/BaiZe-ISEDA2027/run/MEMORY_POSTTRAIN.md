@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [04:46] **wake3642 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step1240/12311=10.1% 9.2s/step loss=0.24-0.34 ETA~28.2h→~08:55 12-31, ckpt@1000已落盘) / focused_150k(GPU4 PID1845519 step910/4687=19.4% 12.6s/step loss=0.22-0.97 ETA~13.2h→~17:55 12-30, ckpt@500已落盘)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352)。posttrain loop 活(PID1883074)。vision.17 活(loop PID1848345, MLLM train.py PID1882758 on GPU6, MEMORY mtime 03:57)。GPU0-3=root(45GB,0%) GPU4=28.5GB/99% GPU5=43.4GB/100% GPU6=26.4GB(vision) GPU7=idle。inbox RUN_ID374→.29 harness, 无 posttrain 令。git HEAD=origin/main=5332a747b3 behind=0。base L2=23.5%, best SFT=balanced_295k_600k=37.5%, target=58.5%(MiniCPM5-2B)。**下轮计划**: 监控 2 SFT; focused done(~18:00 12-30)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
+> [04:32] **wake3641 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step1170/12311=9.5% 9.2s/step loss=0.18-0.41 ETA~28h→~08:30 12-31, ckpt@1000已落盘) / focused_150k(GPU4 PID1845519 step850/4687=18.1% 12.6s/step loss=0.23-1.25 ETA~13.3h→~18:00 12-30, ckpt@500已落盘)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352)。posttrain loop 活(PID1883074)。vision.17 活(loop PID1848345)。GPU0-3=root(45GB,0%) GPU4=28.5GB/100% GPU5=43.4GB/100% GPU6=20.2GB/85%(vision) GPU7=idle。inbox RUN_ID374→.29 harness, 无 posttrain 令。git behind=0。base L2=23.5%(gsm8k11/math9/he28/mbpp2/bbh60/mmlu31), best SFT=balanced_295k_600k=37.5%, target=58.5%(MiniCPM5-2B)。**下轮计划**: 监控 2 SFT; focused done(~18:00 12-30)→wait_l2_v4 自动起 L2 6/6; metamath done(~08:30 12-31)→L2 6/6。
 >
-> 📦 **wake3624~3641（2026-12-30 02:1x~04:32 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→1240 / focused step190→910); ckpt@500+@1000 落盘; relay/loop/vision.17 活; 无新令。
+> 📦 **wake3624~3640（2026-12-30 02:1x~04:27 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→1170 / focused step190→850); ckpt@500+@1000 落盘; relay/loop/vision.17 活; 无新令。
 >
 > 📦 **wake3624~3632（2026-12-30 02:1x~03:25 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→710 / focused step190→520→580); metamath+focused 首ckpt@500 落盘; relay/loop/vision.17 活; 无新令。
 >
