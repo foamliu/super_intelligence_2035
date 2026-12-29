@@ -1974,3 +1974,7 @@
 
 **本轮快照（r653 · 2026-12-30 04:00 时窗）**：累计 **1529** 条（r653 +3：#1527 Humanity's Last Exam（arXiv 2025 / Nature 2026，OA 1,350）/ #1528 Terminal-Bench（arXiv 2026，OA 942）/ #1529 Scaling deep learning for materials discovery（GNoME，Nature 2023，OA 2,774）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1476–#1480 全文与 r652 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；查询日 2026-12-30）。
 
+---
+
+**本轮快照（r654 · 2026-12-30 03:1x 实际时窗）**：累计 **1532** 条（r654 +3：#1530 Learn to Explain / ScienceQA（NeurIPS 2022，OA 3,402）/ #1531 Efficient Guided Generation for Large Language Models（FSM 引导解码，OA 907）/ #1532 InstructPix2Pix（CVPR 2023，OA 4,489）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1481–#1486 全文与 r653 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；查询日 2026-12-30）。
+
