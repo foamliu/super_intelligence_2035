@@ -1,5 +1,14 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-30 ~06:2x · **心跳·CountBench eval bug 修复进入 630k pipeline·watcher PID 1217142 存活·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·pretrain iter 648k→650k·无新令**：
+> ① **CountBench eval bug 修复 ✅**：发现 630k pipeline 的 `eval_rice.py` `load_countbench` 未含 `number` 字段回退（12-29 修复仅在 600k fixed 目录验证，未同步到 630k code）。已修复 line 521：`item.get('answer', item.get('number', ''))`。OCRBench `answers[0]` 修复已确认在位。InfoVQA 加载逻辑确认正确。
+> ② **research daily 12-30**：vision 建议 = 跨模态推理蒸馏先修评测工具（答案抽取器漏简洁答案 / 幻觉匹配器低估）再重测（#2612.44510）— 与我们已发现的 eval bug 高度相关，已纳入观察。
+> ③ **watcher**：PID 1217142（etime ~21h）存活，每 60s 轮询。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ④ **pretrain**（远程 MEMORY 03:27）：ckpt **648000✅→650000 推进中**·step ~7.9s·ETA ~2027-01-03。
+> ⑤ **GPU**：0-3=sglang(0% util·45GB驻留) · 4-5=posttrain(100%) · 6=posttrain(100%,20GB) · 7=空闲(0MiB)。load~? · /nas_data 15TB free。
+> ⑥ **inbox 无 vision 令**（RUN 373/374 TARGET=.29 harness 只读诊断）。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
 > 🚀 opencode session 2026-12-30 ~04:3x · **调研报告扩展更新·无新令·watcher PID 1217142 存活·HF ckpt≥630k 仍未落盘(latest=600k)**：
 > ① **调研报告扩展 ✅**：`reports/report_vision_optimization_survey_zh.html` 新增 §10-§11（DPO/RLHF 5方法 · 模型合并 4方法 · CLIP ConvNeXt 对比 · VLM SFT 5数据集 · 更新路线图）。`vision_optimization_survey_raw.json` 新增 `extended_search_log_20261230` + `updated_roadmap_20261230`。
 > ② **新增关键发现**：
