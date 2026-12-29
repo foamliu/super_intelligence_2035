@@ -12,20 +12,23 @@ set -euo pipefail
 #   - instances/ dir populated
 
 set -a
-export MODEL="deepseek-v4-pro-cloud"
+export MODEL="deepseek-v4-pro-fp4"
+export HARNESS_MODEL="deepseek-v4-pro-fp4"
+export MODEL_SUFFIX="deepseek-v4-pro-fp4"
 export RUN_TAG="1213_deepseek6x500"
 export HARNESS="cline-patched"
 export HARNESS_NAME="cline-patched"
 export TIMEOUT=3600
 export WORKERS=4
-export GW_PROXY_PORT=9100
+export GW_PROXY_PORT=9106
 export CLINE_THINKING="medium"
 export CLINE_COMPACTION="basic"
 export GW_USAGE_LOG="/tmp/gw_proxy_usage_rerun_arm4_3600s.jsonl"
-export PRED_SUBDIR="swebench_verified_full/predictions_ablate_4_${RUN_TAG}"
+export PRED_SUBDIR="predictions_ablate_4_${RUN_TAG}"
 export IDS_FILE="swebench_verified_full/manifests/rerun_arm4_cline_3600s.txt"
 export EVAL_TAG="ablate_4_${RUN_TAG}_"
 export RUN_ID_PREFIX="verified_full_ablate_4_${RUN_TAG}"
+export WORKDIR_TAG="_ablate_4_${RUN_TAG}"
 set +a
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -43,40 +46,32 @@ echo "  IDs file: $IDS_FILE ($(wc -l < "$IDS_FILE" 2>/dev/null || echo 0) instan
 echo "  Start: $(date)"
 echo "============================================"
 
-# Step 1: Start gw_proxy on $GW_PROXY_PORT (if not already running)
+# Step 1: Verify gw_proxy on $GW_PROXY_PORT is healthy (must already be running for deepseek-v4-pro)
+echo "[setup] Checking gw_proxy on port $GW_PROXY_PORT..."
 if ! ss -tln | grep -q ":${GW_PROXY_PORT} "; then
-    echo "[setup] Starting gw_proxy on port $GW_PROXY_PORT..."
-    # GW_API_KEY is read from .personal_key.env (not committed to repo)
-    if [ -f "$HOME/.personal_key.env" ]; then
-        source "$HOME/.personal_key.env"
-    fi
-    if [ -f "$HOME/.project_key.env" ]; then
-        source "$HOME/.project_key.env"
-    fi
-    GW_API_KEY="${GW_API_KEY:-}" GW_PROXY_PORT="$GW_PROXY_PORT" \
-        GW_USAGE_LOG="$GW_USAGE_LOG" \
-        python3 /nas_train/app.e0031982/harness_work/gw_proxy.py \
-        > /tmp/gw_proxy_rerun_arm4.log 2>&1 &
-    GW_PID=$!
-    echo "[setup] gw_proxy PID=$GW_PID"
-    sleep 3
-    if ! ss -tln | grep -q ":${GW_PROXY_PORT} "; then
-        echo "[ERROR] gw_proxy failed to start on port $GW_PROXY_PORT"
-        cat /tmp/gw_proxy_rerun_arm4.log
-        exit 1
-    fi
-    echo "[setup] gw_proxy listening on $GW_PROXY_PORT"
-else
-    echo "[setup] gw_proxy already running on $GW_PROXY_PORT"
+    echo "[ERROR] gw_proxy not running on port $GW_PROXY_PORT. Start it first:"
+    echo "  GW_API_KEY=<key> GW_PROXY_PORT=$GW_PROXY_PORT python3 /nas_train/app.e0031982/harness_work/gw_proxy.py &"
+    exit 1
 fi
+# Quick health check
+HEALTH=$(curl -s -m 5 http://127.0.0.1:${GW_PROXY_PORT}/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{"model":"deepseek-v4-pro-cloud","messages":[{"role":"user","content":"hi"}],"max_tokens":5}' 2>/dev/null \
+    | python3 -c "import sys,json; d=json.load(sys.stdin); print('OK' if d.get('choices') else 'FAIL')" 2>/dev/null || echo "FAIL")
+if [ "$HEALTH" != "OK" ]; then
+    echo "[ERROR] gw_proxy on port $GW_PROXY_PORT is not healthy"
+    exit 1
+fi
+echo "[setup] gw_proxy on $GW_PROXY_PORT is healthy"
 
 # Step 2: Backup the 54 existing prediction files (they have empty patches, safe to overwrite)
-BACKUP_DIR="${PRED_DIR}/_backup_3600s_rerun_$(date +%Y%m%d_%H%M%S)"
+PRED_DIR_ABS="swebench_verified_full/predictions_ablate_4_${RUN_TAG}"
+BACKUP_DIR="${PRED_DIR_ABS}/_backup_3600s_rerun_$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$BACKUP_DIR"
 echo "[backup] Backing up 54 existing predictions to $BACKUP_DIR"
 while IFS= read -r iid; do
     [ -z "$iid" ] && continue
-    src="${PRED_DIR}/${HARNESS_NAME}__${iid}.json"
+    src="${PRED_DIR_ABS}/${HARNESS_NAME}__${iid}.json"
     if [ -f "$src" ]; then
         cp "$src" "$BACKUP_DIR/"
     fi
@@ -88,7 +83,7 @@ echo "[cleanup] Removing 54 existing prediction files..."
 removed=0
 while IFS= read -r iid; do
     [ -z "$iid" ] && continue
-    src="${PRED_DIR}/${HARNESS_NAME}__${iid}.json"
+    src="${PRED_DIR_ABS}/${HARNESS_NAME}__${iid}.json"
     if [ -f "$src" ]; then
         rm -f "$src"
         removed=$((removed + 1))
