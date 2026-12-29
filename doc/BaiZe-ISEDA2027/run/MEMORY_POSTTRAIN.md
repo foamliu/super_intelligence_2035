@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:50] **wake3629 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step500/12311=4.1% 9.2s/step loss=0.26 ETA~30h→~09:00 12-31, **首ckpt@500已落盘@02:50**) / focused_150k(GPU4 PID1845519 step370/4687=7.9% 12.4s/step loss=0.45[spiky 0.33→1.10→0.45] ETA~14.8h→~17:38 12-30, 首ckpt@500~03:15)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352 @02:27)。loop 活(PID1883074)。vision.17 活(loop PID1848345, train PID1882758 GPU6 24GB, MEMORY mtime 01:31)。GPU0-3=root(96%) GPU4=28.5GB/100% GPU5=30.8GB/100% GPU6=24.4GB(vision) GPU7=idle。inbox RUN_ID374→.29 harness 无 posttrain 令。git 0/0。**下轮计划**: 监控 2 SFT; focused_150k done(~17:38)→wait_l2_v4 自动起 L2 6/6; metamath_394k done(~09:00 12-31)→L2 6/6。
+> [02:57] **wake3630 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step540/12311=4.4% 9.2s/step loss=0.20↓ ETA~30.2h→~09:08 12-31, 首ckpt@500已落盘@02:50) / focused_150k(GPU4 PID1845519 step400/4687=8.5% 12.4s/step loss=0.53[spiky 0.33→1.10→0.45→0.53] ETA~14.75h→~17:42 12-30, 首ckpt@500~03:15)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352 @02:28)。loop 活(PID1883074)。vision.17 活(loop PID1848345 6d7h, MEMORY mtime 01:31)。GPU0-3=root(99%) GPU4=28.5GB/100% GPU5=30.8GB/100% GPU6=20GB(vision 92%) GPU7=idle。inbox RUN_ID374→.29 harness 无 posttrain 令。git 0/0。**下轮计划**: 监控 2 SFT; focused done(~17:42)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:08 12-31)→L2 6/6。
 >
-> 📦 **wake3624~3628（2026-12-30 02:1x~02:4x · 心跳 · 已归档）**：2 SFT 健康(metamath step250→500 / focused step190→370); metamath 首ckpt@500 落盘; relay/loop/vision.17 活; 无新令。
+> 📦 **wake3624~3629（2026-12-30 02:1x~02:5x · 心跳 · 已归档）**：2 SFT 健康(metamath step250→540 / focused step190→400); metamath 首ckpt@500 落盘@02:50; relay/loop/vision.17 活; 无新令。
 >
 > 📦 **wake3571~3623（2026-12-29 17:2x~12-30 02:1x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→78.5%(后 HUNG→01:23重启); focused_150k 10.2%→58.9%(后 HUNG→01:23重启); math_heavy 5/6→6/6 DONE(l2_avg=32.67%); metamath_200k_oh L2 6/6 DONE=35.33%(2nd best); aggregate_l2.py bug 修+symlink; l2_summary bug 修(metamath_200k_oh 27.25→35.33; minicpm5_2b_ref 3374.9→58.5); wait_l2_v3 死→v4 重建; 无新令。
 >
