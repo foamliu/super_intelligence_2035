@@ -512,6 +512,30 @@
       },
       "l2_avg": 0.27,
       "completed": "6/6"
+    },
+    "sft_math_heavy_300k_600k": {
+      "scores": {
+        "gsm8k": 0.32,
+        "math": 0.33,
+        "humaneval": 0.36,
+        "mbpp": 0.02,
+        "bbh": 0.66,
+        "mmlu": 0.27
+      },
+      "l2_avg": 0.3267,
+      "completed": "6/6"
+    },
+    "sft_metamath_200k_oh_600k": {
+      "scores": {
+        "gsm8k": 0.38,
+        "math": 0.28,
+        "humaneval": 0.43,
+        "mbpp": 0.0,
+        "bbh": 0.73,
+        "mmlu": 0.3
+      },
+      "l2_avg": 0.3533,
+      "completed": "6/6"
     }
   }
 }
