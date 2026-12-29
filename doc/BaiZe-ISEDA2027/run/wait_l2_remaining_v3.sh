@@ -38,7 +38,7 @@ run_l2_set() {
     echo "[$(date '+%F %T')] DONE  $tag $task rc=$?" >> "$LOG"
   done
   echo "[$(date '+%F %T')] aggregating $tag" >> "$LOG"
-  cd "$RUN_DIR" && python3 "$SCRIPT_DIR/aggregate_l2.py" --results-dir "$OUTBASE" --tag "$tag" >> "$LOG" 2>&1
+  cd "$RUN_DIR" && python3 "$SCRIPT_DIR/aggregate_l2.py" "$OUTBASE" >> "$LOG" 2>&1
   echo "[$(date '+%F %T')] DONE aggregate $tag" >> "$LOG"
 }
 

@@ -1,0 +1,20 @@
+{
+  "model": "sft_math_heavy_300k_600k_final",
+  "base": "hf_iter_600000",
+  "data": "sft_math_heavy_300k.jsonl (336k: 200k metamath + 50k openmath2 + 31k numinamath + 15k real_math + 41k openhermes, no code)",
+  "lr": "5e-5",
+  "epochs": 1,
+  "harness": "HF transformers CPU-only",
+  "limit": 100,
+  "results": {
+    "gsm8k": 0.32,
+    "math": 0.33,
+    "humaneval": 0.36,
+    "mbpp": 0.02,
+    "bbh": 0.66,
+    "mmlu": 0.27
+  },
+  "l2_avg": 0.3267,
+  "timestamp": "2026-12-30 00:35",
+  "note": "math_heavy SFT on 600k base. l2_avg=32.67% < balanced_295k_600k 37.5%. mbpp=2% very low (no code data). bbh=66% strong."
+}
