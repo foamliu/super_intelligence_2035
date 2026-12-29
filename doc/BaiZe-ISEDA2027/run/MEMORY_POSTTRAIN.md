@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:0x] **wake3587 · 心跳**: relay 活(PID1619109 ppid=1 1h17m). loop 活(PID1546627). **metamath_394k_600k SFT** GPU5 PID744405 step7640/12311(62.1%) loss=0.28 9.1s/step ETA~12-30~08:00. **focused_150k_600k SFT** GPU4 PID1489653 step1290/4687(27.5%) loss=0.51 12.4s/step ETA~12-30~08:00. **math_heavy_300k L2**: gsm8k=32% DONE, math=33% DONE, humaneval RUNNING(PID1629068 1h). **metamath_200k_oh L2**: gsm8k=38% DONE, math RUNNING(PID1602519 1h44m), humaneval RUNNING(PID1625484 1h08m). wait_l2_remaining_v3.sh(PID1522275) 活. GPU0-3=root GPU4=100% GPU5=100% GPU6-7=idle. vision.17 活(loop PID1848345). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k). git pull --rebase OK. **下轮计划**: 等 eval 完成→wait_l2 串余集; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
+> [20:1x] **wake3588 · 心跳**: relay 活(PID1619109 ppid=1). loop 活(PID1546627). **metamath_394k_600k SFT** GPU5 PID744405 step7690/12311(62.5%) loss=0.21 9.1s/step ETA~12-30~07:50. **focused_150k_600k SFT** GPU4 PID1489653 step1320/4687(28.2%) loss=0.47 12.4s/step ETA~12-30~07:45. **math_heavy_300k L2**: gsm8k=32% DONE, MATH=33% DONE, humaneval RUNNING(PID1629068 ~1h08m). **metamath_200k_oh L2**: gsm8k=38% DONE, MATH RUNNING(PID1602519 ~1h48m), humaneval RUNNING(PID1625484 stray ppid=1 ~1h12m). wait_l2_remaining_v3.sh(PID1522275) 活. GPU0-3=root GPU4=100% GPU5=100% GPU6-7=idle. vision.17 活(MEMORY mtime 17:47). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k). git pull --rebase OK. **下轮计划**: 等 eval 完成→wait_l2 串余集; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
+>
+> 📦 **wake3587（2026-12-29 20:0x · 心跳 · 已归档）**：relay 活; metamath_394k 62.1%; focused_150k 27.5%; math_heavy gsm8k=32% MATH=33% DONE humaneval RUNNING; metamath_200k_oh gsm8k=38% MATH+humaneval RUNNING; 无新令。
 >
 > 📦 **wake3586（2026-12-29 19:4x · 心跳 · 已归档）**：relay 去重; metamath_394k 61.0%; focused_150k 25.4%; math_heavy gsm8k=32% MATH=33% DONE; metamath_200k_oh gsm8k=38% MATH+humaneval RUNNING; 无新令。
 >
@@ -110,8 +112,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **focused_150k_600k SFT** (PID 1489653): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep. step1040/4687(22.2%) loss~0.24-0.61 12.4s/step ETA~12.6h→12-30~07:50 | ✅ 训练中 |
-| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step7310/12311(59.4%) loss~0.05-0.34 9.1s/step ETA~12.6h→12-30~07:50 | ✅ 训练中 |
+| 4 | **focused_150k_600k SFT** (PID 1489653): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep. step1320/4687(28.2%) loss~0.34-0.53 12.4s/step ETA~11.6h→12-30~07:45 | ✅ 训练中 |
+| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step7690/12311(62.5%) loss~0.11-0.21 9.1s/step ETA~11.7h→12-30~07:50 | ✅ 训练中 |
 | 6 | math_heavy_300k L2: gsm8k=32% DONE, MATH=33% DONE(NEW!), humaneval RUNNING(PID1629068); metamath_200k_oh L2: gsm8k=38% DONE, MATH RUNNING(PID1602519), humaneval RUNNING(PID1625484). CPU-only(Mamba2 ref fallback, 无 mamba_ssm/causal_conv1d) | ✅ eval 中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
