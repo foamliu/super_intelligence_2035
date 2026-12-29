@@ -1,5 +1,14 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-29 21:1x · **心跳·12-29 调研令已交付✅·watcher PID 1217142 存活(~12h)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·pretrain iter 646000→648000·无新令**：
+> ① **12-29 调研令 ✅ 已交付**：`reports/report_vision_optimization_survey_zh.html`（266行·9节）+ `reports/vision_optimization_survey_raw.json`（含 search_log）。覆盖 5 方向：评测 bug 诊断(3个0%中2个无效) / Vision Encoder 替代(6候选·首选 InternViT-300M) / 训练数据优化(5策略·P0=增加 OCR 密集数据) / 训练策略(4策略·P0=动态分辨率) / DPO+Model Merging+小VLM。关键洞察：LLaVA-OV-1.5 同样用 RiCEViT 但 8B 达 ChartQA=86.5% → 短板主因=数据不足(558K+3M+780K vs 85M+22M)+固定 560px+2B LLM 容量。commit `6ff591c57b`。
+> ② **watcher**：PID 1217142（etime ~12h）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。日志 `/tmp/watch_any_ckpt.log` 仅 start 行。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ③ **pretrain**（远程 MEMORY 19:59）：ckpt **646000✅ 已落盘→648000 推进中**·step ~8.0s·ETA ~2027-01-03。L1 640000=59.25% / L2 640000=20.50%。
+> ④ **GPU**：0-3=sglang · 4-5=posttrain · 6=posttrain · 7=空闲。load~190 · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**。
+> ⑥ **research daily 12-29**：vision 建议(VLA/WAM 受控比较)与当前 MLLM benchmark 优化无直接关联，忽略。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
 > 🚀 opencode session 2026-12-29 16:3x · **调研报告更新：补充 web 搜索 query/URL 记录 + 3 项新发现**：
 > **更新内容**：
 > - JSON 补充 `search_log`（8 条 cimi_search 查询 + source URL 记录），每个 candidate 附 `search_query` / `source_urls` / `verified` 字段。
