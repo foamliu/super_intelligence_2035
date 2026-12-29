@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:17] **wake3625 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step280/12311=2.3% 9.2s/step loss=0.15-0.55 ETA~30.5h → ~08:50 12-31) / focused_150k(GPU4 PID1845519 step210/4687=4.5% 12.4s/step loss=0.27-0.70 ETA~15.4h → ~17:40 12-30)。首个 ckpt@step500(metamath~02:53/focused~02:48) 尚未到。wait_l2_v4(PID1867676) 活。relay 活(PID1725645 @01:22)。loop 活(PID1546627 6d)。vision.17 活(loop PID1848345 6d)。GPU0-3=root(94-96%) GPU4=28.5GB/100% GPU5=42.5GB/100% GPU6-7=idle。inbox RUN_ID374→.29 harness 无 posttrain 令。**下轮计划**: 监控 2 SFT; focused_150k 先 done(~17:40)→wait_l2_v4 自动起 L2 6/6; metamath_394k done(~08:50 12-31)→L2 6/6。
+> [02:27] **wake3626 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step350/12311=2.8% 9.2s/step loss=0.23 ETA~30h → ~08:30 12-31) / focused_150k(GPU4 PID1845519 step260/4687=5.5% 12.4s/step loss=1.28 spike ETA~15h → ~17:30 12-30)。首个 ckpt@step500 尚未到(metamath~02:53/focused~02:48)。wait_l2_v4(PID1867676) 活。**relay 死→重启**(旧 PID1725645 已退→新 PID1880352 @02:27)。**loop 死**(PID1546627 不在→本 wake 后重启)。vision.17 活(loop PID1848345, MEMORY mtime 01:31, 下载 dataset 02:26, GPU6-7 idle)。GPU0-3=root(95-96%) GPU4=28.5GB/100% GPU5=42.5GB/100% GPU6-7=idle。inbox RUN_ID374→.29 harness 无 posttrain 令。git behind 5 commits(harness/pretrain/research)。**下轮计划**: 监控 2 SFT; focused_150k 先 done(~17:30)→wait_l2_v4 自动起 L2 6/6; metamath_394k done(~08:30 12-31)→L2 6/6; 本 wake 后重启 loop。
 >
-> [02:12] **wake3624 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step250/12311=2.0% 9.2s/step loss=0.21-0.61 ETA~30.6h) / focused_150k(GPU4 PID1845519 step190/4687=4.1% 12.4s/step loss=0.20-0.77 ETA~15.5h)。wait_l2_v4 活。relay/loop/vision.17 活。inbox 无 posttrain 令。
+> 📦 **wake3624~3625（2026-12-30 02:1x~02:2x · 心跳 · 已归档）**：2 SFT 健康(metamath step250→280 / focused step190→210); relay/loop/vision.17 活; 无新令。
 >
 > 📦 **wake3571~3623（2026-12-29 17:2x~12-30 02:1x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→78.5%(后 HUNG→01:23重启); focused_150k 10.2%→58.9%(后 HUNG→01:23重启); math_heavy 5/6→6/6 DONE(l2_avg=32.67%); metamath_200k_oh L2 6/6 DONE=35.33%(2nd best); aggregate_l2.py bug 修+symlink; l2_summary bug 修(metamath_200k_oh 27.25→35.33; minicpm5_2b_ref 3374.9→58.5); wait_l2_v3 死→v4 重建; 无新令。
 >
