@@ -1,6 +1,6 @@
 WAITING: 0
-> 📋 **心跳（22:01·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **646000✅ 已落盘（18:39）→648000 推进中/700000**（`latest_checkpointed_iteration.txt`=646000·master.log **22:01 仍写**·step **7.68–8.29s≈8.0s**·TFLOP/s 875–944·**0 NaN/0 OOM**）·**inbox 无 pretrain 令**（RUN 373/374 均 `TARGET: 29`=harness 只读诊断，非本线）·**L1 640000 ✅ Avg=59.25%** / **L2 640000 ✅ 六集全 DONE Avg=20.50%**（`.29` autoq 活·L1 PID **97595** / L2 PID **142835** 等 650000·sleep 300s 循环正常·`.12` 8 卡 util 100% ~75GiB/卡）·next ckpt **648000**（~23:03）·next eval **650000**。
-> 📦 19:39 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中·L1/L2 640000 DONE）已归档 → daily-memories/2026-12-29.md。
+> 📋 **心跳（22:04·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **646000✅ 已落盘（18:39）→648000 推进中/700000**（`latest_checkpointed_iteration.txt`=646000·master.log **22:04 仍写**·step **7.79–8.05s≈7.9s**·TFLOP/s 900–930·**0 NaN/0 OOM**）·**inbox 无 pretrain 令**（RUN 373/374 均 `TARGET: 29`=harness 只读诊断，非本线）·**L1 640000 ✅ Avg=59.25%** / **L2 640000 ✅ 六集全 DONE Avg=20.50%**（`.29` autoq 活·L1 PID **97595** / L2 PID **142835** 等 650000·sleep 300s 循环正常·`.12` 8 卡 util 100% ~75GiB/卡）·next ckpt **648000**（~23:03）·next eval **650000**。
+> 📦 22:01 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中·L1/L2 640000 DONE）已归档 → daily-memories/2026-12-29.md。
 > 📦 19:05 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中·L1 640000=59.25%/L2 640000=20.50%）已归档 → daily-memories/2026-12-29.md。
 > 📦 17:39 巡检心跳（无新令·训练健康·ckpt 644000✅·L1 640000=59.25%/L2 640000=20.50%）已归档 → daily-memories/2026-12-29.md。
 > 📦 13:08~13:52 巡检心跳（无新令·训练健康·ckpt 642000✅·L1 640000=59.25%/L2 640000=20.50%）已归档 → daily-memories/2026-12-29.md。
@@ -33,7 +33,7 @@ WAITING: 0
 > 📋 **SVG修复（15:20·12-10·用户令）· ✅ 完成** · 原报告依赖CDN Chart.js→无网白板 · 改纯Python内联SVG(make_svg_line_chart) · 3图(loss/grad/lr)全部SVG化·0外部依赖 · 原地覆盖 reports/s2_training_health_check_zh.html
 > 📋 **#5300 心跳（13:24·12-07）· ✅ S1/S2 重叠.npy文档级实测任务闭合** · 实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · 逐类web 1.14%/code 0.07%/math 18.51% · vs #4221旧52.16%→降幅48.0pp · **交付**：reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html + pretrain/measure_s1s2_overlap_npy.py
 > 📦 12-15~12-24 全部例行巡检心跳已归档 → daily-memories/2026-12-{15..24}.md（含 12-16 令闭环 / S1S2重叠实测闭合 4.1850% / chat_template / L1+L2 逐万 ckpt 评测历史 / S2健康检查 / SVG修复）
-## 进度快照（#646k✅ iter · 2026-12-29 22:01 巡检）· WAITING=0
+## 进度快照（#646k✅ iter · 2026-12-29 22:04 巡检）· WAITING=0
 
 **production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 当前 iter=**646000✅ 已落盘（18:39）→648000 推进中/700000**（master.log=/tmp/baize_s1_baize2b_master.log 仍写 22:01·step 稳态 **7.68–8.29s≈8.0s**·0 nan/0 skip/0 OOM·两机 16 卡全跑 `.12`=rank0 + `.29`=rank1）· **raw ckpt 最新=646000 ✅·next 648000（`/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints`，`latest_checkpointed_iteration.txt`=646000）** · **L1 640000 ✅ DONE 06:47 Avg=59.25%（gguf llama.cpp·`.29` autoq）** · **L2 640000 ✅ 六集全 DONE 10:56 Avg=20.5%（gsm8k 6.0%·math 4.0%·humaneval 22.0%·mbpp 1.0%·bbh 60.0%·mmlu 30.0%）** · 拓扑核验:torchrun master_addr=10.239.2.12·.12=node_rank0·.29=node_rank1·blockwise FP8·flash·WSD lr=1e-3 · **⚠️ eval 已迁 `.29`（`.12` 无 autoq ✅）；`.29` autoq 活（L1 PID 97595 / L2 PID 142835·19:47 sleeping 300s 等 650000）；`.12` 内存 `available ~46G`（S2 32-worker 固有，内存根治待 S3/Decay 令 B，S2 期不动）**
 **S1/S2 重叠 .npy 实测**：**✅ 已闭合(#5300·12-07令)** · .npy文档级实测重叠=4.1850%(3,749,783/89.6M) · 45 wrapping分片 · vs #4221旧52.2%降幅48.0pp/92.0%相对 · 交付: reports/s1s2_overlap_measured_9src_cursor.json + report_..._zh.html
@@ -66,4 +66,4 @@ WAITING: 0
    - **@640k ✅ COMPLETE**: Avg=20.5% · gsm8k=6.0%·math=4.0%·humaneval=22.0%·mbpp=1.0%·bbh=60.0%·mmlu=30.0%（六集全 DONE@10:56 落盘 `lm_eval_results/hf_iter_640000_l2/l2_summary.json`）
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
-**下一步**: 监控训练健康·iter=646000 已落盘（18:39）→648000 推进中（next ckpt 648000，~8.0s/步）·**L1 640000 ✅ DONE Avg=59.25%；L2 640000 ✅ 六集全 DONE Avg=20.5%（10:56）**·无新令（inbox RUN 373/374 均 TARGET 29=harness，非本线）·next eval **650000**·**内存根治（S3/Decay 起训前改 dataloader 代码 3 条 + num_workers 4→2）为下一阶段待办，S2 期不动**·git 本线走 worktree 隔离提交（共享树 `.git/index.stash.*.lock` 3 个 stale，不碰）
+**下一步**: 监控训练健康·iter=646000 已落盘（18:39）→648000 推进中（next ckpt 648000 ~23:03，~7.9s/步）·**L1 640000 ✅ DONE Avg=59.25%；L2 640000 ✅ 六集全 DONE Avg=20.5%（10:56）**·无新令（inbox RUN 373/374 均 TARGET 29=harness，非本线）·next eval **650000**·**内存根治（S3/Decay 起训前改 dataloader 代码 3 条 + num_workers 4→2）为下一阶段待办，S2 期不动**·git 本线走 worktree 隔离提交（共享树 `.git/index.stash.*.lock` 3 个 stale，不碰）
