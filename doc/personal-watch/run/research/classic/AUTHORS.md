@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 04:00 时窗 · r655）**：作者 **4195** 人（编号最大 **4195**，本轮 **+15**）：`#1533 Orca` → 新 **#4181 Gyeong-In Yu / #4182 Joo Seong Jeong / #4183 Geon-Woo Kim / #4184 Soojeong Kim / #4185 Byung-Gon Chun**（5；论文时 Seoul National University / FriendliAI〔PDF 首页〕；只建档）；`#1534 DiskANN` → 新 **#4186 Suhas Jayaram Subramanya / #4187 Fnu Devvrit / #4188 Harsha Vardhan Simhadri / #4189 Ravishankar Krishnawamy / #4190 Rohan Kadekodi**（5；论文时 Carnegie Mellon University / University of Texas at Austin / Microsoft Research India〔PDF 首页 + NeurIPS 页面〕；只建档）；`#1535 Grounded Language-Image Pre-training（GLIP）` → 新 **#4191 Liunian Harold Li / #4192 Haotian Zhang / #4193 Yiwu Zhong / #4194 Lu Yuan / #4195 Jenq-Neng Hwang**（5；论文时 UCLA / Microsoft Research / University of Washington / University of Wisconsin-Madison / Microsoft Cloud and AI / International Digital Economy Academy〔PDF v2 首页〕；只建档；既有 **Pengchuan Zhang #3538 / Jianwei Yang #531 / Chunyuan Li #28 / Lijuan Wang #3269 / Lei Zhang #3544 / Kai-Wei Chang #4174 / Jianfeng Gao #1907** 增补 #1535 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 03:1x 实际时窗 · r654）**：作者 **4180** 人（编号最大 **4180**，本轮 **+9**）：`#1530 ScienceQA` → 新 **#4172 Tony Xia / #4173 Liang Qiu / #4174 Kai-Wei Chang / #4175 Song-Chun Zhu / #4176 Oyvind Tafjord / #4177 Ashwin Kalyan**（6；论文时 University of California, Los Angeles / Allen Institute for AI〔PDF v2 首页〕；只建档；既有 **Pan Lu #520 / Swaroop Mishra #2038 / Peter Clark #511** 增补 #1530 代表作）；`#1531 Efficient Guided Generation for Large Language Models` → 新 **#4178 Brandon T. Willard / #4179 Rémi Louf**（2；论文时 Normal Computing〔PDF v4 首页〕；只建档）；`#1532 InstructPix2Pix` → 新 **#4180 Aleksander Holynski**（1；论文时 University of California, Berkeley〔PDF v2 首页〕；只建档；既有 **Tim Brooks #53 / Alexei A. Efros #404** 增补 #1532 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 04:0x · r653 · 04:00 时窗）**：作者 **4171** 人（编号最大 **4171**，本轮 **+43**）：`#1527 Humanity's Last Exam（HLE）` → 新 **#4151–#4171**（21；组织团队 Long Phan / Alice Gatti / Ziwen Han / Nathaniel Li / Josephina Hu / Hugh Zhang / Chen Bo Calvin Zhang / Mohamed Shaaban / John Ling / Sean Shi / Michael Choi / Anish Agrawal / Arnav Chopra / Adam Khoja / Ryan Kim / Richard Ren / Jason Hausenloy / Oliver Zhang / Mantas Mazeika / Summer Yue / Alexandr Wang；论文时 Center for AI Safety / Scale AI；只建档；既有 **Dan Hendrycks #187/#545**）；`#1528 Terminal-Bench` → 新 **#4135–#4150**（16；Mike A. Merrill / Alexander G. Shaw / Boxuan Li / Harsh Raj / Ivan Bercovich / Lin Shi / Jeong Yeon Shin / Thomas Walshe / E. Kelly Buchanan / Junhong Shen / Guanghao Ye / Haowei Lin / Jason Poulos / Maoyu Wang / Marianna Nezhurina / Di Lu；论文时 Stanford / Laude Institute / Anthropic / Independent / UCSB / Cornell / Snorkel AI / Reflection AI / CMU / MIT / Peking / LAION / JSC FZJ / Tencent；只建档；既有 **Nicholas Carlini #1754 / Ludwig Schmidt #1916 / Andy Konwinski #1185 / Jenia Jitsev #3146 / Terry Yue Zhuo #2411** 增补代表作）；`#1529 Scaling deep learning for materials discovery（GNoME）` → 新 **#4129–#4134**（6；Amil Merchant / Simon Batzner / Samuel S. Schoenholz / Muratahan Aykol / Gowoon Cheon / Ekin Dogus Cubuk；论文时 Google DeepMind / Google Research〔Europe PMC / PubMed 机构〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 03:0x · r652 · 03:00 时窗）**：作者 **4128** 人（编号最大 **4128**，本轮 **+8**）：`#1524 Triton` → 新 **Philippe Tillet #4121 / David Daniel Cox #4122**（2；论文时 Harvard University / IBM〔OpenAlex authorships〕；只建档；既有 **H. T. Kung #853** 增补 #1524 代表作）；`#1525 DeepSpeed Inference` → 新 **Ammar Ahmad Awan #4123 / Cheng Li #4124 / Du Li #4125 / Elton Zheng #4126**（4；论文时 Microsoft Corporation, Redmond〔OpenAlex authorships〕；只建档；既有 **Reza Yazdani Aminabadi #1735 / Samyam Rajbhandari #1734 / Minjia Zhang #1738 / Jeff Rasley #2547 / Shaden Smith #2548 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1525 代表作）；`#1526 RePlAce` → 新 **Chung-Kuan Cheng #4127 / Ilgweon Kang #4128**（2；论文时 University of California, San Diego〔OpenAlex authorships〕；只建档；既有 **Andrew B. Kahng #74・#554 / Lutong Wang #655** 增补 #1526 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -932,7 +933,7 @@
 |:--|:--|
 | 姓名 | Chunyuan Li（李春元；中文作者） |
 | 机构 | **Google DeepMind**（X bio：`Agentic Vision @Google DeepMind`；此前 xAI / Microsoft Research；LLaVA 发表时 MSR） |
-| 代表论文 | LLaVA（arXiv `2304.08485`，二作 / 通讯级）· LLaVA-Med · 多模态指令数据系列 · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 三作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | LLaVA（arXiv `2304.08485`，二作 / 通讯级）· LLaVA-Med · 多模态指令数据系列 · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 三作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · Grounded Language-Image Pre-training（**#1535** 五作；CVPR 2022，DOI `10.1109/CVPR52688.2022.01069`，arXiv:2112.03857v2） |
 | 邮箱 | **lichunyuan24@gmail.com**（来源：`https://chunyuanli.github.io/` 页内 `mailto:`（percent-encoded），实测 `200` / 24,034 B） |
 | 主页 | <https://chunyuanli.github.io/>（实测 `200`） |
 | X 账号 | **@ChunyuanLi**（核验：主页 `href="https://twitter.com/ChunyuanLi"`；`x.com/ChunyuanLi` 实测 `200`，`bio` = `Agentic Vision @Google DeepMind | Previous: @xAI, @MSFTResearch`） |
@@ -7754,7 +7755,7 @@
 |:--|:--|
 | 姓名 | Jianwei Yang（`语言=中文(判据=拼音姓名「Jianwei Yang」可还原中文名 + 华裔族属；机构美国 ⇒ 姓名族属优先)`） |
 | 机构 | **xAI**（现，本人主页明文 `Member of Technical Staff`）；论文时 **Microsoft Research**（Set-of-Mark PDF 首页 `1 Microsoft Research`） |
-| 代表论文 | Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V（arXiv `2310.11441`，B 轨 **#565**，**一作 / 项目负责人**，2023 预印本；共 6 位，末位 Jianfeng Gao） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 四作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
+| 代表论文 | Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V（arXiv `2310.11441`，B 轨 **#565**，**一作 / 项目负责人**，2023 预印本；共 6 位，末位 Jianfeng Gao） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 四作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） · Grounded Language-Image Pre-training（**#1535** 四作；CVPR 2022，arXiv:2112.03857v2） |
 | 邮箱 | **未找到明文**（本人主页无明文邮箱，仅有 GitHub / X / Scholar 外链） ⇒ 待核 |
 | 主页 | <https://jwyang.github.io/>（`200`；明文现职 xAI，列 Set-of-Mark / Florence / Phi-3-Vision 等） |
 | X 账号 | **`@jw2yang4ai`**（**双源**：本人主页 `200` 外链 `twitter.com/jw2yang4ai` + 代理抓 `x.com/jw2yang4ai` `200`，`og:title`=`Jianwei Yang (@jw2yang4ai) / X`、bio 含 `Florence, Phi-3V, Omniparser; SEEM, SoM …`，2026-12-02） |
@@ -25754,7 +25755,7 @@
 |:--|:--|
 | 姓名 | Jianfeng Gao（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十二作/末位；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 八作/末位；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
+| 代表论文 | Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 七作；NeurIPS 2019，arXiv:1905.03197v3） · **MS MARCO: A Human Generated MAchine Reading COmprehension Dataset**（**#1376** 五作（共 15 位）；NIPS 2016〔CoCo@NIPS〕，arXiv:1611.09268v3；论文时 Microsoft AI & Research） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十二作/末位；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 八作/末位；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） · Grounded Language-Image Pre-training（**#1535** 十二作/末位；CVPR 2022，arXiv:2112.03857v2） |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `jfgao@microsoft.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43598,7 +43599,7 @@
 |:--|:--|
 | 姓名 | Lijuan Wang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 七作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 六作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
+| 代表论文 | The Dawn of LMMs: Preliminary Explorations with GPT-4V(ision)（**#1410** 七作 / Project Lead；arXiv:2309.17421v2 / arXiv 预印本 2023） · GIT: A Generative Image-to-text Transformer for Vision and Language（**#1432** 九作；TMLR 2022，arXiv:2205.14100v5） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 七作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 六作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） · Grounded Language-Image Pre-training（**#1535** 七作；CVPR 2022，arXiv:2112.03857v2） |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜）；GIT #1432 PDF 首页明文 2022 旧邮箱 `lijuanw@microsoft.com`（仅记录，不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47095,7 +47096,7 @@
 |:--|:--|
 | 姓名 | Pengchuan Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation / University of Washington 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 四作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 一作/共同一作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
+| 代表论文 | Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 四作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 一作/共同一作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） · Grounded Language-Image Pre-training（**#1535** 二作/共同一作；CVPR 2022，arXiv:2112.03857v2） |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47173,7 +47174,7 @@
 |:--|:--|
 | 姓名 | Lei Zhang（`语言=中文(判据=拼音姓名族属 + 中国 IDEA 机构；未发信)`；⚠️ 常见同名，本条仅对应 DINO #1437 四作，与 #3539〔Oscar / Microsoft〕同名不同机构未合并） |
 | 机构 | 论文时 International Digital Economy Academy (IDEA)〔PDF 首页〕；现况未核 |
-| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 四作 / 通讯〔‡〕；ICLR 2023，arXiv:2203.03605v4） |
+| 代表论文 | DINO: DETR with Improved DeNoising Anchor Boxes for End-to-End Object Detection（**#1437** 四作 / 通讯〔‡〕；ICLR 2023，arXiv:2203.03605v4） · Grounded Language-Image Pre-training（**#1535** 九作；CVPR 2022，arXiv:2112.03857v2；论文时 International Digital Economy Academy） |
 | 邮箱 | PDF 首页明文 `leizhang@idea.edu.cn`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55875,7 +55876,7 @@
 |:--|:--|
 | 姓名 | Kai-Wei Chang（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；姓名族属优先；未发信)`） |
 | 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 五作；NeurIPS 2022，arXiv:2209.09513v2） |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 五作；NeurIPS 2022，arXiv:2209.09513v2） · Grounded Language-Image Pre-training（**#1535** 十一作；CVPR 2022，arXiv:2112.03857v2） |
 | 邮箱 | PDF v2 首页明文 `kwchang.cs@gmail.com`（2022 旧邮箱，未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55971,5 +55972,230 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：指令式图像编辑 / 合成配对数据 → serves **vision / data / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2211.09800v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4181. Gyeong-In Yu（待跟踪（只建档）· Orca #1533 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gyeong-In Yu（`语言=韩文(判据=韩文姓名族属 + 韩国 Seoul National University 机构；未发信)`） |
+| 机构 | 论文时 Seoul National University〔PDF 首页〕；现况未核 |
+| 代表论文 | Orca: A Distributed Serving System for Transformer-Based Generative Models（**#1533** 一作；OSDI 2022 pp.521–538，无 arXiv） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：serving 调度 / iteration-level scheduling / selective batching → serves **harness / pretrain / zhulong / data / vision / designflow / SLM**；未发信：无 xianlun 中文版（无 arXiv）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4182. Joo Seong Jeong（待跟踪（只建档）· Orca #1533 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joo Seong Jeong（`语言=韩文(判据=韩文姓名族属 + 韩国 Seoul National University 机构；未发信)`） |
+| 机构 | 论文时 Seoul National University〔PDF 首页〕；现况未核 |
+| 代表论文 | Orca: A Distributed Serving System for Transformer-Based Generative Models（**#1533** 二作；OSDI 2022 pp.521–538，无 arXiv） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：serving 调度 / selective batching → serves **harness / pretrain / zhulong**；未发信：无 xianlun 中文版（无 arXiv）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4183. Geon-Woo Kim（待跟踪（只建档）· Orca #1533 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Geon-Woo Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 FriendliAI / Seoul National University 机构；未发信)`） |
+| 机构 | 论文时 FriendliAI and Seoul National University〔PDF 首页〕；现况未核 |
+| 代表论文 | Orca: A Distributed Serving System for Transformer-Based Generative Models（**#1533** 三作；OSDI 2022 pp.521–538，无 arXiv） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：连续批处理 / serving 系统 → serves **harness / pretrain / zhulong**；未发信：无 xianlun 中文版（无 arXiv）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4184. Soojeong Kim（待跟踪（只建档）· Orca #1533 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Soojeong Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 FriendliAI 机构；未发信)`） |
+| 机构 | 论文时 FriendliAI〔PDF 首页〕；现况未核 |
+| 代表论文 | Orca: A Distributed Serving System for Transformer-Based Generative Models（**#1533** 四作；OSDI 2022 pp.521–538，无 arXiv） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：serving 系统 / 分布式架构 → serves **harness / pretrain / zhulong**；未发信：无 xianlun 中文版（无 arXiv）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4185. Byung-Gon Chun（待跟踪（只建档）· Orca #1533 五作 / 通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Byung-Gon Chun（`语言=韩文(判据=韩文姓名族属 + 韩国 FriendliAI / Seoul National University 机构；未发信)`） |
+| 机构 | 论文时 FriendliAI and Seoul National University〔PDF 首页〕；现况未核 |
+| 代表论文 | Orca: A Distributed Serving System for Transformer-Based Generative Models（**#1533** 五作 / 通讯；OSDI 2022 pp.521–538，无 arXiv） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Orca / 分布式 serving / 系统研究 → serves **harness / pretrain / zhulong**；未发信：无 xianlun 中文版（无 arXiv）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4186. Suhas Jayaram Subramanya（待跟踪（只建档）· DiskANN #1534 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Suhas Jayaram Subramanya（`语言=英文兜底(判据=印度姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University（work done while at Microsoft Research India）〔PDF 首页〕；现况未核 |
+| 代表论文 | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（**#1534** 一作；NeurIPS 2019，无 arXiv） |
+| 邮箱 | PDF 首页明文 `suhas@cmu.edu`（论文时邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DiskANN / Vamana 图索引 / SSD 向量检索 → serves **data / harness / zhulong / pretrain / vision / designflow / SLM**；未发信：无 xianlun 中文版（无 arXiv）+ 论文时旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4187. Fnu Devvrit（待跟踪（只建档）· DiskANN #1534 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fnu Devvrit（`语言=英文兜底(判据=印度姓名族属 + 美国 University of Texas at Austin 机构；未发信)`） |
+| 机构 | 论文时 University of Texas at Austin（work done while at Microsoft Research India）〔PDF 首页〕；现况未核 |
+| 代表论文 | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（**#1534** 二作；NeurIPS 2019，无 arXiv） |
+| 邮箱 | PDF 首页明文 `devvrit.03@gmail.com`（论文时邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Vamana / 近似最近邻索引 → serves **data / harness / zhulong**；未发信：无 xianlun 中文版（无 arXiv）+ 论文时旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4188. Harsha Vardhan Simhadri（待跟踪（只建档）· DiskANN #1534 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harsha Vardhan Simhadri（`语言=英文兜底(判据=印度姓名族属 + 印度 Microsoft Research India 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research India〔PDF 首页〕；现况未核 |
+| 代表论文 | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（**#1534** 三作；NeurIPS 2019，无 arXiv） |
+| 邮箱 | PDF 首页明文 `harshasi@microsoft.com`（论文时邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DiskANN / 大规模向量检索系统 → serves **data / harness / zhulong / vision / designflow**；未发信：无 xianlun 中文版（无 arXiv）+ 论文时旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4189. Ravishankar Krishnawamy（待跟踪（只建档）· DiskANN #1534 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ravishankar Krishnawamy（`语言=英文兜底(判据=印度姓名族属 + 印度 Microsoft Research India 机构；未发信)`；PDF 首页拼写 `Krishaswamy`，NeurIPS 页面/引用作 `Krishnawamy`） |
+| 机构 | 论文时 Microsoft Research India〔PDF 首页〕；现况未核 |
+| 代表论文 | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（**#1534** 四作；NeurIPS 2019，无 arXiv） |
+| 邮箱 | PDF 首页明文 `rakri@microsoft.com`（论文时邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DiskANN / 图索引与系统 → serves **data / harness / zhulong**；未发信：无 xianlun 中文版（无 arXiv）+ 论文时旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4190. Rohan Kadekodi（待跟踪（只建档）· DiskANN #1534 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rohan Kadekodi（`语言=英文兜底(判据=印度姓名族属 + 美国 University of Texas at Austin 机构；未发信)`） |
+| 机构 | 论文时 University of Texas at Austin（work done while at Microsoft Research India）〔PDF 首页〕；现况未核 |
+| 代表论文 | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（**#1534** 五作；NeurIPS 2019，无 arXiv） |
+| 邮箱 | PDF 首页明文 `rak@cs.texas.edu`（论文时邮箱，仅记录不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SSD 驻留索引 / 存储系统 → serves **data / harness / zhulong / vision / designflow**；未发信：无 xianlun 中文版（无 arXiv）+ 论文时旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4191. Liunian Harold Li（待跟踪（只建档）· GLIP #1535 一作 / 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liunian Harold Li（`语言=中文(判据=拼音/华人姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Grounded Language-Image Pre-training（**#1535** 一作/共同一作；CVPR 2022，DOI `10.1109/CVPR52688.2022.01069`，arXiv:2112.03857v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLIP / 开放词表检测 / phrase grounding → serves **vision / data / harness / zhulong / designflow / pretrain / posttrain / SLM**；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4192. Haotian Zhang（待跟踪（只建档）· GLIP #1535 三作 / 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haotian Zhang（`语言=中文(判据=拼音姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Grounded Language-Image Pre-training（**#1535** 三作/共同一作；CVPR 2022，arXiv:2112.03857v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：grounding 预训练 / 多模态检测 → serves **vision / data / harness / zhulong**；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4193. Yiwu Zhong（待跟踪（只建档）· GLIP #1535 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiwu Zhong（`语言=中文(判据=拼音姓名族属 + 美国 University of Wisconsin-Madison 机构；未发信)`） |
+| 机构 | 论文时 University of Wisconsin-Madison〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Grounded Language-Image Pre-training（**#1535** 六作；CVPR 2022，arXiv:2112.03857v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉-语言 grounding → serves **vision / data / harness**；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4194. Lu Yuan（待跟踪（只建档）· GLIP #1535 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lu Yuan（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Cloud and AI 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Cloud and AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Grounded Language-Image Pre-training（**#1535** 八作；CVPR 2022，arXiv:2112.03857v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模视觉预训练 / 多模态数据管线 → serves **vision / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4195. Jenq-Neng Hwang（待跟踪（只建档）· GLIP #1535 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jenq-Neng Hwang（`语言=中文(判据=华人姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Grounded Language-Image Pre-training（**#1535** 十作；CVPR 2022，arXiv:2112.03857v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉-语言检测 / 多媒体 → serves **vision / data / harness**；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---
