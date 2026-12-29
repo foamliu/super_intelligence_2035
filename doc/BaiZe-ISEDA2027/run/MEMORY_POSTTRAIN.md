@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:2x] **wake3572 · 心跳**: relay 活(RUN_ID374). loop 1546627 活(6d1h). **metamath_394k_600k SFT** GPU5 step6610/12311(53.7%) loss~0.13-0.23 9.2s/step ETA~14.6h→12-30~08:00. **focused_150k_600k SFT** GPU4 step530/4687(11.3%) loss~0.27-0.68 12.4s/step ETA~14h→12-30~07:30. **math_heavy_300k L2**: gsm8k=32% DONE, MATH RUNNING@16:57(PID1551252 from wait_l2_v3, ~30min). **metamath_200k_oh L2 gsm8k** PID1485216 ALIVE(~2h10m, ETA~20min). wait_l2_remaining_v3.sh(PID1522275, 5 watchers) 活. GPU0-3=root(89-96%) GPU4=100% GPU5=100% GPU6-7=idle. best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. **下轮计划**: 等 math_heavy 余5集 + metamath_200k_oh 6集 完成→汇总; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2.
+> [17:3x] **wake3573 · 心跳**: relay 活(RUN_ID374). loop 1546627 活(6d1h). **metamath_394k_600k SFT** GPU5 step6670/12311(54.2%) loss~0.08-0.36 9.2s/step ETA~14.3h→12-30~07:50. **focused_150k_600k SFT** GPU4 step570/4687(12.2%) loss~0.27-0.54 12.4s/step ETA~14.2h→12-30~07:40. **math_heavy_300k L2**: gsm8k=32% DONE, MATH RUNNING@16:57(PID1551252 ~38min). **metamath_200k_oh L2 gsm8k** PID1485216 ALIVE(~2h14m). wait_l2_remaining_v3.sh(PID1522275, 4 watchers) 活. GPU0-3=root(0%) GPU4=100% GPU5=98% GPU6-7=idle. best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. **下轮计划**: 等 math_heavy 余5集 + metamath_200k_oh gsm8k 完成→汇总; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2.
+>
+> 📦 **wake3572（2026-12-29 17:2x · 心跳 · 已归档）**：metamath_394k 53.7%→54.2%; focused_150k 11.3%→12.2%; math_heavy MATH+metamath_200k_oh gsm8k RUNNING; relay 活; 无新令。
 >
 > 📦 **wake3571（2026-12-29 17:2x · 心跳 · 已归档）**：metamath_394k 53.2%→53.7%; focused_150k 10.2%→11.3%; math_heavy gsm8k=32% DONE; killed dup math eval; relay 活; 无新令。
 >
