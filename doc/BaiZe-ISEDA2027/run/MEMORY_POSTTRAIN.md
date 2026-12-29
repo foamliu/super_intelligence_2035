@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:55] **wake3636 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step910/12311=7.4% 9.2s/step loss=0.18-0.55 ETA~29.0h→~09:00 12-31, ckpt@500已落盘) / focused_150k(GPU4 PID1845519 step660/4687=14.1% 12.6s/step loss=0.32-0.88 ETA~14.1h→~18:05 12-30, ckpt@500已落盘)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352)。vision.17 活(loop PID1848345, MEMORY mtime 03:22)。GPU0-3=root(45GB,0%) GPU4=28.5GB/100% GPU5=36.9GB/100% GPU6=22GB/100%(vision) GPU7=idle。inbox RUN_ID374→.29 harness, 无 posttrain 令。git behind=2(merge被别线未提交改动阻塞→checkout本线文件已最新63b4e634ef)。**下轮计划**: 监控 2 SFT; focused done(~18:05 12-30)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
+> [04:03] **wake3637 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step970/12311=7.9% 9.2s/step loss=0.11-0.34 ETA~28.9h→~09:00 12-31, ckpt@500已落盘) / focused_150k(GPU4 PID1845519 step710/4687=15.1% 12.6s/step loss=0.32-0.62 ETA~13.9h→~18:00 12-30, ckpt@500已落盘)。wait_l2_v4(PID1867676) 活。relay 活。vision.17 活(loop PID1848345, MEMORY mtime 03:57)。GPU0-3=root(45GB,0%) GPU4=28.5GB/100% GPU5=36.9GB/100% GPU6=23.3GB/100%(vision) GPU7=idle。inbox RUN_ID374→.29 harness, 无 posttrain 令。git behind=0(pull ok)。**下轮计划**: 监控 2 SFT; focused done(~18:00 12-30)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
 >
 > 📦 **wake3624~3634（2026-12-30 02:1x~03:42 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→840 / focused step190→610); ckpt@500 落盘; relay/loop/vision.17 活; 无新令。
 >
@@ -100,8 +100,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step630/4687=13.4% 12.7s/step ETA~14.1h→~17:50 12-30 | ✅ running |
-| 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step870/12311=7.1% 9.2s/step ETA~29.0h→~08:45 12-31 | ✅ running |
+| 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step710/4687=15.1% 12.6s/step ETA~13.9h→~18:00 12-30 | ✅ running |
+| 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step970/12311=7.9% 9.2s/step ETA~28.9h→~09:00 12-31 | ✅ running |
 | 6 | metamath_200k_oh L2 **6/6 DONE**(l2_avg=35.33%). math_heavy_300k L2 6/6 DONE(32.67%). wait_l2_remaining_v3.sh(PID1522275) 等 2 SFT done 后自动起 L2. | ✅ idle/waiting |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
