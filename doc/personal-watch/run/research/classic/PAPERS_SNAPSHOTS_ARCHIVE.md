@@ -2097,3 +2097,73 @@
 ---
 
 **本轮快照（r655 · 2026-12-30 04:00 时窗）**：累计 **1535** 条（r655 +3：#1533 Orca: A Distributed Serving System for Transformer-Based Generative Models（OSDI 2022，S2 1,296；OpenAlex 未查）/ #1534 DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（NeurIPS 2019，S2 579；OpenAlex 未查）/ #1535 Grounded Language-Image Pre-training（GLIP，CVPR 2022，Crossref 1,280；OpenAlex 未查）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；r654 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针；OpenAlex 免费配额耗尽（重置 23:38 UTC）⇒ 改用 Crossref+S2 并标「OpenAlex 未查」；查询日 2026-12-30）。
+
+---
+
+## r657 体积滚动全文归档（2026-12-30 06:00 时窗）
+
+## 1493. LiveBench: A Challenging, Contamination-Limited LLM Benchmark（LiveBench：污染受限 LLM 基准 · 18 任务 × 6 类 · 40 模型 0.5B–405B · 客观 ground truth 无 LLM judge · 月度更新 1000 题 · Abacus.AI / NYU / Nvidia / UMD / USC / Columbia · ICLR 2025 Spotlight）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark |
+| 作者（前 3） | Colin White · Samuel Dooley · Manley Roberts（18 位；+ Arka Pal · Benjamin Feuer · Siddhartha Jain · Ravid Shwartz-Ziv · Neel Jain · Khalid Saifullah · Sreemanti Dey · Shubh-Agrawal · Sandeep Singh Sandha · Siddartha Naidu · Chinmay Hegde · Yann LeCun · Tom Goldstein · Willie Neiswanger · Micah Goldblum；Abacus.AI / NYU / Nvidia / UMD / USC / Columbia〔PDF v2 首页〕；PDF 明文 `crwhite@meta.com` / `dooley@meta.com` / `mig2132@columbia.edu` 仅记录） |
+| 年份 | **2024**（arXiv:2406.19314v2，published 2024-06-27T16:47:42Z / v2 updated 2025-04-18T19:36:00Z，primary cs.CL；PDF v2 37 页；comment `ICLR 2025 Spotlight`） |
+| 会议 / 期刊 | **ICLR 2025（Spotlight）**（OpenAlex 记 conference-paper / 2025 / `International Conference on Learning Representations`，pp.91595–91631；无会议 DOI；arXiv DOI `10.48550/arXiv.2406.19314`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **809**（W4400141990；conference-paper；2025；查询日 **2026-12-29**）/ Crossref 无精确记录（ICLR 无 DOI；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2406.19314v2 ｜ <https://arxiv.org/abs/2406.19314> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2406.19314> ｜ PDF arXiv v2 `200`（791,089 B / **37 页** / **20,422 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **LiveBench**，一个抗**测试集污染**且避开 LLM 判官/人工众包偏差的 LLM 基准：**18 任务 × 6 类**（math：Competitions / Olympiad / AMPS_Hard；coding：LCB Generation / Completion；reasoning：Web of Lies v2 / Zebra Puzzles / spatial；language comprehension：Connections / Typos / Movie Synopsis；instruction following：4 任务 × **16 条可验证指令**；data analysis：CTA / TableReformat / TableJoin）；**40–100 题/任务**（目标使顶尖模型 30–70% 成功率），题目来自近月竞赛 / arXiv / Guardian / Kaggle / Socrata / IMDb / Wikipedia 或更难的 BBH/AMPS/IFEval 变体；**全部按客观 ground truth 自动判分、不用 LLM judge**；**月度更新**（首轮更新后达 1000 题；第二轮替换 132 题）。② 结果：评测 **40 个模型 0.5B–405B**；**无模型 >70% 总分**；o1-preview 最高且领先其他模型 **6%**；最佳开源模型 Llama-3.1-405B 与 Qwen2.5-72B 近似并列；最佳小开源模型 phi-3.5-moe 6.6B 活跃参数（超 GPT-3.5、与 Mixtral 8x22B 相当）；instruction following 与其他类别相关性弱；math comp 与总分相关性最高。局限：只有客观可判题（排除开放式任务）；月度更新需持续人工/社区维护；共 40 模型仅评英文；某些任务贴近训练分布之外的新闻但易被爬取污染；无 EDA。 |
+| 与我们工作的关系 | **harness（主 · 去污染评测卡）**：客观 ground truth + 月度换题 + 禁用 LLM judge → 动作：harness 线为工程评测建「题目版本号 + 每月替换比例 + 客观检查器 + 无 LLM judge」四列，月度重跑并记录题目新鲜度。<br>**data（主 · 污染审计）**：题目来自近期来源 + 换题防训练泄漏 → 动作：data 线建「入库日期 × 来源 × 公开时点」三元组，凡训练截止前公开的评测题打污染标记；测试集与训练集做 n-gram 去重审计。<br>**designflow（主 · 造题协议）**：18 任务 × 6 类 + 40–100 题/任务 + 30–70% 通过率区间 → 动作：designflow 线把每类工程题按 40–100 题建池、以「最强模型 30–70%」为难度旋钮，并按月度替换 10–20% 题防止背题。<br>**zhulong（主 · 指令遵循评测）**：16 条可验证指令 + 4 类真实文章任务 → 动作：zhulong 线把「可验证指令子集（长度/格式/关键词/否定约束）」列为 RL 奖励与评测双用清单，固定标题-配文与解析器。<br>**pretrain（主 · 预训练防污染）**：测试集污染使分数虚高 → 动作：pretrain 线在 checkpoint 报告中标明评测集公开日期与污染审计结果，禁止只报污染前分数。<br>**posttrain（辅 · 指令遵循退化）**：instruction following 与其他类别相关性弱 → 动作：posttrain 线单独追踪指令遵循子项，防止 SFT 后综合分掩盖该退化。<br>**vision（辅）**：纯文本基准，无视觉任务；**SLM（辅 · 小模型评测）**：含 0.5B–6.6B 级模型（phi-3.5-moe 6.6B）→ 动作：SLM 线用其任务类别做端侧 eval 子集（去除依赖超长/联网题）。 |
+| 首次收录 | **2026-12-29**（r633 · 04:00 时窗） |
+| 核验状态 | 条目级查重 0（无同名 `##` 条目；`2406.19314` 0 命中；标题 0 命中）；arXiv API **`200`** + atom（18 位作者；published 2024-06-27 / v2 2025-04-18；primary cs.CL；comment ICLR 2025 Spotlight）；abs 页 **`200`**；OpenAlex **`200`**（809 / W4400141990；conference-paper；2025；pp.91595–91631；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（791,089 B / 37 页 / 20,422 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2406.19314v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LiveBench（18 任务 × 6 类；40–100 题/任务；目标顶级模型 30–70%；客观 ground truth、无 LLM judge；月度更新 1000 题；40 模型 0.5B–405B；无模型 >70%；o1-preview 领先 6%；phi-3.5-moe 6.6B 最佳小开源；math comp 与总分相关性最高）→ serves **harness / data / designflow / zhulong / pretrain / posttrain / SLM / vision（无直接）**；语言：Colin White / Samuel Dooley / Manley Roberts / Arka Pal / Benjamin Feuer / Siddhartha Jain / Ravid Shwartz-Ziv / Neel Jain / Khalid Saifullah / Sreemanti Dey / Shubh-Agrawal / Sandeep Singh Sandha / Siddartha Naidu / Chinmay Hegde / Tom Goldstein / Willie Neiswanger / Micah Goldblum 英文兜底（判据=印度/英语/希伯来等姓名族属 + 美国 Abacus.AI / NYU / UMD / USC / Columbia 机构），Yann LeCun 法文称谓问候+英文正文（判据=法语姓名族属 + 美国 NYU 机构）；未发信：无 xianlun 中文版（`/abs/2406.19314v1`/`v2` 404 已核）；新增 17 人（#3848–#3864）+ 既有 Yann LeCun #109 增补代表作。 |
+
+---
+
+---
+
+## 1494. Mass-Editing Memory in a Transformer（MEMIT：批量多层 MLP 权重编辑 · GPT-J 6B / GPT-NeoX 20B 上 10,000 条记忆 · ICLR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Mass-Editing Memory in a Transformer |
+| 作者（前 3） | Kevin Meng · Arnab Sen Sharma · Alex Andonian（5 位；+ Yonatan Belinkov · David Bau；MIT CSAIL / Northeastern University / Technion – IIT〔PDF v2 首页〕；PDF 明文 `mengk@mit.edu` / `davidbau@northeastern.edu`〔2022/2023 旧邮箱，仅记录〕） |
+| 年份 | **2023**（ICLR 2023；arXiv:2210.07229v2，published 2022-10-13T17:55:53Z / v2 updated 2023-08-01T18:41:52Z，primary cs.CL；PDF v2 21 页；页眉 `Published as a conference paper at ICLR 2023`） |
+| 会议 / 期刊 | **ICLR 2023**（International Conference on Learning Representations；OpenAlex 记 conference-paper / 2023 / `International Conference on Learning Representations`；无会议 DOI；arXiv DOI `10.48550/arXiv.2210.07229`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **1,568**（W4306313145；conference-paper；2023；查询日 **2026-12-29**）/ Crossref 无精确记录（ICLR 无 DOI；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2210.07229v2 ｜ <https://arxiv.org/abs/2210.07229> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2210.07229> ｜ PDF arXiv v2 `200`（2,819,320 B / **21 页** / **10,927 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **MEMIT**，把知识编辑从「一次改一条事实」扩到**批量改数千条记忆**：① 用因果追踪确认事实召回集中在中间层 MLP（GPT-J 关键区 `R={3,4,5,6,7,8}`），把每层 MLP 视作线性联想记忆；② 对每层求批量最小二乘更新 `Δ_l = R_l K_l^T (C_l + K_l K_l^T)^{-1}`（先验 `C_0 = λ·E[kk^T]`，典型 `λ=1.5×10^4`），并把目标记忆残差 `r = (z_i − h_i^L)/(L−l+1)` 均摊到关键层范围 `R`（逐层重收集激活后更新）；③ 评测两套 10,000 条编辑：**zsRE 10,000**（GPT-J 6B）与 **CounterFact 10,000**（GPT-J 6B / GPT-NeoX 20B），指标 Efficacy / Paraphrase / Specificity / Score（三项调和平均）/ Generation Entropy / Reference Score；④ Table 1（zsRE 10k）MEMIT Score **50.7**、Efficacy **96.7**、Paraphrase **89.7**、Specificity 26.6 vs ROME 2.6 / MEND 20.0 / FT-W 42.1；Table 2（CounterFact 10k）GPT-J：MEMIT Score **85.8**（ES 98.9 / PS 88.6 / NS 73.7 / GE 619.9 / RS 40.1）vs ROME 50.3 / MEND 23.1 / FT-W 67.6（FT-W 生成退化 RS 15.9）；GPT-NeoX 20B：MEMIT Score **82.0**（ES 97.2 / PS 82.2 / NS 70.8 / GE 606.4 / RS 36.9）vs 基线 23.7；⑤ 规模曲线：ROME 在 n≈32 后退化、MEND 在 n=6 后快速下降，MEMIT 到 10,000 条仍最好；10k 编辑运行时间约 7.44 h（ROME 12.29 h / MEND 98 s / FT ~29 min）。局限：依赖已知 MLP 关键层与同架构可编辑模型；静态事实编辑、不处理推理/多跳与工具域；主要英文 QA 事实；可能损伤未测行为；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 参数内化更新）**：批量权重编辑可作「不重训更新领域知识/修正错误记忆」候选臂 → 动作：posttrain 线预注册「FT-W 逐条微调 vs LoRA/DPO vs MEMIT 式批量编辑」三臂，固定新知识 ES/PS、旧知识保持 NS/GE 与编辑耗时。<br>**zhulong（主 · §09 参数内化治理）**：给出 λ、层区间 R、残差均摊三个可调旋钮 → 动作：zhulong 线在「任务内/跨任务/参数内化」三时间尺度中内化臂加 held-out 反例与负经验门禁，报编辑前后旧能力保持。<br>**harness（主 · 编辑评测卡）**：Efficacy / Paraphrase / Specificity / Score + GE/RS 五列 → 动作：harness 线为记忆/知识更新任务固定五列，禁止只报编辑成功率不报邻居保持与流畅度。<br>**data（主 · 编辑数据规格）**：zsRE/CounterFact 10k、27 类关系、冲突过滤 → 动作：data 线建「(s,r,o)+冲突过滤+释义集+邻居反例」数据卡，按关系分层。<br>**pretrain（辅 · 事实存储位置）**：MLP 中间层作为键值记忆 → 动作：pretrain 线在探针实验记录事实召回集中层，供编辑/评测定位。<br>**SLM（辅 · 小模型可编辑性）**：先 ≤1k 条复核是否同法有效、是否更易伤流畅度。<br>**designflow（辅 · 经验库参数化治理）**：设计流经验若走参数内化，须沿用「分层+残差+旧知识约束」门槛并可回滚。<br>**vision**：无直接视觉实验（显式无）。 |
+| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
+| 核验状态 | 条目级查重 0（`2210.07229` / `Mass-Editing Memory` / `MEMIT` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（5 位作者；published 2022-10-13 / v2 2023-08-01；primary cs.CL；comment `18 pages, 11 figures...`）；abs 页 **`200`**；OpenAlex **`200`**（1,568 / W4306313145；conference-paper；2023；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v2 **`200`**（2,819,320 B / 21 页 / 10,927 词；<5MB；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2210.07229v1`、`v2` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MEMIT（批量多层 MLP 权重编辑；`R={3..8}`；λ=1.5×10⁴；zsRE 10k Score 50.7 / CounterFact 10k GPT-J 85.8 / GPT-NeoX 82.0；ES/PS/NS/GE/RS 五指标）→ serves **posttrain / zhulong / harness / data / pretrain / SLM / designflow**；语言：Kevin Meng 中文（判据=拼音姓名族属 + 美国 MIT CSAIL 机构），Arnab Sen Sharma 英文兜底（判据=印度/孟加拉姓名族属 + 美国 Northeastern 机构），Alex Andonian 英文兜底（判据=亚美尼亚/美国姓名族属 + 美国 MIT CSAIL 机构），Yonatan Belinkov 英文兜底（判据=希伯来姓名族属 + 以色列 Technion 机构），David Bau 英文（判据=英文姓名族属 + 美国 Northeastern 机构）；未发信：无 xianlun 中文版（`/abs/2210.07229v1`/`v2` 404 已核）；新增 1 人（#3865 Arnab Sen Sharma）+ 既有 Kevin Meng #3596 / Alex Andonian #3598 / Yonatan Belinkov #3599 / David Bau #3597 增补 #1494 代表作。 |
+
+---
+
+---
+
+## 1495. Editing Models with Task Arithmetic（Task Arithmetic：任务向量 τ = θ_ft − θ_pre · 取负/相加/类比三种权重空间算术编辑 · CLIP/T5 · ICLR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Editing Models with Task Arithmetic |
+| 作者（前 3） | Gabriel Ilharco · Marco Tulio Ribeiro · Mitchell Wortsman（7 位；+ Suchin Gururangan · Ludwig Schmidt · Hannaneh Hajishirzi · Ali Farhadi；University of Washington / Microsoft Research / Allen Institute for AI〔PDF v3 首页〕；PDF 明文 `gamaga@cs.washington.edu` 仅记录） |
+| 年份 | **2023**（ICLR 2023；arXiv:2212.04089v3，published 2022-12-08T05:50:53Z / v3 updated 2023-03-31T15:27:01Z，primary cs.LG；comment `In Proceedings of the 11th International Conference on Learning Representations (ICLR 2023)`；PDF v3 31 页） |
+| 会议 / 期刊 | **ICLR 2023**（International Conference on Learning Representations；OpenAlex 记 conference-paper / 2023 / `International Conference on Learning Representations`；无会议 DOI；arXiv DOI `10.48550/arXiv.2212.04089`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **2,313**（W4310998073；conference-paper；2023；查询日 **2026-12-29**）/ Crossref 无精确记录（ICLR 无 DOI；arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2212.04089v3 ｜ <https://arxiv.org/abs/2212.04089> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2212.04089> ｜ PDF arXiv v3 `200`（7,763,394 B / **31 页** / **15,808 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出**任务算术（task arithmetic）**：同一预训练模型在任务 t 微调后权重 `θ_ft^t` 减预训练权重 `θ_pre` 得**任务向量** `τ_t = θ_ft^t − θ_pre`，对其做算术后以 `θ_new = θ + λτ_new` 施回模型（λ 由 held-out 验证集选）：① **取负（遗忘）** `τ_new = −τ`：CLIP ViT-L/14 在 8 个目标分类任务（Cars/DTD/EuroSAT/GTSRB/MNIST/RESISC45/SUN397/SVHN）平均准确率 94.0→**19.0（−45.8pp）** 而 ImageNet 对照 72.6→72.9（Table 1；ViT-B/16 90.2→24.0、ViT-B/32 92.5→21.3）；GPT-2 Large 在 Civil Comments 毒性微调后取负，有毒生成 4.8%→**0.8%**（6×），WikiText-103 PPL 16.4→16.9（对照）vs 梯度上升 PPL >10¹⁰（Table 2）；② **相加（多任务/单任务提升）**：CLIP 八任务两两相加得单一模型平均保持**归一化准确率 98.9%**；8 个任务向量全加平均 **91.2%**（相对多个专用模型归一化 1.0）；T5-base 四个 GLUE 任务（MRPC/RTE/CoLA/SST-2）加入 Hugging Face 外部任务向量后平均 78.1→**78.6**（+0.5；MRPC 88.5→89.3、CoLA 52.3→53.0；Table 3）；③ **任务类比** `τ_new = τ_C + (τ_B − τ_A)`（A:B::C:D）：无需目标标注即可提升第四任务（Yelp/Amazon 情感：T5-large 95.0→95.1 / 94.8→95.2；Table 4）；④ 推理时零额外显存/算力（仅权重逐元素运算）；局限：需同架构可微调权重且 λ 靠 held-out；任务冲突/规模敏感；仅验证 CLIP/T5（无 EDA/长链 agent）；作者自报未复现。 |
+| 与我们工作的关系 | **posttrain（主 · 权重空间任务编辑）**：取负/相加/类比 → 动作：posttrain 线把「任务向量合成多任务/去偏/遗忘」列为不重训后处理对照（固定 held-out λ 网格、报目标任务与控制任务双列）。<br>**zhulong（主 · §09 参数内化与负经验）**：取负可近似「遗忘某类任务/去毒」→ 动作：zhulong 线预注册「负任务向量强度 λ×{0.5,1,1.5} × 是否伤害控制任务」消融，并做旧能力/安全 held-out 回归。<br>**harness（主 · 编辑效果四联）**：目标↓/控制↑/多任务均值/新任务迁移 → 动作：harness 线为任意权重编辑（模型合/剪/量化后）加「控制任务不掉、目标任务真变」双对照卡。<br>**data（辅 · 编辑验证集）**：λ 由 held-out 验证集选、任务冲突影响 → 动作：data 线固定编辑验证集与任务冲突矩阵，禁止用测试集挑 λ。<br>**pretrain（辅 · 预训练权重即基线）**：θ_pre 是任务向量原点 → 动作：pretrain 线保存同架构基座多版本以便任务向量对照可复现。<br>**vision（主 · CLIP 视觉任务遗忘/多任务）**：ViT-B/16、B/32、L/14 取负与相加 → 动作：vision 线在视觉编码器微调后复测「负任务向量去偏」与多任务合并。<br>**SLM（辅 · 小模型合并）**：先小模型验证 λ 与任务冲突。<br>**designflow（辅 · 技能权重合/删）**：技能模块若走权重合并，需「控制任务不掉」验收。 |
+| 首次收录 | **2026-12-29**（r634 · 05:00 时窗） |
+| 核验状态 | 条目级查重 0（`2212.04089` / `Editing Models with Task Arithmetic` / `Task Arithmetic` 在 `PAPERS.md` 0 命中）；arXiv API **`200`** + atom（7 位作者；published 2022-12-08 / v3 2023-03-31；primary cs.LG；comment ICLR 2023）；abs 页 **`200`**；OpenAlex **`200`**（2,313 / W4310998073；conference-paper；2023；查询日 2026-12-29）；Crossref 无精确记录（ICLR 无 DOI；arXiv DOI **404**；查询日 2026-12-29）；Semantic Scholar **`429`**（限速未取得；查询日 2026-12-29）；PDF arXiv v3 **`200`**（7,763,394 B / 31 页 / 15,808 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核）；xianlun 中文版 `/abs/2212.04089v1`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Task Arithmetic（τ=θ_ft−θ_pre；取负 ViT-L/14 −45.8pp 控制不掉；加性 98.9% 归一化准确率/8 任务 91.2%；T5 GLUE 78.1→78.6；toxic 4.8%→0.8% 6×）→ serves **posttrain / zhulong / harness / data / pretrain / vision / SLM / designflow**；语言：Gabriel Ilharco 英文兜底（判据=伊比利亚/葡语姓氏 + 美国 UW 机构），Marco Tulio Ribeiro 葡文称谓问候+英文正文（判据=葡语姓名族属 + 美国 Microsoft Research 机构），Mitchell Wortsman 英文（判据=英文姓名族属 + 美国 UW 机构），Suchin Gururangan 英文兜底（判据=印度姓名族属 + 美国 UW 机构），Ludwig Schmidt 德文称谓问候+英文正文（判据=德文姓名族属 + 美国 UW/Ai2 机构），Hannaneh Hajishirzi 英文兜底（判据=波斯语姓名族属 + 美国 UW/Ai2 机构），Ali Farhadi 英文兜底（判据=波斯语姓名族属 + 美国 UW/Ai2 机构）；未发信：无 xianlun 中文版（`/abs/2212.04089v1`/`v3` 404 已核）；新增 1 人（#3866 Suchin Gururangan）+ 既有 Gabriel Ilharco #1909 / Marco Tulio Ribeiro #568 / Mitchell Wortsman #208 / Ludwig Schmidt #1916 / Hannaneh Hajishirzi #206 / Ali Farhadi #205 增补 #1495 代表作。 |
+
+---
+
+---
+
+
+**本轮快照（r656 · 2026-12-30 05:00 时窗）**：累计 **1538** 条（r656 +3：#1536 The Reversible Residual Network（RevNet，NeurIPS 2017，S2 734）/ #1537 C-Pack: Packed Resources For General Chinese Embeddings（SIGIR 2024，Crossref 587）/ #1538 Ignore Previous Prompt: Attack Techniques For Language Models（NeurIPS 2022 ML Safety Workshop，S2 1,400）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1487–#1492 全文与 r655 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 免费配额耗尽（重置 23:38 UTC）⇒ 改用 Crossref+S2 并标「OpenAlex 未查」；查询日 2026-12-30）。

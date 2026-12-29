@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 06:00 时窗 · r657）**：作者 **4208** 人（编号最大 **4208**，本轮 **+3**）：`#1539 DualPrompt` → 新 **#4206 Sayna Ebrahimi**（1；论文时 Google Cloud AI〔PDF v2 首页〕；只建档；既有 **Zifeng Wang #3819 / Zizhao Zhang #1920 / Ruoxi Sun #3821 / Han Zhang #581 / Chen-Yu Lee #3820 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825 / Tomas Pfister #3687** 增补 #1539 代表作）；`#1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat）` → 新 **#4207 Chao-Yuan Wu**（1；论文时 Facebook AI Research (FAIR)〔PDF v2 首页〕；只建档；既有 **Chen Wei #2132 / Haoqi Fan #2317 / Saining Xie #3077 / Alan Yuille #2136 / Christoph Feichtenhofer #2457** 增补 #1540 代表作）；`#1541 Center-based 3D Object Detection and Tracking（CenterPoint）` → 新 **#4208 Tianwei Yin**（1；论文时 University of Texas at Austin〔PDF v2 首页〕；只建档；既有 **Xingyi Zhou #3045 / Philipp Krähenbühl #3047** 增补 #1541 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 05:00 时窗 · r656）**：作者 **4205** 人（编号最大 **4205**，本轮 **+10**）：`#1536 The Reversible Residual Network（RevNet）` → 新 **#4196 Aidan N. Gomez / #4197 Mengye Ren / #4198 Raquel Urtasun**（3；论文时 University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；只建档；既有 **Roger B. Grosse #1817** 增补 #1536 代表作）；`#1537 C-Pack` → 新 **#4199 Shitao Xiao / #4200 Zheng Liu / #4201 Peitian Zhang / #4202 Defu Lian / #4203 Jian-Yun Nie**（5；论文时 Beijing Academy of AI (BAAI) / Renmin University of China / USTC / University of Montreal〔PDF v5 首页〕；只建档；既有 **Niklas Muennighoff #67/#236/#576** 增补 #1537 代表作）；`#1538 Ignore Previous Prompt` → 新 **#4204 Fábio Perez / #4205 Ian Ribeiro**（2；论文时 AE Studio〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 04:00 时窗 · r655）**：作者 **4195** 人（编号最大 **4195**，本轮 **+15**）：`#1533 Orca` → 新 **#4181 Gyeong-In Yu / #4182 Joo Seong Jeong / #4183 Geon-Woo Kim / #4184 Soojeong Kim / #4185 Byung-Gon Chun**（5；论文时 Seoul National University / FriendliAI〔PDF 首页〕；只建档）；`#1534 DiskANN` → 新 **#4186 Suhas Jayaram Subramanya / #4187 Fnu Devvrit / #4188 Harsha Vardhan Simhadri / #4189 Ravishankar Krishnawamy / #4190 Rohan Kadekodi**（5；论文时 Carnegie Mellon University / University of Texas at Austin / Microsoft Research India〔PDF 首页 + NeurIPS 页面〕；只建档）；`#1535 Grounded Language-Image Pre-training（GLIP）` → 新 **#4191 Liunian Harold Li / #4192 Haotian Zhang / #4193 Yiwu Zhong / #4194 Lu Yuan / #4195 Jenq-Neng Hwang**（5；论文时 UCLA / Microsoft Research / University of Washington / University of Wisconsin-Madison / Microsoft Cloud and AI / International Digital Economy Academy〔PDF v2 首页〕；只建档；既有 **Pengchuan Zhang #3538 / Jianwei Yang #531 / Chunyuan Li #28 / Lijuan Wang #3269 / Lei Zhang #3544 / Kai-Wei Chang #4174 / Jianfeng Gao #1907** 增补 #1535 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 03:1x 实际时窗 · r654）**：作者 **4180** 人（编号最大 **4180**，本轮 **+9**）：`#1530 ScienceQA` → 新 **#4172 Tony Xia / #4173 Liang Qiu / #4174 Kai-Wei Chang / #4175 Song-Chun Zhu / #4176 Oyvind Tafjord / #4177 Ashwin Kalyan**（6；论文时 University of California, Los Angeles / Allen Institute for AI〔PDF v2 首页〕；只建档；既有 **Pan Lu #520 / Swaroop Mishra #2038 / Peter Clark #511** 增补 #1530 代表作）；`#1531 Efficient Guided Generation for Large Language Models` → 新 **#4178 Brandon T. Willard / #4179 Rémi Louf**（2；论文时 Normal Computing〔PDF v4 首页〕；只建档）；`#1532 InstructPix2Pix` → 新 **#4180 Aleksander Holynski**（1；论文时 University of California, Berkeley〔PDF v2 首页〕；只建档；既有 **Tim Brooks #53 / Alexei A. Efros #404** 增补 #1532 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -8407,7 +8408,7 @@
 |:--|:--|
 | 姓名 | Han Zhang（`语言=中文(判据=拼音姓名族属 + 美国机构 Rutgers/Google；具体汉字未逐字核，不臆造)`） |
 | 机构 | **Rutgers University · Google Brain**（SAGAN `1805.08318` 一作；PDF 首页「Department of Computer Science, Rutgers University / Google Research, Brain Team」逐字） |
-| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 二作（共同一作 ∗）；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1）· **Learning to Prompt for Continual Learning**（**#1489** 四作；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Self-Attention Generative Adversarial Networks（SAGAN，arXiv `1805.08318`，B 轨 **#618**，**一作**，ICML 2019）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140**，末位；arXiv:2001.07685v2 / NeurIPS 2020；PDF 2020 邮箱 `zhanghan@google.com` 与 SAGAN 相同）· **MaskGIT: Masked Generative Image Transformer**（**#1256** 二作；arXiv:2202.04200v1 / CVPR 2022；OpenAlex 作者 ID A5100399257 与 SAGAN 一致 ⇒ 归并） · **Muse: Text-To-Image Generation via Masked Generative Transformers**（**#1313** 二作（共同一作 ∗）；ICML 2023 PMLR 202:4055–4075，arXiv:2301.00704v1）· **Learning to Prompt for Continual Learning**（**#1489** 四作；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 五作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | **A 级** `zhanghan@google.com`（SAGAN PDF 首页明文；2026-12-04 21:0x 复核 PDF `200` / 6,338,711 B / `%PDF-` / `pdftotext` 5,369 词） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（同名人多、未定位强绑定本人 handle ⇒ 不猜） |
@@ -25925,7 +25926,7 @@
 |:--|:--|
 | 姓名 | Zizhao Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 四作；NeurIPS 2020，arXiv:2001.07685v2）· **Learning to Prompt for Continual Learning**（**#1489** 二作；CVPR 2022 pp.139–149，DOI `10.1109/cvpr52688.2022.00024`，arXiv:2112.08654v2） |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 四作；NeurIPS 2020，arXiv:2001.07685v2）· **Learning to Prompt for Continual Learning**（**#1489** 二作；CVPR 2022 pp.139–149，DOI `10.1109/cvpr52688.2022.00024`，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 二作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `zizhaoz@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28680,7 +28681,7 @@
 |:--|:--|
 | 姓名 | Chen Wei（`语言=中文(判据=拼音姓名族属 + 美国 Johns Hopkins 机构；未发信)`） |
 | 机构 | 论文时 Johns Hopkins University〔PDF 首页〕；现况未核 |
-| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 二作；ICLR 2022，arXiv:2111.07832v3） |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 二作；ICLR 2022，arXiv:2111.07832v3） · **Masked Feature Prediction for Self-Supervised Visual Pre-Training**（MaskFeat；**#1540** 一作/共同一作〔equal technical contribution〕；CVPR 2022 pp.14648–14658，DOI `10.1109/cvpr52688.2022.01426`，arXiv:2112.09133v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜；通讯见一作/末位） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28732,7 +28733,7 @@
 |:--|:--|
 | 姓名 | Alan Yuille（`语言=英文(判据=英文姓名族属 + 美国 Johns Hopkins 机构；未发信)`） |
 | 机构 | 论文时 Johns Hopkins University〔PDF 首页〕；现况未核 |
-| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 六作；ICLR 2022，arXiv:2111.07832v3） |
+| 代表论文 | iBOT: Image BERT Pre-Training with Online Tokenizer（**#1196** 六作；ICLR 2022，arXiv:2111.07832v3） · **Masked Feature Prediction for Self-Supervised Visual Pre-Training**（MaskFeat；**#1540** 五作；CVPR 2022 pp.14648–14658，DOI `10.1109/cvpr52688.2022.01426`，arXiv:2112.09133v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31221,7 +31222,7 @@
 |:--|:--|
 | 姓名 | Haoqi Fan（`语言=中文(判据=拼音姓名族属 + 美国 Meta/FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | Improved Baselines with Momentum Contrastive Learning（**#1227** 二作；arXiv:2003.04297v1，tech report）· **SlowFast Networks for Video Recognition**（**#1259** 二作；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research） |
+| 代表论文 | Improved Baselines with Momentum Contrastive Learning（**#1227** 二作；arXiv:2003.04297v1，tech report）· **SlowFast Networks for Video Recognition**（**#1259** 二作；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research） · **Masked Feature Prediction for Self-Supervised Visual Pre-Training**（MaskFeat；**#1540** 二作；CVPR 2022 pp.14648–14658，DOI `10.1109/cvpr52688.2022.01426`，arXiv:2112.09133v2） |
 | 邮箱 | PDF 未见明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33041,7 +33042,7 @@
 |:--|:--|
 | 姓名 | Christoph Feichtenhofer（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Christoph Feichtenhofer + 美国 FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | SlowFast Networks for Video Recognition（**#1259** 一作；arXiv:1812.03982v3 / ICCV 2019；论文时 FAIR） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） |
+| 代表论文 | SlowFast Networks for Video Recognition（**#1259** 一作；arXiv:1812.03982v3 / ICCV 2019；论文时 FAIR） · Ego4D: Around the World in 3,000 Hours of Egocentric Video（**#1431** 二十八作；CVPR 2022 pp.18973–18990，DOI `10.1109/CVPR52688.2022.01842`，arXiv:2110.07058v3） · **Masked Feature Prediction for Self-Supervised Visual Pre-Training**（MaskFeat；**#1540** 末位/共同一作〔equal technical contribution〕；CVPR 2022 pp.14648–14658，DOI `10.1109/cvpr52688.2022.01426`，arXiv:2112.09133v2） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40686,7 +40687,7 @@
 |:--|:--|
 | 姓名 | Xingyi Zhou（`语言=中文(判据=拼音姓名族属 + 美国 UT Austin 机构；华人研究者)；未发信`） |
 | 机构 | 论文时 UT Austin〔PDF 首页〕；现况未核 |
-| 代表论文 | Objects as Points（**#1368** 一作（共 3 位）；arXiv:1904.07850v2，2019） |
+| 代表论文 | Objects as Points（**#1368** 一作（共 3 位）；arXiv:1904.07850v2，2019） · **Center-based 3D Object Detection and Tracking**（CenterPoint；**#1541** 二作；CVPR 2021 pp.11779–11788，DOI `10.1109/cvpr46437.2021.01161`，arXiv:2006.11275v2） |
 | 邮箱 | PDF 首页明文 `zhouxy@cs.utexas.edu`（2019 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40712,7 +40713,7 @@
 |:--|:--|
 | 姓名 | Philipp Krähenbühl（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 UT Austin 机构；姓名族属优先)；未发信`） |
 | 机构 | 论文时 UT Austin〔PDF 首页〕；现况未核 |
-| 代表论文 | Objects as Points（**#1368** 末作（共 3 位）；arXiv:1904.07850v2，2019） |
+| 代表论文 | Objects as Points（**#1368** 末作（共 3 位）；arXiv:1904.07850v2，2019） · **Center-based 3D Object Detection and Tracking**（CenterPoint；**#1541** 末位；CVPR 2021 pp.11779–11788，DOI `10.1109/cvpr46437.2021.01161`，arXiv:2006.11275v2） |
 | 邮箱 | PDF 首页明文 `philkr@cs.utexas.edu`（2019 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41103,7 +41104,7 @@
 |:--|:--|
 | 姓名 | Saining Xie（谢赛宁；`语言=中文(判据=拼音姓名族属 + 华人学者 + 用户 2026-11-14 案例；2026-11-14 已发信为英文系事故纠正案例)；本轮不发信`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现 NYU Courant / AMI Labs（X bio 自述 cofounder & chief science officer at @amilabs \| faculty @nyu_courant \| prev: @googledeepmind @meta (fair) @ucsandiego） |
-| 代表论文 | An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；**#1380** 二作（共同一作）；ICCV 2021 pp.9620–9629，arXiv:2104.02057v4）· Masked Autoencoders Are Scalable Vision Learners（MAE，三作；`2111.06377`）· DiT 等 |
+| 代表论文 | An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；**#1380** 二作（共同一作）；ICCV 2021 pp.9620–9629，arXiv:2104.02057v4）· Masked Autoencoders Are Scalable Vision Learners（MAE，三作；`2111.06377`）· DiT 等 · **Masked Feature Prediction for Self-Supervised Visual Pre-Training**（MaskFeat；**#1540** 三作；CVPR 2022 pp.14648–14658，DOI `10.1109/cvpr52688.2022.01426`，arXiv:2112.09133v2） |
 | 邮箱 | **saining.xie@nyu.edu**（A 级：本人现行主页 <https://www.sainingxie.com/> 的 `<span class="email" data-user="saining.xie" data-domain="nyu.edu">` 按页面规则拼装；同页另给 `saining@amilabs.xyz`；2026-11-14 实测） |
 | 主页 | <https://www.sainingxie.com/>（`200`） |
 | X 账号 | **@sainingxie**（AUTHORS X 表 #48：本人主页外链 + `x.com/sainingxie` `200`，bio = `cofounder & chief science officer at @amilabs \| faculty @nyu_courant \| prev: @googledeepmind @meta (fair) @ucsandiego \| ynwa`） |
@@ -49034,7 +49035,7 @@
 |:--|:--|
 | 姓名 | Tomas Pfister（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
 | 机构 | 论文时 Google Cloud AI, USA〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
-| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3）· **Learning to Prompt for Continual Learning**（**#1489** 末位作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3）· **Learning to Prompt for Continual Learning**（**#1489** 末位作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 十一作/末位；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v3 首页明文 `tpfister@google.com`（通讯；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50769,7 +50770,7 @@
 |:--|:--|
 | 姓名 | Zifeng Wang（`语言=中文(判据=拼音姓名族属 + 美国 Northeastern University 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Northeastern University（第 1 作者，标注实习期间于 Google Cloud AI Research）〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 1 作者；CVPR 2022 pp.139–149，DOI `10.1109/cvpr52688.2022.00024`，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 1 作者；CVPR 2022 pp.139–149，DOI `10.1109/cvpr52688.2022.00024`，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 第 1 作者；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50782,7 +50783,7 @@
 |:--|:--|
 | 姓名 | Chen-Yu Lee（`语言=中文(判据=华人拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 3 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 3 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 六作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50795,7 +50796,7 @@
 |:--|:--|
 | 姓名 | Ruoxi Sun（`语言=中文(判据=拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 5 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 5 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 四作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50808,7 +50809,7 @@
 |:--|:--|
 | 姓名 | Xiaoqi Ren（`语言=中文(判据=拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 6 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 6 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 七作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50821,7 +50822,7 @@
 |:--|:--|
 | 姓名 | Guolong Su（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 7 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 7 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 八作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50834,7 +50835,7 @@
 |:--|:--|
 | 姓名 | Vincent Perot（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 8 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 8 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 九作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50847,7 +50848,7 @@
 |:--|:--|
 | 姓名 | Jennifer Dy（`语言=英文兜底(判据=姓名族属存疑〔Dy 为华人/菲律宾常见姓 + Jennifer 英文名〕 + 美国 Northeastern University 机构)；未发信`） |
 | 机构 | 论文时 Northeastern University〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 9 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 9 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 十作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56350,5 +56351,52 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：提示注入攻防 / LLM 安全评测 → serves **harness / posttrain / designflow / zhulong / data / pretrain / vision / SLM**；未发信：无 xianlun 中文版（`/abs/2211.09527v1`–`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+---
+
+### 4206. Sayna Ebrahimi（待跟踪（只建档）· DualPrompt #1539 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sayna Ebrahimi（`语言=英文兜底(判据=波斯语姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
+| 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning（**#1539** 三作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：持续学习 / rehearsal-free prompt 方法 → serves **posttrain / zhulong / harness / designflow / data / SLM / pretrain / vision**；未发信：无 xianlun 中文版（`/abs/2204.04799v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4207. Chao-Yuan Wu（待跟踪（只建档）· MaskFeat #1540 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chao-Yuan Wu（`语言=中文(判据=拼音姓名族属 + 美国 FAIR 机构；未发信)`） |
+| 机构 | 论文时 Facebook AI Research (FAIR)〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat；**#1540** 四作；CVPR 2022 pp.14648–14658，DOI `10.1109/cvpr52688.2022.01426`，arXiv:2112.09133v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉自监督预训练 / 掩码特征预测 → serves **vision / pretrain / data / harness / zhulong / SLM / designflow / posttrain**；未发信：无 xianlun 中文版（`/abs/2112.09133v1`、`v2` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4208. Tianwei Yin（待跟踪（只建档）· CenterPoint #1541 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianwei Yin（`语言=中文(判据=拼音姓名族属 + 美国 UT Austin 机构；未发信)`） |
+| 机构 | 论文时 University of Texas at Austin〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Center-based 3D Object Detection and Tracking（CenterPoint；**#1541** 一作；CVPR 2021 pp.11779–11788，DOI `10.1109/cvpr46437.2021.01161`，arXiv:2006.11275v2） |
+| 邮箱 | PDF v2 首页明文 2020 旧邮箱 `yintianwei@utexas.edu`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：3D 目标检测与跟踪 / 中心点表征 → serves **vision / designflow / harness / zhulong / pretrain / data / SLM / posttrain**；未发信：PDF 有 2020 旧明文邮箱 + 无 xianlun 中文版（`/abs/2006.11275v1`、`v2` 404 已核）⇒ 只建档。 |
 
 ---
