@@ -177,7 +177,11 @@ def generate_response(model, tokenizer, image_processor, image_token_id,
                 max_new_tokens=max_new_tokens,
                 device=device,
             )
-            return responses[0].strip()
+            resp = responses[0].strip()
+            for sep in ['<｜Assistant｜>', '<|Assistant|>', '<｜end▁of▁sentence｜>']:
+                if sep in resp:
+                    resp = resp.split(sep)[0].strip()
+            return resp
         except torch.cuda.OutOfMemoryError:
             torch.cuda.empty_cache()
             return "[OOM]"
@@ -271,7 +275,10 @@ def load_ocrbench(max_samples, device='cuda:0'):
             except:
                 continue
         question = item.get('question', item.get('query', ''))
-        answer = str(item.get('answer', '')).strip()
+        answer = item.get('answer', '')
+        if isinstance(answer, list):
+            answer = answer[0] if answer else ''
+        answer = str(answer).strip()
         samples.append({'image': image, 'question': question, 'answer': answer,
                         'choices': None, 'is_mc': False, 'idx': i})
     return samples
@@ -503,7 +510,11 @@ def load_countbench(max_samples, device='cuda:0'):
         if ds is not None:
             break
     if ds is None:
-        return []
+        ds = _load_arrow_offline(f'{_MS_CACHE}/vikhyatk___count_bench_qa/default-*/0.0.0/master/*.arrow')
+        if ds is not None:
+            print(f"  CountBench: loaded {len(ds)} from local arrow cache (offline)")
+        else:
+            return []
     samples = []
     for i, item in enumerate(ds):
         if max_samples and i >= max_samples:
@@ -517,7 +528,8 @@ def load_countbench(max_samples, device='cuda:0'):
             except:
                 continue
         question = item.get('question', item.get('query', ''))
-        answer = str(item.get('answer', '')).strip()
+        answer = item.get('number', item.get('answer', ''))
+        answer = str(answer).strip()
         samples.append({'image': image, 'question': question, 'answer': answer,
                         'choices': None, 'is_mc': False, 'idx': i,
                         'answers_list': [answer]})
@@ -539,7 +551,11 @@ def load_infovqa(max_samples, device='cuda:0'):
         if ds is not None:
             break
     if ds is None:
-        return []
+        ds = _load_arrow_offline(f'{_MS_CACHE}/hutchinsonian___info_vqa/default-*/0.0.0/master/*.arrow')
+        if ds is not None:
+            print(f"  InfoVQA: loaded {len(ds)} from local arrow cache (offline)")
+        else:
+            return []
     samples = []
     for i, item in enumerate(ds):
         if max_samples and i >= max_samples:
@@ -552,7 +568,7 @@ def load_infovqa(max_samples, device='cuda:0'):
                 image = Image.open(image).convert('RGB')
             except:
                 continue
-        question = item.get('question', '')
+        question = item.get('question', item.get('query', ''))
         answers = item.get('answers', [])
         if isinstance(answers, list) and answers:
             answer = str(answers[0]).strip()
@@ -734,7 +750,7 @@ def evaluate_benchmark(model, tokenizer, image_processor, image_token_id,
         choices = s.get('choices')
 
         response = generate_response(model, tokenizer, image_processor, image_token_id,
-                                     image, question, max_new_tokens=64 if is_mc else 32,
+                                     image, question, max_new_tokens=64 if is_mc else 128,
                                      device=device)
 
         if benchmark_name == 'waveview':
@@ -772,6 +788,7 @@ def evaluate_benchmark(model, tokenizer, image_processor, image_token_id,
     if benchmark_name == 'waveview':
         pred_path = None
         accuracy = 0.0
+        correct = 0
         try:
             sys.path.insert(0, WAVEVIEW_BENCH)
             import check as check_mod
@@ -783,7 +800,8 @@ def evaluate_benchmark(model, tokenizer, image_processor, image_token_id,
             summary_path = os.path.join('/tmp', f'waveview_summary_{int(time.time())}.json')
             summary = check_mod.score_file(pred_path, out_path=scored_path, summary_path=summary_path)
             accuracy = summary['accuracy']
-            print(f"  WaveView scored: {summary['n_correct']}/{summary['n']} = {accuracy:.2%}")
+            correct = summary.get('n_correct', int(accuracy * total))
+            print(f"  WaveView scored: {correct}/{summary['n']} = {accuracy:.2%}")
             print(f"  By level: {json.dumps(summary.get('by_level', {}))}")
             for r in results:
                 r['correct'] = None
