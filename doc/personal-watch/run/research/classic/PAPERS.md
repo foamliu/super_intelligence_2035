@@ -9,12 +9,12 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；条目 #1–#1520 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；条目 #1–#1523 全保留/指针）。
 
 
 
 
-**本轮快照（r650 · 2026-12-30 01:00 时窗）**：累计 **1520** 条（r650 +3：#1518 KIVI / #1519 P-Tuning v2 / #1520 DoLa；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1469 / #1313 全文与 r649 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；查询日 2026-12-30）。
+**本轮快照（r651 · 2026-12-30 02:00 时窗）**：累计 **1523** 条（r651 +3：#1521 gem5 Simulator 20.0+ / #1522 The Case for Learned Index Structures / #1523 ProxylessNAS；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；r650 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；查询日 2026-12-30）。
 
 ---
 
@@ -23877,3 +23877,62 @@
 
 ---
 
+
+---
+
+## 1521. The gem5 Simulator: Version 20.0+（开源周期级计算机体系结构模拟器 · x86/Arm/RISC-V 多 ISA · 可启动未修改 Linux · 含乱序 CPU / GPU GCN / Ruby 一致性 / DDR–HBM–HMC 内存模型 · 7000+ commits / 250+ contributors · 2020 白皮书）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The gem5 Simulator: Version 20.0+ |
+| 作者（前 3） | Jason Lowe-Power · Abdul Mutaal Ahmad · Ayaz Akram（共 **78** 位；`gem5 community` — PDF v2 首页仅列姓名、未逐一列机构；通讯 `jlowepower@ucdavis.edu`（University of California, Davis）〔PDF v2 首页〕；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作） |
+| 年份 | **2020**（arXiv:2007.03152v2，published 2020-07-07 / updated 2020-09-30，primary cs.AR；comment `Source, comments, and feedback: https://github.com/darchr/gem5-20-paper`；PDF v2 21 页） |
+| 会议 / 期刊 | **arXiv 预印本 / 白皮书**（OpenAlex type=preprint、source=arXiv；无会议/期刊 DOI；Crossref arXiv DOI 404） |
+| 被引数 | OpenAlex **557**（W3040179722；preprint；2020；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **495**（`200`；arXiv.org；2020；查询日 2026-12-30；禁跨源比较）— ≥500 ✔（OpenAlex 口径） |
+| arXiv / DOI | arXiv:2007.03152v2 ｜ <https://arxiv.org/abs/2007.03152> ｜ 预印本 DOI `10.48550/arXiv.2007.03152` ｜ 资源 <https://github.com/darchr/gem5-20-paper> ｜ PDF arXiv v2 `200`（917,943 B / **21 页** / **20,015 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：介绍开源、社区支持、周期级（execute-in-execute）计算机体系结构模拟器 **gem5** 的 **20.0+** 版本——可在周期级建模现代硬件，保真度足以启动未修改的 Linux 并运行完整应用，支持 **x86 / Arm / RISC-V** 多架构；原版 gem5 论文（2011）已被引 3600+ 次，9 年间收到 **7000+ commits / 250+ unique contributors**（§1 记 7015 commits，近半年 850 commits / 50 contributors）；含乱序/顺序 CPU、GPU（AMD GCN）计算单元、一致性缓存（Ruby 等）、详细 DRAM 模型（DDR3/DDR4/GDDR/HBM/HMC/LPDDR4/LPDDR5）、片上互连、I/O 等参数化模型；并转向正式社区治理模型。局限：周期级仿真慢于真实机与解析模型；精度取决于模型配置；对 LLM/EDA 负载未做专门验证。 |
+| 与我们工作的关系 | **designflow（主 · 体系结构/周期级仿真作为设计空间探索与成本评估底座）**：gem5 可启动未修改 Linux、跑完整应用，周期级建模 CPU/GPU/缓存/内存 → <b>动作</b>：designflow 线把「周期级仿真 vs 解析成本模型」列为评估臂，固定 gem5 版本（20.0+）、CPU 类型、cache 层次与 DRAM 模型，并在评测卡记录，禁止跨配置比较周期数。<br>**zhulong（主 · 内存/存储层次与架构消融）**：§2.9 off-chip memory 模型（DDR3/4、GDDR、HBM、HMC、LPDDR4/5）+ Ruby 一致性协议 + GPU GCN 模型 → <b>动作</b>：zhulong 线预注册「理想内存 vs gem5 DRAM 模型」消融，报周期数/带宽/延迟与配置差异；架构消融注明 gem5 版本与 checkpoint。<br>**harness（主 · 评测基础设施与可复现）**：7000+ commits / 250+ contributors、正式治理与回归测试 → <b>动作</b>：harness 线把「仿真器版本、config 脚本、输入负载（Linux 镜像/benchmark）、checkpoint」纳入评测卡必填项，并给可复现命令。<br>**pretrain（辅 · 训练系统硬件建模）**：可模拟新硬件/内存系统对训练的影响 → <b>动作</b>：pretrain 线若报硬件相关吞吐，须标注是周期级仿真还是实测，不混用口径。<br>**data（辅 · 仿真负载/trace 数据）**：gem5 资源库含 workload/benchmark 与 config → <b>动作</b>：data 线登记负载来源、输入集与 checkpoint，避免负载泄漏进测试集。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r651） |
+| 核验状态 | 条目级查重 0（`2007.03152` / `The gem5 Simulator: Version 20.0+` 在 PAPERS.md、ARCHIVE 均 0 命中；#1036 为 2011 年原版 gem5 论文，不同论文/ID）；arXiv API `200` + atom（published 2020-07-07 / updated 2020-09-30；cs.AR；78 作者）；OpenAlex `200`（557 / W3040179722 / preprint / 2020；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `200`（495 / arXiv.org / 2020；2026-12-30）；PDF v2 `200`（21 页 / 20,015 词 / 917,943 B；`pdftotext` 核 7000+ commits、250+ contributors、x86/Arm/RISC-V、DDR3/4、HBM、HMC、GCN、execute-in-execute）；xianlun `/abs/2007.03152v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真（多 ISA + 内存/互连/GPU 模型 + 7000+ commits 社区）→ serves **designflow / zhulong / harness / pretrain / data**；语言：Jason Lowe-Power 英文(判据=英语姓名族属 + 美国 UC Davis 机构)、Lizhong Chen / Zhengrong Wang 中文(判据=拼音姓名族属；姓名族属优先)、Hanhwi Jang / Hongil Yoon 한국어(判据=韩文姓名族属)、Yuetsu Kodama 日本語(判据=日文姓名族属)、Norbert Wehn / Christian Weis / Matthias Jung / Christian Menard / Nils Asmussen / Stephan Diestelhorst / Rico Amslinger / Thomas Grass 德文称谓问候+英文正文(判据=德语姓名族属)、Miquel Moreto / Carlos Escuin / Javier Setoain / Pablo Prieto / Adrian Herrera / Adrià Armejach / Jeronimo Castrillon 西语称谓问候+英文正文、Tommaso Marinelli / Andrea Mondelli / Giacomo Travaglini / Matteo Andreozzi 意大利语称谓问候+英文正文、Andreas Hansson / Andreas Sandberg 瑞典语称谓问候+英文正文、Boris Shingarov 俄语称谓问候+英文正文、Tiago Mück / Éder F. Zulian / Daniel Rodrigues Carvalho 葡语称谓问候+英文正文、Nicolas Derumigny 法语称谓问候+英文正文，其余英文兜底；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ PDF 仅通讯邮箱（仅记录、不据此发信）⇒ 只建档。 |
+
+---
+
+## 1522. The Case for Learned Index Structures（把索引看作模型：B-Tree = key→position 回归树 · LIF + 递归模型索引 RMI + 标准误差界搜索 · 较 cache-optimized B-Tree 最高 70% 速度提升 / 内存省一个数量级 · SIGMOD 2018）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Case for Learned Index Structures |
+| 作者（前 3） | Tim Kraska · Alex Beutel · Ed H. Chi（共 **5** 位：+ Jeffrey Dean · Neoklis Polyzotis；MIT / Google, Inc., Mountain View〔PDF v3 首页〕；Tim Kraska 论文工作于 Google 完成，现 MIT；PDF 首页明文 `kraska@mit.edu` / `alexbeutel@google.com` / `edchi@google.com` / `jeff@google.com` / `npolyzotis@google.com`〔仅记录、不据此发信〕；既有 **Jeffrey Dean #883・#919** 增补 #1522 代表作） |
+| 年份 | **2017**（arXiv:1712.01208v3，published 2017-12-04 / updated 2018-04-30，primary cs.DB；PDF v3 30 页） |
+| 会议 / 期刊 | **ACM SIGMOD 2018**（Proceedings of the 2018 International Conference on Management of Data，pp.**489–504**，DOI `10.1145/3183713.3196909`；OpenAlex conference-paper；W2773466258；Crossref `200` 核 pp.489–504 / 2018-05-27） |
+| 被引数 | OpenAlex **1,568**（W2773466258；conference-paper；SIGMOD 2018；pp.489–504；查询日 **2026-12-30**）/ Crossref `200`（ACM DOI `10.1145/3183713.3196909`；SIGMOD 2018；pp.489–504；查询日 2026-12-30；该接口不返回被引数）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1712.01208v3 ｜ <https://arxiv.org/abs/1712.01208> ｜ 会议 DOI `10.1145/3183713.3196909` ｜ 预印本 DOI `10.48550/arXiv.1712.01208` ｜ PDF arXiv v3 `200`（1,114,498 B / **30 页** / **16,310 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出「**索引即模型**（indexes are models）」——B-Tree 可视为把 key 映射到有序数组位置的模型、Hash-Index 映射到无序数组位置、BitMap-Index 预测存在性；据此用学习模型（含神经网络）学习 key 的排序顺序/累积分布（CDF）来预测记录位置，即 **learned index**；作者给出 **learning index framework（LIF）**、**recursive model indexes（RMI）**（多阶段模型、不要求阶段间搜索、可混合模型、用标准误差界保证查找正确性）与 **standard-error-based search**（以最坏高估/低估误差为界）；在多个真实数据集上作者自报较 **cache-optimized B-Trees** 最高 **70%** 速度提升、同时省一个数量级（order-of-magnitude）内存；讨论「last mile」高精度成本、非单调模型导致的误差界/最坏保证、重训练与数据分布漂移等挑战。局限：结果强依赖数据分布（连续整数/时间戳/字符串），误差界与重训练成本、「last mile」为关键难点；作者自报、未复现；未涉 LLM/EDA。 |
+| 与我们工作的关系 | **zhulong（主 · 学习型索引/存储数据结构）**：B-Tree 视为模型 + RMI 多阶段结构 + 标准误差界搜索；2nd-stage 模型 50k/100k 对照；较 cache-optimized B-Tree 最高 70% 提速 / 省一个数量级内存 → <b>动作</b>：zhulong 线预注册「B-Tree vs learned index（RMI）」对照，固定数据分布、page size 与误差上界，报查询延迟、内存占用与最坏情况误差。<br>**data（主 · 数据分布与索引/存储格式）**：性能强依赖 key 分布与重训练策略 → <b>动作</b>：data 线登记 key 分布、重训练触发条件与误差上界，并报分布漂移下的退化。<br>**harness（主 · 评测口径与可复现）**：与 cache-optimized B-Tree 基线比较延迟/内存 → <b>动作</b>：harness 线评测卡要求报「B-Tree 基线实现、page size、是否 cache-optimized、误差界、重训练成本」，禁止跨数据集混比。<br>**pretrain（辅 · 学习 CDF/排序分布表征）**：用模型拟合累积分布/排序结构 → <b>动作</b>：pretrain 线若做分布建模/检索增强，登记模型容量、误差界与训练成本。<br>**designflow（辅 · 通用数据结构候选）**：论文未涉 EDA，仅作方法候选 → <b>动作</b>：designflow 线若用于排序/范围查询，须自测误差界与最坏延迟，不直接外推。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r651） |
+| 核验状态 | 条目级查重 0（`1712.01208` / `The Case for Learned Index Structures` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-12-04 / updated 2018-04-30；cs.DB；5 作者）；OpenAlex `200`（1,568 / W2773466258 / conference-paper / SIGMOD 2018 / pp.489–504；2026-12-30）；Crossref venue DOI `200`（`10.1145/3183713.3196909`；SIGMOD 2018；pp.489–504；2026-12-30）；Crossref arXiv DOI 404（2026-12-30）；Semantic Scholar 429（未取得；2026-12-30）；PDF v3 `200`（30 页 / 16,310 词 / 1,114,498 B；`pdftotext` 核 70%、order-of-magnitude、RMI、LIF、100M、50k/100k、last mile）；xianlun `/abs/1712.01208v1`、`v3` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：学习型索引（B-Tree 即模型 + RMI + 误差界 + 最高 70% 提速 / 内存省一个数量级 + SIGMOD 2018）→ serves **zhulong / data / harness / pretrain / designflow**；语言：Tim Kraska 德文称谓问候+英文正文(判据=德语姓名族属 + 美国 MIT/原 Google 机构)、Alex Beutel 英文(判据=英语姓名族属 + 美国 Google)、Ed H. Chi 中文(判据=华人姓氏族属 + 美国 Google 机构)、Jeffrey Dean 英文(既有 #883・#919)、Neoklis Polyzotis 英文兜底(判据=希腊姓名族属 + 美国 Google)；未发信：PDF v3 首页明文邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1523. ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware（path binarization 把可微 NAS 显存从 O(N) 降为 O(1) + 硬件延迟正则化直接搜索 · CIFAR-10 2.08%/5.7M · ImageNet 75.1% 超 MobileNetV2 3.1% 且快 1.2× · 200 GPU-hours · ICLR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware |
+| 作者（前 3） | Han Cai · Ligeng Zhu · Song Han（共 **3** 位；Massachusetts Institute of Technology〔PDF v2 首页〕；`{hancai,ligeng,songhan}@mit.edu`〔PDF v2 首页，仅记录、不据此发信〕；**三位均已建档**：Han Cai #2010 / Ligeng Zhu #1807 / Song Han #134 增补 #1523 代表作） |
+| 年份 | **2018**（arXiv:1812.00332v2，published 2018-12-02 / updated 2019-02-23，primary cs.LG；comment `ICLR 2019`；PDF v2 13 页） |
+| 会议 / 期刊 | **ICLR 2019**（PDF 页眉 `Published as a conference paper at ICLR 2019`；OpenAlex 记 arXiv preprint 2018，如实标注双口径；无会议 DOI） |
+| 被引数 | OpenAlex **2,091**（W2902251695；preprint；2018；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1812.00332v2 ｜ <https://arxiv.org/abs/1812.00332> ｜ 预印本 DOI `10.48550/arXiv.1812.00332` ｜ PDF arXiv v2 `200`（2,325,253 B / **13 页** / **7,784 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **ProxylessNAS**——直接在**目标大任务与目标硬件**上做可分（differentiable）NAS，不再依赖 proxy 任务（小数据集/少 block/少 epoch）；核心一：**path binarization / binary gates**（每层仅采样一条路径为 1、其余为 0，把候选集大小的显存消耗从线性 O(N) 降到 O(1)），使搜索的 GPU 小时与 GPU 显存回到常规训练量级（ImageNet 约 **200 GPU hours**）；核心二：**latency regularization loss**（把非可微的硬件延迟建模为可微函数/查表并按期望延迟做正则，直接在 GPU/CPU/Mobile 上做硬件特化搜索）；结果：CIFAR-10 **2.08%** test error、仅 **5.7M** 参数（较 AmoebaNet-B 参数少 6×）；ImageNet **75.1%** top-1，较 MobileNetV2 **+3.1%** 且实测 GPU 延迟 **快 1.2×**；在 200 GPU-hours 预算下可达 MobileNetV2 1.4 同级精度且快 1.8×。局限：依赖延迟预测器/测量硬件与实现；搜索仍对目标平台延迟口径敏感；作者自报、未复现。 |
+| 与我们工作的关系 | **vision（主 · 高效视觉 backbone 架构搜索）**：CIFAR-10 2.08% / 5.7M 参数、ImageNet 75.1% top-1 → <b>动作</b>：vision 线把「proxyless vs proxy NAS」列为架构消融，固定目标硬件与延迟测量口径并报精度-参数-延迟。<br>**zhulong（主 · 硬件感知延迟约束消融）**：binary gates + latency regularization loss 直接针对 GPU/CPU/Mobile 目标硬件 → <b>动作</b>：zhulong 线预注册「无延迟约束 vs 延迟约束」消融，报精度-延迟 Pareto 与约束权重。<br>**SLM（主 · 端侧/小模型架构）**：5.7M 小参数 + 目标硬件专用架构 → <b>动作</b>：SLM 线在端侧预算表分列「参数 / 实测延迟 / 目标硬件」三列，不把参数收益当端到端。<br>**harness（主 · 延迟评测口径）**：延迟直接测量 vs 延迟模型、GPU/CPU/Mobile 三平台 → <b>动作</b>：harness 线评测卡要求写「延迟测量硬件、batch、输入分辨率、是否含预处理」，禁止跨硬件比延迟。<br>**pretrain（辅 · 搜索与训练成本）**：把 NAS 成本压到常规训练量级（约 200 GPU-hours）→ <b>动作</b>：pretrain 线登记搜索/训练 GPU 小时与峰值显存。<br>**data（辅 · 搜索数据与代理任务）**：CIFAR-10 / ImageNet 上直接搜索、避免 proxy task 偏差 → <b>动作</b>：data 线登记搜索数据与目标数据是否一致、划分是否泄漏。<br>**designflow（辅 · 硬件约束自动设计候选）**：仅作通用方法候选，无 EDA 证据 → <b>动作</b>：designflow 线若做自动化设计，须报约束违例率与验证成本。<br>**posttrain**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r651） |
+| 核验状态 | 条目级查重 0（`1812.00332` / `ProxylessNAS: Direct Neural Architecture Search` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2018-12-02 / updated 2019-02-23；cs.LG；3 作者；comment ICLR 2019）；OpenAlex `200`（2,091 / W2902251695 / preprint / 2018；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；Semantic Scholar 429（未取得；2026-12-30）；PDF v2 `200`（13 页 / 7,784 词 / 2,325,253 B；`pdftotext` 核 2.08%、5.7M、3.1%、1.2×、75.1%、200 GPU hours、binary gate、latency regularization）；xianlun `/abs/1812.00332v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：proxyless 可微 NAS（binary gates + 延迟正则 + 直接目标硬件搜索 + CIFAR-10 2.08%/5.7M + ImageNet 75.1% 超 MobileNetV2 3.1% 快 1.2× + 200 GPU-hours + ICLR 2019）→ serves **vision / zhulong / SLM / harness / pretrain / data / designflow**；语言：Han Cai / Ligeng Zhu / Song Han 均中文(判据=拼音/华人姓名族属 + 美国 MIT 机构；姓名族属优先)；三位均已建档（#2010 / #1807 / #134，增补 #1523 代表作）；未发信：PDF v2 首页群组邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/1812.00332v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---

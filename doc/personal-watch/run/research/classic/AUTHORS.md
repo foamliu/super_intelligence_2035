@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 02:0x · r651 · 02:00 时窗）**：作者 **4120** 人（编号最大 **4120**，本轮 **+79**）：`#1521 gem5 Simulator: Version 20.0+` → 新 **Jason Lowe-Power #4042 / Abdul Mutaal Ahmad #4043 / Ayaz Akram #4044 / Mohammad Alian #4045 / Rico Amslinger #4046 / Matteo Andreozzi #4047 / Adrià Armejach #4048 / Nils Asmussen #4049 / Brad Beckmann #4050 / Srikant Bharadwaj #4051 / Gabe Black #4052 / Gedare Bloom #4053 / Bobby R. Bruce #4054 / Daniel Rodrigues Carvalho #4055 / Jeronimo Castrillon #4056 / Lizhong Chen #4057 / Nicolas Derumigny #4058 / Stephan Diestelhorst #4059 / Wendy Elsasser #4060 / Carlos Escuin #4061 / Marjan Fariborz #4062 / Amin Farmahini-Farahani #4063 / Pouya Fotouhi #4064 / Ryan Gambord #4065 / Jayneel Gandhi #4066 / Dibakar Gope #4067 / Thomas Grass #4068 / Anthony Gutierrez #4069 / Bagus Hanindhito #4070 / Andreas Hansson #4071 / Swapnil Haria #4072 / Austin Harris #4073 / Timothy Hayes #4074 / Adrian Herrera #4075 / Matthew Horsnell #4076 / Syed Ali Raza Jafri #4077 / Radhika Jagtap #4078 / Hanhwi Jang #4079 / Reiley Jeyapaul #4080 / Timothy M. Jones #4081 / Matthias Jung #4082 / Subash Kannoth #4083 / Hamidreza Khaleghzadeh #4084 / Yuetsu Kodama #4085 / Tommaso Marinelli #4086 / Christian Menard #4087 / Andrea Mondelli #4088 / Miquel Moreto #4089 / Tiago Mück #4090 / Omar Naji #4091 / Krishnendra Nathella #4092 / Hoa Nguyen #4093 / Nikos Nikoleris #4094 / Lena E. Olson #4095 / Marc Orr #4096 / Binh Pham #4097 / Pablo Prieto #4098 / Trivikram Reddy #4099 / Alec Roelke #4100 / Mahyar Samani #4101 / Andreas Sandberg #4102 / Javier Setoain #4103 / Boris Shingarov #4104 / Matthew D. Sinclair #4105 / Tuan Ta #4106 / Rahul Thakur #4107 / Giacomo Travaglini #4108 / Michael Upton #4109 / Ilias Vougioukas #4110 / William Wang #4111 / Zhengrong Wang #4112 / Norbert Wehn #4113 / Christian Weis #4114 / Hongil Yoon #4115 / Éder F. Zulian #4116**（75；论文时 gem5 community，PDF 未逐一列机构；只建档；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作）；`#1522 The Case for Learned Index Structures` → 新 **Tim Kraska #4117 / Alex Beutel #4118 / Ed H. Chi #4119 / Neoklis Polyzotis #4120**（4；论文时 MIT / Google, Inc., Mountain View〔PDF v3 首页〕；只建档；既有 **Jeffrey Dean #883・#919** 增补 #1522 代表作）；`#1523 ProxylessNAS` → 0 新（**Han Cai #2010 / Ligeng Zhu #1807 / Song Han #134** 均已建档，增补 #1523 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 01:0x · r650 · 01:00 时窗）**：作者 **4041** 人（编号最大 **4041**，本轮 **+12**）：`#1518 KIVI` → 新 **Zirui Liu #4030 / Jiayi Yuan #4031 / Hongye Jin #4032 / Shaochen (Henry) Zhong #4033 / Zhaozhuo Xu #4034 / Vladimir Braverman #4035 / Xia Hu #4036**（7；论文时 Rice University / Texas A&M University / Stevens Institute of Technology / Carnegie Mellon University〔PDF v2 首页〕；只建档；既有 **Beidi Chen #68** 增补 #1518 代表作）；`#1519 P-Tuning v2` → 新 **Yicheng Fu #4037**（1；论文时 Tsinghua University / Beijing Academy of Artificial Intelligence (BAAI)〔PDF v2 首页〕；只建档；既有 **Xiao Liu #2633 / Kaixuan Ji #1802 / Weng Lam Tam #2762 / Zhengxiao Du #2755 / Zhilin Yang #352 / Jie Tang #304** 增补 #1519 代表作）；`#1520 DoLa` → 新 **Yung-Sung Chuang #4038 / Yujia Xie #4039 / Hongyin Luo #4040 / James Glass #4041**（4；论文时 Massachusetts Institute of Technology / Microsoft〔PDF v2 首页〕；只建档；既有 **Yoon Kim #1935 / Pengcheng He #350** 增补 #1520 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 00:0x · r649 · 00:00 时窗）**：作者 **4029** 人（编号最大 **4029**，本轮 **+22**）：`#1515 Quest` → 新 **Jiaming Tang #4008 / Yilong Zhao #4009 / Kan Zhu #4010 / Baris Kasikci #4011**（4；论文时 Shanghai Jiao Tong University / MIT / University of Washington / NVIDIA〔PDF v2 首页〕；只建档；既有 **Guangxuan Xiao #258・#165 / Song Han #134** 增补 #1515 代表作）；`#1516 MInference 1.0` → 新 **Yucheng Li #4012 / Chengruidong Zhang #4013 / Xufang Luo #4014 / Surin Ahn #4015 / Zhenhua Han #4016 / Amir H. Abdi #4017 / Dongsheng Li #4018**（7；论文时 Microsoft Corporation / University of Surrey〔PDF v2 首页〕；只建档；既有 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Chin-Yew Lin #1645 / Yuqing Yang #3654 / Lili Qiu #3655** 增补 #1516 代表作）；`#1517 AlphaEvolve` → 新 **Ngân Vũ #4019 / Marvin Eisenberger #4020 / Po-Sen Huang #4021 / Adam Zsolt Wagner #4022 / Sergey Shirobokov #4023 / Borislav Kozlovskii #4024 / Abbas Mehrabian #4025 / M. Pawan Kumar #4026 / Swarat Chaudhuri #4027 / Alex Davies #4028 / Sebastian Nowozin #4029**（11；论文时 Google DeepMind〔PDF v1 首页〕；只建档；既有 **Alexander Novikov #1574 / Emilien Dupont #1577 / Francisco J. R. Ruiz #1578 / Abigail See #1670 / George Holland #2493 / Pushmeet Kohli #1582 / Matej Balog #1575** 增补 #1517 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 21:0x · r647 · 21:00 时窗）**：作者 **3937** 人（编号最大 **3937**，本轮 **+8**）：`#1509 Gated Delta Networks` → 新 **Songlin Yang #3930 / Jan Kautz #3931 / Ali Hatamizadeh #3932**（3；论文时 MIT CSAIL / NVIDIA〔PDF v3 首页〕；只建档）；`#1510 Large Language Models as Optimizers（OPRO）` → 新 **Chengrun Yang #3933 / Yifeng Lu #3934**（2；论文时 Google DeepMind〔PDF v3 首页〕；只建档；既有 **Xuezhi Wang #16 / Hanxiao Liu #1684 / Quoc V. Le #247・#446 / Denny Zhou #17 / Xinyun Chen #507** 增补 #1510 代表作）；`#1511 The AI Scientist` → 新 **Chris Lu #3935 / Cong Lu #3936 / Robert Tjarko Lange #3937**（3；论文时 Sakana AI / FLAIR, University of Oxford / University of British Columbia / Vector Institute / Canada CIFAR AI Chair〔PDF v3 首页〕；只建档；既有 **Jakob Foerster #2509 / Jeff Clune #112 / David Ha #373** 增补 #1511 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -2622,7 +2623,7 @@
 |:--|:--|
 | 姓名 | Song Han（韩松；华人姓名族属 ⇒ **中文全文**） |
 | 机构 | **Massachusetts Institute of Technology**（EECS 副教授；Han Lab / MIT-IBM Watson AI Lab） |
-| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） · **Quest**（**#1515** 末位/通讯；ICML 2024，arXiv:2406.10774v2） |
+| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） · **Quest**（**#1515** 末位/通讯；ICML 2024，arXiv:2406.10774v2） · **ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware（#1523，末位/通讯；ICLR 2019，arXiv:1812.00332v2）** |
 | 邮箱 | **hanlab@mit.edu**（来源：本人主页 `songhan.mit.edu` → `hanlab.mit.edu/songhan`（`200` / 230,568 B）页脚 `Contact: hanlab@mit.edu`）⚠️ **实验室公共邮箱，非个人地址**；个人地址未公开 ⇒ 按「不猜地址」纪律不用猜测地址，正文首段已写「若您不便，烦请转交」 |
 | 主页 | <https://hanlab.mit.edu/songhan>（`200` / 230,568 B） |
 | X 账号 | **@songhan_mit**（`x.com/songhan_mit` `200` / 210,216 B，`og:title` = `Song Han (@songhan_mit) on X`，11,380 followers；主页 `href` 同时给出 `twitter.com/SongHan_MIT` 与 `x.com/songhan_mit` ⇒ 双源一致） |
@@ -12331,7 +12332,7 @@
 |:--|:--|
 | 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属+美国机构)`） |
 | 机构 | **Google**（论文时，2004；后 Google DeepMind） |
-| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
+| 代表论文 | MapReduce（OSDI '04 / CACM 2008，**#814**，一作）；TensorFlow 等（未逐条收录） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **The Case for Learned Index Structures（#1522，四作；SIGMOD 2018，arXiv:1712.01208v3）** |
 | 邮箱 | 未找到（无本机可访问的 A 级明文现行邮箱 ⇒ 不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜；不凭知名 handle 臆断） |
@@ -12799,7 +12800,7 @@
 |:--|:--|
 | 姓名 | Jeffrey Dean（`语言=英文(判据=英语姓名族属 + 美国 Google)`） |
 | 机构 | **Google**（Spanner 作者之一；MapReduce/BigTable 等系统工作著名） |
-| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）**
+| 代表论文 | Spanner（**#828**）· MapReduce（**#814**） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，九作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，一作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **The Case for Learned Index Structures（#1522，四作；SIGMOD 2018，arXiv:1712.01208v3）** |
 | 邮箱 | 未找到 A 级明文邮箱（Google 员工无公开个人邮箱；不猜） |
 | 主页 | 未核到本人独立主页 |
 | X 账号 | **`@JeffDean`**（`HTTP 200`，2026-12-13；账号公认属本人，未逐字核 bio） |
@@ -21550,7 +21551,7 @@
 |:--|:--|
 | 姓名 | Tushar Krishna（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
 | 机构 | Massachusetts Institute of Technology（论文时） |
-| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） · **The gem5 Simulator: Version 20.0+（#1521，共 78 位；arXiv:2007.03152v2；2020）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21615,7 +21616,7 @@
 |:--|:--|
 | 姓名 | Nilay Vaish（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
 | 机构 | University of Wisconsin–Madison（论文时） |
-| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） · **The gem5 Simulator: Version 20.0+（#1521，共 78 位；arXiv:2007.03152v2；2020）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21641,7 +21642,7 @@
 |:--|:--|
 | 姓名 | David A. Wood（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
 | 机构 | University of Wisconsin–Madison（论文时） |
-| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） · **The gem5 Simulator: Version 20.0+（#1521，共 78 位；arXiv:2007.03152v2；2020）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24450,7 +24451,7 @@
 |:--|:--|
 | 姓名 | Ligeng Zhu（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
-| 代表论文 | Deep Leakage from Gradients（**#1117** 一作；arXiv:1906.08935v2 / NeurIPS 2019） |
+| 代表论文 | Deep Leakage from Gradients（**#1117** 一作；arXiv:1906.08935v2 / NeurIPS 2019） · **ProxylessNAS（#1523，二作；ICLR 2019，arXiv:1812.00332v2）** |
 | 邮箱 | PDF 首页 2019 旧邮箱 `ligeng@mit.edu`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27089,7 +27090,7 @@
 |:--|:--|
 | 姓名 | Han Cai（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
-| 代表论文 | Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 一作；ICLR 2020，arXiv:1908.09791v5） |
+| 代表论文 | Once-for-All: Train One Network and Specialize it for Efficient Deployment（**#1164** 一作；ICLR 2020，arXiv:1908.09791v5） · **ProxylessNAS（#1523，一作；ICLR 2019，arXiv:1812.00332v2）** |
 | 邮箱 | PDF 首页明文 2020 旧群组邮箱 `{hancai, chuangg, songhan}@mit.edu`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53879,3 +53880,1188 @@
 ---
 
 
+
+### 4042. Jason Lowe-Power（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 1 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason Lowe-Power（`语言=英文(判据=英语姓名族属 + 美国 University of California, Davis 机构)；未发信`） |
+| 机构 | 论文时 University of California, Davis〔PDF v2 首页通讯邮箱 jlowepower@ucdavis.edu〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 一作/通讯；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 首页明文 `jlowepower@ucdavis.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4043. Abdul Mutaal Ahmad（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 2 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abdul Mutaal Ahmad（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 2 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4044. Ayaz Akram（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 3 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ayaz Akram（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 3 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4045. Mohammad Alian（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 4 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohammad Alian（`语言=英文兜底(判据=波斯/阿拉伯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 4 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4046. Rico Amslinger（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 5 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rico Amslinger（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 5 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4047. Matteo Andreozzi（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 6 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matteo Andreozzi（`语言=意大利文称谓问候+英文正文(判据=意大利姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 6 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4048. Adrià Armejach（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 7 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrià Armejach（`语言=西班牙文称谓问候+英文正文(判据=加泰罗尼亚/西语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 7 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4049. Nils Asmussen（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 8 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nils Asmussen（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 8 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4050. Brad Beckmann（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 9 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brad Beckmann（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 9 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4051. Srikant Bharadwaj（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 10 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Srikant Bharadwaj（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 10 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4052. Gabe Black（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 11 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gabe Black（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 11 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4053. Gedare Bloom（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 12 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gedare Bloom（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 12 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4054. Bobby R. Bruce（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 13 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bobby R. Bruce（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 13 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4055. Daniel Rodrigues Carvalho（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 14 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Rodrigues Carvalho（`语言=葡萄牙文称谓问候+英文正文(判据=葡语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 14 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4056. Jeronimo Castrillon（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 15 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeronimo Castrillon（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 15 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4057. Lizhong Chen（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 16 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lizhong Chen（`语言=中文(判据=拼音姓名族属 + gem5 community；姓名族属优先)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 16 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4058. Nicolas Derumigny（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 17 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Derumigny（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 17 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4059. Stephan Diestelhorst（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 18 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephan Diestelhorst（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 18 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4060. Wendy Elsasser（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 19 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wendy Elsasser（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 19 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4061. Carlos Escuin（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 20 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carlos Escuin（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 20 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4062. Marjan Fariborz（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 21 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marjan Fariborz（`语言=英文兜底(判据=波斯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 21 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4063. Amin Farmahini-Farahani（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 22 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amin Farmahini-Farahani（`语言=英文兜底(判据=波斯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 22 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4064. Pouya Fotouhi（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 23 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pouya Fotouhi（`语言=英文兜底(判据=波斯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 23 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4065. Ryan Gambord（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 24 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Gambord（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 24 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4066. Jayneel Gandhi（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 25 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jayneel Gandhi（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 25 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4067. Dibakar Gope（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 26 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dibakar Gope（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 26 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4068. Thomas Grass（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 27 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Grass（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 27 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4069. Anthony Gutierrez（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 28 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anthony Gutierrez（`语言=英文兜底(判据=西语姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 28 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4070. Bagus Hanindhito（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 29 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bagus Hanindhito（`语言=英文兜底(判据=印尼姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 29 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4071. Andreas Hansson（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 30 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Hansson（`语言=瑞典文称谓问候+英文正文(判据=瑞典姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 30 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4072. Swapnil Haria（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 31 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Swapnil Haria（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 31 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4073. Austin Harris（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 32 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Austin Harris（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 32 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4074. Timothy Hayes（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 33 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timothy Hayes（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 33 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4075. Adrian Herrera（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 34 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrian Herrera（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 34 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4076. Matthew Horsnell（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 35 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Horsnell（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 35 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4077. Syed Ali Raza Jafri（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 36 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Syed Ali Raza Jafri（`语言=英文兜底(判据=南亚/穆斯林姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 36 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4078. Radhika Jagtap（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 37 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Radhika Jagtap（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 37 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4079. Hanhwi Jang（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 38 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanhwi Jang（`语言=한국어(判据=韩文姓名族属 + gem5 community；姓名族属优先)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 38 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4080. Reiley Jeyapaul（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 39 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Reiley Jeyapaul（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 39 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4081. Timothy M. Jones（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 40 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timothy M. Jones（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 40 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4082. Matthias Jung（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 41 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthias Jung（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 41 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4083. Subash Kannoth（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 42 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Subash Kannoth（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 42 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4084. Hamidreza Khaleghzadeh（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 43 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hamidreza Khaleghzadeh（`语言=英文兜底(判据=波斯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 43 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4085. Yuetsu Kodama（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 44 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuetsu Kodama（`语言=日本語(判据=日文姓名族属 + gem5 community；姓名族属优先)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 44 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4086. Tommaso Marinelli（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 46 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tommaso Marinelli（`语言=意大利文称谓问候+英文正文(判据=意大利姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 46 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4087. Christian Menard（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 47 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christian Menard（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 47 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4088. Andrea Mondelli（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 48 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrea Mondelli（`语言=意大利文称谓问候+英文正文(判据=意大利姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 48 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4089. Miquel Moreto（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 49 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miquel Moreto（`语言=西班牙文称谓问候+英文正文(判据=西语/加泰姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 49 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4090. Tiago Mück（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 50 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tiago Mück（`语言=葡萄牙文称谓问候+英文正文(判据=葡语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 50 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4091. Omar Naji（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 51 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Omar Naji（`语言=英文兜底(判据=阿拉伯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 51 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4092. Krishnendra Nathella（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 52 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Krishnendra Nathella（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 52 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4093. Hoa Nguyen（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 53 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hoa Nguyen（`语言=英文兜底(判据=越南姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 53 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4094. Nikos Nikoleris（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 54 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikos Nikoleris（`语言=英文兜底(判据=希腊姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 54 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4095. Lena E. Olson（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 55 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lena E. Olson（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 55 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4096. Marc Orr（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 56 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc Orr（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 56 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4097. Binh Pham（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 57 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Binh Pham（`语言=英文兜底(判据=越南姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 57 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4098. Pablo Prieto（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 58 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pablo Prieto（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 58 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4099. Trivikram Reddy（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 59 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Trivikram Reddy（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 59 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4100. Alec Roelke（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 60 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alec Roelke（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 60 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4101. Mahyar Samani（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 61 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mahyar Samani（`语言=英文兜底(判据=波斯姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 61 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4102. Andreas Sandberg（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 62 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Sandberg（`语言=瑞典文称谓问候+英文正文(判据=瑞典姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 62 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4103. Javier Setoain（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 63 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Javier Setoain（`语言=西班牙文称谓问候+英文正文(判据=西语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 63 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4104. Boris Shingarov（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 64 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Boris Shingarov（`语言=俄文称谓问候+英文正文(判据=斯拉夫/俄语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 64 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4105. Matthew D. Sinclair（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 65 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew D. Sinclair（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 65 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4106. Tuan Ta（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 66 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tuan Ta（`语言=英文兜底(判据=越南姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 66 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4107. Rahul Thakur（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 67 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rahul Thakur（`语言=英文兜底(判据=南亚姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 67 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4108. Giacomo Travaglini（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 68 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Giacomo Travaglini（`语言=意大利文称谓问候+英文正文(判据=意大利姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 68 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4109. Michael Upton（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 69 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Upton（`语言=英文(判据=英语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 69 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4110. Ilias Vougioukas（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 71 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilias Vougioukas（`语言=英文兜底(判据=希腊姓名族属 + gem5 community；未强判)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 71 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4111. William Wang（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 72 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Wang（`语言=英文兜底(判据=姓名族属未强判 + gem5 community；未发信)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 72 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4112. Zhengrong Wang（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 73 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhengrong Wang（`语言=中文(判据=拼音姓名族属 + gem5 community；姓名族属优先)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 73 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4113. Norbert Wehn（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 74 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Norbert Wehn（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 74 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4114. Christian Weis（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 75 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christian Weis（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 75 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4115. Hongil Yoon（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 77 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongil Yoon（`语言=한국어(判据=韩文姓名族属 + gem5 community；姓名族属优先)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 77 作；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4116. Éder F. Zulian（待跟踪（只建档）· The gem5 Simulator: Version 20.0+ 第 78 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Éder F. Zulian（`语言=葡萄牙文称谓问候+英文正文(判据=葡语姓名族属 + gem5 community)；未发信`） |
+| 机构 | 论文时 gem5 community（PDF v2 未逐一列机构）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | The gem5 Simulator: Version 20.0+（**#1521** 第 78 作/末位；arXiv:2007.03152v2；2020 白皮书） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真 / 多 ISA / 存储与互连建模 → serves **designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4117. Tim Kraska（待跟踪（只建档）· The Case for Learned Index Structures 第 1 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Kraska（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 MIT / 原 Google 机构)；未发信`） |
+| 机构 | 论文时 MIT（论文工作于 Google 完成）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Case for Learned Index Structures（**#1522** 一作；SIGMOD 2018，pp.489–504，arXiv:1712.01208v3） |
+| 邮箱 | PDF v3 首页明文 `kraska@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：学习型索引 / RMI / 数据分布与误差界 → serves **zhulong / data / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4118. Alex Beutel（待跟踪（只建档）· The Case for Learned Index Structures 第 2 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Beutel（`语言=英文(判据=英语姓名族属 + 美国 Google 机构)；未发信`） |
+| 机构 | 论文时 Google, Inc., Mountain View〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Case for Learned Index Structures（**#1522** 第 2 作；SIGMOD 2018，pp.489–504，arXiv:1712.01208v3） |
+| 邮箱 | PDF v3 首页明文 `alexbeutel@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：学习型索引 / RMI / 数据分布与误差界 → serves **zhulong / data / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4119. Ed H. Chi（待跟踪（只建档）· The Case for Learned Index Structures 第 3 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ed H. Chi（`语言=中文(判据=华人姓氏族属 Chi + 美国 Google 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Google, Inc., Mountain View〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Case for Learned Index Structures（**#1522** 第 3 作；SIGMOD 2018，pp.489–504，arXiv:1712.01208v3） |
+| 邮箱 | PDF v3 首页明文 `edchi@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：学习型索引 / RMI / 数据分布与误差界 → serves **zhulong / data / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---
+
+### 4120. Neoklis Polyzotis（待跟踪（只建档）· The Case for Learned Index Structures 第 5 作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neoklis Polyzotis（`语言=英文兜底(判据=希腊姓名族属 + 美国 Google 机构)；未发信`） |
+| 机构 | 论文时 Google, Inc., Mountain View〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The Case for Learned Index Structures（**#1522** 第 5 作/末位；SIGMOD 2018，pp.489–504，arXiv:1712.01208v3） |
+| 邮箱 | PDF v3 首页明文 `npolyzotis@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：学习型索引 / RMI / 数据分布与误差界 → serves **zhulong / data / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）+ 仅记录 PDF 邮箱 ⇒ 只建档。 |
+
+---

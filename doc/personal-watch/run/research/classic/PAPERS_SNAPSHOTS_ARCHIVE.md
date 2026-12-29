@@ -1679,3 +1679,9 @@
 | 备注 | 价值点：T5-XXL 4.6B 冻结 + VQGAN 码本 8192 + 掩码 Transformer（3B 48 层）+ 期望 0.64 变量掩码 + 并行解码 24/8 步 + CC3M FID 6.06 / COCO 零样本 FID 7.88 / CLIP 0.32 + 零样本编辑 → serves **vision / pretrain / posttrain / harness / zhulong / data / SLM / designflow**；语言：Huiwen Chang / Han Zhang / Lu Jiang / Ming-Hsuan Yang / Yuanzhen Li 中文〔判据=华人/拼音姓名族属 + 美国 Google Research 机构〕，Jarred Barber / AJ Maschinot / Kevin Murphy / William T. Freeman / Michael Rubinstein / Dilip Krishnan 英文〔判据=英文/爱尔兰/印度姓名族属 + 美国 Google Research；英文兜底〕，Jose Lezama 英文〔判据=西语姓名族属 + 美国 Google Research；英文兜底〕；未发信：PDF 仅 2023 通讯邮箱、未核现行 + 无 xianlun 中文版（`/abs/2301.00704v1` 404 已核）⇒ 不发信。 |
 
 ---
+
+---
+
+## 归档 · r650 快照（2026-12-30 01:00 时窗）
+
+**本轮快照（r650 · 2026-12-30 01:00 时窗）**：累计 **1520** 条（r650 +3：#1518 KIVI / #1519 P-Tuning v2 / #1520 DoLa；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1469 / #1313 全文与 r649 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；查询日 2026-12-30）。
