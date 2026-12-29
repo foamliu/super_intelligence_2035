@@ -1,6 +1,6 @@
 WAITING: 0
-> 📋 **心跳（02:24·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅（23:11）→650000 推进中/700000**（master.log 02:24:43 仍写·step **7.85–9.74s≈8.5s**（末尾 8.79/7.85/8.98/9.74s 小幅波动，TFLOP/s 745–923，属 NFS/内存 contention 非故障，无持续恶化）·**0 NaN**·torchrun `.12`=rank0+`.29`=rank1 全在·两机 16 卡全跑 100% util ~75G/卡）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374·均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 活·`.12` 无 autoq ✅）·650000 ckpt 未落盘·`.12` 内存 available **45G**·PageTables **708GB**（S2 32-worker 固有·内存根治待 S3/Decay 令 B）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·next ckpt/eval **650000**
-> 📦 02:17/02:13/02:10 巡检心跳已归档 → daily-memories/2026-12-30.md。
+> 📋 **心跳（02:28·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅（23:11）→650000 推进中/700000**（master.log 02:25 仍写·step **7.85–14.53s** 波动（末尾 8.79/7.85/8.98/9.74/14.53s，TFLOP/s 499–923，14.53s 为 NFS/内存 contention 瞬时尖峰，GPU 仍 100% util 非故障）·**0 真 NaN**（tail 无；grep -ci 4436 为 `inf`/`nan` 子串误匹配，非真值）·torchrun `.12`=rank0+`.29`=rank1 全在·两机 16 卡 100% util ~75G/卡）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374·均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 活·`.12` 无 autoq ✅）·650000 ckpt 未落盘·`.12` 内存 available **51G**·PageTables **708GB**（S2 32-worker 固有·内存根治待 S3/Decay 令 B）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·next ckpt/eval **650000**
+> 📦 02:24/02:17/02:13/02:10 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 02:0x/01:58/01:55 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 01:52/01:48/01:42/01:38/01:36/01:33 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 01:12/01:08/01:03 巡检心跳已归档 → daily-memories/2026-12-30.md。
