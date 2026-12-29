@@ -1,21 +1,6 @@
 WAITING: 0
-> 📋 **心跳（03:31·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅（23:11）→650000 推进中/700000**（master.log mtime 03:30:09 仍写·last iteration=648000·step **7.81–8.70s≈7.9s**·TFLOP/s 833–928·**0 NaN/0 skip/0 OOM**（tail 500=0）·launcher/worker 全在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq L1 97595/L2 142835 活·sleeping 300s 等 650000·`.12` 无 autoq ✅）·650000 ckpt **未落盘**（`latest_checkpointed_iteration.txt`=648000）·`.12` 8 卡 util 94–100% ~75G/卡·`.12` 内存 available **41G**（S2 32-worker 固有·根治待 S3/Decay 令 B）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·next ckpt/eval **650000**
-> 📦 03:27 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 03:16/03:24 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 03:13 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 03:10 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 03:07 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:53/02:58 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:50 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:47 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:40 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:36/02:33 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:28/02:24/02:17/02:13/02:10 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 02:0x/01:58/01:55 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 01:52/01:48/01:42/01:38/01:36/01:33 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 01:12/01:08/01:03 巡检心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 00:22~00:38 巡检心跳（6 条·均无新令·训练健康·ckpt 648000✅→650000 途中）已归档 → daily-memories/2026-12-30.md。
-> 📦 00:12 巡检心跳已归档 → daily-memories/2026-12-30.md。
+> 📋 **心跳（03:34·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅（23:11）→650000 推进中/700000**（master.log mtime 03:34:09 仍写·last iteration=648000·step **7.81–9.02s≈7.9s**·TFLOP/s 804–928·**0 NaN/0 skip/0 OOM**（tail 500=0）·launcher/worker 全在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq L1 97594/97595+L2 142834/142835 活·sleeping 300s 等 650000·`.12` 无 autoq ✅）·650000 ckpt **未落盘**（`latest_checkpointed_iteration.txt`=648000）·`.12` 8 卡 util 95–100% ~75G/卡·`.12` 内存 available **50G**（S2 32-worker 固有·根治待 S3/Decay 令 B）·`.12` relay v2 活（PID **693857**·ppid=1）·next ckpt/eval **650000**
+> 📦 12-30 00:12~03:31 全部巡检心跳（16 条·均无新令·训练健康·ckpt 648000✅→650000 途中）已归档 → daily-memories/2026-12-30.md。
 > 📦 12-29 23:40~23:57 巡检心跳（无新令·训练健康·ckpt 648000✅→650000 途中）已归档 → daily-memories/2026-12-29.md。
 > 📋 **心跳（23:40·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅ 已落盘（23:24:27）→650000 推进中/700000**（master.log 23:40 仍写·step **7.77–8.38s≈7.9s**·TFLOP/s 864–933·**0 NaN**（tail 300=0）·launcher/worker 全在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq 活 L1 97595/L2 142835·sleeping 300s 等 650000·`.12` 无 autoq ✅）·650000 ckpt 未落盘·`.12` 8 卡 util **95–100%** ~75G/卡 + `.29` 8 卡 util **100%** ~75G/卡（双机核验✅）·`.12` 内存 available **48G**（S2 32-worker 固有）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·next ckpt/eval **650000**
 > 📦 23:31 巡检心跳已归档 → daily-memories/2026-12-29.md。
