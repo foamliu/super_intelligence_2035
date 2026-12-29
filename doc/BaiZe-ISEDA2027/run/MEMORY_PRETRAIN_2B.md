@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（02:53·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅ 已落盘 →650000 推进中/700000**（master.log mtime 02:52:22 仍写·last iteration=648000·step 稳态 **7.73–7.96s≈7.8s**（末尾个别 8.79–16.58s 为瞬时 NFS/内存 contention 尖峰，GPU util 仍高，非故障）·**0 NaN/0 skip**（tail 600=0））·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq L1 97595/L2 142835 等 650000·`.12` 无 autoq/llama/lm_eval ✅）·650000 ckpt **未落盘**（`latest_checkpointed_iteration.txt`=648000·ETA ~03:3x）·`.12` 8 卡 util 高 ~75G/卡 ✅·`.12` relay v2 活（PID **693857**·ppid=1·13d）·next ckpt/eval **650000**
+> 📋 **心跳（02:58·12-30·无新令·训练健康✅）**：训练**未崩**·ckpt **648000✅ 已落盘 →650000 推进中/700000**（master.log mtime 02:57:38 仍写·last saved iter=648000·step 稳态 **7.73–8.11s≈7.8s**（中间 8.84–12.03s 为瞬时 NFS/ckpt save contention，随后回落 7.73s，GPU util 仍 90–100%，非故障）·**0 NaN/0 skip**（tail 300=0））·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374 均非本线）·**L1 640000=59.25% / L2 640000=20.50%**（`.29` autoq L1 97595 etime4d16h/L2 142835 etime4d16h 活·sleeping 等 650000·`.12` 无 autoq ✅）·650000 ckpt **未落盘**（`latest_checkpointed_iteration.txt`=648000·ETA ~03:3x）·`.12` 8 卡 util 77–100% ~75G/卡 ✅·`.12` relay v2 活（PID **693857**·ppid=1·13d）·next ckpt/eval **650000**
+> 📦 02:53 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 02:50 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 02:47 巡检心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 02:40 巡检心跳已归档 → daily-memories/2026-12-30.md。
