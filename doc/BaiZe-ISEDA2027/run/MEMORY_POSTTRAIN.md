@@ -3,27 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:3x] **wake3591 · 心跳**: relay 活(PID1619109 ppid=1). loop 活(PID1546627). **metamath_394k_600k SFT** GPU5 PID744405 step7840/12311(63.7%) loss=0.13-0.29 9.1s/step ETA~6.9h(~03:30 12-30). **focused_150k_600k SFT** GPU4 PID1489653 step1430/4687(30.5%) loss=0.18-0.36 12.4s/step ETA~11.2h(~07:45 12-30). **math_heavy_300k L2**: gsm8k=32% DONE, MATH=33% DONE, humaneval RUNNING(PID1629068). **metamath_200k_oh L2**: gsm8k=38% DONE, MATH=28% DONE, humaneval RUNNING(PID1676021 started 20:30). wait_l2_remaining_v3.sh(PID1522275) 活. GPU0-3=root GPU4=100% GPU5=100% GPU6-7=idle. vision.17 活(loop PID1848345, loop log mtime 20:10). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k). git pull --rebase OK. **下轮计划**: 等 2 humaneval eval 完成→wait_l2 串余集(mbpp/bbh/mmlu); 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
+> [20:4x] **wake3592 · 心跳**: relay 活(PID1619109 ppid=1). loop 活(PID1546627). **metamath_394k_600k SFT** GPU5 PID744405 step7890/12311(64.1%) loss=0.16-0.32 9.1s/step ETA~11.2h(~08:00 12-30). **focused_150k_600k SFT** GPU4 PID1489653 step1470/4687(31.4%) loss=0.11-0.51 12.4s/step ETA~11.1h(~07:45 12-30). **math_heavy_300k L2**: gsm8k=32% DONE, MATH=33% DONE, humaneval RUNNING(PID1629068 etime 1h39m). **metamath_200k_oh L2**: gsm8k=38% DONE, MATH=28% DONE, humaneval RUNNING(PID1676021 etime 19m). wait_l2_remaining_v3.sh(PID1522275) 活. GPU0-3=root GPU4=30.5GB GPU5=28.7GB GPU6-7=idle. vision.17 活(loop PID1848345). best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k). git pull --rebase OK. **下轮计划**: 等 2 humaneval eval 完成→wait_l2 串余集(mbpp/bbh/mmlu); 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
 >
-> 📦 **wake3590（2026-12-29 20:3x · 心跳 · 已归档）**：relay 活; metamath_394k 63.5%; focused_150k 30.1%; math_heavy gsm8k=32% MATH=33% DONE humaneval RUNNING; metamath_200k_oh gsm8k=38% MATH=28% DONE humaneval RUNNING; 无新令。
->
-> 📦 **wake3589（2026-12-29 20:2x · 心跳 · 已归档）**：relay 活; metamath_394k 63.0%; focused_150k 29.0%; math_heavy gsm8k=32% MATH=33% DONE humaneval RUNNING; metamath_200k_oh gsm8k=38% MATH+humaneval RUNNING; 无新令。
->
-> 📦 **wake3586（2026-12-29 19:4x · 心跳 · 已归档）**：relay 去重; metamath_394k 61.0%; focused_150k 25.4%; math_heavy gsm8k=32% MATH=33% DONE; metamath_200k_oh gsm8k=38% MATH+humaneval RUNNING; 无新令。
->
-> 📦 **wake3582（2026-12-29 19:0x · 心跳 · 已归档）**：relay 活; metamath_394k 58.8%; focused_150k 20.9%; math_heavy gsm8k=32% MATH RUNNING; metamath_200k_oh gsm8k=38% MATH RUNNING; 无新令。
->
-> 📦 **wake3581（2026-12-29 18:5x · 心跳 · 已归档）**：relay 4→1 清理; metamath_394k 58.4%; focused_150k 20.3%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k=38% DONE MATH RUNNING; 无新令。
->
-> 📦 **wake3580（2026-12-29 18:46 · 心跳 · 已归档）**：relay 重启; metamath_394k 57.9%; focused_150k 19.4%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k=38% DONE MATH RUNNING; 无新令。
->
-> 📦 **wake3579（2026-12-29 18:3x · 心跳 · 已归档）**：relay 重启; metamath_394k 57.6%; focused_150k 18.8%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k=38% DONE MATH RUNNING; 无新令。
->
-> 📦 **wake3577（2026-12-29 18:1x · 心跳 · 已归档）**：relay 重启; metamath_394k 55.9%; focused_150k 15.4%; math_heavy gsm8k=32% DONE MATH RUNNING; metamath_200k_oh gsm8k RUNNING(异常长); 无新令。
->
-> 📦 **wake3575（2026-12-29 17:5x · 心跳 · 已归档）**：metamath_394k 55.1%; focused_150k 13.7%; math_heavy MATH+metamath_200k_oh gsm8k RUNNING; relay 重起; 无新令。
->
-> 📦 **wake3571（2026-12-29 17:2x · 心跳 · 已归档）**：metamath_394k 53.2%→53.7%; focused_150k 10.2%→11.3%; math_heavy gsm8k=32% DONE; killed dup math eval; relay 活; 无新令。
+> 📦 **wake3571~3591（2026-12-29 17:2x~20:3x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→64.1%; focused_150k 10.2%→31.4%; math_heavy gsm8k=32% MATH=33% DONE humaneval RUNNING; metamath_200k_oh gsm8k=38% MATH=28% DONE humaneval RUNNING; 无新令。
 >
 > 📦 **wake3473~3570（2026-12-29 02:4x~17:12 · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; math_heavy SFT DONE(14:10)→L2 GSM8K=32%; metamath_200k_oh SFT DONE(15:20)→L2 GSM8K RUNNING; metamath_394k 6.6%→53.2%; focused_150k started GPU4(10.2%); metamath_200k_600k L2 6/6 DONE(30.17% gsm8k=39<50k的44); magicoder L2 6/6 DONE(29.17%); combined_math_80k L2 6/6 DONE(33.0%); vision.17 活; 无新令。
 >
