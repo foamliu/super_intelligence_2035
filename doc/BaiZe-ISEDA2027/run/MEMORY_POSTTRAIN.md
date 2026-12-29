@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:36] **wake3552 · 心跳**: relay 110461 活. math_heavy L2 GSM8K eval RUNNING(PID 1439143, 23min, 无 results.json yet, CPU-only). GPU4 `metamath_200k_oh` step7550/7812(96.6%, loss~0.10) ETA~44min→~15:19; GPU5 `metamath_394k` step5490/12311(44.6%, loss~0.21) ETA~17.3h→12-30~07:50; GPU6 idle. 3 wait scripts 活(593346/745880/3840749). vision.17 活(loop PID1848345, log 14:11). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(last=374→.29 harness). **下轮计划**: 等 math_heavy GSM8K 完成→继续 5 集; 等 metamath_200k_oh SFT 完成→L2.
+> [14:53] **wake3554 · 心跳**: relay 110461 活(1d01h). math_heavy L2 GSM8K eval RUNNING(PID 1439143, 39min, 无 results.json yet, CPU-only). GPU4 `metamath_200k_oh` step7650/7812(98.0%, loss~0.30) ETA~27min→~15:19; GPU5 `metamath_394k` step5600/12311(45.5%, loss~0.17) ETA~17h→12-30~08:00; GPU6 idle(math_heavy SFT DONE 14:10). 3 wait scripts 活(593346/745880/3840749). vision.17 活(opencode PID1461753, loop PID1848345, MEMORY_VISION mtime 13:35). best=balanced_295k_600k=37.5%/target=58.5%. inbox 无新 posttrain 令(last=374→.29 harness). git rebase-apply 残留已清理+pull OK. **下轮计划**: 等 math_heavy GSM8K 完成→继续 5 集; 等 metamath_200k_oh SFT 完成→L2.
+>
+> 📦 **wake3553（2026-12-29 14:43 · 心跳 · 已归档）**: relay 活(误判死→重启→去重). math_heavy L2 GSM8K RUNNING. metamath_200k_oh 97.2%. metamath_394k 45.0%. 3 wait scripts 活. vision.17 活. 无新令。
 >
 > 📦 **wake3551（2026-12-29 14:29 · 心跳 · 已归档）**: relay 活. math_heavy L2 GSM8K RUNNING. metamath_200k_oh 96.1%. metamath_394k 44.3%. 3 wait scripts 活. vision.17 活. 无新令。
 >
@@ -188,9 +190,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **metamath_200k_openhermes_50k_600k SFT** (PID 338548): 600k base + 250k(200k metamath+50k openhermes), lr=5e-5 bs=2 ga=16, 1ep. step6990/7812(89.5%) loss~0.08-1.23 10.1s/step ETA~2.3h→~15:18 | ✅ 训练中 |
-| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step4870/12311(39.6%) loss~0.06-0.30 9.1s/step ETA~18.8h→12-30~07:48 | ✅ 训练中 |
-| 6 | **sft_math_heavy_300k_600k SFT** (PID 3768580): hf_iter_600000 base + math_heavy_300k(336k zero-code), lr=5e-5, 1ep. step10160/10507(96.7%) loss~0.30-0.47 12.1s/step ETA~1.2h→~14:10 | ✅ 训练中 |
+| 4 | **metamath_200k_openhermes_50k_600k SFT** (PID 338548): 600k base + 250k(200k metamath+50k openhermes), lr=5e-5 bs=2 ga=16, 1ep. step7590/7812(97.2%) loss~0.30 10.1s/step ETA~37min→~15:19 | ✅ 训练中 |
+| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step5540/12311(45.0%) loss~0.17 9.1s/step ETA~17h→12-30~07:50 | ✅ 训练中 |
+| 6 | math_heavy_300k_600k SFT **DONE** (14:10) → L2 GSM8K eval RUNNING (PID 1439143, CPU-only) | ✅ eval 中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
