@@ -1,5 +1,13 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-30 03:57 · **心跳·无新令·watcher PID 1217142 存活(~18h52m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·GPU7 空闲(0MiB)·inbox 无 vision 令(RUN 373/374 = .29 harness 只读诊断)**：
+> ① **watcher**：PID 1217142（etime ~18h52m）存活，每 60s 轮询，接受 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ② **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）。
+> ③ **GPU**：0-3=sglang(0% util·45GB驻留) · 4-5=posttrain(87-100%) · 6=posttrain(100%,17GB) · 7=空闲(0MiB)。load~? · /nas_data 15TB free。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
+> 📦 12-30 03:19 心跳已归档至 `daily-memories-vision/2026-12-30.md`。
+
 > 🚀 opencode session 2026-12-30 03:19 · **心跳·无新令·watcher PID 1217142 存活(~18h17m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25·pretrain native 648k→650k)·pretrain ETA~2027-01-03**：
 > ① **watcher**：PID 1217142（etime ~18h17m）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
 > ② **HF ckpt**：NFS 仍仅到 hf_iter_600000（Dec 25）。pretrain native ckpt 648000✅→650000 推进中，HF 格式导出滞后。
