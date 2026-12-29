@@ -1,5 +1,5 @@
 WAITING: 0
-> 📋 **心跳（22:04·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **646000✅ 已落盘（18:39）→648000 推进中/700000**（`latest_checkpointed_iteration.txt`=646000·master.log **22:04 仍写**·step **7.79–8.05s≈7.9s**·TFLOP/s 900–930·**0 NaN/0 OOM**）·**inbox 无 pretrain 令**（RUN 373/374 均 `TARGET: 29`=harness 只读诊断，非本线）·**L1 640000 ✅ Avg=59.25%** / **L2 640000 ✅ 六集全 DONE Avg=20.50%**（`.29` autoq 活·L1 PID **97595** / L2 PID **142835** 等 650000·sleep 300s 循环正常·`.12` 8 卡 util 100% ~75GiB/卡）·next ckpt **648000**（~23:03）·next eval **650000**。
+> 📋 **心跳（22:07·12-29·无新令·训练健康✅）**：训练**未崩**·ckpt **646000✅ 已落盘（18:39）→648000 推进中/700000**（`latest_checkpointed_iteration.txt`=646000·master.log **22:06 仍写**·step **7.79–8.05s≈7.9s**·TFLOP/s 900–930·**0 NaN/0 OOM**（grep 3 处 `nan` 均系 `check_for_nan_in_grad/loss` 配置串，非真 NaN））·**inbox 无 pretrain 令**（RUN 373/374 均 `TARGET: 29`=harness 只读诊断，非本线）·**L1 640000 ✅ Avg=59.25%** / **L2 640000 ✅ 六集全 DONE Avg=20.50%**（`.29` autoq 活·L1 PID **97595** / L2 PID **142835** 等 650000·sleep 300s 循环正常）·next ckpt **648000**（~23:03）·next eval **650000**。
 > 📦 22:01 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中·L1/L2 640000 DONE）已归档 → daily-memories/2026-12-29.md。
 > 📦 19:05 巡检心跳（无新令·训练健康·ckpt 646000✅→648000 途中·L1 640000=59.25%/L2 640000=20.50%）已归档 → daily-memories/2026-12-29.md。
 > 📦 17:39 巡检心跳（无新令·训练健康·ckpt 644000✅·L1 640000=59.25%/L2 640000=20.50%）已归档 → daily-memories/2026-12-29.md。
