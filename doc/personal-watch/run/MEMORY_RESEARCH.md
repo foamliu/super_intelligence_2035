@@ -16,12 +16,12 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r638（2026-12-29 09:0x 时窗 · 今日第十轮）: 用户令 V7 §07/§09 报告**对齐 V7 修订版** ✅——V7 12-29 修订版 66,280 B（§07 路由改「结构化 API→原生多模态+MCoT→领域 MLLM」、删 ApexBench 引文改 V4.1-Flash-1214；§09 增 Lee et al./Prompt-Side/WikiSkill/AgentCL/2612.00604 引注）→ 报告 89,909 → 102,853 B（新增 ②b 8 行引注核验表 + R15 + 7 组新引注；0 script/0 img；7 表；5 处 TODO(BLOCKED)）；A/B 收录 0 新增（papers 572 / B 1502 不变）。
-  上轮（r637 · 2026-12-29 08:00 时窗）: V7 报告复核（89,909 B）· A/B 0 新增 · papers 572 · B 1502 · 作者网 3900 · 发信 413 · IMAP 119。
-  下一步:        （下一时窗 10:00 · 2026-12-29 第十一轮）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（grep 查重后真空白；OpenAlex/Crossref/S2 + arXiv API；PDF 200；PAPERS.md 余 45 B ⇒ 追加前先归档）；③ 作者网按新经典补档（X 252）；④ 发信 ≤3（今日 0/36；先译传解锁；发前必查 DO_NOT_EMAIL.md + xianlun 中文版 200）；⑤ IMAP 复核（INBOX 119）；⑥ 每日译介今日 0/2 待办；⑦ 每日视频今日 0/1 待办（建议 18:00）；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r638（V7 报告对齐 12-29 修订版：102,853 B；新增 ②b 引注核验 8 行 + R15；A/B 0 新增；papers 572；B 1502；作者网 3900；发信 413；IMAP 119）
+已完成:      r639（2026-12-29 10:0x 时窗 · 今日第十一轮）: 用户令 V7 §07/§09 报告**逐页复核补证 + 纠错** ✅——逐页复核 4 篇 PDF（Lee et al. 2611.14320 / Prompt-Side EMNLP 2026 Industry / WikiSkill 2608.27454 / AgentCL 2606.02461）+ DeepSeek 官方更新日志/定价/HF 模型卡；报告 102,853 → 107,280 B（②b 5 行升级为逐页页码、新增 R16、TODO(BLOCKED) 5→3；发现 V7 AgentCL「无记忆 ReAct 48.8%」应为 44.8%（p8 主图 / p23 Table 15））；A/B 0 新增（papers 572 / B 1502 不变）。
+  上轮（r638 · 2026-12-29 09:00 时窗）: V7 报告对齐 12-29 修订版（102,853 B；新增 ②b 8 行引注核验 + R15）· A/B 0 新增 · papers 572 · B 1502 · 作者网 3900 · 发信 413 · IMAP 119。
+  下一步:        （下一时窗 11:00 · 2026-12-29 第十二轮）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（先归档腾 PAPERS.md 空间）；③ 作者网按新经典补档；④ 发信 ≤3（今日 0/36；先译传解锁；查 DO_NOT_EMAIL + xianlun 200）；⑤ IMAP 复核；⑥ 每日译介今日 0/2 待办；⑦ 每日视频今日 0/1 待办（建议 18:00）；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r639（V7 报告逐页复核：102,853 → 107,280 B；R1–R16；②b 补页码 + DeepSeek 官方源；AgentCL 48.8→44.8 纠错；TODO 5→3；A/B 0 新增；papers 572；B 1502；作者网 3900；发信 413；IMAP 119）
   阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（r637 已在隔离 worktree 复核并以 origin/main 为准）；⑧ PAPERS.md 5,242,835 B < 5 MiB（余 45 B）；AUTHORS.md 4,580,132 B；PAPERS_SNAPSHOTS_ARCHIVE.md 841,755 B。
-  ERROR_COUNT:  185（r638：无新事故）
+  ERROR_COUNT:  186（r639：无新事故）
 ```
 ```
 ---
@@ -64,6 +64,8 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-29（本地 10:0x · 10:00 时窗 · r639 · 今日第十一轮）**：用户令 V7 §07/§09 报告逐页复核 + 纠错。隔离 worktree `/tmp/wt_research_r639`（基于 origin/main `a2feb91cfdf2`）。① 逐页复核 4 篇 PDF（2611.14320 / EMNLP 2026 Industry 251 / 2608.27454 / 2606.02461）+ DeepSeek 官方更新日志/定价/HF 模型卡；② 报告 102,853 → **107,280 B**：②b 5 行补页码、新增 **R16**（V7 AgentCL「ReAct 48.8%」应为 **44.8%**，66.7−44.8=21.9，p8/Table 15 p23；流名 dependent stream 非 compositional）、TODO(BLOCKED) 5→3；③ A/B 0 新增（papers 572 / B 1502 / 作者网 3900 / 发信 413 / IMAP 119）；④ 交付：报告 + research/2026-12-29.md + daily/2026-12-29.html + 本 MEMORY + daily-memories。
 
 - **2026-12-29（本地 07:0x · 07:00 时窗 · r636 · 今日第八轮）**：隔离 worktree `/tmp/wt_research_r636`（基于 origin/main `9b6e8fa1c071`；共享工作区未动他线）。① A 今日 5/5 已满（r629）⇒ 0 新收；SEEN / papers（572）不变。② B **+3 → 1502**（#1500 BEVFormer / #1501 PointPillars / #1502 Planning-oriented Autonomous Driving（UniAD）；条目级查重 0；OA 3/3 200〔2,576 / 6,427 / 2,559〕、CR 3/3 200〔1,489 / 4,440 / 1,242〕、S2 #1502 200（2,000）/#1500 #1501 429、arXiv API 3/3 200 + atom、PDF 3/3 取到〔#1500 v2 20 页 / 9,663 词 / 4,739,748 B；#1501 v2 9 页 / 6,882 词 / 5,451,923 B >5MB 仅 /tmp；#1502 v2 24 页 / 15,774 词 / 6,934,559 B >5MB 仅 /tmp〕）。③ 作者网 **+21 → 3900**（X 252）：`#1500` → 新 Zhiqi Li #3880 / Hongyang Li #3881 / Enze Xie #3882 / Chonghao Sima #3883（既有 Wenhai Wang #182 / Tong Lu #2541 / Yu Qiao #2276 / Jifeng Dai #181 增补）；`#1501` → 新 Alex H. Lang #3884 / Sourabh Vora #3885 / Holger Caesar #3886 / Lubing Zhou #3887 / Jiong Yang #3888 / Oscar Beijbom #3889；`#1502` → 新 Yihan Hu #3890 / Jiazhi Yang #3891 / Li Chen #3892 / Keyu Li #3893 / Xizhou Zhu #3894 / Siqi Chai #3895 / Senyao Du #3896 / Tianwei Lin #3897 / Lewei Lu #3898 / Xiaosong Jia #3899 / Qiang Liu #3900（⚠️ Qiang Liu #3900 武汉大学与 #399/#2687 同名不同人，未合并）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：新 B 三篇 xianlun 中文版均 404）。⑤ IMAP 只读 INBOX **119**（与 r635 一致、无增；末 5 封 msg115–119 为 Renjie Zhao / Facebook ×3 / 张晋源）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r635 快照与重复条目 #169 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`；`PAPERS.md` 5,240,997 → **5,242,835 B** < 5 MiB（余 45 B）；`AUTHORS.md` 4,580,132 B；`PAPERS_SNAPSHOTS_ARCHIVE.md` 841,755 B。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/INDEX/research 2026-12-29.md/MEMORY/本文件。
 
