@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 21:0x · r647 · 21:00 时窗）**：作者 **3937** 人（编号最大 **3937**，本轮 **+8**）：`#1509 Gated Delta Networks` → 新 **Songlin Yang #3930 / Jan Kautz #3931 / Ali Hatamizadeh #3932**（3；论文时 MIT CSAIL / NVIDIA〔PDF v3 首页〕；只建档）；`#1510 Large Language Models as Optimizers（OPRO）` → 新 **Chengrun Yang #3933 / Yifeng Lu #3934**（2；论文时 Google DeepMind〔PDF v3 首页〕；只建档；既有 **Xuezhi Wang #16 / Hanxiao Liu #1684 / Quoc V. Le #247・#446 / Denny Zhou #17 / Xinyun Chen #507** 增补 #1510 代表作）；`#1511 The AI Scientist` → 新 **Chris Lu #3935 / Cong Lu #3936 / Robert Tjarko Lange #3937**（3；论文时 Sakana AI / FLAIR, University of Oxford / University of British Columbia / Vector Institute / Canada CIFAR AI Chair〔PDF v3 首页〕；只建档；既有 **Jakob Foerster #2509 / Jeff Clune #112 / David Ha #373** 增补 #1511 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 20:0x · r646 · 20:00 时窗）**：作者 **3929** 人（编号最大 **3929**，本轮 **+14**）：`#1506 The Curse of Recursion` → 新 **Ilia Shumailov #3916 / Zakhar Shumaylov #3917 / Yiren Zhao #3918 / Ross Anderson #3919**（4；论文时 University of Oxford / University of Cambridge / Imperial College London〔PDF v3 首页〕；只建档；既有 **Yarin Gal #619 / Nicolas Papernot #2794** 增补 #1506 代表作）；`#1507 LLM in a flash` → 新 **Keivan Alizadeh #3920 / Iman Mirzadeh #3921 / Dmitry Belenko #3922 / S. Karen Khatamifard #3923 / Minsik Cho #3924 / Carlo C Del Mundo #3925 / Mehrdad Farajtabar #3926**（7；论文时 Apple〔PDF v3 首页〕；只建档；既有 **Mohammad Rastegari #2284** 增补 #1507 代表作）；`#1508 Beyond Neural Scaling Laws` → 新 **Ben Sorscher #3927 / Robert Geirhos #3928 / Shashank Shekhar #3929**（3；论文时 Stanford University / University of Tübingen / Meta AI (FAIR)〔PDF v6 首页〕；只建档；既有 **Surya Ganguli #3815 / Ari S. Morcos #1913** 增补 #1508 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 19:0x · r645 · 19:00 时窗）**：作者 **3915** 人（编号最大 **3915**，本轮 **+15**）：`#1503 Experience Replay for Continual Learning（CLEAR）` → 新 **David Rolnick #3901 / Arun Ahuja #3902 / Jonathan Schwarz #3903 / Greg Wayne #3904**（4；论文时 University of Pennsylvania / DeepMind〔PDF v2 首页〕；只建档；既有 **Timothy P. Lillicrap #1729** 增补 #1503 代表作）；`#1504 PlotQA` → 新 **Nitesh Methani #3905 / Pritha Ganguly #3906 / Mitesh M. Khapra #3907 / Pratyush Kumar #3908**（4；论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；只建档）；`#1505 Online Continual Learning with Maximally Interfered Retrieval（MIR）` → 新 **Rahaf Aljundi #3909 / Lucas Caccia #3910 / Eugene Belilovsky #3911 / Massimo Caccia #3912 / Laurent Charlin #3913 / Tinne Tuytelaars #3914 / Min Lin #3915**（7；论文时 KU Leuven / Mila〔PDF v3 首页〕；只建档；⚠️ #3915 Min Lin〔Mila〕与既有 #1716 Min Lin〔NUS / Network in Network〕同名不同机构，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 07:0x · r636 · 07:00 时窗）**：作者 **3900** 人（编号最大 **3900**，本轮 **+21**）：`#1500 BEVFormer` → 新 **Zhiqi Li #3880 / Hongyang Li #3881 / Enze Xie #3882 / Chonghao Sima #3883**（4；论文时 Nanjing University / Shanghai AI Laboratory / The University of Hong Kong；只建档；既有 **Wenhai Wang #182 / Tong Lu #2541 / Yu Qiao #2276 / Jifeng Dai #181** 增补 #1500 代表作）；`#1501 PointPillars` → 新 **Alex H. Lang #3884 / Sourabh Vora #3885 / Holger Caesar #3886 / Lubing Zhou #3887 / Jiong Yang #3888 / Oscar Beijbom #3889**（6；论文时 nuTonomy: an APTIV company；只建档）；`#1502 Planning-oriented Autonomous Driving（UniAD）` → 新 **Yihan Hu #3890 / Jiazhi Yang #3891 / Li Chen #3892 / Keyu Li #3893 / Xizhou Zhu #3894 / Siqi Chai #3895 / Senyao Du #3896 / Tianwei Lin #3897 / Lewei Lu #3898 / Xiaosong Jia #3899 / Qiang Liu #3900**（11；论文时 Shanghai AI Laboratory / Wuhan University / SenseTime Research；只建档；既有 **Chonghao Sima #3883 / Wenhai Wang #182 / Jifeng Dai #181 / Yu Qiao #2276 / Hongyang Li #3881** 增补 #1502 代表作；⚠️ #3900 Qiang Liu 武汉大学与 #399 UT Austin / #2687 Microsoft 同名不同人，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -52196,3 +52197,109 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：数据剪枝 / ImageNet 指标基准 → serves **data / pretrain / harness / zhulong**；未发信：PDF 无明文邮箱 + 无 xianlun 中文版（`/abs/2206.14486v1`–`v6` 404 已核）。 |
+
+### 3930. Songlin Yang（待跟踪（只建档）· Gated Delta Networks #1509 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Songlin Yang（`语言=中文(判据=拼音姓名族属 + 美国 MIT CSAIL 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 MIT CSAIL〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gated Delta Networks: Improving Mamba2 with Delta Rule（**#1509** 一作；ICLR 2025；arXiv:2412.06464v3）· 另著 DeltaNet 并行化 / GLA 等线性注意力工作 |
+| 邮箱 | PDF v3 首页明示 `yangsl66@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：gated delta rule / chunkwise 并行 / 线性注意力架构 → serves **pretrain / zhulong / harness / SLM**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2412.06464v1`–`v4` 404 已核）。 |
+
+### 3931. Jan Kautz（待跟踪（只建档）· Gated Delta Networks #1509 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jan Kautz（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gated Delta Networks: Improving Mamba2 with Delta Rule（**#1509** 二作；ICLR 2025；arXiv:2412.06464v3） |
+| 邮箱 | PDF v3 首页明示 `jkautz@nvidia.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：视觉/生成模型与高效架构资深作者 → serves **pretrain / vision / harness**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2412.06464v1`–`v4` 404 已核）。 |
+
+### 3932. Ali Hatamizadeh（待跟踪（只建档）· Gated Delta Networks #1509 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali Hatamizadeh（`语言=英文兜底(判据=波斯语姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gated Delta Networks: Improving Mamba2 with Delta Rule（**#1509** 三作；ICLR 2025；arXiv:2412.06464v3） |
+| 邮箱 | PDF v3 首页明示 `ahatamizadeh@nvidia.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：高效视觉/序列模型架构 → serves **pretrain / vision / SLM**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2412.06464v1`–`v4` 404 已核）。 |
+
+### 3933. Chengrun Yang（待跟踪（只建档）· Large Language Models as Optimizers #1510 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengrun Yang（`语言=中文(判据=拼音姓名族属 + 美国 Google DeepMind 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Large Language Models as Optimizers（OPRO；**#1510** 一作；ICLR 2024；arXiv:2309.03409v3） |
+| 邮箱 | PDF v3 首页明示 `chengrun@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 作为优化器 / prompt 优化 → serves **harness / zhulong / designflow / posttrain**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2309.03409v1`–`v4` 404 已核）。 |
+
+### 3934. Yifeng Lu（待跟踪（只建档）· Large Language Models as Optimizers #1510 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yifeng Lu（`语言=中文(判据=拼音姓名族属 + 美国 Google DeepMind 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Large Language Models as Optimizers（OPRO；**#1510** 三作；ICLR 2024；arXiv:2309.03409v3） |
+| 邮箱 | PDF v3 首页明示 `yifenglu@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：无梯度优化 / prompt 搜索 → serves **harness / zhulong**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2309.03409v1`–`v4` 404 已核）。 |
+
+### 3935. Chris Lu（待跟踪（只建档）· The AI Scientist #1511 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Lu（`语言=英文(判据=英语姓名族属 Chris + 日本 Sakana AI / 英国 Oxford 机构；未发信)`） |
+| 机构 | 论文时 Sakana AI / FLAIR, University of Oxford〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery（**#1511** 一作；arXiv:2408.06292v3） |
+| 邮箱 | PDF v3 首页明示 `chrislu@sakana.ai`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：自动科研 agent / 自动评审 → serves **harness / zhulong / designflow / posttrain**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2408.06292v1`–`v4` 404 已核）。 |
+
+### 3936. Cong Lu（待跟踪（只建档）· The AI Scientist #1511 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cong Lu（`语言=英文兜底(判据=中/越姓名族属不确定 + 加拿大 UBC 机构；未发信)`） |
+| 机构 | 论文时 University of British Columbia〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery（**#1511** 二作；arXiv:2408.06292v3） |
+| 邮箱 | PDF v3 首页明示 `conglu@cs.ubc.ca`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：自动科研 agent / 消融与实验自动化 → serves **harness / zhulong**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2408.06292v1`–`v4` 404 已核）。 |
+
+### 3937. Robert Tjarko Lange（待跟踪（只建档）· The AI Scientist #1511 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Tjarko Lange（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 日本 Sakana AI 机构；未发信)`） |
+| 机构 | 论文时 Sakana AI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery（**#1511** 三作；arXiv:2408.06292v3） |
+| 邮箱 | PDF v3 首页明示 `robert@sakana.ai`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：演化计算 / 自动科研 / 实验流程自动化 → serves **harness / zhulong / designflow**；未发信：PDF 邮箱仅记录、未核现行主页 + 无 xianlun 中文版（`/abs/2408.06292v1`–`v4` 404 已核）。 |
+
+---

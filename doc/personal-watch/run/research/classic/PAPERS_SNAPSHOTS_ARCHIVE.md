@@ -1352,3 +1352,152 @@
 | 核验状态 | 条目级查重 0（`2212.14052` / `Hungry Hungry Hippos` 在条目与标题级 0 命中）；arXiv API **`200`** + atom（published 2022-12-28T17:56:03Z / updated 2023-04-29T03:18:40Z；primary cs.LG；6 位作者；comment `ICLR 2023 Camera-Ready (Notable-top-25% / Spotlight)`）；abs 页 **`200`**（44,914 B；`citation_title` / `citation_date` 2022/12/28 逐字核）；OpenAlex **`200`**（983 / W4313442864 / conference-paper / 2023 / ICLR；查询日 2026-12-27）；Crossref **`404`**（arXiv DOI 404；题名检索无精确条目；查询日 2026-12-27）；Semantic Scholar **`429`**（未取得；查询日 2026-12-27）；PDF arXiv v3 **`200`**（1,914,817 B / 27 页 / 15,825 词；<5MB；`%PDF-` + `pdftotext` 已核）。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：合成任务定位 SSM 缺口（Induction Head / Associative Recall）→ H3（shift+diag SSM + 乘性交互）+ 2 层 attention hybrid + FlashConv（kernel fusion/block FFT/state-passing）+ LRA/吞吐/2.7B 证据 → serves **pretrain / zhulong / harness / SLM / data / vision / posttrain / designflow**；语言：Daniel Y. Fu 中文(判据=拼音姓名族属 Fu + 美国 Stanford 机构，姓名族属优先)，Tri Dao 英文(判据=越南裔姓名族属 + 美国 Princeton 机构)，Khaled K. Saab 英文(判据=阿拉伯姓名族属 + 美国 Stanford 机构)，Armin W. Thomas 英文(判据=德语姓名族属与 Stanford 冲突 ⇒ 英文兜底)，Atri Rudra 英文(判据=印度裔姓名族属 + 美国 Buffalo 机构)，Christopher Ré 英文(判据=英语姓名族属 + 美国 Stanford 机构)；未发信：PDF 2023 旧邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2212.14052v1`–`v5` 404 已核）⇒ 只建档。 |
+
+---
+
+## r647 体积滚动全文归档（2026-12-29 · 2026-12-29 21:00 时窗）
+
+> 原位置：`PAPERS.md`；含 r646 逐轮快照 1 条 + #277/#278/#279/#280/#284/#306/#598/#631 全文 8 条；编号保留，条目计数不变，不删旧条目、不改变结论。
+
+**本轮快照（r646 · 2026-12-29 20:00 时窗）**：累计 **1508** 条（r646 +3：#1506 The Curse of Recursion / #1507 LLM in a flash / #1508 Beyond Neural Scaling Laws；A 轨今日 5/5 ⇒ 0 新收，papers 572；查重 0；r645 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`；#1390/#1398 全文归档留指针腾体积）。
+
+## 284. SGDR: Stochastic Gradient Descent with Warm Restarts
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SGDR: Stochastic Gradient Descent with Warm Restarts |
+| 作者（前 3） | Ilya Loshchilov · Frank Hutter（共 **2** 位；arXiv 作者字段逐字核） |
+| 年份 | **2016**（arXiv v1 `2016-08-13`；v5 `2017-05-03`） |
+| 会议 / 期刊 | **ICLR 2017**（arXiv `comment` 字段原文 = `ICLR 2017 conference paper`；OpenAlex 记 `type=preprint` ⇒ 会议信息按 arXiv 字段写，不按记忆） |
+| 被引数 | **11,502**（OpenAlex `10.48550/arxiv.1608.03983`，查询日 **2026-11-20**） |
+| arXiv / DOI | <https://arxiv.org/abs/1608.03983> ｜ DOI `10.48550/arxiv.1608.03983` |
+| 一句话贡献 | 把**余弦退火 + 周期性热重启**（`T_0` 首周期、`T_mult` 周期倍增）做成一行改动即可用的日程：CIFAR-10 **3.14%**、CIFAR-100 **16.21%** 错误率（作者自报当时 SOTA），并给出 EEG 与降采样 ImageNet 上的对照。 |
+| 与我们工作的关系 | **pretrain（主 · 学习率日程）**：<b>动作</b>：WSD 之外再留**余弦 / 热重启**一条基线，判据固定为「同 token 预算下的最终 loss + 末段 loss 抖动幅度」，否则日程之争无法收敛。**zhulong（消融）**：LR 日程是消融里的强混杂因子，跨日程的 thinking/语言轴对比必须同日程。**harness**：模型卡必须写 LR 日程与 `T_mult`，否则同基准分数不可跨轮比较。 |
+| 首次收录 | **2026-11-20**（第七十四轮） |
+| 核验状态 | arXiv `id_list=1608.03983` **`200` + `application/atom+xml`**（2,359 B / 1 entry）；OpenAlex **`200`（11,502）**；数字取自 arXiv 官方摘要；**未做 PDF 逐页复核**。 |
+
+---
+
+
+## 306. Scaling Vision Transformers to 22 Billion Parameters
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Scaling Vision Transformers to 22 Billion Parameters |
+| 作者（前 3） | Mostafa Dehghani · Josip Djolonga · Basil Mustafa（共 **30+** 位；arXiv 作者字段逐字核，截断至前 3） |
+| 年份 | **2023**（arXiv v1 `2023-02-10`） |
+| 会议 / 期刊 | **预印本**（OpenAlex `type=preprint`；会议版本轮未逐页核） |
+| 被引数 | **965**（OpenAlex `10.48550/arxiv.2302.05442`，查询日 **2026-11-21**；S2 / Google Scholar 未查） |
+| arXiv / DOI | <https://arxiv.org/abs/2302.05442> ｜ arXiv DOI `10.48550/arxiv.2302.05442` |
+| 一句话贡献 | 把 ViT 扩到 **22B** 参数，并给出「不炸」的工程配方：**QK-norm（对 query/key 做归一化）** 替代部分 warmup/裁剪来抑制注意力 logit 过大、并行层（并行 MLP+Attention）+ 冻结部分层控制显存；同时报告大规模下的 few-shot 与多模态蒸馏收益。 |
+| 与我们工作的关系 | **pretrain（主 · 训练稳定性）**：QK-norm 是「注意力 logit 爆炸」这一 loss-spike 家族的便宜解法，可直接对照 2B 预训练的 attn logit 分布。<br>**vision（视觉塔规模律）**：给出视觉塔继续扩规模时的边际收益形状，决定我们是否需要 >1B 视觉塔。<br>**zhulong（成本口径）**：并行层 + 冻结策略是显存/吞吐换算的现实选项。 |
+| 首次收录 | **2026-11-21**（第八十轮 · 06:00 时窗） |
+| 核验状态 | arXiv `id_list=2302.05442` **`200` + atom**（`published` `2023-02-10T18:56:34Z`）+ abs 页 **`200` / 47,645 B**；OpenAlex **`200`（965 / 2023 / preprint）**；数字取自 arXiv 官方摘要，**未做 PDF 逐页复核**。 |
+
+---
+
+
+## 598. LLM-Pruner: On the Structural Pruning of Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LLM-Pruner: On the Structural Pruning of Large Language Models |
+| 作者（前 3） | Xinyin Ma · Gongfan Fang · Xinchao Wang（共 **3** 位；机构 = 新加坡国立大学 NUS） |
+| 年份 | **2023**（abs `published` = 2023-05-19；NeurIPS 2023） |
+| 会议 / 期刊 | **NeurIPS 2023**（arXiv `comment` = "Accepted at NeurIPS 2023"） |
+| 被引数 | **1,667**（OpenAlex `10.48550/arXiv.2305.11627`，查询日 **2026-12-04**） |
+| arXiv / DOI | <https://arxiv.org/abs/2305.11627> ｜ `10.48550/arXiv.2305.11627` |
+| 一句话贡献 | 任务无关的**结构化剪枝**：先用依赖图把耦合结构分组，再用重要性估计 + 低秩近似/参数更新，一次剪枝即可压缩 LLaMA 等 LLM 并保留多任务能力（摘要口径）。 |
+| 与我们工作的关系 | **vision（主 · 端侧/波形小模型压缩）**：<b>动作</b>：把结构化剪枝作为部署侧基线，与量化对照；<b>判据</b>：同硬件下加速比 vs 精度损失。<br>**pretrain（辅 · 压缩感知训练）**：<b>动作</b>：评估剪枝后是否需再训练补偿；<b>判据</b>：剪枝前后同评测集配对比较。<br>**风险**：结构化剪枝对特定结构的依赖可能在混架构上失效，需逐模型复验。 |
+| 首次收录 | **2026-12-04**（r335 · 00:0x） |
+| 核验状态 | abs 页 **`200`**（`citation_title` 逐字，43,147 B）+ OpenAlex **`200`**（1,667 / venue arXiv，查询日 2026-12-04）+ PDF **`200`**（1,598,878 B，`%PDF-` + `pdftotext` 首页明文标题）。条目级查重：`2305.11627`、标题 `LLM-Pruner` 在 `PAPERS.md` **0 命中**。 |
+
+## 277. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models |
+| 作者（前 3） | Guangxuan Xiao · Ji Lin · Mickael Seznec（共 **6** 位；末位 Song Han；arXiv 作者字段逐字核） |
+| 年份 | **2022**（arXiv v1 `2022-11-18`；v2 `2024-03-29`） |
+| 会议 / 期刊 | **预印本**（OpenAlex `type=preprint`，来源标 arXiv；本轮未核到一手会场页 ⇒ 不写会议） |
+| 被引数 | **839**（OpenAlex `10.48550/arxiv.2211.10438`，查询日 **2026-11-20**） |
+| arXiv / DOI | <https://arxiv.org/abs/2211.10438> ｜ DOI `10.48550/arxiv.2211.10438` |
+| 一句话贡献 | 训练后量化（PTQ）：用逐通道缩放 `s_j = max|X_j|^α / max|W_j|^(1−α)` 把激活的离群难度**等价迁移**到权重，从而做 **W8A8**；摘要自报 **1.56×** 加速、**2×** 显存下降，并可在单节点服务 **530B** 模型。 |
+| 与我们工作的关系 | **zhulong（主 · 成本口径）**：凡引用量化收益，必须注明「按权重还是按激活折算」，否则成本对比不可比。**pretrain（推理侧）**：W8A8 后的精度差摘要只写 "negligible loss"、无逐任务数字 ⇒ 我方须自测后再入账。**harness**：模型卡需固定精度版本（FP16 / W8A8），否则同一基准的分数不可跨轮比较。 |
+| 首次收录 | **2026-11-20**（第七十三轮） |
+| 核验状态 | arXiv `id_list=2403.04132,2211.10438,2304.13705,2402.00159` **`200` + `application/atom+xml`**（11,794 B / 4 entry）；OpenAlex **`200`（839）**；数字取自 arXiv 官方摘要；**未做 PDF 逐页复核**。 |
+
+---
+
+
+## 278. Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference |
+| 作者（前 3） | Wei-Lin Chiang · Lianmin Zheng · Ying Sheng（共 **11** 位；末位 Ion Stoica；arXiv 作者字段逐字核） |
+| 年份 | **2024**（arXiv v1 `2024-03-07`） |
+| 会议 / 期刊 | **预印本**（OpenAlex `type=preprint`，来源标 arXiv；本轮未核到一手会场页 ⇒ 不写会议） |
+| 被引数 | **2,131**（OpenAlex `10.48550/arxiv.2403.04132`，查询日 **2026-11-20**） |
+| arXiv / DOI | <https://arxiv.org/abs/2403.04132> ｜ DOI `10.48550/arxiv.2403.04132` |
+| 一句话贡献 | 把**匿名成对比较 + 众包投票**做成常驻评测平台：累计 **240K+** 票；验证众包问题足够多样且有区分度、人类投票与专家评分一致性良好；公开排行榜。 |
+| 与我们工作的关系 | **harness（主 · 人评与自动判分的偏差）**：<b>动作</b>：agent 任务的人评比聊天更贵，先做「成对比较 + 小样本一致性抽样」校准自动 judge，再决定是否扩大人评；报表须同时给票数与置信区间。**zhulong**：人评成本单独列一项，不混进模型推理成本。 |
+| 首次收录 | **2026-11-20**（第七十三轮） |
+| 核验状态 | 同批 arXiv `id_list` **`200` + atom**；OpenAlex **`200`（2,131）**；数字取自 arXiv 官方摘要；**未做 PDF 逐页复核**。 |
+
+---
+
+
+## 279. Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware（ALOHA + ACT）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware |
+| 作者（前 3） | Tony Z. Zhao · Vikash Kumar · Sergey Levine（共 **4** 位；末位 Chelsea Finn；arXiv 作者字段逐字核） |
+| 年份 | **2023**（arXiv v1 `2023-04-23`） |
+| 会议 / 期刊 | **Robotics: Science and Systems（RSS）**（OpenAlex `type=conference-paper`，`primary_location.source.display_name` 原文） |
+| 被引数 | **3,065**（OpenAlex `10.48550/arxiv.2304.13705`，查询日 **2026-11-20**） |
+| arXiv / DOI | <https://arxiv.org/abs/2304.13705> ｜ DOI `10.48550/arxiv.2304.13705` |
+| 一句话贡献 | 低成本双臂遥操作硬件 + **ACT**：对**动作序列**建生成模型、一次预测一段（action chunking），用 **10 分钟**演示在 **6** 个真机精细任务上达到 **80–90%** 成功率。 |
+| 与我们工作的关系 | **vision（视觉塔接动作头）**：视觉编码器之外，「一次预测一段动作」是降低复合误差的关键设计。**data**：演示量以「分钟」计 ⇒ 数据线可用「每任务演示时长」作预算单位。**harness**：真机成功率须写清每任务演示数 / 尝试次数，否则不可比。 |
+| 首次收录 | **2026-11-20**（第七十三轮） |
+| 核验状态 | 同批 arXiv `id_list` **`200` + atom**；OpenAlex **`200`（3,065）**；数字取自 arXiv 官方摘要；**未做 PDF 逐页复核**。 |
+
+---
+
+
+## 280. Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research |
+| 作者（前 3） | Luca Soldaini · Rodney Kinney · Akshita Bhagia（共 **36** 位；Ai2；arXiv 作者字段逐字核） |
+| 年份 | **2024**（arXiv v1 `2024-01-31`；v2 `2024-06-06`） |
+| 会议 / 期刊 | **ACL**（OpenAlex `type=conference-paper`，`primary_location.source.display_name` = `Proceedings of the conference - Association for Computational Linguistics. Meeting`） |
+| 被引数 | **674**（OpenAlex `10.48550/arxiv.2402.00159`，查询日 **2026-11-20**） |
+| arXiv / DOI | <https://arxiv.org/abs/2402.00159> ｜ DOI `10.48550/arxiv.2402.00159` |
+| 一句话贡献 | 发布 **3 万亿 token** 英文预训练语料（网页 / 论文 / 代码 / 公版书 / 社交 / 百科六类来源），并把**构造过程 + 中间态分析 + 开源 curation toolkit** 一并公开。 |
+| 与我们工作的关系 | **data（主 · 配比与顺序）**：<b>动作</b>：把「中间态 checkpoint 上的 loss」作为每个清洗步骤的验收指标，而不是只看最终语料统计。**pretrain**：语料版本号进训练配置，保证可复现。**harness**：评测报表须记录模型所用的数据版本，跨版本分数不直接比较。 |
+| 首次收录 | **2026-11-20**（第七十三轮） |
+| 核验状态 | 同批 arXiv `id_list` **`200` + atom**；OpenAlex **`200`（674）**；数字取自 arXiv 官方摘要；**未做 PDF 逐页复核**。 |
+
+---
+
+
+
+## 631. When Does Label Smoothing Help?
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | When Does Label Smoothing Help? |
+| 作者（前 3） | Rafael Müller · Simon Kornblith · Geoffrey Hinton（共 3 位；Google Research, Brain Team） |
+| 年份 | **2019**（abs `published` = 2019/06/06；NeurIPS 2019 会议版） |
+| 会议 / 期刊 | **NeurIPS 2019**（arXiv `comments` 逐字 `Accepted at NeurIPS 2019, corrected mutual information formulas`；OpenAlex 记 `type=conference-paper` / `publication_year=2019`） |
+| 被引数 | **2,607**（OpenAlex `10.48550/arxiv.1906.02629`，查询日 **2026-12-05**） |
+| arXiv / DOI | <https://arxiv.org/abs/1906.02629> ｜ `10.48550/arxiv.1906.02629` |
+| 一句话贡献 | 系统回答「label smoothing 何时有用」：它能让模型**更校准**、抑制过度自信，但会**损害知识蒸馏**（teacher 丢失类间相似度信息）与迁移；作者用可视化论证 label smoothing 等价于在倒数第二层施加正则、压缩同类表征。 |
+| 与我们工作的关系 | **pretrain（主 · 校准与正则）· posttrain（蒸馏/自蒸馏）· harness**：<b>动作</b>：在 2B 预训练与蒸馏链上分别开关 label smoothing，记录 ECE / 准确率 / 蒸馏后学生表现；<b>预注册判据</b>：若校准改善但蒸馏学生显著变差，则「教师侧关、部署侧开」。 |
+| 首次收录 | **2026-12-05**（r346 · 09:0x） |
+| 核验状态 | abs 页 **`200`**（44,148 B，`citation_title` / `citation_date` / 3 作者逐字，comments 逐字）+ OpenAlex **`200`**（2,607；`type=conference-paper`，`publication_year=2019`）+ PDF **`200`**（687,303 B，`%PDF-` / `%%EOF`，`pdftotext` 6,623 词可解析） |
+
+
