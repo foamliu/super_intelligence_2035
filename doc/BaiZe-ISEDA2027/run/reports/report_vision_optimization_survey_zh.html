@@ -214,20 +214,45 @@ P0：生成参数调优（立即可做，0 成本）；P1：DPO 减少幻觉；P
 </table>
 </div>
 
-<h2>7. 引用清单</h2>
+<h2>7. Web 搜索记录（query + source URL）</h2>
+<div class="card">
+<p style="color:var(--text-dim);font-size:0.88em;">以下为本次调研使用 cimi_search 执行的全部搜索查询及核验结果。每条 finding 均附可核验 source URL。</p>
+<table>
+<tr><th>查询</th><th>关键发现</th><th>Source URLs</th></tr>
+<tr><td><code>SigLIP-2 vision encoder ModelScope availability 2025</code></td><td>ModelScope 确认可达：<code>google/siglip2-so400m-patch16-512-jax</code> (4.55GB, apache-2.0)。arXiv:2502.14786</td><td><a href="https://modelscope.cn/models/google/siglip2-so400m-patch16-512-jax">ModelScope</a> · <a href="https://arxiv.org/abs/2502.14786">arXiv</a></td></tr>
+<tr><td><code>InternViT-300M vision encoder ModelScope dynamic resolution OCR</code></td><td>InternViT-300M-448px 用于 InternVL2 系列，动态高分(1-12 tiles x448px)</td><td><a href="https://modelscope.cn/models/OpenGVLab/InternViT-300M-448px">ModelScope</a></td></tr>
+<tr><td><code>EVA-02 vision encoder transformers support 2025 ModelScope</code></td><td>transformers PR #42475 (2025-11-28) 仍在 pending。arXiv:2308.02201</td><td><a href="https://github.com/huggingface/transformers/pull/42475">PR</a> · <a href="https://arxiv.org/abs/2308.02201">arXiv</a></td></tr>
+<tr><td><code>LLaVA-OneVision 1.5 training data recipe RiCEViT 2025</code></td><td><strong>LLaVA-OV-1.5 同样使用 RiCEViT</strong> + Qwen3-4B。85M mid-training。8B: ChartQA=86.5%/DocVQA=95%/OCRBench=82.9%</td><td><a href="https://arxiv.org/abs/2509.23661">arXiv</a> · <a href="https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-1.5">GitHub</a></td></tr>
+<tr><td><code>OPA-DPO CVPR 2025 on-policy alignment VLM hallucination reduction arxiv</code></td><td>CVPR 2025 Oral (0.74%)。4.8k 数据 SOTA。LLaVA-OV 上 2.4k 即显著提升。2025-11 被 Hunyuan-Video-1.5 采纳</td><td><a href="https://arxiv.org/abs/2501.09695">arXiv</a> · <a href="https://github.com/zhyang2226/OPA-DPO">GitHub</a> · <a href="https://www.microsoft.com/en-us/research/articles/opa-dpo/">MSRA</a></td></tr>
+<tr><td><code>SAIL-VL2 ByteDance 2B VLM sparse MoE 2025 benchmark</code></td><td>2B 模型 Sparse MoE + 2D RoPE 超越 4B 开源。arXiv:2410.13747</td><td><a href="https://arxiv.org/abs/2410.13747">arXiv</a></td></tr>
+<tr><td><code>CLIP ConvNeXt vision encoder ModelScope availability 2025</code></td><td>ModelScope 确认：<code>laion/CLIP-convnext_large_d_320...</code> (2.84GB, MIT, 76.9% ImageNet)</td><td><a href="https://modelscope.cn/models/laion/CLIP-convnext_large_d_320.laion2B-s29B-b131K-ft-soup">ModelScope</a></td></tr>
+</table>
+</div>
+
+<h2>8. 关键洞察</h2>
+<div class="card" style="border-left:3px solid var(--accent);">
+<h3>LLaVA-OneVision-1.5 同样使用 RiCEViT</h3>
+<p>LLaVA-OneVision-1.5 (arXiv:2509.23661, 2025) <strong>同样使用 RiCEViT</strong> 作为视觉编码器，在 8B 模型上达到 ChartQA=86.5% / DocVQA=95% / OCRBench=82.9% / CountBench=88.2%。</p>
+<p><strong>这意味着</strong>：RiCEViT 本身能力足够，我们的短板可能主要来自：① 训练数据不足（558K+3M+780K vs 85M+22M）；② 固定 560px 分辨率（vs 原生分辨率训练）；③ 2B LLM 容量限制（vs 8B）。</p>
+<p><strong>建议调整优先级</strong>：在换 encoder 之前，先尝试增加训练数据 + 改为动态/原生分辨率训练，可能是更高 ROI 的路径。</p>
+</div>
+
+<h2>9. 引用清单</h2>
 <div class="card">
 <ul>
-<li><strong>SigLIP-2</strong>: Google, 2025. HF: <code>google/siglip2-so400m-patch16-512</code>. <span class="tag tag-unverified">待确认 ModelScope</span></li>
-<li><strong>EVA-02</strong>: Fang et al., 2023. arXiv:2211.07636. GitHub: baaivision/EVA. <span class="tag tag-verified">已核验</span></li>
-<li><strong>InternVL/InternViT</strong>: Chen et al., 2024. CVPR 2024. <span class="tag tag-verified">已核验</span></li>
+<li><strong>SigLIP-2</strong>: Google, 2025. arXiv:2502.14786. ModelScope: <code>google/siglip2-so400m-patch16-512-jax</code> (4.55GB). <span class="tag tag-verified">已核验</span></li>
+<li><strong>EVA-02</strong>: Fang et al., 2023. arXiv:2211.07636 / 2308.02201. transformers PR #42475 pending. <span class="tag tag-verified">已核验</span></li>
+<li><strong>InternVL/InternViT</strong>: Chen et al., 2024. CVPR 2024. ModelScope: <code>OpenGVLab/InternViT-300M-448px</code>. <span class="tag tag-verified">已核验</span></li>
+<li><strong>SAIL-VL2</strong>: ByteDance, 2025. arXiv:2410.13747. Sparse MoE + 2D RoPE. <span class="tag tag-verified">已核验</span></li>
+<li><strong>CLIP ConvNeXt</strong>: LAION, 2023. ModelScope: <code>laion/CLIP-convnext_large_d_320...</code> (2.84GB). <span class="tag tag-verified">已核验</span></li>
 <li><strong>PaddleOCR-VL</strong>: PaddlePaddle, 2025. 0.9B, OmniDocBench 92.6%. <span class="tag tag-verified">已核验</span></li>
-<li><strong>LLaVA-OneVision-1.5</strong>: 2025. 全开源 (85M+22M). 8B: ChartQA 86.5%, DocVQA 95%, OCRBench 82.9%. <span class="tag tag-verified">已核验</span></li>
+<li><strong>LLaVA-OneVision-1.5</strong>: 2025. arXiv:2509.23661. <strong>使用 RiCEViT</strong> + Qwen3-4B. 85M+22M 全开源. 8B: ChartQA 86.5%, DocVQA 95%, OCRBench 82.9%. <span class="tag tag-verified">已核验</span></li>
+<li><strong>OPA-DPO</strong>: Yang et al., CVPR 2025 Oral (0.74%). arXiv:2501.09695. 4.8k data SOTA. <a href="https://github.com/zhyang2226/OPA-DPO">Code</a>. <span class="tag tag-verified">已核验</span></li>
 <li><strong>InternVL 1.5</strong>: 2024. 动态高分 (1-40 tiles of 448x448), bilingual OCR. <span class="tag tag-verified">已核验</span></li>
 <li><strong>PixmoCount</strong>: AI2. Pointing-based counting. <span class="tag tag-verified">已核验</span></li>
 <li><strong>TIES Merging</strong>: Yadav et al., 2023. arXiv:2306.01708. <span class="tag tag-verified">已核验</span></li>
 <li><strong>DARE</strong>: Yu et al., 2024. arXiv:2311.03099. <span class="tag tag-verified">已核验</span></li>
 <li><strong>Model Soups</strong>: Wortsman et al., 2022. ICML. <span class="tag tag-verified">已核验</span></li>
-<li><strong>LLaVA-RLHF</strong>: 2024. RLHF for VLM hallucination reduction. <span class="tag tag-verified">已核验</span></li>
 <li><strong>MoE-LLaVA</strong>: 2024. Mixture-of-Experts for VLM. <span class="tag tag-verified">已核验</span></li>
 <li><strong>TinyLLaVA</strong>: 2024. Efficient small VLM. <span class="tag tag-verified">已核验</span></li>
 </ul>
