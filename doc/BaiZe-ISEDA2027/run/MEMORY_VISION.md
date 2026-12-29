@@ -1,24 +1,15 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-30 17:3x · **心跳·无新令·watcher PID 1217142 存活(~17h)·HF ckpt≥630k 仍未落盘(latest=600k Dec25·SSH .12 超时=infra)·pretrain ETA~2027-01-03**：
-> ① **watcher**：PID 1217142（etime ~17h）存活，每 60s 轮询，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
-> ② **HF ckpt**：NFS 仍仅到 hf_iter_600000（Dec 25）。SSH .12 port 22 超时=infra，无法查 pretrain 侧导出状态。
-> ③ **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）。
-> ④ **GPU**：0-3=sglang(96-97%) · 4-7=全空闲(0MiB)。load~? · /nas_data 15TB free。
+> 🚀 opencode session 2026-12-30 03:19 · **心跳·无新令·watcher PID 1217142 存活(~18h17m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25·pretrain native 648k→650k)·pretrain ETA~2027-01-03**：
+> ① **watcher**：PID 1217142（etime ~18h17m）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ② **HF ckpt**：NFS 仍仅到 hf_iter_600000（Dec 25）。pretrain native ckpt 648000✅→650000 推进中，HF 格式导出滞后。
+> ③ **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）：`reports/report_vision_optimization_survey_zh.html` + `vision_optimization_survey_raw.json`。评测 bug 修复验证：CountBench 0%→14% · OCRBench 0%→1% · InfoVQA 仍 0% · 修正后 13 集均值 20.49%。
+> ④ **GPU**：0-3=sglang(~45GB驻留·0% util) · 4-5=posttrain(100%) · 6=posttrain(100%,26GB) · **7=空闲(0MiB)**。load~198 · /nas_data 15TB free。
 > ⑤ **inbox 无 vision 令**（RUN_ID 373/374 TARGET=.29 harness 只读诊断）。
-> ⑥ **research daily**：最新 12-29，无 12-30。
+> ⑥ **research daily**：最新 12-29，无 12-30。vision 建议(VLA/WAM)与当前 MLLM benchmark 优化无直接关联，忽略。
 > **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
 
-> 📦 12-30 01:0x 心跳（无新令·watcher存活·HF未落盘）已归档至 `daily-memories-vision/2026-12-30.md`。
-
-> 🚀 opencode session 2026-12-30 01:0x · **心跳·无新令·watcher PID 1217142 存活(~16h)·HF ckpt≥630k 仍未落盘(latest=600k Dec25·HF 导出滞后于 native ckpt 648k+)·pretrain iter 648000✅→650000 推进中·ETA~2027-01-03**：
-> ① **watcher**：PID 1217142（etime ~15h53m）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。日志 `/tmp/watch_any_ckpt.log` 仅 start 行（静默轮询）。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。⚠️ **HF 导出滞后**：pretrain native ckpt 已到 648k+，但 HF 格式导出停在 600k（Dec 25），630k+ HF ckpt 何时落盘取决于 pretrain 侧导出。
-> ② **pretrain**（远程 MEMORY 00:51）：ckpt **648000✅→650000 推进中/700000**·step ~7.78–8.84s≈8.0s·TFLOP/s 820–932·0 NaN/0 OOM·ETA~2027-01-03。L1 640000=59.25% / L2 640000=20.50%。
-> ③ **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）：`reports/report_vision_optimization_survey_zh.html` + `vision_optimization_survey_raw.json`。评测 bug 修复验证：CountBench 0%→14% · OCRBench 0%→1% · InfoVQA 仍 0%（能力不足）·修正后 13 集均值 19.3%→20.49%。
-> ④ **GPU**：0-3=sglang(92-93%) · 4-5=posttrain(100%) · **6=空闲(0MiB·posttrain 已释放)** · 7=空闲。load~189 · /nas_data 15TB free。
-> ⑤ **inbox 无 vision 令**（RUN_ID 373/374 TARGET=.29 harness 只读诊断）。
-> ⑥ **research daily 12-29**：vision 建议(VLA/WAM 受控比较)与当前 MLLM benchmark 优化无直接关联，忽略。无 12-30 日报。
-> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+> 📦 12-30 17:3x + 01:0x 心跳（无新令·watcher存活·HF未落盘）已归档至 `daily-memories-vision/2026-12-30.md`。
 
 > 📦 12-30 00:2x 心跳（无新令·watcher存活·HF未落盘）已归档至 `daily-memories-vision/2026-12-30.md`。
 > 📦 12-29 23:0x 心跳（评测bug修复验证完成·watcher存活·HF未落盘·无新令）已归档至 `daily-memories-vision/2026-12-29.md`。
