@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:3x] **wake3604 · 心跳**: relay 活(.last_run_id.17=374). **metamath_394k_600k SFT** GPU5 PID744405 step~8630/12311=70.2% 9.1s/step ETA~9h→08:00 12-30. **focused_150k_600k SFT** GPU4 PID1489653 step~1980/4687=42.3% 12.5s/step ETA~9h→08:00 12-30. **2 mbpp evals 仍 RUNNING**(math_heavy PID1708591 ~1.2h, metamath_200k_oh PID1738117 ~25min). wait_l2_remaining_v3.sh(PID1522275) 活. GPU4=100% GPU5=100% GPU6-7=idle. best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox 无新 posttrain 令. 无新 pretrain ckpt(最新=600k, pretrain iter=648k/700k). vision.17 活. **下轮计划**: 等 2 mbpp 完成→wait_l2 串 bbh/mmlu; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
+> [22:4x] **wake3605 · 心跳**: relay 活(PID1743862 @21:52, .last_run_id.17=374). **metamath_394k_600k SFT** GPU5 PID744405 step8710/12311=70.8% loss=0.23 9.2s/step ETA~9.2h→08:00 12-30. **focused_150k_600k SFT** GPU4 PID1489653 step2060/4687=43.9% loss=0.33 12.4s/step ETA~9.0h→08:00 12-30. **math_heavy_300k L2**: gsm8k=32% MATH=33% humaneval=36% DONE, mbpp RUNNING(PID1708591 ~1h24m). **metamath_200k_oh L2**: gsm8k=38% MATH=28% humaneval=43%(NEW best humaneval across all ckpts) DONE, mbpp RUNNING(PID1738117 ~31m). wait_l2_remaining_v3.sh(PID1522275) 活(manages 4 queues: 2 current mbpp→bbh→mmlu + 2 SFT done→full 6/6). GPU4=100% GPU5=100% GPU6-7=idle. best=balanced_295k_600k=37.5%/target=58.5%(gap=21pp). inbox RUN_ID374→.29 harness, 无新 posttrain 令. 无新 pretrain ckpt(最新=600k, pretrain iter=648k/700k). vision.17 活(loop PID1848345, MEMORY mtime 21:15). **下轮计划**: 等 2 mbpp 完成→wait_l2 串 bbh/mmlu; 等 2 SFT 完成(~12-30 08:00)→wait script 自动起 L2 6/6.
 >
-> 📦 **wake3571~3603（2026-12-29 17:2x~22:2x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→69.6%; focused_150k 10.2%→41.8%; math_heavy gsm8k=32% MATH=33% humaneval=36% DONE mbpp RUNNING; metamath_200k_oh gsm8k=38% MATH=28% humaneval=43%(NEW best) DONE mbpp RUNNING; 无新令。
+> 📦 **wake3571~3600（2026-12-29 17:2x~22:1x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→68.9%; focused_150k 10.2%→40.3%; math_heavy gsm8k=32% MATH=33% humaneval=36% DONE mbpp RUNNING; metamath_200k_oh gsm8k=38% MATH=28% DONE humaneval RUNNING; 无新令。
 >
 > 📦 **wake3473~3570（2026-12-29 02:4x~17:12 · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; math_heavy SFT DONE(14:10)→L2 GSM8K=32%; metamath_200k_oh SFT DONE(15:20)→L2 GSM8K RUNNING; metamath_394k 6.6%→53.2%; focused_150k started GPU4(10.2%); metamath_200k_600k L2 6/6 DONE(30.17% gsm8k=39<50k的44); magicoder L2 6/6 DONE(29.17%); combined_math_80k L2 6/6 DONE(33.0%); vision.17 活; 无新令。
 >
@@ -96,9 +96,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **focused_150k_600k SFT** (PID 1489653): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep. step1680/4687(35.8%) loss~0.26-0.60 12.5s/step ETA~10.4h→12-30~07:50 | ✅ 训练中 |
-| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step8180/12311(66.4%) loss~0.09-0.25 9.1s/step ETA~10.4h→12-30~07:50 | ✅ 训练中 |
-| 6 | math_heavy_300k L2: gsm8k=32% MATH=33% humaneval=36% DONE, mbpp RUNNING(PID1708591); metamath_200k_oh L2: gsm8k=38% MATH=28% DONE, humaneval RUNNING(PID1676021 7h). CPU-only(Mamba2 ref fallback, 无 mamba_ssm/causal_conv1d) | ✅ eval 中 |
+| 4 | **focused_150k_600k SFT** (PID 1489653): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep. step2060/4687(43.9%) loss~0.12-0.33 12.4s/step ETA~9.0h→12-30~08:00 | ✅ 训练中 |
+| 5 | **metamath_394k_600k SFT** (PID 744405): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep. step8710/12311(70.8%) loss~0.18-0.25 9.2s/step ETA~9.2h→12-30~08:00 | ✅ 训练中 |
+| 6 | math_heavy_300k L2: gsm8k=32% MATH=33% humaneval=36% DONE, mbpp RUNNING(PID1708591 ~1h24m); metamath_200k_oh L2: gsm8k=38% MATH=28% humaneval=43% DONE, mbpp RUNNING(PID1738117 ~31m). CPU-only(Mamba2 ref fallback, 无 mamba_ssm/causal_conv1d) | ✅ eval 中 |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
