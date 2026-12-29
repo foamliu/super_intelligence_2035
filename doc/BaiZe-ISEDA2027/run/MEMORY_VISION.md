@@ -1,5 +1,15 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-29 13:3x · **心跳·watcher PID 1217142 存活(~4.5h)·HF ckpt≥630k 仍未落盘(latest=600k)·pretrain iter 642000→644000·无新令**：
+> ① **watcher**：PID 1217142（etime ~4.5h）存活，每 60s 轮询，接受任意 iter≥630k。日志 `/tmp/watch_any_ckpt.log` 仅 start 行（静默轮询中）。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ② **pretrain**（远程 MEMORY 13:28）：ckpt **642000✅ 已落盘→644000 推进中**·step ~8.0s·ETA ~2027-01-03。SSH .12/.29 port 22 超时=infra。
+> ③ **13-benchmark 基线评测 ✅**（600k+RiCEViT Stage2 · 见 11:5x 心跳详表）。
+> ④ **GPU**：0-3=sglang(96%) · 4-5=posttrain(90-100%) · 6=posttrain(100%,42GB) · 7=空闲(0MiB)。load~190 · RAM ~688GB · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断）。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
+> 📦 12-29 01:20~09:36 心跳（7 条·均为 watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-29.md`。
+
 > 🚀 opencode session 2026-12-29 11:5x · **600k+RiCEViT 13-benchmark 基线评测完成 ✅ · watcher PID 1217142 存活(~3h)·HF ckpt≥630k 仍未落盘(latest=600k)·无新令**：
 > ① **13-benchmark 基线评测 ✅**（600k+RiCEViT Stage2 ckpt-142187 · max-samples=100 · GPU7 · `eval_rice.py`）：
 > | Benchmark | 600k+RiCEViT | 类型 |
