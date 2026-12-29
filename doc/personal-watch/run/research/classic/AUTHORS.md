@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-29 19:0x · r645 · 19:00 时窗）**：作者 **3915** 人（编号最大 **3915**，本轮 **+15**）：`#1503 Experience Replay for Continual Learning（CLEAR）` → 新 **David Rolnick #3901 / Arun Ahuja #3902 / Jonathan Schwarz #3903 / Greg Wayne #3904**（4；论文时 University of Pennsylvania / DeepMind〔PDF v2 首页〕；只建档；既有 **Timothy P. Lillicrap #1729** 增补 #1503 代表作）；`#1504 PlotQA` → 新 **Nitesh Methani #3905 / Pritha Ganguly #3906 / Mitesh M. Khapra #3907 / Pratyush Kumar #3908**（4；论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；只建档）；`#1505 Online Continual Learning with Maximally Interfered Retrieval（MIR）` → 新 **Rahaf Aljundi #3909 / Lucas Caccia #3910 / Eugene Belilovsky #3911 / Massimo Caccia #3912 / Laurent Charlin #3913 / Tinne Tuytelaars #3914 / Min Lin #3915**（7；论文时 KU Leuven / Mila〔PDF v3 首页〕；只建档；⚠️ #3915 Min Lin〔Mila〕与既有 #1716 Min Lin〔NUS / Network in Network〕同名不同机构，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 07:0x · r636 · 07:00 时窗）**：作者 **3900** 人（编号最大 **3900**，本轮 **+21**）：`#1500 BEVFormer` → 新 **Zhiqi Li #3880 / Hongyang Li #3881 / Enze Xie #3882 / Chonghao Sima #3883**（4；论文时 Nanjing University / Shanghai AI Laboratory / The University of Hong Kong；只建档；既有 **Wenhai Wang #182 / Tong Lu #2541 / Yu Qiao #2276 / Jifeng Dai #181** 增补 #1500 代表作）；`#1501 PointPillars` → 新 **Alex H. Lang #3884 / Sourabh Vora #3885 / Holger Caesar #3886 / Lubing Zhou #3887 / Jiong Yang #3888 / Oscar Beijbom #3889**（6；论文时 nuTonomy: an APTIV company；只建档）；`#1502 Planning-oriented Autonomous Driving（UniAD）` → 新 **Yihan Hu #3890 / Jiazhi Yang #3891 / Li Chen #3892 / Keyu Li #3893 / Xizhou Zhu #3894 / Siqi Chai #3895 / Senyao Du #3896 / Tianwei Lin #3897 / Lewei Lu #3898 / Xiaosong Jia #3899 / Qiang Liu #3900**（11；论文时 Shanghai AI Laboratory / Wuhan University / SenseTime Research；只建档；既有 **Chonghao Sima #3883 / Wenhai Wang #182 / Jifeng Dai #181 / Yu Qiao #2276 / Hongyang Li #3881** 增补 #1502 代表作；⚠️ #3900 Qiang Liu 武汉大学与 #399 UT Austin / #2687 Microsoft 同名不同人，未合并）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 
 > **当前计数（2026-12-29 06:0x · r635 · 06:00 时窗）**：作者 **3879** 人（编号最大 **3879**，本轮 **+9**）：`#1497 Deep Unsupervised Learning using Nonequilibrium Thermodynamics` → 新 **Eric A. Weiss #3871 / Niru Maheswaranathan #3872**（2；论文时 Stanford University / UC Berkeley；只建档；既有 **Jascha Sohl-Dickstein #2670 / Surya Ganguli #3815** 增补 #1497 代表作）；`#1498 Conceptual 12M` → 新 **Soravit Changpinyo #3873**（1；论文时 Google Research；只建档；既有 **Piyush Sharma #2932 / Nan Ding #2933 / Radu Soricut #2935** 增补 #1498 代表作）；`#1499 Teaching Machines to Read and Comprehend` → 新 **Karl Moritz Hermann #3874 / Tomáš Kočiský #3875 / Edward Grefenstette #3876 / Will Kay #3877 / Mustafa Suleyman #3878 / Phil Blunsom #3879**（6；论文时 Google DeepMind / University of Oxford；只建档；既有 **Lasse Espeholt #2386** 增补 #1499 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -23428,7 +23429,7 @@
 |:--|:--|
 | 姓名 | Timothy P. Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 DeepMind/UCL 机构；未发信)`） |
 | 机构 | 论文时 DeepMind, London / University College London〔PDF 首页脚注〕；现况未核 |
-| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 五作〔PDF 首页；arXiv/OpenAlex 元数据未列、照实标〕；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 五作；ICLR 2020，arXiv:1911.05507v1）· Experience Replay for Continual Learning（**#1503** 四作；NeurIPS 2019，arXiv:1811.11682v2） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51817,3 +51818,198 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | ⚠️ 与既有 #399 Qiang Liu（UT Austin）/ #2687 Qiang Liu（Microsoft）同名不同人，未合并；价值点：规划导向端到端自动驾驶 → serves **designflow / vision / harness / zhulong / posttrain / pretrain / data**；未发信：无 xianlun 中文版 + 无 A 级明文邮箱。 |
+
+### 3901. David Rolnick（待跟踪（只建档）· Experience Replay for Continual Learning #1503 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Rolnick（`语言=英文(判据=英语姓名族属 + 美国 University of Pennsylvania 机构；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Experience Replay for Continual Learning（**#1503** 一作；NeurIPS 2019，arXiv:1811.11682v2） |
+| 邮箱 | PDF 首页明文 `drolnick@seas.upenn.edu`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：持续学习 / 回放 / 防遗忘 → serves **zhulong / posttrain / harness / data**；未发信：无 xianlun 中文版（1811.11682 404）+ 无 A 级现行邮箱。 |
+
+### 3902. Arun Ahuja（待跟踪（只建档）· Experience Replay for Continual Learning #1503 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arun Ahuja（`语言=英文(判据=南亚姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Experience Replay for Continual Learning（**#1503** 二作；NeurIPS 2019，arXiv:1811.11682v2） |
+| 邮箱 | PDF 首页明文 `arahuja@google.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：持续学习 / RL 经验回放 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3903. Jonathan Schwarz（待跟踪（只建档）· Experience Replay for Continual Learning #1503 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Schwarz（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Experience Replay for Continual Learning（**#1503** 三作；NeurIPS 2019，arXiv:1811.11682v2） |
+| 邮箱 | PDF 首页明文 `schwarzjn@google.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：持续学习 / 经验回放 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3904. Greg Wayne（待跟踪（只建档）· Experience Replay for Continual Learning #1503 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Greg Wayne（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Experience Replay for Continual Learning（**#1503** 末位；NeurIPS 2019，arXiv:1811.11682v2） |
+| 邮箱 | PDF 首页明文 `gregwayne@google.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：持续学习 / 回放 / 防遗忘 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3905. Nitesh Methani（待跟踪（只建档）· PlotQA #1504 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nitesh Methani（`语言=英文(判据=南亚姓名族属 + 印度 IIT Madras 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | PlotQA: Reasoning over Scientific Plots（**#1504** 一作；WACV 2020，arXiv:1909.00997v3） |
+| 邮箱 | PDF 首页明文 `nmethani@cse.iitm.ac.in`（2020 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：科学图表问答 / 视觉元素提取+表问答 → serves **vision / harness / designflow / data**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3906. Pritha Ganguly（待跟踪（只建档）· PlotQA #1504 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pritha Ganguly（`语言=英文(判据=南亚姓名族属 + 印度 IIT Madras 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | PlotQA: Reasoning over Scientific Plots（**#1504** 二作；WACV 2020，arXiv:1909.00997v3） |
+| 邮箱 | PDF 首页明文 `prithag@cse.iitm.ac.in`（2020 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：科学图表问答 / 混合感知管线 → serves **vision / harness / designflow**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3907. Mitesh M. Khapra（待跟踪（只建档）· PlotQA #1504 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mitesh M. Khapra（`语言=英文(判据=南亚姓名族属 + 印度 IIT Madras 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | PlotQA: Reasoning over Scientific Plots（**#1504** 三作；WACV 2020，arXiv:1909.00997v3） |
+| 邮箱 | PDF 首页明文 `miteshk@cse.iitm.ac.in`（2020 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态图表推理与基准设计 → serves **vision / data / harness / designflow**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3908. Pratyush Kumar（待跟踪（只建档）· PlotQA #1504 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pratyush Kumar（`语言=英文(判据=南亚姓名族属 + 印度 IIT Madras 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 IIT Madras / RBC-DSAI〔PDF v3 首页〕；现况未核 |
+| 代表论文 | PlotQA: Reasoning over Scientific Plots（**#1504** 末位；WACV 2020，arXiv:1909.00997v3） |
+| 邮箱 | PDF 首页明文 `pratyush@cse.iitm.ac.in`（2020 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：科学图表基准 / 评测设计 → serves **harness / vision / designflow**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3909. Rahaf Aljundi（待跟踪（只建档）· MIR #1505 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rahaf Aljundi（`语言=英文(判据=阿拉伯姓名族属 + 比利时 KU Leuven 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 KU Leuven〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 一作；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `rahaf.aljundi@gmail.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：在线持续学习 / 干扰度检索 / 回放 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3910. Lucas Caccia（待跟踪（只建档）· MIR #1505 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucas Caccia（`语言=英文(判据=意/法混合姓名族属 + 加拿大 Mila 机构；判据冲突→英文兜底；未发信)`） |
+| 机构 | 论文时 Mila〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 共同一作；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `lucas.page-caccia@mail.mcgill.ca`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：在线持续学习 / 干扰度检索 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3911. Eugene Belilovsky（待跟踪（只建档）· MIR #1505 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eugene Belilovsky（`语言=英文(判据=斯拉夫姓名族属 + 加拿大 Mila 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Mila〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 共同一作；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `eugene.belilovsky@umontreal.ca`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：在线持续学习 / 干扰度检索 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3912. Massimo Caccia（待跟踪（只建档）· MIR #1505 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Massimo Caccia（`语言=英文(判据=意大利姓名族属 + 加拿大 Mila 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Mila〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 四作；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `massimo.p.caccia@gmail.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：在线持续学习 / 干扰度检索 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3913. Laurent Charlin（待跟踪（只建档）· MIR #1505 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Laurent Charlin（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 加拿大 Mila 机构)`） |
+| 机构 | 论文时 Mila〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 六作；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `lcharlin@gmail.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：在线持续学习 / 回放策略 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3914. Tinne Tuytelaars（待跟踪（只建档）· MIR #1505 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tinne Tuytelaars（`语言=荷兰文称谓问候+英文正文(判据=荷兰语姓名族属 + 比利时 KU Leuven 机构)`） |
+| 机构 | 论文时 KU Leuven〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 末位；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `tinne.tuytelaars@esat.kuleuven.be`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：持续学习 / 视觉表征 → serves **zhulong / posttrain / vision / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |
+
+### 3915. Min Lin（待跟踪（只建档）· MIR #1505 四作〔Mila；⚠️ 与 #1716 同名不同机构未合并〕）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Min Lin（`语言=中文(判据=拼音姓名族属 + 加拿大 Mila 机构；未发信)`） |
+| 机构 | 论文时 Mila〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Online Continual Learning with Maximally Interfered Retrieval（**#1505** 五作；NeurIPS 2019，arXiv:1908.04742v3） |
+| 邮箱 | PDF 首页明文 `mavenlin@gmail.com`（2019 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | ⚠️ 与既有 **#1716 Min Lin**（新加坡 NUS；Network in Network #1094 一作）同名不同机构，未合并；价值点：在线持续学习 / 干扰度检索 → serves **zhulong / posttrain / harness**；未发信：无 xianlun 中文版 + 无 A 级现行邮箱。 |

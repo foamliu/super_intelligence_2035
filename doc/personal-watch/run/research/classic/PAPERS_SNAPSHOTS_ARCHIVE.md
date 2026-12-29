@@ -1184,3 +1184,126 @@
 ## 旧快照归档（r636 · 2026-12-29）
 
 **本轮快照（r635 · 2026-12-29 06:00 时窗）**：累计 **1499** 条（r635 +3：#1497 Deep Unsupervised Learning using Nonequilibrium Thermodynamics / #1498 Conceptual 12M / #1499 Teaching Machines to Read and Comprehend；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；逐轮旧快照 r634 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（335 → 336），另压缩归档 23 条重复条目指针短表；查询日 2026-12-29）。
+
+---
+
+## 旧快照归档（r645 · 2026-12-29）
+
+**本轮快照（r636 · 2026-12-29 07:00 时窗）**：累计 **1502** 条（r636 +3：#1500 BEVFormer / #1501 PointPillars / #1502 Planning-oriented Autonomous Driving（UniAD）；A 轨今日 5/5 已满（r629）⇒ 0 新收，papers 572；查重 0；r635 快照与重复条目 #169 移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`；查询日 2026-12-29）。
+
+
+## 重复条目指针归档（r645 · 2026-12-29）
+
+## 133. Mamba: Linear-Time Sequence Modeling with Selective State Spaces（**选择性 SSM 骨干**）
+
+> ⚠️ 重复条目（与 #4 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 212. ChipNeMo: Domain-Adapted LLMs for Chip Design
+
+> ⚠️ 重复条目（与 #5 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 169. VerilogEval: Evaluating Large Language Models for Verilog Code Generation
+
+> ⚠️ 重复条目（与 #7 同题；全文原文已按体积滚动归档至 `PAPERS_SNAPSHOTS_ARCHIVE.md`「重复条目全文归档（r636 · 2026-12-29）」；编号保留，条目计数不变）。
+
+---
+
+## 508. Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity
+
+> ⚠️ 重复条目（与 #63 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 507. Learning Transferable Visual Models From Natural Language Supervision（CLIP）
+
+> ⚠️ 重复条目（与 #77 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 509. Toolformer: Language Models Can Teach Themselves to Use Tools
+
+> ⚠️ 重复条目（与 #83 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 431. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT）
+
+> ⚠️ 重复条目（与 #88 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 728. Roofline: an insightful visual performance model for multicore architectures（Roofline · 吞吐性能模型）
+
+> ⚠️ 重复条目（与 #117 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 275. The Pile: An 800GB Dataset of Diverse Text for Language Modeling
+
+> ⚠️ 重复条目（与 #122 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 379. Emerging Properties in Self-Supervised Vision Transformers
+
+> ⚠️ 重复条目（与 #153 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 226. Small-scale proxies for large-scale Transformer training instabilities
+
+> ⚠️ 重复条目（与 #154 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 224. Ring Attention with Blockwise Transformers for Near-Infinite Context
+
+> ⚠️ 重复条目（与 #157 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 340. Qwen2.5-VL Technical Report
+
+> ⚠️ 重复条目（与 #160 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 276. DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model
+
+> ⚠️ 重复条目（与 #161 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 1456. Efficient Streaming Language Models with Attention Sinks（StreamingLLM：attention sink = 初始 4 token KV · 无微调流式 4M tokens · 最高 22.2× 加速 · ICLR 2024）
+
+> ⚠️ 重复条目（与 #177 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 274. Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution
+
+> ⚠️ 重复条目（与 #193 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 299. SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features
+
+> ⚠️ 重复条目（与 #230 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 834. A Simple Framework for Contrastive Learning of Visual Representations（SimCLR · 对比自监督表征学习）
+
+> ⚠️ 重复条目（与 #285 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 1321. Bootstrap your own latent: A new approach to self-supervised Learning（BYOL：在线网络预测目标网络投影 + EMA 目标网络，无需负样本 · ImageNet 线性评测 74.3% / ResNet-200 79.6% · NeurIPS 2020）
+
+> ⚠️ 重复条目（与 #378 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 429. Auto-Encoding Variational Bayes（VAE）
+
+> ⚠️ 重复条目（与 #396 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 550. PAL: Program-aided Language Models
+
+> ⚠️ 重复条目（与 #397 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 934. Neural Machine Translation of Rare Words with Subword Units（Sennrich 等 · 子词 BPE 与开放词表 NMT）
+
+> ⚠️ 重复条目（与 #408 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 835. STaR: Bootstrapping Reasoning With Reasoning（自举推理 · 用自生成 rationale 反复微调）
+
+> ⚠️ 重复条目（与 #491 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
+## 803. Learning Representations by Back-Propagating Errors（反向传播 · 多层网络内部表征学习）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learning Representations by Back-Propagating Errors（反向传播 · 多层网络内部表征学习） |
+| 作者（前 3） | David E. Rumelhart · Geoffrey E. Hinton · Ronald J. Williams（UCSD / CMU〔论文时〕） |
+| 年份 | **1986** |
+| 会议 / 期刊 | Nature 323(6088):533–536（Nature Portfolio） |
+| 被引数 | OpenAlex <b>41966</b> / Crossref <b>26820</b>（查询日 2026-12-12） |
+| arXiv / DOI | 无 arXiv（20 世纪期刊论文）｜DOI <https://doi.org/10.1038/323533a0> |
+| 一句话贡献 | 提出用<b>反向传播（back-propagation）</b>在多层前馈网络中学习<b>内部表征</b>：用链式法则把输出端误差逐层反传、以梯度下降更新权重，使网络能学到输入的有用中间表示；在 XOR、家族树等任务上验证。是<b>现代深度学习训练</b>的奠基论文之一（与 Werbos 1974 的早期工作共同构成源头）。 |
+| 与我们工作的关系 | <b>pretrain（主）/ posttrain / vision / harness</b>：一切神经网络训练（含我们 2B 基模、VLM、RL 的 critic/策略网络）都建立在反向传播之上。<b>动作</b>：① 讲训练稳定性/梯度问题时可回溯到「误差反传 + 链式法则」的本源，避免把工程 trick 当原理；② 写「梯度消失/爆炸」分析时须区分<b>反传算法本身</b>与<b>激活/初始化/归一化</b>选择；③ 与已收 Adam、权重归一化、残差网络（ResNet）合成「反传 → 优化器 → 稳定训练架构」轴。 |
+| 首次收录 | **2026-12-12**（r400 · 00:0x） |
+| 核验状态 | OpenAlex **`200`**（41966）+ Crossref **`200`**（26820；323(6088):533–536）+ DOI `10.1038/323533a0`；无 arXiv；PDF 因 Nature 付费墙**未取**（贡献据摘要 + 领域公认表述，未逐字核原文）；条目级查重 0 命中（10.1038/323533a0 / "back-propagating" / Rumelhart 均 0）。 |
+
+## 1072. Gradient-based learning applied to document recognition（LeCun 等 · LeNet-5 / 文档识别）
+
+> ⚠️ 重复条目（与 #860 同题；归档见 `PAPERS_SNAPSHOTS_ARCHIVE.md`「r635」）。
+
