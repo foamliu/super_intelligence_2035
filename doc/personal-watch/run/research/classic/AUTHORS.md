@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 01:0x · r650 · 01:00 时窗）**：作者 **4041** 人（编号最大 **4041**，本轮 **+12**）：`#1518 KIVI` → 新 **Zirui Liu #4030 / Jiayi Yuan #4031 / Hongye Jin #4032 / Shaochen (Henry) Zhong #4033 / Zhaozhuo Xu #4034 / Vladimir Braverman #4035 / Xia Hu #4036**（7；论文时 Rice University / Texas A&M University / Stevens Institute of Technology / Carnegie Mellon University〔PDF v2 首页〕；只建档；既有 **Beidi Chen #68** 增补 #1518 代表作）；`#1519 P-Tuning v2` → 新 **Yicheng Fu #4037**（1；论文时 Tsinghua University / Beijing Academy of Artificial Intelligence (BAAI)〔PDF v2 首页〕；只建档；既有 **Xiao Liu #2633 / Kaixuan Ji #1802 / Weng Lam Tam #2762 / Zhengxiao Du #2755 / Zhilin Yang #352 / Jie Tang #304** 增补 #1519 代表作）；`#1520 DoLa` → 新 **Yung-Sung Chuang #4038 / Yujia Xie #4039 / Hongyin Luo #4040 / James Glass #4041**（4；论文时 Massachusetts Institute of Technology / Microsoft〔PDF v2 首页〕；只建档；既有 **Yoon Kim #1935 / Pengcheng He #350** 增补 #1520 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 00:0x · r649 · 00:00 时窗）**：作者 **4029** 人（编号最大 **4029**，本轮 **+22**）：`#1515 Quest` → 新 **Jiaming Tang #4008 / Yilong Zhao #4009 / Kan Zhu #4010 / Baris Kasikci #4011**（4；论文时 Shanghai Jiao Tong University / MIT / University of Washington / NVIDIA〔PDF v2 首页〕；只建档；既有 **Guangxuan Xiao #258・#165 / Song Han #134** 增补 #1515 代表作）；`#1516 MInference 1.0` → 新 **Yucheng Li #4012 / Chengruidong Zhang #4013 / Xufang Luo #4014 / Surin Ahn #4015 / Zhenhua Han #4016 / Amir H. Abdi #4017 / Dongsheng Li #4018**（7；论文时 Microsoft Corporation / University of Surrey〔PDF v2 首页〕；只建档；既有 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Chin-Yew Lin #1645 / Yuqing Yang #3654 / Lili Qiu #3655** 增补 #1516 代表作）；`#1517 AlphaEvolve` → 新 **Ngân Vũ #4019 / Marvin Eisenberger #4020 / Po-Sen Huang #4021 / Adam Zsolt Wagner #4022 / Sergey Shirobokov #4023 / Borislav Kozlovskii #4024 / Abbas Mehrabian #4025 / M. Pawan Kumar #4026 / Swarat Chaudhuri #4027 / Alex Davies #4028 / Sebastian Nowozin #4029**（11；论文时 Google DeepMind〔PDF v1 首页〕；只建档；既有 **Alexander Novikov #1574 / Emilien Dupont #1577 / Francisco J. R. Ruiz #1578 / Abigail See #1670 / George Holland #2493 / Pushmeet Kohli #1582 / Matej Balog #1575** 增补 #1517 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 21:0x · r647 · 21:00 时窗）**：作者 **3937** 人（编号最大 **3937**，本轮 **+8**）：`#1509 Gated Delta Networks` → 新 **Songlin Yang #3930 / Jan Kautz #3931 / Ali Hatamizadeh #3932**（3；论文时 MIT CSAIL / NVIDIA〔PDF v3 首页〕；只建档）；`#1510 Large Language Models as Optimizers（OPRO）` → 新 **Chengrun Yang #3933 / Yifeng Lu #3934**（2；论文时 Google DeepMind〔PDF v3 首页〕；只建档；既有 **Xuezhi Wang #16 / Hanxiao Liu #1684 / Quoc V. Le #247・#446 / Denny Zhou #17 / Xinyun Chen #507** 增补 #1510 代表作）；`#1511 The AI Scientist` → 新 **Chris Lu #3935 / Cong Lu #3936 / Robert Tjarko Lange #3937**（3；论文时 Sakana AI / FLAIR, University of Oxford / University of British Columbia / Vector Institute / Canada CIFAR AI Chair〔PDF v3 首页〕；只建档；既有 **Jakob Foerster #2509 / Jeff Clune #112 / David Ha #373** 增补 #1511 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 23:0x · r648 · 23:00 时窗）**：作者 **4007** 人（编号最大 **4007**，本轮 **+70**）：`#1512 Beyond Human Data` → 新 **Avi Singh #3938 / John D. Co-Reyes #3939 / Rishabh Agarwal #3940 / Ankesh Anand #3941 / Piyush Patil #3942 / Xavier Garcia #3943 / James Harrison #3944 / Jaehoon Lee #3945 / Aaron Parisi #3946 / Abhishek Kumar #3947 / Alex Rizkowsky #3948 / Azade Nova #3949 / Ben Adlam #3950 / Bernd Bohnet #3951 / Gamaleldin Elsayed #3952 / Hanie Sedghi #3953 / Isabelle Simpson #3954 / Izzeddin Gur #3955 / Jiri Hron #3956 / Kathleen Kenealy #3957 / Kshiteej Mahajan #3958 / Laura Culp #3959 / Lechao Xiao #3960 / Maxwell L. Bileschi #3961 / Roman Novak #3962 / Tris Warkentin #3963 / Yundi Qian #3964 / Noah Fiedel #3965**（28；论文时 Google DeepMind / Mila〔PDF v4 首页〕；只建档）；`#1513 Molmo and PixMo` → 新 **Matt Deitke #3966 / Christopher Clark #3967 / Sangho Lee #3968 / Rohun Tripathi #3969 / Yue Yang #3970 / Jae Sung Park #3971 / Mohammadreza Salehi #3972 / Kyle Lo #3973 / Taira Anderson #3974 / Erin Bransom #3975 / Kiana Ehsani #3976 / Huong Ngo #3977 / YenSung Chen #3978 / Ajay Patel #3979 / Mark Yatskar #3980 / Chris Callison-Burch #3981 / Andrew Head #3982 / Rose Hendrix #3983 / Favyen Bastani #3984 / Eli VanderBilt #3985 / Yvonne Chou #3986 / Arnavi Chheda #3987 / Jenna Sparks #3988 / Sam Skjonsberg #3989 / Michael Schmitz #3990 / Aaron Sarnat #3991 / Byron Bischoff #3992 / Pete Walsh #3993 / Chris Newell #3994 / Piper Wolters #3995 / Tanmay Gupta #3996 / Kuo-Hao Zeng #3997 / Jon Borchardt #3998 / Dirk Groeneveld #3999 / Crystal Nam #4000 / Sophie Lebrecht #4001 / Caitlin Wittlif #4002 / Carissa Schoenick #4003 / Oscar Michel #4004 / Luca Weihs #4005 / Aniruddha Kembhavi #4006**（41；论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；只建档）；`#1514 LESS` → 新 **Mengzhou Xia #4007**（1；论文时 Princeton Language and Intelligence (PLI), Princeton University〔PDF v3 首页〕；只建档）；既有作者已在网（不重复建档、原条目未改）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1462,7 +1463,7 @@
 |:--|:--|
 | 姓名 | Beidi Chen（中文名 陈贝迪；按英文写） |
 | 机构 | **Carnegie Mellon University**（助理教授；X bio：`Asst. Prof @CarnegieMellon, @amazon Scholar, Prev: Visiting Researcher @Meta, Postdoc @Stanford, Ph.D. @RiceUniversity`） |
-| 代表论文 | H₂O（`2306.14048`，**末位作者 / 通讯圈**）· 稀疏注意力与高效推理系列 · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 八作；ICML 2023，arXiv:2303.06865v2）** |
+| 代表论文 | H₂O（`2306.14048`，**末位作者 / 通讯圈**）· 稀疏注意力与高效推理系列 · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 八作；ICML 2023，arXiv:2303.06865v2）** · **KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（#1518 七作；ICML 2024，arXiv:2402.02750v2）** |
 | 邮箱 | **beidic@andrew.cmu.edu**（来源：本人 CMU 主页 `https://www.andrew.cmu.edu/user/beidic/` 的 `mailto:`，实测 `HTTP 200` / 35,488 B） |
 | 主页 | <https://www.andrew.cmu.edu/user/beidic/>（实测 `HTTP 200`） |
 | X 账号 | **@BeidiChen**（核验：主页 `href="https://twitter.com/beidichen"`；`x.com/beidichen` 实测 `200` 且 `og:title` = `Beidi Chen (@BeidiChen) on X`，bio 与 CMU 教职一致 ⇒ 大小写差异不算换号） |
@@ -4784,7 +4785,7 @@
 |:--|:--|
 | 姓名 | Jie Tang（唐杰；中文姓名族属 ⇒ 中文发信） |
 | 机构 | **清华大学计算机系**（KEG 知识工程组负责人；本人主页自述 Professor of Computer Science、ACM / AAAI / IEEE Fellow） |
-| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 5 作者（通讯）；ICLR 2023，arXiv:2205.15868v1）** |
+| 代表论文 | **CogVideoX: Text-to-Video Diffusion Models with An Expert Transformer**（`2408.06072`，B 轨 #330，末位 / 资深作者）· GLM-4（`2406.12793`，B 轨已收，团队署名含他） · **Dota 2 with Large Scale Deep Reinforcement Learning（#1231，二十三作；arXiv:1912.06680v1；论文时 OpenAI）** · **ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation**（**#1299** 七作 / 通讯；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十八作 / 通讯（团队负责人）；ICLR 2023，arXiv:2210.02414v2） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 末位/通讯；NeurIPS 2021，arXiv:2105.13290v3）** · **CogAgent: A Visual Language Model for GUI Agents（#1412 末位 / 通讯；CVPR 2024 Highlight，DOI `10.1109/CVPR52733.2024.01354`，arXiv:2312.08914v3）** · **CogVideo: Large-scale Pretraining for Text-to-Video Generation via Transformers（#1470 第 5 作者（通讯）；ICLR 2023，arXiv:2205.15868v1）** · **P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（#1519 通讯作者；ACL 2022，arXiv:2110.07602v2）** |
 | 邮箱 | **jietang@tsinghua.edu.cn**（来源：本人主页 `keg.cs.tsinghua.edu.cn/jietang/` `200` / 217,822 B，页内 `E-Mail: jietang at tsinghua . edu . cn` 明文；发送前当场复核） |
 | 主页 | <https://keg.cs.tsinghua.edu.cn/jietang/>（`200` / 217,822 B） |
 | X 账号 | **@jietang**（主页自挂 `twitter.com/jietang`；`x.com/jietang` 经代理 `200` / 180,469 B，`og:title` = `jietang (@jietang) on X`，bio = `Professor @ Tsinghua, Founder of … AGI, LLM.` ⇒ 双源核验） |
@@ -5391,7 +5392,7 @@
 |:--|:--|
 | 姓名 | Pengcheng He（`语言=中文(判据=拼音姓名族属可还原中文名「何鹏程」+ Microsoft Research 华人研究者)`） |
 | 机构 | **Microsoft Research**（论文署名时；本轮未取得当前官方人员页） |
-| 代表论文 | **DeBERTa: Decoding-enhanced BERT with Disentangled Attention**（`2006.03654`，B 轨 #382，一作）· **AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning**（`2303.10512`，B 轨 **#1229**，五作；ICLR 2023；论文时 Microsoft Azure AI） |
+| 代表论文 | **DeBERTa: Decoding-enhanced BERT with Disentangled Attention**（`2006.03654`，B 轨 #382，一作）· **AdaLoRA: Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning**（`2303.10512`，B 轨 **#1229**，五作；ICLR 2023；论文时 Microsoft Azure AI） · **DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（#1520 末位作者；ICLR 2024，arXiv:2309.03883v2）** |
 | 邮箱 | `penhe@microsoft.com`（ar5iv `200` / 258,225 B 部分取回，首页明文；⚠️ **2020 年论文页地址**，MSR 人员页 `people/penhe/` 已重定向到人员列表 ⇒ **仅建档，不发信**） |
 | 主页 | **未找到**（`microsoft.com/en-us/research/people/penhe/` 重定向到人员列表，无个人页） |
 | X 账号 | **未找到**（无可核个人主页；不猜 handle） |
@@ -5417,7 +5418,7 @@
 |:--|:--|
 | 姓名 | 杨植麟 Zhilin Yang（`语言=中文(判据=拼音姓名族属可还原中文名「杨植麟」+ 清华 / 月之暗面中国机构；不因论文英文、CMU 读博判英文)`） |
 | 机构 | **月之暗面 Moonshot AI**（创始人 / CEO，据公开检索快照 2026-11；本轮**未取得官方人员页**独立核验，仅作背景）· 曾任清华大学助理教授（OpenReview 履历页 2021– ） |
-| 代表论文 | **XLNet: Generalized Autoregressive Pretraining for Language Understanding**（`1906.08237`，B 轨 #385，一作）· 另 Transformer-XL 共同一作 |
+| 代表论文 | **XLNet: Generalized Autoregressive Pretraining for Language Understanding**（`1906.08237`，B 轨 #385，一作）· 另 Transformer-XL 共同一作 · **P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（#1519 通讯作者；ACL 2022，arXiv:2110.07602v2）** |
 | 邮箱 | **未找到当前地址**（`kimiyoung.github.io` `200` / 91,449 B 无明文邮箱；`cs.cmu.edu/~zhiliny/` `503`；CMU LTI 校友页 `200` / 255,158 B 无邮箱；检索命中的 `zhiliny.com` contact 为**另一人**的 `zhilin_yang@hotmail.com` ⇒ **不用、不猜**） |
 | 主页 | <https://kimiyoung.github.io/>（`HTTP 200` / 91,449 B；内容仍以 CMU 博士生身份自述，**非当前机构页**） |
 | X 账号 | **未找到**（无可核当前主页外链；不猜 handle） |
@@ -24383,7 +24384,7 @@
 |:--|:--|
 | 姓名 | Kaixuan Ji（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, University of California, Los Angeles〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 四作；arXiv:2401.01335v3 / ICML 2024） |
+| 代表论文 | Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models（**#1115** 四作；arXiv:2401.01335v3 / ICML 2024） · **P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（#1519 共同一作；ACL 2022，arXiv:2110.07602v2；疑似同一人：清华→UCLA，未强核）** |
 | 邮箱 | PDF 未见个人明文（仅通讯 Gu；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26113,7 +26114,7 @@
 |:--|:--|
 | 姓名 | Yoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 Harvard/NYU 机构；具体韩文名未核；未发信)`） |
 | 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；#1381 论文时 New York University〔PDF 首页〕；现况未核 |
-| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`）· **Convolutional Neural Networks for Sentence Classification（TextCNN；#1381 独著；EMNLP 2014 pp.1746–1751，DOI `10.3115/v1/D14-1181`，arXiv:1408.5882v2；论文时 New York University）** |
+| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`）· **Convolutional Neural Networks for Sentence Classification（TextCNN；#1381 独著；EMNLP 2014 pp.1746–1751，DOI `10.3115/v1/D14-1181`，arXiv:1408.5882v2；论文时 New York University）** · **DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（#1520 四作；ICLR 2024，arXiv:2309.03883v2）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `yoonkim@seas.harvard.edu`〔仅记录，不用于联系〕；#1381 PDF 首页明文 2014 旧邮箱 `yhk255@nyu.edu`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35323,7 +35324,7 @@
 |:--|:--|
 | 姓名 | Xiao Liu（`语言=中文(判据=华人/拼音姓名族属 + 清华/智谱机构)`；未发信） |
 | 机构 | 论文时 Tsinghua University / Zhipu AI (China)〔PDF 首页 + OpenAlex〕；现况未核 |
-| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 二作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 二作（共同一作）；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation（**#1299** 二作（共同一作）；NeurIPS 2023 pp.15903–15935，DOI `10.52202/075280-0700`，arXiv:2304.05977v4） · GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 二作（共同一作）；ICLR 2023，arXiv:2210.02414v2） · **P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（#1519 共同一作；ACL 2022，arXiv:2110.07602v2）** |
 | 邮箱 | PDF 未明文本人邮箱（通讯 `yuxiaod@tsinghua.edu.cn` / `jietang@tsinghua.edu.cn`，2023 旧邮箱仅记录、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -36911,7 +36912,7 @@
 |:--|:--|
 | 姓名 | Zhengxiao Du（`语言=中文(判据=华人/拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 三作；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 三作；ICLR 2023，arXiv:2210.02414v2） · **P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（#1519 作者；ACL 2022，arXiv:2110.07602v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37002,7 +37003,7 @@
 |:--|:--|
 | 姓名 | Weng Lam Tam（`语言=中文(判据=华人/粤语拼音姓名族属 + 中国 Tsinghua/Zhipu 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Zhipu.AI〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十一作；ICLR 2023，arXiv:2210.02414v2） |
+| 代表论文 | GLM-130B: An Open Bilingual Pre-trained Model（**#1318** 十一作；ICLR 2023，arXiv:2210.02414v2） · **P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（#1519 作者；ACL 2022，arXiv:2110.07602v2）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53685,4 +53686,196 @@
 | 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
 
 ---
+
+### 4030. Zirui Liu（待跟踪（只建档）· KIVI #1518 第一作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zirui Liu（`语言=中文(判据=拼音姓名族属 + 美国 Rice University 机构)；未发信`） |
+| 机构 | 论文时 Rice University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第一作（共同一作）；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF v2 首页明文 `zl105@rice.edu`（通讯；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 / 显存-吞吐预算 → serves **zhulong / harness / pretrain / data / SLM**；未发信：PDF 通讯邮箱仅记录 + 无 xianlun 中文版（`/abs/2402.02750v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
+
+### 4031. Jiayi Yuan（待跟踪（只建档）· KIVI #1518 第二作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiayi Yuan（`语言=中文(判据=拼音姓名族属 + 美国 Rice University 机构)；未发信`） |
+| 机构 | 论文时 Rice University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第二作（共同一作）；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF v2 首页明文 `jy101@rice.edu`（通讯；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 / 显存-吞吐预算 → serves **zhulong / harness / pretrain / data / SLM**；未发信：PDF 通讯邮箱仅记录 + 无 xianlun 中文版（`/abs/2402.02750v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
+
+### 4032. Hongye Jin（待跟踪（只建档）· KIVI #1518 第三作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongye Jin（`语言=中文(判据=拼音姓名族属 + 美国 Texas A&M University 机构)；未发信`） |
+| 机构 | 论文时 Texas A&M University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第三作；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF 未明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 → serves **zhulong / harness / pretrain / data / SLM**；未发信：无公开明文邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+---
+
+
+### 4033. Shaochen (Henry) Zhong（待跟踪（只建档）· KIVI #1518 第四作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shaochen (Henry) Zhong（`语言=中文(判据=拼音姓名族属 + 美国 Rice University 机构)；未发信`） |
+| 机构 | 论文时 Rice University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第四作；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF 未明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 → serves **zhulong / harness / pretrain / data / SLM**；未发信：无公开明文邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+---
+
+
+### 4034. Zhaozhuo Xu（待跟踪（只建档）· KIVI #1518 第五作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaozhuo Xu（`语言=中文(判据=拼音姓名族属 + 美国 Stevens Institute of Technology 机构)；未发信`） |
+| 机构 | 论文时 Stevens Institute of Technology〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第五作；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF 未明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 → serves **zhulong / harness / pretrain / data / SLM**；未发信：无公开明文邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+---
+
+
+### 4035. Vladimir Braverman（待跟踪（只建档）· KIVI #1518 第六作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vladimir Braverman（`语言=俄文称谓问候+英文正文(判据=斯拉夫姓名族属 + 美国 Rice University 机构)；未发信`） |
+| 机构 | 论文时 Rice University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第六作；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF 未明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 → serves **zhulong / harness / pretrain / data / SLM**；未发信：无公开明文邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+---
+
+
+### 4036. Xia Hu（待跟踪（只建档）· KIVI #1518 第八作（末位） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xia Hu（`语言=中文(判据=拼音姓名族属 + 美国 Rice University 机构)；未发信`） |
+| 机构 | 论文时 Rice University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（**#1518** 第八作（末位）；ICML 2024，arXiv:2402.02750v2） |
+| 邮箱 | PDF 未明文本人邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 2-bit 量化 → serves **zhulong / harness / pretrain / data / SLM**；未发信：无公开明文邮箱 + 无 xianlun 中文版 ⇒ 只建档。 |
+
+---
+
+
+### 4037. Yicheng Fu（待跟踪（只建档）· P-Tuning v2 #1519 第三作（共同一作） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yicheng Fu（`语言=中文(判据=拼音姓名族属 + 中国 Tsinghua University 机构)；未发信`） |
+| 机构 | 论文时 Tsinghua University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（**#1519** 第三作（共同一作）；ACL 2022，arXiv:2110.07602v2） |
+| 邮箱 | PDF v2 首页明文 `fyc19@mails.tsinghua.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：逐层连续提示 / PEFT 配方 → serves **pretrain / harness / data / zhulong / posttrain**；未发信：PDF 邮箱仅记录 + 无 xianlun 中文版（`/abs/2110.07602v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
+
+### 4038. Yung-Sung Chuang（待跟踪（只建档）· DoLa #1520 第一作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yung-Sung Chuang（`语言=中文(判据=华人/拼音姓名族属 + 美国 MIT 机构)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF v2 首页〕；现况未核 |
+| 代表论文 | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（**#1520** 第一作；ICLR 2024，arXiv:2309.03883v2） |
+| 邮箱 | PDF v2 首页明文 `yungsung@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：对比层解码 / 事实性 → serves **harness / zhulong / posttrain / pretrain / data**；未发信：PDF 邮箱仅记录 + 无 xianlun 中文版（`/abs/2309.03883v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
+
+### 4039. Yujia Xie（待跟踪（只建档）· DoLa #1520 第二作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yujia Xie（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构)；未发信`） |
+| 机构 | 论文时 Microsoft〔PDF v2 首页〕；现况未核 |
+| 代表论文 | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（**#1520** 第二作；ICLR 2024，arXiv:2309.03883v2） |
+| 邮箱 | PDF v2 首页明文 `yujiaxie@microsoft.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：对比层解码 / 事实性 → serves **harness / zhulong / posttrain / pretrain / data**；未发信：PDF 邮箱仅记录 + 无 xianlun 中文版（`/abs/2309.03883v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
+
+### 4040. Hongyin Luo（待跟踪（只建档）· DoLa #1520 第三作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongyin Luo（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF v2 首页〕；现况未核 |
+| 代表论文 | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（**#1520** 第三作；ICLR 2024，arXiv:2309.03883v2） |
+| 邮箱 | PDF v2 首页明文 `hyluo@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：对比层解码 / 事实性 → serves **harness / zhulong / posttrain / pretrain / data**；未发信：PDF 邮箱仅记录 + 无 xianlun 中文版（`/abs/2309.03883v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
+
+### 4041. James Glass（待跟踪（只建档）· DoLa #1520 第五作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Glass（`语言=英文(判据=英语姓名族属 + 美国 MIT 机构)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF v2 首页〕；现况未核 |
+| 代表论文 | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（**#1520** 第五作；ICLR 2024，arXiv:2309.03883v2） |
+| 邮箱 | PDF v2 首页明文 `glass@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：对比层解码 / 事实性 → serves **harness / zhulong / posttrain / pretrain / data**；未发信：PDF 邮箱仅记录 + 无 xianlun 中文版（`/abs/2309.03883v1`、`v2` 404）⇒ 只建档。 |
+
+---
+
 
