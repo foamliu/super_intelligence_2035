@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 03:1x 实际时窗 · r654）**：作者 **4180** 人（编号最大 **4180**，本轮 **+9**）：`#1530 ScienceQA` → 新 **#4172 Tony Xia / #4173 Liang Qiu / #4174 Kai-Wei Chang / #4175 Song-Chun Zhu / #4176 Oyvind Tafjord / #4177 Ashwin Kalyan**（6；论文时 University of California, Los Angeles / Allen Institute for AI〔PDF v2 首页〕；只建档；既有 **Pan Lu #520 / Swaroop Mishra #2038 / Peter Clark #511** 增补 #1530 代表作）；`#1531 Efficient Guided Generation for Large Language Models` → 新 **#4178 Brandon T. Willard / #4179 Rémi Louf**（2；论文时 Normal Computing〔PDF v4 首页〕；只建档）；`#1532 InstructPix2Pix` → 新 **#4180 Aleksander Holynski**（1；论文时 University of California, Berkeley〔PDF v2 首页〕；只建档；既有 **Tim Brooks #53 / Alexei A. Efros #404** 增补 #1532 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 04:0x · r653 · 04:00 时窗）**：作者 **4171** 人（编号最大 **4171**，本轮 **+43**）：`#1527 Humanity's Last Exam（HLE）` → 新 **#4151–#4171**（21；组织团队 Long Phan / Alice Gatti / Ziwen Han / Nathaniel Li / Josephina Hu / Hugh Zhang / Chen Bo Calvin Zhang / Mohamed Shaaban / John Ling / Sean Shi / Michael Choi / Anish Agrawal / Arnav Chopra / Adam Khoja / Ryan Kim / Richard Ren / Jason Hausenloy / Oliver Zhang / Mantas Mazeika / Summer Yue / Alexandr Wang；论文时 Center for AI Safety / Scale AI；只建档；既有 **Dan Hendrycks #187/#545**）；`#1528 Terminal-Bench` → 新 **#4135–#4150**（16；Mike A. Merrill / Alexander G. Shaw / Boxuan Li / Harsh Raj / Ivan Bercovich / Lin Shi / Jeong Yeon Shin / Thomas Walshe / E. Kelly Buchanan / Junhong Shen / Guanghao Ye / Haowei Lin / Jason Poulos / Maoyu Wang / Marianna Nezhurina / Di Lu；论文时 Stanford / Laude Institute / Anthropic / Independent / UCSB / Cornell / Snorkel AI / Reflection AI / CMU / MIT / Peking / LAION / JSC FZJ / Tencent；只建档；既有 **Nicholas Carlini #1754 / Ludwig Schmidt #1916 / Andy Konwinski #1185 / Jenia Jitsev #3146 / Terry Yue Zhuo #2411** 增补代表作）；`#1529 Scaling deep learning for materials discovery（GNoME）` → 新 **#4129–#4134**（6；Amil Merchant / Simon Batzner / Samuel S. Schoenholz / Muratahan Aykol / Gowoon Cheon / Ekin Dogus Cubuk；论文时 Google DeepMind / Google Research〔Europe PMC / PubMed 机构〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 03:0x · r652 · 03:00 时窗）**：作者 **4128** 人（编号最大 **4128**，本轮 **+8**）：`#1524 Triton` → 新 **Philippe Tillet #4121 / David Daniel Cox #4122**（2；论文时 Harvard University / IBM〔OpenAlex authorships〕；只建档；既有 **H. T. Kung #853** 增补 #1524 代表作）；`#1525 DeepSpeed Inference` → 新 **Ammar Ahmad Awan #4123 / Cheng Li #4124 / Du Li #4125 / Elton Zheng #4126**（4；论文时 Microsoft Corporation, Redmond〔OpenAlex authorships〕；只建档；既有 **Reza Yazdani Aminabadi #1735 / Samyam Rajbhandari #1734 / Minjia Zhang #1738 / Jeff Rasley #2547 / Shaden Smith #2548 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1525 代表作）；`#1526 RePlAce` → 新 **Chung-Kuan Cheng #4127 / Ilgweon Kang #4128**（2；论文时 University of California, San Diego〔OpenAlex authorships〕；只建档；既有 **Andrew B. Kahng #74・#554 / Lutong Wang #655** 增补 #1526 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 02:0x · r651 · 02:00 时窗）**：作者 **4120** 人（编号最大 **4120**，本轮 **+79**）：`#1521 gem5 Simulator: Version 20.0+` → 新 **Jason Lowe-Power #4042 / Abdul Mutaal Ahmad #4043 / Ayaz Akram #4044 / Mohammad Alian #4045 / Rico Amslinger #4046 / Matteo Andreozzi #4047 / Adrià Armejach #4048 / Nils Asmussen #4049 / Brad Beckmann #4050 / Srikant Bharadwaj #4051 / Gabe Black #4052 / Gedare Bloom #4053 / Bobby R. Bruce #4054 / Daniel Rodrigues Carvalho #4055 / Jeronimo Castrillon #4056 / Lizhong Chen #4057 / Nicolas Derumigny #4058 / Stephan Diestelhorst #4059 / Wendy Elsasser #4060 / Carlos Escuin #4061 / Marjan Fariborz #4062 / Amin Farmahini-Farahani #4063 / Pouya Fotouhi #4064 / Ryan Gambord #4065 / Jayneel Gandhi #4066 / Dibakar Gope #4067 / Thomas Grass #4068 / Anthony Gutierrez #4069 / Bagus Hanindhito #4070 / Andreas Hansson #4071 / Swapnil Haria #4072 / Austin Harris #4073 / Timothy Hayes #4074 / Adrian Herrera #4075 / Matthew Horsnell #4076 / Syed Ali Raza Jafri #4077 / Radhika Jagtap #4078 / Hanhwi Jang #4079 / Reiley Jeyapaul #4080 / Timothy M. Jones #4081 / Matthias Jung #4082 / Subash Kannoth #4083 / Hamidreza Khaleghzadeh #4084 / Yuetsu Kodama #4085 / Tommaso Marinelli #4086 / Christian Menard #4087 / Andrea Mondelli #4088 / Miquel Moreto #4089 / Tiago Mück #4090 / Omar Naji #4091 / Krishnendra Nathella #4092 / Hoa Nguyen #4093 / Nikos Nikoleris #4094 / Lena E. Olson #4095 / Marc Orr #4096 / Binh Pham #4097 / Pablo Prieto #4098 / Trivikram Reddy #4099 / Alec Roelke #4100 / Mahyar Samani #4101 / Andreas Sandberg #4102 / Javier Setoain #4103 / Boris Shingarov #4104 / Matthew D. Sinclair #4105 / Tuan Ta #4106 / Rahul Thakur #4107 / Giacomo Travaglini #4108 / Michael Upton #4109 / Ilias Vougioukas #4110 / William Wang #4111 / Zhengrong Wang #4112 / Norbert Wehn #4113 / Christian Weis #4114 / Hongil Yoon #4115 / Éder F. Zulian #4116**（75；论文时 gem5 community，PDF 未逐一列机构；只建档；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作）；`#1522 The Case for Learned Index Structures` → 新 **Tim Kraska #4117 / Alex Beutel #4118 / Ed H. Chi #4119 / Neoklis Polyzotis #4120**（4；论文时 MIT / Google, Inc., Mountain View〔PDF v3 首页〕；只建档；既有 **Jeffrey Dean #883・#919** 增补 #1522 代表作）；`#1523 ProxylessNAS` → 0 新（**Han Cai #2010 / Ligeng Zhu #1807 / Song Han #134** 均已建档，增补 #1523 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1264,7 +1265,7 @@
 |:--|:--|
 | 姓名 | Tim Brooks |
 | 机构 | Meta（X bio 自述 `superintelligence @ Meta`）· 前 OpenAI（Sora 共同负责人） |
-| 代表论文 | Video generation models as world simulators（Sora 技术报告，2024，**无 arXiv**）· InstructPix2Pix（2022） |
+| 代表论文 | Video generation models as world simulators（Sora 技术报告，2024，**无 arXiv**）· InstructPix2Pix（**#1532** 一作/共同一作；CVPR 2023，arXiv:2211.09800v2） |
 | 邮箱 | **未找到**（本轮未核个人主页；🚫 不猜） |
 | 主页 | 未核验 |
 | X 账号 | **@_tim_brooks**（核验：`200`，`<title>` = `Tim Brooks (@_tim_brooks) / X`，bio = `superintelligence @ Meta`） |
@@ -6099,7 +6100,7 @@
 |:--|:--|
 | 姓名 | Alexei A. Efros（主页自述 `Alexei (Alyosha) Efros`；俄裔姓名 + 美国机构 ⇒ 判据冲突落 `语言=英文`） |
 | 机构 | **UC Berkeley**（EECS，Howard Friesen Professor；BAIR 成员；主页自述） |
-| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** · **Dataset Distillation（#1238，四作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
+| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **InstructPix2Pix: Learning to Follow Image Editing Instructions**（**#1532** 末位/共 3 位；CVPR 2023，arXiv:2211.09800v2）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** · **Dataset Distillation（#1238，四作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
 | 邮箱 | **`efros@eecs.berkeley.edu`**（本人当前主页 <https://people.eecs.berkeley.edu/~efros/> `HTTP 200` / **132,466 B**，页内明文 `Email: efros -at- eecs.berkeley.edu` 还原；**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~efros/>（`200` / 132,466 B；title = `Alexei A. Efros homepage`） |
 | X 账号 | **未找到 X**（主页仅一个 twitter **搜索**链接 `twitter.com/search?...pix2pix`，无本人 handle；`x.com/aefros` 实测 `og:title` = `Alex Efros@hotma (@aefros) on X`、8 followers ⇒ **他人**，不采用；不猜） |
@@ -7493,7 +7494,7 @@
 |:--|:--|
 | 姓名 | Peter Clark（`语言=英文(判据=英文姓名族属 + 美国机构)`） |
 | 机构 | **Allen Institute for AI（AI2）**（ARC `1803.05457` 一作；2018） |
-| 代表论文 | Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge（arXiv `1803.05457`，B 轨 **#546**，**一作**；共 7 位，末位 Oyvind Tafjord） |
+| 代表论文 | Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge（arXiv `1803.05457`，B 轨 **#546**，**一作**；共 7 位，末位 Oyvind Tafjord）<br>Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 第 8 位/共 9 位；NeurIPS 2022，arXiv:2209.09513v2） |
 | 邮箱 | **A 级** `peterc@allenai.org`（AI2 官方个人页 <https://allenai.org/team/peterc> `200` 明文；且 arXiv PDF 首页 `{peterc,...}@allenai.org` 佐证，2026-12-01 21:0x 复核） |
 | 主页 | <https://allenai.org/team/peterc>（`200`，17,611 B） |
 | X 账号 | **未找到 X**（官方页无本人 X 外链，不猜 handle） |
@@ -7610,7 +7611,7 @@
 |:--|:--|
 | 姓名 | Pan Lu（`语言=中文(判据=拼音姓名华人学者；🚫 未因现机构 Stanford / 论文英文 / gmail 判英文)`） |
 | 机构 | **Stanford University**（本人主页 2026-12-02 自述 Postdoctoral Scholar；Noeri founding member；MathVista 论文时为 UCLA） |
-| 代表论文 | MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts（arXiv `2310.02255`，B 轨 **#553**，**一作**，ICLR 2024；共 10 位）<br>LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 八作〔arXiv 元数据〕；ICLR 2024，arXiv:2303.16199v3） |
+| 代表论文 | MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts（arXiv `2310.02255`，B 轨 **#553**，**一作**，ICLR 2024；共 10 位）<br>LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 八作〔arXiv 元数据〕；ICLR 2024，arXiv:2303.16199v3）<br>Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 一作/共同一作；NeurIPS 2022，arXiv:2209.09513v2） |
 | 邮箱 | **A 级** `lupantech@gmail.com`（本人主页 <https://lupantech.github.io/> 的 `mailto:` + 官方项目页 <https://mathvista.github.io/> 的 `mailto:`，2026-12-02 03:0x 双源复核） |
 | 主页 | <https://lupantech.github.io/>（`200`，本人页；含 `Follow @lupantech`） |
 | X 账号 | **`@lupantech`**（双源：本人主页外链 + <https://x.com/lupantech> 只读 `<title>Pan Lu (@lupantech) / X</title>`，2026-12-02；代理 `200`） |
@@ -27456,7 +27457,7 @@
 |:--|:--|
 | 姓名 | Swaroop Mishra（`语言=英文(判据=印度姓名族属 + 美国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 三作；ICLR 2024，arXiv:2310.01798v2） |
+| 代表论文 | Large Language Models Cannot Self-Correct Reasoning Yet（**#1175** 三作；ICLR 2024，arXiv:2310.01798v2）<br>Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 二作/共同一作；NeurIPS 2022，arXiv:2209.09513v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（仅组邮箱，不猜）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55833,5 +55834,142 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+---
+
+### 4172. Tony Xia（待跟踪（只建档）· ScienceQA #1530 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tony Xia（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 三作；NeurIPS 2022，arXiv:2209.09513v2） |
+| 邮箱 | PDF v2 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ScienceQA 多模态科学 QA / lecture+explanation CoT → serves **vision / harness / data / posttrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4173. Liang Qiu（待跟踪（只建档）· ScienceQA #1530 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liang Qiu（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 四作；NeurIPS 2022，arXiv:2209.09513v2） |
+| 邮箱 | PDF v2 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态科学 QA / CoT 数据与评测 → serves **vision / harness / data / posttrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4174. Kai-Wei Chang（待跟踪（只建档）· ScienceQA #1530 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai-Wei Chang（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 五作；NeurIPS 2022，arXiv:2209.09513v2） |
+| 邮箱 | PDF v2 首页明文 `kwchang.cs@gmail.com`（2022 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态科学 QA / CoT 评测设计 → serves **vision / harness / data / posttrain / zhulong**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4175. Song-Chun Zhu（待跟踪（只建档）· ScienceQA #1530 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Song-Chun Zhu（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 六作；NeurIPS 2022，arXiv:2209.09513v2） |
+| 邮箱 | PDF v2 首页明文 `sczhu@stat.ucla.edu`（2022 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态推理 / 可解释性 → serves **vision / harness / posttrain / zhulong**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4176. Oyvind Tafjord（待跟踪（只建档）· ScienceQA #1530 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oyvind Tafjord（`语言=英文兜底(判据=挪威姓氏族属 Tafjord + 美国 Allen Institute for AI 机构冲突 ⇒ 英文；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 七作；NeurIPS 2022，arXiv:2209.09513v2）· 另有 ARC #546 共著记录（见 #511 条目） |
+| 邮箱 | PDF v2 首页明文 `oyvindt@allenai.org`（2022 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态科学 QA / 推理评测 → serves **vision / harness / data / posttrain**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4177. Ashwin Kalyan（待跟踪（只建档）· ScienceQA #1530 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashwin Kalyan（`语言=英文兜底(判据=印度姓氏族属 Kalyan + 美国 Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 末位/共 9 位；NeurIPS 2022，arXiv:2209.09513v2） |
+| 邮箱 | PDF v2 首页明文 `ashwinkv@allenai.org`（2022 旧邮箱，未核现行、不用于联系） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：多模态科学 QA / 数据与解释标注 → serves **vision / harness / data / posttrain**；未发信：2022 旧邮箱（仅记录）+ 无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4178. Brandon T. Willard（待跟踪（只建档）· FSM 引导解码 #1531 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brandon T. Willard（`语言=英文(判据=英语姓名族属 + 美国 Normal Computing 机构；未发信)`） |
+| 机构 | 论文时 Normal Computing〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Efficient Guided Generation for Large Language Models（**#1531** 一作；arXiv:2307.09702v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FSM 引导解码 / 词表索引 / Outlines → serves **harness / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.09702v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4179. Rémi Louf（待跟踪（只建档）· FSM 引导解码 #1531 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rémi Louf（`语言=法文称谓问候+英文正文(判据=法语姓名族属 Rémi + 美国 Normal Computing 机构；未发信)`） |
+| 机构 | 论文时 Normal Computing〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Efficient Guided Generation for Large Language Models（**#1531** 二作；arXiv:2307.09702v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FSM 引导解码 / Outlines 实现 → serves **harness / zhulong / designflow / posttrain / pretrain / SLM**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2307.09702v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+### 4180. Aleksander Holynski（待跟踪（只建档）· InstructPix2Pix #1532 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aleksander Holynski（`语言=英文兜底(判据=波兰/斯拉夫姓名族属 Holynski + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v2 首页〕；现况未核 |
+| 代表论文 | InstructPix2Pix: Learning to Follow Image Editing Instructions（**#1532** 二作/共同一作；CVPR 2023，arXiv:2211.09800v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：指令式图像编辑 / 合成配对数据 → serves **vision / data / zhulong / harness**；未发信：无 A 级现行明文邮箱 + 无 xianlun 中文版（`/abs/2211.09800v1`、`v2` 404 已核）⇒ 只建档。 |
 
 ---
