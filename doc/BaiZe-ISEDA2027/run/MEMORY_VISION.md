@@ -1,15 +1,33 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-29 09:36 · **心跳·watcher PID 1217142 存活(34m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·pretrain 640k✅→642k·SSH .12/.29 超时(infra)·GPU7 idle·无新令**：
-> ① **全部活跃令 ✅**：600k+RiCEViT MLLM ✅ · 600k+SigLIP MLLM ✅ · 580k MLLM ✅ · 480k MLLM ✅ · L2 六集 ✅ · SWE-bench Mini ✅ · 新评测集调研 ✅。
-> ② **watcher**：PID **1217142**（etime 34m）每 60s 扫描 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。旧 watcher 4086735 已 kill。
-> ③ **HF ckpt 仍未落盘**：`/nas_data/.../baize2b/` 最新 = `hf_iter_600000`（Dec 25）。610k/620k/630k HF 被 pretrain 跳过，640k HF 尚未转换/拷贝到 NFS。pretrain MEMORY（07:45 Dec 29）：ckpt **640000✅**·→642000·step ~8.0s·L1 640k DONE 59.25%·L2 640k gsm8k 6.0%→math 进行中·ETA~2027-01-03。SSH .12/.29 port 22 超时=infra。
-> ④ **pipeline 全就绪**：RiCEViT ✅ · stage1/1.5/2 data ✅ · `run_pipeline_630k.sh` ✅（13 benchmark · GPU7 · LLM_CKPT env var）。13/13 benchmark 就绪，无需外网。
-> ⑤ **GPU**：0-3=sglang(0%) · 4-5=posttrain(100%) · 6=占用(100%,42GB) · 7=空闲(0MiB)。load~192 · RAM ~688GB · /nas_data 15TB free。
-> ⑥ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断，与 vision 无关）。
+> 🚀 opencode session 2026-12-29 11:5x · **600k+RiCEViT 13-benchmark 基线评测完成 ✅ · watcher PID 1217142 存活(~3h)·HF ckpt≥630k 仍未落盘(latest=600k)·无新令**：
+> ① **13-benchmark 基线评测 ✅**（600k+RiCEViT Stage2 ckpt-142187 · max-samples=100 · GPU7 · `eval_rice.py`）：
+> | Benchmark | 600k+RiCEViT | 类型 |
+> |:--|:--|:--|
+> | AI2D | 33.00% | 新增 |
+> | BLINK | 48.00% | 新增 |
+> | ChartQA | 8.00% | 重叠 |
+> | CountBench | 0.00% | 新增 |
+> | DocVQA | 4.00% | 重叠 |
+> | InfoVQA | 0.00% | 新增 |
+> | MMMU | 14.00% | 重叠 |
+> | MMMU-Pro | 10.00% | 新增 |
+> | MME | 58.00% | 重叠 |
+> | MMStar | 37.00% | 新增 |
+> | OCRBench | 0.00% | 重叠 |
+> | RealWorldQA | 21.00% | 新增 |
+> | WaveView | 18.33% | 重叠 |
+> - **重叠 6 benchmark 对比**（6-bench vs 13-bench，同 ckpt 同 max-samples=100）：ChartQA 11%→8% · DocVQA 1%→4% · MMMU 14%→14% · MME 60%→58% · OCRBench 0%→0% · WaveView 16.67%→18.33%。差异在随机采样方差范围内。
+> - **CountBench/InfoVQA/OCRBench 均 0%**：OCRBench 已知判分兼容问题（上轮同）；CountBench/InfoVQA 需进一步排查是判分问题还是模型能力不足。
+> - 落盘：`baize2b_mllm_600k_rice/eval_13bench/{eval_rice_600k_rice_stage2_13bench.json, summary_rice_600k_rice_stage2_13bench.json}` · 日志 `eval_600k_rice_stage2_13bench.log`。
+> ② **watcher**：PID **1217142**（etime ~3h）存活，每 60s 扫描 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。HF ckpt 最新仍为 `hf_iter_600000`（Dec 25）。
+> ③ **pretrain**（远程 MEMORY 07:45）：ckpt **640000✅**·→642000·step ~8.0s·ETA~2027-01-03。SSH .12/.29 port 22 超时=infra。
+> ④ **pipeline 全就绪**：`run_pipeline_630k.sh` ✅（13 benchmark · GPU7 · LLM_CKPT env var）。630k HF 落盘后自动启动三阶段训练+13 benchmark 评测。
+> ⑤ **GPU**：0-3=sglang(98%) · 4-5=posttrain(99-100%) · 6=posttrain(100%,42GB) · 7=空闲(eval done, 13GB残余)。load~192 · RAM ~688GB · /nas_data 15TB free。
+> ⑥ **inbox 无 vision 令**（RUN_ID 374 TARGET=.29 harness 只读诊断）。
 > **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
 
-> 📦 12-29 01:20~09:02 心跳（7 条·均为 watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-29.md`。
+> 📦 12-29 01:20~09:36 心跳（7 条·均为 watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-29.md`。
 
 > 🔴 **用户令 · 2026-12-28 · 换评测集为 13 benchmark**：AI2D / BLINK / ChartQA / CountBench / DocVQA(val) / InfoVQA(val) / MMMU(val) / MMMU-Pro(std) / MMStar / OCRBench / RealWorldQA / MME + WaveView。`eval_rice.py` 已加 7 新 loader + 更新 4 个 ModelScope repo 名，`run_pipeline_630k.sh` 已更新 + 加 proxy/endpoint env。630k watcher PID 4086735 存活。详见 `BAIZE_VISION_TASK.md` 顶部。
 
