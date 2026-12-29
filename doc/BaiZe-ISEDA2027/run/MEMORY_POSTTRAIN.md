@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [03:25] **wake3632 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step710/12311=5.8% 9.2s/step loss=0.21-0.39 ETA~29.7h→~09:00 12-31) / focused_150k(GPU4 PID1845519 step520/4687=11.1% 12.7s/step loss=0.28-0.30 ETA~14.7h→~18:00 12-30, ckpt@500已落盘)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352)。loop 活(PID1883074)。vision.17 活(loop PID1848345)。GPU0-3=root(45GB each) GPU4=28.5GB/99% GPU5=30.8GB/100% GPU6=22GB/100%(vision) GPU7=idle。inbox RUN_ID374→.29 harness 无 posttrain 令。git 0/0。**下轮计划**: 监控 2 SFT; focused done(~18:00)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
+> [03:37] **wake3633 · 心跳**: 2 SFT 健康: metamath_394k(GPU5 PID1845471 step810/12311=6.6% 9.2s/step loss=0.25-0.45 ETA~29.4h→~09:00 12-31, ckpt@500已落盘) / focused_150k(GPU4 PID1845519 step580/4687=12.4% 12.7s/step loss=0.28-2.03 ETA~14.5h→~18:10 12-30, ckpt@500已落盘)。wait_l2_v4(PID1867676) 活。relay 活(PID1880352)。loop 活(PID1883074)。vision.17 活(loop PID1848345, 6d08h)。GPU0-3=root(45GB each,0%) GPU4=28.5GB/100% GPU5=36.9GB/100% GPU6=20GB/100%(vision) GPU7=idle。inbox RUN_ID374 无 posttrain 令。git 0/0。**下轮计划**: 监控 2 SFT; focused done(~18:10)→wait_l2_v4 自动起 L2 6/6; metamath done(~09:00 12-31)→L2 6/6。
 >
-> 📦 **wake3624~3631（2026-12-30 02:1x~03:01 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→710 / focused step190→520); metamath+focused 首ckpt@500 落盘; relay/loop/vision.17 活; 无新令。
+> 📦 **wake3624~3632（2026-12-30 02:1x~03:25 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→710 / focused step190→520→580); metamath+focused 首ckpt@500 落盘; relay/loop/vision.17 活; 无新令。
 >
 > 📦 **wake3571~3623（2026-12-29 17:2x~12-30 02:1x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→78.5%(后 HUNG→01:23重启); focused_150k 10.2%→58.9%(后 HUNG→01:23重启); math_heavy 5/6→6/6 DONE(l2_avg=32.67%); metamath_200k_oh L2 6/6 DONE=35.33%(2nd best); aggregate_l2.py bug 修+symlink; l2_summary bug 修(metamath_200k_oh 27.25→35.33; minicpm5_2b_ref 3374.9→58.5); wait_l2_v3 死→v4 重建; 无新令。
 >
