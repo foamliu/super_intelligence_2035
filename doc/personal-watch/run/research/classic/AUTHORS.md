@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 00:0x · r649 · 00:00 时窗）**：作者 **4029** 人（编号最大 **4029**，本轮 **+22**）：`#1515 Quest` → 新 **Jiaming Tang #4008 / Yilong Zhao #4009 / Kan Zhu #4010 / Baris Kasikci #4011**（4；论文时 Shanghai Jiao Tong University / MIT / University of Washington / NVIDIA〔PDF v2 首页〕；只建档；既有 **Guangxuan Xiao #258・#165 / Song Han #134** 增补 #1515 代表作）；`#1516 MInference 1.0` → 新 **Yucheng Li #4012 / Chengruidong Zhang #4013 / Xufang Luo #4014 / Surin Ahn #4015 / Zhenhua Han #4016 / Amir H. Abdi #4017 / Dongsheng Li #4018**（7；论文时 Microsoft Corporation / University of Surrey〔PDF v2 首页〕；只建档；既有 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Chin-Yew Lin #1645 / Yuqing Yang #3654 / Lili Qiu #3655** 增补 #1516 代表作）；`#1517 AlphaEvolve` → 新 **Ngân Vũ #4019 / Marvin Eisenberger #4020 / Po-Sen Huang #4021 / Adam Zsolt Wagner #4022 / Sergey Shirobokov #4023 / Borislav Kozlovskii #4024 / Abbas Mehrabian #4025 / M. Pawan Kumar #4026 / Swarat Chaudhuri #4027 / Alex Davies #4028 / Sebastian Nowozin #4029**（11；论文时 Google DeepMind〔PDF v1 首页〕；只建档；既有 **Alexander Novikov #1574 / Emilien Dupont #1577 / Francisco J. R. Ruiz #1578 / Abigail See #1670 / George Holland #2493 / Pushmeet Kohli #1582 / Matej Balog #1575** 增补 #1517 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 21:0x · r647 · 21:00 时窗）**：作者 **3937** 人（编号最大 **3937**，本轮 **+8**）：`#1509 Gated Delta Networks` → 新 **Songlin Yang #3930 / Jan Kautz #3931 / Ali Hatamizadeh #3932**（3；论文时 MIT CSAIL / NVIDIA〔PDF v3 首页〕；只建档）；`#1510 Large Language Models as Optimizers（OPRO）` → 新 **Chengrun Yang #3933 / Yifeng Lu #3934**（2；论文时 Google DeepMind〔PDF v3 首页〕；只建档；既有 **Xuezhi Wang #16 / Hanxiao Liu #1684 / Quoc V. Le #247・#446 / Denny Zhou #17 / Xinyun Chen #507** 增补 #1510 代表作）；`#1511 The AI Scientist` → 新 **Chris Lu #3935 / Cong Lu #3936 / Robert Tjarko Lange #3937**（3；论文时 Sakana AI / FLAIR, University of Oxford / University of British Columbia / Vector Institute / Canada CIFAR AI Chair〔PDF v3 首页〕；只建档；既有 **Jakob Foerster #2509 / Jeff Clune #112 / David Ha #373** 增补 #1511 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 23:0x · r648 · 23:00 时窗）**：作者 **4007** 人（编号最大 **4007**，本轮 **+70**）：`#1512 Beyond Human Data` → 新 **Avi Singh #3938 / John D. Co-Reyes #3939 / Rishabh Agarwal #3940 / Ankesh Anand #3941 / Piyush Patil #3942 / Xavier Garcia #3943 / James Harrison #3944 / Jaehoon Lee #3945 / Aaron Parisi #3946 / Abhishek Kumar #3947 / Alex Rizkowsky #3948 / Azade Nova #3949 / Ben Adlam #3950 / Bernd Bohnet #3951 / Gamaleldin Elsayed #3952 / Hanie Sedghi #3953 / Isabelle Simpson #3954 / Izzeddin Gur #3955 / Jiri Hron #3956 / Kathleen Kenealy #3957 / Kshiteej Mahajan #3958 / Laura Culp #3959 / Lechao Xiao #3960 / Maxwell L. Bileschi #3961 / Roman Novak #3962 / Tris Warkentin #3963 / Yundi Qian #3964 / Noah Fiedel #3965**（28；论文时 Google DeepMind / Mila〔PDF v4 首页〕；只建档）；`#1513 Molmo and PixMo` → 新 **Matt Deitke #3966 / Christopher Clark #3967 / Sangho Lee #3968 / Rohun Tripathi #3969 / Yue Yang #3970 / Jae Sung Park #3971 / Mohammadreza Salehi #3972 / Kyle Lo #3973 / Taira Anderson #3974 / Erin Bransom #3975 / Kiana Ehsani #3976 / Huong Ngo #3977 / YenSung Chen #3978 / Ajay Patel #3979 / Mark Yatskar #3980 / Chris Callison-Burch #3981 / Andrew Head #3982 / Rose Hendrix #3983 / Favyen Bastani #3984 / Eli VanderBilt #3985 / Yvonne Chou #3986 / Arnavi Chheda #3987 / Jenna Sparks #3988 / Sam Skjonsberg #3989 / Michael Schmitz #3990 / Aaron Sarnat #3991 / Byron Bischoff #3992 / Pete Walsh #3993 / Chris Newell #3994 / Piper Wolters #3995 / Tanmay Gupta #3996 / Kuo-Hao Zeng #3997 / Jon Borchardt #3998 / Dirk Groeneveld #3999 / Crystal Nam #4000 / Sophie Lebrecht #4001 / Caitlin Wittlif #4002 / Carissa Schoenick #4003 / Oscar Michel #4004 / Luca Weihs #4005 / Aniruddha Kembhavi #4006**（41；论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；只建档）；`#1514 LESS` → 新 **Mengzhou Xia #4007**（1；论文时 Princeton Language and Intelligence (PLI), Princeton University〔PDF v3 首页〕；只建档）；既有作者已在网（不重复建档、原条目未改）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-29 20:0x · r646 · 20:00 时窗）**：作者 **3929** 人（编号最大 **3929**，本轮 **+14**）：`#1506 The Curse of Recursion` → 新 **Ilia Shumailov #3916 / Zakhar Shumaylov #3917 / Yiren Zhao #3918 / Ross Anderson #3919**（4；论文时 University of Oxford / University of Cambridge / Imperial College London〔PDF v3 首页〕；只建档；既有 **Yarin Gal #619 / Nicolas Papernot #2794** 增补 #1506 代表作）；`#1507 LLM in a flash` → 新 **Keivan Alizadeh #3920 / Iman Mirzadeh #3921 / Dmitry Belenko #3922 / S. Karen Khatamifard #3923 / Minsik Cho #3924 / Carlo C Del Mundo #3925 / Mehrdad Farajtabar #3926**（7；论文时 Apple〔PDF v3 首页〕；只建档；既有 **Mohammad Rastegari #2284** 增补 #1507 代表作）；`#1508 Beyond Neural Scaling Laws` → 新 **Ben Sorscher #3927 / Robert Geirhos #3928 / Shashank Shekhar #3929**（3；论文时 Stanford University / University of Tübingen / Meta AI (FAIR)〔PDF v6 首页〕；只建档；既有 **Surya Ganguli #3815 / Ari S. Morcos #1913** 增补 #1508 代表作）；X 已核验 **252**（不变）；均只建档，X 未找到（不猜）。
@@ -2208,7 +2209,7 @@
 |:--|:--|
 | 姓名 | Guangxuan Xiao（拼音姓名可还原中文名 肖光轩 ⇒ 中文信） |
 | 机构 | **Thinking Machines Lab**（本人主页自述，Member of Technical Staff）；论文发表时为 MIT |
-| 代表论文 | **SmoothQuant**（`2211.10438`，一作）· StreamingLLM（`2309.17453`，一作） |
+| 代表论文 | **SmoothQuant**（`2211.10438`，一作）· StreamingLLM（`2309.17453`，一作） · **Quest**（**#1515** 四作；ICML 2024，arXiv:2406.10774v2） |
 | 邮箱 | **xiaoguangxuan@gmail.com** / **A**（本人主页 `https://guangxuanx.com/` 页内 `mailto:` 明文，2026-11-20 实测 `200` / 15,305 B，经代理 `127.0.0.1:7897`；直连 `000`） |
 | 主页 | <https://guangxuanx.com/>（`200` / 15,305 B） |
 | X 账号 | **@Guangxuan_Xiao**（本人主页 `href="https://x.com/Guangxuan_Xiao"`；**未做 `og:title` 二次核验 ⇒ 不计入已核验 106**） |
@@ -2620,7 +2621,7 @@
 |:--|:--|
 | 姓名 | Song Han（韩松；华人姓名族属 ⇒ **中文全文**） |
 | 机构 | **Massachusetts Institute of Technology**（EECS 副教授；Han Lab / MIT-IBM Watson AI Lab） |
-| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） |
+| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） · **Quest**（**#1515** 末位/通讯；ICML 2024，arXiv:2406.10774v2） |
 | 邮箱 | **hanlab@mit.edu**（来源：本人主页 `songhan.mit.edu` → `hanlab.mit.edu/songhan`（`200` / 230,568 B）页脚 `Contact: hanlab@mit.edu`）⚠️ **实验室公共邮箱，非个人地址**；个人地址未公开 ⇒ 按「不猜地址」纪律不用猜测地址，正文首段已写「若您不便，烦请转交」 |
 | 主页 | <https://hanlab.mit.edu/songhan>（`200` / 230,568 B） |
 | X 账号 | **@songhan_mit**（`x.com/songhan_mit` `200` / 210,216 B，`og:title` = `Song Han (@songhan_mit) on X`，11,380 followers；主页 `href` 同时给出 `twitter.com/SongHan_MIT` 与 `x.com/songhan_mit` ⇒ 双源一致） |
@@ -3029,7 +3030,7 @@
 |:--|:--|
 | 姓名 | Guangxuan Xiao（拼音姓名，按中文处理） |
 | 机构 | **MIT（Song Han 组 / HAN Lab）**（论文署名 MIT CSAIL；本人主页 <https://guangxuanx.com/> 2026-11-16 实测 `200` / 15,305 B） |
-| 代表论文 | StreamingLLM / Attention Sinks（arXiv `2309.17453`，**一作**，B 轨 #177）· SmoothQuant 等量化工作 |
+| 代表论文 | StreamingLLM / Attention Sinks（arXiv `2309.17453`，**一作**，B 轨 #177）· SmoothQuant 等量化工作 · **Quest**（**#1515** 四作；ICML 2024，arXiv:2406.10774v2） |
 | 邮箱 | **`xiaoguangxuan@gmail.com`**（本人主页 `mailto:` 明文，1 处） |
 | 主页 | <https://guangxuanx.com/> |
 | X 账号 | **`@Guangxuan_Xiao`**（**仅主页 `href` 单源**；`x.com/Guangxuan_Xiao` 两次抓取均 `000`（代理超时）⇒ **未核验**，不计入「X 已核验」计数，🚫 不当作已 follow 对象） |
@@ -21314,7 +21315,7 @@
 |:--|:--|
 | 姓名 | Alexander Novikov（`语言=俄语(判据=俄语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 七作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 七作；Nature 610(7930):47–53，2022）** · **AlphaEvolve**（**#1517** 共同一作；arXiv:2506.13131v1） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21327,7 +21328,7 @@
 |:--|:--|
 | 姓名 | Matej Balog（`语言=英文(判据=姓名族属（非明确映射语言）+ 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 二作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 二作；Nature 610(7930):47–53，2022）** · **AlphaEvolve**（**#1517** 末位/共同一作；arXiv:2506.13131v1） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21353,7 +21354,7 @@
 |:--|:--|
 | 姓名 | Emilien Dupont（`语言=法语(判据=法语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaEvolve**（**#1517** 共同一作；arXiv:2506.13131v1） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21366,7 +21367,7 @@
 |:--|:--|
 | 姓名 | Francisco J. R. Ruiz（`语言=西班牙语(判据=西班牙语姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 八作；Nature 610(7930):47–53，2022）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 八作；Nature 610(7930):47–53，2022）** · **AlphaEvolve**（**#1517** 作者；arXiv:2506.13131v1） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21418,7 +21419,7 @@
 |:--|:--|
 | 姓名 | Pushmeet Kohli（`语言=英文(判据=印度裔姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 末位（十三作）；Nature 610(7930):47–53，2022） · AlphaDev（#1292 二十七作；Nature 618(7964):257–263，2023）** |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 末位（十三作）；Nature 610(7930):47–53，2022） · AlphaDev（#1292 二十七作；Nature 618(7964):257–263，2023）** · **AlphaEvolve**（**#1517** 作者；arXiv:2506.13131v1） |
 | 邮箱 | OpenAlex raw affiliation 见 `pushmeet@google.com`（论文时，未核现行主页；不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -22278,7 +22279,7 @@
 |:--|:--|
 | 姓名 | Chin-Yew Lin（`语言=中文(判据=华人姓名族属 Chin-Yew Lin + 论文时 USC/ISI；未发信)`） |
 | 机构 | University of Southern California, Information Sciences Institute（论文时；PDF 首页）；现况未核 |
-| 代表论文 | ROUGE: A Package for Automatic Evaluation of Summaries（**#1057** 独著，ACL-04 Workshop pp.74–81）· **LLMLingua**（**#1459** 三作；EMNLP 2023，arXiv:2310.05736v2） |
+| 代表论文 | ROUGE: A Package for Automatic Evaluation of Summaries（**#1057** 独著，ACL-04 Workshop pp.74–81）· **LLMLingua**（**#1459** 三作；EMNLP 2023，arXiv:2310.05736v2） · **MInference 1.0**（**#1516** 第 10 作者；NeurIPS 2024 Spotlight，arXiv:2407.02490v2） |
 | 邮箱 | PDF 首页明文 `cyl@isi.edu`（2004 旧邮箱，不用于联系）；MSR profile 本轮 `200` 无明文个人邮箱 ⇒ 只建档 |
 | 主页 | Microsoft Research profile <https://www.microsoft.com/en-us/research/people/cyl/>（`200`，无明文邮箱） |
 | X 账号 | 未找到 X（不猜） |
@@ -22627,7 +22628,7 @@
 |:--|:--|
 | 姓名 | Abigail See（`语言=英文(判据=英语姓名族属 + 论文时 Stanford University；未发信)`） |
 | 机构 | 论文时 **Stanford University**〔PDF 首页 + OpenAlex〕 |
-| 代表论文 | Get To The Point: Summarization with Pointer-Generator Networks（**#1077** 一作；ACL 2017 pp.1073–1083，DOI `10.18653/v1/P17-1099`） |
+| 代表论文 | Get To The Point: Summarization with Pointer-Generator Networks（**#1077** 一作；ACL 2017 pp.1073–1083，DOI `10.18653/v1/P17-1099`） · **AlphaEvolve**（**#1517** 作者；arXiv:2506.13131v1） |
 | 邮箱 | PDF 首页明文 `abisee@stanford.edu`（2017 旧邮箱，未核现行）⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33501,7 +33502,7 @@
 |:--|:--|
 | 姓名 | George Holland（`语言=英文(判据=英语姓名族属 + Google DeepMind 英国机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） · **AlphaEvolve**（**#1517** 作者；arXiv:2506.13131v1） |
 | 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48571,7 +48572,7 @@
 |:--|:--|
 | 姓名 | Huiqiang Jiang（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
-| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 1 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 1 作者；EMNLP 2023，arXiv:2310.05736v2） · **MInference 1.0**（**#1516** 一作；NeurIPS 2024 Spotlight，arXiv:2407.02490v2） |
 | 邮箱 | PDF v2 首页明文 `hjiang@microsoft.com`（通讯组；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48584,7 +48585,7 @@
 |:--|:--|
 | 姓名 | Qianhui Wu（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
-| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 2 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 2 作者；EMNLP 2023，arXiv:2310.05736v2） · **MInference 1.0**（**#1516** 四作；NeurIPS 2024 Spotlight，arXiv:2407.02490v2） |
 | 邮箱 | PDF v2 首页明文 `qianhuiwu@microsoft.com`（通讯组；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48597,7 +48598,7 @@
 |:--|:--|
 | 姓名 | Yuqing Yang（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
-| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 4 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 4 作者；EMNLP 2023，arXiv:2310.05736v2） · **MInference 1.0**（**#1516** 第 11 作者；NeurIPS 2024 Spotlight，arXiv:2407.02490v2） |
 | 邮箱 | PDF v2 首页明文 `yuqing.yang@microsoft.com`（通讯组；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48610,7 +48611,7 @@
 |:--|:--|
 | 姓名 | Lili Qiu（`语言=中文(判据=拼音/华人姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
-| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 5 作者；EMNLP 2023，arXiv:2310.05736v2） |
+| 代表论文 | LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models（**#1459** 第 5 作者；EMNLP 2023，arXiv:2310.05736v2） · **MInference 1.0**（**#1516** 第 12 作者；NeurIPS 2024 Spotlight，arXiv:2407.02490v2） |
 | 邮箱 | PDF v2 首页明文 `liliqiu@microsoft.com`（通讯组；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53354,3 +53355,334 @@
 | 备注 | 价值点：LESS → serves **data / zhulong / posttrain / harness / pretrain / designflow**；未发信：无 xianlun 中文版（`/abs/2402.04333v1`–`v3` 404 已核）⇒ 只建档。 |
 
 ---
+
+### 4008. Jiaming Tang（待跟踪（只建档）· Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference #1515 第 一作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiaming Tang（`语言=中文(判据=拼音姓名族属 + Shanghai Jiao Tong University / MIT 机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University / MIT〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference（**#1515** 一作（共同）；ICML 2024，arXiv:2406.10774v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：q-kv cache 稀疏/分页（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2406.10774v1` 404）⇒ 只建档。 |
+
+---
+
+### 4009. Yilong Zhao（待跟踪（只建档）· Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference #1515 第 二作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yilong Zhao（`语言=中文(判据=拼音姓名族属 + Shanghai Jiao Tong University / University of Washington 机构；未发信)`） |
+| 机构 | 论文时 Shanghai Jiao Tong University / University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference（**#1515** 二作（共同）；ICML 2024，arXiv:2406.10774v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：q-kv cache 稀疏/分页（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2406.10774v1` 404）⇒ 只建档。 |
+
+---
+
+### 4010. Kan Zhu（待跟踪（只建档）· Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference #1515 第 三作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kan Zhu（`语言=中文(判据=拼音姓名族属 + University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference（**#1515** 三作；ICML 2024，arXiv:2406.10774v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：q-kv cache 稀疏/分页（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2406.10774v1` 404）⇒ 只建档。 |
+
+---
+
+### 4011. Baris Kasikci（待跟踪（只建档）· Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference #1515 第 五作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baris Kasikci（`语言=英文兜底(判据=土耳其/英语姓名族属 + University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference（**#1515** 五作；ICML 2024，arXiv:2406.10774v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：q-kv cache 稀疏/分页（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2406.10774v1` 404）⇒ 只建档。 |
+
+---
+
+### 4012. Yucheng Li（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 二作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yucheng Li（`语言=中文(判据=拼音姓名族属 + University of Surrey 机构；未发信)`） |
+| 机构 | 论文时 University of Surrey〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 二作（共同）；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4013. Chengruidong Zhang（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 三作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengruidong Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 三作（共同）；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4014. Xufang Luo（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 五作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xufang Luo（`语言=中文(判据=拼音姓名族属 + Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 五作；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4015. Surin Ahn（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 六作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Surin Ahn（`语言=한국어(判据=韩语姓名族属 + Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 六作；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4016. Zhenhua Han（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 七作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenhua Han（`语言=中文(判据=拼音姓名族属 + Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 七作；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4017. Amir H. Abdi（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 八作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amir H. Abdi（`语言=英文兜底(判据=波斯语姓名族属 + Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 八作；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4018. Dongsheng Li（待跟踪（只建档）· MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention #1516 第 九作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dongsheng Li（`语言=中文(判据=拼音姓名族属 + Microsoft Corporation 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Corporation〔PDF v2 首页〕；现况未核 |
+| 代表论文 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（**#1516** 九作；NeurIPS 2024（Spotlight），arXiv:2407.02490v2） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：长上下预填充稀疏（zhulong / harness / pretrain）；未发信：无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+### 4019. Ngân Vũ（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 二作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ngân Vũ（`语言=英文兜底(判据=越南语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 二作（共同）；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4020. Marvin Eisenberger（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 三作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marvin Eisenberger（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 三作（共同）；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4021. Po-Sen Huang（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 五作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Po-Sen Huang（`语言=中文(判据=拼音姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 五作（共同）；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4022. Adam Zsolt Wagner（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 六作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Zsolt Wagner（`语言=英文兜底(判据=匈牙利/英语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 六作（共同）；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4023. Sergey Shirobokov（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 七作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergey Shirobokov（`语言=俄语称谓问候+英文正文(判据=斯拉夫/俄语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 七作（共同）；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4024. Borislav Kozlovskii（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 八作（共同） 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Borislav Kozlovskii（`语言=俄语称谓问候+英文正文(判据=斯拉夫/俄语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 八作（共同）；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4025. Abbas Mehrabian（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 十作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abbas Mehrabian（`语言=英文兜底(判据=波斯语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十作；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4026. M. Pawan Kumar（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 十一作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | M. Pawan Kumar（`语言=英文兜底(判据=印度姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十一作；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4027. Swarat Chaudhuri（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 十三作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Swarat Chaudhuri（`语言=英文兜底(判据=印度姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十三作；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4028. Alex Davies（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 十五作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Davies（`语言=英文(判据=英语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十五作；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+### 4029. Sebastian Nowozin（待跟踪（只建档）· AlphaEvolve: A coding agent for scientific and algorithmic discovery #1517 第 十六作 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sebastian Nowozin（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十六作；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 邮箱 | 未找到（仅建档、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent / 自动评测（designflow / harness / zhulong）；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+

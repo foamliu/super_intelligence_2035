@@ -5894,3 +5894,8 @@
 | 2026-12-29 | 2612.41406 | Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss | cs.AI | 收录 |
 | 2026-12-29 | 2612.41429 | Auditing LLM-as-a-Judge Biases in Decision Models | cs.CL | 收录 |
 | 2026-12-29 | 2612.41454 | WAM Beats VLA on Most Tasks in a Controlled Comparison | cs.RO | 收录 |
+| 2026-12-30 | 2612.44512 | QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference | cs.LG | 收录 |
+| 2026-12-30 | 2612.44916 | Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents | cs.OS | 收录 |
+| 2026-12-30 | 2612.45342 | RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection | cs.CL | 收录 |
+| 2026-12-30 | 2612.44510 | Where Cross-Modal Reasoning Distillation Hurts, and How to Undo It | cs.LG | 收录 |
+| 2026-12-30 | 2612.44815 | Understanding and Improving the Reliability of Completion Claims in Agentic Program Repair | cs.SE | 收录 |
