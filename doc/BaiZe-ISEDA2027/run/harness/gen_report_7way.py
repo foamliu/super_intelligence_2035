@@ -30,7 +30,7 @@ DENOM = 500
 RUN_TAG = os.environ.get("HARNESS_RUN_TAG", "1213_deepseek6x500")
 ARM6_RUN_TAG = os.environ.get("HARNESS_ARM6_RUN_TAG", "1222_deepseek6x500_arm6_en")
 REPORT_SLUG = os.environ.get("HARNESS_REPORT_SLUG", "deepseek_v4_pro")
-N_ARMS = 7
+N_ARMS = 9
 
 OUT_HTML  = os.path.join(BASE, "..", "reports",
                          f"report_harness_7way_{REPORT_SLUG}_500_{RUN_TAG}_zh.html")
@@ -44,6 +44,8 @@ CONFIGS = [
     {"arm": 4, "harness": "cline-patched", "policy": "none", "thinking": "medium"},
     {"arm": 5, "harness": "qiming", "policy": "none", "thinking": "none", "lang": "zh"},
     {"arm": 6, "harness": "qiming", "policy": "none", "thinking": "none", "lang": "en"},
+    {"arm": 7, "harness": "opencode", "policy": "none", "thinking": "default"},
+    {"arm": 8, "harness": "pi", "policy": "none", "thinking": "default"},
 ]
 
 IDS_FILE = os.path.join(SVF, "verified_500_ids.txt")
@@ -142,6 +144,10 @@ def pred_dir_for(cfg):
         return os.path.join(SVF, cfg["pred_dir"])
     if cfg["arm"] == 6:
         return os.path.join(SVF, f"predictions_ablate_arm6_{ARM6_RUN_TAG}")
+    if cfg["arm"] == 7:
+        return os.path.join(SVF, f"predictions_ablate_arm7_{RUN_TAG}_opencode")
+    if cfg["arm"] == 8:
+        return os.path.join(SVF, f"predictions_ablate_arm8_{RUN_TAG}_pi")
     if cfg["harness"] == "qiming":
         return os.path.join(SVF, f"predictions_ablate_arm{cfg['arm']}_{RUN_TAG}")
     return os.path.join(SVF, f"predictions_ablate_{cfg['arm']}_{RUN_TAG}")
@@ -151,6 +157,10 @@ def load_eval(cfg):
     arm = cfg["arm"]
     if arm == 6:
         f = os.path.join(EVAL_DIR, f"eval_ablate_arm6_{ARM6_RUN_TAG}.json")
+    elif arm == 7:
+        f = os.path.join(EVAL_DIR, f"eval_ablate_arm7_{RUN_TAG}_opencode.json")
+    elif arm == 8:
+        f = os.path.join(EVAL_DIR, f"eval_ablate_arm8_{RUN_TAG}_pi.json")
     else:
         hname = harness_name_for(cfg)
         f = os.path.join(EVAL_DIR, f"eval_ablate_{arm}_{RUN_TAG}_{hname}.json")
@@ -164,6 +174,45 @@ def load_eval(cfg):
 def load_usage_dedup(cfg, ablation_ids):
     hname = harness_name_for(cfg)
     pdir = pred_dir_for(cfg)
+    # arm7/8: load from merged predict file (no individual per-instance files)
+    if cfg["arm"] in (7, 8):
+        merged_f = os.path.join(EVAL_DIR, f"predict_ablate_arm{cfg['arm']}_{RUN_TAG}_{hname}.json")
+        if os.path.exists(merged_f):
+            try:
+                preds = json.load(open(merged_f))
+                case_records = {}
+                for r in preds:
+                    iid = r.get("instance_id", "")
+                    if not iid or iid not in ablation_ids:
+                        continue
+                    inp = r.get("input_tokens", 0) or 0
+                    out = r.get("output_tokens", 0) or 0
+                    tt = inp + out
+                    cl = 0  # n_api_calls not in merged format
+                    patch_nonempty = r.get("model_patch_len", 0) > 0
+                    case_records[iid] = {"instance_id": iid,
+                        "input_tokens": inp, "output_tokens": out,
+                        "total_tokens": tt, "n_api_calls": cl,
+                        "has_patch": patch_nonempty, "mtime": 0}
+                tot_in = sum(r["input_tokens"] for r in case_records.values())
+                tot_out = sum(r["output_tokens"] for r in case_records.values())
+                tot_tot = sum(r["total_tokens"] for r in case_records.values())
+                has_usage = sum(1 for r in case_records.values() if r["total_tokens"] > 0)
+                has_patch = sum(1 for r in case_records.values() if r["has_patch"])
+                case_tokens = [r["total_tokens"] for r in case_records.values()]
+                return {
+                    "records_total": len(preds), "records_unique": len(case_records),
+                    "dup_dropped": 0, "actual_dupes": {},
+                    "has_usage": has_usage, "has_patch": has_patch,
+                    "input_tokens": tot_in, "output_tokens": tot_out,
+                    "total_tokens": tot_tot, "n_api_calls": 0,
+                    "mean_tokens": statistics.mean(case_tokens) if case_tokens else 0,
+                    "median_tokens": statistics.median(case_tokens) if case_tokens else 0,
+                    "per_case": [case_records[iid] for iid in sorted(case_records.keys())],
+                    "n_in_ablation": len(case_records), "n_outside_ablation": 0,
+                }
+            except Exception:
+                pass
     files = [f for f in glob.glob(os.path.join(pdir, f"{hname}__*.json"))]
     records_total = len(files)
     case_records = {}
@@ -418,7 +467,7 @@ def build_html(rows, arm_data, mc_key, mc_all, sha, now, empty_scan, policy_audi
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>7-way 消融实验报告（500 cases · {MODEL} · arm0-5 + arm6=Qiming 英文）</title>
+<title>9-way 消融实验报告（500 cases · {MODEL} · arm0-5 + arm6=Qiming 英文 + arm7=opencode + arm8=Pi）</title>
 <style>
 body {{ font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
        max-width: 1400px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }}
@@ -433,7 +482,7 @@ tr:nth-child(even) {{ background: #f4f7fa; }}
 .meta {{ color: #666; font-size: 0.85em; margin-bottom: 16px; }}
 .selfcheck {{ background: #e3f2fd; border: 2px solid #1976d2; padding: 12px 16px; margin: 12px 0; font-size: 0.95em; }}
 </style></head><body>
-<h1>7-way 消融实验报告（500 cases · {MODEL} · arm0-5 + arm6=Qiming 英文）</h1>
+<h1>9-way 消融实验报告（500 cases · {MODEL} · arm0-5 + arm6=Qiming 英文 + arm7=opencode + arm8=Pi）</h1>
 
 <div class="meta">
 生成时间：{now} ｜ 模型：{MODEL} ｜ Run Tag：{RUN_TAG}（arm0-5） / {ARM6_RUN_TAG}（arm6） ｜ 固定 ablation set N={DENOM} ｜ 清单 sha256：{sha[:16]}...<br>
@@ -452,7 +501,7 @@ arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；a
 {lang_html}
 </div>
 
-<h2>主表：7 臂 Pass@1 + Token 成本（{RUN_TAG} + {ARM6_RUN_TAG}，{DENOM} cases，去重后）</h2>
+<h2>主表：9 臂 Pass@1 + Token 成本（{RUN_TAG} + {ARM6_RUN_TAG}，{DENOM} cases，去重后）</h2>
 <table>
 <thead><tr><th rowspan="2">臂</th><th rowspan="2">配置</th><th rowspan="2">n</th>
 <th colspan="2">Pass@1</th>
