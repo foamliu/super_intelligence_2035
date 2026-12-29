@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 04:0x · r653 · 04:00 时窗）**：作者 **4171** 人（编号最大 **4171**，本轮 **+43**）：`#1527 Humanity's Last Exam（HLE）` → 新 **#4151–#4171**（21；组织团队 Long Phan / Alice Gatti / Ziwen Han / Nathaniel Li / Josephina Hu / Hugh Zhang / Chen Bo Calvin Zhang / Mohamed Shaaban / John Ling / Sean Shi / Michael Choi / Anish Agrawal / Arnav Chopra / Adam Khoja / Ryan Kim / Richard Ren / Jason Hausenloy / Oliver Zhang / Mantas Mazeika / Summer Yue / Alexandr Wang；论文时 Center for AI Safety / Scale AI；只建档；既有 **Dan Hendrycks #187/#545**）；`#1528 Terminal-Bench` → 新 **#4135–#4150**（16；Mike A. Merrill / Alexander G. Shaw / Boxuan Li / Harsh Raj / Ivan Bercovich / Lin Shi / Jeong Yeon Shin / Thomas Walshe / E. Kelly Buchanan / Junhong Shen / Guanghao Ye / Haowei Lin / Jason Poulos / Maoyu Wang / Marianna Nezhurina / Di Lu；论文时 Stanford / Laude Institute / Anthropic / Independent / UCSB / Cornell / Snorkel AI / Reflection AI / CMU / MIT / Peking / LAION / JSC FZJ / Tencent；只建档；既有 **Nicholas Carlini #1754 / Ludwig Schmidt #1916 / Andy Konwinski #1185 / Jenia Jitsev #3146 / Terry Yue Zhuo #2411** 增补代表作）；`#1529 Scaling deep learning for materials discovery（GNoME）` → 新 **#4129–#4134**（6；Amil Merchant / Simon Batzner / Samuel S. Schoenholz / Muratahan Aykol / Gowoon Cheon / Ekin Dogus Cubuk；论文时 Google DeepMind / Google Research〔Europe PMC / PubMed 机构〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 03:0x · r652 · 03:00 时窗）**：作者 **4128** 人（编号最大 **4128**，本轮 **+8**）：`#1524 Triton` → 新 **Philippe Tillet #4121 / David Daniel Cox #4122**（2；论文时 Harvard University / IBM〔OpenAlex authorships〕；只建档；既有 **H. T. Kung #853** 增补 #1524 代表作）；`#1525 DeepSpeed Inference` → 新 **Ammar Ahmad Awan #4123 / Cheng Li #4124 / Du Li #4125 / Elton Zheng #4126**（4；论文时 Microsoft Corporation, Redmond〔OpenAlex authorships〕；只建档；既有 **Reza Yazdani Aminabadi #1735 / Samyam Rajbhandari #1734 / Minjia Zhang #1738 / Jeff Rasley #2547 / Shaden Smith #2548 / Olatunji Ruwase #1736 / Yuxiong He #1740** 增补 #1525 代表作）；`#1526 RePlAce` → 新 **Chung-Kuan Cheng #4127 / Ilgweon Kang #4128**（2；论文时 University of California, San Diego〔OpenAlex authorships〕；只建档；既有 **Andrew B. Kahng #74・#554 / Lutong Wang #655** 增补 #1526 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 02:0x · r651 · 02:00 时窗）**：作者 **4120** 人（编号最大 **4120**，本轮 **+79**）：`#1521 gem5 Simulator: Version 20.0+` → 新 **Jason Lowe-Power #4042 / Abdul Mutaal Ahmad #4043 / Ayaz Akram #4044 / Mohammad Alian #4045 / Rico Amslinger #4046 / Matteo Andreozzi #4047 / Adrià Armejach #4048 / Nils Asmussen #4049 / Brad Beckmann #4050 / Srikant Bharadwaj #4051 / Gabe Black #4052 / Gedare Bloom #4053 / Bobby R. Bruce #4054 / Daniel Rodrigues Carvalho #4055 / Jeronimo Castrillon #4056 / Lizhong Chen #4057 / Nicolas Derumigny #4058 / Stephan Diestelhorst #4059 / Wendy Elsasser #4060 / Carlos Escuin #4061 / Marjan Fariborz #4062 / Amin Farmahini-Farahani #4063 / Pouya Fotouhi #4064 / Ryan Gambord #4065 / Jayneel Gandhi #4066 / Dibakar Gope #4067 / Thomas Grass #4068 / Anthony Gutierrez #4069 / Bagus Hanindhito #4070 / Andreas Hansson #4071 / Swapnil Haria #4072 / Austin Harris #4073 / Timothy Hayes #4074 / Adrian Herrera #4075 / Matthew Horsnell #4076 / Syed Ali Raza Jafri #4077 / Radhika Jagtap #4078 / Hanhwi Jang #4079 / Reiley Jeyapaul #4080 / Timothy M. Jones #4081 / Matthias Jung #4082 / Subash Kannoth #4083 / Hamidreza Khaleghzadeh #4084 / Yuetsu Kodama #4085 / Tommaso Marinelli #4086 / Christian Menard #4087 / Andrea Mondelli #4088 / Miquel Moreto #4089 / Tiago Mück #4090 / Omar Naji #4091 / Krishnendra Nathella #4092 / Hoa Nguyen #4093 / Nikos Nikoleris #4094 / Lena E. Olson #4095 / Marc Orr #4096 / Binh Pham #4097 / Pablo Prieto #4098 / Trivikram Reddy #4099 / Alec Roelke #4100 / Mahyar Samani #4101 / Andreas Sandberg #4102 / Javier Setoain #4103 / Boris Shingarov #4104 / Matthew D. Sinclair #4105 / Tuan Ta #4106 / Rahul Thakur #4107 / Giacomo Travaglini #4108 / Michael Upton #4109 / Ilias Vougioukas #4110 / William Wang #4111 / Zhengrong Wang #4112 / Norbert Wehn #4113 / Christian Weis #4114 / Hongil Yoon #4115 / Éder F. Zulian #4116**（75；论文时 gem5 community，PDF 未逐一列机构；只建档；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作）；`#1522 The Case for Learned Index Structures` → 新 **Tim Kraska #4117 / Alex Beutel #4118 / Ed H. Chi #4119 / Neoklis Polyzotis #4120**（4；论文时 MIT / Google, Inc., Mountain View〔PDF v3 首页〕；只建档；既有 **Jeffrey Dean #883・#919** 增补 #1522 代表作）；`#1523 ProxylessNAS` → 0 新（**Han Cai #2010 / Ligeng Zhu #1807 / Song Han #134** 均已建档，增补 #1523 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 01:0x · r650 · 01:00 时窗）**：作者 **4041** 人（编号最大 **4041**，本轮 **+12**）：`#1518 KIVI` → 新 **Zirui Liu #4030 / Jiayi Yuan #4031 / Hongye Jin #4032 / Shaochen (Henry) Zhong #4033 / Zhaozhuo Xu #4034 / Vladimir Braverman #4035 / Xia Hu #4036**（7；论文时 Rice University / Texas A&M University / Stevens Institute of Technology / Carnegie Mellon University〔PDF v2 首页〕；只建档；既有 **Beidi Chen #68** 增补 #1518 代表作）；`#1519 P-Tuning v2` → 新 **Yicheng Fu #4037**（1；论文时 Tsinghua University / Beijing Academy of Artificial Intelligence (BAAI)〔PDF v2 首页〕；只建档；既有 **Xiao Liu #2633 / Kaixuan Ji #1802 / Weng Lam Tam #2762 / Zhengxiao Du #2755 / Zhilin Yang #352 / Jie Tang #304** 增补 #1519 代表作）；`#1520 DoLa` → 新 **Yung-Sung Chuang #4038 / Yujia Xie #4039 / Hongyin Luo #4040 / James Glass #4041**（4；论文时 Massachusetts Institute of Technology / Microsoft〔PDF v2 首页〕；只建档；既有 **Yoon Kim #1935 / Pengcheng He #350** 增补 #1520 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -3321,7 +3322,7 @@
 |:--|:--|
 | 姓名 | Dan Hendrycks（英语姓名族属 ⇒ 英文信） |
 | 机构 | **Center for AI Safety（CAIS）主任**（`safe.ai` 首页 `200` / 70,168 B 原文 `Dan Hendrycks` / `Director, Center for AI Safety`）；论文时为 UC Berkeley |
-| 代表论文 | **MATH**（arXiv `2103.03874`，B 轨 #206；**一作**）· 另为 CAIS 多篇安全评测报告作者（`safe.ai` 首页可见署名） |
+| 代表论文 | **MATH**（arXiv `2103.03874`，B 轨 #206；**一作**）· 另为 CAIS 多篇安全评测报告作者（`safe.ai` 首页可见署名）· Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026） |
 | 邮箱 | **未找到现行地址**（`hendrycks.me` 直连与代理均 `000`；PDF 首页 `hendrycks@berkeley.edu` 为 **2021 年**地址 ⇒ 按「不用旧地址」纪律**不采用**） |
 | 主页 | <https://hendrycks.me/>（**本轮不可达 `000`**）· 机构页 <https://safe.ai/>（`200`，仅列姓名与职务、无邮箱） |
 | X 账号 | **未找到 X**（`x.com/DanHendrycks` 实测 **`404`**，`og:title`=`User Profile Not Found - X` ⇒ 不换猜变体） |
@@ -7935,7 +7936,7 @@
 |:--|:--|
 | 姓名 | Dan Hendrycks（`语言=英文(判据=非中/日/韩姓名 + 美国机构)`） |
 | 机构 | 论文时 **UC Berkeley**；现 **Center for AI Safety**（Director；据公开信息，伯克利主页仍挂） |
-| 代表论文 | Measuring Coding Challenge Competence With APPS（arXiv `2105.09938`，B 轨 **#579**，**一作**，NeurIPS 2021；共 11 位） |
+| 代表论文 | Measuring Coding Challenge Competence With APPS（arXiv `2105.09938`，B 轨 **#579**，**一作**，NeurIPS 2021；共 11 位）· Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026） |
 | 邮箱 | **未采用**：旧 PDF `hendrycks@berkeley.edu`（2021）时效存疑；现行伯克利主页 <https://people.eecs.berkeley.edu/~hendrycks/> `200` / 71,308 B **无明文邮箱** ⇒ 无 A 级地址，**不发信** |
 | 主页 | <https://people.eecs.berkeley.edu/~hendrycks/>（2026-12-03 实测 `200`；`hendrycks.me` 仍 `000`） |
 | X 账号 | **未认定**：主页外链 `twitter.com/danhendrycks`，但代理抓 `x.com/danhendrycks` **`404`**（`User Profile Not Found`）⇒ 疑已改名/停用，**不猜新 handle** |
@@ -16258,7 +16259,7 @@
 |:--|:--|
 | 姓名 | Andy Konwinski（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
 | 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核） |
-| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作）· **Omega**（**#1002**，EuroSys '13，二作） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作）· **Omega**（**#1002**，EuroSys '13，二作）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 共同作者；arXiv:2601.11868v1） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23761,7 +23762,7 @@
 |:--|:--|
 | 姓名 | Nicholas Carlini（`语言=英文(判据=英文姓名族属 + 美国 Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020）· Towards Evaluating the Robustness of Neural Networks（**#1266** 一作；arXiv:1608.04644v2 / IEEE S&P 2017） · **MixMatch: A Holistic Approach to Semi-Supervised Learning（#1324 二作；NeurIPS 2019，arXiv:1905.02249v2；论文时 Google Research）** |
+| 代表论文 | Extracting Training Data from Large Language Models（**#1105** 一作；arXiv:2012.07805v2 / USENIX Security 2021）· FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 五作；arXiv:2001.07685v2 / NeurIPS 2020）· Towards Evaluating the Robustness of Neural Networks（**#1266** 一作；arXiv:1608.04644v2 / IEEE S&P 2017） · **MixMatch: A Holistic Approach to Semi-Supervised Learning（#1324 二作；NeurIPS 2019，arXiv:1905.02249v2；论文时 Google Research）** · Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 三作；arXiv:2601.11868v1） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未见作者邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25869,7 +25870,7 @@
 |:--|:--|
 | 姓名 | Ludwig Schmidt（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国 University of Washington 机构；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 末位 / 共同贡献；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3）· Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 三作；ICLR 2018，arXiv:1706.06083v4） · **Editing Models with Task Arithmetic**（**#1495** 五作；ICLR 2023，arXiv:2212.04089v3） |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 末位 / 共同贡献；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3）· Towards Deep Learning Models Resistant to Adversarial Attacks（**#1157** 三作；ICLR 2018，arXiv:1706.06083v4） · **Editing Models with Task Arithmetic**（**#1495** 五作；ICLR 2023，arXiv:2212.04089v3） · Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 末位/共同作者；arXiv:2601.11868v1） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32439,7 +32440,7 @@
 |:--|:--|
 | 姓名 | Terry Yue Zhuo（`语言=中文(判据=拼音姓名族属 Zhuo + 澳洲 Monash / CSIRO / 新加坡 SMU 机构，族属优先)；未发信`） |
 | 机构 | 论文时 Monash University / CSIRO's Data61 / Singapore Management University〔PDF 首页〕；现况未核 |
-| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 一作（通讯）；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 一作（通讯）；arXiv:2406.15877v5 / ICLR 2025）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 共同作者；arXiv:2601.11868v1） |
 | 邮箱 | PDF 首页明文通讯 `terry.zhuo@monash.edu`（2024/2026 通讯邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41998,7 +41999,7 @@
 |:--|:--|
 | 姓名 | Jenia Jitsev（`语言=德文称谓问候+英文正文(判据=德国 FZJ 机构 + 俄裔姓名族属；未发信)`） |
 | 机构 | 论文时 Juelich Supercomputing Center (JSC), Research Center Juelich (FZJ)〔PDF 首页〕；现况未核 |
-| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 八作；arXiv:2111.02114v1） |
+| 代表论文 | LAION-400M: Open Dataset of CLIP-Filtered 400 Million Image-Text Pairs（**#1399** 八作；arXiv:2111.02114v1）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 共同作者；arXiv:2601.11868v1） |
 | 邮箱 | PDF 首页明文 `j.jitsev@fz-juelich.de`（2021 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55185,5 +55186,652 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：解析式全局布局（约束导向局部平滑 + 动态步长）→ serves **designflow / zhulong / harness / data / pretrain**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+---
+
+### 4129. Amil Merchant（待跟踪（只建档）· Scaling deep learning for materials discovery）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amil Merchant（`语言=英文(判据=印度裔姓名族属 + 美国 Google DeepMind 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Google DeepMind, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；现况未核 |
+| 代表论文 | Scaling deep learning for materials discovery（**#1529** 一作/通讯；Nature 624(7990):80–85，2023，DOI `10.1038/s41586-023-06735-9`） |
+| 邮箱 | 论文通讯邮箱 `amilmerchant@google.com`〔Europe PMC / Nature 摘要，2023，仅记录不据此发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模图网络 + 主动学习材料发现（GNoME：2.2M 新结构 / 736 实验实现 / Nature 2023）→ serves **pretrain / data / harness / designflow / zhulong**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4130. Simon Batzner（待跟踪（只建档）· Scaling deep learning for materials discovery）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Simon Batzner（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google DeepMind 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；现况未核 |
+| 代表论文 | Scaling deep learning for materials discovery（**#1529** 二作；Nature 624(7990):80–85，2023，DOI `10.1038/s41586-023-06735-9`） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模图网络 + 主动学习材料发现（GNoME：2.2M 新结构 / 736 实验实现 / Nature 2023）→ serves **pretrain / data / harness / designflow / zhulong**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4131. Samuel S. Schoenholz（待跟踪（只建档）· Scaling deep learning for materials discovery）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel S. Schoenholz（`语言=英文(判据=德语/英语姓名族属 + 美国 Google DeepMind 机构；英文兜底)；未发信`） |
+| 机构 | 论文时 Google DeepMind, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；现况未核 |
+| 代表论文 | Scaling deep learning for materials discovery（**#1529** 三作；Nature 624(7990):80–85，2023，DOI `10.1038/s41586-023-06735-9`） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模图网络 + 主动学习材料发现（GNoME：2.2M 新结构 / 736 实验实现 / Nature 2023）→ serves **pretrain / data / harness / designflow / zhulong**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4132. Muratahan Aykol（待跟踪（只建档）· Scaling deep learning for materials discovery）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Muratahan Aykol（`语言=英文兜底(判据=土耳其姓名族属 + 美国 Google DeepMind 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；现况未核 |
+| 代表论文 | Scaling deep learning for materials discovery（**#1529** 四作；Nature 624(7990):80–85，2023，DOI `10.1038/s41586-023-06735-9`） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模图网络 + 主动学习材料发现（GNoME：2.2M 新结构 / 736 实验实现 / Nature 2023）→ serves **pretrain / data / harness / designflow / zhulong**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4133. Gowoon Cheon（待跟踪（只建档）· Scaling deep learning for materials discovery）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gowoon Cheon（`语言=한국어(判据=韩文姓名族属 Cheon + 美国 Google Research 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Google Research, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；现况未核 |
+| 代表论文 | Scaling deep learning for materials discovery（**#1529** 五作；Nature 624(7990):80–85，2023，DOI `10.1038/s41586-023-06735-9`） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模图网络 + 主动学习材料发现（GNoME：2.2M 新结构 / 736 实验实现 / Nature 2023）→ serves **pretrain / data / harness / designflow / zhulong**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4134. Ekin Dogus Cubuk（待跟踪（只建档）· Scaling deep learning for materials discovery）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ekin Dogus Cubuk（`语言=英文兜底(判据=土耳其姓名族属 + 美国 Google DeepMind 机构)；未发信`） |
+| 机构 | 论文时 Google DeepMind, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；现况未核 |
+| 代表论文 | Scaling deep learning for materials discovery（**#1529** 末位/通讯；Nature 624(7990):80–85，2023，DOI `10.1038/s41586-023-06735-9`） |
+| 邮箱 | 论文通讯邮箱 `cubuk@google.com`〔Europe PMC / Nature 摘要，2023，仅记录不据此发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：大规模图网络 + 主动学习材料发现（GNoME：2.2M 新结构 / 736 实验实现 / Nature 2023）→ serves **pretrain / data / harness / designflow / zhulong**；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4135. Mike A. Merrill（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mike A. Merrill（`语言=英文(判据=英语姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页 / 机构脚注 #1；共同一作/通讯〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 一作/共同一作/通讯；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4136. Alexander G. Shaw（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander G. Shaw（`语言=英文(判据=英语姓名族属 + 美国 Laude Institute 机构)；未发信`） |
+| 机构 | 论文时 Laude Institute〔PDF v1 首页 / 机构脚注 #2；共同一作/通讯〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 二作/共同一作/通讯；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4137. Boxuan Li（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Boxuan Li（`语言=中文(判据=拼音姓名族属 + 美国 Independent；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Independent〔PDF v1 首页 / 机构脚注 #4〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 四作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4138. Harsh Raj（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harsh Raj（`语言=英文兜底(判据=南亚姓名族属 + 美国 Northeastern University 机构)；未发信`） |
+| 机构 | 论文时 Northeastern University〔PDF v1 首页 / 机构脚注 #5〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 五作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4139. Ivan Bercovich（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ivan Bercovich（`语言=英文兜底(判据=克罗地亚/东欧姓名族属 + 美国 UC Santa Barbara 机构)；未发信`） |
+| 机构 | 论文时 University of California, Santa Barbara〔PDF v1 首页 / 机构脚注 #6〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 六作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4140. Lin Shi（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lin Shi（`语言=中文(判据=拼音姓名族属 + 美国 Cornell University 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Cornell University〔PDF v1 首页 / 机构脚注 #7〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 七作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4141. Jeong Yeon Shin（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeong Yeon Shin（`语言=한국어(判据=韩文姓名族属 Shin + 美国 Stanford / Snorkel AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Stanford University / Snorkel AI〔PDF v1 首页 / 机构脚注 #1,#8〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 八作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4142. Thomas Walshe（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Walshe（`语言=英文(判据=英语姓名族属 + 美国 Reflection AI 机构)；未发信`） |
+| 机构 | 论文时 Reflection AI〔PDF v1 首页 / 机构脚注 #9〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 九作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4143. E. Kelly Buchanan（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | E. Kelly Buchanan（`语言=英文(判据=英语姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页 / 机构脚注 #1〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 十作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4144. Junhong Shen（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junhong Shen（`语言=中文(判据=拼音姓名族属 + 美国 Carnegie Mellon University 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF v1 首页 / 机构脚注 #10〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 11 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4145. Guanghao Ye（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guanghao Ye（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF v1 首页 / 机构脚注 #11〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 12 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4146. Haowei Lin（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haowei Lin（`语言=中文(判据=拼音姓名族属 + 中国 Peking University 机构)；未发信`） |
+| 机构 | 论文时 Peking University〔PDF v1 首页 / 机构脚注 #12〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 13 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4147. Jason Poulos（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason Poulos（`语言=英文兜底(判据=希腊裔姓名族属 + 美国 Independent)；未发信`） |
+| 机构 | 论文时 Independent〔PDF v1 首页 / 机构脚注 #4〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 14 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4148. Maoyu Wang（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maoyu Wang（`语言=中文(判据=拼音姓名族属 + 美国 Independent；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Independent〔PDF v1 首页 / 机构脚注 #4〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 15 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4149. Marianna Nezhurina（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marianna Nezhurina（`语言=русский 称谓问候+英文正文(判据=俄语姓名族属 + 德国 LAION / JSC FZJ 机构)；未发信`） |
+| 机构 | 论文时 LAION / JSC, FZJ〔PDF v1 首页 / 机构脚注 #13,#14〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 16 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4150. Di Lu（待跟踪（只建档）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Di Lu（`语言=中文(判据=拼音姓名族属 + 中国 Tencent 机构)；未发信`） |
+| 机构 | 论文时 Tencent〔PDF v1 首页 / 机构脚注 #15〕；现况未核 |
+| 代表论文 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 第 18 作；arXiv:2601.11868v1，2026） |
+| 邮箱 | 未找到 A 级现行明文（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：终端 agent 评测（Terminal-Bench 2.0：89 任务 / 结果导向测试 / Harbor+Terminus 2 / 前沿 <65%）→ serves **harness / designflow / zhulong / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档 |
+
+---
+
+### 4151. Long Phan（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Long Phan（`语言=英文兜底(判据=越南裔姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页；共同一作〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 一作/共同一作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4152. Alice Gatti（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alice Gatti（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页；共同一作〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 二作/共同一作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4153. Ziwen Han（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ziwen Han（`语言=中文(判据=拼音姓名族属 + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页；共同一作〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 三作/共同一作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`；⚠️ 与既有 #3121 Ziwen Han〔University of Toronto / Vector Institute〕同名不同机构，未合并） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4154. Nathaniel Li（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nathaniel Li（`语言=英文兜底(判据=名 Nathaniel 英语 + 姓 Li 华人姓氏，判据冲突按英文兜底)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 四作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4155. Josephina Hu（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Josephina Hu（`语言=中文(判据=华人姓氏族属 Hu + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 五作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4156. Hugh Zhang（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hugh Zhang（`语言=中文(判据=华人姓氏族属 Zhang + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI（PDF 标 ‡ work conducted while at Scale AI）〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 6 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4157. Chen Bo Calvin Zhang（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Bo Calvin Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 7 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4158. Mohamed Shaaban（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohamed Shaaban（`语言=英文兜底(判据=阿拉伯姓名族属 + 美国 Scale AI 机构)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 8 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4159. John Ling（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Ling（`语言=中文(判据=华人姓氏族属 Ling + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 9 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4160. Sean Shi（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sean Shi（`语言=中文(判据=拼音姓名族属 + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 10 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4161. Michael Choi（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Choi（`语言=英文兜底(判据=Choi 韩语/粤语姓氏，判据冲突按英文兜底 + 美国 Scale AI 机构)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 11 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4162. Anish Agrawal（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anish Agrawal（`语言=英文兜底(判据=南亚姓名族属 + 美国 Scale AI 机构)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 12 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4163. Arnav Chopra（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arnav Chopra（`语言=英文兜底(判据=南亚姓名族属 + 美国 Scale AI 机构)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 13 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4164. Adam Khoja（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Khoja（`语言=英文兜底(判据=阿拉伯姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 14 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4165. Ryan Kim（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 Center for AI Safety 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Center for AI Safety（PDF 标 † work conducted while at CAIS）〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 15 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4166. Richard Ren（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Ren（`语言=中文(判据=拼音姓名族属 + 美国 Center for AI Safety 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 16 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4167. Jason Hausenloy（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason Hausenloy（`语言=英文(判据=英语姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 17 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4168. Oliver Zhang（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oliver Zhang（`语言=中文(判据=华人姓氏族属 Zhang + 美国 Center for AI Safety 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 18 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4169. Mantas Mazeika（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mantas Mazeika（`语言=英文兜底(判据=立陶宛姓名族属 + 美国 Center for AI Safety 机构)；未发信`） |
+| 机构 | 论文时 Center for AI Safety〔PDF v12 首页〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 第 19 作；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4170. Summer Yue（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Summer Yue（`语言=中文(判据=华人姓氏族属 Yue + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页；资深作者〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
+
+---
+
+### 4171. Alexandr Wang（待跟踪（只建档）· Humanity's Last Exam）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexandr Wang（`语言=中文(判据=华人姓氏族属 Wang + 美国 Scale AI 机构；姓名族属优先)；未发信`） |
+| 机构 | 论文时 Scale AI〔PDF v12 首页；资深作者〕；现况未核 |
+| 代表论文 | Humanity's Last Exam（**#1527** 资深作者；arXiv:2501.14249v12 / Nature 2026，DOI `10.1038/s41586-025-09962-4`） |
+| 邮箱 | 未找到 A 级现行明文（PDF 仅群组通讯 `agibenchmark@safe.ai`，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：前沿闭卷学术基准（HLE：2,500 题 / >100 学科 / ~14% 图文 / RMS 校准误差）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档 |
 
 ---
