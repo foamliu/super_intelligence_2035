@@ -1,9 +1,11 @@
 """Pi pier agent adapter for DeepSWE.
 
-Installs ``@fleetagent/pi-coding-agent`` via nvm + npm (Node >=22) and runs it
-in print mode with a ``gw`` provider pointing at the host gw_proxy::
+Installs ``@earendil-works/pi-coding-agent`` (v1.6.1, renamed from the
+deprecated ``@fleetagent`` package) via nvm + npm and runs it in print mode
+with a ``gw`` provider pointing at the host gw_proxy::
 
-    pi -p --provider gw --model <model> --api-key <dummy> <instruction>
+    bun <npm-global>/@earendil-works/pi-coding-agent/dist/cli.js \
+        -p --provider gw --model <model> --api-key <dummy> <instruction>
 """
 
 from __future__ import annotations
@@ -16,15 +18,20 @@ from pier.environments.base import BaseEnvironment
 from pier.models.agent.context import AgentContext
 from pier.models.agent.install import AgentInstallSpec, InstallStep
 
-from deepswe_agents._base import GwProxyInstalledAgent
+from deepswe_agents._base import NVM_SETUP, GwProxyInstalledAgent
+
+# Package was renamed from ``@fleetagent/pi-coding-agent`` to
+# ``@earendil-works/pi-coding-agent`` (v1.6.1) per user order 令 F.
+PI_PACKAGE = "@earendil-works/pi-coding-agent"
+PI_VERSION = "1.6.1"
 
 
 class PiAgent(GwProxyInstalledAgent):
     """Pi harness adapter (DeepSWE)."""
 
-    def __init__(self, *args, pi_version: str = "latest", **kwargs):
+    def __init__(self, *args, pi_version: str = PI_VERSION, **kwargs):
         super().__init__(*args, **kwargs)
-        self._pi_version = pi_version or "latest"
+        self._pi_version = pi_version or PI_VERSION
 
     @staticmethod
     def name() -> str:
@@ -50,13 +57,12 @@ class PiAgent(GwProxyInstalledAgent):
                         '\\. "$NVM_DIR/nvm.sh" || true && '
                         "command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && "
                         "nvm install 22 && npm -v && "
-                        f"npm i -g --ignore-scripts @fleetagent/pi-coding-agent{version_spec}"
+                        f"npm i -g --ignore-scripts {PI_PACKAGE}{version_spec}"
                     ),
                 ),
             ],
             verification_command=(
-                ". ~/.nvm/nvm.sh; pi --version 2>&1 || "
-                "node $(npm root -g)/@fleetagent/pi-coding-agent/dist/cli.js --version 2>&1 || true"
+                f". ~/.nvm/nvm.sh; node $(npm root -g)/{PI_PACKAGE}/dist/cli.js --version 2>&1 || true"
             ),
         )
 
@@ -118,14 +124,12 @@ class PiAgent(GwProxyInstalledAgent):
         )
 
         cmd = (
+            f"{NVM_SETUP}; "
+            f"PI_CLI=\"$(npm root -g)/{PI_PACKAGE}/dist/cli.js\"; "
             f"cd {shlex.quote(cwd)} && "
-            f"(pi -p --provider gw --model {shlex.quote(model)} "
+            f"bun \"$PI_CLI\" -p --provider gw --model {shlex.quote(model)} "
             f"--api-key {shlex.quote(api_key)} "
-            f"{shlex.quote(instruction)}) || "
-            f"(node $(npm root -g)/@fleetagent/pi-coding-agent/dist/cli.js "
-            f"-p --provider gw --model {shlex.quote(model)} "
-            f"--api-key {shlex.quote(api_key)} "
-            f"{shlex.quote(instruction)})"
+            f"{shlex.quote(instruction)}"
         )
 
         result = await self.exec_as_agent(environment, command=cmd, env=env)
