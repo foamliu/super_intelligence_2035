@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 23:00 时窗 · r673）**：作者 **4481** 人（编号最大 **4481**，本轮 **+26**）：`#1584 A Survey on Multimodal Large Language Models` → 新 **#4456 Shukang Yin / #4457 Sirui Zhao / #4458 Tong Xu / #4459 Enhong Chen**（4；论文时 USTC / Tencent YouTu Lab；只建档；既有 **#328 Chaoyou Fu / #3837 Ke Li / #3838 Xing Sun** 增补 #1584 代表作）；`#1585 A Survey on Evaluation of Large Language Models` → 新 **#4460 Yupeng Chang / #4461 Xu Wang / #4462 Jindong Wang / #4463 Yuan Wu / #4464 Linyi Yang / #4465 Kaijie Zhu / #4466 Hao Chen（CMU） / #4467 Xiaoyuan Yi / #4468 Cunxiang Wang / #4469 Yidong Wang / #4470 Wei Ye / #4471 Yue Zhang / #4472 Yi Chang / #4473 Philip S. Yu / #4474 Xing Xie**（15；论文时 Jilin / MSRA / Westlake / CAS / CMU / PKU / UIC / HKUST；只建档；⚠️ #4466 Hao Chen（CMU）与既有 #2054 Hao Chen（Adelaide / FCOS）同名不同人，未合并；既有 **#4374 Qiang Yang** 增补 #1585 代表作）；`#1586 A Survey on Hallucination in Large Language Models` → 新 **#4475 Lei Huang / #4476 Weijiang Yu / #4477 Weitao Ma / #4478 Weihong Zhong / #4479 Haotian Wang / #4480 Qianglong Chen / #4481 Weihua Peng**（7；论文时 Harbin Institute of Technology / Huawei Inc.；只建档；既有 **#1890 Zhangyin Feng / #2032 Xiaocheng Feng / #2035 Bing Qin / #2036 Ting Liu** 增补 #1586 代表作）；X 已核验 **252** 不变（新 26 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 22:00 时窗 · r672）**：作者 **4455** 人（编号最大 **4455**，本轮 **+31**）：`#1581 Dolma` → 新 **#4425 Rodney Kinney / #4426 Akshita Bhagia / #4427 Dustin Schwenk / #4428 David Atkinson / #4429 Russell Authur / #4430 Ben Bogin / #4431 Jennifer Dumas / #4432 Yanai Elazar / #4433 Valentin Hofmann / #4434 Ananya Harsh Jha / #4435 Li Lucy / #4436 Ian Magnusson / #4437 Aakanksha Naik / #4438 Abhilasha Ravichander / #4439 Kyle Richardson / #4440 Zejiang Shen / #4441 Emma Strubell / #4442 Nishant Subramani / #4443 Jesse Dodge**（19；论文时 AI2 / UC Berkeley / CMU / MIT / UW；只建档；既有 **#259/#201 Luca Soldaini / #3224 Khyathi Chandu / #3226 Sachin Kumar / #4301 Xinxi Lyu / #3220 Nathan Lambert / #3222 Jacob Morrison / #236 Niklas Muennighoff / #4000 Crystal Nam / #383 Matthew E. Peters / #4176 Oyvind Tafjord / #3993 Pete Walsh / #228 Luke Zettlemoyer / #202 Noah A. Smith / #206 Hannaneh Hajishirzi / #145 Iz Beltagy / #3999 Dirk Groeneveld / #3973 Kyle Lo** 增补 #1581 代表作）；`#1582 Chatbot Arena` → 新 **#4444 Anastasios Nikolas Angelopoulos / #4445 Tianle Li / #4446 Dacheng Li / #4447 Hao Zhang（UCSD）/ #4448 Banghua Zhu / #4449 Michael Jordan**（6；论文时 UC Berkeley / Stanford / UCSD；只建档；既有 **#260 Wei-Lin Chiang / #136 Lianmin Zheng / #3548 Ying Sheng / #1408 Joseph E. Gonzalez / #1003 Ion Stoica** 增补 #1582 代表作）；`#1583 TravelPlanner` → 新 **#4450 Jian Xie（Fudan）/ #4451 Kai Zhang / #4452 Jiangjie Chen / #4453 Tinghui Zhu / #4454 Renze Lou / #4455 Yanghua Xiao**（6；论文时 Fudan / OSU / Penn State / Meta AI；只建档；⚠️ #4450 Jian Xie 与既有 #3383 Jian Xie（Baichuan）同名不同人，未合并；⚠️ #4447 Hao Zhang 与既有 #2287/#3543 同名不同机构，未合并；既有 **#3643 Yuandong Tian / #172 Yu Su 苏禹** 增补 #1583 代表作）；X 已核验 **252** 不变（新 31 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 21:00 时窗 · r671）**：作者 **4424** 人（编号最大 **4424**，本轮 **+21**）：`#1578 Human-level performance in 3D multiplayer games with population-based reinforcement learning` → 新 **#4404 Luke Marris / #4405 Antonio Garcia Castaneda / #4406 Avraham Ruderman / #4407 Nicolas Sonnerat / #4408 Louise Deason / #4409 Joel Z. Leibo / #4410 Thore Graepel**（7；论文时 DeepMind, London, UK；只建档；既有 **#2203 Max Jaderberg / #2357 Wojciech M. Czarnecki / #2360 Iain Dunning / #1840 Guy Lever / #4348 Charles Beattie / #2922 Neil C. Rabinowitz / #1913 Ari S. Morcos / #2359 Tim Green / #35 David Silver / #30 Demis Hassabis / #31 Koray Kavukcuoglu** 增补 #1578 代表作）；`#1579 A Survey of Reinforcement Learning from Human Feedback` → 新 **#4411 Timo Kaufmann / #4412 Paul Weng / #4413 Viktor Bengs / #4414 Eyke Hüllermeier**（4；论文时 LMU Munich / MCML / Duke Kunshan University / DFKI；只建档）；`#1580 A Survey on In-context Learning` → 新 **#4415 Qingxiu Dong / #4416 Lei Li（PKU，第 2 作） / #4417 Ce Zheng / #4418 Jingyuan Ma / #4419 Rui Li / #4420 Heming Xia / #4421 Jingjing Xu / #4422 Baobao Chang / #4423 Xu Sun / #4424 Lei Li（CMU，第 13 作）**（10；论文时 Peking University / HK PolyU / ByteDance / Shanghai AI Lab / Alibaba Group / CMU；只建档；既有 **#2806 Damai Dai（第 3 作，论文时 PKU，与既有 DeepSeek-AI 同名疑似同一人未核、未另建档） / #3326 Zhiyong Wu / #3711 Tianyu Liu / #207 Zhifang Sui** 增补 #1580 代表作；⚠️ 新增 #4416 Lei Li（PKU）与 #4424 Lei Li（CMU）及既有 #2523 Lei Li（ByteDance AI Lab）同名不同人，未合并）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 20:00 时窗 · r670）**：作者 **4403** 人（编号最大 **4403**，本轮 **+11**）：`#1575 CoAtNet: Marrying Convolution and Attention for All Data Sizes` → 0 新（**#2899 Zihang Dai / #1684 Hanxiao Liu / #247·#446 Quoc V. Le / #395 Mingxing Tan** 均既有，增补 #1575 代表作）；`#1576 Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention` → 新 **#4393 Yunyang Xiong / #4394 Zhanpeng Zeng / #4395 Rudrasis Chakraborty / #4396 Glenn Fung / #4397 Yin Li / #4398 Vikas Singh**（6；论文时 University of Wisconsin–Madison / UC Berkeley / Google Brain / American Family Insurance〔PDF v3 首页 / OpenAlex〕；只建档；既有 **#395 Mingxing Tan** 增补 #1576 代表作）；`#1577 Implicit Neural Representations with Periodic Activation Functions（SIREN）` → 新 **#4399 Vincent Sitzmann / #4400 Julien N. P. Martel / #4401 Alexander W. Bergman / #4402 David B. Lindell / #4403 Gordon Wetzstein**（5；论文时 Stanford University〔PDF v1 首页 / OpenAlex〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -5122,7 +5123,7 @@
 |:--|:--|
 | 姓名 | Chaoyou Fu（`语言=中文(判据=拼音姓名族属「Chaoyou Fu」+ 南京大学中文机构 + 中文主页；🚫 未因论文英文判英文)`） |
 | 机构 | **Nanjing University**（arXiv HTML 作者块 `Affiliation: Nanjing University`） |
-| 代表论文 | **MemOnce: A Scalable Memory Architecture for Large Language Models**（`2611.27973`，A 轨本窗第 1 篇，共同一作 / Main Contact） · **MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models**（**#1491** 第 1 作者/项目负责人；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 代表论文 | **MemOnce: A Scalable Memory Architecture for Large Language Models**（`2611.27973`，A 轨本窗第 1 篇，共同一作 / Main Contact） · **MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models**（**#1491** 第 1 作者/项目负责人；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） · **A Survey on Multimodal Large Language Models**（**#1584** 第 2 作/项目负责人；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
 | 邮箱 | **bradyfu24@gmail.com**（来源：同上 arXiv HTML `200` / 625,847 B 首页脚注 `Main Contact`；单源） |
 | 主页 | `https://bradyfu.github.io/` `HTTP 200` / **11,511 B**，`<title>Chaoyou Fu-Homepage`；页内挂 Google Scholar `4A1xYQwAAAAJ` |
 | X 账号 | **未找到**（主页无 X / Twitter 链接；不猜 handle） |
@@ -25548,7 +25549,7 @@
 |:--|:--|
 | 姓名 | Zhangyin Feng（`语言=中文(判据=拼音姓名族属 + 论文时 Harbin Institute of Technology / Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Harbin Institute of Technology / Microsoft Research Asia（实习生）〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 四作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 一作/共同一作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 四作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 一作/共同一作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions**（**#1586** 第 5 作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27394,7 +27395,7 @@
 |:--|:--|
 | 姓名 | Xiaocheng Feng（`语言=中文(判据=拼音姓名族属 + 中国 Harbin Institute of Technology 机构；未发信)`） |
 | 机构 | 论文时 Harbin Institute of Technology（Research Center for Social Computing and Information Retrieval）〔PDF 首页；致谢标注通讯作者〕；现况未核 |
-| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 五作/通讯作者；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 五作/通讯作者；Findings of EMNLP 2020，arXiv:2002.08155v4） · **A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions**（**#1586** 第 9 作/通讯作者；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `xcfeng@ir.hit.edu.cn`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27433,7 +27434,7 @@
 |:--|:--|
 | 姓名 | Bing Qin（`语言=中文(判据=拼音姓名族属 + 中国 Harbin Institute of Technology 机构；未发信)`） |
 | 机构 | 论文时 Harbin Institute of Technology（Research Center for Social Computing and Information Retrieval）〔PDF 首页〕；现况未核 |
-| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 八作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 八作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions**（**#1586** 第 10 作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `qinb@ir.hit.edu.cn`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27446,7 +27447,7 @@
 |:--|:--|
 | 姓名 | Ting Liu（`语言=中文(判据=拼音姓名族属 + 中国 Harbin Institute of Technology 机构；未发信)`） |
 | 机构 | 论文时 Harbin Institute of Technology（Research Center for Social Computing and Information Retrieval）〔PDF 首页〕；现况未核 |
-| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 九作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 九作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions**（**#1586** 第 11 作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `tliu@ir.hit.edu.cn`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51016,7 +51017,7 @@
 |:--|:--|
 | 姓名 | Ke Li（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
 | 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 9 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 9 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） · **A Survey on Multimodal Large Language Models**（**#1584** 第 4 作；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
 | 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51029,7 +51030,7 @@
 |:--|:--|
 | 姓名 | Xing Sun（`语言=中文(判据=拼音/华人姓名族属 + 中国腾讯优图机构)；未发信`） |
 | 机构 | 论文时 Tencent Youtu Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 10 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） |
+| 代表论文 | MME: A Comprehensive Evaluation Benchmark for Multimodal Large Language Models（**#1491** 第 10 作者；arXiv:2306.13394v5 / NeurIPS 2025 D&B Spotlight） · **A Survey on Multimodal Large Language Models**（**#1584** 第 5 作；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
 | 邮箱 | PDF v5 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -58722,7 +58723,7 @@
 |:--|:--|
 | 姓名 | Qiang Yang（`语言=中文(判据=华人性名族属 + 香港科技大学机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology〔PDF 作者简介〕；现况未核 |
-| 代表论文 | A Survey on Transfer Learning（**#1566**，IEEE TKDE 22(10):1345–1359，2010，二作；DOI 10.1109/TKDE.2009.191） |
+| 代表论文 | A Survey on Transfer Learning（**#1566**，IEEE TKDE 22(10):1345–1359，2010，二作；DOI 10.1109/TKDE.2009.191） · **A Survey on Evaluation of Large Language Models**（**#1585** 第 15 作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
 | 邮箱 | PDF 作者简介明文 `qyang@cse.ust.hk`（2010 历史地址，未核现行；仅记录、不据此发信） |
 | 主页 | PDF 记 `http://www.cse.ust.hk/~qyang`（历史地址，未核现行） |
 | X 账号 | 未找到 X（不猜） |
@@ -59854,3 +59855,367 @@
 | 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 有明文邮箱（仅记录、不据此发信）⇒ 只建档。PDF v4 首页明文 `shawyh@fudan.edu.cn`〔仅记录、不据此发信〕。 |
 
 ---
+
+
+### 4456. Shukang Yin（待跟踪（只建档）· #1584 第1作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shukang Yin（`语言=中文(判据=拼音姓名族属 + University of Science and Technology of China 机构；未发信)`） |
+| 机构 | 论文时 Department of Data Science, University of Science and Technology of China〔PDF v4 首页〕；现况未核 |
+| 代表论文 | A Survey on Multimodal Large Language Models（**#1584** 第1作；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
+| 邮箱 | PDF v4 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MLLM 综述（三阶段训练 / 多模态评测 / 幻觉 / M-ICL-CoT-LAVR）→ serves **vision / pretrain / posttrain / harness / data / designflow / SLM / zhulong**；未发信：xianlun 无中文版（`/abs/2306.13549`、`v1`、`v2`、`v4` 404 已核）+ PDF v4 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4457. Sirui Zhao（待跟踪（只建档）· #1584 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sirui Zhao（`语言=中文(判据=拼音姓名族属 + University of Science and Technology of China 机构；未发信)`） |
+| 机构 | 论文时 Department of Data Science, University of Science and Technology of China〔PDF v4 首页〕；现况未核 |
+| 代表论文 | A Survey on Multimodal Large Language Models（**#1584** 第3作；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
+| 邮箱 | PDF v4 首页明文 `sirui@mail.ustc.edu.cn`（通信作者；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MLLM 综述（三阶段训练 / 多模态评测 / 幻觉 / M-ICL-CoT-LAVR）→ serves **vision / pretrain / posttrain / harness / data / designflow / SLM / zhulong**；未发信：xianlun 无中文版（`/abs/2306.13549`、`v1`、`v2`、`v4` 404 已核）+ PDF v4 首页明文 `sirui@mail.ustc.edu.cn`（通信作者；仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4458. Tong Xu（待跟踪（只建档）· #1584 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tong Xu（`语言=中文(判据=拼音姓名族属 + University of Science and Technology of China 机构；未发信)`） |
+| 机构 | 论文时 Department of Data Science, University of Science and Technology of China〔PDF v4 首页〕；现况未核 |
+| 代表论文 | A Survey on Multimodal Large Language Models（**#1584** 第6作；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
+| 邮箱 | PDF v4 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MLLM 综述（三阶段训练 / 多模态评测 / 幻觉 / M-ICL-CoT-LAVR）→ serves **vision / pretrain / posttrain / harness / data / designflow / SLM / zhulong**；未发信：xianlun 无中文版（`/abs/2306.13549`、`v1`、`v2`、`v4` 404 已核）+ PDF v4 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4459. Enhong Chen（待跟踪（只建档）· #1584 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Enhong Chen（`语言=中文(判据=拼音姓名族属 + University of Science and Technology of China 机构；未发信)`） |
+| 机构 | 论文时 Department of Data Science, University of Science and Technology of China〔PDF v4 首页〕；现况未核 |
+| 代表论文 | A Survey on Multimodal Large Language Models（**#1584** 第7作；National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4） |
+| 邮箱 | PDF v4 首页明文 `cheneh@ustc.edu.cn`（通信作者；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MLLM 综述（三阶段训练 / 多模态评测 / 幻觉 / M-ICL-CoT-LAVR）→ serves **vision / pretrain / posttrain / harness / data / designflow / SLM / zhulong**；未发信：xianlun 无中文版（`/abs/2306.13549`、`v1`、`v2`、`v4` 404 已核）+ PDF v4 首页明文 `cheneh@ustc.edu.cn`（通信作者；仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4460. Yupeng Chang（待跟踪（只建档）· #1585 第1作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yupeng Chang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Jilin University, School of Artificial Intelligence〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第1作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页明文 `ypchang_jluai@outlook.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页明文 `ypchang_jluai@outlook.com`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4461. Xu Wang（待跟踪（只建档）· #1585 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Wang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Jilin University, School of Artificial Intelligence〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第2作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页明文 `xwang22@mails.jlu.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页明文 `xwang22@mails.jlu.edu.cn`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4462. Jindong Wang（待跟踪（只建档）· #1585 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jindong Wang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Microsoft Research Asia〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第3作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页明文 `Jindong.wang@microsoft.com`（通信作者；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页明文 `Jindong.wang@microsoft.com`（通信作者；仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4463. Yuan Wu（待跟踪（只建档）· #1585 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuan Wu（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Jilin University, School of Artificial Intelligence〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第4作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页明文 `yuanwu@jlu.edu.cn`（通信作者；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页明文 `yuanwu@jlu.edu.cn`（通信作者；仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4464. Linyi Yang（待跟踪（只建档）· #1585 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linyi Yang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Westlake University〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第5作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4465. Kaijie Zhu（待跟踪（只建档）· #1585 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaijie Zhu（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Institute of Automation, Chinese Academy of Sciences〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第6作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4466. Hao Chen（待跟踪（只建档）· #1585 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Chen（`语言=中文(判据=拼音姓名族属 + Carnegie Mellon University CMU 机构；姓名族属优先；未发信)`） |
+| 机构 | Carnegie Mellon University〔PDF v9 首页〕；⚠️ 与既有 #2054 Hao Chen（Adelaide / FCOS）同名不同人，未合并 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第7作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 ¶ 同名区分：本条为 #1585 第7作 Hao Chen（CMU）；与 #2054 Hao Chen（Adelaide / FCOS）非同一人。 |
+
+
+### 4467. Xiaoyuan Yi（待跟踪（只建档）· #1585 第8作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoyuan Yi（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Microsoft Research Asia〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第8作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4468. Cunxiang Wang（待跟踪（只建档）· #1585 第9作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cunxiang Wang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Westlake University〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第9作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4469. Yidong Wang（待跟踪（只建档）· #1585 第10作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yidong Wang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Peking University〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第10作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4470. Wei Ye（待跟踪（只建档）· #1585 第11作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Ye（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Peking University〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第11作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4471. Yue Zhang（待跟踪（只建档）· #1585 第12作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Zhang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Westlake University〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第12作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4472. Yi Chang（待跟踪（只建档）· #1585 第13作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Chang（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Jilin University, School of Artificial Intelligence〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第13作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4473. Philip S. Yu（待跟踪（只建档）· #1585 第14作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philip S. Yu（`语言=中文(判据=华人姓氏族属 Yu + University of Illinois at Chicago 机构；姓名族属优先；未发信)`） |
+| 机构 | University of Illinois at Chicago〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第14作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4474. Xing Xie（待跟踪（只建档）· #1585 第16作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xing Xie（`语言=中文(判据=拼音姓名族属 + 中国/美国机构；姓名族属优先；未发信)`） |
+| 机构 | Microsoft Research Asia〔PDF v9 首页〕 |
+| 代表论文 | A Survey on Evaluation of Large Language Models（**#1585** 第16作；ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9） |
+| 邮箱 | PDF v9 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准；7 大挑战）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 404 已核）+ PDF v9 首页未列个人明文邮箱（不猜） ⇒ 只建档。 |
+
+
+### 4475. Lei Huang（待跟踪（只建档）· #1586 第1作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Huang（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Harbin Institute of Technology〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第1作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `lhuang@ir.hit.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `lhuang@ir.hit.edu.cn`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4476. Weijiang Yu（待跟踪（只建档）· #1586 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weijiang Yu（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Huawei Inc.〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第2作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `weijiangyu8@gmail.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `weijiangyu8@gmail.com`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4477. Weitao Ma（待跟踪（只建档）· #1586 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weitao Ma（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Harbin Institute of Technology〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第3作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `wtma@ir.hit.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `wtma@ir.hit.edu.cn`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4478. Weihong Zhong（待跟踪（只建档）· #1586 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weihong Zhong（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Harbin Institute of Technology〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第4作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `whzhong@ir.hit.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `whzhong@ir.hit.edu.cn`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4479. Haotian Wang（待跟踪（只建档）· #1586 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haotian Wang（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Harbin Institute of Technology〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第6作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `wanght1998@gmail.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `wanght1998@gmail.com`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4480. Qianglong Chen（待跟踪（只建档）· #1586 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qianglong Chen（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Huawei Inc.〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第7作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `chenqianglong.ai@gmail.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `chenqianglong.ai@gmail.com`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4481. Weihua Peng（待跟踪（只建档）· #1586 第8作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weihua Peng（`语言=中文(判据=拼音姓名族属 + 中国哈工大/华为机构；未发信)`） |
+| 机构 | Huawei Inc.〔PDF v2 首页〕 |
+| 代表论文 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（**#1586** 第8作；ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2） |
+| 邮箱 | PDF v2 首页明文 `pengwh.hit@gmail.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `pengwh.hit@gmail.com`（仅记录、不据此发信） ⇒ 只建档。 |
