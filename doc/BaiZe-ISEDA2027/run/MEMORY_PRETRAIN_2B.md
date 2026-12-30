@@ -1,6 +1,7 @@
 WAITING: 0
 > 📋 **心跳（15:28·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~656000 途中/700000**（master.log 15:28 仍写·step **7.97–8.94s≈8.3s**·TFLOP/s **811–910**·tail 3000 行 **0 NaN/inf/skip** ✅）·**ckpt 654000 ✅ 已落盘 →656000 推进中**（`latest_checkpointed_iteration.txt`=654000·`iter_0656000` 未生成·next 656000）·**inbox 无 pretrain 令**（`.last_run_id.12`=372/`.17`=374；RUN 374/373 TARGET .29=harness 只读诊断、RUN 372=通知别线，均非 pretrain）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ Avg=20.5%**·train 进程活（blockwise FP8+flash 冻结配置未变）·`.12` 8 卡 util **53–100%** ~75G/卡·`.12` relay v2 活（PID **693857**·ppid=1·13d20h）·eval 在 `.29` ✅（`.12` 无 autoq）·next **ckpt 656000 / eval 660000**
 > 📦 15:25 心跳已归档 → daily-memories/2026-12-30.md。
+> ⚠️ **git 误扫事故（15:31 已修复）**：本轮 daily-memories 提交（`dd2c69fcb7`）在共享树 `git commit` 时把 vision 的 stale `MEMORY_VISION.md`（Step9000）卷入，回滚了 vision 15:29 的 Step10900 更新。已用 worktree 隔离 `7d2a603102` 恢复至 `c089f552d6`。**教训：本线任何 commit 一律走 worktree 隔离，🚫 不在共享树直接 `git commit`（会 sweep 索引里别线 stale 文件）。**
 > 📦 15:16 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 15:13/15:07/15:04 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 15:00 心跳已归档 → daily-memories/2026-12-30.md。
