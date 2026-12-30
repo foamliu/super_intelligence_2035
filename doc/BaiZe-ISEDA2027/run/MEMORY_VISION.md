@@ -1,5 +1,16 @@
   WAITING: 1
 
+> 🚀 opencode session 2026-12-30 08:08 · **心跳·无新令·watcher PID 1217142 存活(23h06m)·HF ckpt≥630k 仍未落盘(latest=600k)·SSH .12 超时=infra**：
+> ① **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）：`reports/report_vision_optimization_survey_zh.html`（34.8KB·11节）+ `reports/vision_optimization_survey_raw.json`（28.3KB）。
+> ② **watcher**：PID 1217142（etime 23h06m）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
+> ③ **HF 导出阻塞**：NFS 上仅 480k-600k（5个），无 native ckpt（在 .12 本地）。SSH .12 超时=infra，无法自行转换。等 pretrain 导出。
+> ④ **GPU**：0-3=sglang(idle·45GB驻留) · 4-5=posttrain(100%) · 6=posttrain(39%) · 7=空闲(0MiB)。load~185 · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
+> ⑥ **research daily 12-30**：vision 建议 = 跨模态推理蒸馏先修评测工具（#2612.44510）— 与已发现 eval bug 高度相关，已纳入观察。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
+> 📦 12-30 04:3x~08:3x 心跳（watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-30.md`。
+
 > 🚀 opencode session 2026-12-30 08:3x · **心跳·无新令·watcher PID 1217142 存活(22h27m)·HF ckpt≥630k 仍未落盘(latest=600k Dec25)·pretrain iter 648k→650k·SSH .12 超时=infra**：
 > ① **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）：`reports/report_vision_optimization_survey_zh.html`（34.8KB·11节）+ `reports/vision_optimization_survey_raw.json`（28.3KB）。覆盖 5 方向 + 扩展：评测 bug 诊断（3个0%中2个无效→修复后 CountBench 0%→14%·OCRBench 0%→1%·InfoVQA 仍 0%=能力不足·13集均值 19.3%→20.49%）/ Vision Encoder 替代（6候选·首选 InternViT-300M·SigLIP-2 ModelScope 可达）/ 训练数据优化（LLaVA-OV-1.5 85M+22M 全开源·EVisRAG-Train 直击 InfoVQA/ChartQA）/ 训练策略（动态分辨率/LoRA）/ DPO（OPA-DPO CVPR 2025 Oral 4.8k 数据 SOTA）/ 模型合并（OptMerge 0.22h/2.62GB）。
 > ② **关键洞察**：LLaVA-OV-1.5 同样用 RiCEViT 但 8B 达 ChartQA=86.5%/DocVQA=95%/OCRBench=82.9% → 短板主因=数据不足(558K+3M+780K vs 85M+22M)+固定 560px+2B LLM 容量，**非 encoder 本身问题**。
@@ -54,7 +65,7 @@
 | PHASE | **12-28 用户令·换评测集为 13 benchmark（12 通用+WaveView）· 630k watcher 存活等 ckpt + 12-29 调研令已交付** |
 | WAITING | 1 |
 | 已完成 | **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 等 630k+ HF ckpt 落盘 NFS。watcher PID 1217142 存活（etime~22h27m）。eval_rice.py bug 已修复（CountBench/OCRBench）。 |
+| 当前动作 | 等 630k+ HF ckpt 落盘 NFS。watcher PID 1217142 存活（etime 23h06m）。eval_rice.py bug 已修复（CountBench/OCRBench）。 |
 | 下一步 | 630k HF 落盘后 watcher 自动启动三阶段训练+13 benchmark 评测。 |
-| 阻塞 | HF ckpt≥630k 未落盘 NFS（pretrain native 648k+ 已存在但 HF 格式导出停在 600k；SSH .12 超时=infra）。 |
-| 更新 | **2026-12-30 08:3x**：watcher 22h27m 存活，HF 仍 latest=600k。pretrain 648k→650k。调研令已交付。 |
+| 阻塞 | HF ckpt≥630k 未落盘 NFS（NFS 上仅 480k-600k，native ckpt 在 .12 本地；SSH .12 超时=infra，无法自行转换）。 |
+| 更新 | **2026-12-30 08:08**：watcher 23h06m 存活，HF 仍 latest=600k。SSH .12 超时。调研令已交付。 |
