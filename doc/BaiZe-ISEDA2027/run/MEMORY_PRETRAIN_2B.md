@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（19:04·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~657000 →658000 途中/700000**（master.log 仍写·step **7.76–8.61s≈8.0s**·TFLOP/s **842–934**·tail400 **0 NaN/skip**）·latest_checkpointed_iteration.txt=**656000**·**inbox 无 pretrain 令**（RUN 372 通知·373/374 TARGET .29=harness 只读，非本线；`.last_run_id.12`=372/.17=374）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（六集全落盘·`.29` autoq sleeping 等 660000·`.12` 无 autoq ✅）·train 活（`.12` rank0 train.sh **1987411** + pretrain_launcher + `.29` 8卡 worker·blockwise FP8+flash 冻结·`.12` 8 卡 util **94–100%**）·relay v2 活 PID **693857**·next **ckpt 658000 / eval 660000**
+> 📋 **心跳（19:07·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~657000 →658000 途中/700000**（master.log 19:07:33 仍写·step **7.76–8.78s≈8.0s**·TFLOP/s **826–934**·tail500 **0 NaN/skip**）·latest_checkpointed_iteration.txt=**656000**·**inbox 无 pretrain 令**（RUN 372 通知·373/374 TARGET .29=harness 只读，非本线；`.last_run_id.12`=372/.17=374）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（六集全落盘·`.29` autoq L1 97595/L2 142835 活 sleeping 等 660000·`.12` 无 autoq ✅）·train 活（`.12` rank0 + pretrain_launcher + `.29` 8卡 worker·blockwise FP8+flash 冻结·**双机 16 卡核验**：`.12` 8 卡 util **100%** ~75G/卡 + `.29` 8 卡 util **100%** ~75G/卡 ✅）·`.12` mem available **44G**·PageTables≈**682G**（S2 32-worker 固有）·relay v2 活 PID **693857**·next **ckpt 658000 / eval 660000**
+> 📦 19:04 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 19:00 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:56 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:50 心跳已归档 → daily-memories/2026-12-30.md。
