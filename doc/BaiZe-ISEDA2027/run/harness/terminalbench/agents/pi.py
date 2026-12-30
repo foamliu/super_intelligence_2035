@@ -139,7 +139,9 @@ class PiTB(TBBaseAgent):
         # provider.  ADB runs the agent as uid 1000 (HOME=/home/agent), TB
         # 2.1/4.0 as root (HOME=/root) — writing a fixed /root path fails for
         # non-root agents (docker compose cp ENOENT → "Unknown provider gw").
-        home_res = await environment.exec(command="echo $HOME")
+        home_res = await environment.exec(
+            command='getent passwd "$(id -u)" | cut -d: -f6'
+        )
         home = (home_res.stdout or "").strip() or "/root"
         await environment.exec(command=f"mkdir -p {home}/.pi/agent")
         await environment.upload_file(config_local, f"{home}/.pi/agent/models.json")

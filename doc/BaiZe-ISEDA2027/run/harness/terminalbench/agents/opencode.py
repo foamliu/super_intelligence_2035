@@ -131,7 +131,9 @@ class OpenCodeTB(TBBaseAgent):
         # 2.1/4.0 as root (HOME=/root) — a fixed /root path is invisible to a
         # non-root agent, so opencode falls back to the default "openai"
         # provider and hits err_1183b403.
-        home_res = await environment.exec(command="echo $HOME")
+        home_res = await environment.exec(
+            command='getent passwd "$(id -u)" | cut -d: -f6'
+        )
         home = (home_res.stdout or "").strip() or "/root"
         await environment.exec(command=f"mkdir -p {home}/.config/opencode")
         await environment.upload_file(config_local, f"{home}/.config/opencode/opencode.json")
