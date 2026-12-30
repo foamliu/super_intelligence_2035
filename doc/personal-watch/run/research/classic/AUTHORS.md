@@ -1016,7 +1016,7 @@
 |:--|:--|
 | 姓名 | Jared Kaplan |
 | 机构 | **Anthropic**（联合创始人 & 首席科学官）；Scaling Laws 发表时 Johns Hopkins University 物理系 |
-| 代表论文 | Scaling Laws for Neural Language Models（arXiv `2001.08361`，**一作**）· 后续 Anthropic 系列（多为机构署名） · **Sleeper Agents（#1199，三十四作；arXiv:2401.05566v3，2024 预印本）** · **In-context Learning and Induction Heads**（**#1211** 二十四作；arXiv:2209.11895v1；论文时 Anthropic） |
+| 代表论文 | Scaling Laws for Neural Language Models（arXiv `2001.08361`，**一作**）· 后续 Anthropic 系列（多为机构署名） · **Sleeper Agents（#1199，三十四作；arXiv:2401.05566v3，2024 预印本）** · **In-context Learning and Induction Heads**（**#1211** 二十四作；arXiv:2209.11895v1；论文时 Anthropic） | · **Alignment faking in large language models**（**#1547** 十七作；arXiv:2412.14093v2）
 | 邮箱 | **未找到**（`https://jaredkaplan.net/` 实测 `200` 但仅 **114 B** ⇒ 占位页；Anthropic 无个人公开邮箱 ⇒ 不发信） |
 | 主页 | 未找到 |
 | X 账号 | **未找到 X**（本轮未核验到本人账号；🚫 不猜） |
@@ -10648,7 +10648,7 @@
 |:--|:--|
 | 姓名 | Kurt Keutzer |
 | 机构 | University of California, Berkeley, EECS（现）；AT&T Bell Laboratories（DAGON 1987 论文时） |
-| 代表论文 | DAGON: technology binding and local optimization by DAG matching（DAC 1987，#754；独著） · An LLM Compiler for Parallel Function Calling（**#1322** 六作；ICML 2024，arXiv:2312.04511v3） |
+| 代表论文 | DAGON: technology binding and local optimization by DAG matching（DAC 1987，#754；独著） · An LLM Compiler for Parallel Function Calling（**#1322** 六作；ICML 2024，arXiv:2312.04511v3） | · **KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization**（**#1546** 六作；NeurIPS 2024，arXiv:2401.18079v6）
 | 邮箱 | **`keutzer@berkeley.edu`**（UC Berkeley 官方教师主页 `www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html` 的 `mailto:` 明文，`HTTP 200` / 210,836 B，2026-12-10 实测；**A 级**） |
 | 主页 | https://www2.eecs.berkeley.edu/Faculty/Homepages/keutzer.html |
 | X 账号 | 未找到 X（不猜） |
@@ -28957,7 +28957,7 @@
 |:--|:--|
 | 姓名 | Evan Hubinger（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 一作；arXiv:2401.05566v3（2024 预印本）） · **Risks from Learned Optimization in Advanced Machine Learning Systems**（**#1543** 一作/共同一作〔equal contribution∗，字母序〕；arXiv:1906.01820v3） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 一作；arXiv:2401.05566v3（2024 预印本）） · **Risks from Learned Optimization in Advanced Machine Learning Systems**（**#1543** 一作/共同一作〔equal contribution∗，字母序〕；arXiv:1906.01820v3） | · **Alignment faking in large language models**（**#1547** 二十作；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页 `evan@anthropic.com`（2024 通讯，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -28971,7 +28971,7 @@
 |:--|:--|
 | 姓名 | Carson Denison（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 二作；arXiv:2401.05566v3（2024 预印本）） | · **Alignment faking in large language models**（**#1547** 二作/核心作者 ∗；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29013,7 +29013,7 @@
 |:--|:--|
 | 姓名 | Monte MacDiarmid（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 六作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 六作；arXiv:2401.05566v3（2024 预印本）） | · **Alignment faking in large language models**（**#1547** 五作/核心作者 ∗；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29125,7 +29125,7 @@
 |:--|:--|
 | 姓名 | David Duvenaud（`语言=法语称谓问候+英文正文(判据=法语姓名族属 David Duvenaud + 加拿大/Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十五作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 十五作；arXiv:2401.05566v3（2024 预印本）） | · **Alignment faking in large language models**（**#1547** 十作；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29321,7 +29321,7 @@
 |:--|:--|
 | 姓名 | Samuel R. Bowman（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十二作；arXiv:2401.05566v3（2024 预印本）） · **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**（**#1454** 末作；NeurIPS 2023，arXiv:2305.04388v2） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十二作；arXiv:2401.05566v3（2024 预印本）） · **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**（**#1454** 末作；NeurIPS 2023，arXiv:2305.04388v2） | · **Alignment faking in large language models**（**#1547** 十九作；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29349,7 +29349,7 @@
 |:--|:--|
 | 姓名 | Sören Mindermann（`语言=德语称谓问候+英文正文(判据=德语姓名族属 Sören Mindermann + 英国 Oxford/Mila 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十五作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十五作；arXiv:2401.05566v3（2024 预印本）） | · **Alignment faking in large language models**（**#1547** 十三作；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29363,7 +29363,7 @@
 |:--|:--|
 | 姓名 | Ryan Greenblatt（`语言=英文(判据=英文姓名族属 + 美国 Redwood Research；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十六作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十六作；arXiv:2401.05566v3（2024 预印本）） | · **Alignment faking in large language models**（**#1547** 一作/核心作者 ∗；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29377,7 +29377,7 @@
 |:--|:--|
 | 姓名 | Buck Shlegeris（`语言=英文(判据=英文姓名族属 + 美国 Redwood Research；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十七作；arXiv:2401.05566v3（2024 预印本）） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 三十七作；arXiv:2401.05566v3（2024 预印本）） | · **Alignment faking in large language models**（**#1547** 十八作；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29405,7 +29405,7 @@
 |:--|:--|
 | 姓名 | Ethan Perez（`语言=英文(判据=英文姓名族属 + 美国 Anthropic 机构；未发信)`） |
 | 机构 | 论文时 Anthropic / Redwood Research / Mila / Oxford / ARC / Open Philanthropy / Apart Research 之一〔PDF 首页共列 7 机构〕；现况未核 |
-| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） · Red Teaming Language Models with Language Models（**#1315** 一作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） · **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**（**#1454** 三作；NeurIPS 2023，arXiv:2305.04388v2） |
+| 代表论文 | Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training（**#1199** 末位通讯；arXiv:2401.05566v3（2024 预印本））· **FiLM: Visual Reasoning with a General Conditioning Layer**（**#1287** 一作；AAAI 2018，arXiv:1709.07871v2，论文时 MILA/Université de Montréal + Rice University） · Red Teaming Language Models with Language Models（**#1315** 一作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） · **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**（**#1454** 三作；NeurIPS 2023，arXiv:2305.04388v2） | · **Alignment faking in large language models**（**#1547** 十四作；arXiv:2412.14093v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） · Red Teaming Language Models with Language Models PDF 首页 2022 明文 `perez@nyu.edu`（仅记录、不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37348,7 +37348,7 @@
 |:--|:--|
 | 姓名 | Sehoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 UC Berkeley 机构)；未发信`） |
 | 机构 | 论文时 University of California, Berkeley〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 一作/共同一作 ∗；ICML 2024，arXiv:2312.04511v3） |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 一作/共同一作 ∗；ICML 2024，arXiv:2312.04511v3） | · **KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization**（**#1546** 二作；NeurIPS 2024，arXiv:2401.18079v6）
 | 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37400,7 +37400,7 @@
 |:--|:--|
 | 姓名 | Michael W. Mahoney（`语言=英文(判据=英文姓名族属 + 美国 UC Berkeley / ICSI / LBNL 机构)；未发信`） |
 | 机构 | 论文时 University of California, Berkeley / International Computer Science Institute / Lawrence Berkeley National Laboratory〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 五作；ICML 2024，arXiv:2312.04511v3） |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 五作；ICML 2024，arXiv:2312.04511v3） | · **KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization**（**#1546** 四作；NeurIPS 2024，arXiv:2401.18079v6）
 | 邮箱 | PDF 首页无明文本人邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37413,7 +37413,7 @@
 |:--|:--|
 | 姓名 | Amir Gholami（`语言=英文(判据=伊朗/波斯姓名族属 + 美国 UC Berkeley / ICSI 机构；英文兜底)；未发信`） |
 | 机构 | 论文时 University of California, Berkeley / International Computer Science Institute〔PDF 首页；OpenAlex〕；现况未核 |
-| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 七作/通讯 †；ICML 2024，arXiv:2312.04511v3） |
+| 代表论文 | An LLM Compiler for Parallel Function Calling（**#1322** 七作/通讯 †；ICML 2024，arXiv:2312.04511v3） | · **KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization**（**#1546** 七作/通讯；NeurIPS 2024，arXiv:2401.18079v6）
 | 邮箱 | PDF 明文通讯邮箱 `amirgh@berkeley.edu`（2023/2024；仅记录，现行未核）；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47996,7 +47996,7 @@
 |:--|:--|
 | 姓名 | Julian Michael（`语言=英文(判据=英文姓名族属 + 美国 NYU Alignment Research Group 机构；未发信)`） |
 | 机构 | 论文时 NYU Alignment Research Group〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting（**#1454** 二作；NeurIPS 2023，arXiv:2305.04388v2） |
+| 代表论文 | Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting（**#1454** 二作；NeurIPS 2023，arXiv:2305.04388v2） | · **Alignment faking in large language models**（**#1547** 十二作；arXiv:2412.14093v2）
 | 邮箱 | PDF v2 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56643,3 +56643,304 @@
 | 备注 | 价值点：表征工程 / 安全对齐 / 可解释性 → serves **posttrain / harness / zhulong / data / designflow / pretrain / SLM**；未发信：无 xianlun 中文版（`/abs/2310.01405v1`、`v4` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---
+
+### 4225. Yian Zhao（待跟踪（只建档）· RT-DETR #1545 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yian Zhao（`语言=中文(判据=华人姓名族属 + 中国北京大学深圳/百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 一作/共同一作 †；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | PDF 明文 `zhaoyian@stu.pku.edu.cn`（学生邮箱、论文期；未核现行页 ⇒ 仅建档） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4226. Wenyu Lv（待跟踪（只建档）· RT-DETR #1545 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenyu Lv（`语言=中文(判据=华人姓名族属 + 中国百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 二作/共同一作 †/项目负责人 ‡；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | PDF 明文 `lvwenyu01@baidu.com`（论文期通讯；未核现行页 ⇒ 仅建档） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4227. Shangliang Xu（待跟踪（只建档）· RT-DETR #1545 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shangliang Xu（`语言=中文(判据=华人姓名族属 + 中国百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 三作；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4228. Jinman Wei（待跟踪（只建档）· RT-DETR #1545 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinman Wei（`语言=中文(判据=华人姓名族属 + 中国百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 四作；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4229. Guanzhong Wang（待跟踪（只建档）· RT-DETR #1545 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guanzhong Wang（`语言=中文(判据=华人姓名族属 + 中国百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 五作；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4230. Qingqing Dang（待跟踪（只建档）· RT-DETR #1545 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qingqing Dang（`语言=中文(判据=华人姓名族属 + 中国百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 六作；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4231. Yi Liu（待跟踪（只建档）· RT-DETR #1545 七作（⚠️ 与 #3678 Yi Liu〔Shanghai AI Lab / InternVideo〕同名不同人，未合并））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Liu（`语言=中文(判据=华人姓名族属 + 中国百度机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 七作；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4232. Jie Chen（待跟踪（只建档）· RT-DETR #1545 八作/通讯）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Chen（`语言=中文(判据=华人姓名族属 + 中国北京大学深圳机构)；未发信`） |
+| 机构 | 论文时 Baidu Inc, Beijing / School of Electronic and Computer Engineering, Peking University, Shenzhen〔PDF 首页〕；现况未核 |
+| 代表论文 | DETRs Beat YOLOs on Real-time Object Detection（RT-DETR；**#1545** 八作/通讯；CVPR 2024，arXiv:2304.08069v3） |
+| 邮箱 | PDF 明文 `jiechen2019@pku.edu.cn`（论文期通讯；未核现行页 ⇒ 仅建档） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：实时端到端检测（AIFI+CCFF 混合编码器、uncertainty-minimal query selection、免 NMS、decoder 层数弹性）→ serves **vision / harness / zhulong / pretrain / data / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4233. Coleman Hooper（待跟踪（只建档）· KVQuant #1546 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Coleman Hooper（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley / ICSI / LBNL〔PDF 首页〕；现况未核 |
+| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 一作；NeurIPS 2024，arXiv:2401.18079v6） |
+| 邮箱 | PDF 明文 `chooper@berkeley.edu`（论文期；未核现行页 ⇒ 仅建档） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 低比特量化（per-channel Key + pre-RoPE Key + nuqX 非均匀 + per-vector dense-and-sparse；3-bit <0.1 PPL、4.8× KV 显存；LLaMA-7B 1M@A100-80GB / 10M@8 卡）→ serves **zhulong / harness / pretrain / data / vision / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4234. Hiva Mohammadzadeh（待跟踪（只建档）· KVQuant #1546 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hiva Mohammadzadeh（`语言=英文兜底(判据=波斯/伊朗姓名族属存疑 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley / ICSI / LBNL〔PDF 首页〕；现况未核 |
+| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 三作；NeurIPS 2024，arXiv:2401.18079v6） |
+| 邮箱 | PDF 明文 `hiva@berkeley.edu`（论文期；未核现行页 ⇒ 仅建档） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 低比特量化（per-channel Key + pre-RoPE Key + nuqX 非均匀 + per-vector dense-and-sparse；3-bit <0.1 PPL、4.8× KV 显存；LLaMA-7B 1M@A100-80GB / 10M@8 卡）→ serves **zhulong / harness / pretrain / data / vision / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4235. Yakun Sophia Shao（待跟踪（只建档）· KVQuant #1546 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yakun Sophia Shao（`语言=中文(判据=华人姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
+| 机构 | 论文时 University of California, Berkeley / ICSI / LBNL〔PDF 首页〕；现况未核 |
+| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 五作；NeurIPS 2024，arXiv:2401.18079v6） |
+| 邮箱 | PDF 明文 `ysshao@berkeley.edu`（论文期；未核现行页 ⇒ 仅建档） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：KV cache 低比特量化（per-channel Key + pre-RoPE Key + nuqX 非均匀 + per-vector dense-and-sparse；3-bit <0.1 PPL、4.8× KV 显存；LLaMA-7B 1M@A100-80GB / 10M@8 卡）→ serves **zhulong / harness / pretrain / data / vision / designflow / SLM**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4236. Benjamin Wright（待跟踪（只建档）· Alignment faking #1547 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Wright（`语言=英文(判据=英语姓名族属 + 美国 Anthropic 机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 三作/核心作者 ∗；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（PDF 仅通讯 `evan@anthropic.com` / `ryan@rdwrs.com`；不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4237. Fabien Roger（待跟踪（只建档）· Alignment faking #1547 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fabien Roger（`语言=法文称谓问候+英文正文(判据=法文姓名族属 + 美国 Redwood Research 机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 四作/核心作者 ∗；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4238. Sam Marks（待跟踪（只建档）· Alignment faking #1547 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sam Marks（`语言=英文(判据=英语姓名族属 + 美国机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 六作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4239. Johannes Treutlein（待跟踪（只建档）· Alignment faking #1547 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Johannes Treutlein（`语言=德文称谓问候+英文正文(判据=德文姓名族属 + 美国/欧洲机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 七作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4240. Tim Belonax（待跟踪（只建档）· Alignment faking #1547 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Belonax（`语言=英文兜底(判据=姓名族属存疑 + 美国 Anthropic 机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 八作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4241. Jack Chen（待跟踪（只建档）· Alignment faking #1547 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jack Chen（`语言=中文(判据=华人姓名族属 + 美国 Anthropic 机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 九作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4242. Akbir Khan（待跟踪（只建档）· Alignment faking #1547 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Akbir Khan（`语言=英文兜底(判据=南亚姓名族属 + 英国/美国机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 十一作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4243. Linda Petrini（待跟踪（只建档）· Alignment faking #1547 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linda Petrini（`语言=英文兜底(判据=欧洲姓名族属存疑 + Independent)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 十五作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4244. Jonathan Uesato（待跟踪（只建档）· Alignment faking #1547 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Uesato（`语言=英文兜底(判据=姓名族属存疑 + 美国 Anthropic 机构)；未发信`） |
+| 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
+| 代表论文 | Alignment faking in large language models（**#1547** 十六作；arXiv:2412.14093v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+

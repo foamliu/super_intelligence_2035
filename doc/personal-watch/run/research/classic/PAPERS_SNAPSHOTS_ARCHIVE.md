@@ -2235,3 +2235,64 @@
 ---
 
 **本轮快照（r657 · 2026-12-30 06:00 时窗）**：累计 **1541** 条（r657 +3：#1539 DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning（ECCV 2022，Crossref 567）/ #1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat，CVPR 2022，Crossref 551）/ #1541 Center-based 3D Object Detection and Tracking（CenterPoint，CVPR 2021，Crossref 2,186）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1493–#1495 全文与 r656 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 免费配额耗尽（重置 23:38 UTC）⇒ 改用 Crossref 并标「OpenAlex 未查」；S2 3/3 429；查询日 2026-12-30）。
+
+## 1499. Teaching Machines to Read and Comprehend（CNN/Daily Mail 阅读理解语料 ~1M 数据点 + 实体匿名化 Cloze 题 · Deep LSTM / Attentive / Impatient Reader · NIPS 2015）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Teaching Machines to Read and Comprehend |
+| 作者（前 3） | Karl Moritz Hermann · Tomáš Kočiský · Edward Grefenstette（7 位；+ Lasse Espeholt · Will Kay · Mustafa Suleyman · Phil Blunsom；Google DeepMind / University of Oxford〔PDF v3 首页〕；PDF 明文 group 邮箱 `@google.com`〔2015 旧邮箱，仅记录不用于发信〕） |
+| 年份 | **2015**（arXiv:1506.03340v3，published 2015-06-10 / v3 2015-11-19，primary cs.CL；comment `NIPS 2015, 14 pages, 13 figures`；PDF v3 14 页） |
+| 会议 / 期刊 | **NIPS 2015**（Advances in NeurIPS 28；OpenAlex conference-paper / 2015 / `neural information processing systems`；无会议 DOI；arXiv DOI `10.48550/arXiv.1506.03340`；查询日 **2026-12-29**） |
+| 被引数 | OpenAlex **4,001**（W1544827683；conference-paper；2015；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 **2026-12-29**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-29**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1506.03340v3 ｜ <https://arxiv.org/abs/1506.03340> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1506.03340> ｜ PDF arXiv v3 `200`（6,335,053 B / **14 页** / **6,086 词**；`>5MB` 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：把新闻文章 + 摘要/要点自动转成**大规模监督阅读理解**：① 语料（Table 1）：CNN 90,266 训练文档 / 1,220 valid / 1,093 test（380,298 训练 query）；Daily Mail 196,961 / 12,148 / 10,397（879,450 训练 query）；合计约 **1M 数据点**；② 方法：实体检测 + 共指 + **匿名化**把摘要/要点转成 Cloze 风格 context–query–answer，实体换抽象 marker 并在加载时随机重排（Table 3），防高频实体作弊；③ 模型：**Deep LSTM Reader**、**Attentive Reader**、**Impatient Reader**；④ Table 5 accuracy：Attentive CNN test **63.0%** / Daily Mail test **69.0%**（valid 61.6 / 70.5）；Impatient 63.8 / 68.0；Deep LSTM 57.0 / 62.2；Uniform 39.4 / 34.4；⑤ 注意力热图显示能定位相关片段。局限：题由摘要自动生成非人工标注、共指/实体还原有噪声、仅英文新闻域、后续研究指出统计捷径；作者自报未复现。 |
+| 与我们工作的关系 | **data（主 · 语料构建 + 实体匿名化）**：Cloze + 匿名化 + 随机重排 → 动作：data 线把「工具日志/报告 → 挖空 → 匿名化 + 随机化标识符」写成脚本，并做捷径检测（去上下文能否猜中）。<br>**harness（主 · 防捷径评测）**：匿名化/随机映射/独立 test → 动作：harness 线为 EDA 阅读题固定「匿名化 + 随机标识符映射 + 独立 test」，未做捷径测试不入主榜。<br>**pretrain（主 · 阅读理解任务）**：context–query–answer 格式作长上下文前置评测，固定文档长度分布。<br>**designflow（主 · 工程日志造题）**：从检查报告/仿真日志造题，登记「上下文来源 + 挖空映射 + 反捷径检查」，答案须可在原文定位。<br>**zhulong（辅）**：报「答案位置 × 准确率」曲线；**posttrain / SLM（辅）**：下游微调与小模型长上下文验证；**vision（辅）**：纯文本，无直接建议（显式无）。 |
+| 首次收录 | **2026-12-29**（r635 · 06:00 时窗） |
+| 核验状态 | 条目级查重 0（`1506.03340` / 标题 0 命中）；arXiv API **`200`** + atom（7 作者；published 2015-06-10 / v3 2015-11-19；cs.CL）；abs **`200`**；OpenAlex **`200`**（4,001 / W1544827683；conference-paper；2015）；Crossref 无精确记录（arXiv DOI **404**）；S2 **`429`**；PDF v3 **`200`**（6,335,053 B / 14 页 / 6,086 词；>5MB 仅 /tmp）；xianlun `/abs/1506.03340v1`、`v3` 404；查询日 2026-12-29。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CNN/Daily Mail 阅读理解（~1M 数据点；CNN 90,266 / DM 196,961 训练文档；实体匿名化 + 随机重排 Cloze；Attentive CNN 63.0 / DM 69.0 test；注意力可解释）→ serves **data / harness / pretrain / designflow / zhulong / posttrain / SLM / vision（无直接）**；语言：Karl Moritz Hermann 德文称谓问候+英文正文（判据=德语姓名族属 + 英国 DeepMind 机构），Tomáš Kočiský 英文兜底（判据=捷克姓名族属 + 英国机构），Edward Grefenstette 英文兜底（法/英美混合族属），Lasse Espeholt 英文（丹麦族属+英国机构），Will Kay / Mustafa Suleyman / Phil Blunsom 英文；未发信：无 xianlun 中文版 + 仅 2015 旧 group 邮箱；新增 6 人（#3874–#3879）+ 既有 Lasse Espeholt #2386 增补 #1499 代表作。 |
+
+---
+
+
+
+
+## 1500. BEVFormer（多相机 BEV 时空 Transformer · ECCV 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | BEVFormer: Learning Bird's-Eye-View Representation from Multi-Camera Images via Spatiotemporal Transformers |
+| 作者（前 3） | Zhiqi Li · Wenhai Wang · Hongyang Li（等 8 位；Nanjing University / Shanghai AI Laboratory / The University of Hong Kong） |
+| 年份 | **2022**（arXiv:2203.17270v2，2022-03-31 / v2 2022-07-13，cs.CV） |
+| 会议 / 期刊 | **ECCV 2022**（LNCS pp.1–18；DOI `10.1007/978-3-031-20077-9_1`） |
+| 被引数 | OpenAlex **2,576** / Crossref **1,489** / S2 429 — ≥500 ✔ |
+| arXiv / DOI | arXiv:2203.17270v2 ｜ <https://arxiv.org/abs/2203.17270> ｜ DOI <https://doi.org/10.1007/978-3-031-20077-9_1> ｜ PDF v2 20 页 / 9,663 词 / 4,739,748 B |
+| 一句话贡献 | 网格 BEV query + 空间交叉注意力 + 时序自注意力（递归融合历史 BEV，免深度估计）；nuScenes test **56.9 NDS / 48.1 mAP**（DETR3D 47.9），val 51.7/41.6（BEVFormer-S 44.8/37.5）；Waymo +3.2 NDS/+5.2 AP。 |
+| 与我们工作的关系 | **vision（主）** 多视角 BEV；**harness（主）** NDS/mAP；**zhulong（主）** 时序 vs 静态；**pretrain（辅）** 时空 Transformer；**data（辅）** 多视角标注；**designflow/SLM/posttrain**：无直接。 |
+| 首次收录 | **2026-12-29**（r636） |
+| 状态 | **待跟踪（只建档）** |
+
+---
+
+## 1501. PointPillars（pillar 编码 + 2D CNN/SSD · CVPR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PointPillars: Fast Encoders for Object Detection from Point Clouds |
+| 作者（前 3） | Alex H. Lang · Sourabh Vora · Holger Caesar（等 6 位；nuTonomy: an APTIV company） |
+| 年份 | **2019**（arXiv:1812.05784v2，2018-12-14 / v2 2019-05-07，cs.LG） |
+| 会议 / 期刊 | **CVPR 2019**（pp.12689–12697；DOI `10.1109/CVPR.2019.01298`） |
+| 被引数 | OpenAlex **6,427** / Crossref **4,440** / S2 429 — ≥500 ✔ |
+| arXiv / DOI | arXiv:1812.05784v2 ｜ <https://arxiv.org/abs/1812.05784> ｜ DOI <https://doi.org/10.1109/CVPR.2019.01298> ｜ PDF v2 9 页 / 6,882 词 / 5,451,923 B（>5MB） |
+| 一句话贡献 | 点云 x-y 平面分 pillar（0.16m；P=12,000，N=100），PointNet 学逐 pillar 特征 + 伪图 + 2D CNN（SSD 头），免 3D 卷积；KITTI test **BEV 66.19 / 3D 59.20 @62Hz**（快版 105Hz）；Adam 2e−4、160 epochs、focal + SmoothL1。 |
+| 与我们工作的关系 | **vision（主）** 点云 pillar 编码；**harness（主）** KITTI BEV/3D+吞吐；**zhulong（主）** pillar/P/N 消融；**SLM（辅）** 边缘低延迟；**pretrain（辅）** 3D 表征；**data（辅）** 点云增强；**designflow/posttrain**：无直接。 |
+| 首次收录 | **2026-12-29**（r636） |
+| 状态 | **待跟踪（只建档）** |
+
+---
+
+---
+
+**本轮快照（r658 · 2026-12-30 07:00 时窗）**：累计 **1544** 条（r658 +3：#1542 HyperNetworks（ICLR 2017，OpenAlex 1,672）/ #1543 Risks from Learned Optimization（arXiv 2019，OpenAlex 865）/ #1544 Representation Engineering（arXiv 2023，OpenAlex 2,857））；作者网 +16 → 4224；发信 413；IMAP 120。
+
