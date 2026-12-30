@@ -81,6 +81,12 @@ export no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com"
 export NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
 
+# ADB task.toml 声明 [agent] timeout_sec=14400（4h）；adapter 的 run() 用
+# self._timeout = opts.timeout or TB_AGENT_TIMEOUT 作为 environment.exec 的
+# 单次超时。默认 1800 会先于 harbor 的 14400 触发，把真实求解中的 agent 杀掉
+# （recanny4 里 pi 臂 30 calls/model=deepseek-v4-pro-cloud 却 1800s 超时即此）。
+export TB_AGENT_TIMEOUT="${ADB_AGENT_TIMEOUT:-14400}"
+
 # 4 harness 臂（arm id / agent import_path / class / ak 参数，`|` 分隔多 ak）
 CONFIGS=(
   "0:terminalbench.agents.qiming:QimingTB:lang=en"
