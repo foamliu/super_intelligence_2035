@@ -1,6 +1,67 @@
 # BAIZE_HARNESS_TASK.md
 
-> ## 🔴 用户令 · 2026-12-27（第二轮）— **7-way 扩 3 臂（arm7=opencode / arm8=Pi / arm9=codex）**
+> ## 🔴 用户令 · 2026-12-30 — **新一轮评测：4 harness × 4 model × 4 benchmark = 64 组**
+>
+> **用户原话**：「开启新一轮评测：1.Harness=Qiming, Cline, OpenCode, Pi 2.Model=DeepSeek-V4-Pro, DeepSeek-V4-Flash, Kimi-K2.6, GLM-5.2 3.评测集=Terminal-Bench2.1, DeepSWE, Analog Design Bench, Terminal-Bench4.0 注意：1.trace善加归档，以便回溯排查问题。2.除了评分，还需记录token使用、API调用数等信息，以便分析。」
+>
+> **范围**：4 × 4 × 4 = **64 组配置**，全量铺开。
+>
+> **维度一 · Harness（4 个）**：
+> | harness | driver | 说明 |
+> |:--|:--|:--|
+> | **Qiming** | `run_qiming_predict.py` / QimingDriver | qiming CLI（`--lang en`），复用现有管线 |
+> | **Cline** | ClineDriver（`run_harness.py`） | cline CLI（`--thinking medium --compaction basic`），复用 cline-patched 管线 |
+> | **OpenCode** | OpencodeDriver（`run_harness.py`） | opencode v1.19.6（`opencode run --dir <wd> --model <gw/模型> --auto`） |
+> | **Pi** | PiDriver（`run_harness.py`） | Pi CLI（print mode `-p`） |
+>
+> **维度二 · Model（4 个）**：
+> - DeepSeek-V4-Pro（gw_proxy model=`deepseek-v4-pro-cloud` 或 `deepseek-v4-pro-fp4`）
+> - DeepSeek-V4-Flash（gw_proxy model=`deepseek-v4-flash`）
+> - Kimi-K2.6（gw_proxy model=`kimi-k2.6-cloud`）
+> - GLM-5.2（gw_proxy model=`glm-5.2`）
+>
+> **维度三 · 评测集（4 个）**：
+> | 评测集 | 题量 | 框架 | 说明 |
+> |:--|:--|:--|:--|
+> | **Terminal-Bench 2.1** | 89 题 | harbor（`terminalbench/`） | 已有管线，复用 `launch_terminalbench_6x89_any_model.sh` |
+> | **DeepSWE** | 待确认 | 待确认 | **需先确认评测集是否已在本地、题量、框架** |
+> | **Analog Design Bench** | 待确认 | 待确认 | **需先确认评测集是否已在本地、题量、框架** |
+> | **Terminal-Bench 4.0** | 待确认 | 待确认 | **需先确认评测集是否已在本地、题量、框架** |
+>
+> **附加要求**：
+> 1. **Trace 归档**：每组配置的 trace 妥善归档到 `/nas_inference/app.e0031982/harness_traces/`（按 `<harness>_<model>_<benchmark>_<run_tag>/` 隔离），便于后续回溯排查问题。复用 `archive_traces_by_runtag.py`。
+> 2. **全量指标记录**：每组配置除评分（Pass@1）外，**必须记录**：
+>    - Token 使用（input_tokens / output_tokens / total_tokens）
+>    - API 调用数（n_api_calls）
+>    - 空 patch 分类（ability vs infra vs timeout）
+>    - Wall time（每题 + 总计）
+>    - gw_proxy usage log 路径（`GW_USAGE_LOG` sidecar JSONL）
+>    - 这些指标写入 predict JSON + summary JSON + HTML 报告。
+>
+> **做法**：
+> 1. **先确认评测集可用性**：DeepSWE / Analog Design Bench / Terminal-Bench 4.0 是否已在本地、题量多少、用什么框架（docker? harbor? swebench-style?）——确认后再动手。Terminal-Bench 2.1 已有管线可直接复用。
+> 2. **每组配置**：`<harness> × <model> × <benchmark>` → predict → eval → 指标汇总。
+> 3. **gw_proxy 端口分配**：每组配置一个独立 gw_proxy 端口（复用现有端口段或申请新段），确保 usage log 隔离。
+> 4. **报告**：按 benchmark 出 4 份 HTML（每份含 4 harness × 4 model = 16 组对比），落 `run/reports/report_harness_newround_<benchmark>_zh.html` + summary JSON。
+> 5. **数字带口径**（harness / model / benchmark / N / run_tag / timeout / gw_proxy_port）；**负结果照写**；infra/空patch 按同口径单列。
+>
+> **交付**：
+> - 4 份 HTML 报告（每 benchmark 1 份，含 4×4 对比 + Pass@1 + token + API calls + 统计检验）
+> - 4 份 summary JSON
+> - Trace 归档到 NFS
+> - `MEMORY_HARNESS.md` 顶部更新 + daily 记录
+>
+> **执行顺序**：
+> 1. 先确认 4 个评测集的可用性（DeepSWE / ADB / TB4.0 可能需要拉取/准备）
+> 2. TB 2.1 已有管线，可立即开始（4 harness × 4 model = 16 组）
+> 3. 其余 3 个评测集按就绪顺序铺开
+> 4. 每组先 canary 1 题验模型身份 + harness 可用性，再放全量
+>
+> **WAITING: 0（立即执行；先确认评测集再铺全量）**。
+
+---
+
+> ## 🔴 用户令 · 2026-12-27（第二轮）— **7-way 扩 3 臂（arm7=opencode / arm8=Pi / arm9=codex）** ✅ 已交付
 >
 > **用户原话**：「安排 harness，现有 7way 实验再加三臂：arm7 opencode，arm8 pi agent，arm9 codex。」
 >
