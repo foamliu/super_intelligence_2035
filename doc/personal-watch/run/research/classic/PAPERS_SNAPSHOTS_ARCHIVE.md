@@ -2507,3 +2507,85 @@
 ---
 
 ---
+
+---
+
+**r664 体积滚动全文归档（2026-12-30 13:00 时窗）**：r663 快照 + #1512–#1515 全文（`PAPERS.md` 留短指针）。
+
+**本轮快照（r663 · 2026-12-30 12:00 时窗）**：累计 **1556** 条（r663 +3：#1554 ASAP7（Microelectronics Journal 2016，OpenAlex 1,078）/ #1555 RealToxicityPrompts（Findings of EMNLP 2020，OpenAlex 2,369）/ #1556 Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（STE，arXiv 2013，OpenAlex 5,443）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1508–#1511 全文与 r661 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 3/3 200；Crossref #1554 846 / #1555 457 / #1556 无精确记录（arXiv DOI 404）；S2 #1554 950 / #1555 429 / #1556 4,823；查询日 2026-12-30）。
+
+## 1512. Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models（ReST^EM：采样→二值反馈过滤→微调→迭代；MATH 上 PaLM 2-L +6.34% / APPS +6.4%，多数投票 48.82 vs 44.02 · TMLR 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models |
+| 作者（前 3） | Avi Singh · John D. Co-Reyes · Rishabh Agarwal（共 **41** 位；Google DeepMind / Mila〔PDF v4 首页〕） |
+| 年份 | **2023**（arXiv:2312.06585v4，2023-12-11 / v4 2024-04-18，cs.LG；comment `Accepted to TMLR. Camera-ready version. First three authors contributed equally`） |
+| 会议 / 期刊 | **TMLR**（Transactions on Machine Learning Research，04/2024；OpenAlex article，source `Transactions on machine learning research`） |
+| 被引数 | OpenAlex **611**（W4389649385；article；TMLR；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-29）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2312.06585v4 ｜ <https://arxiv.org/abs/2312.06585> ｜ 预印本 DOI `10.48550/arXiv.2312.06585` ｜ PDF arXiv v4 `200`（761,238 B / **16 页** / **8,116 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 提出 **ReST^EM**（Expectation-Maximization 式自训练）：(1) 从当前模型采样多个解，(2) 用**外部二值可验证反馈**（数学答案对错 / 代码测试用例通过与否）过滤，(3) 在上一步被保留的样本上微调，(4) 迭代数轮；在 **MATH** 与 **APPS** 上用 PaLM 2-S / S* / L 做实验：MATH 测试准确率提升 **PaLM 2-S +5.94% / PaLM 2-L +6.34%**，APPS 提升 **+5.6% / +6.4%**；模型越大收益越大；MATH 多数投票（64 样本）PaLM 2-L 达 **48.82**（基座 44.02）；APPS 多数增益只在第一轮、第二轮出现回退（训练集约为 MATH 三分之一）。 |
+| 与我们工作的关系 | **posttrain（主 · 可验证奖励自训练）**：ReST^EM 只用 ground-truth / 测试用例这类**二值可验证奖励**，不训 RM；<b>动作</b>：posttrain 线在工具/代码任务上建「生成 N 条 → 编译器/测试器过滤 → 迭代 1–3 轮」基线，按迭代轮数报 pass@1 与 held-out。<br>**data（主 · 合成数据配比与去重）**：每轮需**去重/限每问题 10 条解**防过拟合，且 APPS 第二轮即回退 ⇒ <b>动作</b>：data 线为合成解记录「每问题采样数、保留数、迭代轮次」并单列 provenance；训练集小（APPS 2,342 题）时限制重复解数量。<br>**zhulong（主 · 经验晋升门禁）**：自训练迭代会先涨后回退 ⇒ <b>动作</b>：zhulong 线把「验证器过滤 + 每轮 held-out 回归」设为经验晋升前置条件，出现过拟合即回滚上一轮经验库。<br>**harness（主 · 可验证评测口径）**：论文同时报 pass@k 与 majority voting ⇒ <b>动作</b>：harness 线在代码/数学任务上统一报 greedy pass@1、pass@k 与 majority-vote 三项，并固定每问题采样数。<br>**SLM（辅 · 小模型自训练边界）**：PaLM 2-S 也涨但幅度小于 L ⇒ <b>动作</b>：SLM 线先记录小模型自训练上限，不把大模型迭代收益外推。<br>**pretrain（辅 · 初始能力决定上限）**：迭代前基线是预训练模型 ⇒ <b>动作</b>：pretrain 线评测前先固定 baseline 版本与 tokenizer。 |
+| 首次收录 | **2026-12-29**（r648） |
+| 核验状态 | 查重 0（`2312.06585` / `Beyond Human Data` 标题级 0 命中）；arXiv API `200` + atom（published 2023-12-11 / updated 2024-04-18；cs.LG；41 作者；comment TMLR）；abs `200`；OpenAlex `200`（611 / W4389649385 / article / TMLR / 2024；2026-12-29）；Crossref 404（arXiv DOI 404；2026-12-29）；S2 429；PDF v4 `200`（16 页 / 8,116 词 / 761,238 B；`pdftotext` 核 ReST^EM、MATH +5.94%/+6.34%、APPS +5.6%/+6.4%、majority voting 48.82 vs 44.02、APPS 2,342 problems）；xianlun v1–v4 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：二值可验证反馈自训练 + EM 视角 + 模型规模收益趋势 + 迭代过拟合边界 → serves **posttrain / data / zhulong / harness / SLM / pretrain**；语言：Avi Singh 英文兜底(判据=南亚姓名族属 + 美国 Google DeepMind 机构)、John D. Co-Reyes 英文(判据=英语姓名族属 + 美国机构)、Rishabh Agarwal 英文兜底(判据=南亚姓名族属 + 美国/加拿大 Mila 机构)、Jaehoon Lee 한국어(判据=韩语姓名族属 + 美国 Google DeepMind 机构)、Bernd Bohnet 德文称谓问候+英文正文(判据=德语姓名族属 + 美国机构)、Lechao Xiao 中文(判据=拼音姓名族属 + 美国机构)、Yundi Qian 中文(判据=拼音姓名族属 + 美国机构)、Jascha Sohl-Dickstein 英文(既有 #2670)、Noah Constant 英文(既有 #1924)、其余英文兜底；未发信：PDF v4 首页明示通讯邮箱 `singhavi@google.com` / `rishabhagarwal@google.com` / `jcoreyes@google.com`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2312.06585v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1513. Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（全开放 VLM 家族 + 不用专有 VLM 合成的 PixMo 数据 · Molmo-72B avg 81.2 / Elo 1077 仅次于 GPT-4o · CVPR 2025）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models |
+| 作者（前 3） | Matt Deitke · Christopher Clark · Sangho Lee（共 **50** 位；Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕） |
+| 年份 | **2024**（arXiv:2409.17146v2，2024-09-25 / v2 2024-12-05，cs.CV；comment `Updated with ablations and more technical details`） |
+| 会议 / 期刊 | **CVPR 2025**（OpenAlex conference-paper，IEEE CVPR 2025，pp.**91–104**；Crossref DOI `10.1109/cvpr52734.2025.00018`） |
+| 被引数 | OpenAlex **1,135**（W4413147844；conference-paper；CVPR 2025；查询日 **2026-12-29**）/ Crossref **123**（DOI `10.1109/cvpr52734.2025.00018`；查询日 2026-12-29；跨源不可比）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔（OpenAlex） |
+| arXiv / DOI | arXiv:2409.17146v2 ｜ <https://arxiv.org/abs/2409.17146> ｜ 预印本 DOI `10.48550/arXiv.2409.17146` ｜ 会议 DOI `10.1109/cvpr52734.2025.00018` ｜ PDF arXiv v2 `200`（6,576,158 B / **30 页** / **23,617 词**；**>5MB 仅 /tmp**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 发布**完全开放**的 VLM 家族 **Molmo**（MolmoE-1B / Molmo-7B-O / Molmo-7B-D / Molmo-72B）与**不使用专有 VLM 合成数据**、由人工众包采集的 **PixMo** 数据集（**712k 图**的详细长描述集；**2.3M** 个 pointing 问答对来自 **223k 图**；另有 PixMo-CapQA/PixMo-AskModelAnything/PixMo-Docs 等共 7 个数据集；采用语音描述再转写、指向点做 grounding/counting 等采集法）；模型/数据/代码/评测全公开；作者自报 **Molmo-72B** 在 10+ 学术基准平均 **81.2**、Elo **1077**（排第 2，仅次 GPT-4o 的 1079），领先 Gemini 1.5 Pro（1074）与 Claude 3.5 Sonnet（1069）；训练用多裁剪高分辨率（36 crops 评测）、2D 指向与 point-then-count。 |
+| 与我们工作的关系 | **vision（主 · 视觉编码器与图文数据）**：全开放数据 + 无专有 VLM 蒸馏 + 多裁剪高分辨率 + 2D pointing ⇒ <b>动作</b>：vision 线在自有 VLM 配方里单列「是否用外部 VLM 生成描述」与「分辨率裁剪数（12 vs 36）」两因子，并按 PixMo 方式记录图文对 provenance。<br>**data（主 · 人工标注细节与 pointing）**：语音长描述（60–90 秒）与 pointing 点使 counting/grounding 可训练 ⇒ <b>动作</b>：data 线把「长描述 ≠ 短 caption」「pointing 可作为答案解释」写进数据 schema，按图/问答对计数并去重。<br>**pretrain（辅 · 两阶段训练与冻结策略）**：论文发现先训连接器再联合/解冻、Mix 数据与 dropout 在 dense caption 上预训练的影响 ⇒ <b>动作</b>：pretrain 线在视觉塔接入实验里预注册阶段划分与冻结项。<br>**SLM（辅 · 小 VLM 基线）**：MolmoE-1B 与 7B 档 ⇒ <b>动作</b>：SLM 线加入 1B/7B 档可复现基线并记录单卡吞吐。<br>**harness（主 · 学术基准之外补人评 + 计数基准）**：指出部分基准受评测细节影响可达 10%，并新增 PixMo-Count ⇒ <b>动作</b>：harness 线评测卡固定 crop 数/提示/是否 chain-of-thought，并同时报学术基准与成对 Elo。<br>**designflow（辅 · 指向/计数接口）**：pointing 输出对图纸计数/定位有直接借鉴 ⇒ <b>动作</b>：designflow 线试点「答案为 2D point」的可验证输出格式。 |
+| 首次收录 | **2026-12-29**（r648） |
+| 核验状态 | 查重 0（`2409.17146` / `Molmo and PixMo` 标题级 0 命中）；arXiv API `200` + atom（published 2024-09-25 / updated 2024-12-05；cs.CV；50 作者）；abs `200`；OpenAlex `200`（1,135 / W4413147844 / conference-paper / CVPR 2025 / pp.91–104；2026-12-29）；Crossref `200`（DOI `10.1109/cvpr52734.2025.00018`，123；题名一致）；S2 429；PDF v2 `200`（30 页 / 23,617 词 / 6,576,158 B >5MB 仅 /tmp；`pdftotext` 核 PixMo、712k images、2.3M question-points / 223k images、Molmo-72B 81.2、Elo 1077 vs GPT-4o 1079）；xianlun v1–v4 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：全开放 VLM + 无专有蒸馏数据 + 人工细节描述/pointing + 小到大四档模型 + 人评 Elo → serves **vision / data / pretrain / SLM / harness / designflow**；语言：多数作者英文(判据=英语姓名族属 + 美国 Ai2/UW 机构)、Sangho Lee / Jae Sung Park 한국어(判据=韩语姓名族属 + 美国机构)、Yue Yang / YenSung Chen / Yvonne Chou / Kuo-Hao Zeng 中文(判据=拼音姓名族属 + 美国机构)、Michael Schmitz 德文称谓问候+英文正文(判据=德语姓名族属 + 美国机构)、Dirk Groeneveld 荷兰文称谓问候+英文正文(判据=荷兰语姓名族属 + 美国机构)、Mohammadreza Salehi / Kiana Ehsani / Favyen Bastani 英文兜底(判据=波斯语姓名族属 + 美国机构)、Niklas Muennighoff 英文(既有 #67/#236/#576)、Noah A. Smith 英文(既有 #202/#3228)、Hannaneh Hajishirzi 英文(既有 #206/#3229)、Ali Farhadi 英文(既有 #205)、Ross Girshick 英文(既有 #271)；未发信：PDF v2 首页未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2409.17146v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1514. LESS: Selecting Influential Data for Targeted Instruction Tuning（优化器感知的影响估计 + 低秩梯度相似检索；选 5% 指令数据常超全量 · ICML 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LESS: Selecting Influential Data for Targeted Instruction Tuning |
+| 作者（前 3） | Mengzhou Xia · Sadhika Malladi · Suchin Gururangan（共 **5** 位：+ Sanjeev Arora · Danqi Chen；Princeton Language and Intelligence (PLI), Princeton University / Department of Computer Science, University of Washington〔PDF v3 首页〕） |
+| 年份 | **2024**（arXiv:2402.04333v3，2024-02-06 / v3 2024-06-13，cs.CL；comment `ICML 2024; Code and data are available at this https URL`） |
+| 会议 / 期刊 | **ICML 2024**（PMLR 235；OpenAlex conference-paper 2024，pp.**54104–54132**） |
+| 被引数 | OpenAlex **833**（W4391670794；conference-paper；ICML 2024；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-29）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2402.04333v3 ｜ <https://arxiv.org/abs/2402.04333> ｜ 预印本 DOI `10.48550/arXiv.2402.04333` ｜ PDF arXiv v3 `200`（1,479,846 B / **29 页** / **18,466 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 提出 **LESS**（Low-rank gradiEnt Similarity Search）做**定向指令微调的数据选择**：先用 LoRA 构建可复用的低维**梯度数据仓**，再把影响函数适配到 **Adam** 优化器与变长指令序列（改用逐 token/序列梯度而非平均 token 梯度），按与少量目标任务示例的梯度相似度选数据；在 LLaMA-2-7B / 13B 与 Mistral-7B 上，**只选 5% 数据**常超过全量训练（如 LLaMA-2-7B：MMLU **50.2 vs 全量 51.6**、TydiQA **56.2 vs 54.0**、BBH **41.5 vs 43.2**；在 TydiQA/BBH 上超全量），且**跨模型族/跨规模可迁移**（LLaMA-2-7B 选的数据可训 13B / Mistral-7B）；对比 BM25/DSIR/RDS 一致更好（Table 3：MMLU +2.6 / TydiQA +3.5 / BBH +1.7 于最强基线）；定性分析选的是同类**推理技能**而非表面词相似。 |
+| 与我们工作的关系 | **data（主 · 定向数据选择）**：5% 数据超全量、跨模型族迁移 ⇒ <b>动作</b>：data 线在指令/工具轨迹数据上建「目标任务少量示例 → 梯度特征检索 top-p%」流程，固定选择比例（5%）与目标验证集，报相对随机与 BM25 的增益。<br>**zhulong（主 · 经验筛选与判据）**：最大化目标验证 loss 降低（梯度相似/影响）可与经验库排序对照 ⇒ <b>动作</b>：zhulong 线把经验/轨迹按对 held-out 的影响排序，报 held-out 成功率并从随机/词频基线做消融。<br>**posttrain（主 · 小预算定向微调）**：训练预算小时先选数据而不是全量混训 ⇒ <b>动作</b>：posttrain 线预注册「全量 vs 随机 5% vs LESS 5%」三臂、同超参、留出目标任务。<br>**harness（主 · 评测数据分割）**：target few-shot 与 held-out 必须分离 ⇒ <b>动作</b>：harness 线要求报表写清 target 示例数（论文 MMLU 5 / TydiQA 3 / BBH 3 shot）与指标协议，禁止用测试集做 selection。<br>**pretrain（辅 · 梯度/影响工具）**：LoRA 梯度仓 + 随机投影可复用 ⇒ <b>动作</b>：pretrain 线评估其作为预训练数据价值打分的成本与吞吐。<br>**designflow（辅 · 任务定向筛选）**：EDA 子任务（验证/约束）可先选少量示例再微调 ⇒ <b>动作</b>：designflow 线在可验证子集上试点定向选数据，记录选择开销（A100 小时）与存储。 |
+| 首次收录 | **2026-12-29**（r648） |
+| 核验状态 | 查重 0（`2402.04333` / `LESS: Selecting Influential` 标题级 0 命中）；arXiv API `200` + atom（published 2024-02-06 / updated 2024-06-13；cs.CL；5 作者；comment ICML 2024）；abs `200`；OpenAlex `200`（833 / W4391670794 / conference-paper / ICML 2024 / pp.54104–54132；2026-12-29）；Crossref 404（arXiv DOI 404；2026-12-29）；S2 429；PDF v3 `200`（29 页 / 18,466 词 / 1,479,846 B；`pdftotext` 核 LESS、Low-rank gradiEnt Similarity Search、5%、MMLU 50.2 vs 51.6、TydiQA 56.2 vs 54.0、BBH 41.5 vs 43.2、LoRA gradient datastore、Table 3）；xianlun v1–v4 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度影响/相似度选数据 + 5% 超全量 + 跨模型族迁移 + 与 BM25/DSIR/RDS 对比 + 定性技能迁移 → serves **data / zhulong / posttrain / harness / pretrain / designflow**；语言：Mengzhou Xia 中文(判据=拼音姓名族属 + 美国 Princeton 机构)、Sadhika Malladi 英文兜底(判据=南亚姓名族属 + 美国 Princeton 机构，既有 #1848)、Suchin Gururangan 英文兜底(判据=南亚姓名族属 + 美国 UW 机构，既有 #3866)、Sanjeev Arora 英文兜底(判据=南亚姓名族属 + 美国 Princeton 机构，既有 #1853)、Danqi Chen 中文(既有 #58/#548)；未发信：PDF v3 首页明示通讯邮箱 `mengzhou@princeton.edu` / `smalladi@princeton.edu`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2402.04333v1`–`v4` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1515. Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference（query 感知 KV cache 页选择：页内 Key 最小/最大值估计页关键度 + 只加载 Top-K 页 · 自注意力加速 7.03× / 推理延迟降 2.23× · ICML 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference |
+| 作者（前 3） | Jiaming Tang · Yilong Zhao · Kan Zhu（共 **6** 位：+ Guangxuan Xiao · Baris Kasikci · Song Han；Shanghai Jiao Tong University / MIT / University of Washington / NVIDIA〔PDF v2 首页〕；既有 **Guangxuan Xiao #258・#165 / Song Han #134** 增补 #1515 代表作） |
+| 年份 | **2024**（arXiv:2406.10774v2，2024-06-16 / v2 2024-08-26，cs.CL；comment `ICML 2024`） |
+| 会议 / 期刊 | **ICML 2024**（PMLR 235，pp.**47901–47911**；OpenAlex conference-paper） |
+| 被引数 | OpenAlex **864**（W4399794499；conference-paper；2024；pp.47901–47911；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2406.10774v2 ｜ <https://arxiv.org/abs/2406.10774> ｜ 预印本 DOI `10.48550/arXiv.2406.10774` ｜ 代码 <https://github.com/mit-han-lab/Quest> ｜ PDF arXiv v2 `200`（2,263,609 B / **11 页** / **6,967 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Quest**（query-aware KV cache 稀疏选择）：长上下文推理的瓶颈是每步自注意力要读整份 KV cache（§1：Llama-7B 32K 上下文 KV cache 约 16GB、读取 ≥11ms、占总延迟 >50%）。既有方法按 token 重要性丢弃，但本文观察到「token 关键度高度依赖当前 query」。Quest 把 KV cache 分页，跟踪每页 Key 的极小/极大值，用 query 向量估计各页关键度，只加载 **Top-K 关键页**参与注意力；作者自报最多 **7.03×** 自注意力加速、端到端推理延迟降 **2.23×**，在长依赖任务上精度损失可忽略。局限：依赖分页/估计器实现，对短上下文收益小，作者自报未复现。 |
+| 与我们工作的关系 | **zhulong（主 · 长上下文推理与 KV/存储预算）**：分页最小/最大 Key 跟踪 + query 感知页选择，是 KV cache 稀疏/分页可落地的预注册消融点 ⇒ <b>动作</b>：zhulong 线预注册「page size × Top-K 页数 × 是否 query 感知」三轴消融，报自注意力加速/端到端延迟/长依赖任务精度三维。<br>**harness（主 · 长上下文评测卡）**：长依赖任务精度与延迟同报 ⇒ <b>动作</b>：harness 线评测卡要求长上下文条目同时写 KV 预算、页大小与选择比，禁止只报加速比。<br>**pretrain（辅 · 长上下文训练数据与稀疏注意力）**：query 感知稀疏与训练期注意力稀疏的关系 ⇒ <b>动作</b>：pretrain 线对比训练期 dense vs 推理期稀疏，记录精度退化。<br>**data（辅 · 长文档评测集）**：长依赖样本可作数据筛选信号 ⇒ <b>动作</b>：data 线在长上下文数据卡登记「是否需要跨距离信息」字段。<br>**SLM（辅 · 端侧内存）**：KV 页选择降低内存读取 ⇒ <b>动作</b>：SLM 线把 KV 选择比纳入端侧时延/内存预算表。<br>**vision / posttrain / designflow**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r649） |
+| 核验状态 | 条目级查重 0（`2406.10774` / `Quest: Query-Aware Sparsity` 在 `PAPERS.md` 0 命中）；arXiv API `200` + atom（published 2024-06-16 / updated 2024-08-26；cs.CL；6 作者；comment ICML 2024）；OpenAlex `200`（864 / W4399794499 / conference-paper / ICML 2024 / pp.47901–47911；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 429；PDF v2 `200`（11 页 / 6,967 词 / 2,263,609 B；`pdftotext` 核 7.03×、2.23×、Top-K、page、16GB/11ms）；xianlun `/abs/2406.10774v1` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：query 感知 KV 页选择 + 7.03× 自注意力加速 + 2.23× 端到端延迟 + 长依赖精度可保持 → serves **zhulong / harness / pretrain / data / SLM**；语言：Jiaming Tang 中文(判据=拼音姓名族属 + 美国 MIT/SJTU 机构)、Yilong Zhao 中文(判据=拼音姓名族属 + 美国 UW/SJTU 机构)、Kan Zhu 中文(判据=拼音姓名族属 + 美国 UW 机构)、Baris Kasikci 英文兜底(判据=土耳其/英语姓名族属 + 美国 UW 机构)、Guangxuan Xiao 中文(既有 #258)、Song Han 中文(既有 #134 韩松)；未发信：PDF 首页通讯 `songhan@mit.edu` / Baris Kasikci（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2406.10774v1` 404）⇒ 只建档。 |
+
+---

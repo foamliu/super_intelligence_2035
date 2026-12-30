@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 13:00 时窗 · r664）**：作者 **4303** 人（编号最大 **4303**，本轮 **+9**）：`#1557 ESRGAN` → 新 **#4295 Xintao Wang / #4296 Ke Yu / #4297 Shixiang Wu / #4298 Jinjin Gu / #4299 Yihao Liu**（5；论文时 CUHK-SenseTime Joint Lab / SIAT-SenseTime Joint Lab, CAS / CUHK-Shenzhen / UCAS〔PDF v2 首页〕；只建档；既有 **#2402 Chao Dong / #1768 Chen Change Loy / #2276 Yu Qiao** 增补 #1557 代表作；**#2403 Xiaoou Tang** 只留史未动）；`#1558 Panoptic Segmentation` → 新 **#4300 Carsten Rother**（1；论文时 HCI/IWR, Heidelberg University, Germany〔PDF v3 首页〕；只建档；既有 **#2191 Alexander Kirillov / #24 Kaiming He / #271 Ross Girshick / #2231 Piotr Dollár** 增补 #1558 代表作）；`#1559 Rethinking the Role of Demonstrations` → 新 **#4301 Xinxi Lyu / #4302 Ari Holtzman / #4303 Mikel Artetxe**（3；论文时 University of Washington / Meta AI〔PDF v2 首页〕；只建档；既有 **#1772 Sewon Min / #231 Mike Lewis / #206 Hannaneh Hajishirzi / #228 Luke Zettlemoyer** 增补 #1559 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 12:00 时窗 · r663）**：作者 **4294** 人（编号最大 **4294**，本轮 **+11**）：`#1554 ASAP7` → 新 **#4284 Lawrence T. Clark / #4285 Vinay Vashishtha / #4286 Lucian Shifren / #4287 Aditya Gujja / #4288 Saurabh Kumar Sinha / #4289 Brian T. Cline / #4290 Chandarasekaran Ramamurthy / #4291 Greg M. Yeric**（8；论文时 Arizona State University / ARM Inc.〔OpenAlex raw affiliations；ScienceDirect PDF 403〕；只建档）；`#1555 RealToxicityPrompts` → 新 **#4292 Samuel Gehman / #4293 Maarten Sap**（2；论文时 University of Washington / Allen Institute for AI；只建档；既有 **#3866 Suchin Gururangan / #2939 Yejin Choi / #202 Noah A. Smith** 增补 #1555 代表作）；`#1556 Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation` → 新 **#4294 Nicholas Léonard**（1；论文时 Université de Montréal；只建档；既有 **#110 Yoshua Bengio / #420 Aaron C. Courville** 增补 #1556 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 10:00 时窗 · r661）**：作者 **4283** 人（编号最大 **4283**，本轮 **+9**）：`#1551 Autoformer` → 新 **#4275 Haixu Wu / #4276 Jiehui Xu / #4277 Jianmin Wang / #4278 Mingsheng Long**（4；论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；只建档）；`#1552 Point Transformer` → 新 **#4279 Li Jiang / #4280 Philip Torr**（2；论文时 The Chinese University of Hong Kong / University of Oxford〔PDF v2 首页〕；只建档；既有 **Hengshuang Zhao #296 / Jiaya Jia #2536 / Vladlen Koltun #2529** 增补 #1552 代表作）；`#1553 Physics-informed neural networks（PINN）` → 新 **#4281 Maziar Raissi / #4282 Paris Perdikaris / #4283 George Em Karniadakis**（3；论文时 Brown University / University of Pennsylvania〔arXiv Part I/II 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 07:00 时窗 · r658）**：作者 **4224** 人（编号最大 **4224**，本轮 **+16**）：`#1542 HyperNetworks` → 0 新（David Ha #373 / Andrew Dai #2141 / Quoc V. Le #247·#446 均既有，增补 #1542 代表作）；`#1543 Risks from Learned Optimization` → 新 **#4209 Chris van Merwijk / #4210 Vladimir Mikulik / #4211 Joar Skalse / #4212 Scott Garrabrant**（4；论文未列个人机构，仅脚注 MIRI 资助；只建档；既有 **Evan Hubinger #2152** 增补 #1543 代表作）；`#1544 Representation Engineering（RepE）` → 新 **#4213 Sarah Chen / #4214 James Campbell / #4215 Phillip Guo / #4216 Alexander Pan / #4217 Xuwang Yin / #4218 Ann-Kathrin Dombrowski / #4219 Shashwat Goel / #4220 Michael J. Byun / #4221 Zifan Wang / #4222 Alex Mallen / #4223 Steven Basart / #4224 Matt Fredrikson**（12；论文时 Center for AI Safety / CMU / UC Berkeley / Stanford / UMD / EleutherAI / Cornell / UPenn / UIUC〔PDF v4 首页〕；只建档；既有 **Andy Zou #504 / Long Phan #4151 / Richard Ren #4166 / Mantas Mazeika #4169 / Nathaniel Li #4154 / Sanmi Koyejo #249 / Dawn Song #1759 / J. Zico Kolter #505 / Dan Hendrycks #187·#545** 增补 #1544 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -886,7 +887,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 末位；arXiv:2104.02057v4 / ICCV 2021；论文时 Facebook AI Research）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · **Panoptic Segmentation（#1558 二作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）** · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 末位；arXiv:2104.02057v4 / ICCV 2021；论文时 Facebook AI Research）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -3575,7 +3576,7 @@
 |:--|:--|
 | 姓名 | Hannaneh Hajishirzi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington + Allen Institute for AI（Ai2）**（OLMoE 末位作者，B 轨 #223） |
-| 代表论文 | **OLMoE**（`2409.02060`）· OLMo（`2402.00838`）· Pythia 系列（作者之一） · **Editing Models with Task Arithmetic**（**#1495** 六作；ICLR 2023，arXiv:2212.04089v3） |
+| 代表论文 | **OLMoE**（`2409.02060`）· OLMo（`2402.00838`）· Pythia 系列（作者之一） · **Editing Models with Task Arithmetic**（**#1495** 六作；ICLR 2023，arXiv:2212.04089v3） · **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 六作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）** |
 | 邮箱 | **`hannaneh@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/hannaneh> `200` / 117,846 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/hannaneh>（`200`；`hajishirzi.github.io` 本轮 `404`） |
 | X 账号 | **未找到**（不猜） |
@@ -3864,7 +3865,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3903,7 +3904,7 @@
 |:--|:--|
 | 姓名 | Mike Lewis（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **Meta AI（论文时期 Facebook AI Research）**（B 轨 #246 BART 一作） |
-| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 末位；ICLR 2020，arXiv:1911.00172v2）** |
+| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 五作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 末位；ICLR 2020，arXiv:1911.00172v2）** |
 | 邮箱 | **未找到**（本轮未核到可确认的现行个人页 / 机构人员页；🚫 不猜 `@fb.com` 地址，🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（`x.com` 不可达；🚫 不猜 handle） |
@@ -4366,7 +4367,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，二作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Panoptic Segmentation（#1558 三作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）**· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，二作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -23952,7 +23953,7 @@
 |:--|:--|
 | 姓名 | Chen Change Loy（`语言=中文(判据=中文姓名族属 + 新加坡 NTU 机构；未发信)`） |
 | 机构 | 论文时 S-Lab, Nanyang Technological University, Singapore〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 三作；arXiv:2109.01134v6 / IJCV 2022）· Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 二作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 CUHK） |
+| 代表论文 | Learning to Prompt for Vision-Language Models（**#1107** 三作；arXiv:2109.01134v6 / IJCV 2022）· Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 二作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 CUHK） · **ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（#1557 七作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2）** |
 | 邮箱 | PDF 2022 旧邮箱 `ccloy@ntu.edu.sg`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24004,7 +24005,7 @@
 |:--|:--|
 | 姓名 | Sewon Min（`语言=韩文(判据=韩语姓名族属 + 美国 UW 机构；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 二作；arXiv:2301.12652v4 / NAACL 2024） |
+| 代表论文 | REPLUG: Retrieval-Augmented Black-Box Language Models（**#1109** 二作；arXiv:2301.12652v4 / NAACL 2024） · **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 一作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29504,7 +29505,7 @@
 |:--|:--|
 | 姓名 | Alexander Kirillov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Alexander Kirillov + FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research (FAIR)〔PDF 首页〕；现况未核 |
-| 代表论文 | Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 四作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） · **Per-Pixel Classification is Not All You Need for Semantic Segmentation（MaskFormer）**（**#1372** 三作 / 末作；NeurIPS 2021 pp.17864–17875，arXiv:2107.06278v2，论文时 Facebook AI Research） |
+| 代表论文 | **Panoptic Segmentation（#1558 一作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）** · Masked-attention Mask Transformer for Universal Image Segmentation（**#1201** 四作；CVPR 2022 pp.1280–1289，arXiv:2112.01527v3） · **Per-Pixel Classification is Not All You Need for Semantic Segmentation（MaskFormer）**（**#1372** 三作 / 末作；NeurIPS 2021 pp.17864–17875，arXiv:2107.06278v2，论文时 Facebook AI Research） |
 | 邮箱 | PDF 首页无个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30062,7 +30063,7 @@
 |:--|:--|
 | 姓名 | Piotr Dollár（`英文(判据=波兰/欧美姓名族属 + 美国 Facebook 机构，判据冲突⇒英文兜底；未发信)`） |
 | 机构 | 论文时 Facebook〔PDF 首页〕；现况未核 |
-| 代表论文 | Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） · **Rethinking ImageNet Pre-training（#1237，三作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 六作；arXiv:1504.00325v2，2015；论文时 Facebook AI Research）** |
+| 代表论文 | **Panoptic Segmentation（#1558 末位；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）** · Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour（**#1210** 二作；arXiv:1706.02677v2） · **Rethinking ImageNet Pre-training（#1237，三作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Microsoft COCO Captions: Data Collection and Evaluation Server（#1442 六作；arXiv:1504.00325v2，2015；论文时 Facebook AI Research）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30692,7 +30693,7 @@
 |:--|:--|
 | 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） · **BEVFormer**（**#1500** 七作；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十五作；CVPR 2023） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（#1557 八作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2）** · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） · **BEVFormer**（**#1500** 七作；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十五作；CVPR 2023） |
 | 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32330,7 +32331,7 @@
 |:--|:--|
 | 姓名 | Chao Dong（`语言=中文(判据=拼音姓名族属 Chao Dong + 中国香港 The Chinese University of Hong Kong 机构；未发信)`） |
 | 机构 | 论文时 The Chinese University of Hong Kong (CUHK), Hong Kong〔PDF 首页〕；现况未核 |
-| 代表论文 | Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 一作；arXiv:1501.00092v3 / IEEE TPAMI 2016） |
+| 代表论文 | Image Super-Resolution Using Deep Convolutional Networks（SRCNN；**#1248** 一作；arXiv:1501.00092v3 / IEEE TPAMI 2016） · **ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（#1557 六作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2）** |
 | 邮箱 | PDF 首页明文 2015 旧邮箱 `dc012@ie.cuhk.edu.hk`（仅记录，不用于联系；不猜现行地址） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -57673,5 +57674,123 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：STE 与四类梯度估计器对比（条件计算 α=10%；MNIST ST test 1.39% 最优；测试阈值校准）→ serves **pretrain / SLM / zhulong / harness / posttrain / data**；未发信：无 xianlun 中文版（`/abs/1308.3432v1`、`/abs/1308.3432` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+### 4295. Xintao Wang（待跟踪（只建档）· ESRGAN #1557 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xintao Wang（`语言=中文(判据=拼音姓名族属 Xintao Wang + 中国香港 CUHK-SenseTime 机构；未发信)`） |
+| 机构 | 论文时 CUHK-SenseTime Joint Lab, The Chinese University of Hong Kong〔PDF v2 首页〕；现况未核 |
+| 代表论文 | ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（**#1557** 一作；ECCV 2018 Workshops LNCS pp.63–79，DOI `10.1007/978-3-030-11021-5_5`，arXiv:1809.00219v2） |
+| 邮箱 | PDF v2 首页明文 `wx016@ie.cuhk.edu.hk`（2018 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ESRGAN（无 BN RRDB + RaGAN + 激活前感知损失；PIRM2018-SR region 3 第一）→ serves **vision / designflow / harness / data / pretrain**；未发信：无 xianlun 中文版（`/abs/1809.00219v1`、`v2` 404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4296. Ke Yu（待跟踪（只建档）· ESRGAN #1557 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ke Yu（`语言=中文(判据=拼音姓名族属 Ke Yu + 中国香港 CUHK-SenseTime 机构；未发信)`） |
+| 机构 | 论文时 CUHK-SenseTime Joint Lab, The Chinese University of Hong Kong〔PDF v2 首页〕；现况未核 |
+| 代表论文 | ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（**#1557** 二作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2） |
+| 邮箱 | PDF v2 首页明文 `yk017@ie.cuhk.edu.hk`（2018 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ESRGAN（超分 GAN 基线）→ serves **vision / designflow / harness / data / pretrain**；未发信：无 xianlun 中文版（404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4297. Shixiang Wu（待跟踪（只建档）· ESRGAN #1557 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shixiang Wu（`语言=中文(判据=拼音姓名族属 Shixiang Wu + 中国深圳 SIAT-SenseTime 机构；未发信)`） |
+| 机构 | 论文时 SIAT-SenseTime Joint Lab, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences〔PDF v2 首页〕；现况未核 |
+| 代表论文 | ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（**#1557** 三作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2） |
+| 邮箱 | PDF v2 首页明文 `sx.wu@siat.ac.cn`（2018 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ESRGAN（超分 GAN 基线）→ serves **vision / designflow / harness / data / pretrain**；未发信：无 xianlun 中文版（404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4298. Jinjin Gu（待跟踪（只建档）· ESRGAN #1557 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinjin Gu（`语言=中文(判据=拼音姓名族属 Jinjin Gu + 中国香港 CUHK-Shenzhen 机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong, Shenzhen〔PDF v2 首页〕；现况未核 |
+| 代表论文 | ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（**#1557** 四作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2） |
+| 邮箱 | PDF v2 首页明文 `115010148@link.cuhk.edu.cn`（2018 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ESRGAN（超分 GAN 基线）→ serves **vision / designflow / harness / data / pretrain**；未发信：无 xianlun 中文版（404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4299. Yihao Liu（待跟踪（只建档）· ESRGAN #1557 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yihao Liu（`语言=中文(判据=拼音姓名族属 Yihao Liu + 中国科学院大学机构；未发信)`） |
+| 机构 | 论文时 University of Chinese Academy of Sciences〔PDF v2 首页〕；现况未核 |
+| 代表论文 | ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（**#1557** 五作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2） |
+| 邮箱 | PDF v2 首页明文 `liuyihao14@mails.ucas.ac.cn`（2018 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ESRGAN（超分 GAN 基线）→ serves **vision / designflow / harness / data / pretrain**；未发信：无 xianlun 中文版（404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4300. Carsten Rother（待跟踪（只建档）· Panoptic Segmentation #1558 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carsten Rother（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 德国 Heidelberg University 机构；未发信)`） |
+| 机构 | 论文时 HCI/IWR, Heidelberg University, Germany〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Panoptic Segmentation（**#1558** 四作；CVPR 2019 pp.9396–9405，DOI `10.1109/CVPR.2019.00963`，arXiv:1801.00868v3） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Panoptic Segmentation（统一 stuff+things；PQ=SQ×RQ）→ serves **vision / harness / designflow / data / pretrain**；未发信：无 xianlun 中文版（`/abs/1801.00868v1`、`v3` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4301. Xinxi Lyu（待跟踪（只建档）· Rethinking the Role of Demonstrations #1559 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinxi Lyu（`语言=中文(判据=拼音姓名族属 Xinxi Lyu + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 二作；EMNLP 2022 pp.11048–11064，DOI `10.18653/v1/2022.emnlp-main.759`，arXiv:2202.12837v2） |
+| 邮箱 | PDF v2 未单列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 演示 gold labels 非必需（随机标签仅掉 0–5%）；关键驱动为标签空间/输入分布/格式 → serves **harness / pretrain / posttrain / zhulong / data**；未发信：无 xianlun 中文版（`/abs/2202.12837v1`、`v2` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4302. Ari Holtzman（待跟踪（只建档）· Rethinking the Role of Demonstrations #1559 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ari Holtzman（`语言=英文(判据=英语姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 三作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2） |
+| 邮箱 | PDF v2 首页仅列组邮箱 `{sewon,alrope,ahai,hannaneh,lsz}@cs.washington.edu`（2022 旧邮箱，未逐人对应，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 演示成分分析（12 模型 26 数据集；格式/标签空间/输入分布）→ serves **harness / pretrain / posttrain / zhulong / data**；未发信：无 xianlun 中文版（404 已核）+ 仅组旧邮箱 ⇒ 只建档。 |
+
+### 4303. Mikel Artetxe（待跟踪（只建档）· Rethinking the Role of Demonstrations #1559 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mikel Artetxe（`语言=西班牙语称谓问候+英文正文(判据=西班牙/巴斯克姓名族属 Mikel Artetxe + 美国 Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 四作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2） |
+| 邮箱 | PDF v2 首页明文 `artetxe@meta.com`（2022 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 演示成分分析（随机标签仅掉 0–5%；格式/标签空间/输入分布）→ serves **harness / pretrain / posttrain / zhulong / data**；未发信：无 xianlun 中文版（404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
 
 ---
