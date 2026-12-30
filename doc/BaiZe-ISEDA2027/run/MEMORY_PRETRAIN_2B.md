@@ -1,26 +1,6 @@
 WAITING: 0
-> 📋 **心跳（17:21·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~655k 途中/700000**（master.log 17:20 仍写·step **7.96–8.67s≈8.3s**·TFLOP/s 836–911·**0 NaN**）·ckpt **654000 ✅ 已落盘（13:01；latest_checkpointed_iteration.txt=654000）→656000 推进中**（iter_0656000 未生成，预计 ~17:43 落盘）·**inbox 无 pretrain 令**（RUN 373/374 TARGET=29 均 harness 只读诊断；`.last_run_id.12`=372/.17=374 均非本线）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ Avg=20.50%**（eval 在 `.29`：L1 autoq PID **97595** / L2 autoq PID **142835** 均活；`.12` 无 autoq ✅）·train 活（`.12` pretrain_launcher PID **2011678**·master_addr=10.239.2.12·blockwise FP8+flash 冻结未变）·`.12` 8 卡 util **88–100%** ~75G/卡（核验✅）·`.12` relay v2 活（PID **693857**·ppid=1·etime 13d）·next **ckpt 656000（~17:43）/ eval 660000**
-> 📦 17:15 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 17:12 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 17:05 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 17:02 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:58 / 16:52 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:51 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:44 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:42 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:32 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:30 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:16 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:13 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:08 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:06 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 16:02 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 15:56 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 15:46/15:49/15:52 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 15:43 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 15:42 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 15:28 心跳已归档 → daily-memories/2026-12-30.md。
-> 📦 15:25 心跳已归档 → daily-memories/2026-12-30.md。
+> 📋 **心跳（17:23·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~656k 途中/700000**（master.log 17:22 仍写·step **7.8–8.7s≈8.2s**·TFLOP/s 836–926·**0 NaN**）·ckpt **654000 ✅ 已落盘**（latest_checkpointed_iteration.txt=654000）→**656000 推进中**（iter_0656000 未生成，~17:43 落盘）·**inbox 无 pretrain 令**（`.last_run_id.12`=372/.17=374 均非本线）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ Avg=20.50%**（eval 在 `.29`：L1 autoq PID **97595** / L2 autoq PID **142835** 均活；`.12` 无 autoq ✅）·train 活（`.12` torchrun rank0 PID **2003902**·pretrain_launcher 活·master_addr=10.239.2.12·blockwise FP8+flash 冻结未变）·`.12` 8 卡 util **91–100%** ~75G/卡（核验✅）·`.12` relay v2 活（PID **693857**）·next **ckpt 656000（~17:43）/ eval 660000**
+> 📦 17:21 及 17:15/17:12/17:05/17:02/16:58/16:52/16:51/16:44/16:42/16:32/16:30/16:16/16:13/16:08/16:06/16:02/15:56/15:52/15:49/15:46/15:43/15:42/15:28/15:25 心跳已归档 → daily-memories/2026-12-30.md。
 > ⚠️ **git 误扫事故（15:31 已修复）**：本轮 daily-memories 提交（`dd2c69fcb7`）在共享树 `git commit` 时把 vision 的 stale `MEMORY_VISION.md`（Step9000）卷入，回滚了 vision 15:29 的 Step10900 更新。已用 worktree 隔离 `7d2a603102` 恢复至 `c089f552d6`。**教训：本线任何 commit 一律走 worktree 隔离，🚫 不在共享树直接 `git commit`（会 sweep 索引里别线 stale 文件）。**
 > 📦 15:16 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 15:13/15:07/15:04 心跳已归档 → daily-memories/2026-12-30.md。
