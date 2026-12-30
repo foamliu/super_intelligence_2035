@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 05:25 · **心跳·650k pipeline Stage2 训练中（Step 59800/150K·39.9%·2.2 samples/s·loss 0.21–4.74 normal·ETA~16:48·ckpt-58000 saved·PID 2657697 健康·GPU7 28.9GB/99% util·pipeline PID 2188752 + monitor PID 2784672 均 alive·训练日志含间歇性 OOM 警告（长序列偶发·非致命·checkpoint 持续推进 56K→58K）·eval_rice.py 三处 bug 修复已确认在位·pipeline 完成后自动生成 650k vs 600k HTML 报告·600k eval 耗时参考=36min·总 pipeline ETA~17:25·inbox 无 vision 新令（RUN 373/374 target .29 harness·与本线无关）·GPU6 idle·research daily 12-31 已读：vision 建议 #46990 隐蔽通信检测+#1588 视觉→代码固定截图分辨率+#1590 编码器评测两档同报+#1598 MobileViT 轻量对照 纳入后续优化候选）**：
+> 🚀 opencode session 2026-12-31 05:28 · **心跳·650k pipeline Stage2 训练中（Step 60400/150K·40.3%·2.2 samples/s·loss 0.02–4.74 normal·ETA~16:48·ckpt-60000 saved·PID 2657697 健康·GPU7 36.4GB/100% util·pipeline PID 2188752 + monitor PID 2784672 均 alive·eval_rice.py 三处 bug 修复已确认在位·pipeline 完成后自动生成 650k vs 600k HTML 报告·600k eval 耗时参考=36min·总 pipeline ETA~17:25·inbox 无 vision 新令（RUN 373/374 target .29 harness·与本线无关）·GPU6 idle·research daily 12-31 已读：vision 建议 #46990 隐蔽通信检测+#1588 视觉→代码固定截图分辨率+#1590 编码器评测两档同报+#1598 MobileViT 轻量对照 纳入后续优化候选）**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 ✅(21:48·59000 steps·avg loss 1.7900) → **Stage2 训练中**(21:48 启动·PID 2657697·Step 59800/150K·39.9%·2.2 samples/s·ckpt-58000 saved·ETA~12-31 16:48) → 13 bench eval → Stage1.5 eval → 对比打印。总 ETA ≈ **12-31 17:25**。
+> ② **650k+RiCEViT pipeline**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 ✅(21:48·59000 steps·avg loss 1.7900) → **Stage2 训练中**(21:48 启动·PID 2657697·Step 60400/150K·40.3%·2.2 samples/s·ckpt-60000 saved·ETA~12-31 16:48) → 13 bench eval → Stage1.5 eval → 对比打印。总 ETA ≈ **12-31 17:25**。
 > ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含**三个** bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1% + InfoVQA `vqa_match answer_stripped` 0%→16%），650k 用同修复版出分可直接对比 600k 基线。
 > ④ **600k rescored 基线 = avg 21.72%**（12-30 22:39 落盘 `baize2b_mllm_600k_rice/eval_13bench_fixed/summary_rice_600k_rice_stage2_13bench_rescored.json`：ai2d=33/blink=48/chartqa=8/countbench=14/docvqa=4/infovqa=16/mmmu=14/mmmu_pro=10/mme=58/mmstar=37/ocrbench=1/realworldqa=21/waveview=18.33）。旧口径 20.49%（infovqa=0）已作废，引用 21.72%。
 > ⑤ **训练数据审计完成**（落盘 `baize2b_mllm_630k/data_audit_report.json`）：Stage2 counting 5.1%/chart 0.7%/ocr 5.5% 解释短板。
@@ -54,10 +54,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline Stage2 训练中✅（Step 59800/150K·39.9%·2.2 samples/s·ETA~12-31 16:48）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
+| PHASE | **12-30 用户令·650k pipeline Stage2 训练中✅（Step 60400/150K·40.3%·2.2 samples/s·ETA~12-31 16:48）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage2 训练中（PID 2657697·Step 59800/150K·2.2 samples/s·ETA~12-31 16:48）。pipeline 脚本（PID 2188752）自动推进 Stage2→13bench eval→Stage1.5 eval→对比打印。monitor_and_report.sh（PID 2784672）监控 pipeline 完成后自动生成 650k vs 600k HTML 报告。训练日志含间歇性 OOM 警告（长序列偶发·非致命·checkpoint 持续推进 56K→58K）。 |
+| 当前动作 | 650k+RiCEViT Stage2 训练中（PID 2657697·Step 60400/150K·2.2 samples/s·ETA~12-31 16:48）。pipeline 脚本（PID 2188752）自动推进 Stage2→13bench eval→Stage1.5 eval→对比打印。monitor_and_report.sh（PID 2784672）监控 pipeline 完成后自动生成 650k vs 600k HTML 报告。 |
 | 下一步 | pipeline 自动推进 Stage2→13 benchmark eval。总 ETA ≈ 12-31 17:25。600k rescored 基线（avg=21.72%）已就绪待对比。 |
 | 阻塞 | 无。pipeline 自动推进。watcher 已 kill（任务完成）。 |
-| 更新 | **2026-12-31 05:25**：Stage2 Step 59800/150K·39.9%·2.2 samples/s·ETA~12-31 16:48。pipeline PID 2188752 + monitor PID 2784672 均 alive。GPU7 28.9GB/99% util。GPU6 idle。训练日志含间歇性 OOM 警告（长序列偶发·非致命·checkpoint 持续推进 56K→58K）。inbox 无 vision 新令（RUN 373/374 target .29 harness·与本线无关）。research daily 12-31 已读：vision 建议 #46990/#1588/#1590/#1598 纳入后续优化候选。 |
+| 更新 | **2026-12-31 05:28**：Stage2 Step 60400/150K·40.3%·2.2 samples/s·ETA~12-31 16:48。pipeline PID 2188752 + monitor PID 2784672 均 alive。GPU7 36.4GB/100% util。GPU6 idle。inbox 无 vision 新令（RUN 373/374 target .29 harness·与本线无关）。research daily 12-31 已读：vision 建议 #46990/#1588/#1590/#1598 纳入后续优化候选。 |
