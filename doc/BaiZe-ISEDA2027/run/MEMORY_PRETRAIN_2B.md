@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（10:45·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~654000 推进中/700000**（master.log 10:45:46 仍写·step **7.85–8.15s≈8.0s**·TFLOP/s 889–924·tail2000 **0 NaN/0 skip/0 OOM**）·**ckpt 652000 ✅ 已落盘→654000 途中**（`latest_checkpointed_iteration.txt`=652000·`iter_0652000` 目录在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372/.17=374 非本线）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ COMPLETE Avg=20.5%**·train 进程活（`.12` 46 进程=train.sh+launcher+worker）·`.12` relay v2 活（PID **693857**·ppid=1·13d15h）·`.12` 无 autoq ✅（eval 在 `.29` L1 97595/L2 142835 活·sleeping 等 654000）·`.12` 内存 avail ~40G（S2 32-worker 固有·内存根治待 S3/Decay）·next ckpt/eval **654000**
+> 📋 **心跳（10:49·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~654000 推进中/700000**（master.log 10:49 仍写·step **7.85–8.30s≈8.0s**·TFLOP/s 873–924·tail2000 **0 NaN/0 skip/0 OOM**）·**ckpt 652000 ✅ 已落盘→654000 途中**（`latest_checkpointed_iteration.txt`=652000·`iter_0652000` 目录在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断·`.last_run_id.12`=372 非本线）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ COMPLETE Avg=20.5%**·train 进程活（`.12` 16 卡全 100% util ~75G/卡·launcher+worker 6 进程）·`.12` relay v2 活（PID **693857**·ppid=1）·`.12` 无 autoq ✅（eval 在 `.29` L1 97595/L2 142835 活·sleeping 等 654000）·`.12` 内存 avail **63G**（S2 32-worker 固有·内存根治待 S3/Decay）·next ckpt/eval **654000**
+> 📦 10:45 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 10:40/10:42 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 10:37 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 10:33 心跳已归档 → daily-memories/2026-12-30.md。
