@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10-way 消融实验报告（500 cases · deepseek-v4-pro-cloud · arm0-9）</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+       max-width: 1400px; margin: 0 auto; padding: 20px; color: #222; line-height: 1.6; }
+h1 { color: #1a3a5c; border-bottom: 3px solid #1a3a5c; padding-bottom: 8px; font-size: 1.5em; }
+h2 { color: #1a3a5c; margin-top: 32px; font-size: 1.2em; border-left: 4px solid #4a90d9; padding-left: 10px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.85em; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: center; }
+th { background: #1a3a5c; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f4f7fa; }
+.note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 14px; margin: 12px 0; font-size: 0.9em; }
+.obs { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 10px 14px; margin: 10px 0; font-size: 0.9em; }
+.meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+.selfcheck { background: #e3f2fd; border: 2px solid #1976d2; padding: 12px 16px; margin: 12px 0; font-size: 0.95em; }
+</style></head><body>
+<h1>10-way 消融实验报告（500 cases · deepseek-v4-pro-cloud · arm0-9）</h1>
+
+<div class="meta">
+生成时间：2026-12-30 10:43 ｜ 模型：deepseek-v4-pro-cloud ｜ Run Tag：1213_deepseek6x500（arm0-5/arm7-9） / 1222_deepseek6x500_arm6_en（arm6） ｜ 固定 ablation set N=500 ｜ 清单 sha256：a6b0fd7c8c2969a0...<br>
+arm0-3 = zhulong（policy x thinking 2×2=4）；arm4 = cline-patched 基线；arm5 = Qiming 中文基线；arm6 = Qiming 英文；<b>arm7 = opencode / arm8 = Pi / arm9 = codex</b>。
+唯一自变量 = harness / policy / thinking；arm6 相对 arm5 的唯一自变量增量 = system prompt 语言；arm7/8/9 相对 arm4/5/6 的增量 = 完全不同的 harness（system prompt / 工具集均不同，见脚注版本号）。
+</div>
+
+<div class="selfcheck"><strong>Policy 配置动态校验（防再犯机制①）</strong>：arm0=<b>OK (no audit, no policy)</b>; arm1=<b>OK (no audit, no policy)</b>; arm2=<b>OK (ready=510 deny=613)</b>; arm3=<b>OK (ready=502 deny=585)</b>; arm4=<b>OK (no audit, no policy)</b>; arm5=<b>OK (no audit, no policy)</b>; arm6=<b>OK (no audit, no policy)</b>; arm7=<b>OK (no audit, no policy)</b>; arm8=<b>OK (no audit, no policy)</b>; arm9=<b>OK (no audit, no policy)</b>;</div>
+
+<h2>核心结论</h2>
+<div class="obs" style="background:#e6f7ff;border-left-color:#1890ff">
+<p><strong>1. Policy 引擎</strong>：有 policy 评分比无 policy 高 +0.1pp，token 用量省 -52.8%。</p>
+<p><strong>2. Thinking</strong>：medium 评分比 low 高 +0.9pp，token 增 -6.4%。</p>
+<p><strong>3. cline-patched 基线（arm4）</strong>：评分比 zhulong 最强臂 arm3 高 +12.0pp，token 用量省 30.5%。</p>
+<p><strong>4. Qiming 基线（arm5，中文）</strong>：评分比 arm3 高 +18.0pp，token 用量省 63.6%。</p>
+<p><strong>5. 语言（arm6 英文 vs arm5 中文）</strong>：英文评分比中文 +9.0pp（80.4%→89.4%），救回率 75.5%（74/98，中文 fail→英文 pass），退化 29，McNemar 配对 b=74/c=29 p=0.0 ⇒ 显著。</p>
+<p><strong>6. opencode（arm7）</strong>：Pass@1 76.4%（382/500），vs arm4(cline-patched) +2.0pp (p=0.2253)；arm5(qiming 中文) -4.0pp (p=0.0817)；arm6(qiming 英文) -13.0pp (p=0.0)。</p><p><strong>7. pi（arm8）</strong>：Pass@1 79.2%（396/500），vs arm4(cline-patched) +4.8pp (p=0.0105)；arm5(qiming 中文) -1.2pp (p=0.587)；arm6(qiming 英文) -10.2pp (p=0.0)。</p><p><strong>8. codex（arm9）</strong>：Pass@1 61.0%（305/500），vs arm4(cline-patched) -13.4pp (p=0.0)；arm5(qiming 中文) -19.4pp (p=0.0)；arm6(qiming 英文) -28.4pp (p=0.0)。</p>
+</div>
+
+<h2>主表：10 臂 Pass@1 + Token 成本（1213_deepseek6x500 + 1222_deepseek6x500_arm6_en，500 cases，去重后）</h2>
+<table>
+<thead><tr><th rowspan="2">臂</th><th rowspan="2">配置</th><th rowspan="2">n</th>
+<th colspan="2">Pass@1</th>
+<th rowspan="2">ERROR</th><th rowspan="2">ABSENT</th><th rowspan="2">空patch(infra)</th><th rowspan="2">Token 覆盖</th>
+<th colspan="5">Token 使用（去重后）</th>
+<th colspan="2">每 case token</th></tr>
+<tr><th>resolved</th><th>Pass@1</th>
+<th>Input tok</th><th>Output tok</th><th>Total tok</th><th>API calls</th><th>tok/解题</th>
+<th>Mean</th><th>Median</th></tr></thead>
+<tbody><tr><td>arm6</td><td>qiming/none/none（英文）</td><td>500</td><td>447/500</td><td><strong>89.4%</strong></td><td>0</td><td>0</td><td>21(0)</td><td>500/500</td><td>2.27B</td><td>11.6M</td><td>2.28B</td><td>37,304</td><td>5.1M</td><td>4.6M</td><td>1.0M</td></tr>
+<tr><td>arm5</td><td>qiming/none/none（中文）</td><td>500</td><td>402/500</td><td><strong>80.4%</strong></td><td>0</td><td>0</td><td>18(0)</td><td>500/500</td><td>936.3M</td><td>19.9M</td><td>956.2M</td><td>30,028</td><td>2.4M</td><td>1.9M</td><td>874.6K</td></tr>
+<tr><td>arm8</td><td>pi/none/默认（默认）</td><td>500</td><td>396/500</td><td><strong>79.2%</strong></td><td>0</td><td>0</td><td>32(0)</td><td>500/500</td><td>2.25B</td><td>26.9M</td><td>2.28B</td><td>74,992</td><td>5.8M</td><td>4.6M</td><td>2.1M</td></tr>
+<tr><td>arm7</td><td>opencode/none/默认（默认）</td><td>500</td><td>382/500</td><td><strong>76.4%</strong></td><td>0</td><td>0</td><td>7(0)</td><td>500/500</td><td>1.90B</td><td>23.0M</td><td>1.92B</td><td>47,997</td><td>5.0M</td><td>3.8M</td><td>1.5M</td></tr>
+<tr><td>arm4</td><td>cline-patched/none/medium</td><td>500</td><td>372/500</td><td><strong>74.4%</strong></td><td>0</td><td>0</td><td>1(0)</td><td>496/500</td><td>1.80B</td><td>25.1M</td><td>1.82B</td><td>51,418</td><td>4.9M</td><td>3.6M</td><td>1.9M</td></tr>
+<tr><td>arm1</td><td>zhulong/none/medium</td><td>500</td><td>318/500</td><td><strong>63.6%</strong></td><td>0</td><td>0</td><td>61(0)</td><td>486/500</td><td>1.55B</td><td>27.1M</td><td>1.58B</td><td>29,047</td><td>5.0M</td><td>3.2M</td><td>2.3M</td></tr>
+<tr><td>arm2</td><td>zhulong/policy/low</td><td>500</td><td>314/500</td><td><strong>62.8%</strong></td><td>0</td><td>0</td><td>45(0)</td><td>498/500</td><td>2.60B</td><td>27.8M</td><td>2.62B</td><td>39,651</td><td>8.4M</td><td>5.2M</td><td>3.6M</td></tr>
+<tr><td>arm3</td><td>zhulong/policy/medium</td><td>500</td><td>312/500</td><td><strong>62.4%</strong></td><td>0</td><td>0</td><td>59(0)</td><td>500/500</td><td>2.60B</td><td>27.9M</td><td>2.62B</td><td>38,980</td><td>8.4M</td><td>5.2M</td><td>3.8M</td></tr>
+<tr><td>arm0</td><td>zhulong/none/low</td><td>500</td><td>307/500</td><td><strong>61.4%</strong></td><td>0</td><td>0</td><td>67(0)</td><td>500/500</td><td>1.83B</td><td>30.1M</td><td>1.86B</td><td>33,824</td><td>6.1M</td><td>3.7M</td><td>2.9M</td></tr>
+<tr><td>arm9</td><td>codex/none/默认（默认）</td><td>500</td><td>305/500</td><td><strong>61.0%</strong></td><td>0</td><td>1</td><td>78(43)</td><td>456/500</td><td>8.48B</td><td>38.3M</td><td>8.52B</td><td>105,496</td><td>27.9M</td><td>17.1M</td><td>5.9M</td></tr>
+</tbody></table>
+<div class="meta">
+ERROR = eval 容器基础设施失败数（eval JSON infra_or_quota）；ABSENT = 缺失 prediction 文件数（n - 实际文件数）；空patch(infra) = prediction 存在但 patch 为空（其中 infra = total_tokens=0 的子集）。<br>
+tok/解题 = total_tokens / resolved 数。Mean/Median = 每 case token 均值/中位数（含 0-token case）。arm6 的 ERROR/ABSENT/空patch/token 与 arm0-5 同口径（eval_ablate_arm6_* 的 infra_or_quota 计入 ERROR 列）。
+</div>
+
+<h2>归档信息</h2>
+
+<div class="note">
+<p><strong>打包 trace</strong>：<code>/nas_inference/app.e0031982/harness_traces/archive/traces_1213_deepseek6x500.tar.gz</code> （342.6 MB，SHA256 <code>89d44e9b63bc73f82d3175207d3a7b29c335b5fe966fc5cd012f28bff5898809</code>）</p>
+<p><strong>覆盖范围</strong>：run_tag=<code>1213_deepseek6x500</code>（arm0-5），
+arm=6，case 总数=2995，
+trace 总大小=6.8 GB。</p>
+<table class="table" style="width:100%;font-size:12px;">
+<tr><th>arm</th><th>trace 目录</th><th>case 数</th><th>大小</th></tr>
+<tr><td>arm0</td><td><code>cline_data_ablate_0_1213_deepseek6x500</code></td><td>499</td><td>1.6 GB</td></tr>
+<tr><td>arm1</td><td><code>cline_data_ablate_1_1213_deepseek6x500</code></td><td>499</td><td>1.5 GB</td></tr>
+<tr><td>arm2</td><td><code>cline_data_ablate_2_1213_deepseek6x500</code></td><td>499</td><td>1.6 GB</td></tr>
+<tr><td>arm3</td><td><code>cline_data_ablate_3_1213_deepseek6x500</code></td><td>499</td><td>1.8 GB</td></tr>
+<tr><td>arm4</td><td><code>cline_data_ablate_4_1213_deepseek6x500</code></td><td>499</td><td>329.3 MB</td></tr>
+<tr><td>arm5</td><td><code>qiming_arm5_sessions_1213_deepseek6x500</code></td><td>500</td><td>55.2 MB</td></tr>
+
+</table>
+<p>arm6（qiming 英文）trace 单独隔离：<code>qiming_arm6_sessions_1222_deepseek6x500_arm6_en</code>（NFS，按 run_tag 隔离）。</p>
+</div>
+<div class="note"><p>本次 10×500 评测的 agent 交互轨迹 / session / audit log 一律落 NFS 持久盘（用户令 2026-12-11）：<br>
+• <strong>cline/zhulong session data</strong>：<code>/nas_inference/app.e0031982/harness_traces/cline_data_ablate_&lt;id&gt;_1213_deepseek6x500/</code><br>
+• <strong>qiming（arm5 中文）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm5_sessions_1213_deepseek6x500/</code><br>
+• <strong>qiming（arm6 英文）session</strong>：<code>/nas_inference/app.e0031982/harness_traces/qiming_arm6_sessions_1222_deepseek6x500_arm6_en/</code><br>
+• <strong>arm7/8/9（opencode/pi/codex）</strong>：<code>/dev/shm/harness_verified_full_ablate_arm&lt;id&gt;_1213_deepseek6x500/workdirs/</code>（git workdir，可 re-clone）；per-arm gw_proxy usage log <code>/tmp/gw_proxy_usage_1213_deepseek6x500_arm&lt;id&gt;.jsonl</code><br>
+• <strong>policy audit</strong>：<code>/tmp/zhulong_policy_*/policy_audit.ndjson</code>（arm2/3）、<code>/tmp/cline_policy_*/policy_audit.ndjson</code>（arm4 应为空）<br>
+• <strong>git workdir</strong>（可 re-clone，非留档）：<code>/dev/shm/harness_verified_full_ablate_&lt;id&gt;_1213_deepseek6x500/workdirs/</code><br>
+<b>harness 版本 / 命令行</b>：opencode v1.19.6（<code>opencode run --dir &lt;wd&gt; --model gw/deepseek-v4-pro-cloud --auto</code>，prompt 已 strip GitHub URL + 加「必须编辑现有文件」5 条指令）；Pi v1.6.1（<code>bun cli.js -p --provider gw --model deepseek-v4-pro-cloud</code>，print mode）；codex 0.172.0（<code>codex exec --cd &lt;wd&gt; --model deepseek-v4-pro-cloud --sandbox workspace-write --skip-git-repo-check --json</code>，Responses API 经 gw_proxy 翻译）。<br>
+如需评测轨迹或 audit log 进行深入分析，请联系 Paul Liu。</p></div>
+
+</body></html>
