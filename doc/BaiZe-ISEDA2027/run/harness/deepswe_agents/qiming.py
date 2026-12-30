@@ -115,7 +115,7 @@ class QimingAgent(GwProxyInstalledAgent):
             f"--cwd {shlex.quote(cwd)} --lang {shlex.quote(self._lang)} --json"
         )
 
-        result = await environment.exec(command=cmd, env=env)
+        result = await self.exec_as_agent(environment, command=cmd, env=env)
 
         context.metadata = {
             "stdout": result.stdout or "",

@@ -128,7 +128,7 @@ class PiAgent(GwProxyInstalledAgent):
             f"{shlex.quote(instruction)})"
         )
 
-        result = await environment.exec(command=cmd, env=env)
+        result = await self.exec_as_agent(environment, command=cmd, env=env)
 
         context.metadata = {
             "stdout": result.stdout or "",
