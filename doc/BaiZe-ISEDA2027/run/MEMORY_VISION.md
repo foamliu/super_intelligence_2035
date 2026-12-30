@@ -1,4 +1,16 @@
-  WAITING: 1
+  WAITING: 0
+
+> 🚀 opencode session 2026-12-30 12:0x · **心跳·650k ckpt 已落盘 ✅·watcher 自动启动 650k pipeline·Stage1 训练进行中**：
+> ① **650k 用户令已执行中**：`hf_iter_650000` 10:45 落盘 NFS，watcher PID 1217142 自动检测并于 10:46 启动 `run_pipeline_630k.sh`（LLM=650k + RiCEViT + 13 benchmark）。
+> ② **Stage1 训练健康**：PID 2188755 · GPU7（39.7GB·100%）· step 4860/11994（~40%）· loss ~3.7 avg · 2.5 samples/s · 每 500 step 存 ckpt（最新 checkpoint-4000）· 偶发 OOM warning（框架自动重试，训练未中断）· ETA Stage1 ≈ 13:45。
+> ③ **pipeline 全自动**：Stage1 → Stage1.5（LoRA r=64·max_steps 59000）→ Stage2 → 13 benchmark eval。无需人工介入。
+> ④ **并行 L2 base 650k**：`run_base_l2_600k_650k.sh`（PID 2224350）跑 gsm8k（limit 100），捕获 650k 基座 L2。
+> ⑤ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(97-99%) · 6=空闲(4MiB) · 7=vision Stage1(100%·39.7GB)。load~194 · /nas_data 15TB free。
+> ⑥ **inbox 无 vision 令**（顶部块为 posttrain 隧道只读诊断 RUN 325）。
+> ⑦ **research daily 12-30**：vision 建议=跨模态蒸馏先修评测工具(已闭合)·权重插值·MInference 稀疏 prefill — 后两者为参考输入，无新指令。
+> **WAITING: 0**（650k pipeline 运行中 · watcher + pipeline 自动推进 · 待 Stage 全部完成后出 13 benchmark 报告）。
+
+> 📦 12-30 04:3x~10:0x 心跳（watcher 存活+HF 未落盘·SSH 超时）已归档至 `daily-memories-vision/2026-12-30.md`。
 
 > 🚀 opencode session 2026-12-30 10:0x · **心跳·watcher ~1天存活·HF 仍 latest=600k·无新令·SSH .12 超时=infra**：
 > ① **watcher**：PID 1217142（etime ~1天）存活，每 60s 轮询，接受 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7 · eval_rice.py 已修复 7 bug）。
