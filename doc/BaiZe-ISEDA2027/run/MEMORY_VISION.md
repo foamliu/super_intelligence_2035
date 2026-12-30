@@ -1,6 +1,15 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-30 09:0x · **心跳·630k pipeline eval_rice.py bug 修复同步 ✅**：
+> 🚀 opencode session 2026-12-30 10:0x · **心跳·watcher 1天存活·HF 仍 latest=600k·无新令**：
+> ① **watcher**：PID 1217142（etime 1-00:20:17）存活，每 60s 轮询，接受 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7 · eval_rice.py 已修复 7 bug）。
+> ② **HF 导出阻塞**：NFS 上仅 480k-600k（5个）。pretrain iter 648k→650k 推进中·step ~8.0s·ETA ~2027-01-03。SSH .12 超时=infra。HF 导出滞后。
+> ③ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=空闲(0MiB) · 7=空闲(0MiB)。load~185 · /nas_data 15TB free。
+> ④ **inbox 无 vision 令**（RUN 373/374 TARGET=.29 harness 只读诊断）。
+> ⑤ **12-29 调研令 ✅ 已交付**（`reports/report_vision_optimization_survey_zh.html` 34.8KB + JSON 28.3KB）。
+> ⑥ **research daily 12-30**：vision 建议=跨模态蒸馏先修评测工具(#2612.44510)·behavior-preserving 权重插值·MInference 稀疏 prefill — 前者已闭合，后两者为参考输入。
+> **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
+
+> 📦 12-30 04:3x~09:0x 心跳（watcher 存活+eval_rice.py bug 修复同步+HF 未落盘）已归档至 `daily-memories-vision/2026-12-30.md`。
 > ① **发现并修复**：630k pipeline 的 `eval_rice.py` 缺 600k fixed 版的 7 个 eval bug 修复（OCRBench list answer / CountBench arrow fallback+number 字段 / InfoVQA arrow fallback+query fallback / response separator stripping / max_new_tokens 32→128）。若不修，630k 落盘后会重复出 CountBench=0% / OCRBench=0% / InfoVQA=0% 的假短板。修复方式：以 600k fixed 版为基线 + 保留 630k 改进（cudnn disable + 额外 ModelScope repo 名）。syntax OK，diff 仅剩 630k 专有改进。
 > ② **watcher**：PID 1217142（etime ~24h）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7 · eval_rice.py 已修复）。
 > ③ **HF 导出阻塞**：NFS 上仅 480k-600k（5个），无 native ckpt（在 .12 本地）。SSH .12 port 22 超时=infra，无法自行转换。pretrain iter 648k→650k 推进中，HF 导出滞后。
