@@ -21,6 +21,18 @@ from pier.agents.network import allowlist_from_urls
 from pier.models.agent.network import NetworkAllowlist
 
 
+# nvm is installed at image-build time under ``$HOME/.nvm`` (root), but the
+# runtime ``exec`` shell does NOT source ``nvm.sh``, so ``npm i -g`` binaries
+# (cline / pi) are not on PATH (bun happens to be reachable via ``$HOME/.bun``).
+# Prefix every harness run command with this to bring node 22 (and its global
+# bin dir) into PATH — matches harbor's ``installed/opencode.py`` pattern.
+NVM_SETUP = (
+    'export NVM_DIR="$HOME/.nvm"; '
+    '[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; '
+    "nvm use 22 >/dev/null 2>&1 || true"
+)
+
+
 class GwProxyInstalledAgent(BaseInstalledAgent):
     """Base for harnesses that reach a model via the host gw_proxy."""
 

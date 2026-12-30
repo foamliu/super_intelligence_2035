@@ -19,7 +19,7 @@ from pier.environments.base import BaseEnvironment
 from pier.models.agent.context import AgentContext
 from pier.models.agent.install import AgentInstallSpec, InstallStep
 
-from deepswe_agents._base import GwProxyInstalledAgent
+from deepswe_agents._base import NVM_SETUP, GwProxyInstalledAgent
 
 
 class ClineAgent(GwProxyInstalledAgent):
@@ -82,6 +82,7 @@ class ClineAgent(GwProxyInstalledAgent):
         env = self.build_process_env()
 
         auth_cmd = (
+            f"{NVM_SETUP}; "
             f"cline auth "
             f"-p openai "
             f"-k {shlex.quote(api_key)} "
@@ -97,6 +98,7 @@ class ClineAgent(GwProxyInstalledAgent):
             )
 
         cmd = (
+            f"{NVM_SETUP}; "
             f"cline -c {shlex.quote(cwd)} "
             f"--data-dir {shlex.quote(self._data_dir)} "
             f"-P openai -m {shlex.quote(model)} "
