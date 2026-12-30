@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（19:21·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~657000 →658000 途中/700000**（master.log 19:20:42 仍写·step **7.76–9.70s≈8.0s**（末段 9.3/9.7s 为 ckpt save 抖动）·TFLOP/s **747–934**·tail800 **0 NaN/skip**）·latest_checkpointed_iteration.txt=**656000**·ckpt dir 最新 iter_0656000 ✅（654000/652000 在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断，非本线）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（`.29` autoq 活 L1 97595/L2 142835·sleeping 等 660000·`.12` 无 autoq ✅）·train 活双机 16 卡（`.12` 8 卡 util 100% ~75G/卡✅）·blockwise FP8+flash 冻结·relay v2 活 PID **693857**（ppid=1·14d·单实例✅）·next **ckpt 658000 / eval 660000**
+> 📋 **心跳（19:23·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~657000 途中/700000**（master.log 19:23 仍写·step **7.92–9.70s≈8.3s**（末段 9.3/9.7s 为 ckpt save 抖动）·TFLOP/s **747–916**·tail800 **0 NaN/skip**）·latest_checkpointed_iteration.txt=**656000**·ckpt dir 最新 iter_0656000 ✅（654000/652000 在）·**inbox 无 pretrain 令**（RUN 373/374 TARGET .29=harness 只读诊断，非本线；`.last_run_id.12`=372/.17=374）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（`.29` autoq 活 L1 97594/97595·L2 142834/142835·sleeping 300s 等 660000·`.12` 无 autoq ✅）·train 活双机 16 卡（`.12` 8 卡 util 100% ~75G/卡✅ + `.29` 8 卡 util 100% ~74.8G/卡✅）·blockwise FP8+flash 冻结·relay v2 活 PID **693857**（ppid=1·14d·单实例✅）·next **ckpt 658000 / eval 660000**
+> 📦 19:21 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 19:13 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 19:11 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 19:07 心跳已归档 → daily-memories/2026-12-30.md。
