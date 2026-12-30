@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 01:0x · r676 · 01:00 时窗）**：作者 **4542** 人（编号最大 **4542**，本轮 **+20**）：`#1593 Hybrid computing using a neural network with dynamic external memory（DNC）` → 新 **#4523 Malcolm Reynolds / #4524 Tim Harley / #4525 Ivo Danihelka / #4526 Agnieszka Grabska-Barwińska / #4527 Tiago Ramalho / #4528 John Agapiou / #4529 Yori Zwols / #4530 Georg Ostrovski / #4531 Adam Cain / #4532 Helen King / #4533 Christopher Summerfield**（11；论文时 DeepMind, London；只建档；既有 **#408 Alex Graves / #3904 Greg Wayne / #2655 Sergio Gómez Colmenarejo / #3876 Edward Grefenstette / #3801 Adrià Puigdomènech Badia / #3874 Karl Moritz Hermann / #3879 Phil Blunsom / #31 Koray Kavukcuoglu / #30 Demis Hassabis** 增补 #1593 代表作）；`#1594 A simple neural network module for relational reasoning` → 新 **#4534 Adam Santoro / #4535 David Raposo / #4536 David G. T. Barrett / #4537 Mateusz Malinowski**（4；DeepMind, London；只建档；既有 **#677 Razvan Pascanu / #638·#2496 Peter Battaglia / #1729·#1835 Timothy Lillicrap** 增补 #1594 代表作）；`#1595 Dynamic Graph CNN for Learning on Point Clouds` → 新 **#4538 Yue Wang（MIT）/ #4539 Yongbin Sun / #4540 Sanjay E. Sarma / #4541 Michael M. Bronstein / #4542 Justin M. Solomon**（5；论文时 MIT / UC Berkeley / Imperial College London / USI Lugano；只建档；既有 **#290·#552 Ziwei Liu** 增补 #1595 代表作；⚠️ #4538 Yue Wang（MIT）与 #572 Yue Wang（Salesforce/CodeT5）同名不同人，未合并）；X 已核验 **252** 不变（新 20 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 00:2x · r675 · 00:00 时窗补轮）**：作者 **4522** 人（编号最大 **4522**，本轮 **+6**）：`#1590 Progressive Neural Architecture Search` → 新 **#4517 Chenxi Liu / #4518 Maxim Neumann / #4519 Wei Hua / #4520 Jonathan Huang**（4；论文时 JHU / Google AI / Stanford；只建档；既有 **#445 Barret Zoph / #605 Jonathon Shlens / #1793 Li-Jia Li / #1795 Fei-Fei Li / #2136 Alan Yuille / #2702 Kevin Murphy** 增补 #1590 代表作）；`#1591 Spectral Networks and Locally Connected Networks on Graphs` → 0 新（**#1805 Joan Bruna / #1804 Wojciech Zaremba / #1797 Arthur Szlam / #109 Yann LeCun** 均既有，增补 #1591 代表作）；`#1592 Generating Sentences from a Continuous Space` → 新 **#4521 Luke Vilnis / #4522 Rafal Jozefowicz**（2；论文时 UMass Amherst / Google Brain；只建档；既有 **#2178 Samuel R. Bowman / #1871 Andrew M. Dai / #486 Samy Bengio / #36 Oriol Vinyals** 增补 #1592 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 00:0x · r674 · 00:00 时窗）**：作者 **4516** 人（编号最大 **4516**，本轮 **+35**）：A 轨 5 篇 → 新 19 位（#4482–#4500：Toner 4 / ZeroLattice 3 / EchoCUA 5〔Jimmy Lin 既有 #617 增补〕/ Tell Only What You Know 5 / Hidden in the Picture 2）；`#1587 AlphaCodium` → 新 **#4501 Tal Ridnik / #4502 Dedy Kredo / #4503 Itamar Friedman**（3；CodiumAI）；`#1588 Design2Code` → 新 **#4504 Chenglei Si / #4505 Yanzhe Zhang / #4506 Ryan Li / #4507 Ruibo Liu / #4508 Diyi Yang**（5；既有 **#3263 Zhengyuan Yang** 增补 #1588 代表作）；`#1589 RepoCoder` → 新 **#4509 Fengji Zhang / #4510 Bei Chen / #4511 Yue Zhang（CityU/Microsoft，与 #4471 Westlake 同名未合并） / #4512 Jacky Keung / #4513 Jin Liu / #4514 Daoguang Zan / #4515 Yi Mao / #4516 Jian-Guang Lou**（8；既有 **#2324 Weizhu Chen** 增补 #1589 代表作）；X 已核验 **252** 不变（新 35 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 23:00 时窗 · r673）**：作者 **4481** 人（编号最大 **4481**，本轮 **+26**）：`#1584 A Survey on Multimodal Large Language Models` → 新 **#4456 Shukang Yin / #4457 Sirui Zhao / #4458 Tong Xu / #4459 Enhong Chen**（4；论文时 USTC / Tencent YouTu Lab；只建档；既有 **#328 Chaoyou Fu / #3837 Ke Li / #3838 Xing Sun** 增补 #1584 代表作）；`#1585 A Survey on Evaluation of Large Language Models` → 新 **#4460 Yupeng Chang / #4461 Xu Wang / #4462 Jindong Wang / #4463 Yuan Wu / #4464 Linyi Yang / #4465 Kaijie Zhu / #4466 Hao Chen（CMU） / #4467 Xiaoyuan Yi / #4468 Cunxiang Wang / #4469 Yidong Wang / #4470 Wei Ye / #4471 Yue Zhang / #4472 Yi Chang / #4473 Philip S. Yu / #4474 Xing Xie**（15；论文时 Jilin / MSRA / Westlake / CAS / CMU / PKU / UIC / HKUST；只建档；⚠️ #4466 Hao Chen（CMU）与既有 #2054 Hao Chen（Adelaide / FCOS）同名不同人，未合并；既有 **#4374 Qiang Yang** 增补 #1585 代表作）；`#1586 A Survey on Hallucination in Large Language Models` → 新 **#4475 Lei Huang / #4476 Weijiang Yu / #4477 Weitao Ma / #4478 Weihong Zhong / #4479 Haotian Wang / #4480 Qianglong Chen / #4481 Weihua Peng**（7；论文时 Harbin Institute of Technology / Huawei Inc.；只建档；既有 **#1890 Zhangyin Feng / #2032 Xiaocheng Feng / #2035 Bing Qin / #2036 Ting Liu** 增补 #1586 代表作）；X 已核验 **252** 不变（新 26 人均未找到 X，不猜）。
@@ -604,7 +605,7 @@
 |:--|:--|
 | 姓名 | Demis Hassabis |
 | 机构 | **Google DeepMind**（联合创始人 & CEO；Alphabet 首席科学家；2024 诺贝尔化学奖） |
-| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十六作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
+| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十六作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Hybrid computing using a neural network with dynamic external memory（#1593 末位；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | **未找到**（无公开个人邮箱；DeepMind 站点只有公司级联系表单 ⇒ 按纪律不发信） |
 | 主页 | 未找到（无个人主页） |
 | X 账号 | **@demishassabis**（核验：X 页 `og:description` = `Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief...`，与作者身份一致；`HTTP 200`） |
@@ -617,7 +618,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十七作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十七作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Hybrid computing using a neural network with dynamic external memory（#1593 十九作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -4253,7 +4254,7 @@
 |:--|:--|
 | 姓名 | Ziwei Liu（中文名刘子纬；拼音族属判定） |
 | 机构 | **南洋理工大学 NTU**（X 页 `og:description` 明文 `Associate Professor @NTUsg`） |
-| 代表论文 | **LLaVA-OneVision**（`2408.03326`，B 轨 #308，末位）· **Learning to Prompt for Vision-Language Models（#1107，末位/通讯；arXiv:2109.01134v6 / IJCV 2022）** · 另有 S-Lab 多模态与生成系列 |
+| 代表论文 | **LLaVA-OneVision**（`2408.03326`，B 轨 #308，末位）· **Learning to Prompt for Vision-Language Models（#1107，末位/通讯；arXiv:2109.01134v6 / IJCV 2022）** · **Dynamic Graph CNN for Learning on Point Clouds（#1595 三作；ACM TOG 38(5)，2019，arXiv:1801.07829v2）** · 另有 S-Lab 多模态与生成系列 |
 | 邮箱 | **未找到**（`https://liuziwei7.github.io/` `200` / 39,458 B 页内无 `mailto:` 与明文邮箱；🚫 不猜） |
 | 主页 | <https://liuziwei7.github.io/> |
 | X 账号 | **@liuziwei7**（双源核验 2026-11-21 09:0x：X 页 `og:title` = `Ziwei Liu (@liuziwei7) on X`、`og:description` = `Associate Professor @NTUsg …`；`x.com/liuziwei7` `200` / 217,370 B 经代理） |
@@ -5796,7 +5797,7 @@
 |:--|:--|
 | 姓名 | Alex Graves（英国姓名 ⇒ `语言=英文`） |
 | 机构 | **University of Toronto**（现职，Computer Science 教授）· **DeepMind**（NTM 论文发表时） |
-| 代表论文 | **Neural Turing Machines**（`1410.5401`，B 轨 #442，一作）· Connectionist Temporal Classification（CTC，**#1053** 一作，ICML 2006 / DOI `10.1145/1143844.1143891`） | · **Conditional Image Generation with PixelCNN Decoders（#1239，五作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）**
+| 代表论文 | **Neural Turing Machines**（`1410.5401`，B 轨 #442，一作）· Connectionist Temporal Classification（CTC，**#1053** 一作，ICML 2006 / DOI `10.1145/1143844.1143891`） | · **Conditional Image Generation with PixelCNN Decoders（#1239，五作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Hybrid computing using a neural network with dynamic external memory（#1593 一作；Nature 538:471–476，2016，DOI 10.1038/nature20101）**
 | 邮箱 | **`graves@cs.toronto.edu`**（本人当前主页 <https://www.cs.utoronto.ca/~graves/> `HTTP 200` / **10,166 B**，页内 `mailto:graves@cs.toronto.edu`；**A 级**） |
 | 主页 | <https://www.cs.utoronto.ca/~graves/>（`200` / 10,166 B） |
 | X 账号 | **未找到 X**（本人主页只挂 `mailto:`，无 X/Twitter 外链；不猜） |
@@ -7672,7 +7673,7 @@
 |:--|:--|
 | 姓名 | Ziwei Liu（`语言=中文(判据=中文姓名刘子纬 + 华人研究者；机构 NTU 新加坡)`） |
 | 机构 | **Nanyang Technological University**（MMLab@NTU，Associate Professor, Provost's Chair in AI；MMBench 通讯作者之一） |
-| 代表论文 | MMBench: Is Your Multi-modal Model an All-around Player?（arXiv `2307.06281`，B 轨 **#586**，**通讯作者**，ECCV 2024） |
+| 代表论文 | MMBench: Is Your Multi-modal Model an All-around Player?（arXiv `2307.06281`，B 轨 **#586**，**通讯作者**，ECCV 2024） · **Dynamic Graph CNN for Learning on Point Clouds（#1595 三作；ACM TOG 38(5)，2019，arXiv:1801.07829v2）** |
 | 邮箱 | **A 级** `ziwei.liu@ntu.edu.sg`（本人主页 <https://liuziwei7.github.io/> `200` / 39,435 B，页面明文 `Email: ziwei.liu at ntu.edu.sg`；2026-12-03 复核） |
 | 主页 | <https://liuziwei7.github.io/>（`200` / 39,435 B） |
 | X 账号 | **`@liuziwei7`**（双源：本人主页外链 `twitter.com/liuziwei7` + 代理抓 `x.com/liuziwei7` `200`，`<title>`=`Ziwei Liu (@liuziwei7) / X`、`og:title`=`Ziwei Liu (@liuziwei7) on X`） |
@@ -8791,7 +8792,7 @@
 |:--|:--|
 | 姓名 | Peter W. Battaglia（`语言=英文(判据=意大利姓族属 + 英国机构 DeepMind；判据冲突 ⇒ 英文兜底)`） |
 | 机构 | **DeepMind**（Relational Inductive Biases 一作；PDF 首页机构） |
-| 代表论文 | **Relational inductive biases, deep learning, and graph networks**（`1806.01261`，B 轨 #675，一作，arXiv 2018，被引 4,996） |
+| 代表论文 | **Relational inductive biases, deep learning, and graph networks**（`1806.01261`，B 轨 #675，一作，arXiv 2018，被引 4,996） · **A simple neural network module for relational reasoning（#1594 六作；NeurIPS 2017，arXiv:1706.01427v1）** |
 | 邮箱 | **`peterbattaglia@google.com`**（A 级：PDF 首页明文，2026-12-07 实测） |
 | 主页 | 未可靠定位（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -9300,7 +9301,7 @@
 |:--|:--|
 | 姓名 | Razvan Pascanu（`语言=英文(判据=罗马尼亚姓名 Pascanu，但机构 DeepMind〔英国〕、以英文发表；罗马尼亚语不在"母语问候"清单内 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（EWC 二作；曾提出梯度裁剪经典工作；OpenAlex 机构核 = Google DeepMind） |
-| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，第二作者 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） · **Progressive Neural Networks（#1336 七作；arXiv:1606.04671v4；论文时 Google DeepMind）** |
+| 代表论文 | **Overcoming catastrophic forgetting in neural networks**（EWC，arXiv `1612.00796`，B 轨 #713，第二作者 / 共 9 人，PNAS 2017，被引 OpenAlex 13,467 / Crossref 6,961） · **Progressive Neural Networks（#1336 七作；arXiv:1606.04671v4；论文时 Google DeepMind）** · **A simple neural network module for relational reasoning（#1594 五作；NeurIPS 2017，arXiv:1706.01427v1）** |
 | 邮箱 | 未找到（不猜；DeepMind 未公开个人邮箱） |
 | 主页 | 未单独核（以 OpenAlex 机构 + arXiv 作者为据；个人站点 GET 未见明文邮箱） |
 | X 账号 | 未找到 X（`x.com/rpascanu` GET `404` ⇒ 不猜） |
@@ -23082,7 +23083,7 @@
 |:--|:--|
 | 姓名 | Timothy P. Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 DeepMind/UCL 机构；未发信)`） |
 | 机构 | 论文时 DeepMind, London / University College London〔PDF 首页脚注〕；现况未核 |
-| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 五作；ICLR 2020，arXiv:1911.05507v1）· Experience Replay for Continual Learning（**#1503** 四作；NeurIPS 2019，arXiv:1811.11682v2） |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 五作；ICLR 2020，arXiv:1911.05507v1）· Experience Replay for Continual Learning（**#1503** 四作；NeurIPS 2019，arXiv:1811.11682v2） · **A simple neural network module for relational reasoning（#1594 七作；NeurIPS 2017，arXiv:1706.01427v1）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24462,7 +24463,7 @@
 |:--|:--|
 | 姓名 | Timothy Lillicrap（`语言=英文(判据=英语姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · Mastering Atari with Discrete World Models（**#1425** 二作；ICLR 2021，arXiv:2010.02193v4） · **Learning Latent Dynamics for Planning from Pixels（#1468 二作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 三作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · Mastering Atari with Discrete World Models（**#1425** 二作；ICLR 2021，arXiv:2010.02193v4） · **Learning Latent Dynamics for Planning from Pixels（#1468 二作；ICML 2019 PMLR 97，arXiv:1811.04551v5）** · **A simple neural network module for relational reasoning（#1594 七作；NeurIPS 2017，arXiv:1706.01427v1）** |
 | 邮箱 | PDF v2 首页明文 2016/2017 旧邮箱 `countzero@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33190,7 +33191,7 @@
 |:--|:--|
 | 姓名 | Peter Battaglia（`语言=英文(判据=英语姓名族属 + Google DeepMind 英国机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 末位/通讯；arXiv:2212.12794v2 / Science 2023） |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 末位/通讯；arXiv:2212.12794v2 / Science 2023） · **A simple neural network module for relational reasoning（#1594 六作；NeurIPS 2017，arXiv:1706.01427v1）** |
 | 邮箱 | PDF 通讯明文 `peterbattaglia@google.com`（2023 论文邮箱，仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35258,7 +35259,7 @@
 |:--|:--|
 | 姓名 | Sergio Gómez Colmenarejo（`语言=英文(判据=西语姓名族属 + Google DeepMind 英国机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind / University of Oxford〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 三作；NeurIPS 2016，arXiv:1606.04474v2） |
+| 代表论文 | Learning to learn by gradient descent by gradient descent（**#1302** 三作；NeurIPS 2016，arXiv:1606.04474v2） · **Hybrid computing using a neural network with dynamic external memory（#1593 七作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `sergomez@google.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50177,7 +50178,7 @@
 |:--|:--|
 | 姓名 | Adrià Puigdomènech Badia（`语言=西班牙语称谓问候+英文正文(判据=加泰罗尼亚/西班牙语姓名族属 + 美国 DeepMind 机构)；未发信`） |
 | 机构 | 论文时 DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Agent57: Outperforming the Atari Human Benchmark（arXiv:2003.13350v1，2020-03-30，cs.LG）（**#1481** 第 1 作者） |
+| 代表论文 | Agent57: Outperforming the Atari Human Benchmark（arXiv:2003.13350v1，2020-03-30，cs.LG）（**#1481** 第 1 作者） · **Hybrid computing using a neural network with dynamic external memory（#1593 十一作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | PDF v1 首页明文联系作者邮箱 `adriap@google.com`（2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51126,7 +51127,7 @@
 |:--|:--|
 | 姓名 | Karl Moritz Hermann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 英国 Google DeepMind 机构)；未发信`） |
 | 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 一作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 一作/共 7 位；NIPS 2015，arXiv:1506.03340v3） · **Hybrid computing using a neural network with dynamic external memory（#1593 十二作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | PDF v3 明文 group 邮箱 `kmh@google.com`（2015 旧邮箱，仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51152,7 +51153,7 @@
 |:--|:--|
 | 姓名 | Edward Grefenstette（`语言=英文兜底(判据=法语/英美混合姓名族属 + 英国 Google DeepMind 机构；判据不唯一)；未发信`） |
 | 机构 | 论文时 Google DeepMind〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 三作/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 三作/共 7 位；NIPS 2015，arXiv:1506.03340v3） · **Hybrid computing using a neural network with dynamic external memory（#1593 八作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | PDF v3 明文 group 邮箱 `etg@google.com`（2015 旧邮箱，仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51191,7 +51192,7 @@
 |:--|:--|
 | 姓名 | Phil Blunsom（`语言=英文(判据=英文姓名族属 + 英国 Google DeepMind / University of Oxford 机构)；未发信`） |
 | 机构 | 论文时 Google DeepMind / University of Oxford〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 末位/共 7 位；NIPS 2015，arXiv:1506.03340v3） |
+| 代表论文 | Teaching Machines to Read and Comprehend（**#1499** 末位/共 7 位；NIPS 2015，arXiv:1506.03340v3） · **Hybrid computing using a neural network with dynamic external memory（#1593 十八作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | PDF v3 明文 group 邮箱 `pblunsom@google.com`（2015 旧邮箱，仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51517,7 +51518,7 @@
 |:--|:--|
 | 姓名 | Greg Wayne（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
 | 机构 | 论文时 DeepMind〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Experience Replay for Continual Learning（**#1503** 末位；NeurIPS 2019，arXiv:1811.11682v2） |
+| 代表论文 | Experience Replay for Continual Learning（**#1503** 末位；NeurIPS 2019，arXiv:1811.11682v2） · **Hybrid computing using a neural network with dynamic external memory（#1593 二作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | PDF 首页明文 `gregwayne@google.com`（2019 旧邮箱，未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -60381,3 +60382,263 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4523. Malcolm Reynolds（待跟踪（只建档）· **#1593** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Malcolm Reynolds（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时；Nature 页 / Crossref） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第3作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4524. Tim Harley（待跟踪（只建档）· **#1593** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Harley（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第4作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4525. Ivo Danihelka（待跟踪（只建档）· **#1593** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ivo Danihelka（`语言=英文兜底(判据=捷克姓名族属 + 英国 DeepMind 机构；清单外 ⇒ 英文；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第5作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4526. Agnieszka Grabska-Barwińska（待跟踪（只建档）· **#1593** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Agnieszka Grabska-Barwińska（`语言=波兰语称谓问候+英文正文(判据=波兰语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第6作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4527. Tiago Ramalho（待跟踪（只建档）· **#1593** 第9作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tiago Ramalho（`语言=葡萄牙语称谓问候+英文正文(判据=葡语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第9作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4528. John Agapiou（待跟踪（只建档）· **#1593** 第10作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Agapiou（`语言=英文兜底(判据=希腊姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第10作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4529. Yori Zwols（待跟踪（只建档）· **#1593** 第13作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yori Zwols（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第13作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4530. Georg Ostrovski（待跟踪（只建档）· **#1593** 第14作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Georg Ostrovski（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第14作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4531. Adam Cain（待跟踪（只建档）· **#1593** 第15作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Cain（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第15作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4532. Helen King（待跟踪（只建档）· **#1593** 第16作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Helen King（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第16作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4533. Christopher Summerfield（待跟踪（只建档）· **#1593** 第17作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Christopher Summerfield（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, UK（论文时；Nature 页 / Crossref） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第17作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 邮箱 | 未找到（Nature 付费墙未列；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：DNC 无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 | |
+
+### 4534. Adam Santoro（待跟踪（只建档）· **#1594** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Santoro（`语言=英文兜底(判据=意大利姓名族属 + 英国 DeepMind 机构；判据冲突 ⇒ 英文；未发信)`） |
+| 机构 | DeepMind, London, United Kingdom（论文时；PDF v1 首页） |
+| 代表论文 | A simple neural network module for relational reasoning（**#1594** 一作；NeurIPS 2017，arXiv:1706.01427v1） |
+| 邮箱 | PDF 明文 `adamsantoro@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1706.01427`、`v1` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4535. David Raposo（待跟踪（只建档）· **#1594** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Raposo（`语言=葡萄牙语称谓问候+英文正文(判据=葡语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, United Kingdom（论文时；PDF v1 首页） |
+| 代表论文 | A simple neural network module for relational reasoning（**#1594** 第2作；NeurIPS 2017，arXiv:1706.01427v1） |
+| 邮箱 | PDF 明文 `draposo@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1706.01427`、`v1` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4536. David G. T. Barrett（待跟踪（只建档）· **#1594** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David G. T. Barrett（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, United Kingdom（论文时；PDF v1 首页） |
+| 代表论文 | A simple neural network module for relational reasoning（**#1594** 第3作；NeurIPS 2017，arXiv:1706.01427v1） |
+| 邮箱 | PDF 明文 `barrettdavid@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1706.01427`、`v1` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4537. Mateusz Malinowski（待跟踪（只建档）· **#1594** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mateusz Malinowski（`语言=波兰语称谓问候+英文正文(判据=波兰语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind, London, United Kingdom（论文时；PDF v1 首页） |
+| 代表论文 | A simple neural network module for relational reasoning（**#1594** 第4作；NeurIPS 2017，arXiv:1706.01427v1） |
+| 邮箱 | PDF 明文 `mateuszm@google.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1706.01427`、`v1` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4538. Yue Wang（MIT · 待跟踪（只建档）· **#1595** 一作 · 与 #572 同名不同人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Wang（`语言=中文(判据=华人姓名族属 + MIT 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Massachusetts Institute of Technology（论文时；PDF v2 首页） |
+| 代表论文 | Dynamic Graph CNN for Learning on Point Clouds（**#1595** 一作；ACM TOG 38(5)，2019，arXiv:1801.07829v2） |
+| 邮箱 | PDF 明文 `yuewang@csail.mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | ⚠️ 与既有 **#572 Yue Wang（Salesforce Research Asia / CodeT5）同名不同人，未合并**；新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4539. Yongbin Sun（待跟踪（只建档）· **#1595** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yongbin Sun（`语言=中文(判据=拼音姓名族属 + MIT 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Massachusetts Institute of Technology（论文时；PDF v2 首页） |
+| 代表论文 | Dynamic Graph CNN for Learning on Point Clouds（**#1595** 第2作；ACM TOG 38(5)，2019，arXiv:1801.07829v2） |
+| 邮箱 | PDF 明文 `yb_sun@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4540. Sanjay E. Sarma（待跟踪（只建档）· **#1595** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sanjay E. Sarma（`语言=英文兜底(判据=印度姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | Massachusetts Institute of Technology（论文时；PDF v2 首页） |
+| 代表论文 | Dynamic Graph CNN for Learning on Point Clouds（**#1595** 第4作；ACM TOG 38(5)，2019，arXiv:1801.07829v2） |
+| 邮箱 | PDF 明文 `sesarma@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4541. Michael M. Bronstein（待跟踪（只建档）· **#1595** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael M. Bronstein（`语言=英文兜底(判据=以色列/俄裔姓名族属 + 英国 Imperial College London / USI Lugano 机构；未发信)`） |
+| 机构 | Imperial College London / USI Lugano（论文时；PDF v2 首页） |
+| 代表论文 | Dynamic Graph CNN for Learning on Point Clouds（**#1595** 第5作；ACM TOG 38(5)，2019，arXiv:1801.07829v2） |
+| 邮箱 | PDF 明文 `m.bronstein@imperial.ac.uk`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4542. Justin M. Solomon（待跟踪（只建档）· **#1595** 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Justin M. Solomon（`语言=英文(判据=英文姓名族属+美国 MIT 机构；未发信)`） |
+| 机构 | Massachusetts Institute of Technology（论文时；PDF v2 首页） |
+| 代表论文 | Dynamic Graph CNN for Learning on Point Clouds（**#1595** 末位/共 6 位；ACM TOG 38(5)，2019，arXiv:1801.07829v2） |
+| 邮箱 | PDF 明文 `jsolomon@mit.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
