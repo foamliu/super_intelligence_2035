@@ -1,11 +1,11 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 16:33 · **心跳·650k pipeline 自动推进中·Stage1.5 Step18000/59K（30.5%·ETA~22:42）·GPU6空闲·GPU7 98% 28GB·OOM非致命**：
+> 🚀 opencode session 2026-12-30 17:25 · **心跳·650k pipeline 自动推进中·Stage1.5 Step25650/59K（43.5%·ETA~22:00）·GPU6空闲·GPU7 100% 31GB·OOM非致命**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step18000/59000（30.5%）** · Speed ~1.85 step/s（ckpt-16000@16:05→ckpt-18000@16:23=2K step/18min）· Stage1.5 ETA ~22:42 → Stage2(150K·~22.5h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
-> ③ **OOM warning 非致命**：stage1.5_rice.log 有 9 次 OOM warning（14:10~16:21），但训练正常推进（Step 持续增长），非阻塞。
+> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step25650/59000（43.5%）** · Speed ~2.1 samples/s · Loss ~1.66-1.90 · Stage1.5 ETA ~22:00 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
+> ③ **OOM warning 非致命**：stage1.5_rice.log 有 11 次 OOM warning（14:10~17:12），但训练正常推进（Step 持续增长），非阻塞。
 > ④ **pipeline 脚本+eval_rice.py 验证 ✅**：`run_pipeline_630k.sh` 自动完成 Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。pipeline 的 `eval_rice.py` 已含两个 bug 修复：CountBench `number` 字段优先（0%→14%）+ OCRBench list answer `[0]` 提取（0%→1%）。
-> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=**空闲** · 7=vision Stage1.5(98%·28GB)。
+> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=**空闲** · 7=vision Stage1.5(100%·31GB)。
 > ⑥ **inbox 无 vision 令**。
 > ⑦ **research daily 12-30**：vision 建议 #2612.44510（跨模态蒸馏+权重插值）/ #1516（MInference 稀疏 prefill）纳入后续优化候选。
 > ⑧ **600k+RiCEViT 对比基线（bug修复后）**：13 avg=20.49%。650k pipeline 将用同修复版 eval_rice.py 出分，可直接对比。
@@ -55,10 +55,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step18000/59K·30.5%·ETA~22:42）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
+| PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step25650/59K·43.5%·ETA~22:00）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7·Step18000/59K·30.5%·ETA~21:45）。pipeline eval_rice.py 已确认含 bug 修复。600k 对比基线（bug修复后 13 avg=20.49%）已就绪。GPU6 空闲。 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7·Step25650/59K·43.5%·ETA~22:00·Loss~1.66-1.90）。pipeline eval_rice.py 已确认含 bug 修复。600k 对比基线（bug修复后 13 avg=20.49%）已就绪。GPU6 空闲。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。总 ETA ≈ 12-31 晚。 |
 | 阻塞 | 无。pipeline 自动推进。 |
-| 更新 | **2026-12-30 16:33**：Stage1.5 Step18000/59K（30.5%·ETA~22:42）。GPU7 98% 28GB。GPU6 空闲。pipeline 自动推进。 |
+| 更新 | **2026-12-30 17:25**：Stage1.5 Step25650/59K（43.5%·ETA~22:00）。GPU7 100% 31GB。GPU6 空闲。pipeline 自动推进。 |
