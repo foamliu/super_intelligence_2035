@@ -193,7 +193,13 @@ cd "$HERE"
 N_TASKS_FLAG=""
 if [ "$CMD" = "canary" ]; then
   N_TASKS_FLAG="--n-tasks 1"
-  echo "  canary mode: 每臂只跑 1 题"
+  # 可指定 canary 任务名（默认首个任务 = atrx-vep-crispr 为 7h 专家题，不适合 canary）
+  if [ -n "${CANARY_TASK:-}" ]; then
+    N_TASKS_FLAG="$N_TASKS_FLAG -i $CANARY_TASK"
+    echo "  canary mode: 每臂只跑 1 题（指定任务 $CANARY_TASK）"
+  else
+    echo "  canary mode: 每臂只跑 1 题（默认首个任务，⚠️ 建议 CANARY_TASK 指定简单题）"
+  fi
 fi
 
 for cfg in "${CONFIGS[@]}"; do
