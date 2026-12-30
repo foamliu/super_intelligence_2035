@@ -2944,3 +2944,107 @@
 
 ---
 
+## r669 体积滚动全文归档（2026-12-30 19:00 时窗）
+
+**r669 体积滚动全文归档（2026-12-30 19:00 时窗）**：r668 快照 + #1532–#1536 全文（`PAPERS.md` 留短指针）。
+
+**本轮快照（r668 · 2026-12-30 18:00 时窗）**：累计 **1571** 条（r668 +3：#1569 Evolving Neural Networks through Augmenting Topologies（NEAT；Evolutionary Computation 2002；OpenAlex 4,328 / Crossref 2,522 / S2 3,824）/ #1570 Completely Derandomized Self-Adaptation in Evolution Strategies（CMA-ES；Evolutionary Computation 2001；OpenAlex 6,070 / Crossref 4,034 / S2 5,222）/ #1571 Abandoning Objectives: Evolution Through the Search for Novelty Alone（Novelty Search；Evolutionary Computation 2011；OpenAlex 1,502 / Crossref 740 / S2 1,263）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；三条均无 arXiv（arXiv API 题名检索 0）；DOI 解析 403（MIT Press Cloudflare，Crossref 记录已核）；PDF 未取（MIT Press 付费墙）；#1527–#1531 全文与 r667 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；查询日 2026-12-30）。
+
+## 1532. InstructPix2Pix: Learning to Follow Image Editing Instructions（GPT-3 + Stable Diffusion 合成 454,445 对图文编辑样本 · 双 guidance scale s_I / s_T 的指令条件扩散模型 · 前向秒级编辑 · CVPR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | InstructPix2Pix: Learning to Follow Image Editing Instructions |
+| 作者（前 3） | Tim Brooks · Aleksander Holynski · Alexei A. Efros（共 **3** 位；University of California, Berkeley〔PDF v2 首页〕；新增 Aleksander Holynski #4180；既有 Tim Brooks #53 / Alexei A. Efros #404 增补 #1532 代表作） |
+| 年份 | **2022**（arXiv:2211.09800v2，published 2022-11-17 / v2 2023-01-18，primary cs.CV；CVPR 2023 正式版） |
+| 会议 / 期刊 | **CVPR 2023**（DOI `10.1109/CVPR52729.2023.01764`；OpenAlex conference-paper / CVPR；Crossref `200`（DOI；2023-06；1,917；查询日 **2026-12-30**）；arXiv DOI `404`） |
+| 被引数 | OpenAlex **4,489**（W4386076215；conference-paper；2023；查询日 **2026-12-30**）/ Crossref **1,917**（CVPR DOI `10.1109/CVPR52729.2023.01764`；2023-06；查询日 2026-12-30）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2211.09800v2 ｜ <https://arxiv.org/abs/2211.09800> ｜ CVPR DOI <https://doi.org/10.1109/CVPR52729.2023.01764> ｜ PDF arXiv v2 `200`（10,635,476 B / **15 页** / **8,086 词**；>5MB 仅 /tmp，`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **InstructPix2Pix**——用**自然语言指令直接编辑图像**的条件扩散模型。数据：先用 **700** 张 LAION-Aesthetics V2 6.5+ 输入 caption 人工写编辑三元组，微调 **GPT-3 Davinci** 生成指令+编辑后 caption，再用 **Stable Diffusion + Prompt-to-Prompt** 合成前后图像对；每 caption 对生成 **100** 组候选（p∼U(0.1,0.9)），以 CLIP 图文阈值 **0.2** 与 directional CLIP similarity **0.2** 过滤，最终 **454,445** 对训练样本。模型：条件扩散 + **两个 classifier-free guidance scale（s_I 控输入图像相似度 / s_T 控指令文本遵循）**；训练 256×256、batch 1024、lr 1e-4，推理 512×512、100 步 Euler ancestral、前向秒级、**无需逐样本微调/inversion**；在真实图像与人工指令上泛化。局限：作者自报、未复现；合成数据 vs 真实编辑分布差异；依赖 CLIP 过滤偏好；无数值 SOTA 对比表在正文摘要口径。 |
+| 与我们工作的关系 | **vision（主 · 指令式图像编辑/视觉合成基线）**：双 guidance scale s_I / s_T 显式权衡「保原图 vs 遵指令」→ <b>动作</b>：vision 线做指令条件编辑/生成时把 s_I、s_T 与 CLIP 图像相似度/方向相似度作为必报指标。<br>**data（主 · 合成配对数据管线）**：GPT-3 + Stable Diffusion + Prompt-to-Prompt + CLIP 双阈值（0.2/0.2）→ 454,445 对 → <b>动作</b>：data 线对合成数据登记「教师模型+版本、prompt 模板、每 caption 采样数、过滤阈值、保留率」，并做人工小样本抽检。<br>**zhulong（主 · 消融）**：有无 CLIP 过滤、s_I/s_T 扫描、合成数据比例 → <b>动作</b>：zhulong 线预注册「CLIP 过滤 vs 不过滤」「s_I∈[1.0,2.2] 扫描」「合成 vs 真实子集」消融，报图像一致性–方向相似度 Pareto。<br>**harness（主 · 评测口径）**：CLIP 图像相似度 + directional CLIP similarity 双指标 → <b>动作</b>：harness 线评测卡固定 CLIP backbone/版本与两种指标定义，禁跨模型比绝对值。<br>**designflow（辅 · 指令→设计图改动）**：编辑指令→结构变化可类比原理图/版图局部改动；但无 EDA 判分 → <b>动作</b>：designflow 线只作数据合成思路，须自建可执行判分，不把图像编辑指标外推 EDA。<br>**posttrain（辅 · 指令遵循数据）**：GPT-3 微调自 700 条人工种子 → <b>动作</b>：posttrain 线登记种子规模与自生成放大倍数，防合成偏差放大。<br>**pretrain / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r654） |
+| 核验状态 | 条目级查重 0（`2211.09800` / `InstructPix2Pix` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（3 作者；published 2022-11-17 / v2 2023-01-18；cs.CV）；abs 页 `200`；OpenAlex `200`（4,489 / W4386076215 / conference-paper / 2023）；Crossref CVPR DOI `200`（1,917 / 2023-06 / `2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)`）；Crossref arXiv DOI `404`；Semantic Scholar `429`；PDF arXiv v2 `200`（15 页 / 8,086 词 / 10,635,476 B >5MB 仅 /tmp；`pdftotext` 核 700 / 454,445 / 100 / 0.2 / 0.2 / s_I / s_T / 256×256 / 1024 / 1e-4 / 512 / 100）；xianlun `/abs/2211.09800v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：InstructPix2Pix（GPT-3 + SD 合成 454,445 对 · 700 种子 caption · CLIP 0.2/0.2 过滤 · 双 guidance s_I/s_T · 秒级前向编辑 · CVPR 2023）→ serves **vision / data / zhulong / harness / designflow / posttrain**；语言（判据=姓名族属+机构）：Tim Brooks 英文(既有 #53)、Aleksander Holynski 英文兜底(波兰/斯拉夫姓名族属 + 美国 UC Berkeley 机构)、Alexei A. Efros 英文(既有 #404)；未发信：无 xianlun 中文版（`/abs/2211.09800v1`、`v2` 404 已核）+ PDF 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1533. Orca: A Distributed Serving System for Transformer-Based Generative Models（iteration-level scheduling + selective batching · continuous batching 源头之一 · GPT-3 175B 同等延迟下吞吐 36.9× vs FasterTransformer · OSDI 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Orca: A Distributed Serving System for Transformer-Based Generative Models |
+| 作者（前 3） | Gyeong-In Yu · Joo Seong Jeong · Geon-Woo Kim（共 **5** 位；+ Soojeong Kim · Byung-Gon Chun；Seoul National University / FriendliAI〔PDF 首页〕；新增 #4181–#4185） |
+| 年份 | **2022**（OSDI 2022，2022-07-11~13, Carlsbad, CA；PDF 19 页含 USENIX 封面页 / 正文 pp.521–538 / 13,746 词；无 arXiv） |
+| 会议 / 期刊 | **USENIX OSDI 2022**（16th USENIX Symposium on Operating Systems Design and Implementation，pp.521–538；无 DOI / 无 arXiv；OpenAlex 未查；Crossref 无精确记录（USENIX 无 DOI；查询日 2026-12-30）） |
+| 被引数 | OpenAlex **未查**（免费配额耗尽，重置 23:38 UTC；查询日 **2026-12-30**）/ Crossref 无精确记录（OSDI/USENIX 无 DOI；查询日 2026-12-30）/ Semantic Scholar **1,296**（S2 bulk 查询 `HTTP 200`；2022；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（题名检索 `totalResults=0`）｜ 无 DOI ｜ 论文页 <https://www.usenix.org/conference/osdi22/presentation/yu> ｜ PDF <https://www.usenix.org/system/files/osdi22-yu.pdf>（`200`；3,906,936 B / 19 页〔含封面〕/ 13,746 词；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **iteration-level scheduling**（调度粒度从「请求」改为「模型迭代」，每次只跑一个 iteration 的 batch，已完成请求可立刻返回、新到请求不必等整批结束）与 **selective batching**（只对 Linear/LayerNorm/Add/GeLU 等非 Attention 操作按 token 展平 `[ΣL,H]` 批量；Attention 按请求 Split→逐请求算→Merge，并用 Attention K/V manager 按请求保存历史 K/V）；再配合 intra/inter-layer model parallelism、任务调度与流水执行，在 GPT-3 175B 上对比 NVIDIA FasterTransformer：**同等延迟下吞吐提升 36.9×**（作者自报；配置最高扩到 341B）。局限：面向 Transformer 自回归生成；论文未给完整复现细节；吞吐收益随硬件/模型/序列长度变化，需自测。 |
+| 与我们工作的关系 | **harness（主 · agent 服务与评测口径）**：agent 工具调用/多轮 rollout 的吞吐瓶颈在长短不一的生成请求 → <b>动作</b>：harness 评测卡固定 batch 组成、输入/输出长度分布、并发数、延迟 p50/p95、吞吐 QPS/tokens/s、硬件与模型版本；对比「请求级批处理 vs iteration-level」两档。<br>**pretrain（主 · 推理/训练系统口径）**：iteration-level + selective batching 与 model parallel 的配合 → <b>动作</b>：pretrain 线报大规模评估/采样吞吐时区分训练步时与推理 serving，登记并行度、batch、序列长度、是否 continuous batching。<br>**zhulong（主 · 成本口径）**：吞吐-延迟 Pareto 与 per-request token 成本 → <b>动作</b>：zhulong 线把「同延迟约束下的吞吐」「每千 token 成本」列入消融报表，禁止只报 peak throughput。<br>**data（辅 · 轨迹长度分布）**：请求长度差异导致不规则张量 → <b>动作</b>：data 线对 agent 轨迹/对话数据统计输入与输出 token 长度分布（P50/P90/P99），作为 batch 与预算设计依据。<br>**vision（辅 · 变长视觉 token 请求）**：多模态请求的视觉 token 数不同 → <b>动作</b>：vision 线若部署 VLM，报图像分辨率/token 数与 serving 吞吐/延迟的联合曲线。<br>**designflow（辅 · 多任务并发编排参考）**：多 EDA 工具调用并发调度可借 iteration-level 思想，但无 EDA 实验 → <b>动作</b>：designflow 线只作系统设计参考，须先用固定任务集实测端到端收敛时间。<br>**SLM（辅 · 端侧/小模型服务）**：小模型多请求批处理 → <b>动作</b>：SLM 线在有并发场景下报延迟与吞吐双指标，不只看单请求延迟。<br>**posttrain**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r655） |
+| 核验状态 | 条目级查重 0（`Orca: A Distributed` / 标题在 PAPERS.md、ARCHIVE 均 0 命中；同名 `Orca: Progressive Learning` #86 不同论文）；arXiv 题名检索 `totalResults=0`（无 arXiv）；USENIX PDF `200`（19 页〔含封面；正文 pp.521–538〕/ 13,746 词 / 3,906,936 B；`pdftotext` 核 iteration-level scheduling / selective batching / 36.9× / GPT-3 175B / 341B）；OpenAlex 未查（配额耗尽，23:38 UTC 重置）；Crossref 无精确记录（查询日 2026-12-30）；S2 bulk `200`（1,296；查询日 2026-12-30）；xianlun 不适用（无 arXiv）。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Orca（iteration-level scheduling + selective batching · continuous batching 源头之一 · 36.9× vs FasterTransformer · OSDI 2022）→ serves **harness / pretrain / zhulong / data / vision / designflow / SLM**；语言（判据=姓名族属+机构）：Gyeong-In Yu / Joo Seong Jeong / Geon-Woo Kim / Soojeong Kim / Byung-Gon Chun 韩文(韩文姓名族属 + 韩国 Seoul National University / FriendliAI 机构)；未发信：无 xianlun 中文版（无 arXiv）+ PDF 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1534. DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node（SSD 驻留图索引 Vamana + RobustPrune · 64GB RAM 单机索引/检索 10 亿点 · SIFT1B >5000 QPS / <3ms / 95%+ 1-recall@1 · NeurIPS 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node |
+| 作者（前 3） | Suhas Jayaram Subramanya · Fnu Devvrit · Harsha Vardhan Simhadri（共 **5** 位；+ Ravishankar Krishnawamy · Rohan Kadekodi；Carnegie Mellon University / University of Texas at Austin / Microsoft Research India〔PDF 首页 + NeurIPS 页面〕；新增 #4186–#4190） |
+| 年份 | **2019**（NeurIPS 2019，Vancouver；PDF 11 页 / 7,035 词；无 arXiv） |
+| 会议 / 期刊 | **NeurIPS 2019**（33rd Conference on Neural Information Processing Systems，Advances in NeurIPS 32；无 DOI / 无 arXiv；OpenAlex 未查；Crossref 无精确记录（NeurIPS 无 DOI；查询日 2026-12-30）） |
+| 被引数 | OpenAlex **未查**（免费配额耗尽，重置 23:38 UTC；查询日 **2026-12-30**）/ Crossref 无精确记录（NeurIPS 无 DOI；查询日 2026-12-30）/ Semantic Scholar **579**（S2 search `HTTP 200`；2019；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（题名检索 `totalResults=0`）｜ 无 DOI ｜ NeurIPS 摘要页 <https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html> ｜ PDF <https://proceedings.neurips.cc/paper/2019/file/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Paper.pdf>（`200`；1,972,220 B / 11 页 / 7,035 词；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **DiskANN**（图索引 **Vamana** + SSD 驻留设计），把十亿点向量索引放到单台工作站（**64GB RAM + 普通 SSD**）而保持高召回/低延迟/高密度：① Vamana 用 medoid 起点、贪心搜索 + **RobustPrune(p,V,α,R)**（`α≥1` 距离阈值 + 出度上限 `R`，保留长程边、加反向边并修剪超度节点）；② SSD 上每点顺序存放全精度向量 + ≤R 邻接表，按扇区读取、用 beam width `W` 合并随机读；③ SIFT1B 上 **>5,000 QPS、平均 <3ms、95%+ 1-recall@1**（16 核 + 64GB RAM；同内存量级 FAISS / IVFOADC+G+P 约 50% 1-recall@1）；高召回区可索引/服务 **5–10×** 更多点/节点（vs HNSW / NSG）；DEEP1B 也验证；可选向量压缩。局限：依赖 SSD 随机读性能与数据集维度；建图/调参（R、L、α、W）未自动；作者自报，本线未复现。 |
+| 与我们工作的关系 | **data（主 · RAG/知识库向量索引）**：十亿点单机 SSD 索引 + Vamana → <b>动作</b>：data 线登记向量检索底座「embedding 模型+版本、索引算法/参数 R/L/α/W、语料快照、索引刷新频率、内存/SSD 占用」，并报建索引耗时。<br>**harness（主 · 检索评测口径）**：高召回 vs 延迟 vs 密度三目标 → <b>动作</b>：harness 评测卡固定 recall@k（区分 1-recall@1 与 recall@k）、QPS、延迟 p50/p99、并发、硬件与索引版本，并把「检索未命中」与「读到了却答错」分列。<br>**zhulong（主 · 成本与召回-延迟 Pareto）**：64GB RAM 单机 vs 多机分片 → <b>动作</b>：zhulong 线预注册「索引常驻内存 vs SSD 驻留」「不同 R/α」档位，报每查询成本、存储占用与召回曲线。<br>**pretrain（辅 · embedding 版本固定）**：向量分布变化会使索引失效 → <b>动作</b>：pretrain 线换编码器/分词/上下文长度时重测索引召回并记录 reindex 成本。<br>**vision（辅 · 图像特征检索）**：图像/版图特征向量检索可参考 SSD 索引 → <b>动作</b>：vision 线记录特征维度、归一化与骨干版本，报 recall@k 与延迟。<br>**designflow（辅 · 设计/规格检索）**：EDA 文档、规格、历史案例检索 → <b>动作</b>：designflow 线先在只读规格库做召回-延迟评测，再决定是否接入 agent；判分须可执行，不把召回率当任务成功率。<br>**SLM（辅 · 端侧检索）**：低内存场景的检索索引 → <b>动作</b>：SLM 线测小内存设备上索引构建/查询可行性与延迟/耗电。<br>**posttrain**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r655） |
+| 核验状态 | 条目级查重 0（`DiskANN` / 标题在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv 题名检索 `totalResults=0`（无 arXiv）；NeurIPS 摘要页 `200` + PDF `200`（11 页 / 7,035 词 / 1,972,220 B；`pdftotext` 核 Vamana / RobustPrune / 64GB / 5,000 QPS / <3ms / 95% / 5–10× / SIFT1B）；OpenAlex 未查（配额耗尽，23:38 UTC 重置）；Crossref 无精确记录（查询日 2026-12-30）；S2 search `200`（579；查询日 2026-12-30）；xianlun 不适用（无 arXiv）。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DiskANN（Vamana + RobustPrune α/R + SSD 驻留 + 64GB RAM 十亿点；SIFT1B >5000 QPS <3ms 95%+ 1-recall@1；5–10× vs HNSW/NSG）→ serves **data / harness / zhulong / pretrain / vision / designflow / SLM**；语言（判据=姓名族属+机构）：Suhas Jayaram Subramanya / Fnu Devvrit 英文兜底（印度姓名族属 + 美国 CMU / UT Austin 机构），Harsha Vardhan Simhadri / Ravishankar Krishnawamy 英文兜底（印度姓名族属 + 印度 Microsoft Research India 机构），Rohan Kadekodi 英文兜底（印度姓名族属 + 美国 UT Austin 机构）；未发信：无 xianlun 中文版（无 arXiv）+ PDF 明文邮箱为论文时旧邮箱（仅记录不用于联系）⇒ 只建档。 |
+
+---
+
+## 1535. Grounded Language-Image Pre-training（GLIP：把目标检测改写为 phrase grounding · 27M grounding 数据〔3M 人工 + 24M 网页→78.1M 伪框〕· DyHead+BERT 深度融合 · COCO zero-shot 49.8 AP / fine-tuned 61.5 AP · CVPR 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Grounded Language-Image Pre-training |
+| 作者（前 3） | Liunian Harold Li · Pengchuan Zhang · Haotian Zhang（共 **12** 位；+ Jianwei Yang · Chunyuan Li · Yiwu Zhong · Lijuan Wang · Lu Yuan · Lei Zhang · Jenq-Neng Hwang · Kai-Wei Chang · Jianfeng Gao；UCLA / Microsoft Research / University of Washington / University of Wisconsin-Madison / Microsoft Cloud and AI / International Digital Economy Academy〔PDF v2 首页〕；新增 #4191–#4195；既有 #3538 #531 #28 #3269 #3544 #4174 #1907 增补代表作） |
+| 年份 | **2021**（arXiv:2112.03857v2，published 2021-12-07 / v2 2022-06-17，primary cs.CV；CVPR 2022 正式版） |
+| 会议 / 期刊 | **CVPR 2022**（DOI `10.1109/CVPR52688.2022.01069`；Crossref `200`（1,280；2022-06）；arXiv DOI 404；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **未查**（免费配额耗尽，重置 23:38 UTC；查询日 **2026-12-30**）/ Crossref **1,280**（CVPR DOI；2022-06；查询日 2026-12-30）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2112.03857v2 ｜ <https://arxiv.org/abs/2112.03857> ｜ DOI <https://doi.org/10.1109/CVPR52688.2022.01069> ｜ PDF arXiv v2 `200`（9,170,881 B / **20 页** / **14,867 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **GLIP**，把 **object detection 统一为 context-free phrase grounding**（检测类别写成 text prompt，预测区域-词对齐分数 `S_ground = O W^T` / 统一 `loss(S_ground; T)`，加 `[NoObj]` token 并做 subword 正匹配），从而同时吃 detection 与 grounding 数据；用 **DyHead（Swin-Tiny backbone）+ BERT** 做 **deep fusion**（跨模态多头注意力 X-MHA 在最后几层双向融合，非 late fusion）；数据扩展：**27M grounding 数据 = 3M 人工标注 + 24M 网页图文对**，由 teacher 对 24M 图文自动生成 **78.1M 个高置信（>0.5）phrase-box 伪标注 / 58.4M 唯一名词短语**；结果（作者自报）：零样本 COCO val **49.8 AP**、LVIS val **26.9 AP**；COCO 微调 val **60.8 AP** / test-dev **61.5 AP**；13 个 ODinW 下游检测数据集可迁移，1-shot GLIP 追平全监督 DyHead、zero-shot GLIP-L 超 Objects365 预训练 10-shot 监督 DyHead；支持 prompt tuning（冻结模型参数，仅调任务 prompt embedding，作者称在 deep fusion 模型上可追平全量微调）；代码 github.com/microsoft/GLIP。局限：伪框依赖 teacher 与 0.5 阈值；作者自报；COCO/LVIS 零样本「未在预训练见 COCO 图像」口径需核；跨到 EDA 符号/版图无证据。 |
+| 与我们工作的关系 | **vision（主 · 开放词表检测/grounding）**：用文本 prompt 定义类别 + 深度跨模态融合 + 伪框扩数据 → <b>动作</b>：vision 线在做原理图/SEM/版图对象检测时，预注册「late fusion vs deep fusion」「prompt 模板」「zero-shot vs fine-tuned」对照，报 mAP/AP 与稀有类单列。<br>**data（主 · 伪标注合成管线）**：24M 网页图文→78.1M 伪框（阈值>0.5）→ <b>动作</b>：data 线对自动标注登记「teacher 模型+版本、阈值、名词短语解析器、保留率、人工抽检 n 与错误率」，并做去重与来源许可审查。<br>**harness（主 · 评测口径）**：AP 是区域-类别匹配、依赖 prompt/词表 → <b>动作</b>：harness 评测卡固定 prompt 模板、类别词表、zero-shot/1-shot/10-shot/fine-tuned 设定、数据集切分与是否含 COCO 图，禁止跨设定比较。<br>**zhulong（主 · 消融矩阵）**：deep fusion vs late fusion、prompt tuning vs full fine-tuning、伪框数据比例/阈值 → <b>动作</b>：zhulong 线预注册三轴消融，报 AP、稀有类 AP、训练/推理成本与显存。<br>**designflow（辅 · 视觉感知保真）**：工程图对象（符号/器件/缺陷）是「开放词表检测+关系 grounding」的候选；但无 EDA 数据与可执行判分 → <b>动作</b>：designflow 线仅将 GLIP 式 prompt 检测当候选感知器，必须接到后续 DRC/等价性/诊断判分上再评估。<br>**pretrain（辅 · 视觉-语言预训练目标）**：grounding loss vs 对比学习/检测 loss → <b>动作</b>：pretrain 线在图文预训练消融中比较「对比损失」「检测分类损失」「统一 grounding 损失」三档，固定数据与算力。<br>**posttrain（辅 · prompt tuning）**：只调 prompt embedding vs 全参微调 → <b>动作</b>：posttrain 线登记可训参数比例、冻结/解冻模块与下游指标。<br>**SLM（辅 · 小模型视觉定位）**：Swin-Tiny + BERT 级模型规模参考 → <b>动作</b>：SLM 线在小模型上复测 zero-shot/1-shot 迁移，不直接引用 GLIP-L 数字。 |
+| 首次收录 | **2026-12-30**（r655） |
+| 核验状态 | 条目级查重 0（`GLIP` / `2112.03857` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（12 作者；published 2021-12-07 / v2 2022-06-17；cs.CV；comment CVPR 2022）；abs 页 `200`；OpenAlex 未查（配额耗尽，23:38 UTC 重置）；Crossref CVPR DOI `200`（1,280 / 2022-06）；arXiv DOI 404；Semantic Scholar 429；PDF arXiv v2 `200`（20 页 / 14,867 词 / 9,170,881 B >5MB 仅 /tmp；`pdftotext` 核 27M / 3M / 24M / 78.1M / 58.4M / 49.8 / 26.9 / 60.8 / 61.5 / 0.5 / X-MHA / DyHead / BERT）；xianlun `/abs/2112.03857v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GLIP（检测=phrase grounding · 27M grounding data = 3M 人工 + 24M 网页→78.1M 伪框/58.4M 名词短语 · DyHead+BERT deep fusion · zero-shot 49.8/26.9 AP · fine-tuned 60.8/61.5 AP · 13 下游 · prompt tuning）→ serves **vision / data / harness / zhulong / designflow / pretrain / posttrain / SLM**；语言（判据=姓名族属+机构）：Liunian Harold Li / Pengchuan Zhang / Haotian Zhang / Jianwei Yang / Chunyuan Li / Yiwu Zhong / Lijuan Wang / Lu Yuan / Lei Zhang / Jenq-Neng Hwang / Kai-Wei Chang / Jianfeng Gao 中文（拼音/华人姓名族属 + 美国 UCLA / Microsoft / UW / UW-Madison / 中国 IDEA 机构；不因英文论文/美国机构判英文）；未发信：无 xianlun 中文版（`/abs/2112.03857v1`、`v2` 404 已核）+ PDF 未列 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+---
+
+## 1536. The Reversible Residual Network: Backpropagation Without Storing Activations（RevNet：残差块拆两半可精确逆推、反向不存激活 · 激活显存与深度无关 O(1) · CIFAR/ImageNet 精度与同规模 ResNet 基本持平 · NeurIPS 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Reversible Residual Network: Backpropagation Without Storing Activations |
+| 作者（前 3） | Aidan N. Gomez · Mengye Ren · Raquel Urtasun（共 **4** 位；+ Roger B. Grosse；Gomez / Ren 标 equal contribution；University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；新增 #4196–#4198；既有 Roger Grosse #1817 增补 #1536 代表作） |
+| 年份 | **2017**（arXiv:1707.04585v1，published 2017-07-14T03:05:43Z，primary cs.CV；NeurIPS 2017） |
+| 会议 / 期刊 | **NeurIPS 2017**（Advances in Neural Information Processing Systems 30；无会议 DOI；OpenAlex 未查；Crossref 题名无精确匹配 / arXiv DOI 404；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **未查**（免费配额耗尽，重置 23:38 UTC；查询日 **2026-12-30**）/ Crossref 无精确记录（题名检索无精确匹配；arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **734**（`HTTP 200`；2017；Neural Information Processing Systems；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1707.04585v1 ｜ <https://arxiv.org/abs/1707.04585> ｜ 无 DOI ｜ PDF <https://arxiv.org/pdf/1707.04585>（`200`；543,235 B / **14 页** / **6,197 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **RevNet（可逆残差网络）**：① 把每个残差块的通道拆成两半 `(x1, x2)`，用 additive coupling 做前向 `y1 = x1 + F(x2)`、`y2 = x2 + G(y1)`（Eq. 6），反向可精确反解 `x2 = y2 − G(y1)`、`x1 = y1 − F(x2)`（Eq. 7）；② 由此反向传播时**不必存储大多数层的激活**，只需从顶层激活逐块重建（Eq. 8 / Algorithm 1；要求可逆块 stride=1，非可逆下采样层仍显式存储，但层数不随深度增长）；③ 复杂度对比（Table 1，`L` 为层数）：naive 空间 `O(L)` / 计算 `O(L)`；checkpointing `O(√L)` / `O(L)`；recursive checkpointing `O(log L)` / `O(L log L)`；Reversible `O(1)` / `O(L)` —— 激活显存与深度无关；④ 数值误差随重建层数累积，但 Figure 4 显示训练中梯度夹角保持较小、训练曲线几乎无差；⑤ 实验（作者自报，TensorFlow 实现，TF `tf.gradients` 手动构图；CIFAR 用 channel-wise 分区）：Table 3 CIFAR-10 RevNet 32(38)/110/164 层误差 7.24/5.76/5.17% vs ResNet 7.14/5.74/5.24%；CIFAR-100 RevNet 28.96/25.40/23.69% vs ResNet 29.95/26.44/23.37%；Table 4 ImageNet single-crop top-1：RevNet-104 23.10% vs ResNet-101 23.01%。局限：需改网络结构（成对通道 + 手动重建）、非可逆层仍存激活、数值误差随深度累积、仅验证图像分类；作者自报未复现。 |
+| 与我们工作的关系 | **pretrain（主 · 激活显存与深度解耦）**：反向不存激活、显存换重计算 → <b>动作</b>：pretrain 线在长序列/大模型训练中预注册「普通反传 vs gradient checkpointing vs 可逆重计算」三档，记录峰值显存、tokens/s、loss 曲线与重建梯度误差；<b>预注册判据</b>：若可逆重计算吞吐损失 ≤10% 且 loss 无显著漂移（<1%），才在显存受限臂启用。<br>**SLM（主 · 端侧/小显存预算）**：训练与微调的激活内存受限 → <b>动作</b>：SLM 线记录「可训练参数量上限 × 峰值显存 × tokens/s」曲线，把可逆/重计算列为小显存配置的备选。<br>**vision（主 · 高分辨率视觉骨干）**：图像/版图输入分辨率高、激活大 → <b>动作</b>：vision 线固定骨干，对比 512/1024 输入的激活显存、step 时间与精度，评估可逆块或分段重计算的收益。<br>**zhulong（主 · 成本口径）**：显存换计算 → <b>动作</b>：zhulong 线在成本表同时报「峰值显存 / 吞吐 / 训练总 GPU 时」，禁止只报省显存不报额外算力与数值风险。<br>**harness（辅 · 训练配置可复现）**：重计算策略影响训练结果 → <b>动作</b>：harness 评测卡增加 `activation_checkpointing` / `reversible` 字段与重建误差自检项。<br>**data（辅 · 长序列占比）**：混合长度打包会使显存尖峰由最长样本主导 → <b>动作</b>：data 线统计 batch 内最长的 P50/P90/P99 长度占比，作为显存峰值归因。<br>**designflow（辅 · 长轨迹/长日志训练）**：agent 长轨迹微调显存随轨迹长度增长 → <b>动作</b>：designflow 线统计 EDA 工具轨迹长度分布，评估长轨迹训练是否需重计算/可逆结构。<br>**posttrain（辅 · 微调显存）**：指令微调与 RL rollout 的长序列显存 → <b>动作</b>：posttrain 线对比全参微调与 LoRA/QLoRA 时是否启用重计算，记录峰值显存与 step 时间。 |
+| 首次收录 | **2026-12-30**（r656） |
+| 核验状态 | 条目级查重 0（`Reversible Residual Network` / `1707.04585` / 作者名在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（4 作者；published 2017-07-14；primary cs.CV；comment 无）；abs 页 `200`；OpenAlex 未查（配额耗尽，23:38 UTC 重置）；Crossref 题名无精确匹配、arXiv DOI 404（查询日 2026-12-30）；Semantic Scholar `200`（734；2017；查询日 2026-12-30）；PDF arXiv v1 `200`（543,235 B / 14 页 / 6,197 词；`pdftotext` 核 Eq. 6/7/8、Table 1/3/4、Algorithm 1、O(1)；`%PDF-`）；xianlun `/abs/1707.04585v1`–`v4` 均 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RevNet（可逆残差块 y1=x1+F(x2)、y2=x2+G(y1) · 反向不存激活 · 空间 O(1)/计算 O(L) · CIFAR-10 164 层 5.17% vs ResNet 5.24% · ImageNet RevNet-104 23.10% vs ResNet-101 23.01% · NeurIPS 2017）→ serves **pretrain / SLM / vision / zhulong / harness / data / designflow / posttrain**；语言（判据=姓名族属+机构）：Aidan N. Gomez 英文(英语姓名族属 + 加拿大 University of Toronto 机构)、Mengye Ren 中文(拼音姓名族属 + 加拿大 University of Toronto / Uber ATG 机构；姓名族属优先)、Raquel Urtasun 英文兜底(西班牙语姓名族属 + 加拿大英语机构 ⇒ 判据冲突)、Roger B. Grosse 英文(既有 #1817)；未发信：无 xianlun 中文版（`/abs/1707.04585v1`–`v4` 404 已核）+ PDF 明文为 2017 旧邮箱（仅记录不用于联系）⇒ 只建档。 |
+
+---
+
+---

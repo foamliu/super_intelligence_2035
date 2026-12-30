@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 19:00 时窗 · r669）**：作者 **4392** 人（编号最大 **4392**，本轮 **+9**）：`#1572 Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks` → 新 **#4384 Torsten Hoefler / #4385 Tal Ben-Nun / #4386 Nikoli Dryden / #4387 Alexandra Peste**（4；论文时 ETH Zürich / IST Austria〔PDF v1 首页〕；只建档；既有 **#73 Dan Alistarh** 增补 #1572 代表作）；`#1573 There's plenty of room at the Top: What will drive computer performance after Moore's law?` → 新 **#4388 Neil C. Thompson / #4389 Bradley C. Kuszmaul / #4390 Daniel Sanchez / #4391 Tao B. Schardl**（4；论文时 MIT CSAIL / MIT Initiative on the Digital Economy / NVIDIA Research / Microsoft Research〔OpenAlex raw affiliations〕；只建档；既有 **#694 Charles E. Leiserson / #1522 Joel Emer / #1379 Butler W. Lampson** 增补 #1573 代表作）；`#1574 A new golden age for computer architecture` → 新 **#4392 John L. Hennessy**（1；论文时 Stanford University / Alphabet Inc.〔OpenAlex raw affiliations〕；只建档；既有 **#81 / #695 David A. Patterson** 增补 #1574 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 18:00 时窗 · r668）**：作者 **4383** 人（编号最大 **4383**，本轮 **+5**）：`#1569 Evolving Neural Networks through Augmenting Topologies` → 新 **#4379 Kenneth O. Stanley / #4380 Risto Miikkulainen**（2；论文时 Department of Computer Sciences, The University of Texas at Austin〔Crossref〕；只建档）；`#1570 Completely Derandomized Self-Adaptation in Evolution Strategies` → 新 **#4381 Nikolaus Hansen / #4382 Andreas Ostermeier**（2；论文时 Technische Universität Berlin, Fachgebiet für Bionik, Germany〔Crossref〕；只建档）；`#1571 Abandoning Objectives: Evolution Through the Search for Novelty Alone` → 新 **#4383 Joel Lehman**（1；论文时 School of EECS, University of Central Florida〔Crossref〕；只建档；既有 **#4379 Kenneth O. Stanley** 增补 #1571 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 17:00 时窗 · r667）**：作者 **4378** 人（编号最大 **4378**，本轮 **+6**）：`#1566 A Survey on Transfer Learning` → 新 **#4373 Sinno Jialin Pan / #4374 Qiang Yang**（2；论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology〔PDF 首页脚注/作者简介〕；只建档）；`#1567 Efficient Processing of Deep Neural Networks: A Tutorial and Survey` → 新 **#4375 Tien-Ju Yang**（1；论文时 MIT EECS〔PDF 首页脚注〕；只建档；既有 **#1523 Vivienne Sze / #1521 Yu-Hsin Chen / #1522 Joel Emer** 增补 #1567 代表作）；`#1568 Deep Neural Networks for YouTube Recommendations` → 新 **#4376 Paul Covington / #4377 Jay Adams / #4378 Emre Sargin**（3；论文时 Google, Mountain View, CA〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 16:00 时窗 · r666）**：作者 **4372** 人（编号最大 **4372**，本轮 **+49**）：`#1563 A Distributional Perspective on RL（C51）` → 新 **#4324 Marc G. Bellemare / #4325 Will Dabney**（2；论文时 DeepMind, London, UK〔PDF v1 首页〕；只建档；既有 **#2786 Rémi Munos** 增补 #1563 代表作）；`#1564 StarGAN` → 新 **#4326 Yunjey Choi / #4327 Minje Choi / #4328 Munyoung Kim / #4329 Jung-Woo Ha / #4330 Sunghun Kim / #4331 Jaegul Choo**（6；论文时 Korea University / Clova AI Research, NAVER Corp. / The College of New Jersey / HKUST〔PDF v3 首页〕；只建档）；`#1565 AlphaFold 3` → 新 **#4332–#4372**（41；论文时 Google DeepMind / Isomorphic Labs, London, UK / Stanford / Princeton〔Nature PDF 首页上标〕；只建档；既有 **#30 Demis Hassabis / #40 John Jumper / #307 Olaf Ronneberger / #1582 Pushmeet Kohli / #2203 Max Jaderberg / #2359 Tim Green / #2495 Alexander Pritzel** 增补 #1565 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1543,7 +1544,7 @@
 |:--|:--|
 | 姓名 | Dan Alistarh（罗马尼亚裔 ⇒ 英文） |
 | 机构 | **IST Austria**（教授，机器学习与分布式系统方向；GPTQ 末位 / 资深作者） |
-| 代表论文 | GPTQ（`2210.17323`，**末位作者**）· 分布式训练 / 稀疏化系列（本轮未逐条核） |
+| 代表论文 | GPTQ（`2210.17323`，**末位作者**）· 分布式训练 / 稀疏化系列（本轮未逐条核） · Sparsity in Deep Learning（**#1572**，二作；JMLR 22(241):1–124, 2021；arXiv:2102.00554v1） |
 | 邮箱 | **Dan.Alistarh@ist.ac.at**（来源：IST Austria 课题组页 `https://www.ist.ac.at/en/research/alistarh-group/`，实测 `HTTP 200` / 127,603 B，页面逐字含该地址；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.ist.ac.at/en/research/alistarh-group/>（课题组页，实测 `HTTP 200`） |
 | X 账号 | **未找到**（`x.com/DanAlistarh` 实测 `404 User Profile Not Found`；🚫 不试猜其他 handle） |
@@ -1649,7 +1650,7 @@
 |:--|:--|
 | 姓名 | David A. Patterson（非中文姓名 ⇒ 信按英文写） |
 | 机构 | **UC Berkeley**（EECS 荣休教授；EECS 院系页为其现行权威页） |
-| 代表论文 | A Case for Intelligent RAM（IEEE Micro 1997，**一作**，B 轨 #75）· RISC / RAID / 体系结构教科书长期工作（本轮未逐条核） |
+| 代表论文 | A Case for Intelligent RAM（IEEE Micro 1997，**一作**，B 轨 #75）· RISC / RAID / 体系结构教科书长期工作（本轮未逐条核） · A new golden age for computer architecture（**#1574**，二作；CACM 62(2):48–60, 2019；DOI 10.1145/3282307） |
 | 邮箱 | **pattrsn@cs.berkeley.edu**（来源：**EECS 院系现行页** `https://www2.eecs.berkeley.edu/Faculty/Homepages/patterson.html`，实测 `HTTP 200` / 249,647 B，页内明文邮箱；⚠️ 其旧个人页 `people.eecs.berkeley.edu/~patterson/` 首页自述「This page has not been kept up」⇒ **不采用旧页**） |
 | 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/patterson.html>（实测 `HTTP 200`） |
 | X 账号 | **未找到**（`x.com/DavePatterson` 实测 `200`，但 bio = `Innovative strategist and rainmaker…`、推文为 **2010–2012 年牙科诊所营销**内容 ⇒ **明显非本人**，🚫 坚决不登记） |
@@ -9888,7 +9889,7 @@
 |:--|:--|
 | 姓名 | Charles E. Leiserson（`语言=英文(判据=英文姓名族属+美国机构 MIT CSAIL)`） |
 | 机构 | Massachusetts Institute of Technology, CSAIL（Cambridge, MA；OpenAlex 机构核） |
-| 代表论文 | Retiming synchronous circuitry（Algorithmica 1991，B 轨 #727，**一作**）；Cilk / cache-oblivious 算法（背景） |
+| 代表论文 | Retiming synchronous circuitry（Algorithmica 1991，B 轨 #727，**一作**）；Cilk / cache-oblivious 算法（背景） · There's plenty of room at the Top（**#1573**，一作；Science 368(6495):eaam9744, 2020；DOI 10.1126/science.aam9744） |
 | 邮箱 | `cel@csail.mit.edu`（**A 级**；MIT CSAIL 官方 person 页 `https://www.csail.mit.edu/person/charles-e-leiserson` 明文，实测 `HTTP 200`，2026-12-09） |
 | 主页 | <https://people.csail.mit.edu/cel/>（`HTTP 200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -9901,7 +9902,7 @@
 |:--|:--|
 | 姓名 | David A. Patterson（`语言=英文(判据=英文姓名族属+美国机构 UC Berkeley)`） |
 | 机构 | University of California, Berkeley, EECS（emeritus；OpenAlex 机构核） |
-| 代表论文 | Roofline（CACM 2009，B 轨 #728，**三作/资深**）；A case for RAID（SIGMOD 1988，B 轨 #729，**一作**） |
+| 代表论文 | Roofline（CACM 2009，B 轨 #728，**三作/资深**）；A case for RAID（SIGMOD 1988，B 轨 #729，**一作**） · A new golden age for computer architecture（**#1574**，二作；CACM 62(2):48–60, 2019；DOI 10.1145/3282307） |
 | 邮箱 | `pattrsn@cs.berkeley.edu`（**A 级**；Berkeley EECS 官方 faculty 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/patterson.html` 明文，实测 `HTTP 200`，2026-12-09） |
 | 主页 | <https://people.eecs.berkeley.edu/~pattrsn/>（`HTTP 200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -18793,7 +18794,7 @@
 |:--|:--|
 | 姓名 | Butler W. Lampson（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
 | 机构 | 论文时 **Palo Alto Research Center**〔OpenAlex〕；现况未逐字核 |
-| 代表论文 | A Note on the Confinement Problem（**#966**，CACM 16(10):613–615，1973，独著） |
+| 代表论文 | A Note on the Confinement Problem（**#966**，CACM 16(10):613–615，1973，独著） · There's plenty of room at the Top（**#1573**，五作；Science 368(6495):eaam9744, 2020） |
 | 邮箱 | 无 A 级明文现行页（`https://people.csail.mit.edu/lampson/` 仅目录索引 `200` / 670 B，无邮箱；MSR 人页 `403`）⇒ 只建档、不猜 |
 | 主页 | 未核到可读个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -20654,7 +20655,7 @@
 |:--|:--|
 | 姓名 | Joel Emer（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | MIT CSAIL（现）· NVIDIA Research（论文时，PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作）· There's plenty of room at the Top（**#1573**，三作；Science 368(6495):eaam9744, 2020） |
 | 邮箱 | `emer@csail.mit.edu`（**A 级**：MIT CSAIL 官方人物页 `https://www.csail.mit.edu/person/joel-emer` `200` / 75,186 B 明文） |
 | 主页 | <https://people.csail.mit.edu/emer/>（`200` / 10,392 B，邮箱页内混淆） |
 | X 账号 | 未找到 X（不猜；CSAIL 页外链 `twitter.com/Joel_Emer` 单源未核验、不计数） |
@@ -58843,5 +58844,125 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Novelty Search（忽略目标、只搜行为新颖性；迷宫导航/双足行走显著优于目标式搜索） → serves **designflow / harness / data**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+
+### 4384. Torsten Hoefler（待跟踪（只建档）· Sparsity in Deep Learning #1572 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Torsten Hoefler（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 瑞士 ETH Zürich 机构)；未发信`） |
+| 机构 | ETH Zürich, Switzerland〔PDF v1 首页〕 |
+| 代表论文 | Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks（**#1572** 一作；JMLR 22(241):1–124, 2021；arXiv:2102.00554v1；DOI 10.48550/arXiv.2102.00554） |
+| 邮箱 | `htor@inf.ethz.ch`（PDF v1 首页作者地址明文；仅记录、不据此发信） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：稀疏化综述与教程（剪枝/生长 + 训练策略 + 硬件加速 + pruned parameter efficiency 指标）→ serves **pretrain / vision / zhulong / harness / SLM**；未发信：xianlun 无中文版 + 仅论文 PDF 明文邮箱 ⇒ 只建档。 |
+
+### 4385. Tal Ben-Nun（待跟踪（只建档）· Sparsity in Deep Learning #1572 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tal Ben-Nun（`语言=英文兜底(判据=以色列/希伯来姓名族属 + 瑞士 ETH Zürich 机构)；未发信`） |
+| 机构 | ETH Zürich, Switzerland〔PDF v1 首页〕 |
+| 代表论文 | Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks（**#1572** 三作；JMLR 22(241):1–124, 2021；arXiv:2102.00554v1） |
+| 邮箱 | `talbn@inf.ethz.ch`（PDF v1 首页作者地址明文；仅记录、不据此发信） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：稀疏化综述与教程 → serves **pretrain / vision / zhulong / harness / SLM**；未发信：xianlun 无中文版 + 仅论文 PDF 明文邮箱 ⇒ 只建档。 |
+
+### 4386. Nikoli Dryden（待跟踪（只建档）· Sparsity in Deep Learning #1572 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikoli Dryden（`语言=英文(判据=英语姓名族属 + 瑞士 ETH Zürich 机构)；未发信`） |
+| 机构 | ETH Zürich, Switzerland〔PDF v1 首页〕 |
+| 代表论文 | Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks（**#1572** 四作；JMLR 22(241):1–124, 2021；arXiv:2102.00554v1） |
+| 邮箱 | `ndryden@ethz.ch`（PDF v1 首页作者地址明文；仅记录、不据此发信） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：稀疏化综述与教程 → serves **pretrain / vision / zhulong / harness / SLM**；未发信：xianlun 无中文版 + 仅论文 PDF 明文邮箱 ⇒ 只建档。 |
+
+### 4387. Alexandra Peste（待跟踪（只建档）· Sparsity in Deep Learning #1572 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexandra Peste（`语言=英文兜底(判据=罗马尼亚姓名族属 + 奥地利 IST Austria 机构)；未发信`） |
+| 机构 | IST Austria, Austria〔PDF v1 首页〕 |
+| 代表论文 | Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks（**#1572** 五作；JMLR 22(241):1–124, 2021；arXiv:2102.00554v1） |
+| 邮箱 | `alexandra.peste@ist.ac.at`（PDF v1 首页作者地址明文；仅记录、不据此发信） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：稀疏化综述与教程 → serves **pretrain / vision / zhulong / harness / SLM**；未发信：xianlun 无中文版 + 仅论文 PDF 明文邮箱 ⇒ 只建档。 |
+
+### 4388. Neil C. Thompson（待跟踪（只建档）· There's plenty of room at the Top #1573 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Neil C. Thompson（`语言=英文(判据=英语姓名族属 + 美国 MIT CSAIL 机构)；未发信`） |
+| 机构 | MIT CSAIL / MIT Initiative on the Digital Economy, Cambridge, MA, USA〔OpenAlex raw affiliations〕 |
+| 代表论文 | There's plenty of room at the Top: What will drive computer performance after Moore's law?（**#1573** 二作；Science 368(6495):eaam9744, 2020；DOI 10.1126/science.aam9744） |
+| 邮箱 | 未查（PDF 未取；不猜） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后摩尔性能来源（软件/算法/硬件 Top；机会性/不均匀/递减；大系统组件）→ serves **zhulong / pretrain / designflow / harness / vision / data**；未发信：无 arXiv 中文版 + PDF 未取 ⇒ 只建档。 |
+
+### 4389. Bradley C. Kuszmaul（待跟踪（只建档）· There's plenty of room at the Top #1573 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bradley C. Kuszmaul（`语言=英文(判据=英语姓名族属 + 美国 MIT CSAIL 机构)；未发信`） |
+| 机构 | MIT CSAIL, Cambridge, MA, USA〔OpenAlex raw affiliations〕 |
+| 代表论文 | There's plenty of room at the Top: What will drive computer performance after Moore's law?（**#1573** 四作；Science 368(6495):eaam9744, 2020） |
+| 邮箱 | 未查（PDF 未取；不猜） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后摩尔性能 Top 收益分层 → serves **zhulong / pretrain / designflow / harness**；未发信：无 arXiv 中文版 + PDF 未取 ⇒ 只建档。 |
+
+### 4390. Daniel Sanchez（待跟踪（只建档）· There's plenty of room at the Top #1573 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Sanchez（`语言=西班牙语称谓问候+英文正文(判据=西语姓名族属 + 美国 MIT CSAIL 机构)；未发信`） |
+| 机构 | MIT CSAIL, Cambridge, MA, USA〔OpenAlex raw affiliations〕 |
+| 代表论文 | There's plenty of room at the Top: What will drive computer performance after Moore's law?（**#1573** 六作；Science 368(6495):eaam9744, 2020） |
+| 邮箱 | 未查（PDF 未取；不猜） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后摩尔性能 Top 收益分层 / 大系统组件 → serves **zhulong / pretrain / designflow / harness**；未发信：无 arXiv 中文版 + PDF 未取 ⇒ 只建档。 |
+
+### 4391. Tao B. Schardl（待跟踪（只建档）· There's plenty of room at the Top #1573 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao B. Schardl（`语言=英文(判据=英语姓名族属 + 美国 MIT CSAIL 机构)；未发信`） |
+| 机构 | MIT CSAIL, Cambridge, MA, USA〔OpenAlex raw affiliations〕 |
+| 代表论文 | There's plenty of room at the Top: What will drive computer performance after Moore's law?（**#1573** 七作；Science 368(6495):eaam9744, 2020） |
+| 邮箱 | 未查（PDF 未取；不猜） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：后摩尔性能 Top 收益分层 → serves **zhulong / pretrain / designflow / harness**；未发信：无 arXiv 中文版 + PDF 未取 ⇒ 只建档。 |
+
+### 4392. John L. Hennessy（待跟踪（只建档）· A new golden age for computer architecture #1574 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John L. Hennessy（`语言=英文(判据=英语姓名族属 + 美国 Stanford University / Alphabet 机构)；未发信`） |
+| 机构 | Stanford University, Stanford, CA / Alphabet Inc., Mountain View, CA〔OpenAlex raw affiliations〕 |
+| 代表论文 | A new golden age for computer architecture（**#1574** 一作；CACM 62(2):48–60, 2019；DOI 10.1145/3282307） |
+| 邮箱 | 未查（PDF 未取；不猜） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：计算机架构新黄金时代（领域专用硬件/安全/开放指令集/敏捷芯片开发）→ serves **designflow / zhulong / harness**；未发信：无 arXiv 中文版 + PDF 未取 ⇒ 只建档。 |
 
 ---
