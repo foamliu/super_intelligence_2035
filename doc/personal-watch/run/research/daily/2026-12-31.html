@@ -327,10 +327,56 @@
   <tr><td>每日译介 / 视频</td><td>每日译介今日 0/2 待办（<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>）；每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。</td></tr>
   <tr><td>news_ready / voice_ready</td><td>📰 news_ready <b>2 条</b>（ZeroLattice / Hidden in the Picture，见上）；🗣 voice_ready 0 条。</td></tr>
   <tr><td>r677 增量</td><td>B 轨 +3 → 1598（#1596 VoxelNet / #1597 MLPerf Inference Benchmark / #1598 MobileViT）；OpenAlex 3/3 <code>200</code>（6,131 / 1,095 / 3,421）；Crossref 2/3 <code>200</code>（#1596 4,166 / #1597 480；#1598 无 DOI）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 <code>200</code>（#1596 10 页 / 7,350 词 / 12.39 MB &gt;5MB 仅 /tmp；#1597 15 页 / 12,816 词 / 1.19 MB；#1598 26 页 / 13,721 词 / 10.60 MB &gt;5MB 仅 /tmp）；作者网 +36 → 4578（X 252；新增 #4543–#4578；既有 15 条增补代表作）；归档 r672/r673 快照 + #1557–#1561 全文 → ARCHIVE（1,493,826 B）；<code>PAPERS.md</code> <b>5,206,740 B</b> &lt; 5 MiB（余 36,140 B）；<code>AUTHORS.md</code> <b>4,815,459 B</b>；xianlun 均 404；IMAP 117 无增；发信 +0 → 413。</td></tr>
+  <tr><td>r678 增量</td><td>B 轨 +3 → 1601（#1599 GQN / #1600 SILT / #1601 MIS）；OpenAlex 3/3 <code>200</code>（725 / 403 / 1,151）；Crossref 3/3 <code>200</code>（368 / 235 / 818）；S2 3/3 <code>200</code>（695 / 356 / 1,126）；三篇均无 arXiv；DOI 解析 3/3 <code>302</code>；PDF 3/3 未取（Science 403 / ACM 403 / IEEE 202）；作者网 +13 → 4591（X 252；新增 #4579–#4591；既有 17 条增补代表作）；<code>PAPERS.md</code> <b>5,221,020 B</b> &lt; 5 MiB（余 21,860 B）；<code>AUTHORS.md</code> <b>4,827,794 B</b>；无 arXiv ⇒ xianlun 无版本 ⇒ 不发信；IMAP 117 无增；发信 +0 → 413。</td></tr>
+</table>
+
+
+<div class="card">
+  <h4>#1599 Neural scene representation and rendering（GQN） <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>S. M. Ali Eslami · Danilo Jimenez Rezende · Frederic Besse 等 22 位（Google DeepMind, UK）</td></tr>
+    <tr><th>出处</th><td>Science 360(6394):1204–1210，2018-06-15；DOI 10.1126/science.aar6170；无 arXiv</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>725</b> · Crossref <b>368</b> · Semantic Scholar <b>695</b>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>生成式查询网络（GQN）：输入同一场景不同视点图像，构造内部表示并预测<b>未观测视点</b>的外观；无需人工标签或领域知识。DOI 解析 302 → science.org，落页 403（付费墙，PDF 未取，摘要据 OpenAlex 已核）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）无监督多视图表征 · designflow（主）版图多视角/未见视角代理任务 · data（辅）视点采样与划分 · harness（辅）已见/未见双档分报 · pretrain（辅）自监督目标 · zhulong（辅）按上下文图像×渲染查询计成本；posttrain / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1600 SILT: a memory-efficient, high-performance key-value store <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Hyeontaek Lim · Bin Fan · David G. Andersen · Michael Kaminsky（CMU / Intel Labs）</td></tr>
+    <tr><th>出处</th><td>ACM SOSP '11，pp.1–13，2011-10-23；DOI 10.1145/2043556.2043558；无 arXiv</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>403</b> · Crossref <b>235</b> · Semantic Scholar <b>356</b>（查询日 2026-12-31，禁跨源比较）— &lt;500，按存储/KV 本领域权威/奠基收录</td></tr>
+    <tr><th>一句话贡献</th><td>闪存 KV 存储 SILT：每条目仅 <b>0.7 B DRAM</b>、平均 <b>1.01 次 flash 读/查询</b>；三种基础 KV store（内存效率 vs 写友好）组合 + 解析调参模型；作者报相当吞吐下内存省 <b>1–2 个数量级</b>。DOI 302 → dl.acm.org，落页 403（PDF 未取，摘要据 OpenAlex 已核）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>data（主）索引内存/读放大口径 · zhulong（主）内存/存储/计算成本分列 · harness（辅）同吞吐下 DRAM 占用 · pretrain（辅）大语料索引内存预算 · SLM（辅）端侧 KV 内存预算；vision / designflow / posttrain：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1601 MIS: A Multiple-Level Logic Optimization System <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Robert K. Brayton · Richard L. Rudell · Alberto L. Sangiovanni-Vincentelli · Albert R. Wang（UC Berkeley）</td></tr>
+    <tr><th>出处</th><td>IEEE TCAD 6(6):1062–1081，1987-11；DOI 10.1109/TCAD.1987.1270347；无 arXiv</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,151</b> · Crossref <b>818</b> · Semantic Scholar <b>1,126</b>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>多级逻辑综合与最小化系统 MIS：保持<b>输入-输出行为</b>的多级优化逻辑方程；含 fast 与更优（较慢）两版面积最小化算法、全局时序优化；支持逻辑与 <b>don't-cares</b> 的输入语言；在工业芯片部分模块与传统手工设计对比重综合。DOI 302 → ieeexplore.ieee.org，落页 202（付费墙/校验，PDF 未取，摘要据 OpenAlex 已核）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）综合类判分把「功能等价」设硬门槛 · harness（辅）先等价性检查再分报面积/时序 · pretrain（辅）保行为变换作预训练信号 · data（辅）输入语言与 don't-care 规范 · zhulong（辅）fast/optimal 两档时间-质量曲线；vision / posttrain / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r678 增量建议（B 轨 #1599–#1601）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r678 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 视觉预训练对照表登记「视图预测」自监督目标的输入/输出与算力预算（#1599）；② 数据管线登记索引内存预算与单条成本（#1600）；③ 把「多级逻辑保行为重写」作为电路/代码表示学习的预训练目标或数据增强（#1601）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 预注册「多视图一致性预训练 vs 有标签对比」对照，已见重建 / 未见视点预测两档分报（#1599）；其余两篇无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 多视图评测卡固定双档不混报（#1599）；② KV/存储评测卡增报同吞吐下 DRAM 占用与平均读次数（#1600）；③ 综合输出先等价性检查（等价才计分），再分报面积与时序（#1601）。</td></tr>
+  <tr><td><b>data</b></td><td>① 数据卡登记视点采样策略与训练/评测划分（#1599）；② KV 索引登记每条目 DRAM 字节与每次查询平均 flash 读次数（#1600）；③ 登记逻辑输入格式、don't-care 规范与许可（#1601）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表按上下文图像数 × 渲染查询数登记推理开销（#1599）；② 内存/存储/计算三列分开记，并登记写友好 vs 内存效率档位（#1600）；③ 优化器登记 fast/optimal 两档时间-质量曲线（#1601）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 版图多视图数据定义「已见视角 → 未见视角」代理任务，表征接下游 DRC/等价性判分（#1599）；② L1–L5 综合类题目把功能等价设为硬门槛，面积/时序只作次级分（#1601）。</td></tr>
 </table>
 
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 02:3x CST（r674 + r675 + r676 + r677 · 00:00–02:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 03:0x CST（r674–r678 · 00:00–03:00 时窗）
 </footer>
 </div>
 </body>

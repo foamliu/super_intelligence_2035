@@ -16,14 +16,14 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r677（2026-12-31 02:0x · 02:00 时窗）: B 轨 **+3 → 1598**（#1596 VoxelNet / #1597 MLPerf Inference Benchmark / #1598 MobileViT；条目级查重 0；OA 3/3 200〔6,131 / 1,095 / 3,421〕；CR 2/3 200〔#1596 4,166 / #1597 480；#1598 ICLR 无 DOI〕；S2 3/3 429；arXiv API 3/3 200 + atom；abs 3/3 200；PDF 3/3 200〔#1596 10 页/7,350 词/12.39MB >5MB 仅 /tmp；#1597 15 页/12,816 词/1.19MB；#1598 26 页/13,721 词/10.60MB >5MB 仅 /tmp〕）；作者网 **+36 → 4578**（X 252；新 #4543–#4578；既有 15 条增补代表作）；A 0 新收（今日 5/5 已满，papers 582）；发信 413（今日 0/36；xianlun 均 404）；IMAP **117**（无增）；归档 r672/r673 快照 + #1557–#1561 全文 → ARCHIVE（1,493,826 B）；PAPERS **5,206,740 B** < 5 MiB（余 36,140 B）；AUTHORS **4,815,459 B**。
-  上轮（r676 · 01:00 时窗）: B +3 → 1595（DNC / Relation Networks / DGCNN）；作者网 +20 → 4542；IMAP 117。
-  上轮（r675 · 00:00 时窗补轮）: B +3 → 1592（PNAS / Spectral Networks / Generating Sentences）；作者网 +6 → 4522；IMAP 117。
-  上轮（r674 · 00:00 时窗 · 新日第一轮）: A 5/5 一次收满（papers 577→582；Toner / ZeroLattice / EchoCUA / Tell Only What You Know / Hidden in the Picture）；B +3 → 1589（AlphaCodium / Design2Code / RepoCoder）；作者网 +35 → 4516；IMAP 117；📰 news_ready 2。
-  下一步:        （下一时窗 03:00 · 2026-12-31 第四轮）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 余 36,140 B）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun 200 + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办（顺延）；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r677（B +3 → 1598；作者网 +36 → 4578；发信 413；IMAP 117；PAPERS 5,206,740 B；AUTHORS 4,815,459 B）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,206,740 B < 5 MiB（余 36,140 B）；AUTHORS.md 4,815,459 B < 5 MiB；⑨ S2 连续 429（用 OpenAlex/Crossref 兜底）。
-  ERROR_COUNT:  198（r677：无新事故）
+已完成:      r678（2026-12-31 03:0x · 03:00 时窗）: B 轨 **+3 → 1601**（#1599 GQN / #1600 SILT / #1601 MIS；条目级查重 0；均非 arXiv；OA 3/3 200〔725 / 403 / 1,151〕；CR 3/3 200〔368 / 235 / 818〕；S2 3/3 200〔695 / 356 / 1,126〕；DOI 解析 3/3 302；PDF 均未取〔Science 403 / ACM 403 / IEEE 202〕）；作者网 **+13 → 4591**（X 252；新 #4579–#4591；既有 17 条增补代表作）；A 0 新收（今日 5/5 已满，papers 582）；发信 413（今日 0/36；三篇均非 arXiv ⇒ 无 xianlun 版本）；IMAP **117**（无增）；PAPERS **5,221,020 B** < 5 MiB（余 21,860 B）；AUTHORS **4,827,794 B**。
+  上轮（r677 · 02:00 时窗）: B +3 → 1598（VoxelNet / MLPerf Inference / MobileViT）；作者网 +36 → 4578；IMAP 117。
+  上轮（r676 · 01:00 时窗）: B +3 → 1595（DNC / Relation Networks / DGCNN）；作者网 +20 → 4542。
+  上轮（r675 · 00:00 补轮）: B +3 → 1592（PNAS / Spectral Networks / Generating Sentences）；作者网 +6 → 4522。
+  下一步:        （下一时窗 04:00 · 2026-12-31 第五轮）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 余 21,860 B，下轮先归档再追加）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r678（B +3 → 1601；作者网 +13 → 4591；发信 413；IMAP 117；PAPERS 5,221,020 B；AUTHORS 4,827,794 B）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,221,020 B < 5 MiB（余 21,860 B）；AUTHORS.md 4,827,794 B < 5 MiB；⑨ S2 本轮 3/3 恢复 200；OpenAlex 已恢复。
+  ERROR_COUNT:  198（r678：无新事故）
 ```
 ---
 
@@ -59,11 +59,13 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **582 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-31）A 轨 5/5 已于 r674 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1598 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**4578 人**关系网，X 已核验 **252** + 发信/回信记录；旧计数快照已归档 `research/classic/AUTHORS_SNAPSHOTS_ARCHIVE.md`）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 32 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 117；与 r676 一致；msg117 阿里云续费通知；msg115 张晋源回 #305 / msg111 Renjie Zhao 回 #377 已落盘）** ⇒ 实质 **27 封/26 人 ≈6.54%** + 婉拒 4 + 自动 1 = **31 封/30 人 ≈7.51%**（31/413），退信 27、无应答(>14d) 31、未到期 323（27+4+1+27+31+323=413 ✔）。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1601 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**4591 人**关系网，X 已核验 **252** + 发信/回信记录；旧计数快照已归档 `research/classic/AUTHORS_SNAPSHOTS_ARCHIVE.md`）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 32 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 117；与 r677 一致；msg117 阿里云续费通知；msg115 张晋源回 #305 / msg111 Renjie Zhao 回 #377 已落盘）** ⇒ 实质 **27 封/26 人 ≈6.54%** + 婉拒 4 + 自动 1 = **31 封/30 人 ≈7.51%**（31/413），退信 27、无应答(>14d) 31、未到期 323（27+4+1+27+31+323=413 ✔）。
 
 ---
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+- **2026-12-31（本地 03:0x · 03:00 时窗 · r678 · 今日第四轮）**：隔离 worktree `/tmp/wt_research_r678`（基于 origin/main `0f9ee0f67fe2`；共享工作区未动他线）。① A 今日 5/5 已满（r674）⇒ 0 新收；SEEN 5906 / papers 582 不变。② B **+3 → 1601**（#1599 GQN / #1600 SILT / #1601 MIS；条目级查重 0；均非 arXiv；OpenAlex 3/3 `200`〔725 / 403 / 1,151〕；Crossref 3/3 `200`〔368 / 235 / 818〕；S2 3/3 `200`〔695 / 356 / 1,126〕；DOI 解析 3/3 `302`；PDF 3/3 未取〔Science 403 / ACM 403 / IEEE 202〕）。③ 作者网 **+13 → 4591**（X 252）：`#1599` 新 #4579–#4588（10；既有 12 条增补）；`#1600` 新 #4589（既有 3 条增补）；`#1601` 新 #4590–#4591（既有 2 条增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；三篇均无 arXiv ⇒ 无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读复核 INBOX **117**（与 r677 一致、无增）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积：`PAPERS.md` 5,206,740 → **5,221,020 B** < 5 MiB（余 21,860 B，下轮先归档）；`AUTHORS.md` 4,815,459 → **4,827,794 B**。⑧ 交付：PAPERS/AUTHORS/发送记录/replies README/INDEX/2026-12-31.md/daily HTML+index/MEMORY/本文件。
+
 - **2026-12-31（本地 02:0x · 02:00 时窗 · r677）**：隔离 worktree `/tmp/wt_research_r677`（基于 origin/main `8868242801e9`；共享工作区未动他线）。① A 今日 5/5 已满（r674）⇒ 0 新收；SEEN 5906 / papers 582 不变。② B **+3 → 1598**（#1596 VoxelNet / #1597 MLPerf Inference Benchmark / #1598 MobileViT；条目级查重 0；OpenAlex 3/3 `200`〔6,131 / 1,095 / 3,421〕；Crossref 2/3 `200`〔#1596 4,166 / #1597 480；#1598 ICLR 无 DOI〕；S2 3/3 `429`；arXiv API 3/3 `200` + atom；abs 3/3 `200`；PDF 3/3 `200`〔#1596 10 页/7,350 词/12.39 MB >5MB 仅 /tmp；#1597 15 页/12,816 词/1.19 MB；#1598 26 页/13,721 词/10.60 MB >5MB 仅 /tmp〕）。③ 作者网 **+36 → 4578**（X 252）：`#1596` 新 #4543–#4544；`#1597` 新 #4545–#4577（33；既有 #1261/#1237/#1254/#1236/#1265/#1238/#1239/#1263/#1256/#980/#209/#1259/#1240/#1266 增补）；`#1598` 新 #4578（既有 #2284 Mohammad Rastegari 增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：#1596 `/abs/1711.06396`、`v1` 404；#1597 `/abs/1911.02549`、`v1`、`v2` 404；#1598 `/abs/2110.02178`、`v1`、`v2` 404 ⇒ 均无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读复核 INBOX **117**（与 r676 一致、无增）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r672/r673 快照 + #1557–#1561 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（1,461,421 → **1,493,826 B**）；`PAPERS.md` 5,218,631 → **5,206,740 B** < 5 MiB（余 36,140 B）；`AUTHORS.md` 4,784,788 → **4,815,459 B**。⑧ 交付：PAPERS/AUTHORS/ARCHIVE/发送记录/replies README/INDEX/2026-12-31.md/daily HTML+index/MEMORY/本文件。
 
 - **2026-12-31（本地 01:0x · 01:00 时窗 · r676）**：隔离 worktree `/tmp/wt_research_r642`（基于 origin/main `1c8682bd44a7`；共享工作区未动他线）。① A 今日 5/5 已满（r674）⇒ 0 新收；SEEN 5906 / papers 582 不变。② B **+3 → 1595**（#1593 Hybrid computing using a neural network with dynamic external memory（DNC，Nature 2016，DOI 10.1038/nature20101）/ #1594 A simple neural network module for relational reasoning（Relation Networks，NeurIPS 2017，arXiv:1706.01427v1）/ #1595 Dynamic Graph CNN for Learning on Point Clouds（DGCNN，ACM TOG 2019，arXiv:1801.07829v2）；条目级查重 0；OpenAlex 3/3 `429 daily_budget`、Crossref 2/3 `200`〔#1593 1,007 / #1595 5,812；#1594 NeurIPS 无 DOI〕、S2 3/3 `429`、arXiv API 2/2 `200` + atom、abs 2/2 `200`、PDF arXiv 2/2 `200`〔#1594 16 页 / 8,390 词 / 1.20 MB；#1595 13 页 / 9,593 词 / 9.08 MB >5MB 仅 /tmp〕；#1593 Nature PDF 付费墙未取〔HTML 摘要 `200` / 363,992 B〕）。③ 作者网 **+20 → 4542**（X 252）：`#1593` 新 #4523–#4533（11；既有 #408/#3904/#2655/#3876/#3801/#3874/#3879/#31/#30 增补）；`#1594` 新 #4534–#4537（4；既有 #677/#638/#2496/#1729/#1835 增补）；`#1595` 新 #4538–#4542（5；既有 #290/#552 增补；⚠️ #4538 Yue Wang（MIT）与 #572 Yue Wang（Salesforce/CodeT5）同名不同人，未合并）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：#1593 无 arXiv；#1594 `/abs/1706.01427`、`v1` 404；#1595 `/abs/1801.07829`、`v1`、`v2` 404 ⇒ 无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读复核 INBOX **117**（与 r675 一致、无增）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积：`PAPERS.md` 5,200,926 → **5,218,631 B** < 5 MiB（余 24,249 B）；`AUTHORS.md` 4,764,366 → **4,784,788 B**。⑧ 交付：PAPERS/AUTHORS/发送记录/replies README/INDEX/2026-12-31.md/daily HTML/index/MEMORY/本文件。
@@ -74,49 +76,22 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 
 - **2026-12-30（本地 23:0x · 23:00 时窗 · r673 · 今日第二十五轮）**：隔离 worktree `/tmp/wt_research_r673`（基于 origin/main `eaeca3fc9cbf`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收；SEEN / papers（577）不变。② B **+3 → 1586**（#1584 A Survey on Multimodal Large Language Models / #1585 A Survey on Evaluation of Large Language Models / #1586 A Survey on Hallucination in Large Language Models；条目级查重 0；OpenAlex 3/3 `200`〔2,742 / 6,810 / 8,505〕、Crossref 3/3 `200`〔1,024 / 3,224 / 2,857〕、S2 3/3 `429`；arXiv API 3/3 `200` + atom（2306.13549v4 / 2307.03109v9 / 2311.05232v2）；abs 3/3 `200`；PDF 3/3 `200`〔#1584 1,093,777 B / 18 页 / 17,891 词；#1585 1,029,796 B / 45 页 / 28,107 词；#1586 1,601,655 B / 58 页 / 36,590 词；均 <5MB〕；DOI 解析 3/3 `200`）。③ 作者网 **+26 → 4481**（X 252）：`#1584` → 新 #4456 Shukang Yin / #4457 Sirui Zhao / #4458 Tong Xu / #4459 Enhong Chen（既有 #328 Chaoyou Fu / #3837 Ke Li / #3838 Xing Sun 增补）；`#1585` → 新 #4460 Yupeng Chang / #4461 Xu Wang / #4462 Jindong Wang / #4463 Yuan Wu / #4464 Linyi Yang / #4465 Kaijie Zhu / #4466 Hao Chen（CMU） / #4467 Xiaoyuan Yi / #4468 Cunxiang Wang / #4469 Yidong Wang / #4470 Wei Ye / #4471 Yue Zhang / #4472 Yi Chang / #4473 Philip S. Yu / #4474 Xing Xie（既有 #4374 Qiang Yang 增补；⚠️ #4466 Hao Chen CMU 与既有 #2054 Hao Chen Adelaide 同名不同人，未合并）；`#1586` → 新 #4475 Lei Huang / #4476 Weijiang Yu / #4477 Weitao Ma / #4478 Weihong Zhong / #4479 Haotian Wang / #4480 Qianglong Chen / #4481 Weihua Peng（既有 #1890 Zhangyin Feng / #2032 Xiaocheng Feng / #2035 Bing Qin / #2036 Ting Liu 增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：三篇 xianlun 无版本号与 v1/v2/v4/v9 均 404 ⇒ 无中文版 ⇒ 未做新译传 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读复核 INBOX **121**（与 r672 一致、无增；msg115–121 同 r672）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r671 快照 + #1547–#1556 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（1,400,673 → **1,461,421 B**）；`PAPERS.md` 5,202,562 → **5,170,284 B** < 5 MiB（余 72,596 B）；`AUTHORS.md` 5,180,273 → **5,210,592 B**。⑧ 更新 PAPERS/AUTHORS/发送记录/INDEX/research 2026-12-30.md/daily HTML+note/index/MEMORY/本文件。
 
-- **2026-12-30（本地 22:0x · 22:00 时窗 · r672）**：隔离 worktree `/tmp/wt_research_r672`（基于 origin/main `ef55c4e75b6a`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收；SEEN / papers（577）不变。② B **+3 → 1583**（#1581 Dolma / #1582 Chatbot Arena / #1583 TravelPlanner；条目级查重 0；OA 3/3 200〔851 / 2,533 / 671〕、CR 1/3 200〔#1581 65；#1582/#1583 无精确记录〕、S2 3/3 429、arXiv API 3/3 200 + atom、abs 3/3 200、PDF 3/3 200〔#1581 v2 64 页 / 36,828 词 / 9,322,875 B >5MB 仅 /tmp；#1582 v1 29 页 / 14,202 词 / 1,081,950 B；#1583 v4 24 页 / 14,708 词 / 3,369,495 B〕）。③ 作者网 **+31 → 4455**（X 252）：`#1581` → 新 #4425–#4443（19；既有 17 条增补代表作）；`#1582` → 新 #4444–#4449（6；既有 5 条增补）；`#1583` → 新 #4450–#4455（6；既有 #3643 Yuandong Tian / #172 Yu Su 苏禹 增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；xianlun 三篇 v1/v2/无版本号均 404；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读 INBOX **121**（与 r671 一致；msg121 阿里云续费通知）⇒ 0 新实质回信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r670 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（1,399,735 → 1,400,673 B），PAPERS.md 补记 r671 快照；`PAPERS.md` 5,184,302 → **5,202,562 B** < 5 MiB（余 40,318 B）；`AUTHORS.md` 5,148,765 → **5,180,273 B**。⑧ 更新 PAPERS/AUTHORS/发送记录/INDEX/research 2026-12-30.md/daily 2026-12-30.html/daily index/MEMORY/本文件。
+- **r672**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（结论不变，勿以指针替代原文）
+
+- **r671**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（结论不变，勿以指针替代原文）
 
 
-- **2026-12-30（本地 21:0x · 21:00 时窗 · r671 · 今日第二十三轮）**：隔离 worktree `/tmp/wt_research_r671`（基于 origin/main `02abac83feb1`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收；SEEN / papers（577）不变。② B **+3 → 1580**（#1578 Human-level performance in 3D multiplayer games / #1579 A Survey of Reinforcement Learning from Human Feedback / #1580 A Survey on In-context Learning；条目级查重 0；OpenAlex 3/3 `200`〔1,134 / 576 / 4,089〕、Crossref 2/3 `200`〔#1578 452 / #1580 749；#1579 题名无精确记录 / arXiv DOI 404〕、S2 3/3 `429`；arXiv API 3/3 `200` + atom（1807.01281v1 / 2312.14925v3 / 2301.00234v6）；abs 3/3 `200`；PDF 3/3 `200`〔9,329,473 B / 42 页 / 15,034 词；1,618,301 B / 91 页 / 55,001 词；5,637,331 B / 22 页 / 15,059 词，#1578/#1580 >5MB 仅 /tmp〕；DOI 解析 #1578 `403` Science 付费墙、#1579/#1580 `200`）。③ 作者网 **+21 → 4424**（X 252）：`#1578` → 新 #4404–#4410（7；既有 11 位增补代表作）；`#1579` → 新 #4411–#4414（4）；`#1580` → 新 #4415–#4424（10；既有 #2806/#3326/#3711/#207 增补代表作；⚠️ #4416/#4424 与 #2523 同名不同人，未合并）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：#1578/#1579/#1580 的 `/abs/` v1–v6/无版本号均 404 ⇒ 无 xianlun 中文版 ⇒ 未做新译传 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读 INBOX **121**（与 r670 一致、无增）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r670 快照 + #1542–#1546 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（1,366,887 → **1,399,735 B**）；`PAPERS.md` 5,192,207 → **5,184,302 B** < 5 MiB（余 58,578 B）；`AUTHORS.md` 5,124,947 → **5,148,765 B**。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/INDEX/research 2026-12-30.md/daily HTML+note/index/MEMORY/本文件。
+- **r670**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（结论不变，勿以指针替代原文）
 
-- **2026-12-30（本地 20:0x · 20:00 时窗 · r670 · 今日第二十二轮）**：隔离 worktree `/tmp/wt_research_r670`（基于 origin/main `ab90e6edb6fe`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收；SEEN / papers（577）不变。② B **+3 → 1577**（#1575 CoAtNet / #1576 Nyströmformer / #1577 SIREN；条目级查重 0；OpenAlex 3/3 `200`〔1,949 / 905 / 5,018〕、Crossref 1/3 `200`〔#1576 345；#1575/#1577 题名无精确匹配 / arXiv DOI 404〕、S2 3/3 `429`；arXiv API `200` + atom（2106.04803v2 / 2102.03902v3 / 2006.09661v1）；abs 3/3 `200`；PDF 3/3 `200`（489,568 B / 18 页 / 8,529 词；1,271,672 B / 10 页 / 8,656 词；7,047,671 B / 35 页 / 18,080 词 >5MB 仅 /tmp）；DOI 解析 4/4 `200`）。③ 作者网 **+11 → 4403**（X 252）：`#1575` → 0 新（既有 #2899 Zihang Dai / #1684 Hanxiao Liu / #247·#446 Quoc V. Le / #395 Mingxing Tan 增补）；`#1576` → 新 #4393–#4398（6；既有 #395 Mingxing Tan 增补）；`#1577` → 新 #4399–#4403（5）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：#1575/#1576/#1577 各 `/abs/` 版本均 404 ⇒ 无 xianlun 中文版 ⇒ 未做新译传 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读 INBOX **121**（与 r669 一致、无增）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r669 快照 + #1537–#1541 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（1,331,738 → **1,366,887 B**）；`PAPERS.md` 5,204,103 → **5,192,207 B** < 5 MiB（余 50,673 B）；`AUTHORS.md` 5,112,825 → **5,124,947 B**。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/INDEX/research 2026-12-30.md/daily HTML+note/index/MEMORY/本文件。
 
-- **2026-12-30（本地 19:0x · 19:00 时窗 · r669 · 今日第二十一轮）**：隔离 worktree `/tmp/wt_research_r669`（基于 origin/main `69ae4b493089`；共享工作区未动他线）。① A 今日 5/5 已满（r649）⇒ 0 新收；SEEN / papers（577）不变。② B **+3 → 1574**（#1572 Sparsity in Deep Learning / #1573 There's plenty of room at the Top / #1574 A new golden age for computer architecture；条目级查重 0；OpenAlex 3/3 `200`〔1,389 / 709 / 1,088〕、Crossref 2/3 `200`〔#1573 426 / #1574 642；#1572 arXiv DOI 404 无精确记录〕、S2 3/3 `200`〔1,101 / 471 / 785〕；arXiv API 1/1 `200` + atom（#1572 2102.00554v1）；#1572 PDF v1 `200` 90 页 / 55,390 词 / 4,573,871 B；#1573/#1574 无 arXiv、PDF 未取〔Science/ACM 403〕；DOI 解析 #1572 `200`、#1573/#1574 `403`）。③ 作者网 **+9 → 4392**（X 252）：`#1572` → 新 #4384 Torsten Hoefler / #4385 Tal Ben-Nun / #4386 Nikoli Dryden / #4387 Alexandra Peste（既有 #73 Dan Alistarh 增补）；`#1573` → 新 #4388 Neil C. Thompson / #4389 Bradley C. Kuszmaul / #4390 Daniel Sanchez / #4391 Tao B. Schardl（既有 #694 Leiserson / #1522 Joel Emer / #1379 Lampson 增补）；`#1574` → 新 #4392 John L. Hennessy（既有 #81/#695 Patterson 增补）；均只建档，X 未找到（不猜）。④ 发信 **+0 → 413**（今日 0/36；守 §4.5：#1572 `/abs/2102.00554v1`、`v2`、`/abs/2102.00554` 均 404；#1573/#1574 无 arXiv ⇒ 未做新译传 ⇒ 不发信；DO_NOT_EMAIL 0 命中）。⑤ IMAP 只读 INBOX **121**（与 r668 一致、无增）⇒ 0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%。⑥ 每日译介 0 新（今日 0/2 待办）；每日视频今日 0/1 待办。⑦ 体积滚动：r668 快照 + #1532–#1536 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md`（1,300,752 → **1,331,738 B**）；`PAPERS.md` 5,215,981 → **5,204,103 B** < 5 MiB（余 38,777 B）；`AUTHORS.md` 5,102,690 → **5,112,825 B**。⑧ 更新 PAPERS/AUTHORS/发送记录/replies README/INDEX/research 2026-12-30.md/daily HTML+note/index/MEMORY/本文件。
+- **r669**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（结论不变，勿以指针替代原文）
+
 
 - **r668**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（B +3 → 1571（NEAT / CMA-ES / Novelty Search）/ 作者网 +5 → 4383 / 发信 413 / IMAP 121；结论不变，勿以指针替代原文）
 
 - **r667**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（B +3 → 1568（迁移学习综述 / DNN 处理综述 / YouTube 推荐）/ 作者网 +6 → 4378 / 发信 413 / IMAP 121；结论不变，勿以指针替代原文）
 
-
-
 - **r664**：原文已按 §5 体积滚动归档 → `daily-memories-research/2026-12-30.md`（B +3 → 1559（ESRGAN / Panoptic Segmentation / Rethinking Demonstrations）/ 作者网 +9 → 4303 / 发信 413 / IMAP 121；结论不变，勿以指针替代原文）
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 - **r603–r611**：原文均已按 §5 体积滚动归档 → `daily-memories-research/2026-12-27.md` / `2026-12-28.md`（A 567 · B 1409→1427 · 作者网 3187→3441 · 发信 413 · IMAP 117–119；结论不变，勿以指针替代原文）
 

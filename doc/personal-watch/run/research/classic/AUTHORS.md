@@ -606,7 +606,7 @@
 |:--|:--|
 | 姓名 | Demis Hassabis |
 | 机构 | **Google DeepMind**（联合创始人 & CEO；Alphabet 首席科学家；2024 诺贝尔化学奖） |
-| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十六作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Hybrid computing using a neural network with dynamic external memory（#1593 末位；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
+| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十六作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Hybrid computing using a neural network with dynamic external memory（#1593 末位；Nature 538:471–476，2016，DOI 10.1038/nature20101）** · **Neural scene representation and rendering（#1599 第22作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | **未找到**（无公开个人邮箱；DeepMind 站点只有公司级联系表单 ⇒ 按纪律不发信） |
 | 主页 | 未找到（无个人主页） |
 | X 账号 | **@demishassabis**（核验：X 页 `og:description` = `Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief...`，与作者身份一致；`HTTP 200`） |
@@ -619,7 +619,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十七作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Hybrid computing using a neural network with dynamic external memory（#1593 十九作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** · **Neural scene representation and rendering（#1599 第21作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十七作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Hybrid computing using a neural network with dynamic external memory（#1593 十九作；Nature 538:471–476，2016，DOI 10.1038/nature20101）** |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -686,7 +686,7 @@
 |:--|:--|
 | 姓名 | Oriol Vinyals |
 | 机构 | **Discovery Loop**（联合创始人 & CTO，X bio 自述）· **224 Ventures** 合伙人；发表时 Google DeepMind VP、Gemini TL（1.0–4.0） |
-| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） · **Exploring the Limits of Language Modeling（#1362，二作；arXiv:1602.02410v2；论文时 Google Brain）** · **Universal Transformers（#1363，三作；ICLR 2019，arXiv:1807.03819v3；论文时 DeepMind）** · **A Neural Conversational Model（#1383 一作；2015，arXiv:1506.05869v3；ICML 2015 DL Workshop）** · Generating Sentences from a Continuous Space（**#1592** 第3作；CoNLL 2016，arXiv:1511.06349v4） |
+| 代表论文 | Sequence to Sequence Learning（arXiv `1409.3215`，二作）· Gemini（arXiv `2312.11805`，Gemini TL）· AlphaStar（X bio 自述参与）· **Matching Networks for One Shot Learning**（**#1126** 一作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2） · **Population Based Training of Neural Networks（#1232，七作；arXiv:1711.09846v2；论文时 DeepMind）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，三作；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · **Show and Tell: A Neural Image Caption Generator（#1245，一作；arXiv:1411.4555v2；CVPR 2015；论文时 Google）** · **GraphCast（#1264，作者；arXiv:2212.12794v2 / Science 2023；论文时 Google DeepMind）** · **AlphaDev（#1292 二十九作；Nature 618(7964):257–263，2023）** · **Generating Diverse High-Fidelity Images with VQ-VAE-2**（**#1312** 三作；NeurIPS 2019，arXiv:1906.00446v1） · **Exploring the Limits of Language Modeling（#1362，二作；arXiv:1602.02410v2；论文时 Google Brain）** · **Universal Transformers（#1363，三作；ICLR 2019，arXiv:1807.03819v3；论文时 DeepMind）** · **A Neural Conversational Model（#1383 一作；2015，arXiv:1506.05869v3；ICML 2015 DL Workshop）** · Generating Sentences from a Continuous Space（**#1592** 第3作；CoNLL 2016，arXiv:1511.06349v4） · **Neural scene representation and rendering（#1599 第14作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | **未找到**（`research.google/people/oriolvinyals/` 实测 `404`；无个人主页可核 ⇒ 不发信） |
 | 主页 | 未找到（同上） |
 | X 账号 | **@OriolVinyalsML**（`200`；bio = `Co-founder & CTO of Discovery Loop; Partner, 224 Ventures / Past: Google DeepMind VP, Gemini TL (1.0 to 4.0), Alpha{Fold,Star,Code}, seq2seq, distillation` ⇒ 与 seq2seq / Gemini 作者身份一致） |
@@ -9132,7 +9132,7 @@
 |:--|:--|
 | 姓名 | Robert K. Brayton（`语言=英文(判据=英文姓名族属 + 美国机构 UC Berkeley；无中文/日韩/欧洲母语信号)`） |
 | 机构 | **University of California, Berkeley（EECS；emeritus / 荣休）**（Espresso 一作；OpenAlex/Crossref 机构核） |
-| 代表论文 | **Logic Minimization Algorithms for VLSI Synthesis**（Espresso，`10.1007/978-1-4613-2821-6`，B 轨 #701，**一作**，Kluwer 1984，被引 OpenAlex 1,976 / Crossref 1,247）· SIS: A System for Sequential Circuit Synthesis（**#1043**，倒数第二作者，UCB/ERL M92/41，1992）；长期贡献：逻辑综合、BDD（与 #699 Randal Bryant 同域）、ABC/SIS 综合工具链 |
+| 代表论文 | **Logic Minimization Algorithms for VLSI Synthesis**（Espresso，`10.1007/978-1-4613-2821-6`，B 轨 #701，**一作**，Kluwer 1984，被引 OpenAlex 1,976 / Crossref 1,247）· SIS: A System for Sequential Circuit Synthesis（**#1043**，倒数第二作者，UCB/ERL M92/41，1992）；长期贡献：逻辑综合、BDD（与 #699 Randal Bryant 同域）、ABC/SIS 综合工具链 · **MIS: A Multiple-Level Logic Optimization System（#1601 一作；IEEE TCAD 6(6):1062–1081，1987，DOI 10.1109/TCAD.1987.1270347）** |
 | 邮箱 | 未找到明文（不猜；`people.eecs.berkeley.edu/~brayton/` GET `404`；`www2.eecs.berkeley.edu/Faculty/Homepages/brayton.html` GET `200` 但未读到 `mailto:` 明文） |
 | 主页 | <https://www2.eecs.berkeley.edu/Faculty/Homepages/brayton.html>（GET `200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -10225,7 +10225,7 @@
 |:--|:--|
 | 姓名 | Alberto L. Sangiovanni-Vincentelli |
 | 机构 | University of California, Berkeley（EECS；主页 `people.eecs.berkeley.edu/~alberto/` 明文） |
-| 代表论文 | The TimberWolf placement and routing package（JSSC 1985，#750；通讯）· The Waveform Relaxation Method（IEEE TCAD 1982，#752；末位）· SIS: A System for Sequential Circuit Synthesis（**#1043**，末位作者，UCB/ERL M92/41，1992） |
+| 代表论文 | The TimberWolf placement and routing package（JSSC 1985，#750；通讯）· The Waveform Relaxation Method（IEEE TCAD 1982，#752；末位）· SIS: A System for Sequential Circuit Synthesis（**#1043**，末位作者，UCB/ERL M92/41，1992） · **MIS: A Multiple-Level Logic Optimization System（#1601 第3作；IEEE TCAD 6(6):1062–1081，1987，DOI 10.1109/TCAD.1987.1270347）** |
 | 邮箱 | `alberto@eecs.berkeley.edu`（本人主页 `title.html` 明文，`HTTP 200` / 52,429 B，2026-12-10 实测，**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~alberto/> |
 | X 账号 | 未找到 X（不猜） |
@@ -16114,7 +16114,7 @@
 |:--|:--|
 | 姓名 | David G. Andersen（`语言=英文(判据=英语姓名族属 + 美国机构 Carnegie Mellon University；2026-12-17 已发信)`） |
 | 机构 | **Carnegie Mellon University**（Computer Science；官方页 `https://www.cs.cmu.edu/~dga/` `200` / 13,221 B，2026-12-17 核验） |
-| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，二作）；Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，二作） |
+| 代表论文 | Scaling Distributed Machine Learning with the Parameter Server（**#931**，OSDI '14 pp. 583–598，2014，二作）；Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，二作） · **SILT: a memory-efficient, high-performance key-value store（#1600 第3作；ACM SOSP '11 pp.1–13，2011，DOI 10.1145/2043556.2043558）** |
 | 邮箱 | **`dga@cs.cmu.edu`**（**A 级**：CMU 官方页 <https://www.cs.cmu.edu/~dga/> `200` / 13,221 B 页内 `Email: dga@cs.cmu.edu` 明文；页内另提 `dave.andersen at gmail.com`，以官方 CMU 地址为准，2026-12-17 核验） |
 | 主页 | <https://www.cs.cmu.edu/~dga/>（`200` / 13,221 B） |
 | X 账号 | 未找到 X（主页外链 Bluesky `daveandersen.bsky.social`，未读到 X 外链 ⇒ 不猜） |
@@ -20575,7 +20575,7 @@
 |:--|:--|
 | 姓名 | Bin Fan（`语言=英文/中文(判据=拼音姓名族属 + 美国机构 Carnegie Mellon University；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University（PDF 首页 / Crossref） |
-| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，一作） |
+| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，一作） · **SILT: a memory-efficient, high-performance key-value store（#1600 第2作；ACM SOSP '11 pp.1–13，2011，DOI 10.1145/2043556.2043558）** |
 | 邮箱 | 未找到 A 级明文现行页（CMU 个人页本轮 `000`；PDF 2014 旧地址不采用）⇒ 只建档 |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -20588,7 +20588,7 @@
 |:--|:--|
 | 姓名 | Michael Kaminsky（`语言=英文(判据=英文姓名族属 + 美国机构 Intel Labs；未发信)`） |
 | 机构 | 论文时 Intel Labs（PDF 首页 / Crossref） |
-| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，三作） |
+| 代表论文 | Cuckoo Filter: Practically Better Than Bloom（**#1024**，CoNEXT '14 pp.75–88，三作） · **SILT: a memory-efficient, high-performance key-value store（#1600 第4作；ACM SOSP '11 pp.1–13，2011，DOI 10.1145/2043556.2043558）** |
 | 邮箱 | 未找到 A 级明文现行页（PDF 旧地址不采用）⇒ 只建档 |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23006,7 +23006,7 @@
 |:--|:--|
 | 姓名 | Danilo Jimenez Rezende（`语言=英文(判据=姓名族属不明确〔西/葡语系〕+ 英国 Google DeepMind 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google DeepMind, London〔PDF 首页〕；现况未核 |
-| 代表论文 | Variational Inference with Normalizing Flows（**#1097** 一作；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`） |
+| 代表论文 | Variational Inference with Normalizing Flows（**#1097** 一作；ICML 2015 / PMLR 37:1530–1538，arXiv:1505.05770v6，2015-05-21，DOI `10.48550/arXiv.1505.05770`） · **Neural scene representation and rendering（#1599 第2作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | 未核现行（PDF 首页 2015 旧邮箱 `danilo@google.com`，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23071,7 +23071,7 @@
 |:--|:--|
 | 姓名 | Chloe Hillier（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
 | 机构 | 论文时 DeepMind, London〔PDF 首页〕；现况未核 |
-| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 四作〔PDF 首页；arXiv/OpenAlex 元数据未列、照实标〕；ICLR 2020，arXiv:1911.05507v1，2019-11-13） |
+| 代表论文 | Compressive Transformers for Long-Range Sequence Modelling（**#1098** 四作〔PDF 首页；arXiv/OpenAlex 元数据未列、照实标〕；ICLR 2020，arXiv:1911.05507v1，2019-11-13） · **Neural scene representation and rendering（#1599 第18作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24477,7 +24477,7 @@
 |:--|:--|
 | 姓名 | Daan Wierstra（`语言=荷兰语称谓问候+英文正文(判据=荷兰姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | Matching Networks for One Shot Learning（**#1126** 五作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）· **Deterministic Policy Gradient Algorithms**（**#1128** 五作；ICML 2014 / PMLR 32(1):387–395） |
+| 代表论文 | Matching Networks for One Shot Learning（**#1126** 五作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）· **Deterministic Policy Gradient Algorithms**（**#1128** 五作；ICML 2014 / PMLR 32(1):387–395） · **Neural scene representation and rendering（#1599 第20作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `wierstra@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25478,7 +25478,7 @@
 |:--|:--|
 | 姓名 | Ari S. Morcos（`语言=英文(判据=姓名族属不明确 + 美国 Meta AI Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Meta AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第九作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第九作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Neural scene representation and rendering（#1599 第5作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38719,7 +38719,7 @@
 |:--|:--|
 | 姓名 | Andrei A. Rusu（`语言=英文(判据=罗马尼亚姓名族属；罗马尼亚语非表内语言→英文兜底；机构 DeepMind London)；未发信`） |
 | 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
-| 代表论文 | Progressive Neural Networks（**#1336** 第 1 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 1 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） · **Neural scene representation and rendering（#1599 第8作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | `andreirusu@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38732,7 +38732,7 @@
 |:--|:--|
 | 姓名 | Neil C. Rabinowitz（`语言=英文(判据=英语姓名族属 + Google DeepMind London)；未发信`） |
 | 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
-| 代表论文 | Progressive Neural Networks（**#1336** 第 2 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第八作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 2 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第八作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Neural scene representation and rendering（#1599 第16作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | `ncr@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -58778,7 +58778,7 @@
 |:--|:--|
 | 姓名 | Avraham Ruderman（`语言=英文兜底(判据=希伯来语姓名族属 + 英国 DeepMind 机构，英文兜底；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
-| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） · **Neural scene representation and rendering（#1599 第7作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -60416,7 +60416,7 @@
 |:--|:--|
 | 姓名 | Ivo Danihelka（`语言=英文兜底(判据=捷克姓名族属 + 英国 DeepMind 机构；清单外 ⇒ 英文；未发信)`） |
 | 机构 | DeepMind, London, UK（论文时） |
-| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第5作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第5作；Nature 538:471–476，2016，DOI 10.1038/nature20101） · **Neural scene representation and rendering（#1599 第9作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | 未找到（Nature 付费墙未列；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -60507,7 +60507,7 @@
 |:--|:--|
 | 姓名 | Helen King（`语言=英文(判据=英文姓名族属+英国 DeepMind 机构；未发信)`） |
 | 机构 | DeepMind, London, UK（论文时） |
-| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第16作；Nature 538:471–476，2016，DOI 10.1038/nature20101） |
+| 代表论文 | Hybrid computing using a neural network with dynamic external memory（**#1593** 第16作；Nature 538:471–476，2016，DOI 10.1038/nature20101） · **Neural scene representation and rendering（#1599 第17作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
 | 邮箱 | 未找到（Nature 付费墙未列；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -61113,3 +61113,173 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/2110.02178`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+
+### 4579. S. M. Ali Eslami（待跟踪（只建档）· **#1599** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | S. M. Ali Eslami（`语言=英文兜底(判据=伊朗姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 一作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4580. Frederic Besse（待跟踪（只建档）· **#1599** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frederic Besse（`语言=英文兜底(判据=法国姓名族属 + 英国 Google DeepMind 机构，机构非法国；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第3作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4581. Fabio Viola（待跟踪（只建档）· **#1599** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fabio Viola（`语言=英文兜底(判据=意大利姓名族属 + 英国 Google DeepMind 机构，机构非意大利；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第4作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4582. Marta Garnelo（待跟踪（只建档）· **#1599** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marta Garnelo（`语言=英文兜底(判据=西班牙姓名族属 + 英国 Google DeepMind 机构，机构非西班牙；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第6作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4583. Karol Gregor（待跟踪（只建档）· **#1599** 第10作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karol Gregor（`语言=英文兜底(判据=中欧姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第10作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4584. David P. Reichert（待跟踪（只建档）· **#1599** 第11作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David P. Reichert（`语言=英文兜底(判据=德国姓名族属 + 英国 Google DeepMind 机构，机构非德国；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第11作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4585. Lars Buesing（待跟踪（只建档）· **#1599** 第12作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lars Buesing（`语言=英文兜底(判据=德国姓名族属 + 英国 Google DeepMind 机构，机构非德国；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第12作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4586. Théophane Weber（待跟踪（只建档）· **#1599** 第13作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Théophane Weber（`语言=英文兜底(判据=法国姓名族属 + 英国 Google DeepMind 机构，机构非法国；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第13作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4587. Dan Rosenbaum（待跟踪（只建档）· **#1599** 第15作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Rosenbaum（`语言=英文兜底(判据=以色列/希伯来姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第15作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4588. Matthew M. Botvinick（待跟踪（只建档）· **#1599** 第19作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew M. Botvinick（`语言=英文(判据=英语姓名族属 + 英国 Google DeepMind 机构；未发信)`） |
+| 机构 | Google DeepMind（论文时；OpenAlex） |
+| 代表论文 | Neural scene representation and rendering（**#1599** 第19作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4589. Hyeontaek Lim（待跟踪（只建档）· **#1600** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hyeontaek Lim（`语言=한국어(判据=韩国姓名族属 + 美国 CMU 机构；未发信)`） |
+| 机构 | Carnegie Mellon University（论文时；OpenAlex） |
+| 代表论文 | SILT: a memory-efficient, high-performance key-value store（**#1600** 一作；ACM SOSP '11 pp.1–13，2011，DOI 10.1145/2043556.2043558） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4590. Richard L. Rudell（待跟踪（只建档）· **#1601** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard L. Rudell（`语言=英文(判据=英语姓名族属 + UC Berkeley 机构；未发信)`） |
+| 机构 | University of California, Berkeley（论文时；OpenAlex） |
+| 代表论文 | MIS: A Multiple-Level Logic Optimization System（**#1601** 第2作；IEEE TCAD 6(6):1062–1081，1987，DOI 10.1109/TCAD.1987.1270347） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4591. Albert R. Wang（待跟踪（只建档）· **#1601** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Albert R. Wang（`语言=中文(判据=华人姓名族属 + 美国 UC Berkeley 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | University of California, Berkeley（论文时；OpenAlex） |
+| 代表论文 | MIS: A Multiple-Level Logic Optimization System（**#1601** 第4作；IEEE TCAD 6(6):1062–1081，1987，DOI 10.1109/TCAD.1987.1270347） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
