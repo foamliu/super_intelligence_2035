@@ -4,8 +4,11 @@ Preserves the native Pi coding-agent tool loop (shell / file edits /
 multi-turn).  Uses ``pi -p`` print mode via bun, same as SWE-bench
 PiDriver.
 
-Install: npm install -g @fleetagent/pi-coding-agent (requires Node >=22)
+Install: npm install -g @earendil-works/pi-coding-agent (requires Node >=22)
 Run:     pi -p --provider gw --model kimi-k2.6-cloud --api-key <key> <instruction>
+
+Note: package was renamed from the deprecated ``@fleetagent`` package to
+``@earendil-works/pi-coding-agent`` (v1.6.1) per user order 令 F.
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ class PiTBOptions(InstalledAgentOptions):
         Cli("--pi-version", fallback="PI_TB_VERSION"),
     ] = Field(
         default=None,
-        description="npm version of @fleetagent/pi-coding-agent.",
+        description="npm version of @earendil-works/pi-coding-agent.",
     )
     timeout: Annotated[
         int | None,
@@ -55,7 +58,7 @@ class PiTB(TBBaseAgent):
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         opts = self._opts(PiTBOptions, kwargs)
-        self._pi_version = opts.pi_version or "latest"
+        self._pi_version = opts.pi_version or "1.6.1"
         self._timeout = opts.timeout or TB_AGENT_TIMEOUT
 
     @staticmethod
