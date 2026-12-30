@@ -3785,3 +3785,102 @@
 
 ---
 
+
+---
+
+## r681 · 体积滚动全文归档（2026-12-31 06:00 时窗 · #1594–#1598 从 PAPERS.md 移入，原文不改）
+
+## 1594. A simple neural network module for relational reasoning（Relation Networks · 关系推理模块 · NeurIPS 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A simple neural network module for relational reasoning |
+| 作者（前 3） | Adam Santoro · David Raposo · David G. T. Barrett（共 **7** 位；+ Mateusz Malinowski · Razvan Pascanu · Peter Battaglia · Timothy Lillicrap；论文时 **DeepMind, London, United Kingdom**〔PDF v1 首页〕；PDF 明文 `adamsantoro@, draposo@, barrettdavid@, mateuszm@, razp@, peterbattaglia@, countzero@google.com`〔仅记录、不据此发信〕；新增 **#4534 Adam Santoro / #4535 David Raposo / #4536 David G. T. Barrett / #4537 Mateusz Malinowski**；既有 **#677 Razvan Pascanu / #638·#2496 Peter Battaglia / #1729·#1835 Timothy Lillicrap** 增补 #1594 代表作） |
+| 年份 | **2017**（NeurIPS 2017；arXiv:1706.01427v1，published 2017-06-05T17:17:18Z / updated 同；primary cs.CL；PDF v1 共 16 页） |
+| 会议 / 期刊 | **NeurIPS 2017**（31st Conference on Neural Information Processing Systems；无 DOI） |
+| 被引数 | OpenAlex `429 daily_budget`（共享 IP 配额耗尽，23:38 UTC 重置）/ Semantic Scholar `429`（限速未取得；查询日 **2026-12-31**）/ Crossref 无精确记录（NeurIPS 无 DOI）⇒ **被引数未查**，按「**奠基**（Relation Networks 提出）+ 方法论常青」收录（不写估算值；禁跨源比较） |
+| arXiv / DOI | arXiv:1706.01427v1 ｜ <https://arxiv.org/abs/1706.01427>（`200`，42,254 B）｜ 无 DOI ｜ PDF arXiv v1 `200`（1,438,944 B / **16 页** / **8,390 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据 PDF（摘要、§4–§5、Table 1 已核）：提出 **Relation Network（RN）** —— 一个「即插即用」的简单模块，对**对象对**做关系函数 `gθ(oi, oj, q)` 并聚合（`fφ(Σ gθ)`），可接在 CNN/LSTM 等后端；在 **CLEVR** 像素级视觉问答上达到 **95.5%** 总体准确率（论文报 human **92.6%**、此前最好 68.5%、次好 52.3%），作者称 state-of-the-art、super-human；在 **bAbI** 文本 QA 联合训练（每任务 10K 样本）解决 **18/20** 子任务；在动态物理系统的复杂推理上验证；另构建 **Sort-of-CLEVR** 将 relational / non-relational 问题分离，显示普通 CNN 缺关系推理能力而加 RN 后获得该能力。局限：作者自报、未复现；bAbI 未解决全部 20/20；CLEVR 结果依赖数据集设定。 |
+| 与我们工作的关系 | **pretrain（主 · 关系模块与组合泛化）**：RN 把对象对关系显式建模并聚合 ⇒ <b>动作</b>：pretrain 线在多实体关系/合成数据预训练中加 RN 对照臂，记录对象切分规则、pair 采样预算与同算力基线。<br>**designflow（主 · 对象对关系推理）**：电路/网表元素可视为对象、连边为成对关系 ⇒ <b>动作</b>：designflow 线为网表/约束图建「对象集合 + 成对关系」基线，报 RN vs 图神经网络对照与关系类型覆盖。<br>**vision（辅 · 像素→对象集合）**：CNN 特征图每个 cell 视为对象并带坐标 ⇒ <b>动作</b>：vision 线做 VQA/关系问答时记录对象定义（网格 cell / patch / token）与 pair 数。<br>**harness（辅 · 分问题类型报告）**：CLEVR 按 Count/Exist/Compare/Query 子类报告 ⇒ <b>动作</b>：harness 线关系类评测按问题子类分组报准确率，不只报总分。<br>**data（辅 · Sort-of-CLEVR 分离口径）**：显式分离 relational / non-relational 子集 ⇒ <b>动作</b>：data 线建关系评测集时保留两类子集并分档报告。<br>**zhulong（辅 · pair 计算量）**：所有对象对 O(n²) 聚合 ⇒ <b>动作</b>：zhulong 成本表登记对象数 n、pair 数 n² 与序列长度。<br>**posttrain / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r676） |
+| 核验状态 | 条目级查重 0（`1706.01427` / `A simple neural network module for relational reasoning` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-06-05T17:17:18Z / updated 同；cs.CL；7 作者）；abs `200`（42,254 B）；PDF v1 `200`（1,438,944 B / 16 页 / 8,390 词；<5MB；`%PDF-` + `pdftotext` 核 95.5 / 92.6 / 68.5 / 52.3 / 18/20 / CLEVR / bAbI / Sort-of-CLEVR / Table 1）；OpenAlex `429 daily_budget`；Crossref 无精确记录（NeurIPS 无 DOI）；Semantic Scholar `429`；xianlun `/abs/1706.01427`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Relation Networks（即插即用关系模块；CLEVR 95.5% vs human 92.6% / 前最好 68.5%；bAbI 18/20；Sort-of-CLEVR 分离关系/非关系；NeurIPS 2017）→ serves **pretrain / designflow / vision / harness / data / zhulong**；语言（判据=姓名族属+机构）：Adam Santoro 英文兜底（意大利姓名族属 + 英国机构，判据冲突）；David Raposo 葡萄牙语称谓问候+英文正文；David G. T. Barrett / Razvan Pascanu 英文；Mateusz Malinowski 波兰语称谓问候+英文正文；Peter Battaglia 英文兜底（意大利姓族属 + 英国机构）；Timothy Lillicrap 英文；未发信：xianlun 无中文版（`/abs/1706.01427`、`v1` 404 已核）+ PDF 明文邮箱（仅记录、不据此发信）⇒ 只建档。 |
+
+---
+
+## 1595. Dynamic Graph CNN for Learning on Point Clouds（DGCNN · EdgeConv 动态图卷积 · ACM TOG 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Dynamic Graph CNN for Learning on Point Clouds |
+| 作者（前 3） | Yue Wang · Yongbin Sun · Ziwei Liu（共 **6** 位；+ Sanjay E. Sarma · Michael M. Bronstein · Justin M. Solomon；论文时 **MIT** / **UC Berkeley / ICSI** / **Imperial College London / USI Lugano**〔PDF v2 首页〕；PDF v2 明文 `yuewang@csail.mit.edu` / `yb_sun@mit.edu` / `zwliu@icsi.berkeley.edu` / `sesarma@mit.edu` / `m.bronstein@imperial.ac.uk` / `jsolomon@mit.edu`〔仅记录、不据此发信〕；新增 **#4538 Yue Wang（MIT） / #4539 Yongbin Sun / #4540 Sanjay E. Sarma / #4541 Michael M. Bronstein / #4542 Justin M. Solomon**；既有 **#290·#552 Ziwei Liu** 增补 #1595 代表作；⚠️ #4538 Yue Wang（MIT）与 #572 Yue Wang（Salesforce/CodeT5）同名不同人，未合并） |
+| 年份 | **2019**（ACM TOG 38(5)；arXiv:1801.07829v2，published 2018-01-24T01:14:04Z / updated 2019-06-11T06:11:21Z，primary cs.CV；PDF v2 共 13 页） |
+| 会议 / 期刊 | **ACM Transactions on Graphics (TOG)** 38(5): 1–12（2019；DOI `10.1145/3326362`；Crossref `200`（5,812；2019；vol 38 issue 5 pp.1–12）；DOI 解析 `302` → dl.acm.org/doi/10.1145/3326362；查询日 **2026-12-31**） |
+| 被引数 | Crossref **5,812**（DOI `10.1145/3326362`；2019；查询日 **2026-12-31**）/ OpenAlex `429 daily_budget`（共享 IP 配额耗尽，23:38 UTC 重置）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1801.07829v2 ｜ <https://arxiv.org/abs/1801.07829>（`200`，43,661 B）｜ DOI <https://doi.org/10.1145/3326362> ｜ arXiv DOI `10.48550/arXiv.1801.07829` ｜ PDF arXiv v2 `200`（9,526,409 B / **13 页** / **9,593 词**；**>5MB 仅 /tmp、不入 git**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据 PDF（摘要、§4–§4.3、Table 2/3/6/7 已核）：提出 **EdgeConv** —— 在每层网络中**动态计算 kNN 图**的图卷积模块，对每条边用 `hθ(xi, xj−xi)` 生成边特征并按邻居聚合；可微、置换不变、可堆叠，能同时捕获局部邻域与全局形状语义；在点云分类/分割基准上评估：**ModelNet40**（12,311 个 CAD 模型 / 40 类；1,024 点、k=20）总体准确率 **92.9%**（2,048 点、k=40 时 **93.5%**；mean class 90.2/90.7），固定 kNN 图基线 91.7%（比 PointNet++ 的 90.7% 高 1.0%，论文称快 7 倍）；**ShapeNetPart** 部件分割 mIoU **85.2**（类别平均 84.0，Table 6）；**S3DIS** 语义分割 mIoU **56.1** / overall accuracy **84.1**（Table 7）；Table 3 给出参数量/前向时延/精度三列对照（如 Ours 92.9% / 27.2 ms）。局限：作者自报、未复现；点云任务专用（ModelNet40 / ShapeNetPart / S3DIS）。 |
+| 与我们工作的关系 | **vision（主 · 点云/动态图特征）**：EdgeConv 每层动态 kNN 构图 ⇒ <b>动作</b>：vision 线遇到非网格/图结构输入（点云、CAD、版图）时以 EdgeConv 作对照，固定点数 1,024、k=20 与同类指标同报。<br>**designflow（主 · 动态图消息传递）**：网表/布局图可用「动态邻接 + 边特征」建模 ⇒ <b>动作</b>：designflow 线建「动态图 vs 固定图」对照，记录每层构图方式、邻居数 k、边特征定义与算力。<br>**data（辅 · 采样与增强口径）**：1,024/2,048 点、k=40 for 2,048、random scaling/perturb 增强 ⇒ <b>动作</b>：data 线数据卡登记采样点数、k、增强规则与 train/val/test 切分。<br>**pretrain（辅 · 几何表示学习）**：深层特征空间语义亲和 ⇒ <b>动作</b>：pretrain 线做几何/结构预训练预注册邻域构造与多尺度特征拼接。<br>**harness（辅 · 分任务报告）**：分类 / 部件分割 / 语义分割分项指标 ⇒ <b>动作</b>：harness 线 3D/图任务评测卡分任务报 top-1、mIoU、per-class 与点数/k。<br>**zhulong（辅 · 计算口径）**：Table 3 参数量 / 前向 ms / 精度三列并报 ⇒ <b>动作</b>：zhulong 成本表对图模型登记参数量、前向时延、点数 n 与 k。<br>**posttrain / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r676） |
+| 核验状态 | 条目级查重 0（`1801.07829` / `Dynamic Graph CNN for Learning on Point Clouds` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2018-01-24T01:14:04Z / updated 2019-06-11T06:11:21Z；cs.CV；6 作者）；abs `200`（43,661 B）；Crossref `200`（5,812；DOI `10.1145/3326362`；2019；vol 38 issue 5 pp.1–12）；DOI 解析 `302` → dl.acm.org；OpenAlex `429 daily_budget`；Semantic Scholar `429`；PDF v2 `200`（9,526,409 B / 13 页 / 9,593 词；**>5MB 仅 /tmp**；`%PDF-` + `pdftotext` 核 EdgeConv / ModelNet40 92.9 / 93.5 / 91.7 / 90.7 / ShapeNetPart 85.2 / 84.0 / S3DIS 56.1 / 84.1 / k=20 / 1,024 / 2,048）；xianlun `/abs/1801.07829`、`v1`、`v2` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DGCNN / EdgeConv（每层动态 kNN 图卷积；ModelNet40 92.9%（2,048 点 93.5%）；ShapeNetPart mIoU 85.2；S3DIS mIoU 56.1 / acc 84.1；ACM TOG 2019；CR 5,812）→ serves **vision / designflow / data / pretrain / harness / zhulong**；语言（判据=姓名族属+机构）：Yue Wang（MIT）中文（华人姓名族属，MIT 机构不改变判据）；Yongbin Sun 中文；Ziwei Liu 中文；Sanjay E. Sarma 英文兜底（印度姓名族属 + MIT）；Michael M. Bronstein 英文兜底（以色列/俄裔姓名 + 英国 Imperial 机构）；Justin M. Solomon 英文；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ PDF 明文邮箱（仅记录、不据此发信）⇒ 只建档。 |
+
+---
+
+## 1596. VoxelNet: End-to-End Learning for Point Cloud Based 3D Object Detection（点云 3D 检测 · VFE + 稀疏 4D 张量 · CVPR 2018）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | VoxelNet: End-to-End Learning for Point Cloud Based 3D Object Detection |
+| 作者（前 3） | Yin Zhou · Oncel Tuzel（共 **2** 位；论文时 **Apple Inc**〔PDF v1 首页〕；PDF 明文 `yzhou3@apple.com` / `otuzel@apple.com`〔仅记录、不据此发信〕；新增 **#4543 Yin Zhou / #4544 Oncel Tuzel**） |
+| 年份 | **2018**（CVPR 2018；arXiv:1711.06396v1，published 2017-11-17T04:25:24Z，primary cs.CV；comment 空；PDF v1 共 10 页） |
+| 会议 / 期刊 | **CVPR 2018**（2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition，pp. 4490–4499；DOI `10.1109/CVPR.2018.00472`；Crossref `200`（4,166；2018；查询日 **2026-12-31**）；OpenAlex `conference-paper`（W2963727135；2018；查询日 2026-12-31）） |
+| 被引数 | OpenAlex **6,131**（W2963727135；conference-paper；2018；查询日 **2026-12-31**）/ Crossref **4,166**（DOI `10.1109/CVPR.2018.00472`；2018；查询日 2026-12-31）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1711.06396v1 ｜ <https://arxiv.org/abs/1711.06396> ｜ DOI <https://doi.org/10.1109/CVPR.2018.00472> ｜ arXiv DOI `10.48550/arXiv.1711.06396` ｜ PDF arXiv v1 `200`（12,392,459 B / **10 页** / **7,350 词**；**>5MB 仅 /tmp、不入 git**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF（§3、Table 1–3 已核）：提出 **VoxelNet** —— 直接作用于原始 LiDAR 点云的端到端 3D 检测网络：点云划分为等间隔 3D **体素**，用**体素特征编码（VFE）层**（可堆叠）编码体素内点集为局部形状特征，表示为稀疏 4D 张量，接 3D 卷积中间层聚合上下文、再接 RPN 生成 3D 框；无需手工特征（BEV 投影等）。KITTI 验证集：BEV Car AP **89.60 / 84.81 / 78.57**（easy/moderate/hard），3D Car AP **81.97 / 65.46 / 62.85**（HC-baseline 71.73 / 59.75 / 55.69）；KITTI 测试集：3D Car **77.47 / 65.11 / 57.73**、BEV Car **89.35 / 79.26 / 77.39**，Pedestrian 3D **39.48 / 33.69 / 31.51**、Cyclist 3D **61.22 / 48.36 / 44.37**；仅用 LiDAR 即显著超过当时 SOTA 多模态方法 MV（BV+FV+RGB），作者报 3D Car 在 easy/moderate/hard 分别高 **10.68 / 2.78 / 6.29** 个百分点。配置：点云范围 [−3, 1]×[−40, 40]×[0, 70.4] m；体素大小 vD=0.4, vH=0.2, vW=0.2 m ⇒ D0=10, H0=400, W0=352；每体素最多 T=35 点；特征图 128×400×352；anchor 3.9×1.6×1.56 m（z=−1.0 m，0°/90°）；推理 225 ms（TitanX；5 ms 体素输入 + 20 ms 特征学习 + 170 ms 卷积中间层 + 30 ms RPN）。局限：作者自报、未复现；仅 KITTI 自动驾驶点云。 |
+| 与我们工作的关系 | **vision（主 · 3D/点云表示）**：VFE + 体素化端到端学习替掉手工特征 ⇒ <b>动作</b>：vision 线做 3D/版图/晶圆等非网格输入时预注册「原始点集端到端 vs 手工投影特征」对照，记录体素大小与每体素采样点数 T。<br>**designflow（主 · 几何对象检测与可执行下游）**：3D 框回归 (xc,yc,zc,l,w,h,θ) 可迁移到版图/原理图器件实例定位 ⇒ <b>动作</b>：designflow 线为器件检测集定义中心/尺寸/朝向标注并接下游 DRC/等价性判分，不只看 mAP。<br>**data（辅 · 采样与增强）**：每体素最多 T 个点、随机采样与框内点增强、碰撞检测 ⇒ <b>动作</b>：data 线数据卡登记每体素点数上限 T、体素尺寸、采样规则与数据划分。<br>**pretrain（辅 · 稀疏张量表示）**：稀疏 4D 张量只为非空体素计算 ⇒ <b>动作</b>：pretrain 线结构化稀疏输入的预训练记录稀疏率与非空体素占比。<br>**harness（辅 · 分层报告）**：easy/moderate/hard 三档 + BEV/3D 两类 AP 分报 ⇒ <b>动作</b>：harness 线检测评测卡固定难度分档与 2D/3D 分报口径，禁止混报。<br>**zhulong（辅 · 推理延迟分解）**：225 ms 分解到四个部件 ⇒ <b>动作</b>：zhulong 成本表按模块登记延迟与显存，不只报总时延。<br>**posttrain / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r677） |
+| 核验状态 | 条目级查重 0（`1711.06396` / `VoxelNet` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-11-17T04:25:24Z；cs.CV；2 作者）；abs `200`（42,779 B）；OpenAlex `200`（6,131；W2963727135；conference-paper；2018；pp.4490–4499）；Crossref `200`（4,166；DOI `10.1109/CVPR.2018.00472`；2018）；Semantic Scholar `429`；PDF v1 `200`（12,392,459 B / 10 页 / 7,350 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 核 VFE / 89.60 / 84.81 / 78.57 / 81.97 / 65.46 / 62.85 / 77.47 / 65.11 / 57.73 / 89.35 / 79.26 / 77.39 / 0.4 / 0.2 / 400 / 352 / T = 35 / 225 ms）；xianlun `/abs/1711.06396`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：VoxelNet（端到端 3D 点云检测；VFE + 稀疏 4D 张量 + RPN；KITTI 3D Car 77.47/65.11/57.73；BEV Car 89.35/79.26/77.39；225 ms；CVPR 2018；OA 6,131 / CR 4,166）→ serves **vision / designflow / data / pretrain / harness / zhulong**；语言（判据=姓名族属+机构）：Yin Zhou 中文（华人姓名族属，Apple 机构不改变判据）；Oncel Tuzel 英文兜底（土耳其姓名族属）；未发信：xianlun 无中文版（`/abs/1711.06396`、`v1` 404 已核）+ PDF 明文邮箱（仅记录、不据此发信）⇒ 只建档。 |
+
+---
+
+## 1597. MLPerf Inference Benchmark（推理基准 · 4 场景 + 置信 tail-latency + 质量目标 + closed/open 分区 · ISCA 2020）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MLPerf Inference Benchmark |
+| 作者（前 3） | Vijay Janapa Reddi · Christine Cheng · David Kanter（共 **47** 位；+ Peter Mattson · Guenther Schmuelling · Carole-Jean Wu · Brian Anderson · Maximilien Breughe · Mark Charlebois · William Chou · Ramesh Chukka · Cody Coleman · Sam Davis · Pan Deng · Greg Diamos · Jared Duke · Dave Fick · J. Scott Gardner · Itay Hubara · Sachin Idgunji · Thomas B. Jablin · Jeff Jiao · Tom St. John · Pankaj Kanwar · David Lee · Jeffery Liao · Anton Lokhmotov · Francisco Massa · Peng Meng · Paulius Micikevicius · Colin Osborne · Gennady Pekhimenko · Arun Tejusve Raghunath Rajan · Dilip Sequeira · Ashish Sirasao · Fei Sun · Hanlin Tang · Michael Thomson · Frank Wei · Ephrem Wu · Lingjie Xu · Koichi Yamada · Bing Yu · George Yuan · Aaron Zhong · Peizhao Zhang · Yuchen Zhou；论文时 Harvard University / Intel / Real World Insights / Google / Microsoft / Facebook / NVIDIA / Qualcomm / Stanford University / University of Toronto & Vector Institute / Alibaba T-Head / Tencent / Tesla / Xilinx / Arm 等〔PDF v2 首页脚注〕；PDF 未列个人邮箱；新增 **#4545–#4577**（33）；既有 **#1261 / #1237 / #1254 / #1236 / #1265 / #1238 / #1239 / #1263 / #1256 / #980 / #209 / #1259 / #1240 / #1266** 增补 #1597 代表作） |
+| 年份 | **2020**（ISCA 2020；arXiv:1911.02549v2，published 2019-11-06T18:43:10Z / v2 updated 2020-05-09T23:40:20Z，primary cs.LG；comment `ISCA 2020`；PDF v2 共 15 页） |
+| 会议 / 期刊 | **ISCA 2020**（2020 ACM/IEEE 47th Annual International Symposium on Computer Architecture，pp. 446–459；DOI `10.1109/ISCA45697.2020.00045`；Crossref `200`（480；2020；查询日 **2026-12-31**）；OpenAlex `conference-paper`（W3043571714；2020；查询日 2026-12-31）） |
+| 被引数 | OpenAlex **1,095**（W3043571714；conference-paper；2020；查询日 **2026-12-31**）/ Crossref **480**（DOI `10.1109/ISCA45697.2020.00045`；2020；查询日 2026-12-31）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-31；禁跨源比较）— OpenAlex ≥500 ✔ |
+| arXiv / DOI | arXiv:1911.02549v2 ｜ <https://arxiv.org/abs/1911.02549> ｜ DOI <https://doi.org/10.1109/ISCA45697.2020.00045> ｜ arXiv DOI `10.48550/arXiv.1911.02549` ｜ PDF arXiv v2 `200`（1,185,996 B / **15 页** / **12,816 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF（§3、Table I–IV 已核）：提出 **MLPerf Inference** —— 标准化 ML 推理基准，定义 **4 个评测场景**：**Single-stream**（顺序单查询，指标 = 90th-percentile latency）、**Multistream**（流式查询，指标 = 满足时延约束的流数）、**Server**（Poisson 到达，指标 = 满足 QoS 的 QPS）、**Offline**（批量，指标 = throughput，每查询≥24,576 样本）；同时给每个模型设**质量目标**（要求达到 FP32 参考精度 1% 以内，如 ResNet-50 v1.5 FP32 76.456% top-1 → ≥75.70%；Table I 列出视觉/翻译等目标，如 MobileNet-v1 71.676%、SSD-ResNet-34 0.20 mAP、SSD-MobileNet-v1 0.22 mAP、WMT16 EN-DE 23.9 SACREBLEU）、**置信 tail-latency 边界**（Table III/IV：如 90% 分位 + 99% 置信 + 0.50% 误差 ⇒ 23,886 次推理，取整 24,576）、**closed / open 两个分区**（closed 严格规则、open 可换模型/实现）；v0.5 实测收到 **600+ 投稿 / 14 家机构**、审计通过 **595** 份有效结果，性能跨 **4 个数量级**（文中另称推理系统功耗跨 3 个数量级、性能跨 5 个数量级；>100 家机构在造推理芯片）。局限：作者自报、未复现；v0.5 时点基准。 |
+| 与我们工作的关系 | **harness（主 · 评测协议与统计显著性）**：4 场景 × 指标口径 + 质量目标 + 置信区间采样量 ⇒ <b>动作</b>：harness 线评测卡固定「场景（单流/多流/server/offline）× 指标 × 置信/误差」三件套并按 Table IV 口径算最小推理次数，禁止只报单次跑分。<br>**zhulong（主 · 延迟/吞吐成本口径）**：90 分位时延、QPS、吞吐、功耗与质量约束一起报 ⇒ <b>动作</b>：zhulong 成本表在延迟均值外增报 p90/p99 与达标精度下的吞吐，记录达标所需最小样本数。<br>**SLM（主 · 端侧/移动生态）**：MobileNet/SSD-MobileNet 等轻量模型 + 手机到数据中心的跨量级评测 ⇒ <b>动作</b>：SLM 线移动端评测固定精度窗口与场景（单流/离线），报同精度下延迟与功耗。<br>**posttrain（辅 · 精度回落边界）**：量化/优化导致精度掉出 1% 窗口需重训（论文述 MobileNet/SSD-MobileNet 量化掉点不可接受→重训）⇒ <b>动作</b>：posttrain 线量化/压缩后设「相对 FP32 精度回落 ≤1%」验收线，超出即重训并在评测卡写明。<br>**data（辅 · 固定评测数据）**：固定数据集与预处理（ImageNet 224×224、COCO 1200×1200/300×300、WMT16）⇒ <b>动作</b>：data 线登记评测数据版本、预处理尺寸与许可，评测集与训练期隔离。<br>**pretrain（辅 · 参考模型版本）**：基准固定参考模型与权重版本（如 ResNet-50 v1.5）⇒ <b>动作</b>：pretrain 线对外报基线时登记权重版本与预处理，防「同模型名不同实现」不可比。<br>**vision（辅 · 视觉推理负载）**：图像分类/目标检测的 heavy/light 双档 ⇒ <b>动作</b>：vision 线视觉编码器评测分 heavy/light 两档并同报精度与时延。<br>**designflow**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r677） |
+| 核验状态 | 条目级查重 0（`1911.02549` / `MLPerf Inference Benchmark` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2019-11-06T18:43:10Z / v2 2020-05-09T23:40:20Z；cs.LG；47 作者；comment ISCA 2020）；abs `200`（50,298 B）；OpenAlex `200`（1,095；W3043571714；conference-paper；2020；pp.446–459）；Crossref `200`（480；DOI `10.1109/ISCA45697.2020.00045`；2020）；Semantic Scholar `429`；PDF v2 `200`（1,185,996 B / 15 页 / 12,816 词；<5MB；`%PDF-` + `pdftotext` 核 Single-stream / Multistream / Server / Offline / 90th / 595 / 600 / 14 / 4 orders / 76.456 / 75.70 / 23,886 / 24,576）；xianlun `/abs/1911.02549`、`v1`、`v2` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MLPerf Inference（4 场景 + 90th tail-latency 置信边界 + 质量目标 1% 内 + closed/open；600+ 投稿 / 595 有效；性能跨 4 数量级；ISCA 2020；OA 1,095 / CR 480）→ serves **harness / zhulong / SLM / posttrain / data / pretrain / vision**；语言（判据=姓名族属+机构）：Vijay Janapa Reddi 英文（印度姓名族属）/ Christine Cheng 中文（华人姓名族属；只建档、本轮未发信；47 位逐条见作者网 #1236–#1266 与 #4545–#4577）；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+
+---
+
+## 1598. MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer（CNN+ViT 混合轻量视觉骨干 · ICLR 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer |
+| 作者（前 3） | Sachin Mehta · Mohammad Rastegari（共 **2** 位；论文时 **Apple**〔PDF v2 首页〕；PDF 未列个人邮箱；新增 **#4578 Sachin Mehta**；既有 **#2284 Mohammad Rastegari** 增补 #1598 代表作） |
+| 年份 | **2022**（ICLR 2022；arXiv:2110.02178v2，published 2021-10-05T17:07:53Z / v2 updated 2022-03-04T17:17:31Z，primary cs.CV；comment `Accepted at ICLR'22`；PDF v2 共 26 页） |
+| 会议 / 期刊 | **ICLR 2022**（International Conference on Learning Representations；OpenReview `vh-0sUt8HlG`；无正式 DOI；OpenAlex `conference-paper`（W3203105104；2022；查询日 **2026-12-31**）） |
+| 被引数 | OpenAlex **3,421**（W3203105104；conference-paper；2022；查询日 **2026-12-31**）/ Crossref 无精确记录（arXiv DOI 查询 404；查询日 **2026-12-31**）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2110.02178v2 ｜ <https://arxiv.org/abs/2110.02178> ｜ arXiv DOI `10.48550/arXiv.2110.02178` ｜ OpenReview <https://openreview.net/forum?id=vh-0sUt8HlG> ｜ PDF arXiv v2 `200`（10,601,559 B / **26 页** / **13,721 词**；**>5MB 仅 /tmp、不入 git**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF（§3、Table 1–3 已核）：提出 **MobileViT** —— 用「轻量 CNN 局部表示 + Transformer 全局自注意力」混合结构构建的移动端视觉 Transformer；约 5–6M 参数下 **ImageNet-1k top-1 78.4%**（比同参数 MobileNetv3 高 **3.2%**、比 DeIT 高 **6.2%**），训练只需 **300 epoch**（MobileNetv3 需 600）；MS-COCO 目标检测比同参数 MobileNetv3 高 **5.7%**（SSDLite 320×320：mAP +1.8%、模型小 1.8×；MobileViT-S 5.7M 27.7 mAP vs MobileNetv3 4.9M 22.0）；PASCAL VOC 2012 分割（DeepLabv3）：MobileViT-S 6.4M mIoU **79.1**（MobileNetv2 4.5M 75.7）；三档：XXS 1.3M 69.0% / XS 2.3M 74.8% / S 5.6M 78.4%（top-5 94.1%）；Table 3 报移动端时延/显存（MobileViT 2.3M / 0.7G / 7.28ms vs DeIT 5.7M / 1.3G / 10.99ms）；提出多尺度采样器（multi-scale sampler）加速训练并提升精度。局限：作者自报、未复现；移动端视觉任务。 |
+| 与我们工作的关系 | **vision（主 · 轻量视觉编码器）**：CNN 局部 + Transformer 全局的混合骨干 ⇒ <b>动作</b>：vision 线选型时把 MobileViT 作轻量对照，固定参数预算（~5–6M）与输入分辨率同报 top-1。<br>**SLM（主 · 端侧预算）**：约 5M 参数 + 300 epoch 训练 + 移动端延迟/显存三列 ⇒ <b>动作</b>：SLM 线端侧模型卡登记参数量、训练 epoch、移动时延与显存，按 2.3M/5.6M 两档做对照。<br>**pretrain（辅 · 训练配方）**：300 epoch 简单配方 + 多尺度采样器 ⇒ <b>动作</b>：pretrain 线视觉预训练预注册 epoch 数与数据增强强度，对照「少 epoch 简单配方」基线。<br>**zhulong（辅 · 训练成本与收益）**：300 vs 600 epoch、1.8× 更小/更快 ⇒ <b>动作</b>：zhulong 成本表登记达到同精度所需 epoch、设备与墙钟时。<br>**harness（辅 · 分任务评测）**：分类/检测/分割分任务同报参数与时延 ⇒ <b>动作</b>：harness 线视觉评测卡按任务分报准确率/mAP/mIoU + 参数量 + 时延，禁止只报分类。<br>**data（辅 · 增广与分辨率）**：检测 320×320、分割 VOC 2012 等配置 ⇒ <b>动作</b>：data 线登记各任务输入分辨率、增强与数据切分。<br>**designflow / posttrain**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r677） |
+| 核验状态 | 条目级查重 0（`2110.02178` / `MobileViT` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2021-10-05T17:07:53Z / v2 2022-03-04T17:17:31Z；cs.CV；2 作者；comment Accepted at ICLR'22）；abs `200`（43,441 B）；OpenAlex `200`（3,421；W3203105104；conference-paper；2022；ICLR）；Crossref 无精确记录（arXiv DOI 404）；Semantic Scholar `429`；PDF v2 `200`（10,601,559 B / 26 页 / 13,721 词；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 核 78.4 / 3.2% / 6.2% / 5.7% / 300 / 600 / 1.8× / 79.1 / 75.7 / 69.0 / 74.8 / 94.1 / 7.28 ms）；xianlun `/abs/2110.02178`、`v1`、`v2` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MobileViT（CNN+ViT 混合轻量骨干；ImageNet-1k 78.4% / ~6M 参数；+3.2% vs MobileNetv3 / +6.2% vs DeIT；300 epoch；MS-COCO +5.7%；VOC mIoU 79.1；ICLR 2022；OA 3,421）→ serves **vision / SLM / pretrain / zhulong / harness / data**；语言（判据=姓名族属+机构）：Sachin Mehta 英文兜底（印度姓名族属 + Apple 机构）；Mohammad Rastegari 英文兜底（波斯语姓名族属 + Apple 机构）；未发信：xianlun 无中文版（`/abs/2110.02178`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+
+---

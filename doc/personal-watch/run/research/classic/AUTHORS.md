@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 06:0x · r681 · 06:00 时窗）**：作者 **4622** 人（编号最大 **4622**，本轮 **+3**）：`#1608 Improved Regularization of Convolutional Neural Networks with Cutout` → 新 **#4620 Terrance DeVries / #4621 Graham W. Taylor**（2；University of Guelph / CIFAR & Vector Institute；只建档）；`#1609 The Case for Energy-Proportional Computing` → 新 **#4622 Urs Hölzle**（1；Google；只建档；既有 **#927 Luiz André Barroso** 增补 #1609 代表作）；`#1610 Dominant Resource Fairness` → 0 新（既有 **#1186 Ali Ghodsi / #346 Matei Zaharia / #1184 Benjamin Hindman / #1185 Andy Konwinski / #1042 Scott Shenker / #1003 Ion Stoica** 增补 #1610 代表作）；X 已核验 **252** 不变（新 3 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 04:0x · r679 · 04:00 时窗）**：作者 **4608** 人（编号最大 **4608**，本轮 **+17**）：`#1602 Scalable high performance main memory system using phase-change memory technology` → 新 **#4592 Moinuddin K. Qureshi / #4593 Vijayalakshmi Srinivasan / #4594 Jude A. Rivers**（3；IBM Research；只建档）；`#1603 Tiresias: A GPU Cluster Manager for Distributed Deep Learning` → 新 **#4595 Juncheng Gu / #4596 Kang G. Shin / #4597 Yibo Zhu / #4598 Myeongjae Jeon / #4599 Junjie Qian / #4600 Hongqiang Liu / #4601 Chuanxiong Guo**（7；University of Michigan / Microsoft / Bytedance / UNIST / Alibaba；只建档；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作）；`#1604 Splitwise: Efficient Generative LLM Inference Using Phase Splitting` → 新 **#4602 Pratyush Patel / #4603 Esha Choukse / #4604 Chaojie Zhang / #4605 Aashaka Shah / #4606 Íñigo Goiri / #4607 Saeed Maleki / #4608 Ricardo Bianchini**（7；University of Washington / Microsoft；只建档）；X 已核验 **252** 不变（新 17 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 02:0x · r677 · 02:00 时窗）**：作者 **4578** 人（编号最大 **4578**，本轮 **+36**）：`#1596 VoxelNet` → 新 **#4543 Yin Zhou / #4544 Oncel Tuzel**（2；Apple Inc；只建档）；`#1597 MLPerf Inference Benchmark` → 新 **#4545–#4577**（33；Harvard / Intel / Google / Microsoft / Facebook / NVIDIA / Qualcomm / Stanford 等 28 家机构；只建档；既有 **#1261 Vijay Janapa Reddi / #1237 Christine Cheng / #1254 David Kanter / #1236 Peter Mattson / #1265 Carole-Jean Wu / #1238 Cody Coleman / #1239 Greg Diamos / #1263 Tom St. John / #1256 Jeffery Liao / #980 Francisco Massa / #209 Paulius Micikevicius / #1259 Gennady Pekhimenko / #1240 Hanlin Tang / #1266 Lingjie Xu** 增补 #1597 代表作）；`#1598 MobileViT` → 新 **#4578 Sachin Mehta**（1；Apple；只建档；既有 **#2284 Mohammad Rastegari** 增补 #1598 代表作）；X 已核验 **252** 不变（新 36 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 01:0x · r676 · 01:00 时窗）**：作者 **4542** 人（编号最大 **4542**，本轮 **+20**）：`#1593 Hybrid computing using a neural network with dynamic external memory（DNC）` → 新 **#4523 Malcolm Reynolds / #4524 Tim Harley / #4525 Ivo Danihelka / #4526 Agnieszka Grabska-Barwińska / #4527 Tiago Ramalho / #4528 John Agapiou / #4529 Yori Zwols / #4530 Georg Ostrovski / #4531 Adam Cain / #4532 Helen King / #4533 Christopher Summerfield**（11；论文时 DeepMind, London；只建档；既有 **#408 Alex Graves / #3904 Greg Wayne / #2655 Sergio Gómez Colmenarejo / #3876 Edward Grefenstette / #3801 Adrià Puigdomènech Badia / #3874 Karl Moritz Hermann / #3879 Phil Blunsom / #31 Koray Kavukcuoglu / #30 Demis Hassabis** 增补 #1593 代表作）；`#1594 A simple neural network module for relational reasoning` → 新 **#4534 Adam Santoro / #4535 David Raposo / #4536 David G. T. Barrett / #4537 Mateusz Malinowski**（4；DeepMind, London；只建档；既有 **#677 Razvan Pascanu / #638·#2496 Peter Battaglia / #1729·#1835 Timothy Lillicrap** 增补 #1594 代表作）；`#1595 Dynamic Graph CNN for Learning on Point Clouds` → 新 **#4538 Yue Wang（MIT）/ #4539 Yongbin Sun / #4540 Sanjay E. Sarma / #4541 Michael M. Bronstein / #4542 Justin M. Solomon**（5；论文时 MIT / UC Berkeley / Imperial College London / USI Lugano；只建档；既有 **#290·#552 Ziwei Liu** 增补 #1595 代表作；⚠️ #4538 Yue Wang（MIT）与 #572 Yue Wang（Salesforce/CodeT5）同名不同人，未合并）；X 已核验 **252** 不变（新 20 人均未找到 X，不猜）。
@@ -4990,7 +4991,7 @@
 |:--|:--|
 | 姓名 | Matei Zaharia（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意葡荷北欧俄；机构美国 ⇒ 英文兜底)`） |
 | 机构 | **UC Berkeley**（Professor of EECS；Databricks co-founder & CTO；主页 `people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内自述） |
-| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· **FrugalGPT**（**#1458**，arXiv:2305.05176，二作）· 另 MLflow 等项目作者 |
+| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· **FrugalGPT**（**#1458**，arXiv:2305.05176，二作）· **Dominant Resource Fairness（#1610 三作；NSDI '11 pp. 323–336，2011）** · 另 MLflow 等项目作者 |
 | 邮箱 | **matei@berkeley.edu**（本人主页 `https://people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内明文，**当前地址，2026-11-24 06:0x 复核**；未用论文页 2020 旧地址 `matei@cs.stanford.edu`） |
 | 主页 | <https://people.eecs.berkeley.edu/~matei/>（`HTTP 200` / 57,922 B） |
 | X 账号 | **`@matei_zaharia`**（本人主页外链 `https://twitter.com/matei_zaharia`；`https://x.com/matei_zaharia` `200` / 192,728 B，title=`Matei Zaharia (@matei_zaharia) / X`，双源核验，2026-12-15） |
@@ -12554,7 +12555,7 @@
 |:--|:--|
 | 姓名 | Luiz André Barroso（`语言=葡语称谓+英文正文(判据=巴西葡语姓名族属 + 美国 Google)`） |
 | 机构 | **Google**（Tail at Scale #831；此前 Google Fellow / 仓储级计算） |
-| 代表论文 | The Tail at Scale（**#831**） |
+| 代表论文 | The Tail at Scale（**#831**）· The Case for Energy-Proportional Computing（**#1609** 一作；IEEE Computer 40(12):33–37，2007，DOI 10.1109/MC.2007.443） |
 | 邮箱 | 未找到 A 级明文邮箱（`people.eecs.berkeley.edu/~barroso/` 本轮 `404`；不猜） |
 | 主页 | 未核到可访问的本人当前主页（Berkeley 旧页 `404`） |
 | X 账号 | 未找到 X（不猜） |
@@ -13542,7 +13543,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582**  · **Clipper（#1605 末位；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582**  · **Clipper（#1605 末位；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** · **Dominant Resource Fairness（#1610 末位；NSDI '11 pp. 323–336，2011）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -14049,7 +14050,7 @@
 |:--|:--|
 | 姓名 | Scott Shenker（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 **University of California, Berkeley**（ICSI；现况本轮未逐字核） |
-| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，八作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，七作） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，八作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，七作）· **Dominant Resource Fairness**（**#1610** 五作；NSDI '11 pp. 323–336，2011） |
 | 邮箱 | **`shenker@icsi.berkeley.edu`**（**A 级**：Berkeley EECS 官方 faculty 页 `https://www2.eecs.berkeley.edu/Faculty/Homepages/shenker.html` `200` / 218,034 B 页内 `mailto:` 明文，2026-12-17 核验；同论文 RDD 已发 Zaharia #347，Mesos 同论文本轮未发 ⇒ 只建档） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
@@ -15894,7 +15895,7 @@
 |:--|:--|
 | 姓名 | Benjamin Hindman（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
 | 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核） |
-| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，一作） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，一作）· Dominant Resource Fairness: Fair Allocation of Multiple Resource Types（**#1610** 三作；NSDI '11 pp. 323–336，2011） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15907,7 +15908,7 @@
 |:--|:--|
 | 姓名 | Andy Konwinski（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley；未发信)`） |
 | 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核） |
-| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作）· **Omega**（**#1002**，EuroSys '13，二作）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 共同作者；arXiv:2601.11868v1） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，二作）· **Omega**（**#1002**，EuroSys '13，二作）· Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（**#1528** 共同作者；arXiv:2601.11868v1）· **Dominant Resource Fairness**（**#1610** 四作；NSDI '11 pp. 323–336，2011） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15920,7 +15921,7 @@
 |:--|:--|
 | 姓名 | Ali Ghodsi（`语言=英文(判据=伊朗裔姓名族属 + 美国机构 UC Berkeley；未发信)`） |
 | 机构 | 论文时 University of California, Berkeley（OpenAlex 署名；现况未逐字核；个人页 `https://people.eecs.berkeley.edu/~alig/` `200` / 14,327 B 但无明文邮箱） |
-| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，四作） |
+| 代表论文 | Mesos: A Platform for Fine-Grained Resource Sharing in the Data Center（**#929**，NSDI '11 pp. 295–308，2011，四作）· Dominant Resource Fairness: Fair Allocation of Multiple Resource Types（**#1610** 一作；NSDI '11 pp. 323–336，2011） |
 | 邮箱 | 无 A 级明文现行邮箱（个人页 200 但无明文；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~alig/>（`200` / 14,327 B，2026-12-17） |
 | X 账号 | 未找到 X（不猜） |
@@ -61643,6 +61644,45 @@
 | 姓名 | Karl S. Brace（`语言=英文(判据=英语姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
 | 机构 | Carnegie Mellon University（论文时；OpenAlex authorships） |
 | 代表论文 | Efficient implementation of a BDD package（**#1607** 一作；DAC 1990 pp.40–45，DOI 10.1145/123186.123222） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4620. Terrance DeVries（待跟踪（只建档）· **#1608** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Terrance DeVries（`语言=英文(判据=英语姓名族属 + 加拿大 University of Guelph 机构；未发信)`） |
+| 机构 | University of Guelph（论文时；PDF v2 首页） |
+| 代表论文 | Improved Regularization of Convolutional Neural Networks with Cutout（**#1608** 一作；arXiv:1708.04552v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1708.04552`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4621. Graham W. Taylor（待跟踪（只建档）· **#1608** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Graham W. Taylor（`语言=英文(判据=英语姓名族属 + 加拿大 University of Guelph / CIFAR / Vector Institute 机构；未发信)`） |
+| 机构 | University of Guelph / Canadian Institute for Advanced Research / Vector Institute（论文时；PDF v2 首页） |
+| 代表论文 | Improved Regularization of Convolutional Neural Networks with Cutout（**#1608** 二作；arXiv:1708.04552v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1708.04552`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4622. Urs Hölzle（待跟踪（只建档）· **#1609** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Urs Hölzle（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | Google（论文时；OpenAlex authorships） |
+| 代表论文 | The Case for Energy-Proportional Computing（**#1609** 二作；IEEE Computer 40(12):33–37，2007，DOI 10.1109/MC.2007.443） |
 | 邮箱 | 未找到公开邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
