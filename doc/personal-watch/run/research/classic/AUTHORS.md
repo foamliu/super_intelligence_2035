@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 18:00 时窗 · r668）**：作者 **4383** 人（编号最大 **4383**，本轮 **+5**）：`#1569 Evolving Neural Networks through Augmenting Topologies` → 新 **#4379 Kenneth O. Stanley / #4380 Risto Miikkulainen**（2；论文时 Department of Computer Sciences, The University of Texas at Austin〔Crossref〕；只建档）；`#1570 Completely Derandomized Self-Adaptation in Evolution Strategies` → 新 **#4381 Nikolaus Hansen / #4382 Andreas Ostermeier**（2；论文时 Technische Universität Berlin, Fachgebiet für Bionik, Germany〔Crossref〕；只建档）；`#1571 Abandoning Objectives: Evolution Through the Search for Novelty Alone` → 新 **#4383 Joel Lehman**（1；论文时 School of EECS, University of Central Florida〔Crossref〕；只建档；既有 **#4379 Kenneth O. Stanley** 增补 #1571 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 17:00 时窗 · r667）**：作者 **4378** 人（编号最大 **4378**，本轮 **+6**）：`#1566 A Survey on Transfer Learning` → 新 **#4373 Sinno Jialin Pan / #4374 Qiang Yang**（2；论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology〔PDF 首页脚注/作者简介〕；只建档）；`#1567 Efficient Processing of Deep Neural Networks: A Tutorial and Survey` → 新 **#4375 Tien-Ju Yang**（1；论文时 MIT EECS〔PDF 首页脚注〕；只建档；既有 **#1523 Vivienne Sze / #1521 Yu-Hsin Chen / #1522 Joel Emer** 增补 #1567 代表作）；`#1568 Deep Neural Networks for YouTube Recommendations` → 新 **#4376 Paul Covington / #4377 Jay Adams / #4378 Emre Sargin**（3；论文时 Google, Mountain View, CA〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 16:00 时窗 · r666）**：作者 **4372** 人（编号最大 **4372**，本轮 **+49**）：`#1563 A Distributional Perspective on RL（C51）` → 新 **#4324 Marc G. Bellemare / #4325 Will Dabney**（2；论文时 DeepMind, London, UK〔PDF v1 首页〕；只建档；既有 **#2786 Rémi Munos** 增补 #1563 代表作）；`#1564 StarGAN` → 新 **#4326 Yunjey Choi / #4327 Minje Choi / #4328 Munyoung Kim / #4329 Jung-Woo Ha / #4330 Sunghun Kim / #4331 Jaegul Choo**（6；论文时 Korea University / Clova AI Research, NAVER Corp. / The College of New Jersey / HKUST〔PDF v3 首页〕；只建档）；`#1565 AlphaFold 3` → 新 **#4332–#4372**（41；论文时 Google DeepMind / Isomorphic Labs, London, UK / Stanford / Princeton〔Nature PDF 首页上标〕；只建档；既有 **#30 Demis Hassabis / #40 John Jumper / #307 Olaf Ronneberger / #1582 Pushmeet Kohli / #2203 Max Jaderberg / #2359 Tim Green / #2495 Alexander Pritzel** 增补 #1565 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 14:00 时窗 · r665）**：作者 **4323** 人（编号最大 **4323**，本轮 **+20**）：`#1560 DianNao` → 新 **#4304 Tianshi Chen / #4305 Zidong Du / #4306 Ninghui Sun / #4307 Jia Wang / #4308 Chengyong Wu / #4309 Yunji Chen / #4310 Olivier Temam**（7；论文时 Institute of Computing Technology (ICT), CAS, Beijing / Inria, Saclay〔OpenAlex raw affiliations〕；只建档）；`#1561 DaDianNao` → 新 **#4311 Tao Luo / #4312 Shaoli Liu / #4313 Shijin Zhang / #4314 Liqiang He / #4315 Ling Li / #4316 Zhiwei Xu**（6；论文时 SKL of Computer Architecture, ICT, CAS / University of CAS / Inner Mongolia University / Inria〔OpenAlex raw affiliations〕；只建档；既有 **#4304 Tianshi Chen / #4306 Ninghui Sun / #4307 Jia Wang / #4309 Yunji Chen / #4310 Olivier Temam** 增补 #1561 代表作）；`#1562 ISAAC` → 新 **#4317 Ali Shafiee / #4318 Anirban Nag / #4319 Naveen Muralimanohar / #4320 Rajeev Balasubramonian / #4321 John Paul Strachan / #4322 Miao Hu / #4323 Vivek Srikumar**（7；论文时 University of Utah School of Computing / Hewlett Packard Labs〔OpenAlex raw affiliations〕；只建档；既有 **#1153 R. Stanley Williams** 增补 #1562 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -58775,5 +58776,72 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：工业级两阶段推荐（候选采样 + 加权 LR 期望观看时长 + example age + 防泄漏）→ serves **data / harness / posttrain / zhulong / pretrain**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4379. Kenneth O. Stanley（待跟踪（只建档）· NEAT #1569 一作；Novelty Search #1571 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kenneth O. Stanley（`语言=英文兜底(判据=英文姓名族属 + 美国 UT Austin 机构)；未发信`） |
+| 机构 | 论文时 Department of Computer Sciences, The University of Texas at Austin, Austin, TX 78712, USA〔Crossref〕；现况未核 |
+| 代表论文 | Evolving Neural Networks through Augmenting Topologies（**#1569** 一作；Evolutionary Computation 10(2):99–127, 2002；DOI 10.1162/106365602320169811）；Abandoning Objectives: Evolution Through the Search for Novelty Alone（**#1571** 末位；Evolutionary Computation 19(2):189–223, 2011；DOI 10.1162/EVCO_a_00025） |
+| 邮箱 | 未查（无 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NEAT（拓扑与权重协同进化：历史标记 crossover + speciation 保护创新 + 最小结构增量生长）与 Novelty Search（忽略目标搜行为新颖性克服 deception） → serves **designflow / harness / pretrain / posttrain**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4380. Risto Miikkulainen（待跟踪（只建档）· NEAT #1569 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Risto Miikkulainen（`语言=英文兜底(判据=芬兰姓名族属 + 美国 UT Austin 机构，族属与机构冲突 ⇒ 英文)；未发信`） |
+| 机构 | 论文时 Department of Computer Sciences, The University of Texas at Austin, Austin, TX 78712, USA〔Crossref〕；现况未核 |
+| 代表论文 | Evolving Neural Networks through Augmenting Topologies（**#1569** 二作；Evolutionary Computation 10(2):99–127, 2002；DOI 10.1162/106365602320169811） |
+| 邮箱 | 未查（无 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：NEAT（拓扑与权重协同进化：历史标记 crossover + speciation + 增量生长） → serves **designflow / harness / pretrain / posttrain**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4381. Nikolaus Hansen（待跟踪（只建档）· CMA-ES #1570 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nikolaus Hansen（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 TU Berlin 机构)；未发信`） |
+| 机构 | 论文时 Technische Universität Berlin, Fachgebiet für Bionik, Sekr. ACK 1, Ackerstr. 71-76, 13355 Berlin, Germany〔Crossref〕；现况未核 |
+| 代表论文 | Completely Derandomized Self-Adaptation in Evolution Strategies（**#1570** 一作；Evolutionary Computation 9(2):159–195, 2001；DOI 10.1162/106365601750190398） |
+| 邮箱 | 未查（无 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CMA-ES（去随机化 + 累积 evolution path + 协方差矩阵自适应；坏尺度非可分离函数加速数个数量级） → serves **designflow / harness / pretrain / posttrain**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4382. Andreas Ostermeier（待跟踪（只建档）· CMA-ES #1570 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Ostermeier（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 TU Berlin 机构)；未发信`） |
+| 机构 | 论文时 Technische Universität Berlin, Fachgebiet für Bionik, Sekr. ACK 1, Ackerstr. 71-76, 13355 Berlin, Germany〔Crossref〕；现况未核 |
+| 代表论文 | Completely Derandomized Self-Adaptation in Evolution Strategies（**#1570** 二作；Evolutionary Computation 9(2):159–195, 2001；DOI 10.1162/106365601750190398） |
+| 邮箱 | 未查（无 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：CMA-ES（去随机化 + 累积 evolution path + 协方差矩阵自适应） → serves **designflow / harness / pretrain / posttrain**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4383. Joel Lehman（待跟踪（只建档）· Novelty Search #1571 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joel Lehman（`语言=英文兜底(判据=英文姓名族属 + 美国 UCF 机构)；未发信`） |
+| 机构 | 论文时 School of Electrical Engineering and Computer Science, University of Central Florida, Orlando, FL 32816, USA〔Crossref〕；现况未核 |
+| 代表论文 | Abandoning Objectives: Evolution Through the Search for Novelty Alone（**#1571** 一作；Evolutionary Computation 19(2):189–223, 2011；DOI 10.1162/EVCO_a_00025） |
+| 邮箱 | 未查（无 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Novelty Search（忽略目标、只搜行为新颖性；迷宫导航/双足行走显著优于目标式搜索） → serves **designflow / harness / data**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
 
 ---

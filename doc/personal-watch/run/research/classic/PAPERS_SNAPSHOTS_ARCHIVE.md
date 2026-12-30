@@ -2831,4 +2831,116 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：RePlAce（Nesterov 解析布局 + 约束导向局部平滑 + 动态步长自适应 · ISPD-05/06 平均 HPWL 再降 2.00% / MMS 2.73% / DAC-12·ICCAD-12 scaled HPWL 8.50%–9.59% · IEEE TCAD 2019）→ serves **designflow / zhulong / harness / data / pretrain**；语言：Chung-Kuan Cheng 中文(判据=华人/拼音姓名族属 + 美国 UC San Diego 机构；姓名族属优先)、Andrew B. Kahng 英文(既有 #74・#554)、Ilgweon Kang 한국어(判据=韩文姓名族属 Kang + 美国 UC San Diego 机构；姓名族属优先)、Lutong Wang 中文(既有 #655)；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（PDF 未取，不猜）⇒ 只建档；新增 Chung-Kuan Cheng #4127 / Ilgweon Kang #4128；既有 #74・#554・#655 增补 #1526 代表作。 |
 
+---
+
+**r668 体积滚动全文归档（2026-12-30 18:00 时窗）**：r667 快照 + #1527–#1531 全文（`PAPERS.md` 留短指针）。
+
+**本轮快照（r667 · 2026-12-30 17:00 时窗）**：累计 **1568** 条（r667 +3：#1566 A Survey on Transfer Learning（IEEE TKDE 2010，Crossref 20,628 / OpenAlex 429 / S2 429）/ #1567 Efficient Processing of Deep Neural Networks: A Tutorial and Survey（Proc. IEEE 2017，Crossref 3,945 / OpenAlex 429 / S2 429）/ #1568 Deep Neural Networks for YouTube Recommendations（RecSys 2016，Crossref 2,965 / OpenAlex 429 / S2 429）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1522–#1526 全文与 r666 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；PDF：#1566 15 页 / 14,622 词、#1567 32 页 / 28,507 词（>5MB 仅 /tmp）、#1568 8 页 / 5,888 词，均 `%PDF-` + `pdftotext`；查询日 2026-12-30）。
+
+## 1527. Humanity's Last Exam（HLE：2,500 道专家级闭卷学术题 · >100 学科 · ~14% 图文多模态 / 24% 多选 · 抗简单检索筛选 + 私有 held-out 集 · RMS 校准误差 73%–89% · arXiv 2025 / Nature 2026）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Humanity's Last Exam（Nature 刊出版题名：A benchmark of expert-level academic questions to assess AI capabilities） |
+| 作者（前 3） | Long Phan · Alice Gatti · Ziwen Han（组织团队 **22** 位，共含数百位数据集贡献者；Center for AI Safety / Scale AI〔PDF v12 第 1 页〕；资深作者 Summer Yue / Alexandr Wang / Dan Hendrycks；新增 #4151–#4171，既有 Dan Hendrycks #187/#545） |
+| 年份 | **2025**（arXiv:2501.14249v1 published 2025-01-24 / v12 updated 2026-10-19，primary cs.LG；Nature 版 online **2026-01-28**；双口径如实标注） |
+| 会议 / 期刊 | arXiv 预印本 v12 + **Nature**（2026-01-28；DOI `10.1038/s41586-025-09962-4`；OpenAlex article W4406840771） |
+| 被引数 | OpenAlex **1,350**（W4406840771；article；Nature 版题名；2026；查询日 **2026-12-30**）/ Crossref **58**（Nature DOI `10.1038/s41586-025-09962-4`；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；arXiv 2501.14249 lookup；查询日 2026-12-30；禁跨源比较）— ≥500 ✔（按 OpenAlex 口径） |
+| arXiv / DOI | arXiv:2501.14249v12 ｜ <https://arxiv.org/abs/2501.14249> ｜ Nature DOI <https://doi.org/10.1038/s41586-025-09962-4> ｜ arXiv DOI 在 Crossref `404`（如实标注）｜ PDF arXiv v12 `200`（2,021,075 B / **29 页** / **16,657 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Humanity's Last Exam（HLE）**——前沿 LLM 的闭卷学术能力基准：**2,500** 道由近 1,000 位学科专家撰写/审校的极难题，覆盖 **>100** 学科；约 **14%** 题目需图文联合理解、**24%** 多选（5+ 选项）、其余精确匹配；题目要求原创、精确、无歧义且抗简单检索，前沿 LLM 能答对的题被筛掉；公开 2,500 题并保留私有 held-out 集防过拟合；同时评 **置信度校准**（模型给 0–100% 置信度，RMS 校准误差）。Table 1（Pre-Release Models）：GPT-4o 2.7% / 89；Grok 2 3.0% / 87；Claude 3.5 Sonnet 4.1% / 84；Gemini 1.5 Pro 4.6% / 88；Gemini 2.0 Flash Thinking 6.6% / 82；o1 8.0% / 83；DeepSeek-R1 8.5% / 73；o3-mini (high) 13.4% / 80（带 * 为非多模态模型、仅测文本子集）。局限：作者自报、未复现；多模态/非多模态口径不同；公开部分与私有 held-out 分离；数字随版本变化（v1 2025 vs v12 2026 已标）；闭卷学术题不等于科研/开放问题/agent 能力。 |
+| 与我们工作的关系 | **harness（主 · 前沿能力评测与校准口径）**：2,500 题 / >100 学科 / 24% 多选 + 其余精确匹配 / ~14% 多模态 / RMS 校准误差 → <b>动作</b>：harness 线评测卡强制记录「题源与版本、学科分布、多模态占比、闭式判分（exact-match / MC 选项数）、是否测校准与置信度」，并把「准确率 + RMS 校准误差」双列；禁止把闭卷学术题分当成科研/agent 能力。<br>**data（主 · 专家出题与去污染）**：收集时先筛掉被现有 LLM 答对的题、保留私有 held-out 集 → <b>动作</b>：data 线造题/筛题登记「初筛模型与版本、过滤阈值、held-out 划分、题目来源与贡献者」，避免评测泄漏。<br>**posttrain（主 · 推理模型评测）**：Table 1 列 o1 / DeepSeek-R1 / o3-mini 等推理模型与校准误差；推理 completion token 远高于非推理模型 → <b>动作</b>：posttrain 线评测同时报推理/输出 token 成本与校准，不只看准确率。<br>**pretrain（辅 · 能力上限追踪）**：用于追踪基座能力上限 → <b>动作</b>：pretrain 线只把公开分数当「待读线索」，不写进训练目标或宣称 SOTA。<br>**zhulong（辅 · 评测包）**：多模态/闭式/校准三项可做评测包消融 → <b>动作</b>：zhulong 线预注册「纯文本子集 vs 全量（含 14% 图）」「校准 vs 准确率」两轴记录口径。<br>**vision / SLM / designflow**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r653） |
+| 核验状态 | 条目级查重 0（`2501.14249` / `Humanity's Last Exam` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2025-01-24 / updated 2026-10-19；cs.LG；v12）；OpenAlex `200`（1,350 / W4406840771 / article / Nature 版题名 / 2026；2026-12-30）；Crossref Nature DOI `200`（58 / 10.1038/s41586-025-09962-4 / 2026-01-28）；Crossref arXiv DOI `404`（2026-12-30）；Semantic Scholar `429`（未取得；2026-12-30）；PDF arXiv v12 `200`（29 页 / 16,657 词 / 2,021,075 B；`pdftotext` 核 2,500 / 14% / 24% / 100 学科 / Table 1）；xianlun `/abs/2501.14249v1`、`v12` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HLE 2,500 专家题 + >100 学科 + ~14% 图文 / 24% 多选 + 抗检索筛选 + held-out 私有集 + RMS 校准误差 73–89（Table 1） → serves **harness / data / posttrain / pretrain / zhulong**；语言：组织团队按「姓名族属 + 机构」标注（Long Phan 英文兜底 / Alice Gatti 意大利语称谓+英文正文 / Ziwen Han 中文 / 等）；未发信：无 xianlun 中文版（`/abs/2501.14249v1`、`v12` 404 已核）+ PDF 仅群组通讯 `agibenchmark@safe.ai`（仅记录、不据此发信）⇒ 只建档；新增 #4151–#4171（21 位）；既有 Dan Hendrycks #187/#545。 |
+
+---
+
+---
+
+## 1528. Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces（89 终端任务 · 每任务专属 Docker 环境 + 人工参考解 + 结果导向测试 · Harbor 任务格式 + Terminus 2 · 前沿模型 <65%（最高 63%）· arXiv 2026）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces |
+| 作者（前 3） | Mike A. Merrill · Alexander G. Shaw · Nicholas Carlini（共 **~80** 位；Stanford University / Laude Institute / Anthropic 等多机构〔PDF v1 首页 / 机构脚注〕；既有 Nicholas Carlini #1754 / Ludwig Schmidt #1916 / Andy Konwinski #1185 / Jenia Jitsev #3146 / Terry Yue Zhuo #2411；新增 #4135–#4150（16 位）） |
+| 年份 | **2026**（arXiv:2601.11868v1，published 2026-01-17，primary cs.SE，PDF v1 84 页；无 arXiv comment/journal_ref/DOI） |
+| 会议 / 期刊 | arXiv 预印本（cs.SE；OpenAlex 记 conference-paper，未取得会议名/DOI，如实标注；无会议 DOI） |
+| 被引数 | OpenAlex **942**（W7125193990；conference-paper；2026；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2601.11868v1 ｜ <https://arxiv.org/abs/2601.11868> ｜ 无会议/期刊 DOI ｜ arXiv DOI 在 Crossref `404` ｜ PDF arXiv v1 `200`（2,773,926 B / **84 页** / **30,254 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Terminal-Bench** 与 **Terminal-Bench 2.0** 数据集——评测 agent 在**命令行 + 容器**中完成真实长程任务：**89** 个任务（从 93 位贡献者提交的 **229** 个任务筛出；3 名审稿人审核，约 3 审稿人小时/任务）；每任务 = 指令 + Docker 环境 + 一组**结果导向测试**（只测最终容器状态，不测命令/输出）+ 人工参考解 + 时限；任务用 Harbor 格式、在 Harbor harness 上跑（支持 Claude Code / Codex CLI / OpenHands / Mini-SWE-Agent + 自研 Terminus 2）；作者自报：前沿模型/agent 得分 **<65%**（最高 Codex CLI + GPT-5.2 **63%**，Terminus 2 + Claude Opus 4.5 **58%**，Terminus 2 + Gemini 3 Pro **57%**；开放权重最好 Terminus 2 + Kimi K2 Thinking 平均 **36%**；小模型约 **15%**）；模型选择通常比 scaffold 更重要（Codex CLI 上 GPT-5.2 vs GPT-5-Nano 解决率 +52%；Gemini-2.5-Pro 在 Terminus 2 比 OpenHands +17%）；失败分析：命令错误率 9.2%（Grok 4）–26.7%（GPT-OSS-120B），抽样 3,800 次失败中「可执行文件未安装/不在 PATH」24.1%、「运行可执行文件失败」9.6%；成本 $1–$100，多数任务 <20 分钟、少数达 2 小时/近 1e8 tokens；平均轮数与 token 数都与成功率无显著相关；26 个既有基准可适配为同格式。局限：作者自报、未复现；任务人工审核但可仍有缺陷；89 题小样本方差大；模型/脚手架版本随时间变化；未逐条复核全部附录。 |
+| 与我们工作的关系 | **harness（主 · 终端 agent 评测/harness）**：89 任务 / 结果导向测试 / Harbor + Terminus 2 / 多 scaffold → <b>动作</b>：harness 线评测卡强制写明「任务集与版本、容器镜像/依赖、时限、判分测试（只测终态）、agent scaffold 与模型版本、是否允许网络」，并区分「模型 vs scaffold」贡献（同模型换 scaffold / 同 scaffold 换模型）。<br>**designflow（主 · 可验证终态/任务造题）**：每任务自带人工参考解 + 结果导向测试 + 3 名审稿人 → <b>动作</b>：designflow 线造题先写终态测试与参考解，再写指令；对任务包做「参考解必须通过、错误解必须失败」自检。<br>**zhulong（主 · 三臂消融/长时程成本）**：模型/脚手架/推理预算 → <b>动作</b>：zhulong 线预注册「同模型 × 多 scaffold」「同 scaffold × 多模型」「平均轮数/token 预算」对照，报成功率 + 成本（$ / token）双列。<br>**data（辅 · 任务与轨迹数据卡）**：任务类别/难度/专家预计时长分布；命令错误分类 → <b>动作</b>：data 线登记任务来源、贡献者、审核轮次、难度标签与失败类型字段（不要只记总分）。<br>**pretrain（辅 · 长程 agent 能力）**：长时程、多轮工具调用 → <b>动作</b>：pretrain 线只把结果当能力线索，不把 benchmark 题目泄漏进训练。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r653） |
+| 核验状态 | 条目级查重 0（`2601.11868` / `Terminal-Bench` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2026-01-17；cs.SE；v1）；OpenAlex `200`（942 / W7125193990 / conference-paper / 2026；2026-12-30）；Crossref 无精确记录（arXiv DOI 404；2026-12-30）；Semantic Scholar `429`（未取得；2026-12-30）；PDF arXiv v1 `200`（84 页 / 30,254 词 / 2,773,926 B；`pdftotext` 核 89 / 229 / 93 / 63% / 58% / 57% / 36% / 24.1% / 9.6% / Harbor / Terminus 2）；xianlun `/abs/2601.11868v1` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Terminal-Bench 2.0（89 任务 / 229→89 / 3 审稿人 / Docker + 结果导向测试 / Harbor + Terminus 2 / 前沿 <65%（最高 63%）/ 命令错误率 9.2–26.7% / 命令未找到 24.1%） → serves **harness / designflow / zhulong / data / pretrain**；语言：按姓名族属 + 机构标注；未发信：无 xianlun 中文版（`/abs/2601.11868v1` 404）+ 无 A 级现行明文邮箱 ⇒ 只建档；新增 #4135–#4150（16 位）；既有 Nicholas Carlini #1754 / Ludwig Schmidt #1916 / Andy Konwinski #1185 / Jenia Jitsev #3146 / Terry Yue Zhuo #2411。 |
+
+---
+
+---
+
+## 1529. Scaling deep learning for materials discovery（GNoME：图网络大规模训练 + 主动学习 · 基于 48,000 稳定晶体发现 2.2M 个低于凸包的新结构 · 736 个已被实验实现 · 数百万人级 DFT 计算 · Nature 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Scaling deep learning for materials discovery |
+| 作者（前 3） | Amil Merchant · Simon Batzner · Samuel S. Schoenholz（共 **6** 位：+ Muratahan Aykol · Gowoon Cheon · Ekin Dogus Cubuk；Google DeepMind, Mountain View, CA, USA / Google Research, Mountain View, CA, USA〔Europe PMC / PubMed 机构〕；六位均新增 #4129–#4134） |
+| 年份 | **2023**（Nature 624(7990):80–85，published **2023-11-29**；DOI `10.1038/s41586-023-06735-9`；OpenAlex publication_year 2023；无 arXiv） |
+| 会议 / 期刊 | **Nature** 624(7990):**80–85**（2023-11-29）；DOI `10.1038/s41586-023-06735-9`；OpenAlex article W4389132751；Crossref `200` |
+| 被引数 | OpenAlex **2,774**（W4389132751；article；2023；查询日 **2026-12-30**）/ Crossref **1,789**（DOI `10.1038/s41586-023-06735-9`；2023-11-29；pp.80–85；查询日 2026-12-30）/ Semantic Scholar **2,143**（DOI lookup；Nature；2023；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（arXiv 题名检索空）｜ DOI <https://doi.org/10.1038/s41586-023-06735-9> ｜ Nature PDF 未取（`403`；PMC10700131 返回 reCAPTCHA 页；贡献与数字据 Europe PMC / PubMed + Crossref 摘要，未逐页核原文） |
+| 一句话贡献 | 据摘要：用**大规模图网络（graph networks）+ 主动学习**做无机晶体发现；在先前研究已识别的 **48,000** 个稳定晶体基础上，作者称发现 **220 万（2.2M）** 个低于当前 convex hull 的新结构，代表已知稳定材料约一个数量级的扩张；其中 **736** 个已被独立实验实现；数百万人级的第一性原理（DFT）计算还用于训练高精度、鲁棒的**学习式原子间势（interatomic potentials）**，支持凝聚相分子动力学模拟与离子电导率零样本预测。局限：作者自报、未复现；「稳定」依特定 DFT 口径/convex hull；实验实现比例小（736 / 2.2M）；PDF 未取、未逐页核原文；与 EDA/LLM 管线无直接实验对照。 |
+| 与我们工作的关系 | **pretrain（主 · 图网络/科学模型规模化）**：graph networks at scale + 主动学习 → <b>动作</b>：pretrain 线仅把「图网络规模化 + 主动学习」作为方法论参照，做任何迁移前先固定数据/算力口径；不把材料结果外推。<br>**data（主 · 主动学习/自产数据管线）**：48k 已知 + 2.2M 新候选 + 736 实验实现 → <b>动作</b>：data 线登记主动学习轮次、DFT 口径、正负样本比例与实验验证集，防闭环自证。<br>**harness（主 · 稳定性/实验验证判据）**：convex hull + 实验实现作为外部验证 → <b>动作</b>：harness 线在生成式候选任务中强制设「独立验证（实验或外部计算）」，并报验证覆盖率（如 736/2.2M）。<br>**designflow（辅 · 候选生成→验证闭环）**：材料发现闭环可类比设计候选生成 → <b>动作</b>：designflow 线只在有可执行判分（约束/DRC/等价性）时引入，报验证成本与违例率。<br>**zhulong（辅 · 自产数据/候选预算口径）**：大规模 DFT 计算预算 → <b>动作</b>：zhulong 线登记「每候选计算成本」与筛选漏斗，禁止只看最终命中数。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r653） |
+| 核验状态 | 条目级查重 0（`10.1038/s41586-023-06735-9` / `Scaling deep learning for materials discovery` / `GNoME` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv 题名检索空；OpenAlex `200`（2,774 / W4389132751 / article / 2023；2026-12-30）；Crossref `200`（1,789 / 2023-11-29 / 624(7990):80–85 / 6 作者）；Semantic Scholar `200`（2,143 / DOI lookup；Nature；2023；2026-12-30）；Europe PMC `200`（作者机构 Google DeepMind / Google Research；摘要数字 48,000 / 2.2M / 736）；PDF 未取（Nature `403`；PMC `reCAPTCHA`；2026-12-30）；无 arXiv ⇒ xianlun 无 `/abs/` 版本。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：GNoME（大规模图网络 + 主动学习 + 2.2M 新结构 / 736 实验实现 / 数百万人级 DFT 计算 / Nature 2023） → serves **pretrain / data / harness / designflow / zhulong**；语言：Amil Merchant 英文兜底(印度裔姓名 + 美国 Google DeepMind)、Simon Batzner 德文称谓问候+英文正文(德语姓名 + 美国 Google DeepMind)、Samuel S. Schoenholz 英文(德语/英语姓名 + 美国 Google DeepMind；英文兜底)、Muratahan Aykol 英文兜底(土耳其姓名 + 美国 Google DeepMind)、Gowoon Cheon 한국어(韩文姓名 + 美国 Google Research)、Ekin Dogus Cubuk 英文兜底(土耳其姓名 + 美国 Google DeepMind)；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱 ⇒ 只建档；新增 6 位 #4129–#4134。 |
+
+---
+
+---
+
+---
+
+## 1530. Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（ScienceQA：21,208 道 multimodal 科学选择题 · 3 subjects / 26 topics / 127 categories / 379 skills · 附 lecture + explanation 标注做 CoT · CoT 对 few-shot GPT-3 +1.20% / fine-tuned UnifiedQA +3.99% · NeurIPS 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering |
+| 作者（前 3） | Pan Lu · Swaroop Mishra · Tony Xia 等 **9** 位（+ Liang Qiu · Kai-Wei Chang · Song-Chun Zhu · Oyvind Tafjord · Peter Clark · Ashwin Kalyan；University of California, Los Angeles / Arizona State University / Allen Institute for AI〔PDF v2 首页〕；新增 Tony Xia #4172 / Liang Qiu #4173 / Kai-Wei Chang #4174 / Song-Chun Zhu #4175 / Oyvind Tafjord #4176 / Ashwin Kalyan #4177；既有 Pan Lu #520 / Swaroop Mishra #2038 / Peter Clark #511 增补 #1530 代表作） |
+| 年份 | **2022**（arXiv:2209.09513v2，published 2022-09-20 / v2 2022-10-17，primary cs.CL；PDF v2 首页 `arXiv:2209.09513v2 [cs.CL] 17 Oct 2022`） |
+| 会议 / 期刊 | **NeurIPS 2022**（arXiv comment 逐字：`Accepted to NeurIPS 2022. 22 pages, 17 figures, 9 tables. Project: https://scienceqa.github.io`；OpenAlex 记 conference-paper / 2022；Crossref 无精确记录、arXiv DOI 404；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **3,402**（W7133223072；conference-paper；2022；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2209.09513v2 ｜ <https://arxiv.org/abs/2209.09513> ｜ arXiv DOI `10.48550/arXiv.2209.09513` ｜ PDF arXiv v2 `200`（8,065,121 B / **22 页** / **11,200 词**；>5MB 仅 /tmp，`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **ScienceQA**——**21,208** 道多模态 scientific 选择题（60:20:20 随机切分 = 12,726 / 4,241 / 4,241；共 9,122 道不同问句），覆盖 **3 subjects / 26 topics / 127 categories / 379 skills**；**10,332 (48.7%)** 带图像 context、**10,220 (48.2%)** 带文本 context、**6,532 (30.8%)** 图文两者都有；**83.9%** 题带 lecture、**91.3%** 带 explanation；每题为答案标注 grounded lecture + explanation，并要求 LM 生成它们作为 **chain of thought (CoT)**；报告 CoT 使 few-shot GPT-3 答对率 **+1.20%**、fine-tuned UnifiedQA **+3.99%**；把 explanation 作为输入上限实验使 few-shot GPT-3 **+18.96%**；模型仅用 **40%** 训练数据达到 UnifiedQA 无 CoT 同性能。局限：作者自报、本线未复现；选择题为主、非开放式 EDA 任务；解释标注质量依赖专家/模型；评测口径随模型版本变化。 |
+| 与我们工作的关系 | **vision（主 · 多模态推理与图-文混合）**：48.7% 题含图像、30.8% 图文都有 → <b>动作</b>：vision 线做领域 MLLM 评测时必报「纯文本 / 纯图 / 图文混合」三档分别得分与图占比，不报混合总分。<br>**harness（主 · 评测卡与 CoT 协议）**：多模态多选 + 解释生成 + 60:20:20 切分 → <b>动作</b>：harness 线评测卡固定「题源版本、subject/topic 分级、模态拆分、选项数、是否要求给理由/解释、held-out 切分」，禁跨数据集对比。<br>**data（主 · 标注 schema 与 CoT 数据）**：subject→topic→category→skill 四级 + lecture/explanation 两层 → <b>动作</b>：data 线造题表加四级分类与解释字段、标注覆盖率（83.9% / 91.3%），并按 9,122 去重问句防泄漏。<br>**posttrain（主 · CoT SFT 与数据效率）**：CoT +3.99%（UnifiedQA）、40% 数据追平 → <b>动作</b>：posttrain 线预注册「无 CoT vs 有 CoT vs 解释入输入」三档与数据量曲线（40% 对照），报同 token 预算。<br>**zhulong（主 · 消融与上限）**：模态、CoT、解释入输入三轴 → <b>动作</b>：zhulong 线预注册「模态 × CoT × explanation-input」消融，单列 upper bound 与真实可用差距。<br>**designflow（辅 · 判别式判分）**：多选 + 分级标签 + explanation → <b>动作</b>：designflow 线若用图-文题，须固定多项选项与 exact-match 判分并留 explanation 评分是否计入。<br>**SLM（辅 · 轻量基线）**：UnifiedQA 基线口径 → <b>动作</b>：SLM 线做小模型对照时登记 backbone 与参数量并复用同一划分。<br>**pretrain**：辅（CoT 能力线索，不写进训练目标）。 |
+| 首次收录 | **2026-12-30**（r654） |
+| 核验状态 | 条目级查重 0（`2209.09513` / `ScienceQA` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（9 作者；published 2022-09-20 / v2 2022-10-17；cs.CL；comment 逐年核）；abs 页 `200`；OpenAlex `200`（3,402 / W7133223072 / conference-paper / 2022）；Crossref arXiv DOI `404`；Semantic Scholar `429`；PDF arXiv v2 `200`（22 页 / 11,200 词 / 8,065,121 B >5MB 仅 /tmp；`pdftotext` 核 21,208 / 12,726 / 4,241 / 10,332 / 10,220 / 6,532 / 83.9% / 91.3% / 1.20% / 3.99% / 18.96% / 40%）；xianlun `/abs/2209.09513v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ScienceQA（21,208 道多模态科学选择题 · 3 subjects / 26 topics / 127 categories / 379 skills · ~49% 带图 / 31% 图文混合 · lecture+explanation 标注做 CoT · CoT +1.20%/+3.99% · NeurIPS 2022）→ serves **vision / harness / data / posttrain / zhulong / designflow / SLM / pretrain**；语言（判据=姓名族属+机构）：Pan Lu 中文(既有 #520)、Swaroop Mishra 英文(印度姓氏 + 美国机构；既有 #2038)、Tony Xia 中文(拼音姓氏 + 美国 UCLA)、Liang Qiu 中文(拼音姓氏 + 美国 UCLA)、Kai-Wei Chang 中文(拼音姓氏 + 美国 UCLA)、Song-Chun Zhu 中文(拼音姓氏 + 美国 UCLA)、Oyvind Tafjord 英文兜底(挪威姓氏 + 美国 AI2 机构冲突)、Peter Clark 英文(既有 #511)、Ashwin Kalyan 英文兜底(印度姓氏 + 美国 AI2)；未发信：无 xianlun 中文版（`/abs/2209.09513v1`、`v2` 404 已核）+ PDF 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+---
+
+## 1531. Efficient Guided Generation for Large Language Models（FSM 引导解码：把受限生成改写为 FSM 状态转移 + 词表索引 σ:Q→P(V) · 平均每 token O(1) 替代 O(N) 全词表屏蔽 · 支持 regex/CFG · Normal Computing · Outlines 实现 · arXiv 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficient Guided Generation for Large Language Models |
+| 作者（前 3） | Brandon T. Willard · Rémi Louf（共 **2** 位；Normal Computing〔PDF v4 首页〕；新增 Brandon T. Willard #4178 / Rémi Louf #4179） |
+| 年份 | **2023**（arXiv:2307.09702v4，published 2023-07-19 / v4 2023-08-19，primary cs.CL；PDF v4 首页 `arXiv:2307.09702v4 [cs.CL] 19 Aug 2023`、`2023-07-14` 标注） |
+| 会议 / 期刊 | **arXiv 预印本 2023**（无 journal_ref / comment / DOI；OpenAlex 记 preprint / 2023；Crossref arXiv DOI 404；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **907**（W4385014449；preprint；2023；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2307.09702v4 ｜ <https://arxiv.org/abs/2307.09702> ｜ arXiv DOI `10.48550/arXiv.2307.09702` ｜ PDF arXiv v4 `200`（375,946 B / **18 页** / **4,689 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：把「受限文本生成（guided generation）」重写为**词表 token 上的有限状态机（FSM）状态转移**；对 FSM 状态 q 与 token 集合 V 建**索引 σ : Q → P(V)**，每步只取当前状态允许的 token 子集，把常见「每步扫全词表 O(N) 再屏蔽非法 token」的做法降为**平均 O(1)**；支持 **regular expression** 与 **context-free grammar（CFG）**（PDA 驱动解析器 + trie 索引），可强制 JSON/Python 等语法结构、保证生成文本结构合法；模型无关，附开源 Python 库 **Outlines** 实现。局限：作者仅给复杂度与定性「显著优于现有方案」，**未给统一基准/延迟数字**（本线未找到可比实测）；CFG 索引更大、维护更复杂；安全/语义正确不等于语法结构正确。 |
+| 与我们工作的关系 | **harness（主 · 结构化输出 / 工具调用约束解码）**：FSM 索引强制 JSON/grammar 结构合法、模型无关、库为 Outlines → <b>动作</b>：harness 线评测卡固定「是否约束解码、语法/JSON schema 版本、允许 token 集合定义、约束后 success@1 与 schema 合法率、输出末尾截断率」；无约束 vs 约束同模型对照。<br>**zhulong（主 · 消融）**：约束解码 vs 无约束 vs 仅 prompt 要求 → <b>动作</b>：zhulong 线预注册三档，报准确率、每 token 平均开销与总延迟（需自测，论文无数字）。<br>**designflow（主 · 可验证结构化终态）**：生成必须匹配 grammar → <b>动作</b>：designflow 线要求 EDA 脚本/网表/配置输出先过 grammar/DSL 解析，再做等价性/DRC 判分，记录「语法合法率 vs 语义正确率」两层。<br>**posttrain（辅 · 抑制格式微调依赖）**：格式硬约束由解码器保证 → <b>动作</b>：posttrain 线报「格式由约束 vs 由微调」的数据配比与成本对照。<br>**pretrain（辅 · 词表/分词与索引关系）**：索引依赖词表 → <b>动作</b>：pretrain 线换词表时重测索引构建时间与覆盖率。<br>**SLM（辅 · 小模型可靠结构化输出）**：约束解码可降低格式失败 → <b>动作</b>：SLM 线在端侧小模型上自测约束解码开销与格式成功率。<br>**data / vision**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r654） |
+| 核验状态 | 条目级查重 0（`2307.09702` / `Efficient Guided Generation` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（2 作者；published 2023-07-19 / v4 2023-08-19；cs.CL）；abs 页 `200`；OpenAlex `200`（907 / W4385014449 / preprint / 2023）；Crossref arXiv DOI `404`；Semantic Scholar `429`；PDF arXiv v4 `200`（18 页 / 4,689 词 / 375,946 B；`pdftotext` 核 O(N) / O(1) / σ : Q → P(V) / FSM / CFG / Outlines）；xianlun `/abs/2307.09702v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FSM 引导解码 / 词表索引 O(1) / regex+CFG / Outlines（arXiv 2023）→ serves **harness / zhulong / designflow / posttrain / pretrain / SLM**；语言（判据=姓名族属+机构）：Brandon T. Willard 英文(英语姓名 + 美国 Normal Computing)，Rémi Louf 法文称谓问候+英文正文(法语姓名族属 Rémi + 美国 Normal Computing)；未发信：无 xianlun 中文版（`/abs/2307.09702v1`、`v2` 404 已核）+ PDF 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+---
 
