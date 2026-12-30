@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 20:00 时窗 · r670）**：作者 **4403** 人（编号最大 **4403**，本轮 **+11**）：`#1575 CoAtNet: Marrying Convolution and Attention for All Data Sizes` → 0 新（**#2899 Zihang Dai / #1684 Hanxiao Liu / #247·#446 Quoc V. Le / #395 Mingxing Tan** 均既有，增补 #1575 代表作）；`#1576 Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention` → 新 **#4393 Yunyang Xiong / #4394 Zhanpeng Zeng / #4395 Rudrasis Chakraborty / #4396 Glenn Fung / #4397 Yin Li / #4398 Vikas Singh**（6；论文时 University of Wisconsin–Madison / UC Berkeley / Google Brain / American Family Insurance〔PDF v3 首页 / OpenAlex〕；只建档；既有 **#395 Mingxing Tan** 增补 #1576 代表作）；`#1577 Implicit Neural Representations with Periodic Activation Functions（SIREN）` → 新 **#4399 Vincent Sitzmann / #4400 Julien N. P. Martel / #4401 Alexander W. Bergman / #4402 David B. Lindell / #4403 Gordon Wetzstein**（5；论文时 Stanford University〔PDF v1 首页 / OpenAlex〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 19:00 时窗 · r669）**：作者 **4392** 人（编号最大 **4392**，本轮 **+9**）：`#1572 Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks` → 新 **#4384 Torsten Hoefler / #4385 Tal Ben-Nun / #4386 Nikoli Dryden / #4387 Alexandra Peste**（4；论文时 ETH Zürich / IST Austria〔PDF v1 首页〕；只建档；既有 **#73 Dan Alistarh** 增补 #1572 代表作）；`#1573 There's plenty of room at the Top: What will drive computer performance after Moore's law?` → 新 **#4388 Neil C. Thompson / #4389 Bradley C. Kuszmaul / #4390 Daniel Sanchez / #4391 Tao B. Schardl**（4；论文时 MIT CSAIL / MIT Initiative on the Digital Economy / NVIDIA Research / Microsoft Research〔OpenAlex raw affiliations〕；只建档；既有 **#694 Charles E. Leiserson / #1522 Joel Emer / #1379 Butler W. Lampson** 增补 #1573 代表作）；`#1574 A new golden age for computer architecture` → 新 **#4392 John L. Hennessy**（1；论文时 Stanford University / Alphabet Inc.〔OpenAlex raw affiliations〕；只建档；既有 **#81 / #695 David A. Patterson** 增补 #1574 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 18:00 时窗 · r668）**：作者 **4383** 人（编号最大 **4383**，本轮 **+5**）：`#1569 Evolving Neural Networks through Augmenting Topologies` → 新 **#4379 Kenneth O. Stanley / #4380 Risto Miikkulainen**（2；论文时 Department of Computer Sciences, The University of Texas at Austin〔Crossref〕；只建档）；`#1570 Completely Derandomized Self-Adaptation in Evolution Strategies` → 新 **#4381 Nikolaus Hansen / #4382 Andreas Ostermeier**（2；论文时 Technische Universität Berlin, Fachgebiet für Bionik, Germany〔Crossref〕；只建档）；`#1571 Abandoning Objectives: Evolution Through the Search for Novelty Alone` → 新 **#4383 Joel Lehman**（1；论文时 School of EECS, University of Central Florida〔Crossref〕；只建档；既有 **#4379 Kenneth O. Stanley** 增补 #1571 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 17:00 时窗 · r667）**：作者 **4378** 人（编号最大 **4378**，本轮 **+6**）：`#1566 A Survey on Transfer Learning` → 新 **#4373 Sinno Jialin Pan / #4374 Qiang Yang**（2；论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology〔PDF 首页脚注/作者简介〕；只建档）；`#1567 Efficient Processing of Deep Neural Networks: A Tutorial and Survey` → 新 **#4375 Tien-Ju Yang**（1；论文时 MIT EECS〔PDF 首页脚注〕；只建档；既有 **#1523 Vivienne Sze / #1521 Yu-Hsin Chen / #1522 Joel Emer** 增补 #1567 代表作）；`#1568 Deep Neural Networks for YouTube Recommendations` → 新 **#4376 Paul Covington / #4377 Jay Adams / #4378 Emre Sargin**（3；论文时 Google, Mountain View, CA〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -4119,7 +4120,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南裔，机构美国 ⇒ 英文） |
 | 机构 | **Google DeepMind**（Gemini 团队；Transformer-XL 末位作者，署名时属 Google Brain） |
-| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** · **HyperNetworks**（**#1542** 末位（共 3 位）；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） |
+| 代表论文 | **Transformer-XL**（`1901.02860`，B 轨 #265 末位作者）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· seq2seq / Neural Architecture Search / T5 系列 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** · **HyperNetworks**（**#1542** 末位（共 3 位）；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） · **CoAtNet: Marrying Convolution and Attention for All Data Sizes（#1575 三作；NeurIPS 2021，arXiv:2106.04803v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | **qvl@google.com** / **C**（**2019 年论文 ar5iv 作者块**明文；⚠️ 未在现行个人 / 机构页复核，按 C 级记，发信前必须先找 A/B 级地址） |
 | 主页 | **未找到可核现行个人主页**（本轮未取到；🚫 不猜） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -5995,7 +5996,7 @@
 |:--|:--|
 | 姓名 | Mingxing Tan（拼音名；汉字未核，不猜）（`语言=中文(判据=华人拼音姓名族属 Tan Mingxing + Google 机构；如发信按中文，当前无邮箱不发)`） |
 | 机构 | **Google**（EfficientNet 发表时 Google Brain / Research；当前岗位未核） |
-| 代表论文 | **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks**（`1905.11946`，B 轨 #428，一作）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 一作；CVPR 2020） | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，一作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）**
+| 代表论文 | **EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks**（`1905.11946`，B 轨 #428，一作）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 一作；CVPR 2020） · **CoAtNet: Marrying Convolution and Attention for All Data Sizes（#1575 末位（共 4 位）；NeurIPS 2021，arXiv:2106.04803v2；论文时 Google Research, Brain Team）** · **Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（#1576 四作（共 7 位）；AAAI 2021，arXiv:2102.03902v3；论文时 Google Brain）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，一作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）** |
 | 邮箱 | **未找到**（`mingxingtan.com` 直连与经代理均超时 `000`；GitHub <https://github.com/mingxingtan> 经代理 `200` 但无 bio / 无邮箱；EfficientNet PDF 首页无作者邮箱 ⇒ 不猜、不发信） |
 | 主页 | **未找到**（候选 `mingxingtan.com` 不可达） |
 | X 账号 | **未找到 X**（`x.com/MingxingTan` `og:title` = `MingxingTan (@MingxingTan) on X`，但 **0 followers / 5 following**、无本人主页外链 ⇒ 判不可靠，不登记） |
@@ -6660,7 +6661,7 @@
 |:--|:--|
 | 姓名 | Quoc V. Le（越南姓名族属；机构美国 ⇒ 英文兜底） |
 | 机构 | **Discovery Loop**（联合创始人；前 Google Fellow） |
-| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** · **HyperNetworks**（**#1542** 末位（共 3 位）；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） |
+| 代表论文 | **Neural Architecture Search with Reinforcement Learning**（2016 预印本，末位/资深作者，B 轨 **#479**）· Natural Questions（**#1134** 十七作；TACL 7:453–466，2019）· **Self-training with Noisy Student improves ImageNet classification**（`1911.04252`，B 轨 **#1169** 末位；CVPR 2020）· **EfficientDet: Scalable and Efficient Object Detection**（`1911.09070`，B 轨 **#1173** 末位；CVPR 2020）· 大规模语言模型 / AutoML 方向 · **Mixture-of-Experts with Expert Choice Routing（#1197，九作；arXiv:2202.09368v2 / NeurIPS 2022）** | · **Large Scale Distributed Deep Networks（DistBelief；#1241，六作；NIPS 2012 pp.1223–1231；论文时 Google Inc.）** · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，末位；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain）** · **Large Language Monkeys（#1265，五作；arXiv:2407.21787v3；论文时 Stanford / Google DeepMind）** · **DropBlock: A regularization method for convolutional networks**（#1271 三作（末位）；arXiv:1810.12890v1 / NeurIPS 2018；论文时 Google Brain） · **AlphaGeometry（#1290 三作；Nature 625(7995):476–482，2024，DOI 10.1038/s41586-023-06747-5）** · **Pay Attention to MLPs（gMLP；#1332 四作/末位；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 末位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Searching for Activation Functions（Swish）**（**#1374** 末位（共 3 位）；arXiv:1710.05941v2，2017 预印本；论文时 Google Brain） · **A Neural Conversational Model（#1383 二作；2015，arXiv:1506.05869v3）** · **Massive Exploration of Neural Machine Translation Architectures（#1384 末位；EMNLP 2017，arXiv:1703.03906v2）** · **Efficient Neural Architecture Search via Parameter Sharing（ENAS；#1444 四作；ICML 2018 pp.4095–4104，arXiv:1802.03268v2；论文时 Google Brain）** · **Regularized Evolution for Image Classifier Architecture Search（#1447 末位；AAAI 2019 33(01):4780–4789，arXiv:1802.01548v7；论文时 Google Brain）** · **HyperNetworks**（**#1542** 末位（共 3 位）；arXiv:1609.09106v4，2016 预印本 / ICLR 2017；论文时 Google Brain） · **CoAtNet: Marrying Convolution and Attention for All Data Sizes（#1575 三作；NeurIPS 2021，arXiv:2106.04803v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | **B 级** `quoc.leviet@gmail.com`（本人 2013 斯坦福主页 <https://cs.stanford.edu/~quocle/> `HTTP 200` / 7,964 B，页内反爬式明文「someone=quoc.leviet, somewhere=gmail.com」还原；**页面停在 2013 ⇒ 时效存疑、不发信**） |
 | 主页 | <https://cs.stanford.edu/~quocle/>（`200` / 7,964 B，2013 版；`research.google` 个人页 `404`） |
 | X 账号 | **`@quocleix`**（**单源待核**：代理抓 `x.com/quocleix` `200` / 180,818 B，`og:title` = `Quoc Le (@quocleix) on X`、bio = `Co-founder of Discovery Loop. Former Google Fellow.`；本人可核主页无 X 外链 ⇒ 不计入已核验） |
@@ -22840,7 +22841,7 @@
 |:--|:--|
 | 姓名 | Hanxiao Liu（`语言=中文(判据=拼音姓名族属 + 论文时 CMU；未发信)`） |
 | 机构 | 论文时 **Carnegie Mellon University**〔PDF 首页〕 |
-| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） · **Mixture-of-Experts with Expert Choice Routing（#1197，三作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Pay Attention to MLPs（gMLP；#1332 一作；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** |
+| 代表论文 | DARTS: Differentiable Architecture Search（**#1083** 一作；ICLR 2019，arXiv:1806.09055v2） · **Mixture-of-Experts with Expert Choice Routing（#1197，三作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Pay Attention to MLPs（gMLP；#1332 一作；NeurIPS 2021，arXiv:2105.08050v2；论文时 Google Research, Brain Team）** · **CoAtNet: Marrying Convolution and Attention for All Data Sizes（#1575 二作；NeurIPS 2021，arXiv:2106.04803v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | PDF 首页明文 `hanxiaol@cs.cmu.com`〔疑似笔误；2018 旧邮箱，未核现行主页〕⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38799,7 +38800,7 @@
 |:--|:--|
 | 姓名 | Zihang Dai（`语言=中文(判据=拼音姓名族属 + 美国 Google Research 机构)；未发信`） |
 | 机构 | 论文时 Google Research, Brain Team〔PDF 首页〕；现况未核 |
-| 代表论文 | Pay Attention to MLPs（**#1332** 第 2 位共作（共 4 位）；NeurIPS 2021，arXiv:2105.08050v2） · SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 四作；ICLR 2022，arXiv:2108.10904v3） |
+| 代表论文 | Pay Attention to MLPs（**#1332** 第 2 位共作（共 4 位）；NeurIPS 2021，arXiv:2105.08050v2） · SimVLM: Simple Visual Language Model Pretraining with Weak Supervision（**#1436** 四作；ICLR 2022，arXiv:2108.10904v3） · **CoAtNet: Marrying Convolution and Attention for All Data Sizes（#1575 一作；NeurIPS 2021，arXiv:2106.04803v2；论文时 Google Research, Brain Team）** |
 | 邮箱 | `zihangd@google.com` / B（PDF 首页分组写法 `{hanxiaol, zihangd, davidso, qvl}@google.com`，按用户名确定性还原；2021 旧邮箱，未核现行） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -58964,5 +58965,150 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：计算机架构新黄金时代（领域专用硬件/安全/开放指令集/敏捷芯片开发）→ serves **designflow / zhulong / harness**；未发信：无 arXiv 中文版 + PDF 未取 ⇒ 只建档。 |
+
+---
+
+### 4393. Yunyang Xiong（待跟踪（只建档）· Nyströmformer #1576 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunyang Xiong（`语言=中文(判据=拼音姓名族属 + 美国 University of Wisconsin–Madison 机构)；未发信`） |
+| 机构 | University of Wisconsin–Madison〔PDF v3 首页 / OpenAlex〕 |
+| 代表论文 | Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（**#1576** 一作；AAAI 2021，arXiv:2102.03902v3） |
+| 邮箱 | `yxiong43@wisc.edu`（PDF v3 首页明文；2021 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Nyströmformer（O(n) Nyström 近似自注意力 + segment-means 地标 + m=64 常足够；LRA avg 58.95 vs 58.77）→ serves **pretrain / harness / zhulong / data / vision / designflow / SLM**；未发信：xianlun 无中文版（`/abs/2102.03902v1`–`v3` 404 已核）+ PDF 明文为 2021 旧邮箱（仅记录）⇒ 只建档。 |
+
+### 4394. Zhanpeng Zeng（待跟踪（只建档）· Nyströmformer #1576 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhanpeng Zeng（`语言=中文(判据=拼音姓名族属 + 美国 University of Wisconsin–Madison 机构)；未发信`） |
+| 机构 | University of Wisconsin–Madison〔PDF v3 首页 / OpenAlex〕 |
+| 代表论文 | Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（**#1576** 二作；AAAI 2021，arXiv:2102.03902v3） |
+| 邮箱 | `zzeng38@wisc.edu`（PDF v3 首页明文；2021 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Nyströmformer 的地标近似与长序列效率 → serves **pretrain / harness / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4395. Rudrasis Chakraborty（待跟踪（只建档）· Nyströmformer #1576 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rudrasis Chakraborty（`语言=英文(判据=南亚姓名族属 + 美国 University of California, Berkeley 机构)；未发信`） |
+| 机构 | University of California, Berkeley〔PDF v3 首页 / OpenAlex〕 |
+| 代表论文 | Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（**#1576** 三作；AAAI 2021，arXiv:2102.03902v3） |
+| 邮箱 | `rudra@berkeley.edu`（PDF v3 首页明文；2021 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Nyströmformer 的 Nyström 近似推导 → serves **pretrain / harness / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4396. Glenn Fung（待跟踪（只建档）· Nyströmformer #1576 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Glenn Fung（`语言=英文(判据=英文名 Glenn + 姓氏 Fung 族属不确定 + 美国 American Family Insurance 机构，按不确定时英文兜底)；未发信`） |
+| 机构 | American Family Insurance〔PDF v3 首页 / OpenAlex〕 |
+| 代表论文 | Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（**#1576** 五作；AAAI 2021，arXiv:2102.03902v3） |
+| 邮箱 | `gfung@amfam.com`（PDF v3 首页明文；2021 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Nyströmformer 工业界应用视角 → serves **pretrain / harness**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4397. Yin Li（待跟踪（只建档）· Nyströmformer #1576 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yin Li（`语言=中文(判据=拼音姓名族属 + 美国 University of Wisconsin–Madison 机构)；未发信`） |
+| 机构 | University of Wisconsin–Madison〔PDF v3 首页 / OpenAlex〕 |
+| 代表论文 | Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（**#1576** 六作；AAAI 2021，arXiv:2102.03902v3） |
+| 邮箱 | `yin.li@wisc.edu`（PDF v3 首页明文；2021 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Nyströmformer 的视觉/表征应用 → serves **pretrain / vision / harness**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4398. Vikas Singh（待跟踪（只建档）· Nyströmformer #1576 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vikas Singh（`语言=英文(判据=印度姓名族属 + 美国 University of Wisconsin–Madison 机构)；未发信`） |
+| 机构 | University of Wisconsin–Madison〔PDF v3 首页 / OpenAlex〕 |
+| 代表论文 | Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention（**#1576** 末位；AAAI 2021，arXiv:2102.03902v3） |
+| 邮箱 | `vsingh@biostat.wisc.edu`（PDF v3 首页明文；2021 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Nyströmformer 资深作者，长序列注意力近似 → serves **pretrain / harness / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4399. Vincent Sitzmann（待跟踪（只建档）· SIREN #1577 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vincent Sitzmann（`语言=英文(判据=德语姓名族属 + 美国 Stanford University 机构，非对应国家 ⇒ 英文兜底)；未发信`） |
+| 机构 | Stanford University〔PDF v1 首页 / OpenAlex〕 |
+| 代表论文 | Implicit Neural Representations with Periodic Activation Functions（**#1577** 一作；NeurIPS 2020，arXiv:2006.09661v1） |
+| 邮箱 | `sitzmann@cs.stanford.edu`（PDF v1 首页明文；2020 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SIREN 周期激活隐式表示（导数/PDE/hypernetwork 先验；ω0=30）→ serves **vision / designflow / zhulong / pretrain / harness / data**；未发信：xianlun 无中文版（`/abs/2006.09661v1` 404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4400. Julien N. P. Martel（待跟踪（只建档）· SIREN #1577 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julien N. P. Martel（`语言=英文(判据=法语姓名族属 + 美国 Stanford University 机构，非对应国家 ⇒ 英文兜底)；未发信`） |
+| 机构 | Stanford University〔PDF v1 首页 / OpenAlex〕 |
+| 代表论文 | Implicit Neural Representations with Periodic Activation Functions（**#1577** 二作；NeurIPS 2020，arXiv:2006.09661v1） |
+| 邮箱 | `jnmartel@stanford.edu`（PDF v1 首页明文；2020 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SIREN 隐式表示与周期激活分析 → serves **vision / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4401. Alexander W. Bergman（待跟踪（只建档）· SIREN #1577 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander W. Bergman（`语言=英文(判据=英语姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | Stanford University〔PDF v1 首页 / OpenAlex〕 |
+| 代表论文 | Implicit Neural Representations with Periodic Activation Functions（**#1577** 三作；NeurIPS 2020，arXiv:2006.09661v1） |
+| 邮箱 | `awb@stanford.edu`（PDF v1 首页明文；2020 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SIREN 隐式表示与 PDE 求解 → serves **vision / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4402. David B. Lindell（待跟踪（只建档）· SIREN #1577 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David B. Lindell（`语言=英文(判据=英语姓名族属 + 美国 Stanford University 机构)；未发信`） |
+| 机构 | Stanford University〔PDF v1 首页 / OpenAlex〕 |
+| 代表论文 | Implicit Neural Representations with Periodic Activation Functions（**#1577** 四作；NeurIPS 2020，arXiv:2006.09661v1） |
+| 邮箱 | `lindell@stanford.edu`（PDF v1 首页明文；2020 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SIREN 隐式表示与波场/逆问题 → serves **vision / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+### 4403. Gordon Wetzstein（待跟踪（只建档）· SIREN #1577 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gordon Wetzstein（`语言=英文(判据=德语姓名族属 + 美国 Stanford University 机构，非对应国家 ⇒ 英文兜底)；未发信`） |
+| 机构 | Stanford University〔PDF v1 首页 / OpenAlex〕 |
+| 代表论文 | Implicit Neural Representations with Periodic Activation Functions（**#1577** 末位；NeurIPS 2020，arXiv:2006.09661v1） |
+| 邮箱 | `gordon.wetzstein@stanford.edu`（PDF v1 首页明文；2020 论文时，未核现行） |
+| 主页 | 未核（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SIREN 资深作者，隐式神经表示与计算成像 → serves **vision / designflow / pretrain / harness**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
 
 ---
