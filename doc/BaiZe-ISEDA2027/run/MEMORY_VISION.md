@@ -1,14 +1,15 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 14:1x · **心跳·650k Stage1.5 训练已启动✅·L2 eval 持续推进**：
-> ① **Stage1.5 训练中**：PID 2323962 · GPU7 87% util · 24GB VRAM · Step50 Loss=**1.9231**（vs 600k 2.2509·更低起点✅）· Speed 1.1→2.2 samples/s · 59K steps ETA ~7.4h（~21:30）。
+> 🚀 opencode session 2026-12-30 14:1x · **心跳·650k Stage1.5 训练推进中✅·L2 eval 持续推进**：
+> ① **Stage1.5 训练中**：PID 2323962 · GPU7 100% util · 18GB VRAM · Step1000/59000 Loss=**2.4179** · Speed 2.1 samples/s · ETA ~7h（~21:30）。
 > ② **数据加载完成**：150K samples from 54 tar files · RSS 63GB · 加载耗时 ~28min（NFS 冷缓存）。
-> ③ **pipeline 全自动**：Stage1.5(~7.4h)→Stage2(150K·~7h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
+> ③ **pipeline 全自动**：Stage1.5(~7h)→Stage2(150K·~7h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
 > ④ **L2 base 600k 全部出分**：gsm8k=14% · math=1% · humaneval=30% · **mbpp=3%** ✅(新) · mmlu 运行中(PID 2338661)。
 > ⑤ **L2 sft_focused@1500**：gsm8k=29% · humaneval=33% · math=21% · **mmlu=30%** ✅(新)。
 > ⑥ **L2 sft_metamath@2000**：gsm8k 运行中(PID 2336162)。
-> ⑦ **GPU**：0-3=sglang · 4-5=posttrain SFT(100%) · 6=L2 eval · 7=vision Stage1.5(87%)。
+> ⑦ **GPU**：0-3=sglang · 4-5=posttrain SFT(100%) · 6=L2 eval · 7=vision Stage1.5(100%)。
 > ⑧ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
+> ⑨ **12-29 调研已交付**：`report_vision_optimization_survey_zh.html`(34.8KB·11节) + `vision_optimization_survey_raw.json`(28.3KB)。eval bug 已修（CountBench 0→14%·OCRBench 0→1%·InfoVQA 仍 0%确认能力不足）。
 > **WAITING: 0**（pipeline + L2 eval 均自动推进 · 待完成后出报告）。
 
 > 📦 12-30 04:3x~13:3x 心跳（watcher 自动启动 650k pipeline + Stage1 完成 + Stage1.5 数据加载）已归档至 `daily-memories-vision/2026-12-30.md`。
@@ -54,10 +55,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k Stage1.5 训练中✅（Step50 Loss=1.9231）·L2 eval 持续推进** |
+| PHASE | **12-30 用户令·650k Stage1.5 训练推进中✅（Step1000/59K Loss=2.4179）·L2 eval 持续推进** |
 | WAITING | 0 |
 | 已完成 | **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 87%·Step50 Loss=1.9231·59K steps·ETA ~21:30）。L2 GPU6：base 600k gsm8k=14%/math=1%/humaneval=30%/mbpp=3% ✅ · sft_focused@1500 gsm8k=29%/humaneval=33%/math=21%/mmlu=30% ✅ · mmlu base + metamath@2000 运行中。 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 100%·Step1000/59K Loss=2.4179·ETA ~21:30）。L2 GPU6：base 600k gsm8k=14%/math=1%/humaneval=30%/mbpp=3% ✅ · sft_focused@1500 gsm8k=29%/humaneval=33%/math=21%/mmlu=30% ✅ · mmlu base + metamath@2000 运行中。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。L2 eval 自动推进剩余项→650k 全套。 |
 | 阻塞 | 无。pipeline + L2 eval 均全自动。 |
-| 更新 | **2026-12-30 14:1x**：Stage1.5 ✅开始训练（Step50 Loss=1.9231 vs 600k 2.2509）。L2 mbpp=3%/mmlu=30% 新出。 |
+| 更新 | **2026-12-30 14:1x**：Stage1.5 推进中（Step1000/59K Loss=2.4179·2.1 samples/s）。L2 mbpp=3%/mmlu=30% 新出。eval bug 修复完成（CountBench 14%·OCRBench 1%）。 |
