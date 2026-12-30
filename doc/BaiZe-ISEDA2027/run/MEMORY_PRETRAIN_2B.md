@@ -1,6 +1,6 @@
 WAITING: 0
-> 📋 **心跳（18:39·12-30·无新令·训练健康✅）**：训练**未崩**·iter **656000 ✅ 已落盘 →658000 途中/700000**（master.log 18:39 仍写·step **7.76–8.39s≈7.9s**·TFLOP/s **864–934**·**0 NaN/skip**（tail 400=0））·latest_checkpointed_iteration.txt=656000·**inbox 无 pretrain 令**（RUN 372=通知 posttrain/vision·373/374 TARGET .29=harness 只读，非本线；`.last_run_id.12`=372）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（`.29` L1 autoq 97595 + L2 autoq 142835 活·sleeping 300s 等 660000·`.12` 无 autoq ✅）·train 活（`.12` rank0+workers·blockwise FP8+flash 冻结未变·**双机 16 卡核验**：`.12` 8 卡 util **100%** ~75G/卡 + `.29` 8 卡 util **95–100%** ~75G/卡 ✅）·`.12` mem available **40G**（S2 32-worker 固有）·next **ckpt 658000 / eval 660000**
-> 📦 18:36 心跳已归档 → daily-memories/2026-12-30.md。
+> 📋 **心跳（18:43·12-30·无新令·训练健康✅）**：训练**未崩**·iter **656000 ✅ 已落盘 →658000 途中/700000**（master.log 18:43 仍写·step **7.76–8.39s≈7.9s**·TFLOP/s **864–934**·**0 NaN/skip**（3 处 NaN 均 config 字符串，非真实 NaN））·latest_checkpointed_iteration.txt=656000·**inbox 无 pretrain 令**（RUN 372=通知 posttrain/vision·373/374 TARGET .29=harness 只读，非本线；`.last_run_id.12`=372）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（`.29` L1 autoq 97595 + L2 autoq 142835 活·sleeping 300s 等 660000·`.12` 无 autoq ✅）·train 活（`.12` rank0+workers·blockwise FP8+flash 冻结未变·**双机 16 卡核验**：`.12` 8 卡 util **100%** ~75G/卡 + `.29` 8 卡 util **95–100%** ~75G/卡 ✅）·`.12` mem available **47G**（S2 32-worker 固有）·next **ckpt 658000 / eval 660000**
+> 📦 18:39/18:36 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:33 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:2x 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:18 心跳已归档 → daily-memories/2026-12-30.md。
