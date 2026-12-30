@@ -1,5 +1,28 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2026-12-31 — **补交 ETA（各评测线何时收口）**
+>
+> **用户原话**：「harness 是否有ETA，如果没有安排它出个ETA」。
+>
+> **背景**：新一轮 4×4×4=64 组（12-30 令）已跑约 1 天，`MEMORY_HARNESS.md` 的进度快照里**只有「在跑/健康」的计数，没有任何 ETA 字段**；`ETA:` 行还是 10-way 的旧收口结论。⇒ **先出 ETA，再继续干活。**
+>
+> **要做的事（本轮优先，先于其它推进）**：
+> 1. **在 `MEMORY_HARNESS.md` 顶部（进度快照代码块内）加一行 `ETA:`**（跟 `PHASE:` / `下一步:` 同级），写明**每个评测线的预计收口时间（绝对时刻，精确到小时）**：
+>    - 逐条线给：**TB2.1（16 组） / DeepSWE（16 组） / TB4.0（12 臂） / ADB（canary5 余 2 臂 → 50 题×4 臂全量） / 4×4 报告**
+>    - 每条线写清：**当前已完成组数/题数（分母）→ 已用时间 → 实测吞吐（题/小时 或 组/天）→ ETA 时刻**。
+>    - 数字必须带口径来源（读得到哪个 result.json / gw usage / 日志），**不许拍脑袋给 ETA**；无法给出时写「不可估 + 为什么」。
+> 2. **阻塞要对 ETA 的影响写清**：
+>    - **flash 429（上游额度，02:04 起）**：DeepSWE flash 4 组 + TB4.0 flash 4 臂（9264-9267 未起）→ ETA 给两版：**「429 今日恢复」** 与 **「429 持续到明天」**。
+>    - **TB4.0 3 道 GPU 题需 H100**，`.29` 8×H100 被 pretrain 占满（待 ~2027-01-02）→ 受影响的组单独标注 ETA 依赖。
+>    - **ADB 单题 4h（verifier 1h）**：50 题 × 4 臂的 wall 预算要算进去。
+> 3. **ETA 落盘到 3 处**：`MEMORY_HARNESS.md` 顶部 `ETA:` 行（主） + `BAIZE_HARNESS_TASK.md` 令区的回答 + 当日 `daily-memories-harness/2026-12-31.md`。
+> 4. **每轮心跳刷新 ETA**：完成组数/题数变了就把 ETA 重算（只写新值 + 箭头，如 `ETA: 13:00 → 14:30（+1.5h，因 flash 仍 429）`），**让运维一条命令就能读到**。
+> 5. **发现 ETA 滑点 > 2h 必须写明原因**（是能力问题 / 429 / GPU 占用 / 题难），不许只更新数字不写原因。
+>
+> **WAITING: 0（立即执行；先出 ETA，再继续推进 4×4×4）**。
+>
+> ---
+
 > ## 🔴 用户令 · 2026-12-30 — **新一轮评测：4 harness × 4 model × 4 benchmark = 64 组**
 >
 > **用户原话**：「开启新一轮评测：1.Harness=Qiming, Cline, OpenCode, Pi 2.Model=DeepSeek-V4-Pro, DeepSeek-V4-Flash, Kimi-K2.6, GLM-5.2 3.评测集=Terminal-Bench2.1, DeepSWE, Analog Design Bench, Terminal-Bench4.0 注意：1.trace善加归档，以便回溯排查问题。2.除了评分，还需记录token使用、API调用数等信息，以便分析。」
