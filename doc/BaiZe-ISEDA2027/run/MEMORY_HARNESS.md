@@ -57,7 +57,7 @@
 > 🔴 **用户令 · 2026-12-22 · 新增 arm6 = qiming + 英文（500×5 组 + TB 89 题共 6 路）** —— ✅ 6/6 交付。唯一自变量=system prompt 语言（`--lang en`，逐字等价翻译 commit 08a3ec3）。判据=arm6 vs arm5 逐组 McNemar。
 > 🔴 **用户令 · 2026-12-16 08:2x（最高优先）· 本机 ops 中继：若不在 → 拉起来**：relay 4104252 ppid=1 健康在跑（单实例）。✅
 > 📦 2026-12-20 仓库级事故 ×2（`19c7245f8d`/`336a56c85e` 误删全树 24k 文件）· ✅ 闭环、`run/harness/` 3451 文件已回 git。
-WAITING: 0
+WAITING: 1
 ETA: 10-way 收口 ✅ **4/4 全交付**：① glm（arm0-9 全齐：arm4 73.0/arm7 72.8/arm6 71.4/arm9 68.8/arm3 67.6/arm8 67.4/arm2 67.2/arm1 66.2/arm0 64.0/arm5 45.6）。② kimi（arm8 pi 82.0 / arm7 opencode 78.6 / arm4 74.2 / arm9 codex 60.8 / arm5 51.8）。③ **ds 12-30 10:43**（arm9 codex 61.0=305/500·ABSENT 1·empty 78/infra≈43；arm8 pi 79.2/arm7 opencode 76.4/arm4 74.4/arm6 89.4/arm5 80.4）。④ **flash 12-30 10:43**（arm9 codex 40.4=202/500·ABSENT 48·empty 190/infra≈78；arm8 pi 67.0/arm7 60.8/arm4 67.4/arm6 71.2/arm5 41.0）。各 Pass@1 详见 run/reports/report_harness_10way_<model>_500_<run_tag>_zh.html + summary JSON。
 ```
 PHASE:        Phase 10 ✅5/5 + 语言消融✅ + arm6✅6/6 + 10-way扩3臂✅4/4 + qwen arm6✅79.4% + 🔴 **新一轮 4×4×4=64组（12-30 用户令）· TB2.1 跑中 + DeepSWE canary 端到端打通**
