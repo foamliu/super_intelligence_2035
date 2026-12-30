@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 21:03 · **心跳·650k pipeline 健康推进·Stage1.5 Step52600/59K（89.1%）·GPU7 99%·Loss~1.1-2.4·2.1 samples/s**：
+> 🚀 opencode session 2026-12-30 21:10 · **心跳·650k pipeline 健康推进·Stage1.5 Step53550/59K（90.9%）·GPU7 100%·Loss~1.1-2.4·2.1 samples/s·ETA~21:43**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step52600/59000（89.1%）** · Speed ~2.1 samples/s · Loss ~1.1-2.4 · latest ckpt=checkpoint-52000 · Stage1.5 ETA ~21:55 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
+> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step53550/59000（90.9%）** · Speed ~2.1 samples/s · Loss ~1.1-2.4 · latest ckpt=checkpoint-52000 · Stage1.5 ETA ~21:43 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
 > ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含两个 bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1%），650k 用同修复版出分可直接对比 600k 基线（13 avg=20.49%）。600k 13-bench 基线已就绪（`baize2b_mllm_600k_rice/eval_13bench/summary_rice_600k_rice_stage2_13bench.json`）。
 > ④ **训练数据审计完成**（落盘 `baize2b_mllm_630k/data_audit_report.json`）：Stage2 counting 5.1%/chart 0.7%/ocr 5.5% 解释短板。
 > ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=idle · 7=vision Stage1.5(100%·36GB)。
