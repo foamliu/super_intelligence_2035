@@ -149,6 +149,9 @@ class OpenCodeTB(TBBaseAgent):
         env = self._env_for_harness(extra={
             "OPENAI_API_KEY": TB_DUMMY_KEY,
             "OPENAI_BASE_URL": TB_GW_PROXY_URL,
+            # Pin HOME so opencode reads config from the exact dir it was
+            # uploaded to (a stale /root env would miss the gw provider).
+            "HOME": home,
         })
 
         result = await environment.exec(

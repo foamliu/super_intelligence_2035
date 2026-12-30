@@ -164,6 +164,9 @@ class PiTB(TBBaseAgent):
             # Route through the local gw_proxy (developer->system rewrite + key inject).
             "OPENAI_API_KEY": TB_DUMMY_KEY,
             "OPENAI_BASE_URL": TB_GW_PROXY_URL,
+            # Pin HOME so pi's os.homedir() resolves to the exact dir where
+            # models.json was uploaded (a stale /root env would point elsewhere).
+            "HOME": home,
             "no_proxy": "127.0.0.1,localhost",
             "NO_PROXY": "127.0.0.1,localhost",
         })
