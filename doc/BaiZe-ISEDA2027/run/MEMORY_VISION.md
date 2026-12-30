@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 13:2x · **心跳·650k pipeline Stage1 ~90%·L2 base 600k math=1%·无新令**：
-> ① **Stage1.0 训练健康**：PID 2188755（etime ~5h）· GPU7（33GB·100%）· step 10780/11994（~90%）· loss ~3.7 avg（波动正常）· 2.6 samples/s · 21 ckpt saved（最新 checkpoint-10500）· ETA Stage1.0 ≈ 13:35。
-> ② **pipeline 全自动**：Stage1.0(~15min)→Stage1.5(LoRA r=64·max_steps 59000·~8h)→Stage2(150K·~21h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
-> ③ **L2 base 对比 GPU6**：600k gsm8k=14.0% ✅ · **600k math=1.0%**（1/100·math 难度远高于 gsm8k）· humaneval 运行中（13:15 起）。序列：gsm8k✅→math✅→humaneval(跑)→mbpp→bbh→mmlu→650k 全套。
-> ④ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=L2 eval(idle·humaneval CPU 生成中) · 7=vision Stage1(33GB·100%)。
+> 🚀 opencode session 2026-12-30 13:3x · **心跳·650k pipeline Stage1 ~92%·无新令**：
+> ① **Stage1.0 训练健康**：PID 2188755（etime ~3h）· GPU7（20GB·100%）· step 11080/11994（~92%）· loss ~3.7 avg（正常）· 2.6 samples/s · 22 ckpt saved（最新 checkpoint-11000）· ETA Stage1.0 ≈ 13:40（~12min）。
+> ② **pipeline 全自动**：Stage1.0(~12min)→Stage1.5(LoRA r=64·max_steps 59000·~8h)→Stage2(150K·~21h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
+> ③ **L2 base 对比 GPU6**：600k gsm8k=14.0% ✅ · 600k math=1.0% ✅ · humaneval 运行中（PID 2310035·13:15 起）。序列：gsm8k✅→math✅→humaneval(跑)→mbpp→bbh→mmlu→650k 全套。另 BBH 也在跑（PID 2287761·sft_focused_150k_600k）。
+> ④ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=L2 eval(humaneval 生成中) · 7=vision Stage1(20GB·100%)。
 > ⑤ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
-> ⑥ **research daily 12-30**：vision 建议=权重插值·MInference 稀疏 prefill·修评测工具 — 前两条为后续实验参考，第三条已修（CountBench 0%→14%/OCRBench 0%→1%）。
+> ⑥ **research daily 12-30**：vision 建议=跨模态蒸馏先修评测工具(答案抽取+幻觉匹配)·behavior-preserving 权重插值·MInference 稀疏 prefill — 均为后续实验参考，本轮不动。
 > **WAITING: 0**（650k pipeline + L2 eval 均运行中 · 自动推进 · 待全部完成后出报告）。
 
 > 📦 12-30 04:3x~12:3x 心跳（watcher 自动启动 650k pipeline + Stage1 推进 + eval_rice.py bug 修复）已归档至 `daily-memories-vision/2026-12-30.md`。
