@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 00:0x · r674 · 00:00 时窗）**：作者 **4516** 人（编号最大 **4516**，本轮 **+35**）：A 轨 5 篇 → 新 19 位（#4482–#4500：Toner 4 / ZeroLattice 3 / EchoCUA 5〔Jimmy Lin 既有 #617 增补〕/ Tell Only What You Know 5 / Hidden in the Picture 2）；`#1587 AlphaCodium` → 新 **#4501 Tal Ridnik / #4502 Dedy Kredo / #4503 Itamar Friedman**（3；CodiumAI）；`#1588 Design2Code` → 新 **#4504 Chenglei Si / #4505 Yanzhe Zhang / #4506 Ryan Li / #4507 Ruibo Liu / #4508 Diyi Yang**（5；既有 **#3263 Zhengyuan Yang** 增补 #1588 代表作）；`#1589 RepoCoder` → 新 **#4509 Fengji Zhang / #4510 Bei Chen / #4511 Yue Zhang（CityU/Microsoft，与 #4471 Westlake 同名未合并） / #4512 Jacky Keung / #4513 Jin Liu / #4514 Daoguang Zan / #4515 Yi Mao / #4516 Jian-Guang Lou**（8；既有 **#2324 Weizhu Chen** 增补 #1589 代表作）；X 已核验 **252** 不变（新 35 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 23:00 时窗 · r673）**：作者 **4481** 人（编号最大 **4481**，本轮 **+26**）：`#1584 A Survey on Multimodal Large Language Models` → 新 **#4456 Shukang Yin / #4457 Sirui Zhao / #4458 Tong Xu / #4459 Enhong Chen**（4；论文时 USTC / Tencent YouTu Lab；只建档；既有 **#328 Chaoyou Fu / #3837 Ke Li / #3838 Xing Sun** 增补 #1584 代表作）；`#1585 A Survey on Evaluation of Large Language Models` → 新 **#4460 Yupeng Chang / #4461 Xu Wang / #4462 Jindong Wang / #4463 Yuan Wu / #4464 Linyi Yang / #4465 Kaijie Zhu / #4466 Hao Chen（CMU） / #4467 Xiaoyuan Yi / #4468 Cunxiang Wang / #4469 Yidong Wang / #4470 Wei Ye / #4471 Yue Zhang / #4472 Yi Chang / #4473 Philip S. Yu / #4474 Xing Xie**（15；论文时 Jilin / MSRA / Westlake / CAS / CMU / PKU / UIC / HKUST；只建档；⚠️ #4466 Hao Chen（CMU）与既有 #2054 Hao Chen（Adelaide / FCOS）同名不同人，未合并；既有 **#4374 Qiang Yang** 增补 #1585 代表作）；`#1586 A Survey on Hallucination in Large Language Models` → 新 **#4475 Lei Huang / #4476 Weijiang Yu / #4477 Weitao Ma / #4478 Weihong Zhong / #4479 Haotian Wang / #4480 Qianglong Chen / #4481 Weihua Peng**（7；论文时 Harbin Institute of Technology / Huawei Inc.；只建档；既有 **#1890 Zhangyin Feng / #2032 Xiaocheng Feng / #2035 Bing Qin / #2036 Ting Liu** 增补 #1586 代表作）；X 已核验 **252** 不变（新 26 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 22:00 时窗 · r672）**：作者 **4455** 人（编号最大 **4455**，本轮 **+31**）：`#1581 Dolma` → 新 **#4425 Rodney Kinney / #4426 Akshita Bhagia / #4427 Dustin Schwenk / #4428 David Atkinson / #4429 Russell Authur / #4430 Ben Bogin / #4431 Jennifer Dumas / #4432 Yanai Elazar / #4433 Valentin Hofmann / #4434 Ananya Harsh Jha / #4435 Li Lucy / #4436 Ian Magnusson / #4437 Aakanksha Naik / #4438 Abhilasha Ravichander / #4439 Kyle Richardson / #4440 Zejiang Shen / #4441 Emma Strubell / #4442 Nishant Subramani / #4443 Jesse Dodge**（19；论文时 AI2 / UC Berkeley / CMU / MIT / UW；只建档；既有 **#259/#201 Luca Soldaini / #3224 Khyathi Chandu / #3226 Sachin Kumar / #4301 Xinxi Lyu / #3220 Nathan Lambert / #3222 Jacob Morrison / #236 Niklas Muennighoff / #4000 Crystal Nam / #383 Matthew E. Peters / #4176 Oyvind Tafjord / #3993 Pete Walsh / #228 Luke Zettlemoyer / #202 Noah A. Smith / #206 Hannaneh Hajishirzi / #145 Iz Beltagy / #3999 Dirk Groeneveld / #3973 Kyle Lo** 增补 #1581 代表作）；`#1582 Chatbot Arena` → 新 **#4444 Anastasios Nikolas Angelopoulos / #4445 Tianle Li / #4446 Dacheng Li / #4447 Hao Zhang（UCSD）/ #4448 Banghua Zhu / #4449 Michael Jordan**（6；论文时 UC Berkeley / Stanford / UCSD；只建档；既有 **#260 Wei-Lin Chiang / #136 Lianmin Zheng / #3548 Ying Sheng / #1408 Joseph E. Gonzalez / #1003 Ion Stoica** 增补 #1582 代表作）；`#1583 TravelPlanner` → 新 **#4450 Jian Xie（Fudan）/ #4451 Kai Zhang / #4452 Jiangjie Chen / #4453 Tinghui Zhu / #4454 Renze Lou / #4455 Yanghua Xiao**（6；论文时 Fudan / OSU / Penn State / Meta AI；只建档；⚠️ #4450 Jian Xie 与既有 #3383 Jian Xie（Baichuan）同名不同人，未合并；⚠️ #4447 Hao Zhang 与既有 #2287/#3543 同名不同机构，未合并；既有 **#3643 Yuandong Tian / #172 Yu Su 苏禹** 增补 #1583 代表作）；X 已核验 **252** 不变（新 31 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 21:00 时窗 · r671）**：作者 **4424** 人（编号最大 **4424**，本轮 **+21**）：`#1578 Human-level performance in 3D multiplayer games with population-based reinforcement learning` → 新 **#4404 Luke Marris / #4405 Antonio Garcia Castaneda / #4406 Avraham Ruderman / #4407 Nicolas Sonnerat / #4408 Louise Deason / #4409 Joel Z. Leibo / #4410 Thore Graepel**（7；论文时 DeepMind, London, UK；只建档；既有 **#2203 Max Jaderberg / #2357 Wojciech M. Czarnecki / #2360 Iain Dunning / #1840 Guy Lever / #4348 Charles Beattie / #2922 Neil C. Rabinowitz / #1913 Ari S. Morcos / #2359 Tim Green / #35 David Silver / #30 Demis Hassabis / #31 Koray Kavukcuoglu** 增补 #1578 代表作）；`#1579 A Survey of Reinforcement Learning from Human Feedback` → 新 **#4411 Timo Kaufmann / #4412 Paul Weng / #4413 Viktor Bengs / #4414 Eyke Hüllermeier**（4；论文时 LMU Munich / MCML / Duke Kunshan University / DFKI；只建档）；`#1580 A Survey on In-context Learning` → 新 **#4415 Qingxiu Dong / #4416 Lei Li（PKU，第 2 作） / #4417 Ce Zheng / #4418 Jingyuan Ma / #4419 Rui Li / #4420 Heming Xia / #4421 Jingjing Xu / #4422 Baobao Chang / #4423 Xu Sun / #4424 Lei Li（CMU，第 13 作）**（10；论文时 Peking University / HK PolyU / ByteDance / Shanghai AI Lab / Alibaba Group / CMU；只建档；既有 **#2806 Damai Dai（第 3 作，论文时 PKU，与既有 DeepSeek-AI 同名疑似同一人未核、未另建档） / #3326 Zhiyong Wu / #3711 Tianyu Liu / #207 Zhifang Sui** 增补 #1580 代表作；⚠️ 新增 #4416 Lei Li（PKU）与 #4424 Lei Li（CMU）及既有 #2523 Lei Li（ByteDance AI Lab）同名不同人，未合并）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -60219,3 +60220,459 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness；数据/训练/推理成因；knowledge boundary；检测/基准/缓解；RAG）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 404 已核）+ PDF v2 首页明文 `pengwh.hit@gmail.com`（仅记录、不据此发信） ⇒ 只建档。 |
+
+
+### 4482. Mohamad Amin Mohamadi（待跟踪（只建档）· **#A** 2612.47176 第1作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mohamad Amin Mohamadi（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Toyota Technological Institute at Chicago〔PDF 首页〕 |
+| 代表论文 | Toner: Improving Muon and AdamW with Input Geometry（**#A** 2612.47176 第1作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4483. Kaiyue Wen（待跟踪（只建档）· **#A** 2612.47176 第2作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaiyue Wen（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Stanford University〔PDF 首页〕 |
+| 代表论文 | Toner: Improving Muon and AdamW with Input Geometry（**#A** 2612.47176 第2作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4484. Tianhao Wang（待跟踪（只建档）· **#A** 2612.47176 第3作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianhao Wang（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of California San Diego〔PDF 首页〕 |
+| 代表论文 | Toner: Improving Muon and AdamW with Input Geometry（**#A** 2612.47176 第3作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4485. Zhiyuan Li（待跟踪（只建档）· **#A** 2612.47176 第4作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyuan Li（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Toyota Technological Institute at Chicago〔PDF 首页〕 |
+| 代表论文 | Toner: Improving Muon and AdamW with Input Geometry（**#A** 2612.47176 第4作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4486. Chafik Moucharaf（待跟踪（只建档）· **#A** 2612.47041 第1作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chafik Moucharaf（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Encodex Research〔PDF 首页〕 |
+| 代表论文 | ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090（**#A** 2612.47041 第1作） |
+| 邮箱 | PDF 首页明文 `chafik.moucharaf@encodex.ai`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4487. Ashish Gupta（待跟踪（只建档）· **#A** 2612.47041 第2作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashish Gupta（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Encodex Research〔PDF 首页〕 |
+| 代表论文 | ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090（**#A** 2612.47041 第2作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4488. Prayush Adhikari（待跟踪（只建档）· **#A** 2612.47041 第3作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prayush Adhikari（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Encodex Research〔PDF 首页〕 |
+| 代表论文 | ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090（**#A** 2612.47041 第3作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4489. Xiangru Jian（待跟踪（只建档）· **#A** 2612.47105 第1作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiangru Jian（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Waterloo〔PDF 首页〕 |
+| 代表论文 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots（**#A** 2612.47105 第1作） |
+| 邮箱 | PDF 首页明文 `xiangru.jian@uwaterloo.ca`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4490. Zhiang Wu（待跟踪（只建档）· **#A** 2612.47105 第2作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiang Wu（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Waterloo〔PDF 首页〕 |
+| 代表论文 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots（**#A** 2612.47105 第2作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4491. Lingwei Gu（待跟踪（只建档）· **#A** 2612.47105 第3作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lingwei Gu（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Waterloo〔PDF 首页〕 |
+| 代表论文 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots（**#A** 2612.47105 第3作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4492. Wei Pang（待跟踪（只建档）· **#A** 2612.47105 第4作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Pang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Waterloo〔PDF 首页〕 |
+| 代表论文 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots（**#A** 2612.47105 第4作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4493. Hong Zhang（待跟踪（只建档）· **#A** 2612.47105 第6作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hong Zhang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Waterloo〔PDF 首页〕 |
+| 代表论文 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots（**#A** 2612.47105 第6作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4494. Shuyang Xie（待跟踪（只建档）· **#A** 2612.46686 第1作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuyang Xie（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Harbin Institute of Technology〔PDF 首页〕 |
+| 代表论文 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls（**#A** 2612.46686 第1作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4495. Shuxiao Xie（待跟踪（只建档）· **#A** 2612.46686 第2作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuxiao Xie（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Fudan University〔PDF 首页〕 |
+| 代表论文 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls（**#A** 2612.46686 第2作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4496. Dezhi Ran（待跟踪（只建档）· **#A** 2612.46686 第3作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dezhi Ran（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Renmin University of China / Fudan University〔PDF 首页〕 |
+| 代表论文 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls（**#A** 2612.46686 第3作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4497. Wei Yang（待跟踪（只建档）· **#A** 2612.46686 第4作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Yang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Fudan University〔PDF 首页〕 |
+| 代表论文 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls（**#A** 2612.46686 第4作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4498. Tao Xie（待跟踪（只建档）· **#A** 2612.46686 第5作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Xie（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Fudan University / Peking University〔PDF 首页〕 |
+| 代表论文 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls（**#A** 2612.46686 第5作） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4499. Rohit Saxena（待跟踪（只建档）· **#A** 2612.46990 第1作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rohit Saxena（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Edinburgh〔PDF 首页〕 |
+| 代表论文 | Hidden in the Picture: Can Agents Secretly Communicate Through Images?（**#A** 2612.46990 第1作） |
+| 邮箱 | PDF 首页明文 `rohit.saxena@ed.ac.uk`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4500. Pasquale Minervini（待跟踪（只建档）· **#A** 2612.46990 第2作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pasquale Minervini（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | University of Edinburgh / Miniml.AI〔PDF 首页〕 |
+| 代表论文 | Hidden in the Picture: Can Agents Secretly Communicate Through Images?（**#A** 2612.46990 第2作） |
+| 邮箱 | PDF 首页明文 `p.minervini@ed.ac.uk`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4501. Tal Ridnik（待跟踪（只建档）· **#1587** 第1作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tal Ridnik（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | CodiumAI〔PDF 首页〕 |
+| 代表论文 | Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering（**#1587** 第1作；arXiv:2401.08500v1） |
+| 邮箱 | PDF 明文 `tal.r@codium.ai`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4502. Dedy Kredo（待跟踪（只建档）· **#1587** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dedy Kredo（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | CodiumAI〔PDF 首页〕 |
+| 代表论文 | Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering（**#1587** 第2作；arXiv:2401.08500v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4503. Itamar Friedman（待跟踪（只建档）· **#1587** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Itamar Friedman（`语言=英文(判据=姓名族属+机构；未发信)`） |
+| 机构 | CodiumAI〔PDF 首页〕 |
+| 代表论文 | Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering（**#1587** 第3作；arXiv:2401.08500v1） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4504. Chenglei Si（待跟踪（只建档）· **#1588** 第1作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenglei Si（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Stanford University〔PDF 首页〕 |
+| 代表论文 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（**#1588** 第1作；NAACL 2025，arXiv:2403.03163v3） |
+| 邮箱 | PDF 明文 `clsi@stanford.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4505. Yanzhe Zhang（待跟踪（只建档）· **#1588** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanzhe Zhang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Georgia Tech〔PDF 首页〕 |
+| 代表论文 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（**#1588** 第2作；NAACL 2025，arXiv:2403.03163v3） |
+| 邮箱 | PDF 明文 `z_yanzhe@gatech.edu`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4506. Ryan Li（待跟踪（只建档）· **#1588** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ryan Li（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Stanford University〔PDF 首页〕 |
+| 代表论文 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（**#1588** 第3作；NAACL 2025，arXiv:2403.03163v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4507. Ruibo Liu（待跟踪（只建档）· **#1588** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ruibo Liu（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Google DeepMind〔PDF 首页〕 |
+| 代表论文 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（**#1588** 第5作；NAACL 2025，arXiv:2403.03163v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4508. Diyi Yang（待跟踪（只建档）· **#1588** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Diyi Yang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Stanford University〔PDF 首页〕 |
+| 代表论文 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（**#1588** 第6作；NAACL 2025，arXiv:2403.03163v3） |
+| 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4509. Fengji Zhang（待跟踪（只建档）· **#1589** 第1作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fengji Zhang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | City University of Hong Kong〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第1作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `fengji.zhang@my.cityu.edu.hk`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4510. Bei Chen（待跟踪（只建档）· **#1589** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bei Chen（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Microsoft Corporation〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第2作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `beichen@microsoft.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4511. Yue Zhang（待跟踪（只建档）· **#1589** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yue Zhang（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | City University of Hong Kong / Microsoft Corporation〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第3作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | ⚠️ 与 #4471 Yue Zhang（Westlake）同名不同人，未合并；PDF 明文 `zhayue@microsoft.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4512. Jacky Keung（待跟踪（只建档）· **#1589** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jacky Keung（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | City University of Hong Kong〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第4作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `jacky.keung@cityu.edu.hk`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4513. Jin Liu（待跟踪（只建档）· **#1589** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jin Liu（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Wuhan University〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第5作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `jinliu@whu.edu.cn`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4514. Daoguang Zan（待跟踪（只建档）· **#1589** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daoguang Zan（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Microsoft Corporation〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第6作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `v-dazan@microsoft.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4515. Yi Mao（待跟踪（只建档）· **#1589** 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Mao（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Microsoft Corporation〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第7作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `maoyi@microsoft.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4516. Jian-Guang Lou（待跟踪（只建档）· **#1589** 第8作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jian-Guang Lou（`语言=中文(判据=姓名族属+机构；未发信)`） |
+| 机构 | Microsoft Corporation〔PDF 首页〕 |
+| 代表论文 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（**#1589** 第8作；EMNLP 2023，arXiv:2303.12570v3） |
+| 邮箱 | PDF 明文 `jlou@microsoft.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A/B 论文作者；未发信：xianlun 无中文版（各 `/abs` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |

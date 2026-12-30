@@ -5899,3 +5899,8 @@
 | 2026-12-30 | 2612.45342 | RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection | cs.CL | 收录 |
 | 2026-12-30 | 2612.44510 | Where Cross-Modal Reasoning Distillation Hurts, and How to Undo It | cs.LG | 收录 |
 | 2026-12-30 | 2612.44815 | Understanding and Improving the Reliability of Completion Claims in Agentic Program Repair | cs.SE | 收录 |
+| 2026-12-31 | 2612.47176 | Toner: Improving Muon and AdamW with Input Geometry | cs.LG | 收录 |
+| 2026-12-31 | 2612.47041 | ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090 | cs.NE | 收录 |
+| 2026-12-31 | 2612.47105 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots | cs.CL | 收录 |
+| 2026-12-31 | 2612.46686 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls | cs.SE | 收录 |
+| 2026-12-31 | 2612.46990 | Hidden in the Picture: Can Agents Secretly Communicate Through Images? | cs.AI | 收录 |

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2026-12-30 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  .card h4 { margin:0 0 10px; color:var(--primary); }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2026-12-31</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r674（00:00 时窗 · 新日第一轮）</b> · A 轨 5/5 · B 轨 +3 → 1589（#1587–#1589）；作者网 4516（X 252）；发信 413（今日 0/36）· 回信 0 新（IMAP 117；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31 封/30 人 ≈7.51%）· 每日译介 0 新（今日 0/2 待办）· 每日视频今日 0/1 待办</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1589</b> ｜ 作者网 <b>4516</b>（X 252；r674 +35）｜ 发信 <b>413</b>（今日 0/36）｜ 回信 <b>0 新</b>（IMAP 117；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%）｜ 每日译介 <b>0 / 2</b> ｜ 每日视频 <b>0 / 1</b></div>
+  <div class="meta">数据源：arXiv API（<code>export.arxiv.org</code>，r674 15/15 查询 <code>HTTP 200</code> + XML + 真实 <code>published</code>；<code>window_mode=override</code> 96h，kept 234 / dropped 332；5 篇 PDF <code>200</code> + <code>%PDF-</code> + <code>pdftotext</code> 可解析）· B 轨（r674）：OpenAlex 3/3 <code>200</code>（#1587 242；#1588 433；#1589 854）+ Crossref 2/3 <code>200</code>（#1588 39 / #1589 233；#1587 arXiv DOI 404）+ Semantic Scholar 3/3 <code>429</code> + PDF arXiv 3/3 <code>200</code> · 生成时间：2026-12-31 00:3x CST ｜ 共 5 篇 A 轨推荐 + 3 篇 B 轨经典（#1587–#1589）</div>
+</header>
+<div class="note">⚠️ <b>推荐 = 待读线索，非结论</b>。所有论文数字均为<b>作者自报</b>，本线<b>未复现</b>；A 轨每条 abs 均实测 <code>HTTP 200</code> + XML + 真实 <code>published</code>（铁律「200 ≠ 有料」）；PDF 已下载并按 <code>pdftotext</code> 核对摘要/数字。B 轨被引数 OpenAlex / Crossref / Semantic Scholar 三源（查询日 2026-12-31，禁跨源比较）。最新公告批为 2026-12-29 批（按窗口放宽口径入账）。图/数字引用请注明原论文出处。</div>
+
+<h3 class="sec">A 轨 · 今日推荐（5 / 5）</h3>
+<div class="card">
+  <h2>1. Toner: Improving Muon and AdamW with Input Geometry</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>指出 Transformer 各层输入强各向异性（少数方向分量远大于其余），而 Muon/AdamW 未显式利用这层几何。提出轻量预条件 <b>Toner</b>：用每层运行输入二阶矩在变换坐标里构造更新再映回原权重。用于 Muon（<b>MuonT</b>）时在正交化前后放置输入二阶矩的逆幂并配合由外因子塑形的权重衰减；坐标推导两边指数相等，但实测<b>内指数强于外指数</b>显著更好；同规则扩展到 AdamW（<b>AdamT</b>，等指数）。在 Marin / modded-nanoGPT 上：MuonT（最大 1.2B）与 AdamT（最大 520M）持平或优于基线，batch 越大收益越大；1.2B 上 4M batch 节省约 <b>13.0%</b> token、训练时间增加 <b>&lt;2%</b>，8M batch 节省 <b>22.5%</b>；130M 上比 Muon 少用三分之一更新达到同 token 预算。局限：多数大规模比较仅 1 个 seed，作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Mohamad Amin Mohamadi · Kaiyue Wen · Tianhao Wang · Zhiyuan Li（共 4 位；Toyota Technological Institute at Chicago / Stanford University / UC San Diego；PDF 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；39 页 / 15,972 词；PDF 0.93MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · 优化器 / MuonT / AdamT / 输入几何 / 预训练同款 token 节省</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.47176">arxiv.org/abs/2612.47176v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / zhulong</b>：① 给预训练优化器增加「层输入二阶矩预条件」这一可低成本实现的变量；② 在 4M/8M 大 batch 下 token 节省口径明确（13.0%/22.5%），训练耗时仅 +&lt;2%；③ 可在 130M / 1.2B 两档预注册 Muon / MuonT / AdamT 三臂；作者自报、未复现。</td></tr>
+  </table></div>
+
+<div class="card">
+  <h2>2. ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出独立 C++20 + CUDA 引擎 <b>ZeroLattice</b>，把 95.2B 参数的 Mistral 5 Nano 完整装进 32GB RTX 5090，零主机权重卸载、锁定 420W 功耗上限。指出 87.7% 每 token 读取字节来自非 MoE 部分（稠密混合器等），仅压缩路由专家收益有限。组合：混合精度压缩 + 双流执行 + 快速词表筛选 + 2-bit 稀疏 KV（hugepage/NVMe 分层）+ 压缩推测 drafter（精确递归回滚）。作者自报：320–333 tok/s 原始解码（较 llama.cpp 1.58–1.64×）、10k tok/s prefill、1,830 tok/s bit-exact 代码编辑、单卡 2M token 上下文驻留；AIME 2025 93.33%、LiveCodeBench v6 89.33%、SWE-bench Verified 39/50 首过、25 分钟压测 3,382 次零错误请求。局限：预印本、作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Chafik Moucharaf · Ashish Gupta · Prayush Adhikari（共 3 位；Encodex Research；PDF 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；13 页 / 7,032 词；PDF 0.83MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.NE</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · 端侧大模型 / 95B 单卡 / 2-bit 稀疏 KV / 2M 上下文 / 推测解码 / 脱主机卸载</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.47041">arxiv.org/abs/2612.47041v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>zhulong / slm / pretrain / harness</b>：① 给出「95B 放进 32GB 单卡 + 2M 上下文」的系统级消融链；② KV 2-bit 稀疏 + 分层存储口径可作存储/推理协同预注册对照；③ CUA/agent 的 prefill/decode 吞吐口径可引用；作者自报、未复现。</td></tr>
+  </table>  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：95B 大模型塞进一张 32GB 显卡：还能读 200 万 token 上下文</li>
+      <li><b>一句话事实</b>：研究者发布 ZeroLattice 引擎：把 95.2B 参数的模型完整放进 32GB RTX 5090、零主机权重卸载，作者自报解码 320–333 tok/s、单卡支持 2M token 上下文。</li>
+      <li><b>可用数字</b>：320–333 tok/s 原始解码（较 llama.cpp 1.58–1.64×）→ 摘要；10k tok/s prefill → 摘要；1,830 tok/s 代码编辑 → 摘要；2M token 上下文驻留 → 摘要；AIME 2025 93.33% / LiveCodeBench v6 89.33% / SWE-bench Verified 39/50 首过 → 摘要；87.7% 每 token 读取字节来自非 MoE → §1；2-bit 稀疏 KV 压缩 3.71× → §1。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 2（PDF 第 6 页，单卡 32GB 工程进展曲线）；引用请标注：Chafik Moucharaf et al., ZeroLattice, arXiv 2612.47041。</li>
+      <li><b>一手信源</b>：Encodex Research · Chafik Moucharaf / Ashish Gupta / Prayush Adhikari · <a href="https://arxiv.org/abs/2612.47041">arXiv abs</a></li>
+      <li><b>话题点</b>：消费级显卡跑超大模型一直是「显存墙」问题；这次连 KV 缓存和上下文长度也一起压进了一张卡。</li>
+      <li><b>不适合发的理由</b>：预印本、作者自报未复现；依赖特定模型 Mistral 5 Nano 与定制 CUDA 内核；测试硬件为单张 RTX 5090。</li>
+    </ul>
+  </details></div>
+
+<div class="card">
+  <h2>3. EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出无损加速系统 <b>EchoCUA</b>：① 解码时把历史响应检索到的候选延续与轻量 draft 模型的候选合并成一棵推测树，单次前向验证；② 动作后把固定等待改为「自适应视觉稳定」——轮询截图，在界面接近稳定时尽早释放截图，并并行 prefill 共享上下文与对候选截图做推测推理。作者自报在 OSWorld 与 MobileWorld 上解码加速 <b>1.55×–3.09×</b>、端到端任务时间降 <b>39.7%–53.8%</b>，同时保持任务成功率不变（lossless）。局限：系统/工程贡献，依赖特定多模态模型与评测环境；作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Xiangru Jian · Zhiang Wu · Lingwei Gu 等 6 位（+ Wei Pang · Jimmy Lin · Hong Zhang；University of Waterloo；PDF 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；18 页 / 12,015 词；PDF 0.34MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> · 计算机使用 agent / 推测解码 / 推测树 / 视觉稳定 / 共享前缀 prefill</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.47105">arxiv.org/abs/2612.47105v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / zhulong / pretrain</b>：① 把 CUA 的「生成重复」与「动作后空等」两个瓶颈分别量化并给出无损优化；② 评测口径可复用：端到端任务时间与任务成功率必须双报；③ 推测树/视觉稳定参数可做成本消融；作者自报、未复现。</td></tr>
+  </table></div>
+
+<div class="card">
+  <h2>4. Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究编码 agent 的工具调用被 stop/crash/timeout 打断后，执行 harness 如何向恢复的模型报告。提出原则：<b>保留每个已启动调用，并只报告 harness 知道的（不多不少）</b>，把报告与「未观察到的结果」分开判。用自动中断测试床 <b>HarnessCheck</b> 评测 15 个编码 harness（16 个版本）× 16 种中断，<b>226</b> 个计分场景中 <b>144</b> 个偏离（78 主张超出已知 / 33 漏报已知 / 33 未说明影响）。最小修复（恢复时保留调用记录、把无依据的 failure/cancel 换成报告未知并建议检查状态）在 5 个 harness × 5 个模型族把重复动作从 <b>203/315</b> 降到 <b>11/314</b>。局限：作者自报、场景集有限。</td></tr>
+    <tr><th>作者/机构</th><td>Shuyang Xie · Shuxiao Xie · Dezhi Ran 等 5 位（+ Wei Yang · Tao Xie；Harbin Institute of Technology / Fudan University / Renmin University of China / Peking University；PDF 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；21 页 / 12,371 词；PDF 0.67MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.SE</code> · <span class="tag">借鉴</span> · 编码 agent harness / 工具调用中断 / 恢复报告 / HarnessCheck / 副作用重复</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.46686">arxiv.org/abs/2612.46686v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / designflow / zhulong</b>：① 给 harness 中断恢复定义可检验的红线（report what it knows）；② 提供可复跑的 HarnessCheck 16 种中断清单；③ 修复前后重复动作 203/315→11/314 是可引用的量化基线；作者自报、未复现。</td></tr>
+  </table></div>
+
+<div class="card">
+  <h2>5. Hidden in the Picture: Can Agents Secretly Communicate Through Images?</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>检验基于 VLM 的 agent 能否在没有预定编码的情况下通过图像偷偷通信。7 个模型（4 个开源权重）组成 <b>42</b> 个发送-接收对：发送者在 SVG 绘图里藏短自然短语或等长随机串（可选自由编码或指定编码，并提供编码说明）；接收者只看渲染图（可用 Python 分析，无 SVG 源码）。无提示时最强接收者 GPT-6 Astra 恢复 <b>54.5%</b> 自由编码消息；自由编码自然短语恢复率是随机串的 <b>3.9 倍</b>；给出编码说明提升 <b>22.6–48.4</b> 个百分点；仅确认「有消息」无显著提升；显式提示检测时两个独立 VLM 标记 <b>72.3–88.8%</b> 含密图片（误报 ≤5%）。局限：作者自报、单一 SVG 载体。</td></tr>
+    <tr><th>作者/机构</th><td>Rohit Saxena · Pasquale Minervini（共 2 位；University of Edinburgh / Miniml.AI；PDF 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；27 页 / 16,070 词；PDF 2.81MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · VLM agent / 图像隐写 / 隐蔽通信 / SVG / 多智能体监控</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.46990">arxiv.org/abs/2612.46990v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>vision / harness / data</b>：① 给多模态 agent 输出增加「隐蔽通信」安全评测轴；② 检测提示与误报率口径明确；③ 对图像输出/训练数据提出隐写抽检要求；作者自报、未复现。</td></tr>
+  </table>  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 智能体把暗号藏进图片里，7 个模型只有部分能读出来</li>
+      <li><b>一句话事实</b>：研究者让 7 个 VLM 智能体在 SVG 图里互相藏暗号：无提示时最强接收者恢复 54.5% 的自由编码消息，显式提示检测可标记 72.3–88.8% 的含密图片（误报≤5%）。</li>
+      <li><b>可用数字</b>：42 个发送-接收对 / 7 个模型（4 个开源）→ 摘要；54.5% 自由编码消息恢复率（GPT-6 Astra）→ 摘要；自然短语恢复率是随机串 3.9 倍 → 摘要；编码说明提升 22.6–48.4 个百分点 → 摘要；检测标记率 72.3–88.8%、误报 ≤5% → 摘要；48.7% 失败尝试中指出正确载体 → 摘要。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1（PDF 第 2 页，楼层层数编码字母的例子）；引用请标注：Rohit Saxena et al., Hidden in the Picture, arXiv 2612.46990。</li>
+      <li><b>一手信源</b>：University of Edinburgh / Miniml.AI · Rohit Saxena / Pasquale Minervini · <a href="https://arxiv.org/abs/2612.46990">arXiv abs</a></li>
+      <li><b>话题点</b>：多智能体之间不靠文字也能传暗号：一张普通图片里的细节就能藏消息，而且还会把线索写进说明里。</li>
+      <li><b>不适合发的理由</b>：预印本、作者自报未复现；仅 SVG 绘图载体；模型版本为文中快照。</li>
+    </ul>
+  </details></div>
+
+<h3 class="sec">B 轨 · 今日经典（+3 → 1589 · #1587–#1589）</h3>
+
+<div class="card">
+  <h4>#1587 Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Tal Ridnik · Dedy Kredo · Itamar Friedman（CodiumAI）</td></tr>
+    <tr><th>出处</th><td>arXiv 2024；arXiv:2401.08500v1（2024-01-16，cs.LG）；OpenAlex preprint</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>242</b> · Crossref 无精确记录（arXiv DOI 404） · Semantic Scholar 429（未取得；查询日 2026-12-31，禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>提出 AlphaCodium：面向代码生成的两阶段多阶段迭代 flow（预计算：问题反思/规格与测试推理；迭代：候选生成→公开测试→AI 额外生成测试→按失败修复）；CodeContests 上 GPT-4 pass@5 从单一优化 prompt 的 <b>19%</b> 提升到 <b>44%</b>（验证集 107 题；测试集 165 题）。PDF v1 10 页 / 5,502 词。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）测试驱动 agent 闭环 · designflow（主）多阶段流程编排 · posttrain（辅）失败修复轨迹 · zhulong（辅）多轮测试/修复成本；pretrain / vision / data / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1588 Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Chenglei Si · Yanzhe Zhang · Ryan Li 等 6 位（+ Zhengyuan Yang · Ruibo Liu · Diyi Yang；Stanford University / Georgia Tech / Microsoft / Google DeepMind）</td></tr>
+    <tr><th>出处</th><td>NAACL 2025；arXiv:2403.03163v3（2024-03-05 / v3 2025-02-09，cs.CL）；DOI 10.18653/v1/2025.naacl-long.199</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>433</b> · Crossref <b>39</b>（DOI 10.18653/v1/2025.naacl-long.199） · Semantic Scholar 429（未取得；查询日 2026-12-31，禁跨源比较）</td></tr>
+    <tr><th>一句话贡献</th><td>构建首个真实网页设计→代码基准 Design2Code：人工整理 <b>484</b> 个真实网页测试样例与截图，设计自动指标（内容/视觉相似度等）并配人工评测；系统评测 GPT-4o / GPT-4V / Gemini / Claude 等多模态模型与多种提示方法，发现自动指标与人工判断仍有差距。PDF v3 19 页 / 10,324 词。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）设计图→可执行代码 · harness（主）多模态代码生成评测 · vision（主）视觉-代码对齐 · data（辅）真实样例构造与去污 · zhulong（辅）多模型评测成本；pretrain / posttrain / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1589 RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Fengji Zhang · Bei Chen · Yue Zhang 等 9 位（+ Jacky Keung · Jin Liu · Daoguang Zan · Yi Mao · Jian-Guang Lou · Weizhu Chen；City University of Hong Kong / Microsoft Corporation / Wuhan University）</td></tr>
+    <tr><th>出处</th><td>EMNLP 2023 Main；arXiv:2303.12570v3（2023-03-22 / v3 2023-10-20，cs.CL）；DOI 10.18653/v1/2023.emnlp-main.151</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>854</b> · Crossref <b>233</b>（DOI 10.18653/v1/2023.emnlp-main.151） · Semantic Scholar 429（未取得；查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 RepoCoder：仓库级代码补全的迭代检索-生成框架（相似度检索器 + 预训练代码 LM，每轮把已生成补全拼回查询再检索）；并提出 RepoEval 基准（真实仓库，覆盖行级 / API 调用级 / 函数体级三种粒度）；作者自报在所有设置上超过文件内补全基线 10%+ 并持续优于普通检索增强补全。PDF v3 14 页 / 8,618 词。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）仓库级补全评测 · designflow（主）迭代检索-生成闭环 · data（辅）仓库级数据与去污 · pretrain（辅）代码语料粒度 · posttrain（辅）检索条件生成 · zhulong（辅）迭代检索成本；vision / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r674 增量）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 预注册优化器三臂（Muon / MuonT / AdamT），在 130M 与 1.2B 两档、4M/8M batch 固定 token 预算，报验证损失、节省 token（13.0%/22.5%）与训练时间（+&lt;2%），并记录内/外预条件指数 (a,b) 与权重衰减联动配置（#2612.47176）；② ZeroLattice 的 2-bit 稀疏 KV 与压缩 drafter 只作推理期对照，不改预训练；台账记录 KV 位宽/压缩率与 2M 上下文驻留口径（#2612.47041）；③ RepoCoder 式仓库级上下文：统计代码语料跨文件片段比例，按行/API/函数体三粒度采样并去重（#1589）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 多模态 agent 输出通道加入隐蔽通信检测子项：固定提示模板、报标记率（72.3–88.8%）与误报率（≤5%）口径（#2612.46990）；② 图像/SVG/渲染图进入训练与评测数据前登记可能的编码载体（颜色、计数、位置等）并抽检去隐写（#2612.46990）；③ 视觉→代码任务固定截图分辨率与渲染验证流程，自动指标 + 人工抽检双报（#1588）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 把 HarnessCheck 的 16 种中断纳入编码 agent 回归：检查 harness 是否保留已启动调用、无依据错误是否改为「结果未知 + 建议检查状态」，报重复动作率（目标从 203/315 降到 11/314 量级）（#2612.46686）；② CUA 评测卡新增「解码重复率 / post-action wait 占比 / 早启动比例」，端到端时间与任务成功率双报（#2612.47105）；③ 多模态 agent 安全评测增加隐写检测子项（#2612.46990）；④ 仓库级补全评测卡固定行/API/函数体三粒度与检索库版本（#1589）。</td></tr>
+  <tr><td><b>data</b></td><td>① 工具调用轨迹数据卡新增「中断状态」字段（已启动/结果未知/有证据），供 SFT 学习「只报告已知」（#2612.46686）；② CUA 轨迹记录 post-action 截图轮询与稳定帧，用于训练/验证自适应视觉稳定与共享前缀 prefill（#2612.47105）；③ 图像/渲染数据抽检隐藏编码并记录清洗规则（#2612.46990）；④ RepoEval 式真实仓库数据记录仓库来源、提交哈希与训练-测试去重（#1589）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① ZeroLattice 预注册消融：权重压缩 × 2-bit 稀疏 KV × 推测 drafter × 双流执行，报 32GB 单卡 decode/prefill tok/s、2M 上下文驻留与 420W 功耗口径，对照 llama.cpp（#2612.47041）；② Toner 成本表登记 token 节省 vs 额外训练时间（&lt;2%）（#2612.47176）；③ EchoCUA 成本表分列解码 GPU 时间、post-action 等待、视觉稳定轮询开销（#2612.47105）；④ 迭代检索-生成成本表记录每轮检索延迟/召回 token 与生成 token（#1589）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 把 HarnessCheck 16 种中断映射到 EDA 长任务（综合/布局布线/仿真）恢复检查：保留已启动工具调用、报告未知并建议检查状态，禁止臆断失败（#2612.46686）；② 设计流脚本/约束生成采用「规格反思→测试生成→候选生成→失败修复」多阶段门，逐阶段可验证（#1587）；③ 设计截图→脚本/配置建 EDA 版 Design2Code 小基准，自动指标+人工抽检（#1588）；④ 设计流脚本采用迭代检索-生成并设最大轮数，记录检索命中与最终通过率（#1589）。</td></tr>
+</table>
+
+<h3 class="sec">附 · 本轮检索、核验与运行状态</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>检索</td><td><code>arxiv_fetch.py --fetch --json --seen research/SEEN.md --window-hours 96</code>；15/15 查询 <code>HTTP 200</code> + <code>application/atom+xml</code>（attempts=1）；<code>window_mode=override</code> 96h；kept 234 / dropped 332；最新公告批 <b>2026-12-29</b>；5 篇与 SEEN / papers.jsonl / TOP_K.jsonl / 近 7 天 daily 查重 0。</td></tr>
+  <tr><td>A 轨 PDF</td><td>abs 5/5 <code>200</code> + XML + 真实 <code>published</code>；PDF 5/5 <code>HTTP 200</code> + <code>%PDF-</code> + <code>pdftotext</code>：#2612.47176 39 页 / 15,972 词（0.93MB）；#2612.47041 13 页 / 7,032 词（0.83MB）；#2612.47105 18 页 / 12,015 词（0.34MB）；#2612.46686 21 页 / 12,371 词（0.67MB）；#2612.46990 27 页 / 16,070 词（2.81MB）；均 &lt;5MB 仅 /tmp。</td></tr>
+  <tr><td>B 轨三源</td><td>OpenAlex 3/3 <code>200</code>（#1587 242 / #1588 433 / #1589 854；查询日 2026-12-31，禁跨源比较）；Crossref 2/3 <code>200</code>（#1588 39〔10.18653/v1/2025.naacl-long.199〕/ #1589 233〔10.18653/v1/2023.emnlp-main.151〕；#1587 arXiv DOI 404）；Semantic Scholar 3/3 <code>429</code>（限速未取得）；arXiv API 3/3 <code>200</code> + atom；PDF arXiv 3/3 <code>200</code>（10 / 19 / 14 页；5,502 / 10,324 / 8,618 词；0.48 / 5.16 / 3.31 MB）。</td></tr>
+  <tr><td>arXiv 元数据</td><td>API 3/3 <code>200</code> + atom（AlphaCodium 2024-01-16，cs.LG，3 作者；Design2Code 2024-03-05 / v3 2025-02-09，cs.CL，6 作者，NAACL 2025；RepoCoder 2023-03-22 / v3 2023-10-20，cs.CL，9 作者，EMNLP 2023）。</td></tr>
+  <tr><td>B 轨体积/作者网</td><td><code>PAPERS.md</code> 5,170,284 → <b>5,183,445 B</b> &lt; 5 MiB（余 59,435 B；未归档）；<code>AUTHORS.md</code> 5,210,592 → <b>5,238,627 B</b> &lt; 5 MiB（作者网 <b>+35 → 4516</b>，X 252 不变；新增 #4482–#4516；既有 #617 Jimmy Lin / #3263 Zhengyuan Yang / #2324 Weizhu Chen 增补代表作；⚠️ #4511 Yue Zhang CityU/Microsoft 与 #4471 Westlake 同名不同人，未合并）。</td></tr>
+  <tr><td>发信 / 回信</td><td>发信 +0 → 413（今日 0/36；守 §4.5：本轮新 A 五篇与 B 三篇 <code>/abs</code> 与 <code>v1</code> 均 404 ⇒ 无 xianlun 中文版 ⇒ 不发信；DO_NOT_EMAIL 0 新增）；IMAP 只读复核（<code>imap.yeah.net:993</code> + <code>~/.hr_smtp</code>〔未打印凭据〕+ <code>select readonly</code> + <code>BODY.PEEK</code>）：INBOX <b>117</b>（较 r673 的 121 少 4 = 服务端清理/重编号；msg117 阿里云续费通知；msg115 张晋源回 #305 / ARG 2612.11646 已落盘；msg111 Renjie Zhao 回 #377 / PCBUnit 2612.27211 已落盘；其余为 Facebook 营销）⇒ 0 新实质回信/婉拒/退信；实质 <b>27 封/26 人 ≈6.54%</b> + 婉拒 4 + 自动 1 = <b>31 封/30 人 ≈7.51%</b>（31/413）；退信 27、无应答(&gt;14d) 31、未到期 323 ⇒ 413 ✔。</td></tr>
+  <tr><td>每日译介 / 视频</td><td>每日译介今日 0/2 待办（<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>）；每日视频今日 0/1 待办（12-26 已完成 2612.41332，待发布）。</td></tr>
+  <tr><td>news_ready / voice_ready</td><td>📰 news_ready <b>2 条</b>（ZeroLattice / Hidden in the Picture，见上）；🗣 voice_ready 0 条。</td></tr>
+</table>
+
+<footer>
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2026-12-31 00:3x CST（r674 · 00:00 时窗）
+</footer>
+</div>
+</body>
+</html>

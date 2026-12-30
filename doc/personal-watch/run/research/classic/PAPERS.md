@@ -24057,3 +24057,61 @@
 | 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness 两轴 + 三类 faithfulness 子型；数据/训练/推理成因；knowledge boundary；检测/基准 Table 4；缓解与 RAG 专章；ACM TOIS 2025；OA 8,505 / CR 2,857；PDF 58 页）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；语言（判据=姓名族属+机构）：11 位全部中文（拼音姓名族属 + 哈工大 / 华为；姓名族属优先）；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 均 404 已核）+ PDF 有明文作者邮箱（仅记录）⇒ 只建档。 |
 
 ---
+
+
+---
+
+## 1587. Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering（测试驱动的多阶段迭代代码流 · CodeContests pass@5 19%→44% · CodiumAI 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering |
+| 作者（前 3） | Tal Ridnik · Dedy Kredo · Itamar Friedman（共 3 位；CodiumAI〔PDF v1 首页〕；PDF 明文 `{tal.r, dedy.k, itamar.f}@codium.ai`〔仅记录、不据此发信〕） |
+| 年份 | **2024**（arXiv:2401.08500v1，published 2024-01-16T17:00:36Z，primary cs.LG；OpenAlex preprint 2024） |
+| 会议 / 期刊 | arXiv 预印本（OpenAlex `preprint`；无 DOI；Crossref 无精确记录） |
+| 被引数 | OpenAlex **242**（W4390963096；preprint；2024；查询日 **2026-12-31**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-31）/ Semantic Scholar 429（未取得）— 方法论常青（flow engineering 代表） |
+| arXiv / DOI | arXiv:2401.08500v1 ｜ <https://arxiv.org/abs/2401.08500> ｜ arXiv DOI `10.48550/arXiv.2401.08500` ｜ PDF v1 `200`（475,308 B / 10 页 / 5,502 词；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 AlphaCodium——面向代码生成的两阶段、多阶段迭代 flow：预计算阶段（问题反思、规格/测试推理）与迭代阶段（生成候选解、运行公开测试、生成额外 AI 测试、按测试失败迭代修复）；在 CodeContests 上 GPT-4 pass@5 从单一优化 prompt 的 **19%** 提升到 **44%**（验证集，107 题；测试集 165 题）；强调「生成测试比一次性求解更容易」与代码导向的提示设计。 |
+| 与我们工作的关系 | **harness（主 · 测试驱动 agent 闭环）**：公开测试 + AI 生成测试 + 失败迭代修复 → <b>动作</b>：harness 线给代码/EDA 脚本 agent 配「先造测试再解题」流程，记录公开测试与生成测试的通过率与迭代轮数。<br>**designflow（主 · 多阶段流程编排）**：预计算（理解规格）→ 迭代（测试-修复）→ <b>动作</b>：designflow 线把设计流子任务拆成「规格反思 / 测试生成 / 候选生成 / 失败修复」阶段，逐阶段设可验证门。<br>**posttrain（辅 · 从失败中修复）**：失败测试驱动迭代 → <b>动作</b>：posttrain 线采集失败测试与修复轨迹做 SFT/偏好对照。<br>**zhulong（辅 · 成本口径）**：多轮迭代的 token/调用成本 → <b>动作</b>：zhulong 成本表登记每轮测试生成与修复调用数、按通过率归一化。<br>**pretrain / vision / data / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r674） |
+| 核验状态 | 条目级查重 0（`2401.08500` / `AlphaCodium` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2024-01-16T17:00:36Z，cs.LG，3 作者）；abs `200`；OpenAlex `200`（242 / W4390963096 / preprint / 2024 / 查询日 2026-12-31）；Crossref 无精确记录（arXiv DOI 404）；PDF v1 `200`（475,308 B / 10 页 / 5,502 词；`%PDF-` + `pdftotext` 已核）；xianlun `/abs/2401.08500`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaCodium flow（CodeContests pass@5 19%→44%；测试驱动迭代；10 页）→ serves **harness / designflow / posttrain / zhulong**；语言（判据=姓名族属+机构）：3 位英文（非中文姓名族属 + 以色列 CodiumAI）⇒ 英文；未发信：xianlun 无中文版 + PDF 明文邮箱（仅记录）⇒ 只建档。 |
+
+---
+
+## 1588. Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（484 个真实网页 · 自动+人工评测指标 · NAACL 2025）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering |
+| 作者（前 3） | Chenglei Si · Yanzhe Zhang · Ryan Li（共 6 位；+ Zhengyuan Yang · Ruibo Liu · Diyi Yang；论文时 Stanford University / Georgia Tech / Microsoft / Google DeepMind〔PDF v3 首页〕；PDF 明文 `clsi@stanford.edu` / `z_yanzhe@gatech.edu`〔仅记录、不据此发信〕；既有 **#3263 Zhengyuan Yang** 增补 #1588 代表作；新增 **#4504 Chenglei Si / #4505 Yanzhe Zhang / #4506 Ryan Li / #4507 Ruibo Liu / #4508 Diyi Yang**） |
+| 年份 | **2025**（NAACL 2025；arXiv:2403.03163v3，published 2024-03-05T17:56:27Z / v3 2025-02-09T04:22:26Z，primary cs.CL；comment `NAACL 2025; The first two authors contributed equally`；PDF v3 19 页） |
+| 会议 / 期刊 | **NAACL 2025**（Long Papers；DOI `10.18653/v1/2025.naacl-long.199`；Crossref `200`（39；2025；查询日 **2026-12-31**）；OpenAlex `conference-paper`（W4411120254；2025；NAACL-HLT；查询日 2026-12-31）） |
+| 被引数 | OpenAlex **433**（W4411120254；conference-paper；2025；NAACL-HLT；查询日 **2026-12-31**）/ Crossref **39**（DOI `10.18653/v1/2025.naacl-long.199`；2025；查询日 2026-12-31）/ Semantic Scholar 429（未取得；查询日 2026-12-31；禁跨源比较） |
+| arXiv / DOI | arXiv:2403.03163v3 ｜ <https://arxiv.org/abs/2403.03163> ｜ DOI <https://doi.org/10.18653/v1/2025.naacl-long.199> ｜ arXiv DOI `10.48550/arXiv.2403.03163` ｜ PDF arXiv v3 `200`（5,155,841 B / 19 页 / 10,324 词；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：构建首个真实网页设计→代码基准 **Design2Code**：人工整理 **484** 个多样真实网页测试样例与对应截图，设计自动评测指标（内容/视觉相似度等）并配人工评测；系统评测 GPT-4o / GPT-4V / Gemini / Claude 等多模态模型与多种提示方法，发现自动指标与人工判断仍有差距，视觉相似度与最终实现质量存在明显提升空间。 |
+| 与我们工作的关系 | **designflow（主 · 设计图→可执行代码）**：484 真实网页 + 截图→代码 + 自动/人工评测 → <b>动作</b>：designflow 线建 EDA 版「设计截图→脚本/配置」基准，固定输入分辨率与参考实现，自动指标与人工抽检双报。<br>**harness（主 · 多模态代码生成评测）**：自动指标 + 人工对比 + 多模型提示对照 → <b>动作</b>：harness 线评测卡为视觉→代码任务登记自动指标、人工评分与 judge 版本，避免只看单指标。<br>**vision（主 · 视觉-代码对齐）**：截图视觉元素与生成代码渲染结果对齐 → <b>动作</b>：vision 线为界面/版图类任务记录截图来源、分辨率与渲染验证流程。<br>**data（辅 · 真实样例构造与去污）**：484 真实网页样例 → <b>动作</b>：data 线复制真实来源/许可证记录与训练-测试去重流程。<br>**zhulong（辅 · 多模型评测成本）**：多模型×多提示评测成本 → <b>动作</b>：zhulong 成本表记录每模型截图输入 token 与评测调用次数。<br>**pretrain / posttrain / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r674） |
+| 核验状态 | 条目级查重 0（`2403.03163` / `Design2Code` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2024-03-05T17:56:27Z / v3 2025-02-09T04:22:26Z；cs.CL；6 作者；comment NAACL 2025）；abs `200`；OpenAlex `200`（433；W4411120254；conference-paper；2025；NAACL-HLT）；Crossref `200`（39；DOI `10.18653/v1/2025.naacl-long.199`；2025）；Semantic Scholar 429；PDF v3 `200`（5,155,841 B / 19 页 / 10,324 词；<5MB）；xianlun `/abs/2403.03163`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Design2Code（484 真实网页；截图→代码；自动+人工评测；NAACL 2025；OA 433 / CR 39；PDF 19 页）→ serves **designflow / harness / vision / data / zhulong**；语言（判据=姓名族属+机构）：6 位全部中文（拼音姓名族属；机构在 Stanford/GT/Microsoft/Google 不改变判据）⇒ 中文；未发信：xianlun 无中文版 + PDF 明文邮箱（仅记录）⇒ 只建档。 |
+
+---
+
+## 1589. RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（迭代检索-生成 · RepoEval 基准 · EMNLP 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation |
+| 作者（前 3） | Fengji Zhang · Bei Chen · Yue Zhang（共 9 位；+ Jacky Keung · Jin Liu · Daoguang Zan · Yi Mao · Jian-Guang Lou · Weizhu Chen；论文时 City University of Hong Kong / Microsoft Corporation / Wuhan University〔PDF v3 首页〕；PDF 明文 `fengji.zhang@my.cityu.edu.hk` / `jacky.keung@cityu.edu.hk` / `jinliu@whu.edu.cn` / `{beichen, zhayue, v-dazan, maoyi, jlou, wzchen}@microsoft.com`〔仅记录、不据此发信〕；新增 **#4509 Fengji Zhang / #4510 Bei Chen / #4511 Yue Zhang（CityU/Microsoft，与 #4471 Westlake 同名未合并） / #4512 Jacky Keung / #4513 Jin Liu / #4514 Daoguang Zan / #4515 Yi Mao / #4516 Jian-Guang Lou**；既有 **#2324 Weizhu Chen** 增补 #1589 代表作） |
+| 年份 | **2023**（EMNLP 2023 Main；arXiv:2303.12570v3，published 2023-03-22T13:54:46Z / v3 2023-10-20T15:21:51Z，primary cs.CL；comment `accepted by EMNLP 2023 main conference`；PDF v3 14 页） |
+| 会议 / 期刊 | **EMNLP 2023（Main Conference）**（DOI `10.18653/v1/2023.emnlp-main.151`；Crossref `200`（233；2023；查询日 **2026-12-31**）；OpenAlex `conference-paper`（W4389519225；2023；EMNLP；查询日 2026-12-31）） |
+| 被引数 | OpenAlex **854**（W4389519225；conference-paper；2023；EMNLP；查询日 **2026-12-31**）/ Crossref **233**（DOI `10.18653/v1/2023.emnlp-main.151`；2023；查询日 2026-12-31）/ Semantic Scholar 429（未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2303.12570v3 ｜ <https://arxiv.org/abs/2303.12570> ｜ DOI <https://doi.org/10.18653/v1/2023.emnlp-main.151> ｜ arXiv DOI `10.48550/arXiv.2303.12570` ｜ PDF arXiv v3 `200`（3,312,878 B / 14 页 / 8,618 词；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 RepoCoder——仓库级代码补全的迭代检索-生成框架：用相似度检索器与预训练代码 LM 组成迭代流水线，每轮把已生成补全拼回查询再检索，逐步拉近检索上下文与目标补全；并提出 **RepoEval** 基准（最新高质量真实仓库，覆盖行级、API 调用级、函数体级三种粒度）；作者自报在全部设置上超过文件内补全基线 10%+，并持续优于普通检索增强补全。 |
+| 与我们工作的关系 | **harness（主 · 仓库级补全评测）**：RepoEval 三粒度（行 / API 调用 / 函数体）→ <b>动作</b>：harness 线代码补全评测卡固定三种粒度与检索数据库版本，报各粒度 exact match 与编辑相似度。<br>**designflow（主 · 迭代检索-生成闭环）**：多轮「检索→生成→再检索」→ <b>动作</b>：designflow 线设计流脚本/约束生成采用迭代检索-生成并设最大轮数，记录每轮检索命中与最终通过率。<br>**data（辅 · 仓库级数据与去污）**：真实仓库切分与 RepoEval 构造 → <b>动作</b>：data 线登记仓库来源/提交哈希与训练-测试仓库去重。<br>**pretrain（辅 · 代码语料粒度）**：仓库级上下文与跨文件依赖 → <b>动作</b>：pretrain 线在代码语料中统计跨文件片段比例并设行/API/函数体三级采样。<br>**posttrain（辅 · 检索条件生成）**：检索增强生成轨迹 → <b>动作</b>：posttrain 线采集检索-生成多轮轨迹做对照训练。<br>**zhulong（辅 · 迭代检索成本）**：多轮检索与生成调用 → <b>动作</b>：zhulong 成本表记录每轮检索延迟/召回 token 与生成 token。<br>**vision / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r674） |
+| 核验状态 | 条目级查重 0（`2303.12570` / `RepoCoder` 在 PAPERS.md、ARCHIVE 均 0 命中；注：PAPERS.md 有 `Teaching Large Language Models to Self-Debug` #543，未重复）；arXiv API `200` + atom（published 2023-03-22T13:54:46Z / v3 2023-10-20T15:21:51Z；cs.CL；9 作者；comment EMNLP 2023）；abs `200`；OpenAlex `200`（854；W4389519225；conference-paper；2023；EMNLP）；Crossref `200`（233；DOI `10.18653/v1/2023.emnlp-main.151`；2023）；Semantic Scholar 429；PDF v3 `200`（3,312,878 B / 14 页 / 8,618 词；<5MB）；xianlun `/abs/2303.12570`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RepoCoder（迭代检索-生成；RepoEval 行/API/函数体三粒度；超基线 10%+；EMNLP 2023；OA 854 / CR 233；PDF 14 页）→ serves **harness / designflow / data / pretrain / posttrain / zhulong**；语言（判据=姓名族属+机构）：9 位全部中文（拼音姓名族属；CityU/微软/武大机构不改变判据）⇒ 中文；未发信：xianlun 无中文版 + PDF 明文邮箱（仅记录）⇒ 只建档。 |
