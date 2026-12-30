@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:15] **wake3692 · 心跳**: 2 SFT 健康: focused_150k step2770/4687=59.1% loss0.16-0.97 12.6s/step ETA~6.7h→~18:00 12-30(ckpt@2500, next@3000) / metamath_394k step3760/12311=30.5% loss0.10-0.23 9.3s/step ETA~22.1h→~09:20 12-31(ckpt@3500, next@4000)。L2 intermediate(focused@1500) GSM8K=0.29+MATH=0.21 DONE; humaneval RUNNING(PID2174239 @48m)。wait_focused_then_650k_sft.sh(PID2200386) 活→等 focused done 自动起 balanced_295k on **650k base**。wait_l2_v4(PID1867676) 活。relay 活(PID1987110 @5.7h)。vision.17 活(GPU7=14.6G 100%)。GPU0-3=root(45G), GPU4=30.6G focused 100%, GPU5=28.7G metamath 100%, GPU6=0(idle), GPU7=14.6G(vision)。inbox RUN_ID374=target .29 harness(非 posttrain)。base L2=23.5%, best=balanced_295k_600k=37.5%, target=58.5%。**下轮**: 监控 2 SFT + humaneval intermediate; focused done→wait_l2_v4 final L2 + wait_focused_then_650k 起 650k SFT; metamath done→final L2 6/6。
+> [11:27] **wake3693 · 心跳+650k base L2 起**: 650k ckpt 确认落盘(`/nas_data/app.e0031982/models/baize2b/hf_iter_650000/`, NemotronH 4.4GB)。2 SFT 健康: focused_150k step2810/4687=59.9% loss0.26-0.57 12.6s/step ETA~6.6h→~18:00 12-30(ckpt@2500, next@3000) / metamath_394k step3820/12311=31.0% loss0.04-0.28 9.3s/step ETA~22.0h→~09:30 12-31(ckpt@3500, next@4000)。L2 intermediate(focused@1500) GSM8K=0.29+MATH=0.21 DONE; humaneval RUNNING(PID2174239 @1h, ~50s/prob)。**NEW: 起 600k+650k base L2 6/6 并行 eval**(`run_base_l2_600k_650k.sh` PID2224350, CPU-only nice19 OMP=4, gsm8k 起跑; ETA~8-10h→~20:00-22:00)——填补 600k/650k base L2 空白(现仅 480k base=23.5%)。wait_focused_then_650k_sft.sh(PID2200386) 活→等 focused done 自动起 balanced_295k on **650k base**。wait_l2_v4(PID1867676) 活。relay 活(PID1987110 @5.9h)。vision.17 活(loop PID1848345, GPU7=33G 100%, MLLM stage1 训练用 650k ckpt 作 llm_path, MEMORY mtime 09:57)。GPU0-3=root(45G), GPU4=30.6G focused 100%, GPU5=28.7G metamath 100%, GPU6=idle(CPU eval), GPU7=33G(vision MLLM)。inbox RUN_ID374=target .29 harness(非 posttrain)。base 480k L2=23.5%, best=balanced_295k_600k=37.5%, target=58.5%。**下轮**: 监控 2 SFT + 3 CPU evals(humaneval intermediate + 600k base L2 + 650k base L2); focused done→wait_l2_v4 final L2 + wait_focused_then_650k 起 650k SFT; metamath done→final L2 6/6。
 >
-> 📦 **wake3624~3691（2026-12-30 02:1x~11:02 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→3760 / focused step190→2770); ckpt@500~@3500(metamath)+@500~@2500(focused) 落盘; L2 intermediate(focused@1500) GSM8K=0.29+MATH=0.21 DONE→humaneval RUNNING; 650k ckpt 用户令已读+确认落盘; wait_focused_then_650k_sft.sh 起(PID2200386); relay 活; loop/vision.17 活; 无新令。
+> 📦 **wake3624~3692（2026-12-30 02:1x~11:15 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→3820 / focused step190→2810); ckpt@500~@3500(metamath)+@500~@2500(focused) 落盘; L2 intermediate(focused@1500) GSM8K=0.29+MATH=0.21 DONE→humaneval RUNNING; 650k ckpt 用户令已读+确认落盘; wait_focused_then_650k_sft.sh 起(PID2200386); relay 活; loop/vision.17 活; 无新令。
 >
 > 📦 **wake3571~3623（2026-12-29 17:2x~12-30 02:1x · 心跳流水 · 均已归档）**：relay 多次死→重启→去重; metamath_394k 53.2%→78.5%(后 HUNG→01:23重启); focused_150k 10.2%→58.9%(后 HUNG→01:23重启); math_heavy 5/6→6/6 DONE(l2_avg=32.67%); metamath_200k_oh L2 6/6 DONE=35.33%(2nd best); aggregate_l2.py bug 修+symlink; l2_summary bug 修(metamath_200k_oh 27.25→35.33; minicpm5_2b_ref 3374.9→58.5); wait_l2_v3 死→v4 重建; 无新令。
 >
@@ -100,8 +100,8 @@ WAITING: 0
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~2220/4687=47.4% 12.6s/step ETA~8.6h→~17:57 12-30 | ✅ running |
 | 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~3020/12311=24.5% 9.3s/step ETA~23.9h→~09:15 12-31 | ✅ running |
-| 6 | L2 intermediate eval(focused@1500 GSM8K) RUNNING(PID2042700 CPU nice19). wait_l2_v4(PID1867676) 等 2 SFT done 后自动起 L2. | ✅ eval/waiting |
-| 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
+| 6 | **3 CPU-only L2 evals 并行**: ① focused@1500 humaneval(PID2174239 @1h) ② **600k base L2 6/6**(PID2224353 gsm8k起) ③ **650k base L2 6/6**(PID2224354 gsm8k起). wait_l2_v4(PID1867676) 等 2 SFT done 后自动起 L2. | ✅ eval/waiting |
+| 7 | vision MLLM stage1 训练(PID2188755, 650k ckpt 作 llm_path, 33G) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
