@@ -9107,7 +9107,7 @@
 |:--|:--|
 | 姓名 | Randal E. Bryant（`语言=英文(判据=美国 CMU 姓名/机构)`） |
 | 机构 | **Carnegie Mellon University（CMU；emeritus / 荣休）**（BDD 唯一作者；OpenAlex 机构核 = CMU） |
-| 代表论文 | **Graph-Based Algorithms for Boolean Function Manipulation**（`10.1109/TC.1986.1676819`，B 轨 #699，**唯一作者**，IEEE Trans. Computers C-35(8) 1986，被引 OpenAlex 9,775 / Crossref 6,120） |
+| 代表论文 | **Graph-Based Algorithms for Boolean Function Manipulation**（`10.1109/TC.1986.1676819`，B 轨 #699，**唯一作者**，IEEE Trans. Computers C-35(8) 1986，被引 OpenAlex 9,775 / Crossref 6,120）  · **Efficient implementation of a BDD package（#1607 第3作；DAC 1990 pp.40–45，DOI 10.1145/123186.123222）** |
 | 邮箱 | 未找到（不猜；本人主页 `cs.cmu.edu/~bryant/` GET `200`，页面仅见**行政助理** `sawako@cs.cmu.edu`，**非本人邮箱**） |
 | 主页 | <https://www.cs.cmu.edu/~bryant/>（GET `200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -13542,7 +13542,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582** |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582**  · **Clipper（#1605 末位；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -14036,7 +14036,7 @@
 |:--|:--|
 | 姓名 | Michael J. Franklin（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
-| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，七作） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，七作）  · **Clipper（#1605 四作；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** |
 | 邮箱 | 未核（同论文已发 Zaharia #347，同论文 ≤1 ⇒ 只建档） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
@@ -18807,7 +18807,7 @@
 |:--|:--|
 | 姓名 | Joseph E. Gonzalez（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
 | 机构 | 论文时（2012）：Carnegie Mellon University；现：Associate Professor, UC Berkeley EECS |
-| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十作；ICML 2023，arXiv:2303.06865v2）** · **#1582** |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十作；ICML 2023，arXiv:2303.06865v2）** · **#1582**  · **Clipper（#1605 五作；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** |
 | 邮箱 | **A 级** `jegonzal@eecs.berkeley.edu`（CV <https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf> `200` / `application/pdf` / 252,962 B，页内明文 `Email: jegonzal@eecs.berkeley.edu`；同日核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~jegonzal/>（`200`，跳转 101,421 B）/ <https://jegonzal.github.io/>（`200` / 12,823 B） |
 | X 账号 | 主页外链 `twitter.com/profjoeyg` ⇒ 单源 `@profjoeyg`（x.com 仅返回通用壳、无 og:title，**不计入已核验**；不猜） |
@@ -61265,7 +61265,7 @@
 |:--|:--|
 | 姓名 | Richard L. Rudell（`语言=英文(判据=英语姓名族属 + UC Berkeley 机构；未发信)`） |
 | 机构 | University of California, Berkeley（论文时；OpenAlex） |
-| 代表论文 | MIS: A Multiple-Level Logic Optimization System（**#1601** 第2作；IEEE TCAD 6(6):1062–1081，1987，DOI 10.1109/TCAD.1987.1270347） |
+| 代表论文 | MIS: A Multiple-Level Logic Optimization System（**#1601** 第2作；IEEE TCAD 6(6):1062–1081，1987，DOI 10.1109/TCAD.1987.1270347）  · **Efficient implementation of a BDD package（#1607 第2作；DAC 1990 pp.40–45，DOI 10.1145/123186.123222；论文时 Synopsys）** |
 | 邮箱 | 未找到公开邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -61505,3 +61505,146 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4609. Daniel Crankshaw（待跟踪（只建档）· **#1605** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Crankshaw（`语言=英文(判据=英语姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | University of California, Berkeley（论文时；PDF 首页） |
+| 代表论文 | Clipper: A Low-Latency Online Prediction Serving System（**#1605** 一作；NSDI 2017 pp.613–627，arXiv:1612.03079v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4610. Xin Wang（待跟踪（只建档）· **#1605** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xin Wang（`语言=中文(判据=华人拼音姓名族属 + 美国 UC Berkeley 机构；🚫 不因美国机构判英文；⚠️ 与 #3733 Xin Wang〔Microsoft Research / Phi-4〕同名不同人，未合并；未发信)`） |
+| 机构 | University of California, Berkeley（论文时；PDF 首页） |
+| 代表论文 | Clipper: A Low-Latency Online Prediction Serving System（**#1605** 第2作；NSDI 2017 pp.613–627，arXiv:1612.03079v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4611. Giulio Zhou（待跟踪（只建档）· **#1605** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Giulio Zhou（`语言=中文(判据=Zhou 华人姓氏族属 + 美国 UC Berkeley 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | University of California, Berkeley（论文时；PDF 首页） |
+| 代表论文 | Clipper: A Low-Latency Online Prediction Serving System（**#1605** 第3作；NSDI 2017 pp.613–627，arXiv:1612.03079v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4612. Arpan Gujarati（待跟踪（只建档）· **#1606** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arpan Gujarati（`语言=英文兜底(判据=印度姓名族属 + 德国 MPI-SWS / 美国 Emory University 机构；未发信)`） |
+| 机构 | Max Planck Institute for Software Systems (MPI-SWS)（论文时；PDF 首页）；OpenAlex 另列 Emory University |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 一作；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4613. Reza Karimi（待跟踪（只建档）· **#1606** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Reza Karimi（`语言=英文兜底(判据=伊朗姓名族属 + 美国 Emory University 机构；未发信)`） |
+| 机构 | Emory University（论文时；PDF 首页） |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 第2作；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4614. Safya Alzayat（待跟踪（只建档）· **#1606** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Safya Alzayat（`语言=英文兜底(判据=阿拉伯姓名族属 + 德国 MPI-SWS 机构；未发信)`） |
+| 机构 | Max Planck Institute for Software Systems (MPI-SWS)（论文时；PDF 首页） |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 第3作；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4615. Wei Hao（待跟踪（只建档）· **#1606** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Hao（`语言=中文(判据=华人拼音姓名族属 + 德国 MPI-SWS 机构；🚫 不因德国机构判英文；未发信)`） |
+| 机构 | Max Planck Institute for Software Systems (MPI-SWS)（论文时；PDF 首页） |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 第4作；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4616. Antoine Kaufmann（待跟踪（只建档）· **#1606** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antoine Kaufmann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 MPI-SWS 机构；未发信)`） |
+| 机构 | Max Planck Institute for Software Systems (MPI-SWS)（论文时；PDF 首页） |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 第5作；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4617. Ymir Vigfusson（待跟踪（只建档）· **#1606** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ymir Vigfusson（`语言=北欧语称谓问候+英文正文(判据=冰岛姓名族属 + 美国 Emory University 机构；未发信)`） |
+| 机构 | Emory University（论文时；PDF 首页） |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 第6作；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4618. Jonathan Mace（待跟踪（只建档）· **#1606** 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Mace（`语言=英文(判据=英语姓名族属 + 德国 MPI-SWS 机构；未发信)`） |
+| 机构 | Max Planck Institute for Software Systems (MPI-SWS)（论文时；PDF 首页） |
+| 代表论文 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（**#1606** 末位；OSDI 2020 pp.443–462，arXiv:2006.02464v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4619. Karl S. Brace（待跟踪（只建档）· **#1607** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Karl S. Brace（`语言=英文(判据=英语姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | Carnegie Mellon University（论文时；OpenAlex authorships） |
+| 代表论文 | Efficient implementation of a BDD package（**#1607** 一作；DAC 1990 pp.40–45，DOI 10.1145/123186.123222） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
