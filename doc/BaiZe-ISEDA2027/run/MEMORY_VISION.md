@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 21:2x · **心跳·650k pipeline 健康推进·Stage1.5 Step55450/59K（94%）·GPU7 99%·37GB·ETA~22:30**：
+> 🚀 opencode session 2026-12-30 21:23 · **心跳·650k pipeline 健康推进·Stage1.5 Step56400/59K（95.6%）·GPU7 99%·26GB·ETA~22:15**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step55450/59000（94%）** · Speed ~2.1 samples/s · latest ckpt=checkpoint-54000(21:03) · Stage1.5 ETA ~22:30 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
+> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step56400/59000（95.6%）** · Speed ~2.1 samples/s · latest ckpt=checkpoint-56000(21:18) · Stage1.5 ETA ~22:15 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
 > ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含两个 bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1%），650k 用同修复版出分可直接对比 600k 基线（13 avg=20.49%）。600k 13-bench 基线已就绪（`baize2b_mllm_600k_rice/eval_13bench/summary_rice_600k_rice_stage2_13bench.json`）。
 > ④ **训练数据审计完成**（落盘 `baize2b_mllm_630k/data_audit_report.json`）：Stage2 counting 5.1%/chart 0.7%/ocr 5.5% 解释短板。
 > ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=idle(0MB) · 7=vision Stage1.5(99%·37GB)。
@@ -63,10 +63,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step54000/59K·91.5%·ETA~21:43）·训练数据审计完成·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
+| PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step56400/59K·95.6%·ETA~22:15）·训练数据审计完成·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（Step54000/59K·91.5%·ETA~21:43·2.1 samples/s）。pipeline 将自动推进 Stage2→13bench eval。 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（Step56400/59K·95.6%·ETA~22:15·2.1 samples/s）。pipeline 将自动推进 Stage2→13bench eval。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。总 ETA ≈ 12-31 晚。 |
 | 阻塞 | 无。pipeline 自动推进。 |
-| 更新 | **2026-12-30 21:1x**：Stage1.5 Step54000/59K（91.5%·ETA~21:43·2.1 samples/s）。GPU7 98% 35GB。pipeline 健康推进。600k 13-bench 基线已就绪待对比。 |
+| 更新 | **2026-12-30 21:23**：Stage1.5 Step56400/59K（95.6%·ETA~22:15·2.1 samples/s）。GPU7 99% 26GB。pipeline 健康推进。600k 13-bench 基线已就绪待对比。 |
