@@ -1,11 +1,11 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 19:06 · **心跳·650k pipeline 健康推进·Stage1.5 Step38900/59K（66%）·GPU7 99% 43GB·Loss~1.1-3.4**：
+> 🚀 opencode session 2026-12-30 19:12 · **心跳·650k pipeline 健康推进·Stage1.5 Step39550/59K（67%）·GPU7 98% 32GB·Loss~1.2-3.4**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline 运行中**（GPU7 PID 2323962·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step38900/59000（66%）** · Speed ~2.1 samples/s · Loss ~1.1-3.4 · latest ckpt=checkpoint-38000 · Stage1.5 ETA ~21:50 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
-> ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含两个 bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1%），650k 用同修复版出分可直接对比 600k 基线（13 avg=20.49%）。
+> ② **650k+RiCEViT pipeline 运行中**（GPU7 PID 2323962·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step39550/59000（67%）** · Speed ~2.1 samples/s · Loss ~1.2-3.4 · latest ckpt=checkpoint-38000 · Stage1.5 ETA ~21:50 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
+> ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含两个 bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1%），650k 用同修复版出分可直接对比 600k 基线（13 avg=20.49%）。600k 13-bench 基线已就绪（`baize2b_mllm_600k_rice/eval_13bench/summary_rice_600k_rice_stage2_13bench.json`）。
 > ④ **训练数据审计完成**（落盘 `baize2b_mllm_630k/data_audit_report.json`）：Stage2 counting 5.1%/chart 0.7%/ocr 5.5% 解释短板。
-> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=idle · 7=vision Stage1.5(99%·43GB)。
+> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=posttrain gsm8k eval（临时·4.9GB） · 7=vision Stage1.5(98%·32GB)。
 > ⑥ **inbox 无 vision 令**（RUN 374→.29 harness 只读诊断）。watcher PID 1217142 存活。
 > ⑦ **research daily 12-30**：vision 建议 #2612.44510（修评测工具+权重插值）/ #1516（MInference 稀疏 prefill）纳入后续优化候选（pipeline 完成后实施）。
 > **WAITING: 0**（pipeline 自动推进 · 待 Stage1.5→Stage2→eval 完成后出报告）。
@@ -53,10 +53,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step38900/59K·66%·ETA~21:50）·训练数据审计完成·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
+| PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step39550/59K·67%·ETA~21:50）·训练数据审计完成·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 PID 2323962·Step38900/59K·66%·ETA~21:50·Loss~1.1-3.4）。pipeline 将自动推进 Stage2→13bench eval。 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 PID 2323962·Step39550/59K·67%·ETA~21:50·Loss~1.2-3.4）。pipeline 将自动推进 Stage2→13bench eval。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。总 ETA ≈ 12-31 晚。 |
 | 阻塞 | 无。pipeline 自动推进。 |
-| 更新 | **2026-12-30 19:06**：Stage1.5 Step38900/59K（66%·ETA~21:50）。GPU7 99% 43GB。pipeline 健康推进。 |
+| 更新 | **2026-12-30 19:12**：Stage1.5 Step39550/59K（67%·ETA~21:50）。GPU7 98% 32GB。pipeline 健康推进。600k 13-bench 基线已就绪待对比。 |
