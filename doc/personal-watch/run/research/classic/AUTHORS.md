@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 16:00 时窗 · r666）**：作者 **4372** 人（编号最大 **4372**，本轮 **+49**）：`#1563 A Distributional Perspective on RL（C51）` → 新 **#4324 Marc G. Bellemare / #4325 Will Dabney**（2；论文时 DeepMind, London, UK〔PDF v1 首页〕；只建档；既有 **#2786 Rémi Munos** 增补 #1563 代表作）；`#1564 StarGAN` → 新 **#4326 Yunjey Choi / #4327 Minje Choi / #4328 Munyoung Kim / #4329 Jung-Woo Ha / #4330 Sunghun Kim / #4331 Jaegul Choo**（6；论文时 Korea University / Clova AI Research, NAVER Corp. / The College of New Jersey / HKUST〔PDF v3 首页〕；只建档）；`#1565 AlphaFold 3` → 新 **#4332–#4372**（41；论文时 Google DeepMind / Isomorphic Labs, London, UK / Stanford / Princeton〔Nature PDF 首页上标〕；只建档；既有 **#30 Demis Hassabis / #40 John Jumper / #307 Olaf Ronneberger / #1582 Pushmeet Kohli / #2203 Max Jaderberg / #2359 Tim Green / #2495 Alexander Pritzel** 增补 #1565 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 14:00 时窗 · r665）**：作者 **4323** 人（编号最大 **4323**，本轮 **+20**）：`#1560 DianNao` → 新 **#4304 Tianshi Chen / #4305 Zidong Du / #4306 Ninghui Sun / #4307 Jia Wang / #4308 Chengyong Wu / #4309 Yunji Chen / #4310 Olivier Temam**（7；论文时 Institute of Computing Technology (ICT), CAS, Beijing / Inria, Saclay〔OpenAlex raw affiliations〕；只建档）；`#1561 DaDianNao` → 新 **#4311 Tao Luo / #4312 Shaoli Liu / #4313 Shijin Zhang / #4314 Liqiang He / #4315 Ling Li / #4316 Zhiwei Xu**（6；论文时 SKL of Computer Architecture, ICT, CAS / University of CAS / Inner Mongolia University / Inria〔OpenAlex raw affiliations〕；只建档；既有 **#4304 Tianshi Chen / #4306 Ninghui Sun / #4307 Jia Wang / #4309 Yunji Chen / #4310 Olivier Temam** 增补 #1561 代表作）；`#1562 ISAAC` → 新 **#4317 Ali Shafiee / #4318 Anirban Nag / #4319 Naveen Muralimanohar / #4320 Rajeev Balasubramonian / #4321 John Paul Strachan / #4322 Miao Hu / #4323 Vivek Srikumar**（7；论文时 University of Utah School of Computing / Hewlett Packard Labs〔OpenAlex raw affiliations〕；只建档；既有 **#1153 R. Stanley Williams** 增补 #1562 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 13:00 时窗 · r664）**：作者 **4303** 人（编号最大 **4303**，本轮 **+9**）：`#1557 ESRGAN` → 新 **#4295 Xintao Wang / #4296 Ke Yu / #4297 Shixiang Wu / #4298 Jinjin Gu / #4299 Yihao Liu**（5；论文时 CUHK-SenseTime Joint Lab / SIAT-SenseTime Joint Lab, CAS / CUHK-Shenzhen / UCAS〔PDF v2 首页〕；只建档；既有 **#2402 Chao Dong / #1768 Chen Change Loy / #2276 Yu Qiao** 增补 #1557 代表作；**#2403 Xiaoou Tang** 只留史未动）；`#1558 Panoptic Segmentation` → 新 **#4300 Carsten Rother**（1；论文时 HCI/IWR, Heidelberg University, Germany〔PDF v3 首页〕；只建档；既有 **#2191 Alexander Kirillov / #24 Kaiming He / #271 Ross Girshick / #2231 Piotr Dollár** 增补 #1558 代表作）；`#1559 Rethinking the Role of Demonstrations` → 新 **#4301 Xinxi Lyu / #4302 Ari Holtzman / #4303 Mikel Artetxe**（3；论文时 University of Washington / Meta AI〔PDF v2 首页〕；只建档；既有 **#1772 Sewon Min / #231 Mike Lewis / #206 Hannaneh Hajishirzi / #228 Luke Zettlemoyer** 增补 #1559 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 12:00 时窗 · r663）**：作者 **4294** 人（编号最大 **4294**，本轮 **+11**）：`#1554 ASAP7` → 新 **#4284 Lawrence T. Clark / #4285 Vinay Vashishtha / #4286 Lucian Shifren / #4287 Aditya Gujja / #4288 Saurabh Kumar Sinha / #4289 Brian T. Cline / #4290 Chandarasekaran Ramamurthy / #4291 Greg M. Yeric**（8；论文时 Arizona State University / ARM Inc.〔OpenAlex raw affiliations；ScienceDirect PDF 403〕；只建档）；`#1555 RealToxicityPrompts` → 新 **#4292 Samuel Gehman / #4293 Maarten Sap**（2；论文时 University of Washington / Allen Institute for AI；只建档；既有 **#3866 Suchin Gururangan / #2939 Yejin Choi / #202 Noah A. Smith** 增补 #1555 代表作）；`#1556 Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation` → 新 **#4294 Nicholas Léonard**（1；论文时 Université de Montréal；只建档；既有 **#110 Yoshua Bengio / #420 Aaron C. Courville** 增补 #1556 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -968,7 +969,7 @@
 |:--|:--|
 | 姓名 | Demis Hassabis |
 | 机构 | **Google DeepMind**（联合创始人 & CEO；Alphabet 首席科学家；2024 诺贝尔化学奖） |
-| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** |
+| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | **未找到**（无公开个人邮箱；DeepMind 站点只有公司级联系表单 ⇒ 按纪律不发信） |
 | 主页 | 未找到（无个人主页） |
 | X 账号 | **@demishassabis**（核验：X 页 `og:description` = `Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief...`，与作者身份一致；`HTTP 200`） |
@@ -1102,7 +1103,7 @@
 |:--|:--|
 | 姓名 | John Jumper（美国人 ⇒ 信按英文写） |
 | 机构 | **Google DeepMind**（AlphaFold 一作 / 通讯；2024 诺贝尔化学奖共同得主） |
-| 代表论文 | AlphaFold（Nature 2021，DOI `10.1038/s41586-021-03819-2`，一作） |
+| 代表论文 | AlphaFold（Nature 2021，DOI `10.1038/s41586-021-03819-2`，一作） · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | **未找到**（DeepMind 不公开个人邮箱；无本人主页可核） |
 | 主页 | **未找到本人页**（机构页 <https://deepmind.google/technologies/alphafold/> 为项目页） |
 | X 账号 | **未找到 X**（`x.com/JohnJumper` 实测 `200` 但 `og:description` = `19 followers · 7 following. Joined Dec 2008`、无 bio ⇒ **身份不可证，拒绝登记**，🚫 不猜） |
@@ -4838,7 +4839,7 @@
 |:--|:--|
 | 姓名 | Olaf Ronneberger（德文姓名族属 ⇒ 德文称谓问候 + 英文正文） |
 | 机构 | **University of Freiburg**（U-Net 一作；论文页署名，本人主页 `lmb.informatik.uni-freiburg.de/people/ronneber/` 现行在岗） |
-| 代表论文 | **U-Net: Convolutional Networks for Biomedical Image Segmentation**（`1505.04597`，B 轨 #337，一作） |
+| 代表论文 | **U-Net: Convolutional Networks for Biomedical Image Segmentation**（`1505.04597`，B 轨 #337，一作） · **AlphaFold 3（#1565 共同一作；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | **ronneber@informatik.uni-freiburg.de**（来源：ar5iv 全文页 `https://ar5iv.labs.arxiv.org/html/1505.04597` `200` / 63,422 B 首页 | 邮箱块；⚠️ **现行主页** `200` / 9,182 B 的邮箱是图片 `email_images/ronneber.png`、**机器不可读** ⇒ 只能以论文内地址为准并标注「2015 年论文内地址，送达率不可验证」） |
 | 主页 | <https://lmb.informatik.uni-freiburg.de/people/ronneber/>（`200` / 9,182 B） |
 | X 账号 | **未找到**（主页本轮未见 X 链接；🚫 不猜 handle） |
@@ -21432,7 +21433,7 @@
 |:--|:--|
 | 姓名 | Pushmeet Kohli（`语言=英文(判据=印度裔姓名族属 + 英国机构 Google DeepMind；未发信)`） |
 | 机构 | Google DeepMind, London, UK（论文时） |
-| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 末位（十三作）；Nature 610(7930):47–53，2022） · AlphaDev（#1292 二十七作；Nature 618(7964):257–263，2023）** · **AlphaEvolve**（**#1517** 作者；arXiv:2506.13131v1） |
+| 代表论文 | Mathematical discoveries from program search with large language models（**#1035**，Nature 625(7995):468–475，2024，DOI `10.1038/s41586-023-06924-6`） · **AlphaTensor（#1291 末位（十三作）；Nature 610(7930):47–53，2022） · AlphaDev（#1292 二十七作；Nature 618(7964):257–263，2023）** · **AlphaEvolve**（**#1517** 作者；arXiv:2506.13131v1） · **AlphaFold 3（#1565 共同资深；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | OpenAlex raw affiliation 见 `pushmeet@google.com`（论文时，未核现行主页；不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29673,7 +29674,7 @@
 |:--|:--|
 | 姓名 | Max Jaderberg（`语言=英文(判据=英国/欧洲姓名 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，一作；arXiv:1711.09846v2；论文时 DeepMind）** |
+| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，一作；arXiv:1711.09846v2；论文时 DeepMind）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | PDF 首页明文 `jaderberg@google.com`（2015 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31773,7 +31774,7 @@
 |:--|:--|
 | 姓名 | Tim Green（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Population Based Training of Neural Networks（**#1232** 八作；arXiv:1711.09846v2） |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 八作；arXiv:1711.09846v2） · **AlphaFold 3（#1565 共同一作；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33541,7 +33542,7 @@
 |:--|:--|
 | 姓名 | Alexander Pritzel（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Pritzel + Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） · **Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles**（**#1482** 第 2 作者；NIPS 2017，arXiv:1612.01474v3） |
+| 代表论文 | GraphCast: Learning skillful medium-range global weather forecasting（**#1264** 作者；arXiv:2212.12794v2 / Science 2023） · **Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles**（**#1482** 第 2 作者；NIPS 2017，arXiv:1612.01474v3） · **AlphaFold 3（#1565 共同一作；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
 | 邮箱 | 未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37326,7 +37327,7 @@
 |:--|:--|
 | 姓名 | Rémi Munos（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构)；未发信`） |
 | 机构 | 论文时 DeepMind（PDF 首页；OpenAlex：Google DeepMind (United Kingdom)）；现况未核 |
-| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十三作；NeurIPS 2020，arXiv:2006.07733v3） |
+| 代表论文 | Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十三作；NeurIPS 2020，arXiv:2006.07733v3） · **A Distributional Perspective on Reinforcement Learning（#1563 三作；ICML 2017 PMLR 70:449–458，arXiv:1707.06887v1）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -58056,5 +58057,642 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
 
+
+### 4324. Marc G. Bellemare（待跟踪（只建档）· A Distributional Perspective on RL #一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Marc G. Bellemare（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Distributional Perspective on Reinforcement Learning（**#1563** 一作；ICML 2017 PMLR 70:449–458，arXiv:1707.06887v1） |
+| 邮箱 | PDF 首页注明明文 `bellemare@google.com`（2017 论文内地址，仅记录不用于联系；未核现行主页） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布值函数 + C51（51 原子 / KL 投影；ICML 2017）→ serves **posttrain / harness / zhulong**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4325. Will Dabney（待跟踪（只建档）· A Distributional Perspective on RL #二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Will Dabney（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Distributional Perspective on Reinforcement Learning（**#1563** 二作；ICML 2017 PMLR 70:449–458，arXiv:1707.06887v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布值函数 + C51（51 原子 / KL 投影；ICML 2017）→ serves **posttrain / harness / zhulong**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4326. Yunjey Choi（待跟踪（只建档）· StarGAN #一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunjey Choi（`语言=韩文(判据=韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构；未发信)`） |
+| 机构 | 论文时 Korea University / Clova AI Research, NAVER Corp.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（**#1564** {role}；CVPR 2018 pp.8789–8797，arXiv:1711.09020v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；CVPR 2018 Oral）→ serves **vision / data / designflow / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4327. Minje Choi（待跟踪（只建档）· StarGAN #二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Minje Choi（`语言=韩文(判据=韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构；未发信)`） |
+| 机构 | 论文时 Korea University / Clova AI Research, NAVER Corp.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（**#1564** {role}；CVPR 2018 pp.8789–8797，arXiv:1711.09020v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；CVPR 2018 Oral）→ serves **vision / data / designflow / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4328. Munyoung Kim（待跟踪（只建档）· StarGAN #三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Munyoung Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构；未发信)`） |
+| 机构 | 论文时 Clova AI Research, NAVER Corp. / The College of New Jersey〔PDF v3 首页〕；现况未核 |
+| 代表论文 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（**#1564** {role}；CVPR 2018 pp.8789–8797，arXiv:1711.09020v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；CVPR 2018 Oral）→ serves **vision / data / designflow / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4329. Jung-Woo Ha（待跟踪（只建档）· StarGAN #四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jung-Woo Ha（`语言=韩文(判据=韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构；未发信)`） |
+| 机构 | 论文时 Clova AI Research, NAVER Corp.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（**#1564** {role}；CVPR 2018 pp.8789–8797，arXiv:1711.09020v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；CVPR 2018 Oral）→ serves **vision / data / designflow / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4330. Sunghun Kim（待跟踪（只建档）· StarGAN #五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sunghun Kim（`语言=韩文(判据=韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构；未发信)`） |
+| 机构 | 论文时 Clova AI Research, NAVER Corp. / Hong Kong University of Science & Technology〔PDF v3 首页〕；现况未核 |
+| 代表论文 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（**#1564** {role}；CVPR 2018 pp.8789–8797，arXiv:1711.09020v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；CVPR 2018 Oral）→ serves **vision / data / designflow / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4331. Jaegul Choo（待跟踪（只建档）· StarGAN #末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jaegul Choo（`语言=韩文(判据=韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构；未发信)`） |
+| 机构 | 论文时 Korea University / Clova AI Research, NAVER Corp.〔PDF v3 首页〕；现况未核 |
+| 代表论文 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（**#1564** {role}；CVPR 2018 pp.8789–8797，arXiv:1711.09020v3） |
+| 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；CVPR 2018 Oral）→ serves **vision / data / designflow / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4332. Josh Abramson（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Josh Abramson（`英文兜底(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4333. Jonas Adler（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonas Adler（`德文称谓问候+英文正文(判据=德语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4334. Jack Dunger（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jack Dunger（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4335. Richard Evans（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Evans（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4336. Lindsay Willmore（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lindsay Willmore（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4337. Andrew J. Ballard（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew J. Ballard（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4338. Joshua Bambrick（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joshua Bambrick（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4339. Sebastian W. Bodenstein（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sebastian W. Bodenstein（`德文称谓问候+英文正文(判据=德语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4340. David A. Evans（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David A. Evans（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4341. Chia-Chun Hung（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chia-Chun Hung（`中文(判据=华人姓名族属（威妥玛/拼音 Hung）+ 英国机构；姓名族属优先于机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4342. Michael O’Neill（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael O’Neill（`英文(判据=英语/爱尔兰姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4343. David Reiman（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Reiman（`英文兜底(判据=族属不确定 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4344. Kathryn Tunyasuvunakool（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kathryn Tunyasuvunakool（`英文兜底(判据=泰语姓氏族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4345. Zachary Wu（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zachary Wu（`中文(判据=华人姓氏族属 Wu + 英国机构；姓名族属优先于机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4346. Akvilė Žemgulytė（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Akvilė Žemgulytė（`英文兜底(判据=立陶宛姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4347. Eirini Arvaniti（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eirini Arvaniti（`英文兜底(判据=希腊姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4348. Charles Beattie（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Charles Beattie（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4349. Ottavia Bertolli（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ottavia Bertolli（`意大利文称谓问候+英文正文(判据=意大利语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4350. Alex Bridgland（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alex Bridgland（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4351. Alexey Cherepanov（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexey Cherepanov（`俄文称谓问候+英文正文(判据=俄语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4352. Miles Congreve（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miles Congreve（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4353. Alexander I. Cowen-Rivers（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander I. Cowen-Rivers（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4354. Andrew Cowie（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrew Cowie（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4355. Michael Figurnov（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Figurnov（`俄文称谓问候+英文正文(判据=俄语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4356. Fabian B. Fuchs（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fabian B. Fuchs（`德文称谓问候+英文正文(判据=德语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4357. Hannah Gladman（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hannah Gladman（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4358. Rishub Jain（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rishub Jain（`英文兜底(判据=南亚姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4359. Yousuf A. Khan（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3,5））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yousuf A. Khan（`英文兜底(判据=南亚/穆斯林姓名族属 + 英国/美国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK / Stanford University, USA〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4360. Caroline M. R. Low（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Caroline M. R. Low（`英文兜底(判据=姓名族属不确定（Low 可中可英）+ 英国机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4361. Kuba Perlin（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kuba Perlin（`英文兜底(判据=波兰姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4362. Anna Potapenko（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anna Potapenko（`俄文称谓问候+英文正文(判据=俄语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4363. Pascal Savy（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pascal Savy（`法文称谓问候+英文正文(判据=法语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4364. Sukhdeep Singh（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sukhdeep Singh（`英文兜底(判据=南亚姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4365. Adrian Stecula（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adrian Stecula（`英文兜底(判据=东欧姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4366. Ashok Thillaisundaram（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashok Thillaisundaram（`英文兜底(判据=南亚姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4367. Catherine Tong（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Catherine Tong（`中文(判据=华人姓氏族属 Tong + 英国机构；姓名族属优先于机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4368. Sergei Yakneen（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sergei Yakneen（`俄文称谓问候+英文正文(判据=俄语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Isomorphic Labs, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4369. Ellen D. Zhong（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3,6））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ellen D. Zhong（`中文(判据=华人姓氏族属 Zhong + 英国/美国机构；姓名族属优先于机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK / Princeton University, USA〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4370. Michal Zielinski（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michal Zielinski（`英文兜底(判据=波兰姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4371. Augustin Žídek（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Augustin Žídek（`英文兜底(判据=捷克姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4372. Victor Bapst（待跟踪（只建档）· AlphaFold 3 #1565 作者（上标 1））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Victor Bapst（`法文称谓问候+英文正文(判据=法语姓名族属 + 英国机构；未发信)`） |
+| 机构 | 论文时 Core Contributor, Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---

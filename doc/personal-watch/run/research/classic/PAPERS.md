@@ -9,13 +9,13 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；条目 #1–#1562 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；条目 #1–#1565 全保留/指针）。
 
 
 
 
 
-**本轮快照（r665 · 2026-12-30 14:00 时窗）**：累计 **1562** 条（r665 +3：#1560 DianNao（ASPLOS 2014，OpenAlex 1,145 / Crossref 849 / S2 1,719）/ #1561 DaDianNao（MICRO 2014，OpenAlex 1,748 / Crossref 1,171 / S2 1,484）/ #1562 ISAAC（ISCA 2016，OpenAlex 999 / Crossref 607 / S2 DOI 404）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1516–#1519 全文与 r664 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；三条均非 arXiv 会议论文，PDF 未取（ACM/IEEE 付费墙），贡献据 OpenAlex/Crossref 摘要；OpenAlex 3/3 `200` / Crossref 3/3 `200` / S2 2/3 `200`（#1562 DOI 404）；查询日 2026-12-30）。
+**本轮快照（r666 · 2026-12-30 16:00 时窗）**：累计 **1565** 条（r666 +3：#1563 A Distributional Perspective on Reinforcement Learning（C51；ICML 2017，OpenAlex 2,463 / Crossref 无精确记录 / S2 429）/ #1564 StarGAN（CVPR 2018 Oral，Crossref 3,273 / OpenAlex 429 配额耗尽 / S2 429）/ #1565 AlphaFold 3（Nature 2024，Crossref 20,152 / OpenAlex 429 / S2 429）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1520–#1521 全文与 r665 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；PDF：#1563 19 页 / 13,352 词、#1564 15 页 / 7,273 词（>5MB 仅 /tmp）、#1565 24 页 / 11,631 词（>5MB 仅 /tmp），均 `%PDF-` + `pdftotext`；查询日 2026-12-30）。
 
 ---
 
@@ -23260,42 +23260,13 @@
 
 ## 1520. DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（对比后层与前层 logits 的免训练解码策略 · LLaMA 系 TruthfulQA 绝对提升 12–17 点 · ICLR 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models |
-| 作者（前 3） | Yung-Sung Chuang · Yujia Xie · Hongyin Luo（共 **6** 位：+ Yoon Kim · James Glass · Pengcheng He；Massachusetts Institute of Technology / Microsoft〔PDF v2 首页〕；Yung-Sung Chuang 标 ⋆；既有 **Yoon Kim #1935 / Pengcheng He #350** 增补 #1520 代表作） |
-| 年份 | **2023**（arXiv:2309.03883v2，published 2023-09-07 / updated 2024-03-11，primary cs.CL；comment `ICLR 2024 main conference paper`；PDF v2 26 页） |
-| 会议 / 期刊 | **ICLR 2024**（主会；OpenAlex conference-paper；pp.**54158–54183**；W4386555477） |
-| 被引数 | OpenAlex **1,017**（W4386555477；conference-paper；ICLR 2024；pp.54158–54183；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **557**（`200`；ICLR；2023；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2309.03883v2 ｜ <https://arxiv.org/abs/2309.03883> ｜ 预印本 DOI `10.48550/arXiv.2309.03883` ｜ 代码 <https://github.com/voidism/DoLa> ｜ PDF arXiv v2 `200`（704,245 B / **26 页** / **13,344 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 **DoLa（Decoding by Contrasting Layers）**——不改训练、不需检索：把**后层与早层**投影到词表的 logits 做差（动态选对比层，放大事实相关信号、压低早层噪声），得到下一 token 分布以缓解幻觉；在 TruthfulQA（多选 MC1/MC2/MC3 与开放式生成）与 FACTOR 上、在 LLaMA 系列（7B/13B/33B/65B）上作者自报 TruthfulQA **绝对提升 12–17 个点**；在 StrategyQA / GSM8K 的 CoT 上亦有增益，GPT-4 开放式评价更偏事实；开销仅为解码时少量额外延迟（无需外取知识、无需微调）。局限：依赖「事实知识集中于特定层」的假设与对比层选择，长文/推理任务收益不一；数字作者自报、未复现。 |
-| 与我们工作的关系 | **harness（主 · 解码策略与事实性评测）**：TruthfulQA MC1/MC2/MC3 + FACTOR + GPT-4 评价 ⇒ <b>动作</b>：harness 线评测卡要求同时报多选与开放式事实性、并标注是否使用对比解码等解码策略，禁止把解码增益记成模型能力增益。<br>**zhulong（主 · 解码期干预消融）**：对比层 + 动态层选择是免训练推理期干预 ⇒ <b>动作</b>：zhulong 线预注册「原解码 vs DoLa」消融，报事实性提升、额外延迟与失败用例。<br>**posttrain（辅 · 与微调/偏好优化叠加）**：DoLa 不改权重 ⇒ <b>动作</b>：posttrain 线检验其与 SFT/DPO 是否可叠加（同评测同解码设置）。<br>**pretrain（辅 · 知识分层假设）**：事实知识在后层的局部化假设 ⇒ <b>动作</b>：pretrain 线在任何层间探针/知识定位实验里记录层索引与探针位置。<br>**data（辅 · 评测集污染与口径）**：TruthfulQA/FACTOR 存在已知污染风险 ⇒ <b>动作</b>：data 线登记事实性评测集来源、版本与去污染检查。<br>**vision / designflow / SLM**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r650） |
-| 核验状态 | 条目级查重 0（`2309.03883` / `DoLa: Decoding by Contrasting` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2023-09-07 / updated 2024-03-11；cs.CL；6 作者；comment ICLR 2024 main）；OpenAlex `200`（1,017 / W4386555477 / conference-paper / ICLR 2024 / pp.54158–54183；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `200`（557 / ICLR / 2023；2026-12-30）；PDF v2 `200`（26 页 / 13,344 词 / 704,245 B；`pdftotext` 核 12-17%、TruthfulQA、FACTOR、StrategyQA、GSM8K、LLaMA、contrasting layers、latency）；xianlun `/abs/2309.03883v1`、`v2` 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：DoLa（对比后层/早层 logits 的免训练解码 · TruthfulQA 绝对 +12–17 · 覆盖 FACTOR/StrategyQA/GSM8K/GPT-4 评价 · ICLR 2024）→ serves **harness / zhulong / posttrain / pretrain / data**；语言：Yung-Sung Chuang / Yujia Xie / Hongyin Luo / Pengcheng He 中文(判据=华人/拼音姓名族属 + 美国 MIT/Microsoft 机构)、Yoon Kim 한국어(既有 #1935)、James Glass 英文(判据=英语姓名族属 + 美国 MIT 机构)；未发信：PDF v2 首页明文 `yungsung@mit.edu` / `yujiaxie@microsoft.com` / `{hyluo,yoonkim,glass}@mit.edu` / `herbert.he@gmail.com`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2309.03883v1`、`v2` 404 已核）⇒ 只建档。 |
-
----
-
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r666 体积滚动全文归档（2026-12-30 16:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1521. The gem5 Simulator: Version 20.0+（开源周期级计算机体系结构模拟器 · x86/Arm/RISC-V 多 ISA · 可启动未修改 Linux · 含乱序 CPU / GPU GCN / Ruby 一致性 / DDR–HBM–HMC 内存模型 · 7000+ commits / 250+ contributors · 2020 白皮书）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | The gem5 Simulator: Version 20.0+ |
-| 作者（前 3） | Jason Lowe-Power · Abdul Mutaal Ahmad · Ayaz Akram（共 **78** 位；`gem5 community` — PDF v2 首页仅列姓名、未逐一列机构；通讯 `jlowepower@ucdavis.edu`（University of California, Davis）〔PDF v2 首页〕；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作） |
-| 年份 | **2020**（arXiv:2007.03152v2，published 2020-07-07 / updated 2020-09-30，primary cs.AR；comment `Source, comments, and feedback: https://github.com/darchr/gem5-20-paper`；PDF v2 21 页） |
-| 会议 / 期刊 | **arXiv 预印本 / 白皮书**（OpenAlex type=preprint、source=arXiv；无会议/期刊 DOI；Crossref arXiv DOI 404） |
-| 被引数 | OpenAlex **557**（W3040179722；preprint；2020；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **495**（`200`；arXiv.org；2020；查询日 2026-12-30；禁跨源比较）— ≥500 ✔（OpenAlex 口径） |
-| arXiv / DOI | arXiv:2007.03152v2 ｜ <https://arxiv.org/abs/2007.03152> ｜ 预印本 DOI `10.48550/arXiv.2007.03152` ｜ 资源 <https://github.com/darchr/gem5-20-paper> ｜ PDF arXiv v2 `200`（917,943 B / **21 页** / **20,015 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：介绍开源、社区支持、周期级（execute-in-execute）计算机体系结构模拟器 **gem5** 的 **20.0+** 版本——可在周期级建模现代硬件，保真度足以启动未修改的 Linux 并运行完整应用，支持 **x86 / Arm / RISC-V** 多架构；原版 gem5 论文（2011）已被引 3600+ 次，9 年间收到 **7000+ commits / 250+ unique contributors**（§1 记 7015 commits，近半年 850 commits / 50 contributors）；含乱序/顺序 CPU、GPU（AMD GCN）计算单元、一致性缓存（Ruby 等）、详细 DRAM 模型（DDR3/DDR4/GDDR/HBM/HMC/LPDDR4/LPDDR5）、片上互连、I/O 等参数化模型；并转向正式社区治理模型。局限：周期级仿真慢于真实机与解析模型；精度取决于模型配置；对 LLM/EDA 负载未做专门验证。 |
-| 与我们工作的关系 | **designflow（主 · 体系结构/周期级仿真作为设计空间探索与成本评估底座）**：gem5 可启动未修改 Linux、跑完整应用，周期级建模 CPU/GPU/缓存/内存 → <b>动作</b>：designflow 线把「周期级仿真 vs 解析成本模型」列为评估臂，固定 gem5 版本（20.0+）、CPU 类型、cache 层次与 DRAM 模型，并在评测卡记录，禁止跨配置比较周期数。<br>**zhulong（主 · 内存/存储层次与架构消融）**：§2.9 off-chip memory 模型（DDR3/4、GDDR、HBM、HMC、LPDDR4/5）+ Ruby 一致性协议 + GPU GCN 模型 → <b>动作</b>：zhulong 线预注册「理想内存 vs gem5 DRAM 模型」消融，报周期数/带宽/延迟与配置差异；架构消融注明 gem5 版本与 checkpoint。<br>**harness（主 · 评测基础设施与可复现）**：7000+ commits / 250+ contributors、正式治理与回归测试 → <b>动作</b>：harness 线把「仿真器版本、config 脚本、输入负载（Linux 镜像/benchmark）、checkpoint」纳入评测卡必填项，并给可复现命令。<br>**pretrain（辅 · 训练系统硬件建模）**：可模拟新硬件/内存系统对训练的影响 → <b>动作</b>：pretrain 线若报硬件相关吞吐，须标注是周期级仿真还是实测，不混用口径。<br>**data（辅 · 仿真负载/trace 数据）**：gem5 资源库含 workload/benchmark 与 config → <b>动作</b>：data 线登记负载来源、输入集与 checkpoint，避免负载泄漏进测试集。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r651） |
-| 核验状态 | 条目级查重 0（`2007.03152` / `The gem5 Simulator: Version 20.0+` 在 PAPERS.md、ARCHIVE 均 0 命中；#1036 为 2011 年原版 gem5 论文，不同论文/ID）；arXiv API `200` + atom（published 2020-07-07 / updated 2020-09-30；cs.AR；78 作者）；OpenAlex `200`（557 / W3040179722 / preprint / 2020；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `200`（495 / arXiv.org / 2020；2026-12-30）；PDF v2 `200`（21 页 / 20,015 词 / 917,943 B；`pdftotext` 核 7000+ commits、250+ contributors、x86/Arm/RISC-V、DDR3/4、HBM、HMC、GCN、execute-in-execute）；xianlun `/abs/2007.03152v1`、`v2` 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：开源周期级体系结构仿真（多 ISA + 内存/互连/GPU 模型 + 7000+ commits 社区）→ serves **designflow / zhulong / harness / pretrain / data**；语言：Jason Lowe-Power 英文(判据=英语姓名族属 + 美国 UC Davis 机构)、Lizhong Chen / Zhengrong Wang 中文(判据=拼音姓名族属；姓名族属优先)、Hanhwi Jang / Hongil Yoon 한국어(判据=韩文姓名族属)、Yuetsu Kodama 日本語(判据=日文姓名族属)、Norbert Wehn / Christian Weis / Matthias Jung / Christian Menard / Nils Asmussen / Stephan Diestelhorst / Rico Amslinger / Thomas Grass 德文称谓问候+英文正文(判据=德语姓名族属)、Miquel Moreto / Carlos Escuin / Javier Setoain / Pablo Prieto / Adrian Herrera / Adrià Armejach / Jeronimo Castrillon 西语称谓问候+英文正文、Tommaso Marinelli / Andrea Mondelli / Giacomo Travaglini / Matteo Andreozzi 意大利语称谓问候+英文正文、Andreas Hansson / Andreas Sandberg 瑞典语称谓问候+英文正文、Boris Shingarov 俄语称谓问候+英文正文、Tiago Mück / Éder F. Zulian / Daniel Rodrigues Carvalho 葡语称谓问候+英文正文、Nicolas Derumigny 法语称谓问候+英文正文，其余英文兜底；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ PDF 仅通讯邮箱（仅记录、不据此发信）⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r666 体积滚动全文归档（2026-12-30 16:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
@@ -24087,3 +24058,61 @@
 | 备注 | 价值点：ISAAC（忆阻器 crossbar 原位模拟点积；新编码降 ADC 开销；相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×）→ serves **zhulong / pretrain / SLM / vision**；语言（判据=姓名族属+机构）：Ali Shafiee 英文兜底（波斯/英语姓名族属 + 美国 Utah 机构）、Anirban Nag 英文兜底（南亚姓名族属 + 美国 Utah 机构）、Naveen Muralimanohar 英文兜底（南亚姓名族属 + 美国 Utah/HP Labs 机构）、Rajeev Balasubramonian 英文兜底（南亚姓名族属 + 美国 Utah 机构）、John Paul Strachan 英文、Miao Hu 中文（拼音姓名族属 + 美国 HP Labs 机构）、R. Stanley Williams 英文（既有 #1153）、Vivek Srikumar 英文兜底（南亚姓名族属 + 美国 Utah 机构）；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
 
 ---
+
+## 1563. A Distributional Perspective on Reinforcement Learning（C51 / Categorical DQN：把价值从期望值改成随机回报的分布 Z(x,a)，用 51 个原子 + KL 投影取代 MSE · ICML 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Distributional Perspective on Reinforcement Learning |
+| 作者（前 3） | Marc G. Bellemare · Will Dabney · Rémi Munos（共 **3** 位；论文时 DeepMind, London, UK〔PDF v1 首页〕；既有 **#2786 Rémi Munos** 增补 #1563 代表作；新增 **#4324 Marc G. Bellemare / #4325 Will Dabney**） |
+| 年份 | **2017**（arXiv:1707.06887v1，published 2017-07-21，primary cs.LG；comment `ICML 2017`；PDF v1 19 页） |
+| 会议 / 期刊 | **ICML 2017**（PMLR 70，pp.**449–458**；OpenAlex biblio；W2739473244） |
+| 被引数 | OpenAlex **2,463**（W2739473244；2017；ICML；pp.449–458；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1707.06887v1 ｜ <https://arxiv.org/abs/1707.06887> ｜ 预印本 DOI `10.48550/arXiv.1707.06887` ｜ abs `200` ｜ PDF v1 `200`（1,712,018 B / **19 页** / **13,352 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：主张 RL 应建模**随机回报的完整分布** Z(x,a) 而非期望值 Q(x,a)。理论：分布贝尔曼算子 T^π 在最大形式 Wasserstein 度量 d̄_p 下是压缩（p≤1），但**最优性算子 T 在 Wasserstein 下不是压缩**（分布不稳定性，§3）；算法 **C51**（Categorical DQN）：把分布支撑限制在 N=**51** 个等距原子 z_i = VMIN + iΔz（VMIN=−10 / VMAX=10 / Δz=0.4），对每条转移做 Bellman 更新 T̂ z_j 后**投影回原子支撑** ΦT̂Zθ̃，损失用 KL 散度 / 交叉熵 `D_KL(ΦT̂Zθ̃(x,a) ‖ Zθ(x,a))` 取代 DQN 的平方损失（把回归变成多分类）。实验：DQN 架构 + 57 个 Atari 游戏（200M 帧协议）；C51 人类归一化分数 **mean 701% / median 178%**（勘误：Camera-ready 误报 mean 1010%，更正为 701%，median 178% 不变；Atlantis 单局超 30 分钟导致均值拉高）；50M 帧内已在 **45/57** 游戏超过全训练 DQN；随机执行 ALE（动作被拒 p=0.25）下较 DQN mean +126% / median +21.5%。局限：Atari 2017 版 DQN 基线（无 Double/Dueling/Rainbow 等组件）；均值对离群游戏极端敏感（Atlantis 勘误即例证）；作者自报、本线未复现。 |
+| 与我们工作的关系 | **posttrain（主 · RL / RLHF 的 value 与 advantage 估计）**：把 return 建模成分布而非标量期望 ⇒ <b>动作</b>：posttrain 线在 RLVR/GRPO 类训练里加一个消融臂，把 token-level reward 的分布统计（分位数、方差）记入日志，检查标量 advantage 是否掩盖长尾/多模回报。<br>**harness（主 · 均值 vs 中位数与离群污染）**：701% vs 178% 与 Atlantis 勘误说明「均值口径 ± 离群游戏」能翻转结论 ⇒ <b>动作</b>：harness 线评测报告一律同时给 mean / median / 截断上限（如 30 分钟截断）与逐题最差值，禁止只报均值。<br>**zhulong（辅 · RL 训练器成本口径）**：C51 的多分类头 = 51× 输出维度（每动作 51 原子 logits）⇒ <b>动作</b>：zhulong 线把「分布头带来的输出/显存开销」列入 RL 训练器成本表，对照标量头。<br>**pretrain / vision / data / SLM / designflow**：无直接实验（显式记「无」；designflow 可借鉴「投影到离散支撑」的离散化误差记账）。风险：Atari 2017 基线较旧、作者自报未复现。 |
+| 首次收录 | **2026-12-30**（r666） |
+| 核验状态 | 条目级查重 0（`1707.06887` / `A Distributional Perspective` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-07-21；cs.LG；3 作者；comment ICML 2017）；abs `200`；OpenAlex `200`（2,463 / W2739473244 / 2017 / ICML / pp.449–458）；Crossref arXiv DOI `404`；S2 `429`；PDF v1 `200`（1,712,018 B / 19 页 / 13,352 词；`%PDF-` + `pdftotext`）；xianlun `/abs/1707.06887`、`v1` 均 `404`；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：分布 RL / C51（51 原子 / KL 投影 / ICML 2017；mean 701% median 178%，Atlantis 勘误）→ serves **posttrain / harness / zhulong**；语言（判据=姓名族属+机构）：Marc G. Bellemare 法文称谓问候+英文正文（法语姓名族属 + 英国 DeepMind 机构）、Will Dabney 英文（英语姓名族属 + 英国机构）、Rémi Munos 法文称谓问候+英文正文（既有 #2786）；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1564. StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation（单生成器 + 单判别器做多域转换 · 目标域标签 c + 辅助域分类器 + mask vector 跨数据集联合训练 · RaFD 分类误差 2.12% vs CycleGAN 5.99% · CVPR 2018 Oral）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | StarGAN: Unified Generative Adversarial Networks for Multi-Domain Image-to-Image Translation |
+| 作者（前 3） | Yunjey Choi · Minje Choi · Munyoung Kim（共 **6** 位：+ Jung-Woo Ha · Sunghun Kim · Jaegul Choo；论文时 Korea University / Clova AI Research, NAVER Corp. / The College of New Jersey / Hong Kong University of Science & Technology〔PDF v3 首页〕；6 位均新增 **#4326–#4331**） |
+| 年份 | **2017**（arXiv:1711.09020v3，published 2017-11-24 / updated 2018-09-21，primary cs.CV；comment `Accepted to CVPR 2018 (Oral)`；PDF v3 15 页） |
+| 会议 / 期刊 | **CVPR 2018**（IEEE/CVF CVPR 2018，pp.**8789–8797**，DOI `10.1109/CVPR.2018.00916`；Oral；Crossref proceedings-article） |
+| 被引数 | Crossref **3,273**（DOI `10.1109/CVPR.2018.00916`；2018 CVPR；pp.8789–8797；查询日 **2026-12-30**）/ OpenAlex **429（daily_budget 配额耗尽，未查；23:38 UTC 重置）** / Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1711.09020v3 ｜ <https://arxiv.org/abs/1711.09020> ｜ 会议 DOI `10.1109/CVPR.2018.00916` ｜ 预印本 DOI `10.48550/arXiv.1711.09020` ｜ abs `200` ｜ PDF v3 `200`（**6,010,928 B >5MB 仅 /tmp** / **15 页** / **7,273 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **StarGAN**——用**单个生成器 G(x, c)**（目标域标签 c 随机采样并空间复制后与输入拼接）+ **单个判别器 D** 同时输出 real/fake（D_src）与域分类（D_cls，辅助分类器 ACGAN 思路），把 k 个域的 k(k−1) 个两两模型压成 1 套。目标：L_G = L_adv + λ_cls·L_cls^f + λ_rec·L_rec（λ_cls=1、λ_rec=10）；对抗项用 **WGAN-GP**（梯度惩罚 λ_gp=10）；用循环一致性 L1 保内容；跨数据集（CelebA 40 属性 + RaFD 8 表情）时用 **mask vector** c̃=[c1,…,cn,m]（n=2）只对已知标签算分类损失并屏蔽未知标签。实现：256×256 裁剪、6 个残差块生成器、Adam β=(0.5,0.999)、batch 16、每 5 步 D 更新配 1 步 G、lr 1e-4 后线性衰减、单张 Tesla M40 约 1 天（CelebA+RaFD 联合 7 天）。结果：RaFD 分类误差 **StarGAN 2.12%** vs DIAT 4.10 / CycleGAN 5.99 / IcGAN 8.07 / 真实图像 0.45；参数量 **53.2M×1** vs DIAT 52.6M×7 / CycleGAN 52.6M×14；AMT 感知评测（单属性 146 / 多属性 100 评者）多数场景选 StarGAN。局限：256×256 分辨率；多数据集联合依赖人工指定 mask；作者自报未复现。 |
+| 与我们工作的关系 | **vision（主 · 多域图像转换 / 数据增广）**：单生成器 + 域标签条件化可做「设计图 ↔ 渲染图 / 线稿 ↔ 版图示意」样本增广 ⇒ <b>动作</b>：vision 线在跨域转换数据增强实验里用 c 标签控制目标域，并记录域分类器准确率（域可辨识度）作为增强质量门控。<br>**data（主 · 多数据集部分标注的联合训练）**：mask vector 处理「各数据集只标了部分属性」 ⇒ <b>动作</b>：data 线在合并多源指令/图像数据时显式记录每源缺失字段的 mask，未知标签计入损失前先屏蔽，报「屏蔽比例」。<br>**designflow（辅 · 多域风格/规范迁移）**：单模型多域映射的星形拓扑与循环一致性 ⇒ <b>动作</b>：designflow 线若做「不同工艺/库风格的题面改写」实验，先划清目标域标签并加循环一致性校验防内容漂移。<br>**harness（辅 · 感知评测口径）**：AMT 人工排序 + 分类误差双口径 ⇒ <b>动作</b>：harness 线的主观评测任务记录评者数（146/100）、对比方法与并列处理，防小样本结论。<br>**pretrain / posttrain / zhulong / SLM**：无直接实验（显式记「无」）。风险：CVPR 2018 年代较早、WGAN-GP 训练稳定性与 256 分辨率限制；作者自报未复现。 |
+| 首次收录 | **2026-12-30**（r666） |
+| 核验状态 | 条目级查重 0（`1711.09020` / `StarGAN` 在 PAPERS.md 标题级 0 命中〔仅作他人论文引用词出现〕、ARCHIVE 0 命中）；arXiv API `200` + atom（published 2017-11-24 / updated 2018-09-21；cs.CV；6 作者；comment CVPR 2018 Oral）；abs `200`；Crossref `200`（3,273 / `10.1109/CVPR.2018.00916` / proceedings-article / pp.8789–8797）；OpenAlex `429`（配额耗尽未查）；S2 `429`；PDF v3 `200`（6,010,928 B / 15 页 / 7,273 词；`%PDF-` + `pdftotext`）；xianlun `/abs/1711.09020`、`v1` 均 `404`；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：StarGAN（单 G/D 多域转换 + 辅助域分类器 + mask vector；RaFD 分类误差 2.12% vs CycleGAN 5.99%；参数 1/14）→ serves **vision / data / designflow / harness**；语言（判据=姓名族属+机构）：六位均韩文（韩文姓名族属 + 韩国 Korea University / NAVER Clova AI Research 机构）；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1565. Accurate structure prediction of biomolecular interactions with AlphaFold 3（Pairformer 取代 Evoformer + 扩散模块直接预测原始原子坐标 · 可预测蛋白/配体/核酸/离子/共价修饰联合结构 · PoseBusters 428 蛋白-配体大胜 Vina（P=2.27×10⁻¹³）与 RoseTTAFold All-Atom（P=4.45×10⁻²⁵）· Nature 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Accurate structure prediction of biomolecular interactions with AlphaFold 3 |
+| 作者（前 3） | Josh Abramson · Jonas Adler · Jack Dunger（共 **48** 位〔Crossref/PDF 作者列表；8 位共同一作 + 5 位共同资深〕：+ Richard Evans · Tim Green · Alexander Pritzel · Olaf Ronneberger · Lindsay Willmore … Victor Bapst · Pushmeet Kohli · Max Jaderberg · Demis Hassabis · John M. Jumper；论文时 Google DeepMind, London, UK / Isomorphic Labs, London, UK / Stanford University / Princeton University〔Nature PDF 首页作者上标〕；既有 **#30 Demis Hassabis / #40 John Jumper / #307 Olaf Ronneberger / #1582 Pushmeet Kohli / #2203 Max Jaderberg / #2359 Tim Green / #2495 Alexander Pritzel** 增补 #1565 代表作；新增 **#4332–#4372** 共 41 位） |
+| 年份 | **2024**（Nature 630:493–500；online **2024-05-08** / print **2024-06-13**；Received 2023-12-19 / Accepted 2024-04-29；无 arXiv） |
+| 会议 / 期刊 | **Nature** 630:**493–500**（2024-06-13；DOI `10.1038/s41586-024-07487-w`；open access；Crossref journal-article） |
+| 被引数 | Crossref **20,152**（DOI `10.1038/s41586-024-07487-w`；Nature；2024；pp.493–500；查询日 **2026-12-30**）/ OpenAlex **429（daily_budget 配额耗尽，未查；23:38 UTC 重置）** / Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（Nature 直发）｜ DOI <https://doi.org/10.1038/s41586-024-07487-w> ｜ Nature PDF `200`（**8,602,339 B >5MB 仅 /tmp** / **24 页** / **11,631 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：把 AlphaFold 2 升级为可预测**几乎全部生物分子复合物**（蛋白质、核酸、配体/离子、共价修饰）的 **AlphaFold 3**。架构：(i) 大幅弱化 MSA 处理，用更简单的 **Pairformer**（48 块；pair 表示 128 通道、single 384 通道）取代 AF2 Evoformer；(ii) **扩散模块**（3+24+3 块）直接预测**原始原子坐标**，取代 AF2 基于氨基酸 frame 与侧链扭转角的结构模块；(iii) 训练时用 **diffusion rollout / mini-rollout**（更大步长）生成完整结构再训练置信度头（pLDDT / PAE / PDE）；(iv) 用 **AF-Multimer v2.3 预测结构做交叉蒸馏**降低幻觉，并做 early stopping。数据：PDB 训练截止 2021，PoseBusters 评测单独用 2019-09-30 截止模型防泄漏；置信度头学习快（链内指标 20k 步达最大性能 97%，蛋白-蛋白界面 LDDT 需 60k 步才过 97% 线）。结果：PoseBusters v1（**428** 个 PDB 2021 后蛋白-配体结构，成功 = 口袋对齐配体 RMSD < 2 Å）大幅超过经典对接 Vina（Fisher 精确检验 P = 2.27×10⁻¹³）与 RoseTTAFold All-Atom（P = 4.45×10⁻²⁵）；手性违规率 **4.4%**（仍存在）；聚糖成功 46.1%（单残基 n=167）/ 42.1%（多残基 n=131）；抗体-抗原等蛋白-蛋白界面显著优于 AF-Multimer v2.3（P = 6.5×10⁻⁵）；CASP15 RNA 上超 RoseTTAFold2NA 与 AIchemy_RNA（但仍不及最佳人类专家辅助提交 AIchemy_RNA2）；示例 4,665 残基 OC43 刺突蛋白全复合物 LDDT 83.0 / GDT 83.1。局限：扩散生成仍可能幻觉/违价；chirality violations 4.4%；依赖 PDB/模板/MSA 与大量算力；作者自报未复现。 |
+| 与我们工作的关系 | **pretrain（主 · 架构与训练范式）**：Pairformer 减 MSA 换 pair 表示、扩散模块直接出坐标、整体训练稳定性与分阶段微调 ⇒ <b>动作</b>：pretrain 线在架构对照里留一组「轻 MSA / 重 pair 表示」消融，并记录不同能力的收敛步数（局部指标快、全局/界面指标慢：20k vs 60k 步）作为 curriculum 依据。<br>**posttrain（主 · 置信度头与 rollout 训练）**：mini-rollout 生成完整结构再训置信头 + early stopping ⇒ <b>动作</b>：posttrain 线对生成式/推理类模型记录「生成-复核」两阶段（rollout）的样本成本，并单列置信度校准误差（pLDDT/PAE/PDE 类）。<br>**data（主 · 数据截止与交叉蒸馏）**：训练截止日期 + eval 泄漏隔离（PoseBusters 用 2019 截止模型）+ 用前代模型预测做交叉蒸馏 ⇒ <b>动作</b>：data 线在每条评测集登记「训练截止日 / 是否隔离」，并评估用强模型合成数据回灌的收益与幻觉风险。<br>**harness（辅 · 评测协议）**：成功阈值（RMSD < 2 Å / DockQ>0.23 / LDDT）、置信区间（二项 95% CI / bootstrap 10,000）、多 seed 与 top-1 选择规则 ⇒ <b>动作</b>：harness 线复用到评测报告模板：写清阈值、n、CI 与重采样次数，禁止只报均值。<br>**zhulong / vision / designflow / SLM**：无直接实验（显式记「无」；designflow 可借鉴多阶段微调与置信度校准的记录模板）。风险：Nature 数据/模板依赖多、算力巨大；作者自报未复现。 |
+| 首次收录 | **2026-12-30**（r666） |
+| 核验状态 | 条目级查重 0（`AlphaFold 3` / `biomolecular` / `s41586-024-07487-w` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv（arXiv API 不适用）；Crossref `200`（20,152 / `10.1038/s41586-024-07487-w` / journal-article / Nature 630:493–500 / online 2024-05-08 / print 2024-06-13 / 48 作者）；DOI 解析 `202`；Nature PDF `200`（8,602,339 B / 24 页 / 11,631 词；`%PDF-` + `pdftotext`）；OpenAlex `429`；S2 `429`；无 arXiv 条目 ⇒ xianlun 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体超 Vina P=2.27×10⁻¹³ / RFAA P=4.45×10⁻²⁵；chirality 违规 4.4%）→ serves **pretrain / posttrain / data / harness**；语言（判据=姓名族属+机构）：多数英文兜底；中文 Chia-Chun Hung / Zachary Wu / Catherine Tong / Ellen D. Zhong（华人姓名族属，机构在英国/美国不改判断）；德文 Jonas Adler / Sebastian W. Bodenstein / Fabian B. Fuchs；法文 Pascal Savy / Victor Bapst；意大利文 Ottavia Bertolli；俄文 Alexey Cherepanov / Michael Figurnov / Anna Potapenko / Sergei Yakneen；立陶宛/希腊/波兰/捷克姓名英文兜底；未发信：无 arXiv 中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+

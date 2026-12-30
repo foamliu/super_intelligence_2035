@@ -2675,3 +2675,55 @@
 
 ---
 
+
+
+---
+
+
+---
+
+**r666 体积滚动全文归档（2026-12-30 16:00 时窗）**：r665 快照 + #1520–#1521 全文（`PAPERS.md` 留短指针）。
+
+**本轮快照（r665 · 2026-12-30 14:00 时窗）**：累计 **1562** 条（r665 +3：#1560 DianNao（ASPLOS 2014，OpenAlex 1,145 / Crossref 849 / S2 1,719）/ #1561 DaDianNao（MICRO 2014，OpenAlex 1,748 / Crossref 1,171 / S2 1,484）/ #1562 ISAAC（ISCA 2016，OpenAlex 999 / Crossref 607 / S2 DOI 404）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1516–#1519 全文与 r664 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；三条均非 arXiv 会议论文，PDF 未取（ACM/IEEE 付费墙），贡献据 OpenAlex/Crossref 摘要；OpenAlex 3/3 `200` / Crossref 3/3 `200` / S2 2/3 `200`（#1562 DOI 404）；查询日 2026-12-30）。
+
+## 1520. DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（对比后层与前层 logits 的免训练解码策略 · LLaMA 系 TruthfulQA 绝对提升 12–17 点 · ICLR 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models |
+| 作者（前 3） | Yung-Sung Chuang · Yujia Xie · Hongyin Luo（共 **6** 位：+ Yoon Kim · James Glass · Pengcheng He；Massachusetts Institute of Technology / Microsoft〔PDF v2 首页〕；Yung-Sung Chuang 标 ⋆；既有 **Yoon Kim #1935 / Pengcheng He #350** 增补 #1520 代表作） |
+| 年份 | **2023**（arXiv:2309.03883v2，published 2023-09-07 / updated 2024-03-11，primary cs.CL；comment `ICLR 2024 main conference paper`；PDF v2 26 页） |
+| 会议 / 期刊 | **ICLR 2024**（主会；OpenAlex conference-paper；pp.**54158–54183**；W4386555477） |
+| 被引数 | OpenAlex **1,017**（W4386555477；conference-paper；ICLR 2024；pp.54158–54183；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **557**（`200`；ICLR；2023；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2309.03883v2 ｜ <https://arxiv.org/abs/2309.03883> ｜ 预印本 DOI `10.48550/arXiv.2309.03883` ｜ 代码 <https://github.com/voidism/DoLa> ｜ PDF arXiv v2 `200`（704,245 B / **26 页** / **13,344 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **DoLa（Decoding by Contrasting Layers）**——不改训练、不需检索：把**后层与早层**投影到词表的 logits 做差（动态选对比层，放大事实相关信号、压低早层噪声），得到下一 token 分布以缓解幻觉；在 TruthfulQA（多选 MC1/MC2/MC3 与开放式生成）与 FACTOR 上、在 LLaMA 系列（7B/13B/33B/65B）上作者自报 TruthfulQA **绝对提升 12–17 个点**；在 StrategyQA / GSM8K 的 CoT 上亦有增益，GPT-4 开放式评价更偏事实；开销仅为解码时少量额外延迟（无需外取知识、无需微调）。局限：依赖「事实知识集中于特定层」的假设与对比层选择，长文/推理任务收益不一；数字作者自报、未复现。 |
+| 与我们工作的关系 | **harness（主 · 解码策略与事实性评测）**：TruthfulQA MC1/MC2/MC3 + FACTOR + GPT-4 评价 ⇒ <b>动作</b>：harness 线评测卡要求同时报多选与开放式事实性、并标注是否使用对比解码等解码策略，禁止把解码增益记成模型能力增益。<br>**zhulong（主 · 解码期干预消融）**：对比层 + 动态层选择是免训练推理期干预 ⇒ <b>动作</b>：zhulong 线预注册「原解码 vs DoLa」消融，报事实性提升、额外延迟与失败用例。<br>**posttrain（辅 · 与微调/偏好优化叠加）**：DoLa 不改权重 ⇒ <b>动作</b>：posttrain 线检验其与 SFT/DPO 是否可叠加（同评测同解码设置）。<br>**pretrain（辅 · 知识分层假设）**：事实知识在后层的局部化假设 ⇒ <b>动作</b>：pretrain 线在任何层间探针/知识定位实验里记录层索引与探针位置。<br>**data（辅 · 评测集污染与口径）**：TruthfulQA/FACTOR 存在已知污染风险 ⇒ <b>动作</b>：data 线登记事实性评测集来源、版本与去污染检查。<br>**vision / designflow / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r650） |
+| 核验状态 | 条目级查重 0（`2309.03883` / `DoLa: Decoding by Contrasting` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2023-09-07 / updated 2024-03-11；cs.CL；6 作者；comment ICLR 2024 main）；OpenAlex `200`（1,017 / W4386555477 / conference-paper / ICLR 2024 / pp.54158–54183；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `200`（557 / ICLR / 2023；2026-12-30）；PDF v2 `200`（26 页 / 13,344 词 / 704,245 B；`pdftotext` 核 12-17%、TruthfulQA、FACTOR、StrategyQA、GSM8K、LLaMA、contrasting layers、latency）；xianlun `/abs/2309.03883v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DoLa（对比后层/早层 logits 的免训练解码 · TruthfulQA 绝对 +12–17 · 覆盖 FACTOR/StrategyQA/GSM8K/GPT-4 评价 · ICLR 2024）→ serves **harness / zhulong / posttrain / pretrain / data**；语言：Yung-Sung Chuang / Yujia Xie / Hongyin Luo / Pengcheng He 中文(判据=华人/拼音姓名族属 + 美国 MIT/Microsoft 机构)、Yoon Kim 한국어(既有 #1935)、James Glass 英文(判据=英语姓名族属 + 美国 MIT 机构)；未发信：PDF v2 首页明文 `yungsung@mit.edu` / `yujiaxie@microsoft.com` / `{hyluo,yoonkim,glass}@mit.edu` / `herbert.he@gmail.com`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2309.03883v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+
+---
+
+## 1521. The gem5 Simulator: Version 20.0+（开源周期级计算机体系结构模拟器 · x86/Arm/RISC-V 多 ISA · 可启动未修改 Linux · 含乱序 CPU / GPU GCN / Ruby 一致性 / DDR–HBM–HMC 内存模型 · 7000+ commits / 250+ contributors · 2020 白皮书）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The gem5 Simulator: Version 20.0+ |
+| 作者（前 3） | Jason Lowe-Power · Abdul Mutaal Ahmad · Ayaz Akram（共 **78** 位；`gem5 community` — PDF v2 首页仅列姓名、未逐一列机构；通讯 `jlowepower@ucdavis.edu`（University of California, Davis）〔PDF v2 首页〕；既有 **Tushar Krishna #1592 / Nilay Vaish #1597 / David A. Wood #1599** 增补 #1521 代表作） |
+| 年份 | **2020**（arXiv:2007.03152v2，published 2020-07-07 / updated 2020-09-30，primary cs.AR；comment `Source, comments, and feedback: https://github.com/darchr/gem5-20-paper`；PDF v2 21 页） |
+| 会议 / 期刊 | **arXiv 预印本 / 白皮书**（OpenAlex type=preprint、source=arXiv；无会议/期刊 DOI；Crossref arXiv DOI 404） |
+| 被引数 | OpenAlex **557**（W3040179722；preprint；2020；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **495**（`200`；arXiv.org；2020；查询日 2026-12-30；禁跨源比较）— ≥500 ✔（OpenAlex 口径） |
+| arXiv / DOI | arXiv:2007.03152v2 ｜ <https://arxiv.org/abs/2007.03152> ｜ 预印本 DOI `10.48550/arXiv.2007.03152` ｜ 资源 <https://github.com/darchr/gem5-20-paper> ｜ PDF arXiv v2 `200`（917,943 B / **21 页** / **20,015 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：介绍开源、社区支持、周期级（execute-in-execute）计算机体系结构模拟器 **gem5** 的 **20.0+** 版本——可在周期级建模现代硬件，保真度足以启动未修改的 Linux 并运行完整应用，支持 **x86 / Arm / RISC-V** 多架构；原版 gem5 论文（2011）已被引 3600+ 次，9 年间收到 **7000+ commits / 250+ unique contributors**（§1 记 7015 commits，近半年 850 commits / 50 contributors）；含乱序/顺序 CPU、GPU（AMD GCN）计算单元、一致性缓存（Ruby 等）、详细 DRAM 模型（DDR3/DDR4/GDDR/HBM/HMC/LPDDR4/LPDDR5）、片上互连、I/O 等参数化模型；并转向正式社区治理模型。局限：周期级仿真慢于真实机与解析模型；精度取决于模型配置；对 LLM/EDA 负载未做专门验证。 |
+| 与我们工作的关系 | **designflow（主 · 体系结构/周期级仿真作为设计空间探索与成本评估底座）**：gem5 可启动未修改 Linux、跑完整应用，周期级建模 CPU/GPU/缓存/内存 → <b>动作</b>：designflow 线把「周期级仿真 vs 解析成本模型」列为评估臂，固定 gem5 版本（20.0+）、CPU 类型、cache 层次与 DRAM 模型，并在评测卡记录，禁止跨配置比较周期数。<br>**zhulong（主 · 内存/存储层次与架构消融）**：§2.9 off-chip memory 模型（DDR3/4、GDDR、HBM、HMC、LPDDR4/5）+ Ruby 一致性协议 + GPU GCN 模型 → <b>动作</b>：zhulong 线预注册「理想内存 vs gem5 DRAM 模型」消融，报周期数/带宽/延迟与配置差异；架构消融注明 gem5 版本与 checkpoint。<br>**harness（主 · 评测基础设施与可复现）**：7000+ commits / 250+ contributors、正式治理与回归测试 → <b>动作</b>：harness 线把「仿真器版本、config 脚本、输入负载（Linux 镜像/benchmark）、checkpoint」纳入评测卡必填项，并给可复现命令。<br>**pretrain（辅 · 训练系统硬件建模）**：可模拟新硬件/内存系统对训练的影响 → <b>动作</b>：pretrain 线若报硬件相关吞吐，须标注是周期级仿真还是实测，不混用口径。<br>**data（辅 · 仿真负载/trace 数据）**：gem5 资源库含 workload/benchmark 与 config → <b>动作</b>：data 线登记负载来源、输入集与 checkpoint，避免负载泄漏进测试集。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r651） |
+| 核验状态 | 条目级查重 0（`2007.03152` / `The gem5 Simulator: Version 20.0+` 在 PAPERS.md、ARCHIVE 均 0 命中；#1036 为 2011 年原版 gem5 论文，不同论文/ID）；arXiv API `200` + atom（published 2020-07-07 / updated 2020-09-30；cs.AR；78 作者）；OpenAlex `200`（557 / W3040179722 / preprint / 2020；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `200`（495 / arXiv.org / 2020；2026-12-30）；PDF v2 `200`（21 页 / 20,015 词 / 917,943 B；`pdftotext` 核 7000+ commits、250+ contributors、x86/Arm/RISC-V、DDR3/4、HBM、HMC、GCN、execute-in-execute）；xianlun `/abs/2007.03152v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：开源周期级体系结构仿真（多 ISA + 内存/互连/GPU 模型 + 7000+ commits 社区）→ serves **designflow / zhulong / harness / pretrain / data**；语言：Jason Lowe-Power 英文(判据=英语姓名族属 + 美国 UC Davis 机构)、Lizhong Chen / Zhengrong Wang 中文(判据=拼音姓名族属；姓名族属优先)、Hanhwi Jang / Hongil Yoon 한국어(判据=韩文姓名族属)、Yuetsu Kodama 日本語(判据=日文姓名族属)、Norbert Wehn / Christian Weis / Matthias Jung / Christian Menard / Nils Asmussen / Stephan Diestelhorst / Rico Amslinger / Thomas Grass 德文称谓问候+英文正文(判据=德语姓名族属)、Miquel Moreto / Carlos Escuin / Javier Setoain / Pablo Prieto / Adrian Herrera / Adrià Armejach / Jeronimo Castrillon 西语称谓问候+英文正文、Tommaso Marinelli / Andrea Mondelli / Giacomo Travaglini / Matteo Andreozzi 意大利语称谓问候+英文正文、Andreas Hansson / Andreas Sandberg 瑞典语称谓问候+英文正文、Boris Shingarov 俄语称谓问候+英文正文、Tiago Mück / Éder F. Zulian / Daniel Rodrigues Carvalho 葡语称谓问候+英文正文、Nicolas Derumigny 法语称谓问候+英文正文，其余英文兜底；未发信：无 xianlun 中文版（`/abs/2007.03152v1`、`v2` 404 已核）+ PDF 仅通讯邮箱（仅记录、不据此发信）⇒ 只建档。 |
+
+---
+
