@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 22:00 时窗 · r672）**：作者 **4455** 人（编号最大 **4455**，本轮 **+31**）：`#1581 Dolma` → 新 **#4425 Rodney Kinney / #4426 Akshita Bhagia / #4427 Dustin Schwenk / #4428 David Atkinson / #4429 Russell Authur / #4430 Ben Bogin / #4431 Jennifer Dumas / #4432 Yanai Elazar / #4433 Valentin Hofmann / #4434 Ananya Harsh Jha / #4435 Li Lucy / #4436 Ian Magnusson / #4437 Aakanksha Naik / #4438 Abhilasha Ravichander / #4439 Kyle Richardson / #4440 Zejiang Shen / #4441 Emma Strubell / #4442 Nishant Subramani / #4443 Jesse Dodge**（19；论文时 AI2 / UC Berkeley / CMU / MIT / UW；只建档；既有 **#259/#201 Luca Soldaini / #3224 Khyathi Chandu / #3226 Sachin Kumar / #4301 Xinxi Lyu / #3220 Nathan Lambert / #3222 Jacob Morrison / #236 Niklas Muennighoff / #4000 Crystal Nam / #383 Matthew E. Peters / #4176 Oyvind Tafjord / #3993 Pete Walsh / #228 Luke Zettlemoyer / #202 Noah A. Smith / #206 Hannaneh Hajishirzi / #145 Iz Beltagy / #3999 Dirk Groeneveld / #3973 Kyle Lo** 增补 #1581 代表作）；`#1582 Chatbot Arena` → 新 **#4444 Anastasios Nikolas Angelopoulos / #4445 Tianle Li / #4446 Dacheng Li / #4447 Hao Zhang（UCSD）/ #4448 Banghua Zhu / #4449 Michael Jordan**（6；论文时 UC Berkeley / Stanford / UCSD；只建档；既有 **#260 Wei-Lin Chiang / #136 Lianmin Zheng / #3548 Ying Sheng / #1408 Joseph E. Gonzalez / #1003 Ion Stoica** 增补 #1582 代表作）；`#1583 TravelPlanner` → 新 **#4450 Jian Xie（Fudan）/ #4451 Kai Zhang / #4452 Jiangjie Chen / #4453 Tinghui Zhu / #4454 Renze Lou / #4455 Yanghua Xiao**（6；论文时 Fudan / OSU / Penn State / Meta AI；只建档；⚠️ #4450 Jian Xie 与既有 #3383 Jian Xie（Baichuan）同名不同人，未合并；⚠️ #4447 Hao Zhang 与既有 #2287/#3543 同名不同机构，未合并；既有 **#3643 Yuandong Tian / #172 Yu Su 苏禹** 增补 #1583 代表作）；X 已核验 **252** 不变（新 31 人均未找到 X，不猜）。
 > **当前计数（2026-12-30 21:00 时窗 · r671）**：作者 **4424** 人（编号最大 **4424**，本轮 **+21**）：`#1578 Human-level performance in 3D multiplayer games with population-based reinforcement learning` → 新 **#4404 Luke Marris / #4405 Antonio Garcia Castaneda / #4406 Avraham Ruderman / #4407 Nicolas Sonnerat / #4408 Louise Deason / #4409 Joel Z. Leibo / #4410 Thore Graepel**（7；论文时 DeepMind, London, UK；只建档；既有 **#2203 Max Jaderberg / #2357 Wojciech M. Czarnecki / #2360 Iain Dunning / #1840 Guy Lever / #4348 Charles Beattie / #2922 Neil C. Rabinowitz / #1913 Ari S. Morcos / #2359 Tim Green / #35 David Silver / #30 Demis Hassabis / #31 Koray Kavukcuoglu** 增补 #1578 代表作）；`#1579 A Survey of Reinforcement Learning from Human Feedback` → 新 **#4411 Timo Kaufmann / #4412 Paul Weng / #4413 Viktor Bengs / #4414 Eyke Hüllermeier**（4；论文时 LMU Munich / MCML / Duke Kunshan University / DFKI；只建档）；`#1580 A Survey on In-context Learning` → 新 **#4415 Qingxiu Dong / #4416 Lei Li（PKU，第 2 作） / #4417 Ce Zheng / #4418 Jingyuan Ma / #4419 Rui Li / #4420 Heming Xia / #4421 Jingjing Xu / #4422 Baobao Chang / #4423 Xu Sun / #4424 Lei Li（CMU，第 13 作）**（10；论文时 Peking University / HK PolyU / ByteDance / Shanghai AI Lab / Alibaba Group / CMU；只建档；既有 **#2806 Damai Dai（第 3 作，论文时 PKU，与既有 DeepSeek-AI 同名疑似同一人未核、未另建档） / #3326 Zhiyong Wu / #3711 Tianyu Liu / #207 Zhifang Sui** 增补 #1580 代表作；⚠️ 新增 #4416 Lei Li（PKU）与 #4424 Lei Li（CMU）及既有 #2523 Lei Li（ByteDance AI Lab）同名不同人，未合并）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 20:00 时窗 · r670）**：作者 **4403** 人（编号最大 **4403**，本轮 **+11**）：`#1575 CoAtNet: Marrying Convolution and Attention for All Data Sizes` → 0 新（**#2899 Zihang Dai / #1684 Hanxiao Liu / #247·#446 Quoc V. Le / #395 Mingxing Tan** 均既有，增补 #1575 代表作）；`#1576 Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention` → 新 **#4393 Yunyang Xiong / #4394 Zhanpeng Zeng / #4395 Rudrasis Chakraborty / #4396 Glenn Fung / #4397 Yin Li / #4398 Vikas Singh**（6；论文时 University of Wisconsin–Madison / UC Berkeley / Google Brain / American Family Insurance〔PDF v3 首页 / OpenAlex〕；只建档；既有 **#395 Mingxing Tan** 增补 #1576 代表作）；`#1577 Implicit Neural Representations with Periodic Activation Functions（SIREN）` → 新 **#4399 Vincent Sitzmann / #4400 Julien N. P. Martel / #4401 Alexander W. Bergman / #4402 David B. Lindell / #4403 Gordon Wetzstein**（5；论文时 Stanford University〔PDF v1 首页 / OpenAlex〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 19:00 时窗 · r669）**：作者 **4392** 人（编号最大 **4392**，本轮 **+9**）：`#1572 Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks` → 新 **#4384 Torsten Hoefler / #4385 Tal Ben-Nun / #4386 Nikoli Dryden / #4387 Alexandra Peste**（4；论文时 ETH Zürich / IST Austria〔PDF v1 首页〕；只建档；既有 **#73 Dan Alistarh** 增补 #1572 代表作）；`#1573 There's plenty of room at the Top: What will drive computer performance after Moore's law?` → 新 **#4388 Neil C. Thompson / #4389 Bradley C. Kuszmaul / #4390 Daniel Sanchez / #4391 Tao B. Schardl**（4；论文时 MIT CSAIL / MIT Initiative on the Digital Economy / NVIDIA Research / Microsoft Research〔OpenAlex raw affiliations〕；只建档；既有 **#694 Charles E. Leiserson / #1522 Joel Emer / #1379 Butler W. Lampson** 增补 #1573 代表作）；`#1574 A new golden age for computer architecture` → 新 **#4392 John L. Hennessy**（1；论文时 Stanford University / Alphabet Inc.〔OpenAlex raw affiliations〕；只建档；既有 **#81 / #695 David A. Patterson** 增补 #1574 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -2784,7 +2785,7 @@
 |:--|:--|
 | 姓名 | Iz Beltagy（英语姓名族属 ⇒ 英文信） |
 | 机构 | **Allen Institute for AI（Ai2）**（X bio 自述 `Director of AI leading Olmo Scaling at @allenai_org, Cofounder @SpiffyAI, formerly @UTCompSci PhD.`；2026-06-02 推文自述「After 3 years in startup land … I'm returning to @allen_ai to lead the Olmo Scaling team」） |
-| 代表论文 | Longformer（arXiv `2004.05150`，**一作**，B 轨 #150） |
+| 代表论文 | Longformer（arXiv `2004.05150`，**一作**，B 轨 #150） · **#1581** |
 | 邮箱 | **`iz@beltagy.net`**（本人主页 `https://beltagy.net/` 的 `mailto:` **明文**，`HTTP 200` / 20,158 B，2026-11-16 实测） |
 | 主页 | <https://beltagy.net/>（`200` / 20,158 B） |
 | X 账号 | **`@i_beltagy`**（`x_fetch.py` profile `200`，bio 与主页 `/twitter`→`twitter.com/i_beltagy` 链接双源一致） |
@@ -3142,7 +3143,7 @@
 |:--|:--|
 | 姓名 | Yu Su 苏禹（华人姓名族属 ⇒ **中文**正文，机构在美国不改变判据） |
 | 机构 | **Ohio State University（CSE 副教授；OSU NLP Group）**（主页 `ysu1989.github.io` `200` / 97,338 B；Mind2Web `2306.06070` 末位 / 通讯，B 轨 #190） |
-| 代表论文 | **Mind2Web: Towards a Generalist Agent for the Web**（arXiv `2306.06070`，NeurIPS 2023 Spotlight，末位）· WebArena / Mind2Web 系列 · **HippoRAG（#1388 末作；NeurIPS 2024，arXiv:2405.14831v3）** |
+| 代表论文 | **Mind2Web: Towards a Generalist Agent for the Web**（arXiv `2306.06070`，NeurIPS 2023 Spotlight，末位）· WebArena / Mind2Web 系列 · **HippoRAG（#1388 末作；NeurIPS 2024，arXiv:2405.14831v3）** · **#1583** |
 | 邮箱 | **`su.809@osu.edu`**（来源：本人主页 `mailto:` 明文 + 页面混淆写法 `%s@osu.edu % 'su.809'` 互证；非猜测） |
 | 主页 | <https://ysu1989.github.io/> |
 | X 账号 | **`@ysu_nlp`**（核验：`x.com/ysu_nlp` `200` / 118 KB（首抓 `200`），`og:title` = `Yu Su (@ysu_nlp) on X`，`og:description`/bio = `co-founder @NeoCognition \| prof. @osunlp \| building towards abundance of specialized intelligence` ⇒ 与 OSU 主页机构一致；`ysu1989.github.io` 只外链 `twitter.com/osunlp`，故按「og:title + bio」双源计） |
@@ -3531,7 +3532,7 @@
 |:--|:--|
 | 姓名 | Noah A. Smith（英语姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington（Paul G. Allen School）+ Allen Institute for AI**（OLMo 2 作者之一，B 轨 #221） |
-| 代表论文 | **2 OLMo 2 Furious**（`2501.00656`，作者列表末段）· OLMo 系列 / 大模型评测方法 · **RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models（#1555 末位；Findings of EMNLP 2020 pp.3356–3369，arXiv:2009.11462v1）** |
+| 代表论文 | **2 OLMo 2 Furious**（`2501.00656`，作者列表末段）· OLMo 系列 / 大模型评测方法 · **RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models（#1555 末位；Findings of EMNLP 2020 pp.3356–3369，arXiv:2009.11462v1）** · **#1581** |
 | 邮箱 | **`nasmith@cs.washington.edu`**（本人主页 `Contact` 页 <https://nasmith.github.io/contact/> `200` / 13,752 B，页内 `mailto:` 明文） |
 | 主页 | <https://nasmith.github.io/>（`200` / 24,943 B） |
 | X 账号 | `@nlpnoah`（主页自链 `twitter.com/nlpnoah`；⚠️ X 本轮不可达，未双源，不计入已核验） |
@@ -3583,7 +3584,7 @@
 |:--|:--|
 | 姓名 | Hannaneh Hajishirzi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington + Allen Institute for AI（Ai2）**（OLMoE 末位作者，B 轨 #223） |
-| 代表论文 | **OLMoE**（`2409.02060`）· OLMo（`2402.00838`）· Pythia 系列（作者之一） · **Editing Models with Task Arithmetic**（**#1495** 六作；ICLR 2023，arXiv:2212.04089v3） · **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 六作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）** |
+| 代表论文 | **OLMoE**（`2409.02060`）· OLMo（`2402.00838`）· Pythia 系列（作者之一） · **Editing Models with Task Arithmetic**（**#1495** 六作；ICLR 2023，arXiv:2212.04089v3） · **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 六作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）** · **#1581** |
 | 邮箱 | **`hannaneh@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/hannaneh> `200` / 117,846 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/hannaneh>（`200`；`hajishirzi.github.io` 本轮 `404`） |
 | X 账号 | **未找到**（不猜） |
@@ -3872,7 +3873,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** · **#1581** |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3976,7 +3977,7 @@
 |:--|:--|
 | 姓名 | Niklas Muennighoff（德文姓名族属 ⇒ 若发信应为「德文问候 + 英文正文」；本人主页自述**本科学于北京大学、可中文工作** ⇒ 中文亦成立，发信前二选一并写清判据） |
 | 机构 | **Cursor（Composer）**；**Stanford** 博士生（导师 Yejin Choi & Andrew Ng）—— 均取自本人主页自述（`200` / 47,863 B） |
-| 代表论文 | **s1**（`2501.19393`，EMNLP 2025；B 轨 #253 一作）· MTEB · Scaling Data-Constrained LMs · BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） |
+| 代表论文 | **s1**（`2501.19393`，EMNLP 2025；B 轨 #253 一作）· MTEB · Scaling Data-Constrained LMs · BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025） · **#1581** |
 | 邮箱 | **n.muennighoff@gmail.com** / **A**（本人主页 `https://muennighoff.com/` 页内 `mailto:` 明文） |
 | 主页 | <https://muennighoff.com/>（`200` / 47,863 B） |
 | X 账号 | **候选 `@Muennighoff`**（主页 `icons` 区 href 直指 `https://x.com/Muennighoff`；`x.com` 本机不可达 ⇒ **未二次核验、不计数**） |
@@ -5841,7 +5842,7 @@
 |:--|:--|
 | 姓名 | Matthew E. Peters（`语言=英文(判据=英语姓名族属 + 美国机构 AI2)`） |
 | 机构 | **Allen Institute for AI (AI2)**（ELMo 发表时；现况未核）· ELMo 一作 |
-| 代表论文 | **Deep Contextualized Word Representations**（`1802.05365`，B 轨 #416，一作） |
+| 代表论文 | **Deep Contextualized Word Representations**（`1802.05365`，B 轨 #416，一作） · **#1581** |
 | 邮箱 | **未找到**（未定位本人当前可核主页；`mattpeters.net` 为另一位 Matt Peters（Oklahoma about.me）⇒ 不采用；`allenai.org/team/matthewp` `404` ⇒ 🚫 不猜、不发信） |
 | 主页 | **未找到**（同名站点冲突 + 机构页 `404`，均不采用） |
 | X 账号 | **未找到 X**（`@mattthemathman` 属同名他人博客（Moz 数据科学）⇒ 未核为本人，不登记） |
@@ -13909,7 +13910,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582** |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -19174,7 +19175,7 @@
 |:--|:--|
 | 姓名 | Joseph E. Gonzalez（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
 | 机构 | 论文时（2012）：Carnegie Mellon University；现：Associate Professor, UC Berkeley EECS |
-| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十作；ICML 2023，arXiv:2303.06865v2）** |
+| 代表论文 | PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs（**#983**，OSDI '12 pp.17–30，一作） · **Alpa（#1220 十一作；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十作；ICML 2023，arXiv:2303.06865v2）** · **#1582** |
 | 邮箱 | **A 级** `jegonzal@eecs.berkeley.edu`（CV <https://jegonzal.github.io/assets/joseph_gonzalez_cv.pdf> `200` / `application/pdf` / 252,962 B，页内明文 `Email: jegonzal@eecs.berkeley.edu`；同日核验） |
 | 主页 | <https://people.eecs.berkeley.edu/~jegonzal/>（`200`，跳转 101,421 B）/ <https://jegonzal.github.io/>（`200` / 12,823 B） |
 | X 账号 | 主页外链 `twitter.com/profjoeyg` ⇒ 单源 `@profjoeyg`（x.com 仅返回通用壳、无 og:title，**不计入已核验**；不猜） |
@@ -42975,7 +42976,7 @@
 |:--|:--|
 | 姓名 | Nathan Lambert（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 一作；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 一作；arXiv:2403.13787v2 / Findings of NAACL 2025） · **#1581** |
 | 邮箱 | PDF 首页明文 `nathanl@allenai.org`（按 PDF 原样记录，仅对应作者） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43001,7 +43002,7 @@
 |:--|:--|
 | 姓名 | Jacob Morrison（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 三作；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 三作；arXiv:2403.13787v2 / Findings of NAACL 2025） · **#1581** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43027,7 +43028,7 @@
 |:--|:--|
 | 姓名 | Khyathi Chandu（`语言=英文(判据=印度姓名族属 + AllenAI/UW 机构；英文兜底)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 6 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 6 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · **#1581** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43053,7 +43054,7 @@
 |:--|:--|
 | 姓名 | Sachin Kumar（`语言=英文(判据=印度姓名族属 + AllenAI/UW 机构；英文兜底)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 8 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 8 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · **#1581** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -47239,7 +47240,7 @@
 |:--|:--|
 | 姓名 | Ying Sheng（`语言=中文(判据=拼音姓名族属 + 美国 Stanford University 机构；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 一作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） |
+| 代表论文 | FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（**#1438** 一作；ICML 2023 PMLR 202，pp.31094–31116，arXiv:2303.06865v2） · **#1582** |
 | 邮箱 | PDF 首页明文通讯邮箱 `ying1123@stanford.edu`（2023 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48474,7 +48475,7 @@
 |:--|:--|
 | 姓名 | Yuandong Tian（`语言=中文(判据=拼音姓名族属 + 美国 Meta AI 机构；未发信)`） |
 | 机构 | 论文时 Meta AI〔PDF v4 首页〕；现况未核 |
-| 代表论文 | Efficient Streaming Language Models with Attention Sinks（**#1456** 第 2 作者；ICLR 2024，arXiv:2309.17453v4） |
+| 代表论文 | Efficient Streaming Language Models with Attention Sinks（**#1456** 第 2 作者；ICLR 2024，arXiv:2309.17453v4） · **#1583** |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -52856,7 +52857,7 @@
 |:--|:--|
 | 姓名 | Kyle Lo（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 9 作者；arXiv:2409.17146v2） |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 9 作者；arXiv:2409.17146v2） · **#1581** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53156,7 +53157,7 @@
 |:--|:--|
 | 姓名 | Pete Walsh（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 32 作者；arXiv:2409.17146v2） |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 32 作者；arXiv:2409.17146v2） · **#1581** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53246,7 +53247,7 @@
 |:--|:--|
 | 姓名 | Dirk Groeneveld（`语言=荷兰文称谓问候+英文正文(判据=荷兰语姓名族属 + 美国机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 38 作者；arXiv:2409.17146v2） |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 38 作者；arXiv:2409.17146v2） · **#1581** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53261,7 +53262,7 @@
 |:--|:--|
 | 姓名 | Crystal Nam（`语言=英文兜底(判据=姓名族属未明/非中日韩 + Allen Institute for AI (Ai2) / University of Washington 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI (Ai2) / University of Washington〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 39 作者；arXiv:2409.17146v2） |
+| 代表论文 | Molmo and PixMo: Open Weights and Open Data for State-of-the-Art Vision-Language Models（**#1513** 第 39 作者；arXiv:2409.17146v2） · **#1581** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55919,7 +55920,7 @@
 |:--|:--|
 | 姓名 | Oyvind Tafjord（`语言=英文兜底(判据=挪威姓氏族属 Tafjord + 美国 Allen Institute for AI 机构冲突 ⇒ 英文；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 七作；NeurIPS 2022，arXiv:2209.09513v2）· 另有 ARC #546 共著记录（见 #511 条目） |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 七作；NeurIPS 2022，arXiv:2209.09513v2）· 另有 ARC #546 共著记录（见 #511 条目） · **#1581** |
 | 邮箱 | PDF v2 首页明文 `oyvindt@allenai.org`（2022 旧邮箱，未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -57767,7 +57768,7 @@
 |:--|:--|
 | 姓名 | Xinxi Lyu（`语言=中文(判据=拼音姓名族属 Xinxi Lyu + 美国 University of Washington 机构；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 二作；EMNLP 2022 pp.11048–11064，DOI `10.18653/v1/2022.emnlp-main.759`，arXiv:2202.12837v2） |
+| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 二作；EMNLP 2022 pp.11048–11064，DOI `10.18653/v1/2022.emnlp-main.759`，arXiv:2202.12837v2） · **#1581** |
 | 邮箱 | PDF v2 未单列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -59386,5 +59387,470 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ICL 综述第十三作（CMU）→ serves **pretrain / harness / data**；⚠️ 与既有 #2523 Lei Li（ByteDance AI Lab）及 #4416 Lei Li（PKU）同名不同人，未合并；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4425. Rodney Kinney（待跟踪（只建档）· #1581 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rodney Kinney（`语言=英文(判据=英语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第2作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4426. Akshita Bhagia（待跟踪（只建档）· #1581 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Akshita Bhagia（`语言=英文(判据=印度姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第3作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4427. Dustin Schwenk（待跟踪（只建档）· #1581 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dustin Schwenk（`语言=德文称谓问候+英文正文(判据=德语姓氏族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第4作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4428. David Atkinson（待跟踪（只建档）· #1581 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Atkinson（`语言=英文(判据=英语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第5作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4429. Russell Authur（待跟踪（只建档）· #1581 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Russell Authur（`语言=英文(判据=英语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第6作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4430. Ben Bogin（待跟踪（只建档）· #1581 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Bogin（`语言=英文(判据=希伯来姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第7作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4431. Jennifer Dumas（待跟踪（只建档）· #1581 第9作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jennifer Dumas（`语言=英文(判据=英语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第9作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4432. Yanai Elazar（待跟踪（只建档）· #1581 第10作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanai Elazar（`语言=英文(判据=希伯来姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI / University of Washington〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第10作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4433. Valentin Hofmann（待跟踪（只建档）· #1581 第11作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Valentin Hofmann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第11作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4434. Ananya Harsh Jha（待跟踪（只建档）· #1581 第12作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ananya Harsh Jha（`语言=英文(判据=印度姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第12作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4435. Li Lucy（待跟踪（只建档）· #1581 第14作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Lucy（`语言=中文(判据=中文姓氏族属 Li + UC Berkeley 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第14作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4436. Ian Magnusson（待跟踪（只建档）· #1581 第17作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Magnusson（`语言=英文(判据=北欧姓氏族属 Magnusson 未能确证挪威 vs 英语 + 美国机构 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第17作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4437. Aakanksha Naik（待跟踪（只建档）· #1581 第20作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aakanksha Naik（`语言=英文(判据=印度姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第20作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4438. Abhilasha Ravichander（待跟踪（只建档）· #1581 第23作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhilasha Ravichander（`语言=英文(判据=印度姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第23作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4439. Kyle Richardson（待跟踪（只建档）· #1581 第24作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kyle Richardson（`语言=英文(判据=英语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第24作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4440. Zejiang Shen（待跟踪（只建档）· #1581 第25作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zejiang Shen（`语言=中文(判据=中文姓名族属 + MIT 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第25作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4441. Emma Strubell（待跟踪（只建档）· #1581 第26作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Emma Strubell（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University / Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第26作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4442. Nishant Subramani（待跟踪（只建档）· #1581 第27作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nishant Subramani（`语言=英文(判据=印度姓名族属 + 美国机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University / Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第27作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4443. Jesse Dodge（待跟踪（只建档）· #1581 第35作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jesse Dodge（`语言=英文(判据=英语姓名族属 + Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
+| 代表论文 | Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（**#1581** 第35作；ACL 2024 pp.15725–15788，DOI `10.18653/v1/2024.acl-long.840`，arXiv:2402.00159v2） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Dolma 语料构建作者 → serves **data / pretrain / harness / SLM / designflow**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4444. Anastasios Nikolas Angelopoulos（待跟踪（只建档）· #1582 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anastasios Nikolas Angelopoulos（`语言=英文(判据=希腊姓名族属 + UC Berkeley 机构；希腊语不在母语全文清单 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（**#1582** 第4作；ICML 2024 pp.8359–8388，PMLR 235，arXiv:2403.04132v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Chatbot Arena 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4445. Tianle Li（待跟踪（只建档）· #1582 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianle Li（`语言=中文(判据=中文姓名族属 + UC Berkeley 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（**#1582** 第5作；ICML 2024 pp.8359–8388，PMLR 235，arXiv:2403.04132v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Chatbot Arena 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4446. Dacheng Li（待跟踪（只建档）· #1582 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dacheng Li（`语言=中文(判据=中文姓名族属 + UC Berkeley 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（**#1582** 第6作；ICML 2024 pp.8359–8388，PMLR 235，arXiv:2403.04132v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Chatbot Arena 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4447. Hao Zhang（待跟踪（只建档）· #1582 第8作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao Zhang（`语言=中文(判据=中文姓名族属 + UCSD 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, San Diego〔PDF 首页〕；现况未核 |
+| 代表论文 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（**#1582** 第8作；ICML 2024 pp.8359–8388，PMLR 235，arXiv:2403.04132v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Chatbot Arena 作者 → serves **harness / posttrain / data / designflow / zhulong**；⚠️ 与既有 #2287 Hao Zhang（UC Berkeley / Alpa）及 #3543 Hao Zhang（HKUST / DINO）同名不同机构，未合并。未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4448. Banghua Zhu（待跟踪（只建档）· #1582 第9作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Banghua Zhu（`语言=中文(判据=中文姓名族属 + UC Berkeley 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（**#1582** 第9作；ICML 2024 pp.8359–8388，PMLR 235，arXiv:2403.04132v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Chatbot Arena 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4449. Michael Jordan（待跟踪（只建档）· #1582 第10作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Jordan（`语言=英文(判据=英语姓名族属 + UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（**#1582** 第10作；ICML 2024 pp.8359–8388，PMLR 235，arXiv:2403.04132v1） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Chatbot Arena 作者 → serves **harness / posttrain / data / designflow / zhulong**；⚠️ 按 arXiv 作者名 `Michael Jordan` 记录（PDF 首面署名 Michael I. Jordan）。未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4450. Jian Xie（待跟踪（只建档）· #1583 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jian Xie（`语言=中文(判据=中文姓名族属 + Fudan University 机构；未发信)`） |
+| 机构 | 论文时 Fudan University〔PDF 首页〕；现况未核 |
+| 代表论文 | TravelPlanner: A Benchmark for Real-World Planning with Language Agents（**#1583** 一作；ICML 2024 Spotlight pp.54590–54613，PMLR 235，arXiv:2402.01622v4） |
+| 邮箱 | PDF v4 首页明文 `jianxie22@m.fudan.edu.cn`〔仅记录、不据此发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；⚠️ 与既有 #3383 Jian Xie（Baichuan Inc. / Baichuan 2）同名不同机构，未合并。未发信：xianlun 无中文版（404 已核）+ PDF 有明文邮箱（仅记录、不据此发信）⇒ 只建档。PDF v4 首页明文 `jianxie22@m.fudan.edu.cn`〔仅记录、不据此发信〕。 |
+
+---
+
+### 4451. Kai Zhang（待跟踪（只建档）· #1583 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Zhang（`语言=中文(判据=中文姓名族属 + The Ohio State University 机构；未发信)`） |
+| 机构 | 论文时 The Ohio State University〔PDF 首页〕；现况未核 |
+| 代表论文 | TravelPlanner: A Benchmark for Real-World Planning with Language Agents（**#1583** 第2作；ICML 2024 Spotlight pp.54590–54613，PMLR 235，arXiv:2402.01622v4） |
+| 邮箱 | PDF v4 首页明文 `zhang.13253@osu.edu`〔仅记录、不据此发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 有明文邮箱（仅记录、不据此发信）⇒ 只建档。PDF v4 首页明文 `zhang.13253@osu.edu`〔仅记录、不据此发信〕。 |
+
+---
+
+### 4452. Jiangjie Chen（待跟踪（只建档）· #1583 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiangjie Chen（`语言=中文(判据=中文姓名族属 + Fudan University 机构；未发信)`） |
+| 机构 | 论文时 Fudan University〔PDF 首页〕；现况未核 |
+| 代表论文 | TravelPlanner: A Benchmark for Real-World Planning with Language Agents（**#1583** 第3作；ICML 2024 Spotlight pp.54590–54613，PMLR 235，arXiv:2402.01622v4） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4453. Tinghui Zhu（待跟踪（只建档）· #1583 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tinghui Zhu（`语言=中文(判据=中文姓名族属 + Fudan University 机构；未发信)`） |
+| 机构 | 论文时 Fudan University〔PDF 首页〕；现况未核 |
+| 代表论文 | TravelPlanner: A Benchmark for Real-World Planning with Language Agents（**#1583** 第4作；ICML 2024 Spotlight pp.54590–54613，PMLR 235，arXiv:2402.01622v4） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4454. Renze Lou（待跟踪（只建档）· #1583 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Renze Lou（`语言=中文(判据=中文姓名族属 + Penn State 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 The Pennsylvania State University〔PDF 首页〕；现况未核 |
+| 代表论文 | TravelPlanner: A Benchmark for Real-World Planning with Language Agents（**#1583** 第5作；ICML 2024 Spotlight pp.54590–54613，PMLR 235，arXiv:2402.01622v4） |
+| 邮箱 | PDF 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4455. Yanghua Xiao（待跟踪（只建档）· #1583 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanghua Xiao（`语言=中文(判据=中文姓名族属 + Fudan University 机构；未发信)`） |
+| 机构 | 论文时 Fudan University〔PDF 首页〕；现况未核 |
+| 代表论文 | TravelPlanner: A Benchmark for Real-World Planning with Language Agents（**#1583** 第6作；ICML 2024 Spotlight pp.54590–54613，PMLR 235，arXiv:2402.01622v4） |
+| 邮箱 | PDF v4 首页明文 `shawyh@fudan.edu.cn`〔仅记录、不据此发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：TravelPlanner 作者 → serves **harness / posttrain / data / designflow / zhulong**；未发信：xianlun 无中文版（404 已核）+ PDF 有明文邮箱（仅记录、不据此发信）⇒ 只建档。PDF v4 首页明文 `shawyh@fudan.edu.cn`〔仅记录、不据此发信〕。 |
 
 ---
