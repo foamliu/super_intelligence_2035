@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 21:00 时窗 · r671）**：作者 **4424** 人（编号最大 **4424**，本轮 **+21**）：`#1578 Human-level performance in 3D multiplayer games with population-based reinforcement learning` → 新 **#4404 Luke Marris / #4405 Antonio Garcia Castaneda / #4406 Avraham Ruderman / #4407 Nicolas Sonnerat / #4408 Louise Deason / #4409 Joel Z. Leibo / #4410 Thore Graepel**（7；论文时 DeepMind, London, UK；只建档；既有 **#2203 Max Jaderberg / #2357 Wojciech M. Czarnecki / #2360 Iain Dunning / #1840 Guy Lever / #4348 Charles Beattie / #2922 Neil C. Rabinowitz / #1913 Ari S. Morcos / #2359 Tim Green / #35 David Silver / #30 Demis Hassabis / #31 Koray Kavukcuoglu** 增补 #1578 代表作）；`#1579 A Survey of Reinforcement Learning from Human Feedback` → 新 **#4411 Timo Kaufmann / #4412 Paul Weng / #4413 Viktor Bengs / #4414 Eyke Hüllermeier**（4；论文时 LMU Munich / MCML / Duke Kunshan University / DFKI；只建档）；`#1580 A Survey on In-context Learning` → 新 **#4415 Qingxiu Dong / #4416 Lei Li（PKU，第 2 作） / #4417 Ce Zheng / #4418 Jingyuan Ma / #4419 Rui Li / #4420 Heming Xia / #4421 Jingjing Xu / #4422 Baobao Chang / #4423 Xu Sun / #4424 Lei Li（CMU，第 13 作）**（10；论文时 Peking University / HK PolyU / ByteDance / Shanghai AI Lab / Alibaba Group / CMU；只建档；既有 **#2806 Damai Dai（第 3 作，论文时 PKU，与既有 DeepSeek-AI 同名疑似同一人未核、未另建档） / #3326 Zhiyong Wu / #3711 Tianyu Liu / #207 Zhifang Sui** 增补 #1580 代表作；⚠️ 新增 #4416 Lei Li（PKU）与 #4424 Lei Li（CMU）及既有 #2523 Lei Li（ByteDance AI Lab）同名不同人，未合并）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 20:00 时窗 · r670）**：作者 **4403** 人（编号最大 **4403**，本轮 **+11**）：`#1575 CoAtNet: Marrying Convolution and Attention for All Data Sizes` → 0 新（**#2899 Zihang Dai / #1684 Hanxiao Liu / #247·#446 Quoc V. Le / #395 Mingxing Tan** 均既有，增补 #1575 代表作）；`#1576 Nyströmformer: A Nyström-based Algorithm for Approximating Self-Attention` → 新 **#4393 Yunyang Xiong / #4394 Zhanpeng Zeng / #4395 Rudrasis Chakraborty / #4396 Glenn Fung / #4397 Yin Li / #4398 Vikas Singh**（6；论文时 University of Wisconsin–Madison / UC Berkeley / Google Brain / American Family Insurance〔PDF v3 首页 / OpenAlex〕；只建档；既有 **#395 Mingxing Tan** 增补 #1576 代表作）；`#1577 Implicit Neural Representations with Periodic Activation Functions（SIREN）` → 新 **#4399 Vincent Sitzmann / #4400 Julien N. P. Martel / #4401 Alexander W. Bergman / #4402 David B. Lindell / #4403 Gordon Wetzstein**（5；论文时 Stanford University〔PDF v1 首页 / OpenAlex〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 19:00 时窗 · r669）**：作者 **4392** 人（编号最大 **4392**，本轮 **+9**）：`#1572 Sparsity in Deep Learning: Pruning and growth for efficient inference and training in neural networks` → 新 **#4384 Torsten Hoefler / #4385 Tal Ben-Nun / #4386 Nikoli Dryden / #4387 Alexandra Peste**（4；论文时 ETH Zürich / IST Austria〔PDF v1 首页〕；只建档；既有 **#73 Dan Alistarh** 增补 #1572 代表作）；`#1573 There's plenty of room at the Top: What will drive computer performance after Moore's law?` → 新 **#4388 Neil C. Thompson / #4389 Bradley C. Kuszmaul / #4390 Daniel Sanchez / #4391 Tao B. Schardl**（4；论文时 MIT CSAIL / MIT Initiative on the Digital Economy / NVIDIA Research / Microsoft Research〔OpenAlex raw affiliations〕；只建档；既有 **#694 Charles E. Leiserson / #1522 Joel Emer / #1379 Butler W. Lampson** 增补 #1573 代表作）；`#1574 A new golden age for computer architecture` → 新 **#4392 John L. Hennessy**（1；论文时 Stanford University / Alphabet Inc.〔OpenAlex raw affiliations〕；只建档；既有 **#81 / #695 David A. Patterson** 增补 #1574 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 18:00 时窗 · r668）**：作者 **4383** 人（编号最大 **4383**，本轮 **+5**）：`#1569 Evolving Neural Networks through Augmenting Topologies` → 新 **#4379 Kenneth O. Stanley / #4380 Risto Miikkulainen**（2；论文时 Department of Computer Sciences, The University of Texas at Austin〔Crossref〕；只建档）；`#1570 Completely Derandomized Self-Adaptation in Evolution Strategies` → 新 **#4381 Nikolaus Hansen / #4382 Andreas Ostermeier**（2；论文时 Technische Universität Berlin, Fachgebiet für Bionik, Germany〔Crossref〕；只建档）；`#1571 Abandoning Objectives: Evolution Through the Search for Novelty Alone` → 新 **#4383 Joel Lehman**（1；论文时 School of EECS, University of Central Florida〔Crossref〕；只建档；既有 **#4379 Kenneth O. Stanley** 增补 #1571 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -973,7 +974,7 @@
 |:--|:--|
 | 姓名 | Demis Hassabis |
 | 机构 | **Google DeepMind**（联合创始人 & CEO；Alphabet 首席科学家；2024 诺贝尔化学奖） |
-| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
+| 代表论文 | DQN（Nature 2015，**末位作者**）· AlphaGo（Nature 2016）/ AlphaFold（Nature 2021，通讯） · **AlphaTensor（#1291 十二作；Nature 610(7930):47–53，2022，DOI 10.1038/s41586-022-05172-4）** · **AlphaDev（#1292 二十六作；Nature 618(7964):257–263，2023，DOI 10.1038/s41586-023-06004-9）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十六作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | **未找到**（无公开个人邮箱；DeepMind 站点只有公司级联系表单 ⇒ 按纪律不发信） |
 | 主页 | 未找到（无个人主页） |
 | X 账号 | **@demishassabis**（核验：X 页 `og:description` = `Nobel Laureate. Co-Founder & Chair @GoogleDeepMind; Chief...`，与作者身份一致；`HTTP 200`） |
@@ -986,7 +987,7 @@
 |:--|:--|
 | 姓名 | Koray Kavukcuoglu |
 | 机构 | **Google DeepMind**（SVP）· Google 首席 AI 架构师 |
-| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** |
+| 代表论文 | DQN（Nature 2015，**二作**）· 早期 CNN 特征学习（NIPS 2013）· **Matching Networks for One Shot Learning**（**#1126** 四作；NeurIPS 2016 29:3637–3645，arXiv:1606.04080v2）；**Spatial Transformer Networks**（**#1203** 四作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，十二作；arXiv:1711.09846v2；论文时 DeepMind）** | · **Conditional Image Generation with PixelCNN Decoders（#1239，六作/末位；arXiv:1606.05328v2；NeurIPS 2016；论文时 Google DeepMind）** · Bootstrap your own latent: A new approach to self-supervised Learning（**#1321** 十二作；NeurIPS 2020，arXiv:2006.07733v3） · **Progressive Neural Networks（#1336 六作；arXiv:1606.04671v4；论文时 Google DeepMind）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十七作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | **未找到**（无公开个人邮箱） |
 | 主页 | 未找到 |
 | X 账号 | **@koraykv**（核验：X 页 `og:description` = `SVP, Google DeepMind / Chief AI Architect, Google.`；`HTTP 200`） |
@@ -1040,7 +1041,7 @@
 |:--|:--|
 | 姓名 | David Silver |
 | 机构 | **Google DeepMind**（AlphaGo / AlphaGo Zero 一作；DQN 三作） |
-| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** · **AlphaTensor（#1291 十一作；Nature 610(7930):47–53，2022）** · **AlphaDev（#1292 末位（三十作）；Nature 618(7964):257–263，2023）** · **Distributed Prioritized Experience Replay（#1416 末位（七作）；ICLR 2018，arXiv:1803.00933v1）** |
+| 代表论文 | AlphaGo（Nature 2016）· AlphaGo Zero（Nature 2017）· **Deterministic Policy Gradient Algorithms**（**#1128** 一作；ICML 2014 / PMLR 32(1):387–395） · **Reward is enough（#1216 一作；Artificial Intelligence 299:103535，2021，DOI 10.1016/j.artint.2021.103535）** · **AlphaTensor（#1291 十一作；Nature 610(7930):47–53，2022）** · **AlphaDev（#1292 末位（三十作）；Nature 618(7964):257–263，2023）** · **Distributed Prioritized Experience Replay（#1416 末位（七作）；ICLR 2018，arXiv:1803.00933v1）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十五作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | **未找到**（个人站 `https://www.davidsilver.uk/` 实测 `HTTP 200` / 96,600 B，页内无 `mailto:`；无当前机构个人页可核） |
 | 主页 | <https://www.davidsilver.uk/>（实测 `200`；只有博客/文章，无联系方式区块） |
 | X 账号 | **未找到 X**（个人站无 x/twitter 链接；🚫 未猜 `@davidsilver` 之类常见 handle） |
@@ -3596,7 +3597,7 @@
 |:--|:--|
 | 姓名 | Zhifang Sui（中文姓名可还原 ⇒ 中文信） |
 | 机构 | **北京大学（PKU）**（DeepSeekMoE `2401.06066` 作者名单第 16 位，B 轨 #225） |
-| 代表论文 | **DeepSeekMoE**（`2401.06066`）· 中文 NLP / 知识图谱方向多项工作（本轮未逐条核，故不列） |
+| 代表论文 | **DeepSeekMoE**（`2401.06066`）· 中文 NLP / 知识图谱方向多项工作（本轮未逐条核，故不列） · **A Survey on In-context Learning（#1580 第十四作（末位）；EMNLP 2024 pp.1107–1128，DOI 10.18653/v1/2024.emnlp-main.64，arXiv:2301.00234v6；论文时 Peking University）** |
 | 邮箱 | **未找到**（本轮试 `scholar.pku.edu.cn/zhifang` `000`；PKU 其他人员页未取到可核明文 ⇒ 🚫 不猜 `@pku.edu.cn` 拼装地址） |
 | 主页 | `scholar.pku.edu.cn/zhifang`（本轮 `000`，未打开） |
 | X 账号 | **未核验**（本轮 `x.com` 直连与代理均 `000`） |
@@ -24896,7 +24897,7 @@
 |:--|:--|
 | 姓名 | Guy Lever（`语言=英文(判据=英语姓名族属 + 英国 University College London / DeepMind；未发信)`） |
 | 机构 | 论文时 University College London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 二作；ICML 2014 / PMLR 32(1):387–395） |
+| 代表论文 | Deterministic Policy Gradient Algorithms（**#1128** 二作；ICML 2014 / PMLR 32(1):387–395） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第五作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | PDF 首页明文 2014 旧邮箱 `guy.lever@ucl.ac.uk`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25845,7 +25846,7 @@
 |:--|:--|
 | 姓名 | Ari S. Morcos（`语言=英文(判据=姓名族属不明确 + 美国 Meta AI Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Meta AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第九作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29678,7 +29679,7 @@
 |:--|:--|
 | 姓名 | Max Jaderberg（`语言=英文(判据=英国/欧洲姓名 + 英国 Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，一作；arXiv:1711.09846v2；论文时 DeepMind）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
+| 代表论文 | Spatial Transformer Networks（**#1203** 一作；NIPS 2015，arXiv:1506.02025v3） · **Population Based Training of Neural Networks（#1232，一作；arXiv:1711.09846v2；论文时 DeepMind）** · **AlphaFold 3（#1565 共同资深/通讯；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 共同一作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | PDF 首页明文 `jaderberg@google.com`（2015 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31752,7 +31753,7 @@
 |:--|:--|
 | 姓名 | Wojciech M. Czarnecki（`语言=英文(判据=波兰姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Population Based Training of Neural Networks（**#1232** 四作；arXiv:1711.09846v2） |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 四作；arXiv:1711.09846v2） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 共同一作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31778,7 +31779,7 @@
 |:--|:--|
 | 姓名 | Tim Green（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Population Based Training of Neural Networks（**#1232** 八作；arXiv:1711.09846v2） · **AlphaFold 3（#1565 共同一作；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 八作；arXiv:1711.09846v2） · **AlphaFold 3（#1565 共同一作；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w）** · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第十二作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -31791,7 +31792,7 @@
 |:--|:--|
 | 姓名 | Iain Dunning（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
 | 机构 | 论文时 DeepMind, London, UK〔PDF 首页〕；现况未核 |
-| 代表论文 | Population Based Training of Neural Networks（**#1232** 九作；arXiv:1711.09846v2） |
+| 代表论文 | Population Based Training of Neural Networks（**#1232** 九作；arXiv:1711.09846v2） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 共同一作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37591,7 +37592,7 @@
 |:--|:--|
 | 姓名 | Damai Dai（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 5 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 5 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **A Survey on In-context Learning（#1580 第三作；EMNLP 2024 pp.1107–1128，DOI 10.18653/v1/2024.emnlp-main.64，arXiv:2301.00234v6；论文时 Peking University）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39099,7 +39100,7 @@
 |:--|:--|
 | 姓名 | Neil C. Rabinowitz（`语言=英文(判据=英语姓名族属 + Google DeepMind London)；未发信`） |
 | 机构 | 论文时 Google DeepMind London〔PDF 首页〕；现况未核 |
-| 代表论文 | Progressive Neural Networks（**#1336** 第 2 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） |
+| 代表论文 | Progressive Neural Networks（**#1336** 第 2 位共作（共同一作 ∗）（共 8 位）；arXiv 预印本 2016（v4 2022-10-22），arXiv:1606.04671v4） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第八作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | `ncr@google.com` / B（PDF 首页明文 2016 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44352,7 +44353,7 @@
 |:--|:--|
 | 姓名 | Zhiyong Wu（`语言=中文(判据=拼音姓名族属 + 南京大学/上海人工智能实验室 机构)；未发信`） |
 | 机构 | 论文时 Shanghai AI Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第七作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） |
+| 代表论文 | SeeClick: Harnessing GUI Grounding for Advanced Visual GUI Agents（**#1414** 第七作（共 7 位）；ACL 2024 pp.9313–9332，DOI `10.18653/v1/2024.acl-long.505`，arXiv:2401.10935v2） · **A Survey on In-context Learning（#1580 第九作；EMNLP 2024 pp.1107–1128，DOI 10.18653/v1/2024.emnlp-main.64，arXiv:2301.00234v6；论文时 Shanghai AI Laboratory）** |
 | 邮箱 | PDF 首页明文 `wuzhiyong@pjlab.org.cn`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49357,7 +49358,7 @@
 |:--|:--|
 | 姓名 | Tianyu Liu（`语言=中文(判据=拼音姓名族属 + 中国 Qwen Team, Alibaba Group 机构；未发信)`） |
 | 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
-| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 14 作者；arXiv:2409.12122v1） |
+| 代表论文 | Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（**#1471** 第 14 作者；arXiv:2409.12122v1） · **A Survey on In-context Learning（#1580 第十作；EMNLP 2024 pp.1107–1128，DOI 10.18653/v1/2024.emnlp-main.64，arXiv:2301.00234v6；论文时 Alibaba Group）** |
 | 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -58380,7 +58381,7 @@
 |:--|:--|
 | 姓名 | Charles Beattie（`英文(判据=英语姓名族属 + 英国机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind, London, UK〔Nature PDF 首页脚注〕；现况未核 |
-| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） |
+| 代表论文 | Accurate structure prediction of biomolecular interactions with AlphaFold 3（**#1565** 作者；Nature 630:493–500，2024，DOI 10.1038/s41586-024-07487-w） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第七作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** |
 | 邮箱 | Nature PDF 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -59110,5 +59111,280 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：SIREN 资深作者，隐式神经表示与计算成像 → serves **vision / designflow / pretrain / harness**；未发信：xianlun 无中文版（404 已核）+ PDF 明文旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4404. Luke Marris（待跟踪（只建档）· #1578 第四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luke Marris（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第四作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4405. Antonio Garcia Castaneda（待跟踪（只建档）· #1578 第六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antonio Garcia Castaneda（`语言=英文兜底(判据=西语姓名族属 + 英国 DeepMind 机构，非对应国家 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第六作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4406. Avraham Ruderman（待跟踪（只建档）· #1578 第十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Avraham Ruderman（`语言=英文兜底(判据=希伯来语姓名族属 + 英国 DeepMind 机构，英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4407. Nicolas Sonnerat（待跟踪（只建档）· #1578 第十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolas Sonnerat（`语言=英文兜底(判据=法语姓名族属 + 英国 DeepMind 机构，非对应国家 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十一作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4408. Louise Deason（待跟踪（只建档）· #1578 第十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Louise Deason（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十三作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4409. Joel Z. Leibo（待跟踪（只建档）· #1578 第十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joel Z. Leibo（`语言=英文兜底(判据=姓名族属不明确 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十四作；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4410. Thore Graepel（待跟踪（只建档）· #1578 第十八作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thore Graepel（`语言=英文兜底(判据=德语姓名族属 + 英国 DeepMind 机构，非对应国家 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 DeepMind, London, UK〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Human-level performance in 3D multiplayer games with population-based reinforcement learning（**#1578** 第十八作（末位）；Science 364(6443):859–865，2019，DOI `10.1126/science.aau6249`；arXiv:1807.01281v1） |
+| 邮箱 | PDF v1 未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：FTW 多智能体种群/PBT 资深作者 → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+### 4411. Timo Kaufmann（待跟踪（只建档）· #1579 第一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Timo Kaufmann（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 LMU Munich 机构；未发信)`） |
+| 机构 | 论文时 LMU Munich, MCML Munich〔PDF v3 首页〕；现况未核 |
+| 代表论文 | A Survey of Reinforcement Learning from Human Feedback（**#1579** 第一作；TMLR 2025，arXiv:2312.14925v3，DOI `10.48550/arXiv.2312.14925`） |
+| 邮箱 | `timo.kaufmann@ifi.lmu.de`（PDF v3 首页明文；2025 论文时，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 综述一作 → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4412. Paul Weng（待跟踪（只建档）· #1579 第二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Weng（`语言=中文(判据=中文姓氏族属 Weng + 中国 Duke Kunshan University 机构；given name 英文，按族属优先；未发信)`） |
+| 机构 | 论文时 Digital Innovation Research Center, Duke Kunshan University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | A Survey of Reinforcement Learning from Human Feedback（**#1579** 第二作；TMLR 2025，arXiv:2312.14925v3，DOI `10.48550/arXiv.2312.14925`） |
+| 邮箱 | `paul.weng@dukekunshan.edu.cn`（PDF v3 首页明文；2025 论文时，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 综述二作（昆山杜克）→ serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4413. Viktor Bengs（待跟踪（只建档）· #1579 第三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Viktor Bengs（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 DFKI 机构；未发信)`） |
+| 机构 | 论文时 German Research Center for Artificial Intelligence (DFKI)〔PDF v3 首页〕；现况未核 |
+| 代表论文 | A Survey of Reinforcement Learning from Human Feedback（**#1579** 第三作；TMLR 2025，arXiv:2312.14925v3，DOI `10.48550/arXiv.2312.14925`） |
+| 邮箱 | `viktor.bengs@dfki.de`（PDF v3 首页明文；2025 论文时，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 综述三作 → serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4414. Eyke Hüllermeier（待跟踪（只建档）· #1579 第四作（末位））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eyke Hüllermeier（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 德国 LMU Munich / DFKI 机构；未发信)`） |
+| 机构 | 论文时 LMU Munich, MCML Munich / DFKI Kaiserslautern〔PDF v3 首页〕；现况未核 |
+| 代表论文 | A Survey of Reinforcement Learning from Human Feedback（**#1579** 第四作（末位）；TMLR 2025，arXiv:2312.14925v3，DOI `10.48550/arXiv.2312.14925`） |
+| 邮箱 | `eyke@lmu.de`（PDF v3 首页明文；2025 论文时，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RLHF 综述末位（偏好学习/ML 资深作者）→ serves **posttrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4415. Qingxiu Dong（待跟踪（只建档）· #1580 第一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qingxiu Dong（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第一作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | `dqx@stu.pku.edu.cn`（PDF v6 首页明文；2024 论文时，仅记录） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述一作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 通讯明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4416. Lei Li（待跟踪（只建档）· #1580 第二作（PKU））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Li（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第二作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述二作（PKU）→ serves **pretrain / harness / data**；⚠️ 与既有 #2523 Lei Li（ByteDance AI Lab）及 #4424 Lei Li（CMU）同名不同人，未合并；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4417. Ce Zheng（待跟踪（只建档）· #1580 第四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ce Zheng（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第四作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述四作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4418. Jingyuan Ma（待跟踪（只建档）· #1580 第五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingyuan Ma（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第五作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述五作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4419. Rui Li（待跟踪（只建档）· #1580 第六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Li（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第六作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述六作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4420. Heming Xia（待跟踪（只建档）· #1580 第七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Heming Xia（`语言=中文(判据=中文姓名族属 + 香港理工大学机构；未发信)`） |
+| 机构 | 论文时 The Hong Kong Polytechnic University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第七作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述七作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4421. Jingjing Xu（待跟踪（只建档）· #1580 第八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingjing Xu（`语言=中文(判据=中文姓名族属 + 中国 ByteDance 机构；未发信)`） |
+| 机构 | 论文时 ByteDance〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第八作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述八作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4422. Baobao Chang（待跟踪（只建档）· #1580 第十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baobao Chang（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第十一作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述第十一作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4423. Xu Sun（待跟踪（只建档）· #1580 第十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Sun（`语言=中文(判据=中文姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第十二作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述第十二作 → serves **pretrain / harness / data**；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4424. Lei Li（待跟踪（只建档）· #1580 第十三作（CMU））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lei Li（`语言=中文(判据=中文姓名族属 + 美国 Carnegie Mellon University 机构；姓名族属优先；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University〔PDF v6 首页〕；现况未核 |
+| 代表论文 | A Survey on In-context Learning（**#1580** 第十三作；EMNLP 2024 pp.1107–1128，DOI `10.18653/v1/2024.emnlp-main.64`，arXiv:2301.00234v6） |
+| 邮箱 | PDF v6 首页未见个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 综述第十三作（CMU）→ serves **pretrain / harness / data**；⚠️ 与既有 #2523 Lei Li（ByteDance AI Lab）及 #4416 Lei Li（PKU）同名不同人，未合并；未发信：xianlun 无中文版（404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
 
 ---
