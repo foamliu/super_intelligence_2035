@@ -58,4 +58,4 @@
 | 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 91%·Step9000/59K Loss~1.57·2.2 s/s·ETA ~21:30·checkpoint-8000）。L2 GPU6：base_650k gsm8k=12% ✅/math=4% ✅/humaneval=24% ✅/mbpp 运行中。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。L2 eval 自动推进 mbpp→剩余项→650k 全套。research daily 12-30 建议纳入后续优化候选。 |
 | 阻塞 | 无。pipeline + L2 eval 均全自动。 |
-| 更新 | **2026-12-30 15:2x**：Stage1.5 推进中（Step9000/59K Loss~1.57·2.2 s/s·ETA ~21:30·checkpoint-8000）。L2 base_650k gsm8k=12% ✅/math=4% ✅/humaneval=24% ✅/mbpp 运行中。 |
+| 更新 | **2026-12-30 15:19**：Stage1.5 推进中（Step9850/59K Loss~2.0·2.2 s/s·ETA ~21:30·checkpoint-8000·下一 ckpt-10000）。L2 base_650k gsm8k=12% ✅/math=4% ✅/humaneval=24% ✅/mbpp 运行中。git merge origin/main ✅。 |
