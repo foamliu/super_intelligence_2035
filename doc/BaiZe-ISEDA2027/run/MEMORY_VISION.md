@@ -1,14 +1,13 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 13:3x · **心跳·650k Stage1.0 ✅完成·Stage1.5 已自动启动**：
-> ① **Stage1.0 完成**：13:35:33 exit=0 · avg loss 3.9724 · 9239s（~2.6h）· ckpt=`stage1.0_final/checkpoint-11994`（projector.pt 已存）。
-> ② **Stage1.5 已启动**：13:35:33 pipeline 自动拉起 · LoRA r=64 · max_steps=59000 · ~8h ETA · 日志 `logs/stage1.5_rice.log`（刚启动，模型加载中）。
-> ③ **pipeline 全自动**：Stage1.5(~8h)→Stage2(150K·~21h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
-> ④ **L2 base 对比 GPU6**：600k gsm8k=14.0% ✅ · 600k math=1.0% ✅ · humaneval 运行中（PID 2310035）· BBH sft_focused 运行中（PID 2287761）。
-> ⑤ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=L2 eval(4.9GB) · 7=vision Stage1.5(加载中)。
+> 🚀 opencode session 2026-12-30 13:4x · **心跳·650k Stage1.5 模型加载中·L2 humaneval 出分**：
+> ① **Stage1.5 启动中**：PID 2323962 · 7min · 模型权重已加载(391/391) · "Building model..." · GPU7 尚未上卡(RSS=1.75GB 增长中) · 日志 `logs/stage1.5_rice.log`。
+> ② **pipeline 全自动**：Stage1.5(~8h)→Stage2(150K·~21h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
+> ③ **L2 base 600k 新出分**：gsm8k=14% · math=1% · **humaneval=30%** ✅(新) · mbpp 运行中(PID 2324379)。
+> ④ **L2 sft_focused@1500**：gsm8k=29% · humaneval=33% · math=21% · mbpp=1% · bbh 运行中(PID 2325326)。
+> ⑤ **GPU**：0-3=sglang · 4-5=posttrain SFT(100%) · 6=L2 eval · 7=vision Stage1.5(加载中)。
 > ⑥ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
-> ⑦ **research daily 12-30**：vision 建议=跨模态蒸馏先修评测工具(已闭合)·behavior-preserving 权重插值·MInference 稀疏 prefill — 后两者为后续实验参考，本轮不动。
-> **WAITING: 0**（650k pipeline Stage1.5 运行中 + L2 eval 运行中 · 自动推进 · 待全部完成后出报告）。
+> **WAITING: 0**（pipeline + L2 eval 均自动推进 · 待完成后出报告）。
 
 > 📦 12-30 04:3x~12:3x 心跳（watcher 自动启动 650k pipeline + Stage1 推进 + eval_rice.py bug 修复）已归档至 `daily-memories-vision/2026-12-30.md`。
 
