@@ -1,15 +1,15 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 18:3x · **心跳·650k pipeline 健康推进·Stage1.5 Step34150/59K（57.9%·ETA~22:00）·GPU7 99% 32GB·Loss~1.5-2.4 + 训练数据审计完成**：
+> 🚀 opencode session 2026-12-30 18:4x · **心跳·650k pipeline 健康推进·Stage1.5 Step35750/59K（60.6%·ETA~21:45）·GPU7 99% 32GB·Loss~1.5-2.4**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline 运行中**（GPU7 PID 2323962·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step34150/59000（57.9%）** · Speed ~2.1 samples/s · Loss ~1.5-2.4 · Stage1.5 ETA ~22:00 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。
+> ② **650k+RiCEViT pipeline 运行中**（GPU7 PID 2323962·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step35750/59000（60.6%）** · Speed ~2.1 samples/s · Loss ~1.5-2.4 · Stage1.5 ETA ~21:45 → Stage2(150K·~20h) → 13 benchmark eval。总 ETA ≈ **12-31 晚**。OOM warning 非致命（训练持续推进）。
 > ③ **训练数据审计完成**（调研报告 Step 2·落盘 `baize2b_mllm_630k/data_audit_report.json`）：Stage1=纯 captioning 无专项；Stage1.5=OCR 54%+OBELICS 46%（但 OCR 数据为 caption 格式非任务指令）；Stage2=counting 5.1%/chart 0.7%/ocr 5.5% — 解释 CountBench=14%/ChartQA=8%/OCRBench=1% 短板。
-> ④ **评测响应分析**：OCRBench 1% = 模型输出描述而非 OCR（能力不足）；CountBench 14% = 答案后冗余文本致匹配失败（部分评测问题）；InfoVQA 0% = 信息提取极弱（能力不足）；WaveView 14.17% = check.py 自定义判分正常。
-> ⑤ **eval_rice.py 不改**：保持与 600k 基线可比；650k pipeline 完成后单独跑 eval improvement 实验（任务明确 prompt + 响应截断 + repetition_penalty）。
-> ⑥ **GPU**：0-3=sglang · 4-5=posttrain · 6=idle · 7=vision Stage1.5(99%·32GB)。
+> ④ **eval_rice.py 不改**：保持与 600k 基线可比；650k pipeline 完成后单独跑 eval improvement 实验。
+> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=idle · 7=vision Stage1.5(99%·32GB)。
+> ⑥ **research daily 12-30**：vision 建议 #2612.44510（修评测工具+权重插值）/ #1516（MInference 稀疏 prefill）纳入后续优化候选（pipeline 完成后实施）。
 > **WAITING: 0**（pipeline 自动推进 · 待 Stage1.5→Stage2→eval 完成后出报告）。
 
-> 📦 12-30 04:3x~18:2x 心跳已归档至 `daily-memories-vision/2026-12-30.md`。
+> 📦 12-30 04:3x~18:3x 心跳已归档至 `daily-memories-vision/2026-12-30.md`。
 
 > 🚀 opencode session 2026-12-30 18:0x · **心跳·650k pipeline 健康推进·Stage1.5 Step30300/59K（51.4%·ETA~21:35）·GPU7 99% 32GB·Loss~1.3-2.4**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
