@@ -1,5 +1,5 @@
 WAITING: 0
-> 📋 **心跳（18:53·12-30·无新令·训练健康✅）**：训练**未崩**·iter **656000 ✅ 已落盘 →658000 途中/700000**（master.log 18:53 仍写·step **7.76–8.46s≈7.9s**·TFLOP/s **857–934**·tail400 **0 NaN/skip**）·latest_checkpointed_iteration.txt=656000·**inbox 无 pretrain 令**（RUN 372=通知 posttrain/vision·373/374 TARGET .29=harness 只读，非本线；`.last_run_id.12`=372/.17=374）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（`.29` autoq 活 sleeping 等 660000·`.12` 无 autoq ✅）·train 活（`.12` rank0 `train.sh s1` PID **1987411** + `.29` ssh worker **1995247**·blockwise FP8+flash 冻结未变·**双机 16 卡核验** ✅）·`.12` mem available ~44G（S2 32-worker 固有）·next **ckpt 658000 / eval 660000**
+> 📋 **心跳（18:56·12-30·无新令·训练健康✅）**：训练**未崩**·iter **656000 ✅ 已落盘 →658000 途中/700000**（master.log 18:55 仍写·step **7.99–8.16s≈8.0s**·TFLOP/s **888–908**·tail400 **0 NaN/skip**）·latest_checkpointed_iteration.txt=656000·**inbox 无 pretrain 令**（RUN 372=通知 posttrain/vision·373/374 TARGET .29=harness 只读，非本线；`.last_run_id.12`=372）·**L1 650000 ✅ 61.75% / L2 650000 ✅ 20.50%**（`.29` autoq 活 L1 PID **97595**/L2 PID **142835** sleeping 等 660000·`.12` 无 autoq ✅）·train 活（`.12` rank0 `train.sh s1` PID **1987411** + `.29` ssh worker **1995247**·blockwise FP8+flash 冻结未变）·next **ckpt 658000 / eval 660000**
 > 📦 18:50 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:43 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 18:39/18:36 心跳已归档 → daily-memories/2026-12-30.md。
