@@ -53,7 +53,8 @@ class OpenCodeTB(TBBaseAgent):
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         opts = self._opts(OpenCodeTBOptions, kwargs)
-        self._opencode_version = opts.opencode_version or "latest"
+        # 锁 v1.19.6（v2.4 有 tools.edit() 不写文件 bug，2026-11-27 运维令）。
+        self._opencode_version = opts.opencode_version or "1.19.6"
         self._timeout = opts.timeout or TB_AGENT_TIMEOUT
         # Provider/model format: gw/<model> per opencode.json convention
         self._opencode_model = f"gw/{self._tb_model}"
@@ -75,9 +76,14 @@ class OpenCodeTB(TBBaseAgent):
         by _install_node.
         """
         await self._install_node(environment)
+        pkg = (
+            f"opencode-ai@{self._opencode_version}"
+            if self._opencode_version and self._opencode_version != "latest"
+            else "opencode-ai"
+        )
         await self.exec_as_root(
             environment,
-            command="npm install -g opencode-ai 2>&1 | tail -5",
+            command=f"npm install -g {pkg} 2>&1 | tail -5",
         )
         result = await environment.exec(command="opencode version 2>&1 || true")
         self._version = result.stdout.strip() or "unknown"
