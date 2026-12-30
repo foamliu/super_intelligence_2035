@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [11:44] **wake3695 · 心跳**: 全线健康，无新令。2 SFT 推进: focused_150k step~2880/4687=61.5% ETA~17:55(ckpt@2500, next@3000) / metamath_394k step~3910/12311=31.8% ETA~09:17 12-31(ckpt@3500, next@4000)。**focused@1500 L2 进展**: GSM8K=0.29+MATH=0.21+HumanEval=0.33 DONE, mbpp RUNNING(PID2233380), bbh/mmlu pending(wait_l2_v4 接管)。base 600k+650k L2 gsm8k eval RUNNING(PID2224361/2224362, CPU-only)。wait_focused_then_650k_sft.sh(PID2200386) 活→等 focused done 自动起 balanced_295k on 650k base→L2 6/6。wait_l2_v4(PID1867676 @9.7h) 活。relay 活(PID1987110 @6.2h)。posttrain loop 活(PID1883074 @9.2h)。vision.17 活(GPU7=33G 100%)。GPU4=focused 100%, GPU5=metamath 100%, GPU6=idle(CPU eval)。inbox RUN_ID374=target .29 harness(非 posttrain)。leaderboard: best=balanced_295k_600k=37.5%, 2nd=metamath_200k_oh=35.3%, base=23.5%, target=58.5%(MiniCPM5-2B)。**下轮**: 监控 2 SFT + 3 CPU evals; focused done(~17:55)→wait_l2_v4 final L2 6/6 + wait_focused_then_650k 起 650k SFT; metamath done(~09:17 12-31)→final L2 6/6。
+> [11:56] **wake3696 · 心跳**: 全线健康，无新令。2 SFT 推进: focused_150k step~2940/4687=62.7% ETA~19:30(ckpt@2500@10:18, next@3000) / metamath_394k step~4030/12311=32.7% ETA~09:30 12-31(ckpt@4000@11:51, next@4500)。**focused@1500 L2 进展**: GSM8K=0.29+MATH=0.21+HumanEval=0.33 DONE, mbpp RUNNING(PID2233380 @1h35m), bbh/mmlu pending(wait_l2_v4 接管)。base 600k+650k L2 gsm8k eval RUNNING(PID2224361/2224362, CPU-only @1h20m)。wait_focused_then_650k_sft.sh(PID2200386) 活→等 focused done 自动起 balanced_295k on 650k base→L2 6/6。wait_l2_v4(PID1867676 @9.9h) 活。relay 活(PID1987110 @6.4h)。posttrain loop 活(PID1883074 @9.5h)。vision.17 活(GPU7=39.8G 100%)。GPU4=focused 100%, GPU5=metamath 100%, GPU6=idle(CPU eval)。inbox RUN_ID374=target .29 harness(非 posttrain)。leaderboard: best=balanced_295k_600k=37.5%, 2nd=metamath_200k_oh=35.3%, base=23.5%, target=58.5%(MiniCPM5-2B)。**下轮**: 监控 2 SFT + 3 CPU evals; focused done(~19:30)→wait_l2_v4 final L2 6/6 + wait_focused_then_650k 起 650k SFT; metamath done(~09:30 12-31)→final L2 6/6。
 
 > 📦 **wake3624~3694（2026-12-30 02:1x~11:39 · 心跳 · 已归档）**：2 SFT 健康(metamath step250→3910 / focused step190→2880); ckpt@500~@3500(metamath)+@500~@2500(focused) 落盘; L2 intermediate(focused@1500) GSM8K=0.29+MATH=0.21+HumanEval=0.33 DONE→mbpp RUNNING; 650k ckpt 用户令已读+确认落盘; wait_focused_then_650k_sft.sh 起(PID2200386); base 600k+650k L2 eval 起(PID2224350); relay 活; loop/vision.17 活; 无新令。
 >
@@ -100,9 +100,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~2220/4687=47.4% 12.6s/step ETA~8.6h→~17:57 12-30 | ✅ running |
-| 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~3020/12311=24.5% 9.3s/step ETA~23.9h→~09:15 12-31 | ✅ running |
-| 6 | **3 CPU-only L2 evals 并行**: ① focused@1500 humaneval(PID2174239 @1h) ② **600k base L2 6/6**(PID2224353 gsm8k起) ③ **650k base L2 6/6**(PID2224354 gsm8k起). wait_l2_v4(PID1867676) 等 2 SFT done 后自动起 L2. | ✅ eval/waiting |
+| 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~2940/4687=62.7% 12.6s/step ETA~7.7h→~19:30 12-30 | ✅ running |
+| 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~4030/12311=32.7% 9.4s/step ETA~21.7h→~09:30 12-31 | ✅ running |
+| 6 | **3 CPU-only L2 evals 并行**: ① focused@1500 mbpp(PID2233380 @1h35m) ② **600k base gsm8k**(PID2224362 @1h20m) ③ **650k base gsm8k**(PID2224361 @1h20m). wait_l2_v4(PID1867676) 等 2 SFT done 后自动起 L2. | ✅ eval/waiting |
 | 7 | vision MLLM stage1 训练(PID2188755, 650k ckpt 作 llm_path, 33G) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
