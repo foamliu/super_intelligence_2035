@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 07:0x · r682 · 07:00 时窗）**：作者 **4634** 人（编号最大 **4634**，本轮 **+12**）：`#1611 GhostNet: More Features from Cheap Operations` → 新 **#4623 Kai Han / #4624 Yunhe Wang / #4625 Qi Tian / #4626 Jianyuan Guo / #4627 Chunjing Xu / #4628 Chang Xu**（6；Huawei Noah's Ark Lab / Peking University / University of Sydney；只建档）；`#1612 Deep Learning with Limited Numerical Precision` → 新 **#4629 Suyog Gupta / #4630 Ankur Agrawal / #4631 Kailash Gopalakrishnan / #4632 Pritish Narayanan**（4；IBM Research - T.J. Watson / IBM Research - Almaden；只建档）；`#1613 ARC: A Self-Tuning, Low Overhead Replacement Cache` → 新 **#4633 Nimrod Megiddo / #4634 Dharmendra S. Modha**（2；IBM Almaden Research Center；只建档）；X 已核验 **252** 不变（新 12 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 06:0x · r681 · 06:00 时窗）**：作者 **4622** 人（编号最大 **4622**，本轮 **+3**）：`#1608 Improved Regularization of Convolutional Neural Networks with Cutout` → 新 **#4620 Terrance DeVries / #4621 Graham W. Taylor**（2；University of Guelph / CIFAR & Vector Institute；只建档）；`#1609 The Case for Energy-Proportional Computing` → 新 **#4622 Urs Hölzle**（1；Google；只建档；既有 **#927 Luiz André Barroso** 增补 #1609 代表作）；`#1610 Dominant Resource Fairness` → 0 新（既有 **#1186 Ali Ghodsi / #346 Matei Zaharia / #1184 Benjamin Hindman / #1185 Andy Konwinski / #1042 Scott Shenker / #1003 Ion Stoica** 增补 #1610 代表作）；X 已核验 **252** 不变（新 3 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 04:0x · r679 · 04:00 时窗）**：作者 **4608** 人（编号最大 **4608**，本轮 **+17**）：`#1602 Scalable high performance main memory system using phase-change memory technology` → 新 **#4592 Moinuddin K. Qureshi / #4593 Vijayalakshmi Srinivasan / #4594 Jude A. Rivers**（3；IBM Research；只建档）；`#1603 Tiresias: A GPU Cluster Manager for Distributed Deep Learning` → 新 **#4595 Juncheng Gu / #4596 Kang G. Shin / #4597 Yibo Zhu / #4598 Myeongjae Jeon / #4599 Junjie Qian / #4600 Hongqiang Liu / #4601 Chuanxiong Guo**（7；University of Michigan / Microsoft / Bytedance / UNIST / Alibaba；只建档；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作）；`#1604 Splitwise: Efficient Generative LLM Inference Using Phase Splitting` → 新 **#4602 Pratyush Patel / #4603 Esha Choukse / #4604 Chaojie Zhang / #4605 Aashaka Shah / #4606 Íñigo Goiri / #4607 Saeed Maleki / #4608 Ricardo Bianchini**（7；University of Washington / Microsoft；只建档）；X 已核验 **252** 不变（新 17 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 02:0x · r677 · 02:00 时窗）**：作者 **4578** 人（编号最大 **4578**，本轮 **+36**）：`#1596 VoxelNet` → 新 **#4543 Yin Zhou / #4544 Oncel Tuzel**（2；Apple Inc；只建档）；`#1597 MLPerf Inference Benchmark` → 新 **#4545–#4577**（33；Harvard / Intel / Google / Microsoft / Facebook / NVIDIA / Qualcomm / Stanford 等 28 家机构；只建档；既有 **#1261 Vijay Janapa Reddi / #1237 Christine Cheng / #1254 David Kanter / #1236 Peter Mattson / #1265 Carole-Jean Wu / #1238 Cody Coleman / #1239 Greg Diamos / #1263 Tom St. John / #1256 Jeffery Liao / #980 Francisco Massa / #209 Paulius Micikevicius / #1259 Gennady Pekhimenko / #1240 Hanlin Tang / #1266 Lingjie Xu** 增补 #1597 代表作）；`#1598 MobileViT` → 新 **#4578 Sachin Mehta**（1；Apple；只建档；既有 **#2284 Mohammad Rastegari** 增补 #1598 代表作）；X 已核验 **252** 不变（新 36 人均未找到 X，不猜）。
@@ -61688,3 +61689,159 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4623. Kai Han（待跟踪（只建档）· **#1611** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kai Han（`语言=中文(判据=中文姓名族属 + 中国 Huawei Noah's Ark Lab 机构；未发信)`） |
+| 机构 | Huawei Noah's Ark Lab（论文时；PDF v2 首页） |
+| 代表论文 | GhostNet: More Features from Cheap Operations（**#1611** 一作；CVPR 2020，arXiv:1911.11907v2） |
+| 邮箱 | kai.han@huawei.com（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4624. Yunhe Wang（待跟踪（只建档）· **#1611** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunhe Wang（`语言=中文(判据=中文姓名族属 + 中国 Huawei Noah's Ark Lab 机构；未发信)`） |
+| 机构 | Huawei Noah's Ark Lab（论文时；PDF v2 首页） |
+| 代表论文 | GhostNet: More Features from Cheap Operations（**#1611** 二作；CVPR 2020，arXiv:1911.11907v2） |
+| 邮箱 | yunhe.wang@huawei.com（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4625. Qi Tian（待跟踪（只建档）· **#1611** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qi Tian（`语言=中文(判据=中文姓名族属 + 中国 Huawei Noah's Ark Lab 机构；未发信)`） |
+| 机构 | Huawei Noah's Ark Lab（论文时；PDF v2 首页） |
+| 代表论文 | GhostNet: More Features from Cheap Operations（**#1611** 三作；CVPR 2020，arXiv:1911.11907v2） |
+| 邮箱 | tian.qi1@huawei.com（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4626. Jianyuan Guo（待跟踪（只建档）· **#1611** 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianyuan Guo（`语言=中文(判据=中文姓名族属 + 中国 Peking University 机构；未发信)`） |
+| 机构 | Peking University（论文时；PDF v2 首页） |
+| 代表论文 | GhostNet: More Features from Cheap Operations（**#1611** 四作；CVPR 2020，arXiv:1911.11907v2） |
+| 邮箱 | jyguo@pku.edu.cn（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4627. Chunjing Xu（待跟踪（只建档）· **#1611** 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chunjing Xu（`语言=中文(判据=中文姓名族属 + 中国 Huawei Noah's Ark Lab 机构；未发信)`） |
+| 机构 | Huawei Noah's Ark Lab（论文时；PDF v2 首页） |
+| 代表论文 | GhostNet: More Features from Cheap Operations（**#1611** 五作；CVPR 2020，arXiv:1911.11907v2） |
+| 邮箱 | xuchunjing@huawei.com（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4628. Chang Xu（待跟踪（只建档）· **#1611** 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chang Xu（`语言=中文(判据=中文姓名族属 + 澳大利亚 University of Sydney 机构，名字族属优先；未发信)`） |
+| 机构 | University of Sydney（论文时；PDF v2 首页） |
+| 代表论文 | GhostNet: More Features from Cheap Operations（**#1611** 六作；CVPR 2020，arXiv:1911.11907v2） |
+| 邮箱 | c.xu@sydney.edu.au（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4629. Suyog Gupta（待跟踪（只建档）· **#1612** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Suyog Gupta（`语言=英文(判据=南亚姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Deep Learning with Limited Numerical Precision（**#1612** 一作；ICML 2015，arXiv:1502.02551v1） |
+| 邮箱 | suyog@us.ibm.com（PDF 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1502.02551`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4630. Ankur Agrawal（待跟踪（只建档）· **#1612** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ankur Agrawal（`语言=英文(判据=南亚姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Deep Learning with Limited Numerical Precision（**#1612** 二作；ICML 2015，arXiv:1502.02551v1） |
+| 邮箱 | ankuragr@us.ibm.com（PDF 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1502.02551`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4631. Kailash Gopalakrishnan（待跟踪（只建档）· **#1612** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kailash Gopalakrishnan（`语言=英文(判据=南亚姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Deep Learning with Limited Numerical Precision（**#1612** 三作；ICML 2015，arXiv:1502.02551v1） |
+| 邮箱 | kailash@us.ibm.com（PDF 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1502.02551`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4632. Pritish Narayanan（待跟踪（只建档）· **#1612** 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pritish Narayanan（`语言=英文(判据=南亚姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | IBM Research - Almaden（论文时；OpenAlex / PDF 首页） |
+| 代表论文 | Deep Learning with Limited Numerical Precision（**#1612** 四作；ICML 2015，arXiv:1502.02551v1） |
+| 邮箱 | pnaraya@us.ibm.com（PDF 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1502.02551`、`v1`、`v2` 404 已核）⇒ 只建档。 | |
+
+### 4633. Nimrod Megiddo（待跟踪（只建档）· **#1613** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nimrod Megiddo（`语言=英文兜底(判据=以色列姓名族属 + 美国 IBM Almaden 机构；未发信)`） |
+| 机构 | IBM Almaden Research Center（论文时；PDF 首页） |
+| 代表论文 | ARC: A Self-Tuning, Low Overhead Replacement Cache（**#1613** 一作；USENIX FAST '03 pp.115–130） |
+| 邮箱 | megiddo@almaden.ibm.com（PDF 首页明文；2003 年地址，仅记录、未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）⇒ 只建档。 | |
+
+### 4634. Dharmendra S. Modha（待跟踪（只建档）· **#1613** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dharmendra S. Modha（`语言=英文兜底(判据=南亚姓名族属 + 美国 IBM Almaden 机构；未发信)`） |
+| 机构 | IBM Almaden Research Center（论文时；PDF 首页） |
+| 代表论文 | ARC: A Self-Tuning, Low Overhead Replacement Cache（**#1613** 二作；USENIX FAST '03 pp.115–130） |
+| 邮箱 | dmodha@almaden.ibm.com（PDF 首页明文；2003 年地址，仅记录、未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）⇒ 只建档。 | |

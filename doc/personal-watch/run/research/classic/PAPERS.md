@@ -24004,95 +24004,31 @@
 
 ## 1599. Neural scene representation and rendering（GQN · 无监督多视图场景表示 · Science 2018）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Neural scene representation and rendering |
-| 作者（前 3） | S. M. Ali Eslami · Danilo Jimenez Rezende · Frederic Besse（共 **22** 位；论文时 **Google DeepMind（United Kingdom）**〔OpenAlex〕；无公开个人邮箱；新增 **#4579–#4588**（10）；既有 **#1723 / #1913 / #4406 / #2921 / #4525 / #36 / #1836 / #31 / #30 / #2922 / #4532 / #1728** 增补 #1599 代表作） |
-| 年份 | **2018**（Science 360(6394):1204–1210，published **2018-06-15**〔Crossref〕；无 arXiv 条目） |
-| 会议 / 期刊 | **Science**（AAAS；vol. 360, issue 6394, pp. 1204–1210；DOI `10.1126/science.aar6170`；OpenAlex `article`（W2808492412；2018；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **725**（W2808492412；article；2018；查询日 **2026-12-31**）/ Crossref **368**（DOI `10.1126/science.aar6170`；2018；查询日 2026-12-31）/ Semantic Scholar **695**（查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | **无 arXiv** ｜ DOI <https://doi.org/10.1126/science.aar6170> ｜ DOI 解析 `302` → `science.org/doi/10.1126/science.aar6170`；`-L` 落页 `403`（付费墙，**PDF 未取**，正文未逐字核；摘要据 OpenAlex 已核） |
-| 一句话贡献 | 据 OpenAlex 摘要（摘要已核）：提出 **生成式查询网络（Generative Query Network, GQN）** —— 机器只用自身传感器学场景表示：输入同一场景不同视点的图像，构造内部表示，并预测此前**未观测视点**下该场景的外观；无需人工标签或领域知识即可做表示学习。作者定位：把「场景表示 = 把视觉感知数据压缩成简洁描述」变成无监督训练问题。局限：作者自报、未复现；PDF 未取，具体网络结构与数值指标未逐字核。 |
-| 与我们工作的关系 | **vision（主 · 无监督多视图表征）**：用「不同视点输入 → 未见视点预测」做自监督目标 ⇒ <b>动作</b>：vision 线在预注册里加一条「多视图一致性预训练 vs 有标签对比」对照，评测分「已见视点重建」与「未见视点预测」两档。<br>**designflow（主 · 多视角/未见区域预测的代理任务）**：把 GQN 式「观测→未见视角预测」迁移到版图/器件多视角表征 ⇒ <b>动作</b>：designflow 线为版图多视图数据定义「已见视角 → 未见视角」代理任务，再把表征接到下游 DRC/等价性判分，不把预测误差当最终指标。<br>**data（辅 · 视点采样与覆盖）**：训练时视点如何采样、如何保证未见视点不过偏 ⇒ <b>动作</b>：data 线数据卡登记视点采样策略、训练/评测视点划分与覆盖范围。<br>**harness（辅 · 双档评测）**：已见 vs 未见视点要分报 ⇒ <b>动作</b>：harness 线多视图评测卡固定「已见重建 / 未见预测」两档并禁止混报。<br>**pretrain（辅 · 自监督目标）**：无标签视图预测可作为统一自监督预训练目标 ⇒ <b>动作</b>：pretrain 线在视觉预训练对照表登记该自监督目标的输入/输出与算力预算。<br>**zhulong（辅 · 推理成本口径）**：成本随输入视点数与查询视点数变化 ⇒ <b>动作</b>：zhulong 成本表按「上下文图像数 × 渲染查询数」登记推理开销。<br>**posttrain / SLM**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r678） |
-| 核验状态 | 条目级查重 0（`Neural scene representation and rendering` / `Generative Query Network` / `aar6170` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv 条目；OpenAlex `200`（725；W2808492412；article；2018；摘要已核）；Crossref `200`（368；DOI `10.1126/science.aar6170`；Science 360(6394):1204–1210；2018-06-15）；Semantic Scholar `200`（695；22 作者）；DOI 解析 `302` → science.org，`-L` `403`（付费墙）；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：GQN（无监督多视图场景表示；输入不同视点图像→预测未见视点；Science 2018；OA 725 / S2 695 / CR 368）→ serves **vision / designflow / data / harness / pretrain / zhulong**；语言（判据=姓名族属+机构）：S. M. Ali Eslami 英文兜底（伊朗姓名族属 + 英国 Google DeepMind）；Frederic Besse / Fabio Viola / Marta Garnelo / Karol Gregor / David P. Reichert / Lars Buesing / Théophane Weber / Dan Rosenbaum 英文兜底；Matthew M. Botvinick 英文（英语姓名族属 + 英国机构）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r682 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
 ## 1600. SILT: a memory-efficient, high-performance key-value store（SILT · 闪存 KV 存储 · SOSP 2011）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | SILT: a memory-efficient, high-performance key-value store |
-| 作者（前 3） | Hyeontaek Lim · Bin Fan · David G. Andersen（共 **4** 位；+ Michael Kaminsky；论文时 **Carnegie Mellon University / Intel Labs**〔OpenAlex〕；无公开个人邮箱；新增 **#4589 Hyeontaek Lim**；既有 **#1544 Bin Fan / #1201 David G. Andersen / #1545 Michael Kaminsky** 增补 #1600 代表作） |
-| 年份 | **2011**（SOSP '11，2011-10-23；无 arXiv 条目） |
-| 会议 / 期刊 | **ACM SOSP '11**（Proceedings of the Twenty-Third ACM Symposium on Operating Systems Principles，Cascais, Portugal，pp. 1–13；DOI `10.1145/2043556.2043558`；OpenAlex `conference-paper`（W2077850713；2011；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **403**（W2077850713；conference-paper；2011；查询日 **2026-12-31**）/ Crossref **235**（DOI `10.1145/2043556.2043558`；2011；查询日 2026-12-31）/ Semantic Scholar **356**（查询日 2026-12-31；禁跨源比较）— ＜500，但属**存储/KV 索引本领域权威/奠基**（单节点数十亿条目、0.7 B/entry）⇒ 按判据②④收录 |
-| arXiv / DOI | **无 arXiv** ｜ DOI <https://doi.org/10.1145/2043556.2043558> ｜ DOI 解析 `302` → `dl.acm.org/doi/10.1145/2043556.2043558`；`-L` `403`（未取到 PDF），Unpaywall 标记 bronze 但 PDF 端点 `403`（**PDF 未取**，正文未逐字核；摘要据 OpenAlex 已核） |
-| 一句话贡献 | 据 OpenAlex 摘要（摘要已核）：提出 **SILT（Small Index Large Table）** —— 基于 flash 存储的内存高效、高性能 KV 存储系统，单节点可服务数十亿 key-value 条目；**每条目仅 0.7 字节 DRAM**，平均**每次查询 1.01 次 flash 读**。贡献：(1) 三种不同侧重（内存效率 vs 写友好）的基础 KV store；(2) 将其组合成 SILT 系统；(3) 参数调优解析模型；作者报：在商品桌面 + flash 上提供与当时高性能 KV 系统相当吞吐时，内存省 **1–2 个数量级**。局限：作者自报、未复现；PDF 未取。 |
-| 与我们工作的关系 | **data（主 · 索引内存与读放大口径）**：0.7 B/entry 与 1.01 flash reads/query 两个口径可直接抄 ⇒ <b>动作</b>：data 线为去重/元数据 KV 索引登记「每条目 DRAM 字节数」与「每次查询平均 flash 读次数」两列，并注明工作负载读写比。<br>**zhulong（主 · 内存/存储/计算三方成本分列）**：三种基础 store 按内存效率与写友好取舍、再用解析模型调参 ⇒ <b>动作</b>：zhulong 成本表把内存、存储、计算三列分开记，并登记「写友好 vs 内存效率」档位选择，不只报总吞吐。<br>**harness（辅 · 同吞吐约束下的资源指标）**：对比系统需在相当吞吐下报内存 ⇒ <b>动作</b>：harness 线 KV/存储类评测卡在吞吐外增报「同吞吐下 DRAM 占用」与平均读次数。<br>**pretrain（辅 · 大语料索引预算）**：海量语料/去重索引的 DRAM 预算 ≤ 每 entry 亚字节量级 ⇒ <b>动作</b>：pretrain 线数据管线登记索引内存预算与单条成本，超预算先降索引精度再用磁盘。<br>**SLM（辅 · 端侧 KV 内存预算）**：单节点数十亿条目在商品机上的内存效率 ⇒ <b>动作</b>：SLM 线端侧 KV/缓存服务按 0.7 B/entry 量级做内存预算与落盘策略登记。<br>**vision / designflow / posttrain**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r678） |
-| 核验状态 | 条目级查重 0（`SILT` / `2043556.2043558` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv 条目；OpenAlex `200`（403；W2077850713；conference-paper；2011；摘要已核）；Crossref `200`（235；DOI `10.1145/2043556.2043558`；SOSP '11 pp.1–13；2011-10-23）；Semantic Scholar `200`（356；4 作者）；DOI 解析 `302` → dl.acm.org，`-L` `403`；Unpaywall `is_oa=true` / bronze，PDF URL `dl.acm.org/doi/pdf/...` 实测 `403`；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：SILT（闪存 KV；0.7 B/entry DRAM；1.01 flash reads/query；内存省 1–2 个数量级；SOSP 2011；OA 403 / S2 356 / CR 235，按本领域权威收录）→ serves **data / zhulong / harness / pretrain / SLM**；语言（判据=姓名族属+机构）：Hyeontaek Lim 한국어（韩国姓名族属 + 美国 CMU）；Bin Fan 中文（华人姓名族属 + CMU）；David G. Andersen 英文（英语姓名族属 + CMU）；Michael Kaminsky 英文；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r682 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
 ## 1601. MIS: A Multiple-Level Logic Optimization System（多级逻辑综合 · IEEE TCAD 1987）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | MIS: A Multiple-Level Logic Optimization System |
-| 作者（前 3） | Robert K. Brayton · Richard L. Rudell · Alberto L. Sangiovanni-Vincentelli（共 **4** 位；+ Albert R. Wang；论文时 **University of California, Berkeley**〔OpenAlex〕；无公开个人邮箱；新增 **#4590 Richard L. Rudell / #4591 Albert R. Wang**；既有 **#664 Robert K. Brayton / #748 Alberto L. Sangiovanni-Vincentelli** 增补 #1601 代表作） |
-| 年份 | **1987**（IEEE TCAD 6(6):1062–1081，1987-11；无 arXiv 条目） |
-| 会议 / 期刊 | **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems**（vol. 6, issue 6, pp. 1062–1081；DOI `10.1109/TCAD.1987.1270347`；OpenAlex `article`（W2036887642；1987；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **1,151**（W2036887642；article；1987；查询日 **2026-12-31**）/ Crossref **818**（DOI `10.1109/TCAD.1987.1270347`；1987；查询日 2026-12-31）/ Semantic Scholar **1,126**（查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | **无 arXiv** ｜ DOI <https://doi.org/10.1109/TCAD.1987.1270347> ｜ DOI 解析 `302` → `ieeexplore.ieee.org/document/1270347/`；落页 `202`（bot 校验/付费墙，**PDF 未取**，正文未逐字核；摘要据 OpenAlex 已核） |
-| 一句话贡献 | 据 OpenAlex 摘要（摘要已核）：**MIS** 是交互式 + 批处理的多级逻辑综合与最小化系统：从宏单元高层描述抽出的组合逻辑出发，生成保持**输入-输出行为**的多级优化逻辑方程；含快速与更优（较慢）两版**面积最小化**算法，以及满足系统级时序约束的**全局时序优化**算法；给出用于指定逻辑与 **don't-cares** 的输入语言示例，并在工业芯片的部分模块上与传统手工设计做对比重综合。局限：作者自报、未复现；PDF 未取。 |
-| 与我们工作的关系 | **designflow（主 · 综合类判分硬门槛）**：MIS 的第一原则是「优化后仍保持 I/O 行为」⇒ <b>动作</b>：designflow 线在 L1–L5 综合类题目的判分脚本里，把「功能等价（I/O 行为保持）」设为硬门槛，面积/时序只作次级分，禁止只比 PPA。<br>**harness（辅 · 等价性检查 + 双轴分报）**：⇒ <b>动作</b>：harness 线对综合输出先跑形式等价性检查（等价才计分），再分报面积与时序两轴，缺一不可。<br>**pretrain（辅 · 保行为变换作预训练信号）**：多级逻辑优化是「保行为的结构化变换」⇒ <b>动作</b>：pretrain 线可把「多级逻辑重写保持等价」作为电路/代码表示学习的预训练目标或数据增强，记录 don't-care 规范。<br>**data（辅 · 规范与输入语言）**：含逻辑与 don't-cares 的输入语言 ⇒ <b>动作</b>：data 线数据卡登记逻辑描述输入格式、don't-care 规范与来源许可。<br>**zhulong（辅 · fast vs optimal 两档时间-质量口径）**：快速算法与较慢更优算法并存 ⇒ <b>动作</b>：zhulong 成本表对同类优化器登记「fast / optimal」两档的时间-质量曲线，不只报最终质量。<br>**vision / posttrain / SLM**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r678） |
-| 核验状态 | 条目级查重 0（`MIS: A Multiple-Level Logic Optimization System` / `1270347` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv 条目；OpenAlex `200`（1,151；W2036887642；article；1987；摘要已核）；Crossref `200`（818；DOI `10.1109/TCAD.1987.1270347`；IEEE TCAD 6(6):1062–1081；1987-11）；Semantic Scholar `200`（1,126；4 作者）；DOI 解析 `302` → ieeexplore.ieee.org，落页 `202`；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：MIS（多级逻辑综合；保持 I/O 行为；面积 fast/optimal 两档 + 全局时序优化；don't-cares 输入语言；IEEE TCAD 1987；OA 1,151 / S2 1,126 / CR 818）→ serves **designflow / harness / pretrain / data / zhulong**；语言（判据=姓名族属+机构）：Robert K. Brayton 英文；Richard L. Rudell 英文；Alberto L. Sangiovanni-Vincentelli Italiano问候+English正文（意大利姓名族属 + UC Berkeley）；Albert R. Wang 中文（华人姓名族属 + UC Berkeley，🚫 不因美国机构判英文）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r682 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
+
 ---
 
 ## 1602. Scalable high performance main memory system using phase-change memory technology（PCM · 基于相变存储器的混合主存系统 · ISCA 2009）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Scalable high performance main memory system using phase-change memory technology |
-| 作者（前 3） | Moinuddin K. Qureshi · Vijayalakshmi Srinivasan · Jude A. Rivers（共 **3** 位；论文时 **IBM Research - Thomas J. Watson Research Center**〔OpenAlex〕；无公开个人邮箱；新增 **#4592–#4594** 共 3 人） |
-| 年份 | **2009**（ISCA '09，2009-06-20〔Crossref〕；无 arXiv 条目） |
-| 会议 / 期刊 | **ISCA '09**（Proceedings of the 36th Annual International Symposium on Computer Architecture，pp.**24–33**，Austin, TX, USA；DOI `10.1145/1555754.1555760`；Crossref `proceedings-article`；同期 ACM SIGARCH Computer Architecture News 37(3):24–33 版 DOI `10.1145/1555815.1555760` 单列不合计；查询日 **2026-12-31**） |
-| 被引数 | OpenAlex **1,227**（W2048588974；conference-paper；2009；查询日 **2026-12-31**）/ Crossref **835**（DOI `10.1145/1555754.1555760`；查询日 2026-12-31；期刊版 267 单列不合计）/ Semantic Scholar **1,248**（同 DOI；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | **无 arXiv** ｜ DOI <https://doi.org/10.1145/1555754.1555760> ｜ DOI 解析 `302` → dl.acm.org；Unpaywall `is_oa=false`（**PDF 未取**；摘要据 OpenAlex `abstract_inverted_index` 逐字，未逐字核原文） |
-| 一句话贡献 | 据 OpenAlex 摘要（摘要已核）：DRAM 主存逼近功耗/成本上限，PCM 密度高于 DRAM；论文用架构级 PCM 模型分析 **PCM + 小容量 DRAM 缓冲** 的混合主存（DRAM 给延迟、PCM 给容量）。以 **16 核 + 8GB DRAM** 为基线，作者报 PCM 可使缺页平均降 **5×**、性能加速 **3×**；又因 PCM 写寿命有限，提出混合主存的组织/管理方案降低写入流量，把寿命从 **3 年** 提升到 **9.7 年**。局限：作者自报、未复现；PDF 未取；结论基于架构级建模/评估。 |
-| 与我们工作的关系 | **zhulong（主 · 存储层次成本口径）**：混合主存 = DRAM 延迟 + PCM 容量，两者代价分列 ⇒ <b>动作</b>：zhulong 成本表把「DRAM 容量/带宽、非易失介质容量、写流量、写寿命」分列登记，并注明工作负载读写比与功耗预算。<br>**data（主 · 索引写放大与寿命预算）**：缺页 ↓5× / 加速 3× / 寿命 3→9.7 年可直接借作三列口径 ⇒ <b>动作</b>：data 线为去重/元数据 KV 建「写入字节 × 单元写次数 → 预计寿命」账本，把写放大列为硬指标。<br>**pretrain（辅 · 容量换成本）**：容量可用非易失介质扩，但受写寿命约束 ⇒ <b>动作</b>：pretrain 线检查点/数据分层时登记「写入频率 × 介质寿命」，禁止把高频检查点写入写寿命受限介质。<br>**harness（辅 · 评测环境口径）**：结论依赖 16 核/8GB DRAM 基线 ⇒ <b>动作</b>：harness 线性能类评测卡固定并披露内存容量/带宽/介质类型。<br>**SLM（辅 · 端侧内存层次）**：端侧容量受限可用混合介质思路 ⇒ <b>动作</b>：SLM 线成本表登记权重常驻介质与换入换出策略。<br>**vision / designflow / posttrain**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r679） |
-| 核验状态 | 条目级查重 0（`Scalable high performance main memory` / `Phase-Change Memory` / `1555754.1555760` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（1,227 / W2048588974 / conference-paper / 2009 / pp.24–33 / 3 作者 / 摘要逐字）；Crossref `200`（835 / DOI / proceedings-article / pp.24–33 / 2009-06-20；期刊版 267）；Semantic Scholar `200`（1,248 / 同 DOI；摘要 null）；DOI 解析 `302` → dl.acm.org；Unpaywall `is_oa=false`；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：PCM 混合主存（DRAM 缓冲 + PCM 容量；缺页 ↓5× / 加速 3×；寿命 3→9.7 年；ISCA 2009；OA 1,227 / S2 1,248 / CR 835）→ serves **zhulong / data / pretrain / harness / SLM**；语言（判据=姓名族属+机构）：Moinuddin K. Qureshi 英文兜底（南亚姓名族属 + 美国 IBM Research）；Vijayalakshmi Srinivasan 英文兜底（印度姓名族属 + 美国 IBM Research）；Jude A. Rivers 英文（英语姓名族属 + 美国 IBM Research）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r682 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
 ## 1603. Tiresias: A GPU Cluster Manager for Distributed Deep Learning（GPU 集群调度 · 离散二维 Gittins/LAS + 放置 · NSDI 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning |
-| 作者（前 3） | Juncheng Gu · Mosharaf Chowdhury · Kang G. Shin（共 **8** 位：+ Yibo Zhu · Myeongjae Jeon · Junjie Qian · Hongqiang Liu · Chuanxiong Guo；论文时 **University of Michigan, Ann Arbor / Microsoft / Bytedance / UNIST / Alibaba**〔PDF 首页〕；无公开个人邮箱；新增 **#4595–#4601** 共 7 人；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作） |
-| 年份 | **2019**（NSDI '19，2019-02-26–28，Boston, MA；无 arXiv 条目） |
-| 会议 / 期刊 | **USENIX NSDI '19**（16th USENIX Symposium on Networked Systems Design and Implementation，pp.**485–500**，ISBN 978-1-931971-49-2；无 DOI；OpenAlex `conference-paper`（W2919594608；2019；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **580**（W2919594608；conference-paper；2019；查询日 **2026-12-31**）/ Crossref 无精确记录（NSDI 无 DOI）/ Semantic Scholar 未查（`429`）— ≥500 ✔ |
-| arXiv / DOI | **无 arXiv** ｜ 无 DOI ｜ 官方页 <https://www.usenix.org/conference/nsdi19/presentation/gu>（`200`）｜ PDF <https://www.usenix.org/system/files/nsdi19-gu.pdf>（`200`，1,069,962 B / 17 页 / 13,239 词；`%PDF-` + `pdftotext` 核） |
-| 一句话贡献 | 据摘要/PDF：DL 训练作业有「执行时间不可预测 / all-or-nothing / GPU 共享不灵活」三大挑战；Tiresias 做共享 GPU 集群调度与放置以最小化平均 JCT：两个调度算法（**Discretized Two-Dimensional Gittins index**〔利用部分信息〕与 **Discretized Two-Dimensional LAS**〔信息无感知〕）+ 放宽 consolidated placement 约束的放置算法（无需用户输入）。在 Michigan ConFlux **60 块 P100 GPU** 集群与大规模 trace 驱动模拟上，平均 JCT 比生产用 Apache YARN 资源管理器最高好 **5.5×**、比 Gandiva 好 **2×**，且接近「完美知道作业信息」的方案。局限：作者自报、未复现；trace 来自 2019 前生产集群。 |
-| 与我们工作的关系 | **pretrain（主 · 集群调度与 JCT 口径）**：作业时长不可预测 + all-or-nothing ⇒ 调度策略直接决定平均 JCT ⇒ <b>动作</b>：pretrain 线对调度做两臂预注册（info-aware 用历史时长分桶 vs info-agnostic 按已得服务量优先），固定集群规模与到达 trace，报「平均 JCT / 排队延迟 / p90 / 利用率」四项。<br>**zhulong（主 · 成本要含排队）**：JCT = 排队 + 执行，只报单作业吞吐会漏掉排队 ⇒ <b>动作</b>：zhulong 成本表新增「排队时延 / 集群利用率 / 平均 JCT」，与单步成本分列。<br>**harness（主 · 长任务评测的 infra 记账）**：调度与放置失败/排队不是模型能力 ⇒ <b>动作</b>：harness 线长任务评测把排队、抢占、all-or-nothing 重跑记入 infra 账，不计入模型失败。<br>**data（辅 · 数据管线作业调度）**：预处理/训练作业混合时同样受调度影响 ⇒ <b>动作</b>：data 线记录数据作业到达率与排队时间，避免把数据等待算成训练慢。<br>**posttrain（辅 · 微调作业）**：小作业被长作业拥塞 ⇒ <b>动作</b>：posttrain 线微调任务登记优先级与预期时长分布。<br>**designflow（辅 · 多步 EDA 作业调度）**：可借用「consolidation vs network skew」放置权衡 ⇒ <b>动作</b>：designflow 线批处理 EDA 作业时记录放置约束与网络敏感度。<br>**vision / SLM**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r679） |
-| 核验状态 | 条目级查重 0（`Tiresias` / `GPU Cluster Manager` / `nsdi19-gu` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（580 / W2919594608 / conference-paper / 2019 / 8 作者 / 摘要已核，摘要中 ??? 乱码已用官方 PDF 校正）；Crossref 无精确记录（NSDI 无 DOI）；Semantic Scholar `429` 未查；官方页 `200`；官方 PDF `200`（17 页 / 13,239 词 / 1,069,962 B；`%PDF-` + `pdftotext` 核 5.5× / 2× Gandiva / 60 P100 / ConFlux）；PDF 未列个人明文邮箱；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Tiresias（GPU 集群调度；2D Gittins / 2D LAS 两算法；放宽 consolidation 放置；60 P100 ConFlux + trace 模拟；平均 JCT 较 YARN 最高 5.5×、较 Gandiva 2×、接近完美信息；NSDI 2019；OA 580）→ serves **pretrain / zhulong / harness / data / posttrain / designflow**；语言（判据=姓名族属+机构）：Juncheng Gu 中文（华人姓名族属 + 美国 University of Michigan）、Kang G. Shin 한국어（韩国姓名族属 + 美国 University of Michigan）、Yibo Zhu 中文（华人姓名族属 + Microsoft/Bytedance）、Myeongjae Jeon 한국어（韩国姓名族属 + Microsoft/UNIST）、Junjie Qian 中文（华人姓名族属 + 美国 Microsoft）、Hongqiang Liu 中文（华人姓名族属 + 美国 Alibaba）、Chuanxiong Guo 中文（华人姓名族属 + Bytedance）；Mosharaf Chowdhury 英文兜底（既有 #1036，孟加拉姓名族属 + 美国 Michigan）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r682 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
@@ -24223,5 +24159,60 @@
 | 核验状态 | 条目级查重 0（`Dominant Resource Fairness` / `W1890643295` / `NSDI '11 pp.323–336` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（1,370 / W1890643295 / report / 2011 / pp.323–336 / 6 作者 / 摘要逐字）；Crossref 无精确记录（无 DOI；查询日 2026-12-31）；Semantic Scholar `429`（限速未取得）；PDF USENIX `200`（634,335 B / 14 页 / 11,209 词；`%PDF-` + `pdftotext` 核 48 节点 EC2 / 400 节点模拟 / 2000 节点 Facebook trace / 66% / −3% / Theorem 9–12）；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：DRF（dominant share + progressive filling；sharing incentive / strategy-proof / envy-free / Pareto efficient；Mesos 实现；48 节点 EC2 + 400 节点模拟 + 2000 节点 Facebook trace；大作业完成时间最多 −66%、小作业 −3%；NSDI 2011；OA 1,370）→ serves **pretrain / zhulong / harness / data / designflow**；语言（判据=姓名族属+机构）：Ali Ghodsi 英文（伊朗姓名族属 + 美国 UC Berkeley，沿用 #1186）；Matei Zaharia 英文（罗马尼亚姓名族属 + 美国 UC Berkeley，沿用 #346）；Benjamin Hindman / Andy Konwinski / Scott Shenker 英文；Ion Stoica 英文兜底（罗马尼亚姓名族属 + 美国 UC Berkeley，沿用 #1003）；未发信：无 arXiv（无 xianlun 中文版）+ 仅在 PDF 有公开邮箱（记录不使用）⇒ 只建档。 |
+
+---
+
+## 1611. GhostNet: More Features from Cheap Operations（Ghost module · 廉价线性变换生成冗余特征图 · 轻量骨干 · CVPR 2020）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | GhostNet: More Features from Cheap Operations |
+| 作者（前 3） | Kai Han · Yunhe Wang · Qi Tian（共 **6** 位：+ Jianyuan Guo · Chunjing Xu · Chang Xu；论文时 **Huawei Noah's Ark Lab / Peking University / University of Sydney**〔PDF v2 首页〕；PDF 明文 `{kai.han,yunhe.wang,tian.qi1,xuchunjing}@huawei.com · jyguo@pku.edu.cn · c.xu@sydney.edu.au`〔仅记录；未发信〕；新增 **#4623–#4628** 共 6 人） |
+| 年份 | **2020**（CVPR 2020；arXiv:1911.11907v2，published **2019-11-27**T01:36:42Z / v2 updated **2020-03-13**T06:20:33Z，primary cs.CV；comment `CVPR 2020`） |
+| 会议 / 期刊 | **CVPR 2020**（2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition，pp.**1577–1586**；DOI `10.1109/CVPR42600.2020.00165`；OpenAlex `conference-paper`（W3035414587；2020；查询日 **2026-12-31**）；Crossref `proceedings-article`） |
+| 被引数 | OpenAlex **6,411**（W3035414587；conference-paper；2020；查询日 **2026-12-31**）/ Crossref **4,708**（DOI `10.1109/CVPR42600.2020.00165`；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/1911.11907v2>（`200`；PDF v2 `200`，1,096,566 B / **10 页** / **7,227 词**；`%PDF-` + `pdftotext` 核）｜ DOI `10.1109/CVPR42600.2020.00165` |
+| 一句话贡献 | 据摘要/PDF（Table 3–7 已核）：提出 **Ghost module** —— 先做少量常规卷积得到「intrinsic feature maps」，再对每个 intrinsic 图施加一组**廉价线性变换**生成多个「ghost feature maps」，在不明显增加参数/FLOPs 下扩充特征；可即插即用替换普通卷积，并堆成 **Ghost bottleneck / GhostNet**。ImageNet 单 crop top-1：GhostNet 1.0× **73.9%**（5.2M 权重 / 141M FLOPs）、1.3× **75.7%**（7.3M / 226M，top-5 92.7%），高于 MobileNetV3 Large 1.0× 75.2%（5.4M / 219M）；Ghost-ResNet-50（s=2）13.0M / 2.2B / **75.0%**（top-5 92.3%）对比 ResNet-50 25.6M / 4.1B / 75.3%（≈2× 加速与压缩，精度基本持平）；CIFAR-10 上 VGG-16 15.0M / 313M / 93.6% vs Ghost（d=3 或 s=2）7.7M / 158M / **93.7%**。TFLite ARM 单线程 batch=1：GhostNet 75.0% 仅 40 ms 延迟，相近精度 MobileNetV3 约 45 ms。局限：作者自报、未复现；2020 年 ImageNet / ARM 口径。 |
+| 与我们工作的关系 | **vision（主 · 轻量视觉骨干与特征冗余）**：特征图冗余是 CNN 的普遍属性 ⇒ <b>动作</b>：vision 线选型/压缩实验把 Ghost 模块当作普通卷积的即插即用对照臂，固定输入分辨率与训练 epoch，同时报参数量、FLOPs、实际延迟与 top-1（不要只报 FLOPs）。<br>**SLM（主 · 端侧/低预算视觉塔）**：GhostNet 面向嵌入式内存/算力受限 ⇒ <b>动作</b>：SLM 线做端侧 VLM 视觉编码器时，把 GhostNet/MobileNetV3 同级预算对照纳入预注册（同延迟下比精度、同精度下比峰值内存与延迟）。<br>**pretrain（辅 · 架构侧不增数据）**：Ghost 结论仅在视觉 CNN 成立，不可外推文本 ⇒ <b>动作</b>：pretrain 线若要借鉴冗余特征假设，先在视觉塔上做小规模消融并记录是否改变下游线性探针。<br>**harness（辅 · 延迟口径）**：FLOPs 不等于真实延迟（论文用 TFLite 实测） ⇒ <b>动作</b>：harness 线视觉评测卡同时记录 FLOPs/参数量/单线程延迟，标注设备与 TFLite 版本。<br>**zhulong（辅 · 训练期成本）**：Ghost 结构只改变单次前向/反向计算量 ⇒ <b>动作</b>：zhulong 成本表把 FLOPs、参数量与实测 GPU-小时分列，禁止用 FLOPs 比例直接推算实际成本。<br>**data / designflow / posttrain**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r682） |
+| 核验状态 | 条目级查重 0（`1911.11907` / `GhostNet` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2019-11-27T01:36:42Z / v2 2020-03-13T06:20:33Z / cs.CV / 6 作者）；abs `200`（42,786 B）；OpenAlex `200`（6,411 / W3035414587 / conference-paper / 2020 / pp.1577–1586 / 6 作者 / 摘要逐字）；Crossref `200`（4,708 / DOI / proceedings-article / CVPR 2020 / pp.1577–1586）；Semantic Scholar `429`（限速未取得）；PDF v2 `200`（1,096,566 B / 10 页 / 7,227 词；`%PDF-` + `pdftotext` 核 Table 3/4/6/7 / 75.7% / 75.0% / 40 ms / 45 ms）；xianlun `/abs/1911.11907`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Ghost module（廉价线性变换生成 ghost 特征图；即插即用；GhostNet 1.3× 75.7% top-1 / 7.3M / 226M；Ghost-ResNet-50 s=2 75.0% / 2.2B；CIFAR-10 93.7%；CVPR 2020；OA 6,411 / CR 4,708）→ serves **vision / SLM / pretrain / harness / zhulong**；语言（判据=姓名族属+机构）：Kai Han / Yunhe Wang / Qi Tian / Jianyuan Guo / Chunjing Xu / Chang Xu 均中文（中文姓名族属 + 华为/北大/悉尼大学，Chang Xu 亦按姓名族属优先）；未发信：xianlun 无中文版（`/abs/1911.11907`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 |
+
+---
+## 1612. Deep Learning with Limited Numerical Precision（低精度定点训练 · 随机舍入 vs 最近舍入 · ICML 2015）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Learning with Limited Numerical Precision |
+| 作者（前 3） | Suyog Gupta · Ankur Agrawal · Kailash Gopalakrishnan（共 **4** 位：+ Pritish Narayanan；论文时 **IBM Research - Thomas J. Watson Research Center / IBM Research - Almaden**〔PDF 首页 / OpenAlex〕；PDF 明文 `suyog@us.ibm.com · ankuragr@us.ibm.com · kailash@us.ibm.com · pnaraya@us.ibm.com`〔仅记录；未发信〕；新增 **#4629–#4632** 共 4 人） |
+| 年份 | **2015**（arXiv:1502.02551v1，published **2015-02-09**T16:37:29Z，primary cs.LG；comment `10 pages, 6 figures, 1 table`；ICML 2015） |
+| 会议 / 期刊 | **ICML 2015**（International Conference on Machine Learning，PMLR 37:**1737–1746**；OpenAlex `conference-paper`（W2963374099；2015；查询日 **2026-12-31**）；DOI `10.48550/arXiv.1502.02551`（arXiv DOI，非会议 DOI）） |
+| 被引数 | OpenAlex **2,539**（W2963374099；conference-paper；2015；查询日 **2026-12-31**）/ Crossref `404`（arXiv DOI 无记录；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar **2,393**（arXiv:1502.02551 / DOI `10.48550/arXiv.1502.02551`；ICML 2015；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/1502.02551v1>（`200`；PDF v1 `200`，670,413 B / **10 页** / **6,349 词**；`%PDF-` + `pdftotext` 核）｜ arXiv DOI `10.48550/arXiv.1502.02551` ｜ PMLR 37:1737–1746 |
+| 一句话贡献 | 据摘要/PDF（§4–§5、Fig. 1–3 已核）：系统研究**定点低精度表示/计算**对深度网络训练的影响，发现**舍入方案**是关键：**stochastic rounding（随机舍入）**是无偏舍入，能在只有 **16-bit 定点**时把训练做到与 32-bit 浮点几乎无差的精度，而 round-to-nearest 在低整数位宽下会崩塌。数字：MNIST 全连接 DNN 浮点基线 test error **1.4%**；MNIST CNN 浮点 **0.77%**，16-bit 定点 + 随机舍入（14 位小数）**0.83%**、12 位小数 **0.90%**，round-to-nearest 无法收敛；CIFAR-10 CNN 浮点 **24.6%** error，16-bit 随机舍入（14 位小数）**25.4%**，降到 12-bit 时收敛变慢、test error 卡在 **28.8%**，再放宽到 20-bit（16 位小数）续训 15–20 epoch 可回升到接近浮点。硬件：28×28 systolic array 原型在 Xilinx Kintex325T FPGA 上 166 MHz / **7 W** → **260 Gops/s**、**37 G-ops/s/W**（对照 i7-3720QM / GT650m / GTX780 为 1–5 G-ops/s/W）；随机舍入开销 28 个 DSP，**<4%** 硬件资源。局限：作者自报、未复现；仅 MNIST/CIFAR-10 小网络；2015 年 FPGA 口径。 |
+| 与我们工作的关系 | **pretrain（主 · 低精度/混合精度训练）**：随机舍入是无偏的关键机制 ⇒ <b>动作</b>：pretrain 线检查点保存/恢复与低精度训练实验里必须显式记录舍入方式（round-to-nearest / stochastic）与整数/小数位宽，先做 16-bit 定点小网格，比较 loss 曲线与最终指标，禁止只报「16-bit 可训」。<br>**zhulong（主 · 每 op 能耗与成本）**：低精度定点 + 硬件协同可把能效做高（原型 37 G-ops/s/W 对 GPU/CPU 1–5） ⇒ <b>动作</b>：zhulong 成本表把算术精度、舍入方式、Gops/s/W 与每 token 能耗分列；硬件数字只作原型参照，不外推为量产结论。<br>**designflow（辅 · 软硬件协同）**：定点 + 随机舍入单元用 LFSR + DSP 实现 ⇒ <b>动作</b>：designflow 线可把「算子精度/舍入 → 资源开销（DSP/逻辑）」做成量化代价模型，在 EDA 作业里记录精度变化对面积/功耗估计的影响。<br>**harness（辅 · 评测配置披露）**：低精度结果依赖舍入模式与位宽 ⇒ <b>动作</b>：harness 线评测卡在数值精度敏感任务上必须报告 dtype、位宽、舍入模式；同配置至少两 seed。<br>**SLM（辅 · 端侧推理/训练）**：低精度是端侧模型核心约束 ⇒ <b>动作</b>：SLM 线在端侧量化方案里区分「训练时随机舍入」与「推理时最近舍入」，不要把训练收益直接写进推理卡。<br>**vision（辅 · 仅小数据集证据）**：论文只在 MNIST/CIFAR-10 CNN 上验证 ⇒ <b>动作</b>：vision 线若引用，须先在自己视觉骨干上复验，且写明 2015 年小网络局限。<br>**data / posttrain**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r682） |
+| 核验状态 | 条目级查重 0（`1502.02551` / `Deep Learning with Limited Numerical Precision` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2015-02-09T16:37:29Z / cs.LG / 4 作者）；abs `200`（41,102 B）；OpenAlex `200`（2,539 / W2963374099 / conference-paper / 2015 / pp.1737–1746 / 4 作者 / 摘要逐字）；Crossref `404`（arXiv DOI 无记录）；Semantic Scholar `200`（2,393 / arXiv:1502.02551）；PDF v1 `200`（670,413 B / 10 页 / 6,349 词；`%PDF-` + `pdftotext` 核 1.4% / 0.77% / 0.83% / 0.90% / 24.6% / 25.4% / 28.8% / 166 MHz / 7 W / 260 Gops/s / 37 G-ops/s/W / 28 DSP / <4%）；xianlun `/abs/1502.02551`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：低精度定点训练（stochastic rounding 无偏；16-bit 定点接近 32-bit 浮点；MNIST CNN 0.77%→0.83%；CIFAR-10 24.6%→25.4%、12-bit 卡 28.8% 后升 20-bit 恢复；FPGA 166 MHz/7 W/260 Gops/s/37 G-ops/s/W；SR 开销 <4%；ICML 2015；OA 2,539 / S2 2,393）→ serves **pretrain / zhulong / designflow / harness / SLM / vision**；语言（判据=姓名族属+机构）：Suyog Gupta / Ankur Agrawal / Kailash Gopalakrishnan / Pritish Narayanan 均英文（南亚姓名族属 + 美国 IBM Research）；未发信：xianlun 无中文版（`/abs/1502.02551`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 |
+
+---
+## 1613. ARC: A Self-Tuning, Low Overhead Replacement Cache（自适应替换缓存 · recency+frequency 双 LRU + ghost 列表学习 p · FAST 2003）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ARC: A Self-Tuning, Low Overhead Replacement Cache（OpenAlex 题名小写 `ARC: a self-tuning, low overhead replacement cache`） |
+| 作者（前 3） | Nimrod Megiddo · Dharmendra S. Modha（共 **2** 位；论文时 **IBM Almaden Research Center**〔PDF 首页〕；PDF 明文 `{megiddo,dmodha}@almaden.ibm.com`〔仅记录；未发信〕；新增 **#4633–#4634** 共 2 人） |
+| 年份 | **2003**（USENIX FAST '03，2003-03-31–04-02，San Francisco；无 arXiv） |
+| 会议 / 期刊 | **USENIX FAST '03**（2nd USENIX Conference on File and Storage Technologies，pp.**115–130**，2003；无 DOI；OpenAlex `article`（W1860107648；2003；File and Storage Technologies；biblio 115–130；查询日 **2026-12-31**）） |
+| 被引数 | OpenAlex **1,115**（W1860107648；article；2003；查询日 **2026-12-31**）/ Crossref 无精确记录（无 DOI；题名/作者检索仅见 2004 年 Computer 综述单列不合计；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | **无 arXiv** ｜ **无 DOI** ｜ PDF USENIX <https://www.usenix.org/legacy/events/fast03/tech/full_papers/megiddo/megiddo.pdf>（`200`，374,697 B / **17 页** / **12,768 词**；`%PDF-` + `pdftotext`；表 IV/V 数字因 PDF 字体编码经页面图像核对） |
+| 一句话贡献 | 据摘要/PDF（§II–V、Table III–V、Fig. 4 已核）：提出 **ARC（Adaptive Replacement Cache）**，用两条 LRU 列表 T1/T2 分别保留「近期」与「频繁」页，另存 ghost 列表 B1/B2，并用**学习规则**在线更新自适应目标大小 p∈[0,c]（命中 B1 增大 p、命中 B2 减小 p）；每请求与 LRU 同为**常数复杂度**、开销低、**scan-resistant**（一次性顺序扫描不污染缓存）；无需任何用户调参，却能在 23 条真实 trace（OLTP、14 条 Windows NT 工作站 P1–P14、ConCat/Merge(P)、ERP DS1、SPC1-like、3 条搜索引擎 trace S1–S3 / Merge(S)）上接近离线最优调参的 LRU-2/2Q/LRFU/LIRS。数字（cold-start hit ratio）：SPC1-like 4GB cache 下 LRU **9.19%** vs ARC **20%**（摘要）；OLTP trace（Table IV）c=15000 时 LRU **64.63** vs ARC **65.40**（离线 LRU-2 65.22 / 2Q 65.82 / LRFU 67.06）；P8（Table V）c=32768 时 LRU **17.18** vs ARC **27.51**；P12 c=524288 时 LRU **60.91** vs ARC **63.56**。局限：作者自报、未复现；冷启动命中率口径；2003 年 trace/缓存规模。 |
+| 与我们工作的关系 | **zhulong（主 · 缓存/内存层次成本）**：缓存替换直接影响命中率与内存/存储带宽成本 ⇒ <b>动作</b>：zhulong 成本表对 KV cache / page cache 场景登记替换策略、缓存容量、hit ratio 与 miss 代价（盘/内存/网络分列），固定 trace 对比 LRU vs ARC 一类自适应策略。<br>**harness（主 · 评测服务缓存与可复现）**：评测常重复请求相同前缀/文档 ⇒ <b>动作</b>：harness 线若启用前缀/结果缓存，必须把缓存策略、容量、预热方式与命中率写入评测卡，报告冷启动与热缓存两行，禁止只报热缓存。<br>**pretrain（辅 · 数据加载/检查点缓存）**：大语料/分片读取存在扫描与热点混合 ⇒ <b>动作</b>：pretrain 线数据加载器做缓存策略对照时固定工作负载 trace 与缓存容量，报 hit ratio 与端到端吞吐，注意一次性扫描不污染热点。<br>**data（辅 · 元数据/索引页缓存）**：去重/索引查询有 OLTP 与扫描混合负载 ⇒ <b>动作</b>：data 线在元数据 KV/索引实验里记录缓存策略与容量-命中率曲线，至少覆盖小/中/大三档容量。<br>**SLM（辅 · 端侧/服务缓存）**：端侧内存受限且访问模式多变 ⇒ <b>动作</b>：SLM 线在多小模型服务/端侧推理中把缓存策略作为变量，固定请求分布对比 LRU 与自适应策略的命中率/延迟。<br>**vision / designflow / posttrain**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r682） |
+| 核验状态 | 条目级查重 0（`ARC: a self-tuning` / `Megiddo` / `W1860107648` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（1,115 / W1860107648 / article / 2003 / pp.115–130 / 2 作者 / 摘要逐字）；Crossref 无精确记录（无 DOI；题名/作者检索无原条目；查询日 2026-12-31）；Semantic Scholar `429`（限速未取得）；PDF USENIX `200`（374,697 B / 17 页 / 12,768 词；`%PDF-` + `pdftotext`；Table IV/V 数字经页面图像核对）；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ARC（T1/T2 + B1/B2 ghost 列表 + 自适应参数 p 学习规则；常数复杂度、scan-resistant、无需调参；23 条真实 trace；SPC1-like 4GB LRU 9.19% vs ARC 20%；OLTP c=15000 64.63→65.40；P8 c=32768 17.18→27.51；P12 c=524288 60.91→63.56；FAST 2003；OA 1,115）→ serves **zhulong / harness / pretrain / data / SLM**；语言（判据=姓名族属+机构）：Nimrod Megiddo 英文兜底（以色列姓名族属 + 美国 IBM Almaden）；Dharmendra S. Modha 英文兜底（印度姓名族属 + 美国 IBM Almaden）；未发信：无 arXiv（无 xianlun 中文版）+ 有公开邮箱仅记录 ⇒ 只建档。 |
 
 ---
