@@ -21,9 +21,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{pad
 li{margin:6px 0}.ref{padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.ref:last-child{border:0}a{color:var(--blue)}.footer{text-align:center;color:#738292;font-size:12px;padding:25px}
 #qiming-table{table-layout:fixed;font-size:13px}
 #qiming-table th,#qiming-table td{padding:9px 7px;text-align:center}
-#qiming-table th:nth-child(1),#qiming-table td:nth-child(1){width:16%;text-align:left;font-weight:650}
+#qiming-table thead tr:first-child th:first-child,#qiming-table td:first-child{width:16%;text-align:left;font-weight:650}
 #qiming-table th,#qiming-table td{white-space:nowrap}
-#qiming-table td:nth-child(1){white-space:normal}
+#qiming-table td:first-child{white-space:normal}
+#qiming-table thead tr:nth-child(2) th:nth-child(5),#qiming-table tbody td:nth-child(6){border-left:2px solid var(--line)}
 @media(max-width:720px){#qiming-table{display:block;table-layout:auto;overflow-x:auto;font-size:11px;-webkit-overflow-scrolling:touch}#qiming-table thead,#qiming-table tbody{display:table;width:100%;min-width:560px}#qiming-table th,#qiming-table td{padding:6px 5px;white-space:normal;word-break:keep-all}#qiming-table th:nth-child(1),#qiming-table td:nth-child(1){width:auto;min-width:74px}}
 #gap-table{table-layout:fixed}
 #gap-table th:nth-child(1),#gap-table td:nth-child(1){width:21%}
@@ -44,11 +45,11 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <table id="gap-table"><thead><tr><th>变化</th><th>性质</th><th>关键证据与口径</th></tr></thead><tbody>
 <tr><td>算力受限</td><td>资源约束</td><td>"卡算力"后，DeepSeek 的算力可获取量约为 OpenAI / Anthropic 的 1/50（CT&amp;S）<sup>1</sup>；若按国家前五均值，美国约为中国的 10 倍。</td></tr>
 <tr><td>模型访问收紧</td><td>获取通道收窄</td><td>平台方收紧对模型输出的批量访问：Anthropic 2026 年 2 月称识别并归因约 2.4 万个欺诈账号（指向 DeepSeek / Moonshot / MiniMax）、1600 万次交互，10 月称其"防护"使"非法采集"数据量下降约 90%–99%<sup>2</sup>。这一变化的实际影响是"低成本调用他人模型输出"的通道在收紧。另一条路正在出现：前沿模型 + 强 Harness 在尖端难题上探索、与环境交互获取信息、由人类给出反馈，沉淀为"探索型合成数据"——黎曼猜想的 AI 证明（2026-11 Alpöge + Claude，Lean 核验；12 月 OpenAI 公开 12 篇手稿与 Lean 形式化）是最近的例子。</td></tr>
-<tr><td>文本见顶、多模态开新战场</td><td>竞争维度扩展</td><td>纯文本 Scaling Law 见顶、公开文本月增量趋平（Common Crawl 每月新增规模多年基本持平）；海外把"多余算力"转向原生多模态预训练（GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式）<sup>3</sup>。多模态把环境反馈不失真地交给模型，竞争重点由此转向长程自主执行。</td></tr>
-<tr><td>RSI 递归自我改进</td><td>研发范式变化</td><td>美国用这代 AI 加速研发下一代。Anthropic 2026-12-10 工作论文：其 AECI（Anthropic 版 Epoch 能力指数）两年 133 → 186，年化增长从约 15.3 点升到约 32.3 点；按其 RSI 模型，2028 年底前 AECI 超过 300 的情景占 69%。</td></tr>
+<tr><td>文本见顶、多模态开新战场</td><td>竞争维度扩展</td><td>纯文本 Scaling Law 见顶、公开文本总量每年虽增加、但增量有限<sup>5</sup>；海外把"多余算力"转向原生多模态预训练（GPT-6 Symphony 四模态统一编码、GPT-6.3 原生音视频与持续模式）<sup>3</sup>。多模态把环境反馈不失真地交给模型，竞争重点由此转向长程自主执行。</td></tr>
+<tr><td>RSI 递归自我改进</td><td>研发范式变化</td><td>美国用这代 AI 加速研发下一代。Anthropic 2026-12-10 工作论文：其 AECI（Anthropic 版 Epoch 能力指数）两年 133 → 186，年化增长从约 15.3 点升到约 32.3 点；按其 RSI 模型，2028 年底前 AECI 超过 300 的情景占 69%<sup>4</sup>。</td></tr>
 </tbody></table>
 <p>基模能力差距是真实存在的，而且可能在某些方向上继续扩大。但这不意味着领域智能系统的竞争已经失去悬念。模型能力只是智能系统的一部分，Harness、工具、领域知识、环境反馈和持续学习，同样能够形成长期积累。</p>
-<p class="small"><b>注释</b>　<sup>1</sup> 算力可获取量的估算，非单次训练的实际 FLOPs。<br/><sup>2</sup> 以上为 Anthropic 单方口径；账号/流量与普通用户存在交织风险，不能简单等同于"蒸馏账号"。<br/><sup>3</sup> GPT-6 采用 Symphony 原生多模态统一架构（钛媒体/澎湃新闻，2026-04）；GPT-6.3 Astra 原生音视频理解与持续模式（OpenAI 官方公告，2026-12-11）。</p></section>
+<p class="small"><b>注释</b>　<sup>1</sup> 算力可获取量的估算，非单次训练的实际 FLOPs。<br/><sup>2</sup> 以上为 Anthropic 单方口径；账号/流量与普通用户存在交织风险，不能简单等同于"蒸馏账号"。<br/><sup>3</sup> GPT-6 采用 Symphony 原生多模态统一架构（钛媒体/澎湃新闻，2026-04）；GPT-6.3 Astra 原生音视频理解与持续模式（OpenAI 官方公告，2026-12-11）。<br/><sup>4</sup> 2026 年以来感觉越发明显，Paul Liu 和 Riemann Gong 两位技术专家分享过案例：agent 已经成为可靠的 AI 研究助手。<br/><sup>5</sup> Common Crawl 全年新增页面数仍在小幅增长：2024 年约 267 亿页、2025 年约 303 亿页，年增约 13.6%（data.commoncrawl.org）。</p></section>
 <section id="rsi"><div class="no">02 / THE TURN</div>
 <h2>真正要优化的是到达成功所需的成本</h2>
 <p class="lead">国产模型 + Harness 与海外 Frontier + Harness 的差异，不能只看最终通过率。放到同一个任务上，差异还会体现为 ICL（上下文学习）效率：国产模型可能需要更多上下文、更多轮推理和工具交互，才能形成足够准确的任务理解并找到有效路径；也可能在预算继续增加后，仍无法达到相同的通过率。</p>
@@ -68,7 +69,7 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 </section>
 <section id="zhulong"><div class="no">03 / IN PRODUCTION</div><h2>烛龙：EDA Agent 已经进入真实工程场景</h2>
 <p class="lead">EDA Agent 平台「烛龙 ZhuLong」已经上线，开始进入工程师的日常工作流。</p>
-<div class="grid"><div class="metric"><b>600+</b><span>内部日活用户</span></div><div class="metric"><b>1,500+</b><span>内部月活用户<sup>1</sup></span></div><div class="metric"><b>第一代</b><span>基于 Cline 引擎的 EDA Agent 平台</span></div></div>
+<div class="grid"><div class="metric"><b>700+</b><span>内部日活用户</span></div><div class="metric"><b>1600+</b><span>内部月活用户<sup>1</sup></span></div><div class="metric"><b>第一代</b><span>基于 Cline 引擎的 EDA Agent 平台</span></div></div>
 <p>烛龙基于开源编码 Agent Cline 改造。起步时选择 Cline，是为了复用成熟的 Agent 交互和执行骨架，把研发重点放在 EDA 场景真正需要的能力上：API 检索、文档理解、MCP 工具接口、沙箱执行，以及对执行结果的观察和修正。</p>
 <div class="diagram"><svg aria-label="烛龙执行闭环架构" role="img" viewbox="0 0 900 260"><defs><marker id="a" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#71849a" stroke-width="1.5"></path></marker></defs>
 <g font-family="sans-serif" text-anchor="middle"><rect fill="#eaf0ff" height="195" rx="14" stroke="#8da8ed" width="470" x="15" y="30"></rect><text fill="#244eb6" font-size="17" font-weight="bold" x="250" y="58">烛龙 ZhuLong · EDA Agent 平台（领域 Harness）</text>
@@ -82,10 +83,10 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <p>这条路线也有我们自己的三篇论文作支撑：围绕执行反馈、观察保真度和跨任务经验复用，我们持续探索 EDA Agent 如何从"生成脚本"走向"在真实工具环境中完成任务"。</p>
 <ul><li><b><a href="https://arxiv.org/abs/2608.07925" rel="noopener" target="_blank">ZhuLong</a></b>（<a href="http://xianlun.cn/pdf/2608.07925v2" rel="noopener" target="_blank">中文版</a>）：面向 PyAether、SKILL 的执行接地 agent，用统一 MCP 工具（检索 / 文档 / 沙盒）加离线 API 自探索形成闭环；158 任务 Pass@1 78.5% vs 纯 LLM 23.6%。</li><li><b><a href="https://arxiv.org/abs/2611.19056" rel="noopener" target="_blank">Run, Read Back, Refine</a></b>（<a href="http://xianlun.cn/pdf/2611.19056v1" rel="noopener" target="_blank">中文版</a>）：将研究扩展到 PyAether、SKILL、Tcl（EDA-Scripting-Bench，449 题 / 4 个商业运行时），提出 grounding-gap 框架：EDA 脚本对不对，取决于能否在执行后准确读回设计环境的真实状态（观测保真度），这是单靠模型规模补不上的一层——固定模型，从纯 LLM 到完整系统，通过率相差 56.8pp；固定 harness、只换模型，只差 23.3pp。观测的回报可测，却长期被低估<sup>2</sup>。</li><li><b><a href="https://arxiv.org/abs/2611.26912" rel="noopener" target="_blank">Self-Evolving Beyond Human-Crafted Experience</a></b>（<a href="http://xianlun.cn/pdf/2611.26912v1" rel="noopener" target="_blank">中文版</a>）：把历史执行轨迹蒸馏为三层记忆，经真值锚定、证伪过滤、留出回滚、反泄漏检索治理——自进化超越人工经验 2.5pp。</li></ul>
 <div class="call teal"><b>阶段性结论：</b>烛龙验证了 EDA Agent 在真实工作流中的应用价值，也验证了执行反馈对任务完成的重要性。下一步要解决的，不只是"让 Agent 能执行"，而是让它更准确地感知、更合理地决策，并从多次任务中积累能力。后续第 7–9 节将依次围绕领域多模态感知、价值评价与持续学习展开。</div>
-<p class="small"><b>注释</b>　<sup>1</sup> 运营数据来源：烛龙遥测数据日报（12月29日 10:08）。PDC_HF / PDC_SH / TYA 三团队合计，昨日活跃 692、本月活跃 1,564、昨日 token 消耗 28.39 B。<br/><sup>2</sup> Run, Read Back, Refine 的同轴旁证：ACCORD（Jiang et al., arXiv:2606.16432）以"动作前信息缺口"定义 grounding gap，在 AppWorld 上 GPT-5-mini 42.0%→62.6%（+20.6pp），且更强模型仍增益（Claude-4.5-sonnet +10.8pp、Qwen3.5-27B-FP8 +10.1pp）——接地收益不随模型变大而消失。</p>
+<p class="small"><b>注释</b>　<sup>1</sup> 运营数据来源：烛龙遥测数据日报（12月30日 10:02）。PDC_HF / PDC_SH / TYA 三团队合计，昨日活跃 739、本月活跃 1,607、昨日 token 消耗 27.64 B。<br/><sup>2</sup> Run, Read Back, Refine 的同轴旁证：ACCORD（Jiang et al., arXiv:2606.16432）以"动作前信息缺口"定义 grounding gap，在 AppWorld 上 GPT-5-mini 42.0%→62.6%（+20.6pp），且更强模型仍增益（Claude-4.5-sonnet +10.8pp、Qwen3.5-27B-FP8 +10.1pp）——接地收益不随模型变大而消失。</p>
 </section>
 <section id="bench"><div class="no">04 / BENCHMARK</div><h2>三层评测体系：从通用 coding 能力到 EDA 工作流编排</h2>
-<p class="lead">EDA Agent 的评测不能只看一个榜。我们构建了三层评测体系，分别对应三种不同的能力假设：通用 coding 能力可迁移、EDA 脚本能力可单独测、工作流编排能力必须在真实 trace 上测。三层是递进的能力筛选<sup>1</sup>。</p>
+<p class="lead">EDA Agent 的评测不能只看一个榜。我们构建了三层评测体系，分别对应三种能力：通用 coding 能力可迁移、EDA 脚本能力可单独测、工作流编排能力必须在真实 trace 上测。三层是递进的能力筛选<sup>1</sup>。</p>
 <div class="diagram"><svg aria-label="三层评测体系" role="img" viewbox="0 0 900 300"><g font-family="sans-serif" text-anchor="middle">
 <rect fill="#eaf0ff" height="72" rx="13" stroke="#8da8ed" width="780" x="60" y="20"></rect><text fill="#244eb6" font-size="17" font-weight="bold" x="450" y="50">L1 · 开源 coding agent 评测集</text><text fill="#52677e" font-size="12" x="450" y="73">SWE-bench Verified · Terminal-Bench · SWE-bench MM · DeepSWE</text><text fill="#3c6970" font-size="11" x="450" y="88">代理筛选信号：通用 coding 能力可迁移</text>
 <path d="M450 92V110" stroke="#71849a" stroke-width="2"></path><path d="M450 110l-5 -8h10z" fill="#71849a"></path>
@@ -99,20 +100,20 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <p>共 449 题，跨越 PyAether、SKILL、TCL 三种脚本语言。L2 直接测 EDA 领域脚本生成与执行能力；烛龙论文的 158 个 PyAether 任务、MiniCPM5-2B 的 EDA-Eval-PyAether（43.3% ± 3.9%，5-run），都落在这一层<sup>3</sup>。</p>
 <h3>L3：EDA Agent 工作流编排能力</h3>
 <p>基于真实工程师 trace 构建 + 人工核验，有 Full 3300 题和 Lite 500 题两个版本。之所以必须基于真实 trace，是因为合成题会把真实环境里的断链、长尾和异常洗掉，从而系统性高估长程能力<sup>4</sup>。L3 测的是多步工作流编排，直接度量长程自主执行能力<sup>5</sup>。</p>
-<p class="small"><b>注释</b>　<sup>1</sup> 评测若不同时披露 harness，分数会被系统性误归因给模型（Zhang et al., arXiv:2605.23950）——这也是我们坚持固定 harness、同一协议对比的理由。<br/><sup>2</sup> Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。<br/><sup>3</sup> L2 判分口径：代码在目标运行时沙盒无错执行且全部断言通过即 pass；Pass@1 为 5-run mean ± std，执行式评分、无需 LLM judge。449 = 158 PyAether + 157 SKILL + 77 WaveView Tcl + 57 Innovus Tcl，4 个商业运行时。<br/><sup>4</sup> L3 规范与抽样：1-trace-1-case 互斥、人工核验、submit.zip + ≥8 断言 + PreToolUse 防泄漏 hook、13 域覆盖 / 链长分层、保留必须看图的题、可离线复跑；重复 ≥3–5 次，对比用配对检验（McNemar / paired bootstrap）。合成题的三类偏差：分布失真（洗掉跨工具断链、长尾 API、异常状态、隐性契约）、难度降级（单步/自包含 ⇒ 高估长程能力）、多模态文字化（波形/版图/原理图退化成数值/CSV）。<br/><sup>5</sup> L3 走「大量短链」而非「少量极难端到端」，是在与字节的合作中看清的：字节走强模型 + 单 Agent 端到端，用少量极难 case 探 Spec2GDS 全链路上限；长鑫的定位是「AI 是人的助手」——一个萝卜一个坑、责任主体不消失，用大量短链 case 验工程可用性，让每个岗位上的工程师更快更稳。</p></section>
+<p class="small"><b>注释</b>　<sup>1</sup> 评测若不同时披露 harness，分数会被系统性误归因给模型（Zhang et al., arXiv:2605.23950）——这也是我们坚持固定 harness、同一协议对比的理由。<br/><sup>2</sup> Analog Design Bench（arXiv:2609.33356 v2）：模拟设计通过率与 DeepSWE 的 Spearman ρ = 0.90（p = 9.9×10⁻⁶），与 Terminal-Bench 的 ρ = 0.85（p = 4.2×10⁻⁴）。<br/><sup>3</sup> L2 判分口径：代码在目标运行时沙盒无错执行且全部断言通过即 pass；Pass@1 为 5-run mean ± std，执行式评分、无需 LLM judge。449 = 158 PyAether + 157 SKILL + 77 WaveView Tcl + 57 Innovus Tcl，4 个商业运行时。<br/><sup>4</sup> L3 规范与抽样：1-trace-1-case 互斥、人工核验、submit.zip + ≥8 断言 + PreToolUse 防泄漏 hook、13 域覆盖 / 链长分层、保留必须看图的题、可离线复跑；重复 ≥3–5 次，对比用配对检验（McNemar / paired bootstrap）。合成题的三类偏差：分布失真（洗掉跨工具断链、长尾 API、异常状态、隐性契约）、难度降级（单步/自包含 ⇒ 高估长程能力）、多模态文字化（波形/版图/原理图退化成数值/CSV）。<br/><sup>5</sup> L3 走「大量短链」而非「少量极难端到端」，是在与字节的合作中看清的：字节走强模型 + 单 Agent 端到端，用少量极难 case 探 Spec2GDS 全链路上限；长鑫的定位是「AI 是人的助手」——一个萝卜一个坑、责任主体不消失，用大量短链 case 验工程可用性，让每个岗位上的工程师更快更稳。PI 团队 12 月月会汇报时有同事问：用真实 trace 构建 case，怎么能保证足够难、有区分度？这与长短链分工有关——短链指任务涉及 1–2 个工作岗位，长链指更多岗位、甚至端到端 Spec2GDS。回答：① 当前 Lite-500 在场内最强模型 DeepSeek-V4-Pro 上评分仅 20–30%，暂不存在「过于简单」的问题；② 随用户使用深入、把越来越困难的任务发给烛龙，benchmark 会定期更新（如 3–6 个月刷新）；③ Full 有 3302 个 Case（增加中）、难度服从正态分布，选 Lite-500 时选比较困难的任务。同事的顾虑是：Case 基于真实 trace、由岗位任务生成，就无法推动组织变革（如原来两个岗位的任务 flow，借 AI 一人完成）——但推动组织变革暂时不是 zhulong benchmark 的构建目标，当前最大的目标是提升烛龙的表现。</p></section>
 <section id="qiming"><div class="no">05 / NEXT-GENERATION ENGINE</div><h2>从 Cline 到 Qiming：重新思考 Agent 引擎</h2>
 <p class="lead">烛龙是平台，Cline 是第一代引擎<sup>1</sup>。场景越深入，通用框架的历史设计与抽象越成为负担；下一代 Harness 内核必须更简单、更可控、能与领域模型协作。Qiming 正在验证这条路。</p>
 <div class="diagram"><svg aria-label="烛龙平台与两代引擎" role="img" viewbox="0 0 900 185"><rect fill="#fafbfd" height="155" rx="16" stroke="#cbd5df" width="870" x="15" y="15"></rect><text fill="#536273" font-size="13" x="40" y="42">EDA Agent 平台 · 烛龙 ZhuLong</text><g font-family="sans-serif" text-anchor="middle"><rect fill="#edf2f8" height="90" rx="12" stroke="#9aaabd" width="310" x="70" y="60"></rect><text fill="#23364c" font-size="19" font-weight="bold" x="225" y="97">Cline</text><text fill="#52677e" font-size="12" x="225" y="124">第一代引擎</text><path d="M380 105H500" stroke="#8294a8" stroke-dasharray="5 4" stroke-width="2"></path><path d="M500 105l-8 -5v10z" fill="#8294a8"></path><rect fill="#e8f6f6" height="90" rx="12" stroke="#7bb9bd" width="310" x="515" y="60"></rect><text fill="#087e8b" font-size="19" font-weight="bold" x="670" y="97">Qiming 启明</text><text fill="#3c6970" font-size="12" x="670" y="124">第二代引擎候选 · 研发中</text></g></svg><div class="caption">图 4｜烛龙平台持续演进，Agent 引擎从 Cline 向 Qiming 演进，逐步强化状态管理、工具调用与反馈机制。</div></div>
 <p>Cline 这类成熟通用框架能帮助我们快速落地，但也可能带来历史设计、通用抽象和框架复杂度。对于 EDA 这种工具链明确、验证标准严格、环境反馈丰富的场景，我们希望把 Harness 的关键机制做得更透明：状态如何表示、工具如何调用、反馈如何读回、任务如何验证、错误如何恢复。</p>
 <p>Qiming（启明）正在沿着这个方向研发。它采用相对极简的架构：系统提示词只有数百 token，计划、上下文和修复都交给模型决定，harness 只提供清晰的工具契约与执行反馈<sup>2</sup>。我们的探索是：当底层模型已经具备较强的通用能力时，Harness 不一定要靠不断增加提示词和框架层来“教模型做事”，而是通过更明确的状态与反馈机制，让模型自己把事做成。</p>
 <p>同题对照（SWE-bench Verified，固定 500 个任务；相同基模下对比 Cline / Qiming / OpenCode / Pi 四个 Harness，均使用英文 Prompt）<sup>3</sup>：</p>
-<table id="qiming-table"><thead><tr><th rowspan="2">SWE-bench Verified<br/>（N=500）</th><th colspan="4">Pass@1</th><th colspan="4">平均 token / 任务</th></tr>
+<table id="qiming-table"><thead><tr><th rowspan="2">SWE-bench Verified<br/>（N=500）</th><th colspan="4">Pass@1 ↑</th><th colspan="4">平均 token / 任务 ↓</th></tr>
 <tr><th>Cline</th><th>Qiming</th><th>OpenCode</th><th>Pi</th><th>Cline</th><th>Qiming</th><th>OpenCode</th><th>Pi</th></tr></thead><tbody>
 <tr><td>deepseek-v4-pro</td><td>74.4%</td><td><b>89.4%</b></td><td>76.4%</td><td>79.2%</td><td><b>3.7M</b></td><td>4.6M</td><td>3.8M</td><td>4.6M</td></tr>
-<tr><td>kimi-k2.6</td><td>74.2%</td><td>85.4%</td><td>—</td><td>—</td><td>4.16M</td><td>549.1K</td><td>—</td><td>—</td></tr>
+<tr><td>kimi-k2.6</td><td>74.2%</td><td><b>85.4%</b></td><td>78.6%</td><td>82.0%</td><td>4.2M</td><td><b>549.1K</b></td><td>4.5M</td><td>1.6M</td></tr>
 <tr><td>deepseek-v4-flash</td><td>67.4%</td><td><b>71.2%</b></td><td>60.8%</td><td>67.0%</td><td><b>2.3M</b></td><td>3.1M</td><td>3.0M</td><td>7.0M</td></tr>
 <tr><td>glm-5.2</td><td><b>73.0%</b></td><td>71.4%</td><td>72.8%</td><td>67.4%</td><td>4.9M</td><td><b>689.9K</b></td><td>1.7M</td><td>1.6M</td></tr>
-</tbody></table><div class="call amber"><b>这组数据能支持什么：</b>固定基模时，更换 Harness 会显著改变任务表现，而且收益具有模型依赖性。它提示我们不能假设存在一套对所有模型都最优的 Agent Loop。它还不能证明“适配层越厚越好”，因为这里比较的是完整引擎组合，并没有单独控制适配层变量。</div>
+</tbody></table><div class="call amber"><b>这组数据能支持什么：</b>固定基模时，更换 Harness 会显著改变任务表现，而且收益具有模型依赖性。它提示我们不能假设存在一套对所有模型都最优的 Agent Loop。</div>
 <h3>架构原则：极简内核，不等于极简 Harness</h3>
 <p>Qiming 的极简内核仍然有价值：状态管理、工具契约、权限、执行、回读和验证应尽量确定、透明、可观测，像脑干与反射——不随模型升级重写，也不可被模型绕过。内核之外，需要可配置的模型适配层（按模型的上下文、工具调用、规划、错误恢复和预算特征调策略），以及可积累的领域智能（状态、知识、感知、评价、记忆与验证，接近学习形成的皮层与边缘价值系统）；适配层不堆 Prompt，只保留实测能降低 Cost to Success 的系统性补偿。访谈中 Claude Code 删除 80% 系统提示词、弃用 Plan Mode / 自定义角色 / 向量 RAG，删的正是可被基模吸收的通用脚手架；EDA 的工具契约、状态与回读、权限和断言验证必须留在极简运行时。</p>
 <div class="three"><div class="step"><b>领域智能（Domain Intelligence）</b><span>EDA 状态、知识、感知、评价、记忆与验证；尽量跨模型复用。</span></div><div class="step"><b>模型适配（Model Adaptation）</b><span>上下文组织、工具协议适配、探索策略、预算分配、失败恢复；按模型特征配置。</span></div><div class="step"><b>极简运行时（Minimal Runtime）</b><span>状态机、工具执行、权限边界、回读与验证；确定性、可观测、可控。</span></div></div>
@@ -200,12 +201,12 @@ tbody tr:nth-child(even) td{background:#f7f9fc}
 <div class="small">
 <p>关于AI自主+领域模型的思考：模型侧的领域训练与领域特化 Harness 是一体两面——基模越懂 EDA 的证据与任务，Harness 需要做的兜底与补偿就越少。分工上，姐妹团队依托更强算力负责开源主模型的后训练，我们团队聚焦可局部闭环、可快速验证的专精小模型训练，两条路径互补：</p>
 <ul>
-<li>主模型侧：用真实文档与交互轨迹做后训练，并在预训练 / mid-training 中强化波形 / 原理图 / 版图 / SEM 与"对称、匹配"等设计意图，把领域先验做进通用能力，追求更高的能力上限与复用面；</li>
+<li>主模型侧：用真实文档与交互轨迹做后训练，并在预训练 / mid-training（外部合作）中强化波形 / 原理图 / 版图 / SEM 与"对称、匹配"等设计意图，把领域先验做进通用能力，追求更高的能力上限与复用面；</li>
 <li>小模型侧：承接第 6–9 节的分工——在大小模型协作中承担专精子任务（第 6 节），并按需落实为领域感知器（第 7 节）、价值评价模块（第 8 节）与经验筛选/沉淀的执行者（第 9 节）；用真实轨迹与验证反馈训练，把 Harness 中边界清晰、高频、可验证的判断固化进模型。</li>
 </ul>
 <p>小模型见效快、可控性强，主模型上限高、复用面广；两者合起来才能覆盖真实工程任务的完整难度谱——但两条路都不免费（第 6、9 节）。相关方向落地窗口比预想更近，我们期待以数据、评测与共训方式深度参与，也欢迎更多伙伴加入合作<sup>1</sup>。</p>
 </div>
-<p class="small"><b>注释</b>　<sup>1</sup> 领域后训练在基模薄弱处收益最大：Nex-IC（基于 DeepSeek-V4.1-Flash-1017 继续训练，厂商自报）Analog Design Bench 77.3→90.0、AnalogPortBench 25.9→53.7，而基模已强的数字端 HWE-Bench 仅 92.6→93.5、CVDP 86.9→88.1；4B 模型 SLIC 在模拟电路闭环任务上 Pass@1 达 87.1%，超 763B 通用模型 48.5pp。轨迹后训练同样成立：Orchard 用 107K 轨迹把 Qwen3-30B-A3B 在 SWE-bench Verified 从 64.3% 提到 67.5%；LangChain 用生产轨迹微调 GLM 5.3 Flash，128 题 held-out 0.679→0.735，成本 $12 vs $20/1k 问，但 SFT 使工具调用 5→14.5、延迟 17→75s。边界在于可验证信号与通用数据回放：Wnuan 32B 私有文档后训练 52.76%→91.51%，通用基准平均 −5.17pp；VeriTune 综合通过率 +18.5pp 而功能正确性仅 +1.7pp。</p>
+<p class="small"><b>注释</b>　<sup>1</sup> 领域后训练在基模薄弱处收益最大：Nex-IC（DeepSeek-V4.1-Flash-1017 继续训练，厂商自报）Analog Design Bench 77.3→90.0，而基模已强的数字端 HWE-Bench 仅 92.6→93.5；但参数内化会回退通用能力——Wnuan 32B 私有文档后训练 52.76%→91.51%，通用基准平均 −5.17pp。</p>
 
 <div class="call teal"><b>TAKEAWAYS：</b><ul><li>模型提供基础能力；Harness 决定这些能力能否以更低成本进入真实工程，并收敛到可验证结果。</li><li>领域特化 Harness 既必要也已有可行路径：真实工程环境、领域知识与可信反馈构成差异化基础，目标是可测量、可复现的领域智能增长。</li></ul></div>
 </section>
