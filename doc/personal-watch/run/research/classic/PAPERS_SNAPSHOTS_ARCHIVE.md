@@ -2296,3 +2296,61 @@
 
 **本轮快照（r658 · 2026-12-30 07:00 时窗）**：累计 **1544** 条（r658 +3：#1542 HyperNetworks（ICLR 2017，OpenAlex 1,672）/ #1543 Risks from Learned Optimization（arXiv 2019，OpenAlex 865）/ #1544 Representation Engineering（arXiv 2023，OpenAlex 2,857））；作者网 +16 → 4224；发信 413；IMAP 120。
 
+
+
+---
+
+## 1502. Planning-oriented Autonomous Driving（UniAD · CVPR 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Planning-oriented Autonomous Driving |
+| 作者（前 3） | Yihan Hu · Jiazhi Yang · Li Chen（等 16 位；Shanghai AI Laboratory / Wuhan University / SenseTime Research） |
+| 年份 | **2023**（arXiv:2212.10156v2，2022-12-20 / v2 2023-03-23，cs.CV；comment CVPR 2023 award candidate） |
+| 会议 / 期刊 | **CVPR 2023**（pp.17853–17862；DOI `10.1109/CVPR52729.2023.01712`） |
+| 被引数 | OpenAlex **2,559** / Crossref **1,242** / S2 **2,000** — ≥500 ✔ |
+| arXiv / DOI | arXiv:2212.10156v2 ｜ <https://arxiv.org/abs/2212.10156> ｜ DOI <https://doi.org/10.1109/CVPR52729.2023.01712> ｜ PDF v2 24 页 / 15,774 词 / 6,934,559 B（>5MB） |
+| 一句话贡献 | 以最终规划组织感知/预测：TrackFormer + MapFormer + MotionFormer + OccFormer + Planner 统一查询；BEVFormer 骨干、两阶段训练；nuScenes **planning avg L2 1.03m / collision 0.31%**（ST-P3 2.11m/0.71%）；motion minADE 0.71 / minFDE 1.02。 |
+| 与我们工作的关系 | **designflow（主）** 规划导向任务编排+消融；**vision（主）** 跟踪/建图/占用/运动；**harness（主）** 分任务指标+规划 L2/碰撞率；**zhulong（主）** 逐模块消融；**posttrain（辅）** 端到端；**pretrain（辅）** 共享骨干；**data（辅）** nuScenes；**SLM**：无直接。 |
+| 首次收录 | **2026-12-29**（r636） |
+| 状态 | **待跟踪（只建档）** |
+
+---
+
+---
+
+## 1503. Experience Replay for Continual Learning（CLEAR：on-policy 新经验 + off-policy 回放 + 行为克隆 · DMLab 序列任务几乎消除遗忘 · NeurIPS 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Experience Replay for Continual Learning |
+| 作者（前 3） | David Rolnick · Arun Ahuja · Jonathan Schwarz（共 **5** 位，末位 Greg Wayne；University of Pennsylvania / DeepMind） |
+| 年份 | **2019**（arXiv:1811.11682v2，2018-11-28 / v2 2019-11-26，cs.LG；comment `NeurIPS 2019`） |
+| 会议 / 期刊 | **NeurIPS 2019**（DOI `10.48550/arXiv.1811.11682`） |
+| 被引数 | OpenAlex **2,080** / S2 **429** — ≥500 ✔ |
+| arXiv / DOI | arXiv:1811.11682v2 ｜ <https://arxiv.org/abs/1811.11682> ｜ PDF v2 `200`（2,700,576 B / 14 页 / 6,466 词） |
+| 一句话贡献 | 提出 **CLEAR**：不知道任务边界，用「新经验 on-policy（可塑性）+ 回放缓冲 off-policy（稳定性）+ 对旧策略行为克隆」混合训练，DMLab 3 任务循环序列上遗忘降到接近单独/同时训练；5M/50M 缓冲与 50-50 vs 100% 回放均有消融（100% 回放后置 probe 明显变差）。 |
+| 与我们工作的关系 | **zhulong（主 · 回放/经验再利用）**：新经验 + 回放 + 旧策略蒸馏对应 §09 跨任务积累 ⇒ <b>动作</b>：负经验与成功轨迹分桶记比例，做纯新/50-50/纯回放三档消融，判据 = held-out 新任务不退化且旧任务 BWT 不塌。<br>**posttrain（主 · 防遗忘）**：行为克隆 = 旧策略锚点 ⇒ <b>动作</b>：在线轨迹微调前记录旧策略在 held-out 的输出分布作回放基线。<br>**harness（主 · 指标）**：按序列报平均分 + 遗忘量 ⇒ <b>动作</b>：长期评测表增「旧任务保留率 / 新任务学习速度」两列。<br>**风险**：① DMLab 低维 RL 不可直接外推 LLM/EDA 轨迹；② 无跨任务绝对表；③ 依赖回放比例。 |
+| 首次收录 | **2026-12-29**（r645） |
+| 核验状态 | 查重 0；arXiv API `200` + atom（2018-11-28 / v2 2019-11-26；cs.LG；NeurIPS 2019；5 作者）；OpenAlex `200`（2,080 / W2902456977 / conference-paper / 2019；2026-12-29）；Crossref 404；S2 429；PDF v2 `200`（14 页 / 6,466 词，`pdftotext` 核 CLEAR/DMLab/behavioral cloning/5M·50M）；xianlun v1/v2 404。 |
+
+---
+
+---
+
+## 1504. PlotQA: Reasoning over Scientific Plots（28.9M QA / 224,377 真实数据图 · 80.76% OOV 答案 · 混合表问答 22.52% vs 人类 80.47% · WACV 2020）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | PlotQA: Reasoning over Scientific Plots |
+| 作者（前 3） | Nitesh Methani · Pritha Ganguly · Mitesh M. Khapra（共 **4** 位，末位 Pratyush Kumar；IIT Madras, RBC-DSAI） |
+| 年份 | **2020**（arXiv:1909.00997v3，2019-09-03 / v3 2020-02-01，cs.CV；comment WACV 2020） |
+| 会议 / 期刊 | **WACV 2020**（DOI `10.48550/arXiv.1909.00997`） |
+| 被引数 | OpenAlex **636** / S2 **429** — ≥500 ✔ |
+| arXiv / DOI | arXiv:1909.00997v3 ｜ <https://arxiv.org/abs/1909.00997> ｜ PDF v3 `200`（1,510,149 B / 18 页 / 10,422 词） |
+| 一句话贡献 | **PlotQA**：28.9M 问答 / 224,377 张真实数据图，**80.76%** OOV 题答案不在固定词表；现有模型整体个位数（BAN/LoRRA <1%）；混合模型「固定词表走分类 + OOV 走视觉元素检测＋OCR→结构化表→表问答」PlotQA **22.52%**（人类子集 80.47%）、DVQA 58%（前 SOTA 46%）；IoU 0.9 时虚线元素检测 <20%，小定位误差会级联毁表提取。 |
+| 与我们工作的关系 | **vision（主 · 波形/曲线感知）**：对应 §07 波形图阅读，纯视觉端到端在 OOV 数值推理几乎不可用 ⇒ <b>动作</b>：先「视觉元素检测→结构化数值表」再推理，不直接让 MLLM 口算曲线。<br>**harness（主 · 感知评测）**：分层报固定词表 vs OOV、定位 IoU 0.5/0.75/0.9 ⇒ <b>动作</b>：感知评测表增 `oov_accuracy` 与 `iou_strict`。<br>**designflow（主 · 造题）**：真实数据图 + 人工题面模板 + 分层统计可复刻到 EDA 波形题。<br>**data（辅）**：要求题目带生成图源的数值表作 ground truth。<br>**风险**：① 22.52% 远低于人类；② 2019 口径与今日 MLLM 不可直接比；③ 柱/线/散点 ≠ EDA 时序波形。 |
+| 首次收录 | **2026-12-29**（r645） |
+| 核验状态 | 查重 0；arXiv API `200` + atom（2019-09-03 / v3 2020-02-01；cs.CV；WACV 2020；4 作者）；OpenAlex `200`（636 / W2998792441 / conference-paper / 2020；2026-12-29）；Crossref 404；S2 429；PDF v3 `200`（18 页 / 10,422 词，`pdftotext` 核 28.9 million/224,377/80.76%/22.52%/80.47%）；xianlun v1–v3 404。 |
+
+---

@@ -9,13 +9,13 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；条目 #1–#1544 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；条目 #1–#1550 全保留/指针）。
 
 
 
 
 
-**本轮快照（r658 · 2026-12-30 07:00 时窗）**：累计 **1544** 条（r658 +3：#1542 HyperNetworks（2016 预印本 / ICLR 2017，OpenAlex 1,672）/ #1543 Risks from Learned Optimization in Advanced Machine Learning Systems（arXiv 2019，OpenAlex 865）/ #1544 Representation Engineering: A Top-Down Approach to AI Transparency（RepE，arXiv 2023，OpenAlex 2,857）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1496–#1498 全文与 r657 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 配额在本轮前 3 条查询后耗尽（重置 23:38 UTC）⇒ 3 条均取得 OpenAlex 被引；Crossref 3/3 无精确记录（arXiv DOI 404）；S2 3/3 429；查询日 2026-12-30）。
+**本轮快照（r660 · 2026-12-30 09:00 时窗）**：累计 **1550** 条（r660 +3：#1548 DLRM（arXiv 2019，OpenAlex 1,256）/ #1549 BEVFusion（ICRA 2023，OpenAlex 2,375）/ #1550 Occupancy Networks（CVPR 2019，OpenAlex 4,126）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1502–#1504 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积（r658 快照已在 ARCHIVE）；OpenAlex 3/3 200；Crossref 1/3 精确（#1549 1,358 / #1550 2,565；#1548 无精确记录）；S2 3/3 429；查询日 2026-12-30）。
 
 ---
 
@@ -23158,54 +23158,15 @@
 
 ## 1502. Planning-oriented Autonomous Driving（UniAD · CVPR 2023）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Planning-oriented Autonomous Driving |
-| 作者（前 3） | Yihan Hu · Jiazhi Yang · Li Chen（等 16 位；Shanghai AI Laboratory / Wuhan University / SenseTime Research） |
-| 年份 | **2023**（arXiv:2212.10156v2，2022-12-20 / v2 2023-03-23，cs.CV；comment CVPR 2023 award candidate） |
-| 会议 / 期刊 | **CVPR 2023**（pp.17853–17862；DOI `10.1109/CVPR52729.2023.01712`） |
-| 被引数 | OpenAlex **2,559** / Crossref **1,242** / S2 **2,000** — ≥500 ✔ |
-| arXiv / DOI | arXiv:2212.10156v2 ｜ <https://arxiv.org/abs/2212.10156> ｜ DOI <https://doi.org/10.1109/CVPR52729.2023.01712> ｜ PDF v2 24 页 / 15,774 词 / 6,934,559 B（>5MB） |
-| 一句话贡献 | 以最终规划组织感知/预测：TrackFormer + MapFormer + MotionFormer + OccFormer + Planner 统一查询；BEVFormer 骨干、两阶段训练；nuScenes **planning avg L2 1.03m / collision 0.31%**（ST-P3 2.11m/0.71%）；motion minADE 0.71 / minFDE 1.02。 |
-| 与我们工作的关系 | **designflow（主）** 规划导向任务编排+消融；**vision（主）** 跟踪/建图/占用/运动；**harness（主）** 分任务指标+规划 L2/碰撞率；**zhulong（主）** 逐模块消融；**posttrain（辅）** 端到端；**pretrain（辅）** 共享骨干；**data（辅）** nuScenes；**SLM**：无直接。 |
-| 首次收录 | **2026-12-29**（r636） |
-| 状态 | **待跟踪（只建档）** |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r660 体积滚动全文归档（2026-12-30）」；编号保留，条目计数不变。
 
 ## 1503. Experience Replay for Continual Learning（CLEAR：on-policy 新经验 + off-policy 回放 + 行为克隆 · DMLab 序列任务几乎消除遗忘 · NeurIPS 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Experience Replay for Continual Learning |
-| 作者（前 3） | David Rolnick · Arun Ahuja · Jonathan Schwarz（共 **5** 位，末位 Greg Wayne；University of Pennsylvania / DeepMind） |
-| 年份 | **2019**（arXiv:1811.11682v2，2018-11-28 / v2 2019-11-26，cs.LG；comment `NeurIPS 2019`） |
-| 会议 / 期刊 | **NeurIPS 2019**（DOI `10.48550/arXiv.1811.11682`） |
-| 被引数 | OpenAlex **2,080** / S2 **429** — ≥500 ✔ |
-| arXiv / DOI | arXiv:1811.11682v2 ｜ <https://arxiv.org/abs/1811.11682> ｜ PDF v2 `200`（2,700,576 B / 14 页 / 6,466 词） |
-| 一句话贡献 | 提出 **CLEAR**：不知道任务边界，用「新经验 on-policy（可塑性）+ 回放缓冲 off-policy（稳定性）+ 对旧策略行为克隆」混合训练，DMLab 3 任务循环序列上遗忘降到接近单独/同时训练；5M/50M 缓冲与 50-50 vs 100% 回放均有消融（100% 回放后置 probe 明显变差）。 |
-| 与我们工作的关系 | **zhulong（主 · 回放/经验再利用）**：新经验 + 回放 + 旧策略蒸馏对应 §09 跨任务积累 ⇒ <b>动作</b>：负经验与成功轨迹分桶记比例，做纯新/50-50/纯回放三档消融，判据 = held-out 新任务不退化且旧任务 BWT 不塌。<br>**posttrain（主 · 防遗忘）**：行为克隆 = 旧策略锚点 ⇒ <b>动作</b>：在线轨迹微调前记录旧策略在 held-out 的输出分布作回放基线。<br>**harness（主 · 指标）**：按序列报平均分 + 遗忘量 ⇒ <b>动作</b>：长期评测表增「旧任务保留率 / 新任务学习速度」两列。<br>**风险**：① DMLab 低维 RL 不可直接外推 LLM/EDA 轨迹；② 无跨任务绝对表；③ 依赖回放比例。 |
-| 首次收录 | **2026-12-29**（r645） |
-| 核验状态 | 查重 0；arXiv API `200` + atom（2018-11-28 / v2 2019-11-26；cs.LG；NeurIPS 2019；5 作者）；OpenAlex `200`（2,080 / W2902456977 / conference-paper / 2019；2026-12-29）；Crossref 404；S2 429；PDF v2 `200`（14 页 / 6,466 词，`pdftotext` 核 CLEAR/DMLab/behavioral cloning/5M·50M）；xianlun v1/v2 404。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r660 体积滚动全文归档（2026-12-30）」；编号保留，条目计数不变。
 
 ## 1504. PlotQA: Reasoning over Scientific Plots（28.9M QA / 224,377 真实数据图 · 80.76% OOV 答案 · 混合表问答 22.52% vs 人类 80.47% · WACV 2020）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | PlotQA: Reasoning over Scientific Plots |
-| 作者（前 3） | Nitesh Methani · Pritha Ganguly · Mitesh M. Khapra（共 **4** 位，末位 Pratyush Kumar；IIT Madras, RBC-DSAI） |
-| 年份 | **2020**（arXiv:1909.00997v3，2019-09-03 / v3 2020-02-01，cs.CV；comment WACV 2020） |
-| 会议 / 期刊 | **WACV 2020**（DOI `10.48550/arXiv.1909.00997`） |
-| 被引数 | OpenAlex **636** / S2 **429** — ≥500 ✔ |
-| arXiv / DOI | arXiv:1909.00997v3 ｜ <https://arxiv.org/abs/1909.00997> ｜ PDF v3 `200`（1,510,149 B / 18 页 / 10,422 词） |
-| 一句话贡献 | **PlotQA**：28.9M 问答 / 224,377 张真实数据图，**80.76%** OOV 题答案不在固定词表；现有模型整体个位数（BAN/LoRRA <1%）；混合模型「固定词表走分类 + OOV 走视觉元素检测＋OCR→结构化表→表问答」PlotQA **22.52%**（人类子集 80.47%）、DVQA 58%（前 SOTA 46%）；IoU 0.9 时虚线元素检测 <20%，小定位误差会级联毁表提取。 |
-| 与我们工作的关系 | **vision（主 · 波形/曲线感知）**：对应 §07 波形图阅读，纯视觉端到端在 OOV 数值推理几乎不可用 ⇒ <b>动作</b>：先「视觉元素检测→结构化数值表」再推理，不直接让 MLLM 口算曲线。<br>**harness（主 · 感知评测）**：分层报固定词表 vs OOV、定位 IoU 0.5/0.75/0.9 ⇒ <b>动作</b>：感知评测表增 `oov_accuracy` 与 `iou_strict`。<br>**designflow（主 · 造题）**：真实数据图 + 人工题面模板 + 分层统计可复刻到 EDA 波形题。<br>**data（辅）**：要求题目带生成图源的数值表作 ground truth。<br>**风险**：① 22.52% 远低于人类；② 2019 口径与今日 MLLM 不可直接比；③ 柱/线/散点 ≠ EDA 时序波形。 |
-| 首次收录 | **2026-12-29**（r645） |
-| 核验状态 | 查重 0；arXiv API `200` + atom（2019-09-03 / v3 2020-02-01；cs.CV；WACV 2020；4 作者）；OpenAlex `200`（636 / W2998792441 / conference-paper / 2020；2026-12-29）；Crossref 404；S2 429；PDF v3 `200`（18 页 / 10,422 词，`pdftotext` 核 28.9 million/224,377/80.76%/22.52%/80.47%）；xianlun v1–v3 404。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r660 体积滚动全文归档（2026-12-30）」；编号保留，条目计数不变。
 
 ## 1505. Online Continual Learning with Maximally Interfered Retrieval（MIR：按「预测将被参数更新伤害最大」检索回放样本 · ER-MIR/GEN-MIR · NeurIPS 2019）
 
@@ -24035,3 +23996,59 @@
 
 ---
 
+## 1548. Deep Learning Recommendation Model for Personalization and Recommendation Systems（DLRM：嵌入表模型并行 + 全连接层数据并行 · Criteo Kaggle 45M / Terabyte 24 天 · 8×V100 · arXiv 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Learning Recommendation Model for Personalization and Recommendation Systems |
+| 作者（前 3） | Maxim Naumov · Dheevatsa Mudigere · Hao-Jun Michael Shi（共 **24** 位；+ Jianyu Huang · Narayanan Sundaraman · Jongsoo Park · Xiaodong Wang · Udit Gupta · Carole-Jean Wu · Alisson G. Azzolini · Dmytro Dzhulgakov · Andrey Mallevich · Ilia Cherniavskii · Yinghai Lu · Raghuraman Krishnamoorthi · Ansha Yu · Volodymyr Kondratenko · Stephanie Pereira · Xianjie Chen · Wenlin Chen · Vijay Rao · Bill Jia · Liang Xiong · Misha Smelyanskiy；Facebook〔PDF v1 首页〕；既有 **#1247 Udit Gupta / #1265 Carole-Jean Wu / #1252 Bill Jia** 增补 #1548 代表作；新增 **#4245–#4265** 共 21 人） |
+| 年份 | **2019**（arXiv:1906.00091v1，published 2019-05-31T21:51:16Z，primary cs.IR；comment `10 pages, 6 figures`；PDF v1 10 页） |
+| 会议 / 期刊 | **arXiv 预印本**（cs.IR；无 comment / journal_ref / DOI；OpenAlex `type=preprint` / source arXiv；arXiv DOI `10.48550/arXiv.1906.00091`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **1,256**（W2947737663；preprint；2019；查询日 **2026-12-30**）/ Crossref 无精确记录（题名检索无匹配 + arXiv DOI `404`；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1906.00091v1 ｜ <https://arxiv.org/abs/1906.00091> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1906.00091> ｜ PDF arXiv v1 `200`（1,753,300 B / **10 页** / **4,886 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出并开源 **DLRM**（PyTorch + Caffe2）：① 面向推荐/个性化的深度模型——稀疏类别特征经 embedding 查表（`W ∈ R^{m×d}`、`EmbeddingBag`）与稠密特征经 bottom MLP，两者在最后 MLP 前做**成对点积（pairwise dot-product）**的二阶交互、再经 top MLP 输出（刻意不堆更高阶交互以控计算/内存成本）；② 针对嵌入表主导参数与显存（单表可达数 GB、内存容量与带宽密集）设计**嵌入表模型并行 + 全连接层数据并行**的混合并行（当时 Caffe2/PyTorch 不原生支持）；③ 实验：Criteo Ad Kaggle（约 45M 样本 / 7 天）上 DLRM 与 DCN 均约 540M 参数（bottom MLP 512-256-64、top MLP 512-256、embedding dim 16），DLRM 训练/验证准确率略高（Fig. 5，未大量调参）；单机 profiling 模型（8 张 1M×64 嵌入表 + 512 维稠密特征，2048K 样本 / 1K mini-batches）在 Caffe2 约 **256 s（CPU）/ 62 s（GPU）**；平台 Big Basin = 双路 Xeon 6138 + 8×V100 16GB。局限：预印本；未给大规模推荐线上指标；无 EDA/LLM 实验；作者自报未复现。 |
+| 与我们工作的关系 | **zhulong（主 · 显存墙与系统-算法协同）**：嵌入表显存/带宽主导训练→ <b>动作</b>：zhulong 线在消融表分列「参数量 / 显存峰值 / 带宽利用」三列，不只看 FLOPs。<br>**data（主 · 稀疏类别特征与查找）**：类别特征 embedding 查表 + CSR/bag 视图 → <b>动作</b>：data 线登记稀疏特征索引方式与 lookup 分布统计（含合成 trace 的 cache 命中去重口径）。<br>**pretrain（辅 · 混合并行）**：嵌入模型并行 + MLP 数据并行 → <b>动作</b>：pretrain 线在并行策略记录中写明「参数在哪切 / 激活在哪切 / 通信量」，与 ZeRO/FSDP 口径对照。<br>**designflow（辅 · 成本表）**：内存容量/带宽受限模型 → <b>动作</b>：designflow 线对长上下文/大表任务把显存与带宽纳入单次运行成本表。<br>**harness（辅 · 评测卡）**：模型参数与 mini-batch/硬件口径 → <b>动作</b>：harness 线记录设备型号、batch、单样本延迟。<br>**posttrain / vision / SLM**：无直接实验（显式记「无」）；SLM 侧可借鉴嵌入表量化/卸载思路但本文未测。风险：预印本、指标为作者自报。 |
+| 首次收录 | **2026-12-30**（r660） |
+| 核验状态 | 条目级查重 0（`1906.00091` / `Deep Learning Recommendation Model` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（24 作者；published 2019-05-31；cs.IR；comment `10 pages, 6 figures`）；abs 页 `200`；OpenAlex `200`（1,256；W2947737663；preprint；2019；查询日 2026-12-30）；Crossref 无精确记录（题名无匹配 + arXiv DOI 404）；Semantic Scholar `429`；PDF arXiv v1 `200`（1,753,300 B / 10 页 / 4,886 词；`%PDF-` + `pdftotext` 核 pairwise dot-product / EmbeddingBag / 45 million / 24 days / 540M / 512-256-64 / 256 s / 62 s / Big Basin / 8 V100）；xianlun `/abs/1906.00091v1` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；pairwise dot-product 二阶交互；Criteo Kaggle 45M / Terabyte 24 天；8×V100；CPU 256s vs GPU 62s）→ serves **zhulong / data / pretrain / designflow / harness**；语言（判据=姓名族属+机构）：Maxim Naumov 英文兜底（俄裔姓名族属 + Facebook）、Dheevatsa Mudigere 英文兜底（南亚姓名族属 + Facebook）、Hao-Jun Michael Shi 中文、Jianyu Huang 中文、Xiaodong Wang 中文、Udit Gupta 英文兜底（南亚姓名族属）、Carole-Jean Wu 中文、Bill Jia 中文、其余英文兜底；未发信：无 xianlun 中文版（`/abs/1906.00091v1` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1549. BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation（相机+LiDAR 统一 BEV 空间融合 · 优化 BEV pooling 延迟 >40× · nuScenes 70.2 mAP / 72.9 NDS · ICRA 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation |
+| 作者（前 3） | Zhijian Liu · Haotian Tang · Alexander Amini（共 **7** 位；+ Xinyu Yang · Huizi Mao · Daniela Rus · Song Han；MIT〔PDF v3 首页 / 项目页〕；既有 **#1808 Zhijian Liu / #134·#441 Song Han** 增补 #1549 代表作；新增 **#4266–#4270** 共 5 人） |
+| 年份 | **2022**（arXiv:2205.13542v3，published 2022-05-26T17:59:35Z / v3 updated 2024-09-01T03:33:26Z，primary cs.CV；comment `ICRA 2023. The first two authors contributed equally to this work. Project page: https://bevfusion.mit.edu`；PDF v3 8 页） |
+| 会议 / 期刊 | **ICRA 2023**（DOI `10.1109/icra48891.2023.10160968`；OpenAlex `type=conference-paper`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **2,375**（W4383066393；conference-paper；2023；查询日 **2026-12-30**）/ Crossref **1,358**（DOI `10.1109/icra48891.2023.10160968`；ICRA 2023；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2205.13542v3 ｜ <https://arxiv.org/abs/2205.13542> ｜ DOI <https://doi.org/10.1109/icra48891.2023.10160968> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2205.13542> ｜ PDF arXiv v3 `200`（10,244,020 B / **8 页** / **6,285 词**；`>5MB` 仅存 `/tmp`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：打破「把相机特征投影/装饰到 LiDAR 点云」的点级融合惯例，提出 **BEVFusion**——把多模态特征统一到共享 **BEV（bird's-eye view）** 空间，同时保留几何与语义：① 诊断并优化 view transformation 中的 **BEV pooling** 瓶颈（预计算网格关联 + interval reduction），把该步延迟从 >500 ms 降到 **12 ms**（>40×；grid association 17→4 ms）；② 全卷积融合（相机 BEV 与 LiDAR BEV 拼接 + 少量残差卷积对齐），多任务头支持 3D 检测与 BEV 地图分割；③ 结果（作者自报，nuScenes）：3D 检测 test **70.2 mAP / 72.9 NDS**（val 68.5 / 71.4），比点级融合高 ≥1.3% mAP/NDS 且计算量约 **1/1.9**（253.2 G MACs / 119.2 ms），BEV 地图分割 mIoU **62.7**（比 LiDAR-only +13.6%，比 camera-only +6%）；Waymo Open 检测 mAP/L1 **85.7**（test）；Table IV 雨天/夜间相对单模态提升 +10.7 / +12.8。局限：自动驾驶域外推需重训；深度估计不准会造成 BEV 空间错位（作者留给未来工作）；无 LLM/EDA 实验。 |
+| 与我们工作的关系 | **vision（主 · 多模态融合与共享表示空间）**：先把多模态 lift 到统一表示再做融合 → <b>动作</b>：vision 线对多模态实验固定「统一表示 vs 投影到主模态」两臂，报语义任务（分割）与几何任务（检测）分列。<br>**zhulong（主 · 异构表示对齐与跨模态一致性）**：BEV 空间对齐与残差卷积缓解错位 → <b>动作</b>：zhulong 线在跨模态/跨工具结果对齐实验预注册一致性子指标，报错位来源。<br>**harness（主 · 多任务统一评测）**：同框架同时报检测与分割 → <b>动作</b>：harness 线允许多任务头但要求每任务独立阈值与失败样例，不混平均。<br>**pretrain（辅 · 表示学习）**：统一 BEV 表示学习 → <b>动作</b>：pretrain 线在预训练目标记录共享空间维度与对齐损失权重。<br>**data（辅 · 标注与传感器分布）**：nuScenes/Waymo 传感器配置与天气条件 → <b>动作</b>：data 线登记多传感器/天气切片与评测切分。<br>**designflow（辅 · 可执行判分）**：多任务指标 → <b>动作</b>：designflow 线对多输出任务要求各自可验证检查。<br>**posttrain / SLM**：无直接实验（显式记「无」）。风险：结果依赖 nuScenes/Waymo 与特定硬件，不可直接外推 EDA。 |
+| 首次收录 | **2026-12-30**（r660） |
+| 核验状态 | 条目级查重 0（`2205.13542` / `BEVFusion` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（7 作者；published 2022-05-26 / v3 2024-09-01；cs.CV）；abs 页 `200`；OpenAlex `200`（2,375；W4383066393；conference-paper；2023；查询日 2026-12-30）；Crossref `200`（1,358；DOI `10.1109/icra48891.2023.10160968`）；Semantic Scholar `429`；PDF arXiv v3 `200`（10,244,020 B / 8 页 / 6,285 词；`%PDF-` + `pdftotext` 核 40× / 12 ms / 70.2 / 72.9 / 68.5 / 71.4 / 62.7 / 1.3% / 13.6% / 85.7 / 253.2 / 119.2）；xianlun `/abs/2205.13542v1`、`v3` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEVFusion（相机+LiDAR 统一 BEV 融合；BEV pooling 延迟 >40× 优化；nuScenes 70.2 mAP / 72.9 NDS；地图分割 62.7 mIoU；Waymo 85.7 mAP/L1；253.2G MACs / 119.2ms）→ serves **vision / zhulong / harness / pretrain / data / designflow**；语言（判据=姓名族属+机构）：Zhijian Liu 中文、Haotian Tang 中文、Alexander Amini 英文、Xinyu Yang 中文、Huizi Mao 中文、Daniela Rus 英文、Song Han 中文；未发信：无 xianlun 中文版（`/abs/2205.13542v1`、`v3` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1550. Occupancy Networks: Learning 3D Reconstruction in Function Space（隐式占用函数把 3D 表面建模为连续决策边界 · 任意分辨率 · ShapeNet 单图平均 IoU 0.571 · CVPR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Occupancy Networks: Learning 3D Reconstruction in Function Space |
+| 作者（前 3） | Lars Mescheder · Michael Oechsle · Michael Niemeyer（共 **5** 位；+ Sebastian Nowozin · Andreas Geiger；University of Tübingen / MPI for Intelligent Systems / Google〔PDF v2 首页〕；PDF 明文 `nowozin@gmail.com`；既有 **#4029 Sebastian Nowozin** 增补 #1550 代表作；新增 **#4271–#4274** 共 4 人） |
+| 年份 | **2018**（arXiv:1812.03828v2，published 2018-12-10T14:36:52Z / v2 updated 2019-04-30T14:43:13Z，primary cs.CV；comment `To be presented at CVPR 2019...`；PDF v2 11 页） |
+| 会议 / 期刊 | **CVPR 2019**（DOI `10.1109/cvpr.2019.00459`；OpenAlex `type=conference-paper`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **4,126**（W2904383797；conference-paper；2019；查询日 **2026-12-30**）/ Crossref **2,565**（DOI `10.1109/cvpr.2019.00459`；2019-06；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1812.03828v2 ｜ <https://arxiv.org/abs/1812.03828> ｜ DOI <https://doi.org/10.1109/cvpr.2019.00459> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1812.03828> ｜ PDF arXiv v2 `200`（2,117,613 B / **11 页** / **8,098 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Occupancy Networks（ONet）**——把 3D 表面隐式表示为深度分类器 `f_θ(p, x)` 的**连续决策边界**（占用函数），输入点坐标 p 与条件 x（单图/点云/体素）输出占用概率；① 与体素（参数量随分辨率立方增长）/点云（缺连通性）/网格（需后处理）不同，表示在**任意分辨率**下参数无关且无需过量显存，训练时在包围盒内随机采样点、推理用多分辨率等值面提取（Marching Cubes）成网格；② 表征能力（Fig. 4）：ShapeNet chair 类别训练集平均 IoU **0.89**，4746 个形状仅 **6M 参数**；③ 单图重建（Table 1）ONet 平均 IoU **0.571**（3D-R2N2 0.493 / Pix2Mesh 0.480；Normal Consistency 0.834）；点云补全（Table 2）IoU **0.778**；并做了 32³ 体素超分与消融（Table 3/4）；阈值 τ 在验证集网格搜索取 **0.2**。局限：依赖条件编码器质量、等值面提取有阈值敏感性、无 LLM/EDA 实验；作者自报未复现。 |
+| 与我们工作的关系 | **vision（主 · 隐式 3D 表示与连续决策边界）**：任意分辨率占用场 → <b>动作</b>：vision 线在 3D/几何任务对照「体素 vs 隐式占用」时固定参数/显存口径，报分辨率–IoU 曲线。<br>**designflow（主 · 几何/约束的连续化与可验证表示）**：把离散体素问题转为连续函数，可用任意精度求值 → <b>动作</b>：designflow 线对需要几何/物理约束的题，登记「连续表示 + 可验证采样阈值」的检查方式，不把阈值当固定真值。<br>**zhulong（辅 · 消融与阈值敏感性）**：τ 网格搜索与采样策略消融 → <b>动作</b>：zhulong 线要求把阈值/采样超参列入敏感性表。<br>**harness（辅 · 多任务评测）**：IoU / Chamfer-L1 / Normal Consistency 三指标 → <b>动作</b>：harness 线对几何输出同时报覆盖（completeness）与精度（accuracy），不只报单一 IoU。<br>**pretrain（辅 · 条件编码）**：ResNet-18 图像编码器 → <b>动作</b>：pretrain 线记录条件编码器预训练来源。<br>**data（辅 · ShapeNet 切分）**：ShapeNet 类别与 100k 采样评估点 → <b>动作</b>：data 线登记切分与评估采样数。<br>**posttrain / SLM**：无直接实验（显式记「无」）。风险：ShapeNet 合成为主、真实数据仅定性。 |
+| 首次收录 | **2026-12-30**（r660） |
+| 核验状态 | 条目级查重 0（`1812.03828` / `Occupancy Networks` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（5 作者；published 2018-12-10 / v2 2019-04-30；cs.CV）；abs 页 `200`；OpenAlex `200`（4,126；W2904383797；conference-paper；2019；查询日 2026-12-30）；Crossref `200`（2,565；DOI `10.1109/cvpr.2019.00459`）；Semantic Scholar `429`；PDF arXiv v2 `200`（2,117,613 B / 11 页 / 8,098 词；`%PDF-` + `pdftotext` 核 0.89 / 4746 / 6M / 0.571 / 0.493 / 0.480 / 0.834 / 0.778 / 0.2 / 100k）；xianlun `/abs/1812.03828v1`、`v2` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Occupancy Networks（连续决策边界隐式占用函数；任意分辨率；ShapeNet chair 0.89 IoU / 4746 形状 / 6M 参数；单图 IoU 0.571；点云 0.778；τ=0.2）→ serves **vision / designflow / zhulong / harness / pretrain / data**；语言（判据=姓名族属+机构）：Lars Mescheder 英文兜底（德语姓名族属 + 德国机构）、Michael Oechsle 英文兜底（德语姓名族属）、Michael Niemeyer 英文兜底（德语姓名族属）、Sebastian Nowozin 德文称谓问候+英文正文（德语姓名族属）、Andreas Geiger 英文兜底（德语姓名族属 + 德国机构）；未发信：无 xianlun 中文版（`/abs/1812.03828v1`、`v2` 404 已核）+ PDF 仅 `nowozin@gmail.com`（2019 旧地址）⇒ 只建档。 |
+
+---

@@ -16,14 +16,15 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r659（2026-12-30 08:00 时窗）: A 轨今日 5/5 已满（r649）⇒ 0 新收（papers 577）；B 轨 **+3 → 1547**（#1545 DETRs Beat YOLOs on Real-time Object Detection（RT-DETR，CVPR 2024，OpenAlex 9,142；PDF 14 页）/ #1546 KVQuant（NeurIPS 2024，OpenAlex 1,131；PDF 27 页）/ #1547 Alignment faking in large language models（arXiv 2024，OpenAlex 1,361；PDF 137 页）；归档 #1499–#1501 全文 + r658 快照 → ARCHIVE）；AUTHORS **+20 → 4244**（X 252）；发信 413；IMAP 120（无增；实质 27/26 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%〔31/413〕）。
+已完成:      r660（2026-12-30 09:00 时窗）: A 轨今日 5/5 已满（r649）⇒ 0 新收（papers 577）；B 轨 **+3 → 1550**（#1548 DLRM（arXiv 2019，OpenAlex 1,256；PDF 10 页）/ #1549 BEVFusion（ICRA 2023，OpenAlex 2,375 / CR 1,358；PDF v3 8 页、10,244,020 B >5MB 仅 /tmp）/ #1550 Occupancy Networks（CVPR 2019，OpenAlex 4,126 / CR 2,565；PDF 11 页）；归档 #1502–#1504 全文 → ARCHIVE）；AUTHORS **+30 → 4274**（X 252）；发信 413（今日 0/36）；IMAP **121**（+1 阿里云续费通知，非回信；实质 27/26 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%〔31/413〕）。
+  上轮（r659 · 08:00 时窗）: A 0 新收；B +3 → 1547（RT-DETR / KVQuant / Alignment faking）；作者网 +20 → 4244；IMAP 120。
   上轮（r658 · 07:00 时窗）: A 0 新收；B +3 → 1544（HyperNetworks / Risks from Learned Optimization / Representation Engineering）；作者网 +16 → 4224；IMAP 120。
   上轮（r657 · 06:00 时窗）: A 0 新收；B +3 → 1541（DualPrompt / MaskFeat / CenterPoint）；作者网 +3 → 4208；IMAP 120。
   上轮（r656 · 05:00 时窗）: A 0 新收；B +3 → 1538（RevNet / C-Pack / PromptInject）；作者网 +10 → 4205；IMAP 120。
-  下一步:        （下一时窗 09:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 5,213,405 B < 5 MiB，余 29,475 B，建议先归档再追加）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun 200 + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办（12-26 待发布）；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r659（A 0 新收 papers 577；B +3 → 1547；作者网 +20 → 4244；发信 413；IMAP 120；PAPERS 5,213,405 B；AUTHORS 4,949,473 B；ARCHIVE 1,147,915 B；OpenAlex 3/3 200，Crossref #1545 5,758 / #1546 115 / #1547 无精确记录，S2 3/3 429）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,213,405 B < 5 MiB（余 29,475 B）；AUTHORS.md 4,949,473 B；PAPERS_SNAPSHOTS_ARCHIVE.md 1,147,915 B。
-  ERROR_COUNT:  192（r659：无新事故）
+  下一步:        （下一时窗 10:00）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 5,224,777 B < 5 MiB，余 18,103 B ⇒ 先归档再追加）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun 200 + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办（12-26 待发布）；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r660（A 0 新收 papers 577；B +3 → 1550；作者网 +30 → 4274；发信 413；IMAP 121；PAPERS 5,224,777 B；AUTHORS 4,980,476 B；ARCHIVE 1,154,120 B；OpenAlex 3/3 200，Crossref #1548 无精确记录 / #1549 1,358 / #1550 2,565，S2 3/3 429）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,224,777 B < 5 MiB（余 18,103 B）；AUTHORS.md 4,980,476 B；PAPERS_SNAPSHOTS_ARCHIVE.md 1,154,120 B。
+  ERROR_COUNT:  193（r660：无新事故）
 ``````
 ```
 ---
@@ -65,6 +66,8 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 ---
 
 ## 2. 流水（倒序，保留最近 ~20 条）
+
+- **2026-12-30（本地 09:0x · 09:00 时窗 · r660 · 今日第十二轮）**：隔离 worktree `/tmp/wt_research_r660`。A 轨 0 新收（今日 5/5 已满，r649；papers 577）。B **+3 → 1550**（#1548 DLRM / #1549 BEVFusion / #1550 Occupancy Networks；OA 3/3 200、CR 无精确记录 / 1,358 / 2,565、S2 3/3 429、arXiv API 3/3 200、PDF 3/3 200）。作者网 **+30 → 4274**（X 252；新 #4245–#4274；既有 7 位增补代表作）。发信 **+0 → 413**（今日 0/36；xianlun 均 404）；IMAP **121**（+1 阿里云续费通知，非回信；0 新实质回信/婉拒/退信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%）。归档 #1502–#1504 全文；PAPERS 5,224,777 B < 5 MiB；AUTHORS 4,980,476 B；ARCHIVE 1,154,120 B。每日译介 0 新；每日视频 0/1 待办。
 
 - **2026-12-30（本地 08:0x · 08:00 时窗 · r659）**：隔离 worktree `/tmp/wt_research_r659`（基于 origin/main `96618b09971a`；共享工作区未动他线）。A 轨 0 新收（今日 5/5 已满 r649；papers 577）；B 轨 **+3 → 1547**（#1545 RT-DETR / #1546 KVQuant / #1547 Alignment faking；OpenAlex 9,142 / 1,131 / 1,361；Crossref 5,758 / 115 / 无精确记录；S2 429×3；PDF 14 / 27 / 137 页）；作者网 **+20 → 4244**（X 252；新 #4225–#4244；既有 15 位增补）；归档 #1499–#1501 全文 + r658 快照（ARCHIVE 1,139,854 → 1,147,915 B）；PAPERS 5,200,964 → 5,213,405 B < 5 MiB；AUTHORS 4,925,948 → 4,949,473 B；发信 +0 → 413（今日 0/36；三篇 xianlun 均 404）；IMAP 120（无增；实质 27/26 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%〔31/413〕）；每日译介 0/2 待办、每日视频 0/1 待办。
 

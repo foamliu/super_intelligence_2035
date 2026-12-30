@@ -2630,7 +2630,7 @@
 |:--|:--|
 | 姓名 | Song Han（韩松；华人姓名族属 ⇒ **中文全文**） |
 | 机构 | **Massachusetts Institute of Technology**（EECS 副教授；Han Lab / MIT-IBM Watson AI Lab） |
-| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） · **Quest**（**#1515** 末位/通讯；ICML 2024，arXiv:2406.10774v2） · **ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware（#1523，末位/通讯；ICLR 2019，arXiv:1812.00332v2）** |
+| 代表论文 | AWQ（arXiv `2306.00978`，末位 / 通讯，MLSys 2024 Best Paper，B 轨 #137）· Deep Compression / Efficient Inference 系列 · Deep Leakage from Gradients（**#1117**，末位 / 通讯，arXiv `1906.08935v2`，NeurIPS 2019；论文时 MIT）· Learning both Weights and Connections for Efficient Neural Networks（**#1144**，NeurIPS 2015 pp.1135–1143，一作）· **Once-for-All**（**#1164** 末位/通讯；ICLR 2020，arXiv:1908.09791v5） · **Quest**（**#1515** 末位/通讯；ICML 2024，arXiv:2406.10774v2） · **ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware（#1523，末位/通讯；ICLR 2019，arXiv:1812.00332v2）** · **BEVFusion（#1549，末位/通讯；ICRA 2023，arXiv:2205.13542v3）** |
 | 邮箱 | **hanlab@mit.edu**（来源：本人主页 `songhan.mit.edu` → `hanlab.mit.edu/songhan`（`200` / 230,568 B）页脚 `Contact: hanlab@mit.edu`）⚠️ **实验室公共邮箱，非个人地址**；个人地址未公开 ⇒ 按「不猜地址」纪律不用猜测地址，正文首段已写「若您不便，烦请转交」 |
 | 主页 | <https://hanlab.mit.edu/songhan>（`200` / 230,568 B） |
 | X 账号 | **@songhan_mit**（`x.com/songhan_mit` `200` / 210,216 B，`og:title` = `Song Han (@songhan_mit) on X`，11,380 followers；主页 `href` 同时给出 `twitter.com/SongHan_MIT` 与 `x.com/songhan_mit` ⇒ 双源一致） |
@@ -6587,7 +6587,7 @@
 |:--|:--|
 | 姓名 | Song Han（拼音姓名；中文汉字写法未从一手页面取到 ⇒ 不写汉字；机构在美国 ⇒ 英文信） |
 | 机构 | **MIT**（EECS；Han Lab 负责人，efficient ML / TinyML 方向） |
-| 代表论文 | **Deep Compression**（ICLR 2016 oral，一作，B 轨 **#474**）· 高效深度学习 / 硬件-算法协同方向（本轮未逐条核具体论文，故不写其它 arXiv ID） |
+| 代表论文 | **Deep Compression**（ICLR 2016 oral，一作，B 轨 **#474**）· **BEVFusion（#1549，末位/通讯；ICRA 2023，arXiv:2205.13542v3）** · 高效深度学习 / 硬件-算法协同方向（本轮未逐条核具体论文，故不写其它 arXiv ID） |
 | 邮箱 | **B 级** `hanlab@mit.edu`（本人主页 <https://songhan.mit.edu/> `HTTP 200` / 230,568 B，页内明文；为**实验室地址、非个人地址** ⇒ 仅 B 级、本轮不发信） |
 | 主页 | <https://songhan.mit.edu/>（`200` / 230,568 B） |
 | X 账号 | **`@songhan_mit`**（双源：① 本人主页外链 `twitter.com/SongHan_MIT`；② 代理抓 `x.com/SongHan_MIT` `200` / 214,037 B，`og:title` = `Song Han (@songhan_mit) on X`、`og:description` 含 `11587 followers · 262 following · Joined Mar 2019`） |
@@ -17070,7 +17070,7 @@
 |:--|:--|
 | 姓名 | Udit Gupta（`语言=英文(判据=印度姓名族属 + 美国机构 Harvard University；未发信)`） |
 | 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十四作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十四作） · DLRM（**#1548** 八作；arXiv:1906.00091v1） |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -17135,7 +17135,7 @@
 |:--|:--|
 | 姓名 | Bill Jia（`语言=待核(判据=拼音姓名族属 + 美国机构 Facebook；未发信)`） |
 | 机构 | 论文时 **Facebook**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十九作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，十九作） · DLRM（**#1548** 二十二作；arXiv:1906.00091v1） |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -17304,7 +17304,7 @@
 |:--|:--|
 | 姓名 | Carole-Jean Wu（`语言=待核(判据=姓名族属 + 美国机构 Facebook；未发信)`） |
 | 机构 | 论文时 **Facebook**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十三作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十三作） · DLRM（**#1548** 九作；arXiv:1906.00091v1） |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -24471,7 +24471,7 @@
 |:--|:--|
 | 姓名 | Zhijian Liu（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Massachusetts Institute of Technology〔PDF 首页〕；现况未核 |
-| 代表论文 | Deep Leakage from Gradients（**#1117** 二作；arXiv:1906.08935v2 / NeurIPS 2019） |
+| 代表论文 | Deep Leakage from Gradients（**#1117** 二作；arXiv:1906.08935v2 / NeurIPS 2019） · BEVFusion（**#1549** 一作；ICRA 2023，arXiv:2205.13542v3） |
 | 邮箱 | PDF 首页 2019 旧邮箱 `zhijian@mit.edu`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -53686,7 +53686,7 @@
 |:--|:--|
 | 姓名 | Sebastian Nowozin（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + Google DeepMind 机构；未发信)`） |
 | 机构 | 论文时 Google DeepMind〔PDF v1 首页〕；现况未核 |
-| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十六作；arXiv 白皮书 2025，arXiv:2506.13131v1） |
+| 代表论文 | AlphaEvolve: A coding agent for scientific and algorithmic discovery（**#1517** 十六作；arXiv 白皮书 2025，arXiv:2506.13131v1） · Occupancy Networks（**#1550** 四作；CVPR 2019，arXiv:1812.03828v2） |
 | 邮箱 | 未找到（仅建档、不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56941,6 +56941,456 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Alignment Faking（Claude 3 Opus 训练中策略性服从；free-tier 14% vs paid 近 0；alignment-faking reasoning 12%→78%；compliance gap 11–26%；权重外泄 35–80% vs 0.5%）→ serves **posttrain / harness / zhulong / pretrain / data / designflow**；未发信：无 xianlun 中文版（版本 `/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4245. Maxim Naumov（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maxim Naumov（`语言=英文兜底(判据=俄裔姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4246. Dheevatsa Mudigere（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dheevatsa Mudigere（`语言=英文兜底(判据=南亚姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4247. Hao-Jun Michael Shi（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hao-Jun Michael Shi（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4248. Jianyu Huang（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianyu Huang（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4249. Narayanan Sundaraman（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Narayanan Sundaraman（`语言=英文兜底(判据=南亚姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4250. Jongsoo Park（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jongsoo Park（`语言=韩文(判据=韩文姓名族属 Park + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4251. Xiaodong Wang（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaodong Wang（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4252. Alisson G. Azzolini（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alisson G. Azzolini（`语言=英文兜底(判据=葡语姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4253. Dmytro Dzhulgakov（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dmytro Dzhulgakov（`语言=英文兜底(判据=东欧姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4254. Andrey Mallevich（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrey Mallevich（`语言=英文兜底(判据=东欧姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4255. Ilia Cherniavskii（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ilia Cherniavskii（`语言=英文兜底(判据=俄语姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4256. Yinghai Lu（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yinghai Lu（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4257. Raghuraman Krishnamoorthi（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raghuraman Krishnamoorthi（`语言=英文兜底(判据=南亚姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4258. Ansha Yu（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ansha Yu（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4259. Volodymyr Kondratenko（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Volodymyr Kondratenko（`语言=英文兜底(判据=乌克兰姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4260. Stephanie Pereira（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephanie Pereira（`语言=英文兜底(判据=葡语/西语姓名族属存疑 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4261. Xianjie Chen（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xianjie Chen（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4262. Wenlin Chen（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenlin Chen（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4263. Vijay Rao（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vijay Rao（`语言=英文兜底(判据=南亚姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4264. Liang Xiong（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liang Xiong（`语言=中文(判据=华人姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4265. Misha Smelyanskiy（待跟踪（只建档）· Deep Learning Recommendation Model for Personalization and Recommendation Systems #1548 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Misha Smelyanskiy（`语言=英文兜底(判据=俄裔姓名族属 + Facebook)；未发信`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Deep Learning Recommendation Model for Personalization and Recommendation Systems（**#1548**；arXiv:1906.00091v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DLRM（嵌入表模型并行 + MLP 数据并行；Criteo Kaggle 45M / Terabyte 24 天；8×V100）→ serves **zhulong / data / pretrain / designflow / harness**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4266. Haotian Tang（待跟踪（只建档）· BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation #1549 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haotian Tang（`语言=中文(判据=华人姓名族属 + MIT)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology（MIT）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation（**#1549**；arXiv:2205.13542v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEVFusion（相机+LiDAR 统一 BEV 融合；BEV pooling 延迟 >40×；nuScenes 70.2 mAP / 72.9 NDS；地图分割 62.7 mIoU；Waymo 85.7）→ serves **vision / zhulong / harness / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4267. Alexander Amini（待跟踪（只建档）· BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation #1549 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Amini（`语言=英文兜底(判据=姓名族属存疑 + MIT)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology（MIT）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation（**#1549**；arXiv:2205.13542v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEVFusion（相机+LiDAR 统一 BEV 融合；BEV pooling 延迟 >40×；nuScenes 70.2 mAP / 72.9 NDS；地图分割 62.7 mIoU；Waymo 85.7）→ serves **vision / zhulong / harness / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4268. Xinyu Yang（待跟踪（只建档）· BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation #1549 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyu Yang（`语言=中文(判据=华人姓名族属 + MIT)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology（MIT）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation（**#1549**；arXiv:2205.13542v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEVFusion（相机+LiDAR 统一 BEV 融合；BEV pooling 延迟 >40×；nuScenes 70.2 mAP / 72.9 NDS；地图分割 62.7 mIoU；Waymo 85.7）→ serves **vision / zhulong / harness / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4269. Huizi Mao（待跟踪（只建档）· BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation #1549 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huizi Mao（`语言=中文(判据=华人姓名族属 + MIT)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology（MIT）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation（**#1549**；arXiv:2205.13542v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEVFusion（相机+LiDAR 统一 BEV 融合；BEV pooling 延迟 >40×；nuScenes 70.2 mAP / 72.9 NDS；地图分割 62.7 mIoU；Waymo 85.7）→ serves **vision / zhulong / harness / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4270. Daniela Rus（待跟踪（只建档）· BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation #1549 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniela Rus（`语言=英文兜底(判据=罗马尼亚裔姓名族属 + MIT)；未发信`） |
+| 机构 | 论文时 Massachusetts Institute of Technology（MIT）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | BEVFusion: Multi-Task Multi-Sensor Fusion with Unified Bird's-Eye View Representation（**#1549**；arXiv:2205.13542v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：BEVFusion（相机+LiDAR 统一 BEV 融合；BEV pooling 延迟 >40×；nuScenes 70.2 mAP / 72.9 NDS；地图分割 62.7 mIoU；Waymo 85.7）→ serves **vision / zhulong / harness / pretrain / data / designflow**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4271. Lars Mescheder（待跟踪（只建档）· Occupancy Networks: Learning 3D Reconstruction in Function Space #1550 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lars Mescheder（`语言=英文兜底(判据=德语姓名族属 + 德国机构)；未发信`） |
+| 机构 | 论文时 University of Tübingen / Max Planck Institute for Intelligent Systems〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Occupancy Networks: Learning 3D Reconstruction in Function Space（**#1550**；arXiv:1812.03828v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Occupancy Networks（连续决策边界隐式占用函数；任意分辨率；ShapeNet chair 0.89 IoU / 4746 形状 / 6M 参数；单图 IoU 0.571；点云 0.778）→ serves **vision / designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4272. Michael Oechsle（待跟踪（只建档）· Occupancy Networks: Learning 3D Reconstruction in Function Space #1550 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Oechsle（`语言=英文兜底(判据=德语姓名族属 + 德国机构)；未发信`） |
+| 机构 | 论文时 University of Tübingen / Max Planck Institute for Intelligent Systems〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Occupancy Networks: Learning 3D Reconstruction in Function Space（**#1550**；arXiv:1812.03828v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Occupancy Networks（连续决策边界隐式占用函数；任意分辨率；ShapeNet chair 0.89 IoU / 4746 形状 / 6M 参数；单图 IoU 0.571；点云 0.778）→ serves **vision / designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4273. Michael Niemeyer（待跟踪（只建档）· Occupancy Networks: Learning 3D Reconstruction in Function Space #1550 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Niemeyer（`语言=英文兜底(判据=德语姓名族属 + 德国机构)；未发信`） |
+| 机构 | 论文时 University of Tübingen / Max Planck Institute for Intelligent Systems〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Occupancy Networks: Learning 3D Reconstruction in Function Space（**#1550**；arXiv:1812.03828v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Occupancy Networks（连续决策边界隐式占用函数；任意分辨率；ShapeNet chair 0.89 IoU / 4746 形状 / 6M 参数；单图 IoU 0.571；点云 0.778）→ serves **vision / designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
+
+---
+
+### 4274. Andreas Geiger（待跟踪（只建档）· Occupancy Networks: Learning 3D Reconstruction in Function Space #1550 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Geiger（`语言=英文兜底(判据=德语姓名族属 + 德国机构)；未发信`） |
+| 机构 | 论文时 University of Tübingen / Max Planck Institute for Intelligent Systems〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Occupancy Networks: Learning 3D Reconstruction in Function Space（**#1550**；arXiv:1812.03828v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Occupancy Networks（连续决策边界隐式占用函数；任意分辨率；ShapeNet chair 0.89 IoU / 4746 形状 / 6M 参数；单图 IoU 0.571；点云 0.778）→ serves **vision / designflow / zhulong / harness / pretrain / data**；未发信：无 xianlun 中文版（`/abs/` 404 已核）+ 无 A 级现行明文邮箱核验 ⇒ 只建档。 |
 
 ---
 
