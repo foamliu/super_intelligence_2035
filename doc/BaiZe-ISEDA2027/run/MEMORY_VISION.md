@@ -1,12 +1,12 @@
   WAITING: 1
 
-> 🚀 opencode session 2026-12-30 08:08 · **心跳·无新令·watcher PID 1217142 存活(23h06m)·HF ckpt≥630k 仍未落盘(latest=600k)·SSH .12 超时=infra**：
-> ① **12-29 调研令 ✅ 已交付**（commit `6ff591c57b`）：`reports/report_vision_optimization_survey_zh.html`（34.8KB·11节）+ `reports/vision_optimization_survey_raw.json`（28.3KB）。
-> ② **watcher**：PID 1217142（etime 23h06m）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7）。
-> ③ **HF 导出阻塞**：NFS 上仅 480k-600k（5个），无 native ckpt（在 .12 本地）。SSH .12 超时=infra，无法自行转换。等 pretrain 导出。
-> ④ **GPU**：0-3=sglang(idle·45GB驻留) · 4-5=posttrain(100%) · 6=posttrain(39%) · 7=空闲(0MiB)。load~185 · /nas_data 15TB free。
-> ⑤ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
-> ⑥ **research daily 12-30**：vision 建议 = 跨模态推理蒸馏先修评测工具（#2612.44510）— 与已发现 eval bug 高度相关，已纳入观察。
+> 🚀 opencode session 2026-12-30 09:0x · **心跳·630k pipeline eval_rice.py bug 修复同步 ✅**：
+> ① **发现并修复**：630k pipeline 的 `eval_rice.py` 缺 600k fixed 版的 7 个 eval bug 修复（OCRBench list answer / CountBench arrow fallback+number 字段 / InfoVQA arrow fallback+query fallback / response separator stripping / max_new_tokens 32→128）。若不修，630k 落盘后会重复出 CountBench=0% / OCRBench=0% / InfoVQA=0% 的假短板。修复方式：以 600k fixed 版为基线 + 保留 630k 改进（cudnn disable + 额外 ModelScope repo 名）。syntax OK，diff 仅剩 630k 专有改进。
+> ② **watcher**：PID 1217142（etime ~24h）存活，每 60s 轮询 `/nas_data/.../baize2b/hf_iter_*/`，接受任意 iter≥630k。`run_pipeline_630k.sh` 就绪（13 benchmark · GPU7 · eval_rice.py 已修复）。
+> ③ **HF 导出阻塞**：NFS 上仅 480k-600k（5个），无 native ckpt（在 .12 本地）。SSH .12 port 22 超时=infra，无法自行转换。pretrain iter 648k→650k 推进中，HF 导出滞后。
+> ④ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=空闲(0MiB) · 7=空闲(0MiB)。load~185 · /nas_data 15TB free。
+> ⑤ **inbox 无 vision 令**（RUN 373/374 TARGET=.29 harness 只读诊断）。
+> ⑥ **research daily 12-30**：vision 建议 = 跨模态推理蒸馏先修评测工具（#2612.44510）— 与已修复 eval bug 相关，已闭合。
 > **WAITING: 1**（HF ckpt≥630k 待落盘 · watcher PID 1217142 自动接管）。
 
 > 📦 12-30 04:3x~08:3x 心跳（watcher 存活+HF 未落盘+SSH 超时·无变化）已归档至 `daily-memories-vision/2026-12-30.md`。
@@ -65,7 +65,7 @@
 | PHASE | **12-28 用户令·换评测集为 13 benchmark（12 通用+WaveView）· 630k watcher 存活等 ckpt + 12-29 调研令已交付** |
 | WAITING | 1 |
 | 已完成 | **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 等 630k+ HF ckpt 落盘 NFS。watcher PID 1217142 存活（etime 23h06m）。eval_rice.py bug 已修复（CountBench/OCRBench）。 |
-| 下一步 | 630k HF 落盘后 watcher 自动启动三阶段训练+13 benchmark 评测。 |
+| 当前动作 | 等 630k+ HF ckpt 落盘 NFS。watcher PID 1217142 存活。**630k pipeline eval_rice.py 已同步 600k fixed 版的 7 个 bug 修复**（确保 630k 落盘后 eval 正确）。 |
+| 下一步 | 630k HF 落盘后 watcher 自动启动三阶段训练+13 benchmark 评测（eval_rice.py 已修复）。 |
 | 阻塞 | HF ckpt≥630k 未落盘 NFS（NFS 上仅 480k-600k，native ckpt 在 .12 本地；SSH .12 超时=infra，无法自行转换）。 |
-| 更新 | **2026-12-30 08:08**：watcher 23h06m 存活，HF 仍 latest=600k。SSH .12 超时。调研令已交付。 |
+| 更新 | **2026-12-30 09:0x**：630k pipeline eval_rice.py 同步 7 个 bug 修复。watcher ~24h 存活，HF 仍 latest=600k。SSH .12 超时。调研令已交付。 |
