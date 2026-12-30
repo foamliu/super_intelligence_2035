@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 23:4x · **心跳·650k pipeline Stage2 训练中（Step 14100/150K·9.4%·2.2 samples/s·ETA~12-31 17:00·loss noisy 0.2–4.2 normal·ckpt-14000 saved·OOM warnings non-fatal）**：
+> 🚀 opencode session 2026-12-30 23:5x · **心跳·650k pipeline Stage2 训练中（Step 15700/150K·10.5%·2.2 samples/s·ETA~12-31 17:00·loss noisy 0.2–4.2 normal·ckpt-14000 saved·OOM warnings non-fatal·PID 2188752 健康）**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
 > ② **650k+RiCEViT pipeline**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 ✅(21:48·59000 steps·avg loss 1.7900) → **Stage2 训练中**(21:48 启动·PID 2188752·Step 14100/150K·9.4%·Speed 2.2 samples/s·loss noisy 0.2–4.2 normal·ckpt-14000 saved·ETA~12-31 17:00) → 13 bench eval → Stage1.5 eval → 对比打印。总 ETA ≈ **12-31 17:00**。
 > ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含两个 bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1%），650k 用同修复版出分可直接对比 600k 基线（13 avg=20.49%）。600k 13-bench 基线已就绪（`baize2b_mllm_600k_rice/eval_13bench/summary_rice_600k_rice_stage2_13bench.json`）。
@@ -63,10 +63,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline Stage2 训练中✅（Step 14100/150K·9.4%·2.2 s/s·ETA~12-31 17:00）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
+| PHASE | **12-30 用户令·650k pipeline Stage2 训练中✅（Step 15700/150K·10.5%·2.2 s/s·ETA~12-31 17:00）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage2 训练中（PID 2188752·Step 14100/150K·2.2 samples/s·ETA~12-31 17:00）。pipeline 自动推进 Stage2→13bench eval→Stage1.5 eval→对比打印。 |
+| 当前动作 | 650k+RiCEViT Stage2 训练中（PID 2188752·Step 15700/150K·2.2 samples/s·ETA~12-31 17:00）。pipeline 自动推进 Stage2→13bench eval→Stage1.5 eval→对比打印。 |
 | 下一步 | pipeline 自动推进 Stage2→13 benchmark eval。总 ETA ≈ 12-31 17:00。 |
 | 阻塞 | 无。pipeline 自动推进。watcher 已 kill（任务完成）。 |
-| 更新 | **2026-12-30 23:4x**：Stage2 Step 14100/150K·9.4%·2.2 s/s·loss noisy 0.2–4.2 normal·ckpt-14000 saved·ETA~12-31 17:00。pipeline 健康推进。600k 13-bench 基线已就绪待对比。 |
+| 更新 | **2026-12-30 23:5x**：Stage2 Step 15700/150K·10.5%·2.2 s/s·loss noisy 0.2–4.2 normal·ckpt-14000 saved·ETA~12-31 17:00。pipeline 健康推进。600k 13-bench 基线已就绪待对比。 |
