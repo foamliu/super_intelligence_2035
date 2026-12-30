@@ -74,11 +74,11 @@ class PiTB(TBBaseAgent):
             environment,
             command=(
                 f"npm install -g --ignore-scripts "
-                f"@fleetagent/pi-coding-agent@{self._pi_version} 2>&1 | tail -5"
+                f"@earendil-works/pi-coding-agent@{self._pi_version} 2>&1 | tail -5"
             ),
         )
         result = await environment.exec(
-            command="pi --version 2>&1 || node $(npm root -g)/@fleetagent/pi-coding-agent/dist/cli.js --version 2>&1 || true"
+            command="pi --version 2>&1 || node $(npm root -g)/@earendil-works/pi-coding-agent/dist/cli.js --version 2>&1 || true"
         )
         self._version = result.stdout.strip() or "unknown"
 
@@ -147,7 +147,7 @@ class PiTB(TBBaseAgent):
             f"(pi -p --provider gw --model {shlex.quote(self._tb_model)} "
             f"--api-key {shlex.quote(TB_DUMMY_KEY)} "
             f"{shlex.quote(instruction)}) || "
-            f"(node $(npm root -g)/@fleetagent/pi-coding-agent/dist/cli.js "
+            f"(node $(npm root -g)/@earendil-works/pi-coding-agent/dist/cli.js "
             f"-p --provider gw --model {shlex.quote(self._tb_model)} "
             f"--api-key {shlex.quote(TB_DUMMY_KEY)} "
             f"{shlex.quote(instruction)})"
