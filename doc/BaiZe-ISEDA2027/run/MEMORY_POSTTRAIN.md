@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [09:15] **wake3680 · 心跳**: All 5 PIDs alive(1845471/1845519/2103387/1867676/1987110)。2 SFT 健康: metamath_394k step~2980/12311=24.2% 9.2s/step ETA~23.8h→~09:00 12-31(ckpt@2500 latest 07:58) / focused_150k step~2190/4687=46.7% 12.5s/step ETA~8.7h→~17:30 12-30(ckpt@2000 latest 08:34)。L2 intermediate eval(focused@1500) **GSM8K DONE=0.29**, MATH RUNNING(PID2103387 @13min, CPU 261%)。wait_l2_v4(PID1867676) 活。relay 活(PID1987110 @05:32, last_run_id=374)。vision.17 活(loop log 08:49)。GPU4=100%/GPU5=100% SFT, GPU6-7=0。inbox RUN_ID374→.29 harness, 无 posttrain 令。git 0/0(HEAD=origin/main=310508c)。base L2=23.5%, best SFT=balanced_295k_600k=37.5%, target=58.5%(MiniCPM5-2B)。**下轮计划**: 监控 2 SFT + L2 intermediate(等 MATH 完); focused done(~17:30 12-30)→wait_l2_v4 自动起 final L2 6/6; metamath done(~09:00 12-31)→final L2 6/6。
+> [09:21] **wake3681 · 心跳**: All 5 PIDs alive(1845471/1845519/2103387/1867676/1987110)。2 SFT 健康: metamath_394k step~3020/12311=24.5% 9.3s/step ETA~23.9h→~09:15 12-31(ckpt@3000 latest 09:18) / focused_150k step~2220/4687=47.4% 12.6s/step ETA~8.6h→~17:57 12-30(ckpt@2000 latest 08:34)。L2 intermediate eval(focused@1500) **GSM8K DONE=0.29(29/100)**, MATH RUNNING(PID2103387 @1h09m, CPU 294%)。wait_l2_v4(PID1867676) 活。relay 活(PID1987110 @05:32, last_run_id=374)。vision.17 活(loop PID1848345, opencode running, log 09:20)。GPU4=98%/GPU5=100% SFT, GPU6-7=0。inbox RUN_ID374→.29 harness, 无 posttrain 令。git 0/0(HEAD=origin/main=57257d5)。base L2=23.5%, best SFT=balanced_295k_600k=37.5%, target=58.5%(MiniCPM5-2B)。**下轮计划**: 监控 2 SFT + L2 intermediate(等 MATH 完); focused done(~18:00 12-30)→wait_l2_v4 自动起 final L2 6/6; metamath done(~09:00 12-31)→final L2 6/6。
 >
 > 📦 **wake3624~3679（2026-12-30 02:1x~09:1x · 心跳 · 已归档）**：2 SFT 健康(metamath step250→2980 / focused step190→2190); ckpt@500+@1000+@1500+@2000+@2500(metamath)+@500+@1000+@1500+@2000(focused) 落盘; L2 intermediate(focused@1500) GSM8K=0.29 DONE, MATH running; relay 活; loop/vision.17 活; 无新令。
 >
@@ -98,8 +98,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~2190/4687=46.7% 12.5s/step ETA~8.7h→~17:30 12-30 | ✅ running |
-| 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~2980/12311=24.2% 9.2s/step ETA~23.8h→~09:00 12-31 | ✅ running |
+| 4 | **focused_150k_600k SFT** (PID 1845519): 600k base + 150k(50k metamath+50k openmath2+50k openhermes, **无 code**), lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~2220/4687=47.4% 12.6s/step ETA~8.6h→~17:57 12-30 | ✅ running |
+| 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, **--save-freq 500**. step~3020/12311=24.5% 9.3s/step ETA~23.9h→~09:15 12-31 | ✅ running |
 | 6 | L2 intermediate eval(focused@1500 GSM8K) RUNNING(PID2042700 CPU nice19). wait_l2_v4(PID1867676) 等 2 SFT done 后自动起 L2. | ✅ eval/waiting |
 | 7 | (vision — GPU idle 0 MiB) | ⚠️ idle |
 
