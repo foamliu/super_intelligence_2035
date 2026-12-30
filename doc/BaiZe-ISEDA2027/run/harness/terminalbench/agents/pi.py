@@ -135,10 +135,14 @@ class PiTB(TBBaseAgent):
         with tempfile.NamedTemporaryFile(mode="w", suffix="_models.json", delete=False) as f:
             f.write(models_config)
             config_local = Path(f.name)
-        # /root/.pi/agent must exist before upload — harbor's upload_file uses
-        # `docker compose cp` which fails on a missing target dir (Gen2 pi bug).
-        await environment.exec(command="mkdir -p /root/.pi/agent")
-        await environment.upload_file(config_local, "/root/.pi/agent/models.json")
+        # models.json MUST live at $HOME/.pi/agent so pi registers the gw
+        # provider.  ADB runs the agent as uid 1000 (HOME=/home/agent), TB
+        # 2.1/4.0 as root (HOME=/root) — writing a fixed /root path fails for
+        # non-root agents (docker compose cp ENOENT → "Unknown provider gw").
+        home_res = await environment.exec(command="echo $HOME")
+        home = (home_res.stdout or "").strip() or "/root"
+        await environment.exec(command=f"mkdir -p {home}/.pi/agent")
+        await environment.upload_file(config_local, f"{home}/.pi/agent/models.json")
 
         # Try pi directly, fall back to node cli.js.  --api-key is a DUMMY key;
         # the real key is injected by gw_proxy (which pi reaches via baseURL).
@@ -147,7 +151,7 @@ class PiTB(TBBaseAgent):
             f"(pi -p --provider gw --model {shlex.quote(self._tb_model)} "
             f"--api-key {shlex.quote(TB_DUMMY_KEY)} "
             f"{shlex.quote(instruction)}) || "
-            f"(node $(npm root -g)/@earendil-works/pi-coding-agent/dist/cli.js "
+            f"(node /usr/local/lib/node_modules/@earendil-works/pi-coding-agent/dist/cli.js "
             f"-p --provider gw --model {shlex.quote(self._tb_model)} "
             f"--api-key {shlex.quote(TB_DUMMY_KEY)} "
             f"{shlex.quote(instruction)})"

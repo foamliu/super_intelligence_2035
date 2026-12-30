@@ -85,7 +85,7 @@ class OpenCodeTB(TBBaseAgent):
             environment,
             command=f"npm install -g {pkg} 2>&1 | tail -5",
         )
-        result = await environment.exec(command="opencode version 2>&1 || true")
+        result = await environment.exec(command="opencode --version 2>&1 || true")
         self._version = result.stdout.strip() or "unknown"
 
     @override
@@ -126,7 +126,15 @@ class OpenCodeTB(TBBaseAgent):
         with tempfile.NamedTemporaryFile(mode="w", suffix="_opencode.json", delete=False) as f:
             f.write(config_content)
             config_local = Path(f.name)
-        await environment.upload_file(config_local, "/root/.config/opencode/opencode.json")
+        # config MUST live at $HOME/.config/opencode so opencode loads the gw
+        # provider.  ADB runs the agent as uid 1000 (HOME=/home/agent), TB
+        # 2.1/4.0 as root (HOME=/root) — a fixed /root path is invisible to a
+        # non-root agent, so opencode falls back to the default "openai"
+        # provider and hits err_1183b403.
+        home_res = await environment.exec(command="echo $HOME")
+        home = (home_res.stdout or "").strip() or "/root"
+        await environment.exec(command=f"mkdir -p {home}/.config/opencode")
+        await environment.upload_file(config_local, f"{home}/.config/opencode/opencode.json")
 
         cmd = (
             f"opencode run "
