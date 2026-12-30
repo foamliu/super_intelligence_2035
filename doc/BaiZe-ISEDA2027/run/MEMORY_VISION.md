@@ -1,14 +1,14 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 15:33 · **心跳·650k Stage1.5 推进中✅（Step12100/59K·20.5%·Loss~1.7）·L2 base_650k 4/6 done（bbh running）·600k vs 650k L2 对比已出**：
-> ① **Stage1.5 训练中**：GPU7 98% · Step**12100**/59000 Loss~**1.7**（50步均值 1.3-2.5）· Speed **2.2** samples/s · ETA ~21:30（剩余 46900 step ÷ 2.2/s ≈ 5.9h）。checkpoint-10000 已存，下一个 checkpoint-12000 即将存。
-> ② **pipeline 全自动**：Stage1(✅13:35)→Stage1.5(~21:30)→Stage2(150K·~19h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
-> ③ **L2 base_650k**：gsm8k=**12%** ✅ · math=**4%** ✅ · humaneval=**24%** ✅ · mbpp=**4%** ✅ · bbh 🔄(boolean_expressions) · mmlu ❌pending。runner=`run_base_l2_gpu6.sh`(PID 2280803)。
-> ④ **L2 600k vs 650k 对比**（n=100）：gsm8k 14%→12% · math 1%→4% · humaneval 30%→24% · mbpp 3%→4%。混合涨跌，小样本不显著。
-> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=L2 bbh eval · 7=vision Stage1.5(98%)。
+> 🚀 opencode session 2026-12-30 15:50 · **心跳·L2 base_650k 6/6 ALL DONE✅（l2_avg=20.3%·650k<600k 22.2%·负结果照写）·Stage1.5 Step14000/59K（23.7%·Loss~1.7·ETA~21:30）·GPU6空闲**：
+> ① **L2 base_650k 全部完成**（n=100·logit_lens_5shot·GPU6·15:48 DONE）：gsm8k=**12%** · math=**4%** · humaneval=**24%** · mbpp=**4%** · bbh=**56%** · mmlu=**22%** · **l2_avg=20.3%**。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
+> ② **L2 600k vs 650k 对比**（n=100）：gsm8k 14→12 · math 1→4 · humaneval 30→24 · mbpp 3→4 · bbh 57→56 · mmlu 28→22 · **l2_avg 22.2→20.3（↓1.9pp）**。650k 在 6 项中 4 项下降、2 项微升；小样本（n=100）不显著，**如实记录为负结果**。
+> ③ **Stage1.5 训练中**：GPU7 98% · Step**14000**/59000 Loss~**1.7** · Speed **2.2** samples/s · ETA ~21:00（剩余 45000 step ÷ 2.2/s ≈ 5.7h）。checkpoint-14000 已存。有 OOM warning 但训练继续。
+> ④ **pipeline 全自动**：Stage1(✅13:35)→Stage1.5(~21:00)→Stage2(150K·~19h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
+> ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=**空闲**（L2 eval 已完成）· 7=vision Stage1.5(98%)。
 > ⑥ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
 > ⑦ **research daily 12-30**：vision 建议 #2612.44510（跨模态蒸馏+权重插值）/ #1516（MInference 稀疏 prefill）纳入后续优化候选。
-> **WAITING: 0**（pipeline + L2 eval 均自动推进 · 待完成后出报告）。
+> **WAITING: 0**（pipeline 自动推进 · 待 Stage1.5→Stage2→eval 完成后出报告）。
 
 > 📦 12-30 04:3x~15:2x 心跳（watcher 自动启动 650k pipeline + Stage1 完成 + Stage1.5 推进 + L2 650k gsm8k/math/humaneval 出分）已归档至 `daily-memories-vision/2026-12-30.md`。
 
@@ -53,10 +53,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k Stage1.5 推进中✅（Step12100/59K·20.5% Loss~1.7）·L2 base_650k 4/6 done（bbh running）** |
+| PHASE | **12-30 用户令·650k Stage1.5 推进中✅（Step14000/59K·23.7% Loss~1.7）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
-| 已完成 | **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 98%·Step12100/59K Loss~1.7·2.2 s/s·ETA ~21:30）。L2 GPU6：base_650k gsm8k=12%/math=4%/humaneval=24%/mbpp=4% ✅·bbh 🔄·mmlu ❌。600k vs 650k L2 对比已出。 |
-| 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。L2 eval 自动推进 bbh→mmlu→aggregate。总 ETA ≈ 2027-01-01 晚。 |
-| 阻塞 | 无。pipeline + L2 eval 均全自动。 |
-| 更新 | **2026-12-30 15:33**：Stage1.5 推进至 Step12100/59K（20.5%·Loss~1.7）。L2 mbpp=4% done，bbh running。600k vs 650k L2 对比：混合涨跌。 |
+| 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 98%·Step14000/59K Loss~1.7·2.2 s/s·ETA ~21:00）。L2 base_650k 6/6 ALL DONE（l2_avg=20.3% vs 600k 22.2%·负结果）。GPU6 空闲。 |
+| 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。 |
+| 阻塞 | 无。pipeline 自动推进。 |
+| 更新 | **2026-12-30 15:50**：L2 base_650k 6/6 ALL DONE（l2_avg=20.3%·650k<600k 22.2%·负结果）。Stage1.5 Step14000/59K（23.7%）。 |
