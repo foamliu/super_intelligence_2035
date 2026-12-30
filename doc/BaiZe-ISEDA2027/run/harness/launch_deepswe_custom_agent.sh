@@ -47,7 +47,10 @@ if ! ss -tln 2>/dev/null | grep -q ":$PORT "; then
     GW_PROXY_PORT="$PORT" GW_PROXY_HOST=0.0.0.0 \
     GW_USAGE_LOG="/tmp/gw_proxy_usage_${RUN_TAG}.jsonl" \
     setsid python3 "$GW_PROXY_PY" > "/tmp/gw_proxy_${RUN_TAG}.log" 2>&1 &
-  sleep 2
+  for _ in $(seq 1 30); do
+    ss -tln 2>/dev/null | grep -q ":$PORT " && break
+    sleep 1
+  done
 fi
 ss -tln 2>/dev/null | grep -q ":$PORT " && echo "gw_proxy UP :$PORT (0.0.0.0)" || { echo "ERROR: gw_proxy not up"; exit 1; }
 
