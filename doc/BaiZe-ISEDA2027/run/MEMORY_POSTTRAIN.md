@@ -3,8 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [18:16] **wake3732 · 心跳**: relay(PID2404094)/loop(PID1883074)活。**650k balanced_295k SFT**(GPU4 PID2508678 step~70/9247 ETA~38h)。**metamath_394k SFT**(GPU5 PID1845471 step~6120/12311=~50% ETA~09:30 12-31)。**metamath_step6000 L2 GPU6**: gsm8k=**47%**+math=**23%**+**humaneval=28%** DONE(3/6), **mbpp RUNNING**(PID2521455 model loading)。**focused_150k_final L2 CPU**: gsm8k RUNNING(PID2509665 model loaded, generating, CPU慢)。wait_focused_then_650k(PID2200386)活✅。wait_l2_v4(PID1867676)活✅触发focused L2。vision.17 活(GPU7 39G)。inbox 无 posttrain 新令(最后 RUN_ID374@.29 harness)。**下轮**: metamath_step6000 L2 mbpp/bbh/mmlu 继续；focused_150k_final L2 CPU gsm8k 继续；metamath_394k done(~09:30 12-31)→final L2；650k SFT 进行中(~38h)。
-> 📦 wake3731(18:06): focused DONE@17:55; 650k SFT started@17:56; metamath_step6000 gsm8k=47%+math=23% DONE humaneval RUNNING; vision 活; 无新令。
+> [18:27] **wake3733 · 心跳**: relay(PID2404094)/loop(PID1883074)活。**metamath_394k SFT**(GPU5 PID1845471 step6560/12311=53% loss~0.15 9.3s/step ETA~09:14 12-31)。**balanced_295k_650k SFT**(GPU4 PID2508678 step100/9247=1.1% loss~1.2 12.8s/step ETA~03:00 Jan1)。**metamath_step6000 L2 GPU6**(PID2484760): 3/6 DONE(gsm8k=47/math=23/humaneval=28), **mbpp RUNNING**(model loaded 18:20, generating, ~6s/problem)。**focused_150k_final L2 CPU**(PID2509665 via wait_l2_v4): gsm8k RUNNING(慢—mamba_ssm disabled→reference fallback, ~30-60s/problem)。**NEW: wait_gpu6_then_focused_metamath_l2.sh**(PID2530242)已起→等GPU6 metamath_step6000 eval完后, 用GPU6(mamba_ssm enabled, 10x快)跑focused_150k_final+metamath_394k final L2 6/6。wait_focused_then_650k(PID2200386)活✅。wait_l2_v4(PID1867676)活✅。vision.17 活(GPU7 MLLM stage1.5 training w/650k LLM)。inbox 无 posttrain 新令(RUN_ID374@.29 harness)。**下轮**: metamath_step6000 L2 mbpp/bbh/mmlu 完成→GPU6 free→focused_150k_final GPU6 L2; metamath_394k SFT done(~09:14 12-31)→GPU6 final L2; 650k SFT 进行中(~03:00 Jan1)。
+> 📦 wake3732(18:16): relay/loop活; 650k SFT step~70; metamath_394k step~6120=50%; metamath_step6000 L2 3/6(gsm8k47/math23/humaneval28) mbpp RUNNING; focused L2 CPU gsm8k RUNNING; vision 活; 无新令。
 > 📦 wake3730(17:45): focused DONE@17:55; 650k SFT started@17:56; metamath_step6000 gsm8k=47%+math=23% DONE humaneval RUNNING; vision 活; 无新令。
 > 📦 wake3729(17:4x): relay/loop活; focused@4610/metamath@6260; metamath_step6000 L2 gsm8k=47% DONE NEW BEST, math RUNNING; vision.17 活; 无新令。
 > 📦 wake3728(17:3x): relay/loop活; focused@4560/metamath@6180; metamath_step6000 L2 gsm8k RUNNING; relay/loop/vision 活; 无新令。
@@ -122,7 +122,7 @@ WAITING: 0
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **balanced_295k_650k SFT** (PID 2508678): 650k base + 295k balanced, lr=5e-5 bs=2 ga=16, 1ep, --save-freq 500. step1/9247 14.9s/step ETA~38h~08:15 Jan1. **用户令 650k vs 600k 对比** | ✅ running |
 | 5 | **metamath_394k_600k SFT** (PID 1845471): 600k base + 394k full metamath, lr=5e-5 bs=2 ga=16, 1ep, --save-freq 500. step~6120/12311=49.7% 9.3s/step ckpt@6000 saved ETA~16h→~09:30 12-31 | ✅ running |
-| 6 | **metamath_step6000 L2 eval** (PID2484760): 3/6 DONE(gsm8k=47/math=23/humaneval=28), **mbpp RUNNING**(PID2521455). wait_l2_v4(PID1867676) 等 focused/metamath SFT done 后自动起 final L2(CPU). focused_150k_final gsm8k RUNNING on CPU(PID2509665). | ✅ eval |
+| 6 | **metamath_step6000 L2 eval** (PID2484760): 3/6 DONE(gsm8k=47/math=23/humaneval=28), **mbpp RUNNING**(PID2521455 model loaded 18:20). **wait_gpu6_focused_metamath**(PID2530242): 等 GPU6 free→focused_150k_final+metamath_394k final L2 on GPU6(快). focused_150k_final gsm8k CPU RUNNING(PID2509665, 慢 mamba_ssm off). | ✅ eval |
 | 7 | vision MLLM stage1 训练(PID2323962, 39G) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
