@@ -9,7 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；r667 归档 #1522–#1526 全文与 r666 快照留指针；r668 归档 #1527–#1531 全文与 r667 快照留指针；r669 归档 #1532–#1536 全文与 r668 快照留指针；r670 归档 #1537–#1541 全文与 r669 快照留指针；r671 归档 #1542–#1546 全文与 r670 快照留指针；r672 归档 r670 快照（补记 r671 快照）；r673 归档 #1547–#1556 全文与 r671 快照留指针；r677 归档 #1557–#1561 全文与 r672/r673 快照留指针；条目 #1–#1598 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；r667 归档 #1522–#1526 全文与 r666 快照留指针；r668 归档 #1527–#1531 全文与 r667 快照留指针；r669 归档 #1532–#1536 全文与 r668 快照留指针；r670 归档 #1537–#1541 全文与 r669 快照留指针；r671 归档 #1542–#1546 全文与 r670 快照留指针；r672 归档 r670 快照（补记 r671 快照）；r673 归档 #1547–#1556 全文与 r671 快照留指针；r677 归档 #1557–#1561 全文与 r672/r673 快照留指针；r679 归档 #1584–#1588 全文留指针；条目 #1–#1601 全保留/指针）。
 
 
 
@@ -23934,101 +23934,23 @@
 
 ## 1584. A Survey on Multimodal Large Language Models（MLLM 综述：LLM 为脑 + 模态编码器/接口 · 预训练-指令微调-对齐三阶段 · 多模态幻觉三类 · M-ICL/M-CoT/LAVR · National Science Review 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | A Survey on Multimodal Large Language Models |
-| 作者（前 3） | Shukang Yin* · Chaoyou Fu*† · Sirui Zhao*（共 **7** 位；+ Ke Li · Xing Sun · Tong Xu · Enhong Chen；论文时 University of Science and Technology of China / Tencent YouTu Lab〔PDF v4 首页〕；PDF 明文 `sirui@mail.ustc.edu.cn` / `cheneh@ustc.edu.cn` / `bradyfu24@gmail.com`〔仅记录、不据此发信〕；既有 **#328 Chaoyou Fu / #3837 Ke Li / #3838 Xing Sun** 增补 #1584 代表作；新增 **#4456 Shukang Yin / #4457 Sirui Zhao / #4458 Tong Xu / #4459 Enhong Chen**） |
-| 年份 | **2024**（National Science Review 11(12):nwae403；arXiv:2306.13549v4，published 2023-06-23T15:21:52Z / v4 updated 2024-11-29T15:51:23Z，primary cs.CV；comment `Accepted for publication in National Science Review. Project page: https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models`；PDF v4 18 页；注：PDF 页眉模板仍为 IEEE TPAMI，正式出处以 arXiv comment + NSR DOI 为准） |
-| 会议 / 期刊 | **National Science Review** 11(12):nwae403, 2024（DOI `10.1093/nsr/nwae403`；Crossref `200`（1,024；2024-11-12；查询日 **2026-12-30**）；OpenAlex `review`（W4404356490；2024；查询日 **2026-12-30**）） |
-| 被引数 | OpenAlex **2,742**（W4404356490；review；2024；National Science Review；查询日 **2026-12-30**）/ Crossref **1,024**（DOI `10.1093/nsr/nwae403`；2024；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2306.13549v4 ｜ <https://arxiv.org/abs/2306.13549> ｜ DOI <https://doi.org/10.1093/nsr/nwae403> ｜ arXiv DOI `10.48550/arXiv.2306.13549` ｜ PDF arXiv v4 `200`（1,093,777 B / **18 页** / **17,891 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：给出 **MLLM**（多模态大语言模型）的首篇系统综述——以 LLM 为「大脑」、由模态编码器（如 CLIP/EVA-CLIP，Table 1）+ 模态接口（线性 MLP / Q-Former / 提示等，§2）+ LLM（Table 2）组成基础公式（Fig. 2），并梳理三段式训练配方 **pre-training / instruction-tuning / alignment-tuning**（对齐含 RLHF 与 DPO，Eq. 4–5；Table 3–8 汇总 caption/指令模板、自指令数据集与对齐数据集，CC-3M 3.3M 等）；评测分 closed-set（任务指标，如 InstructBLIP 在 ScienceQA 的准确率/CIDEr）与 open-set（人工评分 / GPT 评分 / 案例研究；MME 含 14 个感知与认知任务、MMBench、POPE、LLaVA-Bench，§4）；扩展覆盖更细粒度（区域/点/掩码）、更多模态（3D/音频/视频输入输出）、多语言（如 Qwen-VL 中文语料占 **22.7%**）与场景（GUI/文档/医疗 agent，§5）；多模态幻觉分 existence / attribute / relationship 三类（§6.1），评测用 CHAIR/POPE/MME/AMBER 等（§6.2），缓解含 RLHF-V 段级偏好数据等（§6.3）；另有三类扩展技术 **M-ICL / M-CoT / LLM-Aided Visual Reasoning（LAVR）**（§7）。局限：综述而非新方法；部分数字来自各家论文自报、未统一复现。 |
-| 与我们工作的关系 | **vision（主 · 多模态架构与训练配方）**：编码器 + 接口 + LLM 的基础公式与三阶段 recipe → <b>动作</b>：vision 线在模型卡固定记录视觉编码器（CLIP/EVA-CLIP 版本）、接口类型（MLP/Q-Former/提示）、LLM 底座与三阶段数据配比，并对「接口类型 × 视觉编码器」做同 token/同算力消融。<br>**pretrain（主 · 预训练/指令/对齐数据表）**：Table 4 预训练数据集、Table 7 自指令数据集、Table 8 对齐数据集 → <b>动作</b>：pretrain 线按三阶段登记数据来源、规模、许可证与去重/过滤规则，固定每阶段 token 预算后再比较数据配比。<br>**posttrain（主 · 对齐与幻觉缓解）**：RLHF/DPO 目标（Eq. 4–5）与 RLHF-V 段级偏好修正 → <b>动作</b>：posttrain 线在视觉指令数据上同时保存 chosen/rejected 偏好对，报告偏好胜率与幻觉率，不用单一 loss 代替评测。<br>**harness（主 · 多模态评测口径）**：closed-set vs open-set（人工/GPT 评分/案例）与 MME 14 子任务、MMBench、POPE、CHAIR、AMBER → <b>动作</b>：harness 线评测卡分列 closed/open-set、固定 judge 版本与温度、记录图像来源与去重，并报成对 yes/no 指标。<br>**data（主 · 多模态数据构建）**：caption 模板（Table 3/5/6）、自指令与偏好数据集 → <b>动作</b>：data 线为每条多模态样本记录来源与模板版本、做图像/文本双去重与隐私检查，避免模板泄漏进评测。<br>**designflow（主 · 文档/工程图/agent 场景）**：文档理解（mPLUG-DocOwl/TextMonkey）、GUI agent（CogAgent/AppAgent/Mobile-Agent）与医疗等场景扩展 → <b>动作</b>：designflow 线把 EDA 截图/报告类任务按「感知→定位→推理」分层建题，下游接可执行判分，不只看图像问答分数。<br>**SLM（主 · 端侧多模态）**：MobileVLM 等小尺寸 MLLM 用更小 LLM + 量化 → <b>动作</b>：SLM 线在端侧预算（参数量/显存/延迟）下比较编码器分辨率与 LLM 规模组合，固定推理硬件。<br>**zhulong（主 · 成本口径）**：三阶段训练 + 多模态数据/评测成本 → <b>动作</b>：zhulong 线把「预训练 token / 指令微调 token / 对齐偏好对数 / 评测调用成本」分列进成本表，按同一硬件口径报 FLOPs 与 wall-clock。 |
-| 首次收录 | **2026-12-30**（r673） |
-| 核验状态 | 条目级查重 0（`2306.13549` / `A Survey on Multimodal Large Language Models` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + `application/atom+xml; charset=utf-8`（7 作者；published 2023-06-23T15:21:52Z / updated 2024-11-29T15:51:23Z；primary cs.CV；comment 接受 NSR + 项目页）；abs 页 `200`（45,824 B）；OpenAlex `200`（2,742；W4404356490；review；2024；National Science Review；查询日 2026-12-30）；Crossref `200`（1,024；DOI `10.1093/nsr/nwae403`；NSR 11(12):nwae403；2024-11-12；查询日 2026-12-30）；Semantic Scholar `429`（未取得；查询日 2026-12-30）；PDF arXiv v4 `200`（1,093,777 B / 18 页 / 17,891 词；`%PDF-` + `pdftotext` 核 MLLM / modality encoder / modality interface / pre-training / instruction-tuning / alignment-tuning / RLHF / DPO / MME / MMBench / POPE / CHAIR / AMBER / existence / attribute / relationship / M-ICL / M-CoT / LAVR / 22.7% / Table 1–8；`<5MB`）；xianlun `/abs/2306.13549`、`v1`、`v2`、`v4` 均 404；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：MLLM 综述（LLM 为脑 + 模态编码器/接口；三阶段预训练-指令-对齐；Table 1–8 数据/模板；MME 14 任务 / MMBench / POPE / CHAIR / AMBER；幻觉 existence/attribute/relationship；M-ICL / M-CoT / LAVR；National Science Review 2024；OA 2,742 / CR 1,024；PDF 18 页）→ serves **vision / pretrain / posttrain / harness / data / designflow / SLM / zhulong**；语言（判据=姓名族属+机构）：7 位全部中文（拼音姓名族属 + 中国科大 / 腾讯优图；姓名族属优先）；未发信：xianlun 无中文版（`/abs/2306.13549`、`v1`、`v2`、`v4` 均 404 已核）+ PDF 仅有通讯/项目邮箱（仅记录）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r679 体积滚动全文归档（2026-12-31 04:00 时窗）」；编号保留，条目计数不变。
 
 ## 1585. A Survey on Evaluation of Large Language Models（LLM 评测综述：what / where / how 三维度 · Table 7 汇总 46 个基准 · 7 大挑战 · ACM TIST 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | A Survey on Evaluation of Large Language Models |
-| 作者（前 3） | Yupeng Chang* · Xu Wang* · Jindong Wang†（共 **16** 位；+ Yuan Wu · Linyi Yang · Kaijie Zhu · Hao Chen · Xiaoyuan Yi · Cunxiang Wang · Yidong Wang · Wei Ye · Yue Zhang · Yi Chang · Philip S. Yu · Qiang Yang · Xing Xie；论文时 Jilin University / Microsoft Research Asia / Westlake University / Institute of Automation, CAS / Carnegie Mellon University / Peking University / University of Illinois at Chicago / HKUST〔PDF v9 首页〕；PDF 明文 `ypchang_jluai@outlook.com` / `xwang22@mails.jlu.edu.cn` / `Jindong.wang@microsoft.com` / `yuanwu@jlu.edu.cn`〔仅记录、不据此发信〕；既有 **#4374 Qiang Yang** 增补 #1585 代表作；新增 **#4460 Yupeng Chang / #4461 Xu Wang / #4462 Jindong Wang / #4463 Yuan Wu / #4464 Linyi Yang / #4465 Kaijie Zhu / #4466 Hao Chen（CMU） / #4467 Xiaoyuan Yi / #4468 Cunxiang Wang / #4469 Yidong Wang / #4470 Wei Ye / #4471 Yue Zhang / #4472 Yi Chang / #4473 Philip S. Yu / #4474 Xing Xie**；⚠️ #4466 Hao Chen（CMU）与既有 #2054 Hao Chen（Adelaide / FCOS）同名不同人，未合并） |
-| 年份 | **2024**（ACM TIST 15(3):1–45；arXiv:2307.03109v9，published 2023-07-06T16:28:35Z / v9 updated 2023-12-29T02:12:03Z，primary cs.CL；comment `Accepted by ACM Transactions on Intelligent Systems and Technology (TIST); 45 pages; More recent works; https://llm-eval.github.io/`；PDF v9 45 页） |
-| 会议 / 期刊 | **ACM Transactions on Intelligent Systems and Technology（TIST）** 15(3):1–45, 2024（DOI `10.1145/3641289`；Crossref `200`（3,224；2024-03-29；查询日 **2026-12-30**）；OpenAlex `article`（W4391136507；2024；ACM TIST；查询日 **2026-12-30**）） |
-| 被引数 | OpenAlex **6,810**（W4391136507；article；2024；ACM TIST；查询日 **2026-12-30**）/ Crossref **3,224**（DOI `10.1145/3641289`；2024；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2307.03109v9 ｜ <https://arxiv.org/abs/2307.03109> ｜ DOI <https://doi.org/10.1145/3641289> ｜ arXiv DOI `10.48550/arXiv.2307.03109` ｜ PDF arXiv v9 `200`（1,029,796 B / **45 页** / **28,107 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：首个 LLM 评测系统综述，按 **what / where / how to evaluate** 三维组织（Fig. 1）：**what** 覆盖 NLP 任务（NLU/分类/推理等）、鲁棒性/伦理/偏见/可信度、社会科学、自然科学与工程、医疗、agent 应用与其他（Table 2–6）；**where** 汇总 46 个流行基准（Table 7）并分通用语言任务、特定下游任务（API-Bank/ToolBench/MATH/APPS 等）与多模态（MME/MMBench/SEED-Bench/MM-Vet）三类；**how** 对比自动评测与人工评测（人工评分、众包、human-in-the-loop，§5）及评测标准，并指出 PromptBench 等显示 LLM 对对抗提示敏感；总结成功/失败案例（§6）并给出 **7 大挑战**（设计 AGI 基准、完整行为评测、鲁棒性评测、动态与演化评测、有原则且可信评测、统一评测、超越评测反哺 LLM 增强，§7）；开放材料库 `github.com/MLGroupJLU/LLM-eval-survey`。局限：综述、基准快照截至 2023 年末；各基准分数来自原论文而非本综述统一复现。 |
-| 与我们工作的关系 | **harness（主 · 评测框架与判分口径）**：what/where/how 三维框架 + 46 基准分类 + 7 大挑战 → <b>动作</b>：harness 线评测卡按三维登记「评测任务类别 / 数据集与版本 / 评测协议（自动或人工、judge、指标）」，并预注册动态与鲁棒性评测子集，禁止只报单一静态榜分。<br>**designflow（主 · L1–L5 判分与可验证性）**：评测应从静态单点走向动态/可信/统一 → <b>动作</b>：designflow 线把 L1–L5 保真度映射到「任务/数据集/协议」三维模板，L3 以上必须绑定可执行判分器并记录版本；对多约束题区分任务成功与约束通过。<br>**posttrain（主 · 行为与安全评测）**：鲁棒性/伦理/偏见/可信度、PromptBench 提示敏感 → <b>动作</b>：posttrain 线对齐模型评测同时报标准集 + 对抗/扰动提示集 + 伦理/安全子集，报告提示模板与随机种子。<br>**data（主 · 基准与数据污染）**：46 个基准的切分与来源、动态评测（DynaBench 等）→ <b>动作</b>：data 线维护基准注册表（来源/许可证/切分/公开日期），评测前跑 n-gram 去污染并记录数据快照。<br>**pretrain（辅 · 基础能力与知识评测）**：知识与推理基准分类 → <b>动作</b>：pretrain 线在中间 checkpoint 上按能力维度抽样评测，固定 few-shot 数与提示，不跨版本混报。<br>**zhulong（主 · 评测成本口径）**：自动 vs 人工评测、众包与 judge 成本 → <b>动作</b>：zhulong 线成本表分列「自动 judge 调用成本 / 人工标注成本 / 单题评测时延」，并记录达到目标置信度所需样本量。<br>**vision（辅 · 多模态基准）**：MME/MMBench/SEED-Bench/MM-Vet 等类别 → <b>动作</b>：vision 线选多模态基准时记录图像分辨率/子任务数与判分方式，避免与纯文本榜混比。<br>**SLM（辅 · 小模型评测）**：评测维度可缩到端侧预算 → <b>动作</b>：SLM 线在固定参数量/显存/延迟预算下报同一评测切片，标注是否使用外部工具。 |
-| 首次收录 | **2026-12-30**（r673） |
-| 核验状态 | 条目级查重 0（`2307.03109` / `A Survey on Evaluation of Large Language Models` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + `application/atom+xml; charset=utf-8`（16 作者；published 2023-07-06T16:28:35Z / updated 2023-12-29T02:12:03Z；primary cs.CL；comment 接受 ACM TIST）；abs 页 `200`（45,266 B）；OpenAlex `200`（6,810；W4391136507；article；2024；ACM TIST；查询日 2026-12-30）；Crossref `200`（3,224；DOI `10.1145/3641289`；ACM TIST 15(3):1–45；2024-03-29；查询日 2026-12-30）；Semantic Scholar `429`（未取得；查询日 2026-12-30）；PDF arXiv v9 `200`（1,029,796 B / 45 页 / 28,107 词；`%PDF-` + `pdftotext` 核 what / where / how / 46 benchmarks / Table 7 / PromptBench / 7 challenges / MME / MMBench / SEED-Bench / MM-Vet / API-Bank / ToolBench；`<5MB`）；xianlun `/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 均 404；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：LLM 评测综述（what/where/how；46 基准 Table 7；鲁棒/伦理/偏见/可信；自动 vs 人工评测；7 大挑战；ACM TIST 2024；OA 6,810 / CR 3,224；PDF 45 页）→ serves **harness / designflow / posttrain / data / pretrain / zhulong / vision / SLM**；语言（判据=姓名族属+机构）：Yupeng Chang / Xu Wang / Jindong Wang / Yuan Wu / Linyi Yang / Kaijie Zhu / Hao Chen / Xiaoyuan Yi / Cunxiang Wang / Yidong Wang / Wei Ye / Yue Zhang / Yi Chang / Qiang Yang / Xing Xie 中文（拼音姓名族属；机构在中国/美国不改变判据）、Philip S. Yu 中文（华人姓氏族属 Yu + UIC，姓名族属优先；存疑记中文）；未发信：xianlun 无中文版（`/abs/2307.03109`、`v1`、`v2`、`v4`、`v9` 均 404 已核）+ PDF 有明文作者地址邮箱（仅记录）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r679 体积滚动全文归档（2026-12-31 04:00 时窗）」；编号保留，条目计数不变。
 
 ## 1586. A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（LLM 幻觉综述：事实性 vs 忠实性两轴分类 · 数据/训练/推理三阶段成因 · 检测/基准/缓解 · RAG 幻觉与知识边界 · ACM TOIS 2025）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions |
-| 作者（前 3） | Lei Huang · Weijiang Yu · Weitao Ma（共 **11** 位；+ Weihong Zhong · Zhangyin Feng · Haotian Wang · Qianglong Chen · Weihua Peng · Xiaocheng Feng · Bing Qin · Ting Liu；论文时 Harbin Institute of Technology / Huawei Inc.〔PDF v2 首页〕；PDF 明文 `lhuang@ir.hit.edu.cn` / `weijiangyu8@gmail.com` / `wtma@ir.hit.edu.cn` / `whzhong@ir.hit.edu.cn` / `zyfeng@ir.hit.edu.cn` / `wanght1998@gmail.com` / `chenqianglong.ai@gmail.com` / `pengwh.hit@gmail.com` / `xcfeng@ir.hit.edu.cn` / `qinb@ir.hit.edu.cn` / `tliu@ir.hit.edu.cn`〔仅记录、不据此发信〕；既有 **#1890 Zhangyin Feng / #2032 Xiaocheng Feng / #2035 Bing Qin / #2036 Ting Liu** 增补 #1586 代表作；新增 **#4475 Lei Huang / #4476 Weijiang Yu / #4477 Weitao Ma / #4478 Weihong Zhong / #4479 Haotian Wang / #4480 Qianglong Chen / #4481 Weihua Peng**） |
-| 年份 | **2025**（ACM TOIS 43(2):1–55；arXiv:2311.05232v2，published 2023-11-09T09:25:37Z / v2 updated 2024-11-19T12:42:45Z，primary cs.CL；comment `Accepted by ACM Transactions on Information Systems (TOIS)`；PDF v2 58 页） |
-| 会议 / 期刊 | **ACM Transactions on Information Systems（TOIS）** 43(2):1–55, 2025（DOI `10.1145/3703155`；Crossref `200`（2,857；2025-01-24；查询日 **2026-12-30**）；OpenAlex `article`（W4404534210；2025；ACM TOIS；查询日 **2026-12-30**）） |
-| 被引数 | OpenAlex **8,505**（W4404534210；article；2025；ACM TOIS；查询日 **2026-12-30**）/ Crossref **2,857**（DOI `10.1145/3703155`；2025；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2311.05232v2 ｜ <https://arxiv.org/abs/2311.05232> ｜ DOI <https://doi.org/10.1145/3703155> ｜ arXiv DOI `10.48550/arXiv.2311.05232` ｜ PDF arXiv v2 `200`（1,601,655 B / **58 页** / **36,590 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出面向 LLM 的幻觉分类法——**factuality hallucination**（与可验证现实事实不符：factual contradiction / fabrication）与 **faithfulness hallucination**（与用户输入或自身生成不一致：instruction inconsistency / context inconsistency / logical inconsistency），并配 Table 1 例子（§2.3）；将成因归到 **data / training / inference** 三阶段，含训练语料错误信息与偏见（Table 2）、**knowledge boundary**（Table 3，预训练未覆盖/长尾知识触发幻觉；新事实微调亦可能增加幻觉）与推理失败（如 Reversal Curse）；检测分为 factuality（fact-checking 外部检索/内部核查；不确定性估计用内部状态 token 概率/熵与行为一致性）与 faithfulness（fact-based / classifier-based / QA-based / uncertainty-based / LLM-based，§4.1、Fig. 2–3）；整理幻觉评测与检测基准（Table 4：TruthfulQA 817 题、REALTIMEQA 动态等）；缓解按数据/训练/推理三类（§5），并专章分析 **RAG** 的幻觉来源（查询、检索、chunking、生成、知识冲突与来源归因，§6）与未来方向（LVLM 幻觉、知识边界，§7）。局限：综述性质；基准与数字来自原论文未统一复现。 |
-| 与我们工作的关系 | **posttrain（主 · 对齐/幻觉评测与训练）**：factuality vs faithfulness（instruction/context/logical）分类 + 数据/训练/推理三阶段成因 → <b>动作</b>：posttrain 线在 SFT/偏好数据中单列「上下文一致性 / 指令一致性 / 逻辑一致性」三类失败样例并做对照训练，评测按两轴分报，不用单一准确率掩盖幻觉。<br>**harness（主 · 幻觉判分器与基准）**：Table 4 基准（TruthfulQA 817、RealTimeQA 动态等）与检测方法分类 → <b>动作</b>：harness 线评测卡增加「事实性 / 忠实性」双轴与检测器版本，记录基准是否动态/人工标注与 judge 类型；对长文本用 atomic fact 分解后核验。<br>**data（主 · 知识边界与污染）**：knowledge boundary（Table 3）、错误信息/偏见、新事实微调增加幻觉 → <b>动作</b>：data 线标注训练数据知识覆盖边界与时效，登记矛盾/错误信息过滤、去重与去污染，并保留「未知/拒答」样本。<br>**pretrain（主 · 预训练知识边界）**：长尾知识与知识边界来自预训练语料覆盖 → <b>动作</b>：pretrain 线按域统计 token 覆盖并做「有知识 vs 边界外」对照评测；新知识注入实验记录注入数据与幻觉变化。<br>**designflow（主 · 可验证性与证据归因）**：fact-checking 外部检索/内部核查、RAG 来源归因 → <b>动作</b>：designflow 线要求设计/EDA 输出附可核验证据（工具结果、日志、引用文件），L3 以上用可执行检查器验证；对不确定答案显式拒答。<br>**zhulong（主 · 幻觉与 RAG 成本口径）**：检测（多采样/多辩论/LLM judge）与 RAG 检索成本 → <b>动作</b>：zhulong 线把「单次生成 / 一致性多采样 / LLM judge / 检索 token」成本分列，记录达到目标幻觉率所需调用数。<br>**vision（主 · LVLM 幻觉）**：§7 未来方向含大视觉语言模型幻觉 → <b>动作</b>：vision 线把 existence/attribute/relationship 幻觉映射到图像任务评测，记录图像来源与判分规则。<br>**SLM**：无直接实验（显式写「无」）；可将幻觉两轴评测用于小模型选型。 |
-| 首次收录 | **2026-12-30**（r673） |
-| 核验状态 | 条目级查重 0（`2311.05232` / `A Survey on Hallucination in Large Language Models` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + `application/atom+xml; charset=utf-8`（11 作者；published 2023-11-09T09:25:37Z / updated 2024-11-19T12:42:45Z；primary cs.CL；comment 接受 ACM TOIS）；abs 页 `200`（45,580 B）；OpenAlex `200`（8,505；W4404534210；article；2025；ACM TOIS；查询日 2026-12-30）；Crossref `200`（2,857；DOI `10.1145/3703155`；TOIS 43(2):1–55；2025-01-24；查询日 2026-12-30）；Semantic Scholar `429`（未取得；查询日 2026-12-30）；PDF arXiv v2 `200`（1,601,655 B / 58 页 / 36,590 词；`%PDF-` + `pdftotext` 核 factuality / faithfulness / instruction inconsistency / context inconsistency / logical inconsistency / knowledge boundary / TruthfulQA / 817 / REALTIMEQA / Reversal Curse / RAG / Table 1–4；`<5MB`）；xianlun `/abs/2311.05232`、`v1`、`v2` 均 404；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：LLM 幻觉综述（factuality vs faithfulness 两轴 + 三类 faithfulness 子型；数据/训练/推理成因；knowledge boundary；检测/基准 Table 4；缓解与 RAG 专章；ACM TOIS 2025；OA 8,505 / CR 2,857；PDF 58 页）→ serves **posttrain / harness / data / pretrain / designflow / zhulong / vision**；语言（判据=姓名族属+机构）：11 位全部中文（拼音姓名族属 + 哈工大 / 华为；姓名族属优先）；未发信：xianlun 无中文版（`/abs/2311.05232`、`v1`、`v2` 均 404 已核）+ PDF 有明文作者邮箱（仅记录）⇒ 只建档。 |
-
----
-
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r679 体积滚动全文归档（2026-12-31 04:00 时窗）」；编号保留，条目计数不变。
 
 ## 1587. Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering（测试驱动的多阶段迭代代码流 · CodeContests pass@5 19%→44% · CodiumAI 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Code Generation with AlphaCodium: From Prompt Engineering to Flow Engineering |
-| 作者（前 3） | Tal Ridnik · Dedy Kredo · Itamar Friedman（共 3 位；CodiumAI〔PDF v1 首页〕；PDF 明文 `{tal.r, dedy.k, itamar.f}@codium.ai`〔仅记录、不据此发信〕） |
-| 年份 | **2024**（arXiv:2401.08500v1，published 2024-01-16T17:00:36Z，primary cs.LG；OpenAlex preprint 2024） |
-| 会议 / 期刊 | arXiv 预印本（OpenAlex `preprint`；无 DOI；Crossref 无精确记录） |
-| 被引数 | OpenAlex **242**（W4390963096；preprint；2024；查询日 **2026-12-31**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-31）/ Semantic Scholar 429（未取得）— 方法论常青（flow engineering 代表） |
-| arXiv / DOI | arXiv:2401.08500v1 ｜ <https://arxiv.org/abs/2401.08500> ｜ arXiv DOI `10.48550/arXiv.2401.08500` ｜ PDF v1 `200`（475,308 B / 10 页 / 5,502 词；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 AlphaCodium——面向代码生成的两阶段、多阶段迭代 flow：预计算阶段（问题反思、规格/测试推理）与迭代阶段（生成候选解、运行公开测试、生成额外 AI 测试、按测试失败迭代修复）；在 CodeContests 上 GPT-4 pass@5 从单一优化 prompt 的 **19%** 提升到 **44%**（验证集，107 题；测试集 165 题）；强调「生成测试比一次性求解更容易」与代码导向的提示设计。 |
-| 与我们工作的关系 | **harness（主 · 测试驱动 agent 闭环）**：公开测试 + AI 生成测试 + 失败迭代修复 → <b>动作</b>：harness 线给代码/EDA 脚本 agent 配「先造测试再解题」流程，记录公开测试与生成测试的通过率与迭代轮数。<br>**designflow（主 · 多阶段流程编排）**：预计算（理解规格）→ 迭代（测试-修复）→ <b>动作</b>：designflow 线把设计流子任务拆成「规格反思 / 测试生成 / 候选生成 / 失败修复」阶段，逐阶段设可验证门。<br>**posttrain（辅 · 从失败中修复）**：失败测试驱动迭代 → <b>动作</b>：posttrain 线采集失败测试与修复轨迹做 SFT/偏好对照。<br>**zhulong（辅 · 成本口径）**：多轮迭代的 token/调用成本 → <b>动作</b>：zhulong 成本表登记每轮测试生成与修复调用数、按通过率归一化。<br>**pretrain / vision / data / SLM**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r674） |
-| 核验状态 | 条目级查重 0（`2401.08500` / `AlphaCodium` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2024-01-16T17:00:36Z，cs.LG，3 作者）；abs `200`；OpenAlex `200`（242 / W4390963096 / preprint / 2024 / 查询日 2026-12-31）；Crossref 无精确记录（arXiv DOI 404）；PDF v1 `200`（475,308 B / 10 页 / 5,502 词；`%PDF-` + `pdftotext` 已核）；xianlun `/abs/2401.08500`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：AlphaCodium flow（CodeContests pass@5 19%→44%；测试驱动迭代；10 页）→ serves **harness / designflow / posttrain / zhulong**；语言（判据=姓名族属+机构）：3 位英文（非中文姓名族属 + 以色列 CodiumAI）⇒ 英文；未发信：xianlun 无中文版 + PDF 明文邮箱（仅记录）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r679 体积滚动全文归档（2026-12-31 04:00 时窗）」；编号保留，条目计数不变。
 
 ## 1588. Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering（484 个真实网页 · 自动+人工评测指标 · NAACL 2025）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering |
-| 作者（前 3） | Chenglei Si · Yanzhe Zhang · Ryan Li（共 6 位；+ Zhengyuan Yang · Ruibo Liu · Diyi Yang；论文时 Stanford University / Georgia Tech / Microsoft / Google DeepMind〔PDF v3 首页〕；PDF 明文 `clsi@stanford.edu` / `z_yanzhe@gatech.edu`〔仅记录、不据此发信〕；既有 **#3263 Zhengyuan Yang** 增补 #1588 代表作；新增 **#4504 Chenglei Si / #4505 Yanzhe Zhang / #4506 Ryan Li / #4507 Ruibo Liu / #4508 Diyi Yang**） |
-| 年份 | **2025**（NAACL 2025；arXiv:2403.03163v3，published 2024-03-05T17:56:27Z / v3 2025-02-09T04:22:26Z，primary cs.CL；comment `NAACL 2025; The first two authors contributed equally`；PDF v3 19 页） |
-| 会议 / 期刊 | **NAACL 2025**（Long Papers；DOI `10.18653/v1/2025.naacl-long.199`；Crossref `200`（39；2025；查询日 **2026-12-31**）；OpenAlex `conference-paper`（W4411120254；2025；NAACL-HLT；查询日 2026-12-31）） |
-| 被引数 | OpenAlex **433**（W4411120254；conference-paper；2025；NAACL-HLT；查询日 **2026-12-31**）/ Crossref **39**（DOI `10.18653/v1/2025.naacl-long.199`；2025；查询日 2026-12-31）/ Semantic Scholar 429（未取得；查询日 2026-12-31；禁跨源比较） |
-| arXiv / DOI | arXiv:2403.03163v3 ｜ <https://arxiv.org/abs/2403.03163> ｜ DOI <https://doi.org/10.18653/v1/2025.naacl-long.199> ｜ arXiv DOI `10.48550/arXiv.2403.03163` ｜ PDF arXiv v3 `200`（5,155,841 B / 19 页 / 10,324 词；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：构建首个真实网页设计→代码基准 **Design2Code**：人工整理 **484** 个多样真实网页测试样例与对应截图，设计自动评测指标（内容/视觉相似度等）并配人工评测；系统评测 GPT-4o / GPT-4V / Gemini / Claude 等多模态模型与多种提示方法，发现自动指标与人工判断仍有差距，视觉相似度与最终实现质量存在明显提升空间。 |
-| 与我们工作的关系 | **designflow（主 · 设计图→可执行代码）**：484 真实网页 + 截图→代码 + 自动/人工评测 → <b>动作</b>：designflow 线建 EDA 版「设计截图→脚本/配置」基准，固定输入分辨率与参考实现，自动指标与人工抽检双报。<br>**harness（主 · 多模态代码生成评测）**：自动指标 + 人工对比 + 多模型提示对照 → <b>动作</b>：harness 线评测卡为视觉→代码任务登记自动指标、人工评分与 judge 版本，避免只看单指标。<br>**vision（主 · 视觉-代码对齐）**：截图视觉元素与生成代码渲染结果对齐 → <b>动作</b>：vision 线为界面/版图类任务记录截图来源、分辨率与渲染验证流程。<br>**data（辅 · 真实样例构造与去污）**：484 真实网页样例 → <b>动作</b>：data 线复制真实来源/许可证记录与训练-测试去重流程。<br>**zhulong（辅 · 多模型评测成本）**：多模型×多提示评测成本 → <b>动作</b>：zhulong 成本表记录每模型截图输入 token 与评测调用次数。<br>**pretrain / posttrain / SLM**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r674） |
-| 核验状态 | 条目级查重 0（`2403.03163` / `Design2Code` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2024-03-05T17:56:27Z / v3 2025-02-09T04:22:26Z；cs.CL；6 作者；comment NAACL 2025）；abs `200`；OpenAlex `200`（433；W4411120254；conference-paper；2025；NAACL-HLT）；Crossref `200`（39；DOI `10.18653/v1/2025.naacl-long.199`；2025）；Semantic Scholar 429；PDF v3 `200`（5,155,841 B / 19 页 / 10,324 词；<5MB）；xianlun `/abs/2403.03163`、`v1` 均 404；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Design2Code（484 真实网页；截图→代码；自动+人工评测；NAACL 2025；OA 433 / CR 39；PDF 19 页）→ serves **designflow / harness / vision / data / zhulong**；语言（判据=姓名族属+机构）：6 位全部中文（拼音姓名族属；机构在 Stanford/GT/Microsoft/Google 不改变判据）⇒ 中文；未发信：xianlun 无中文版 + PDF 明文邮箱（仅记录）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r679 体积滚动全文归档（2026-12-31 04:00 时窗）」；编号保留，条目计数不变。
 
 ## 1589. RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation（迭代检索-生成 · RepoEval 基准 · EMNLP 2023）
 
@@ -24274,3 +24196,61 @@
 | 核验状态 | 条目级查重 0（`MIS: A Multiple-Level Logic Optimization System` / `1270347` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv 条目；OpenAlex `200`（1,151；W2036887642；article；1987；摘要已核）；Crossref `200`（818；DOI `10.1109/TCAD.1987.1270347`；IEEE TCAD 6(6):1062–1081；1987-11）；Semantic Scholar `200`（1,126；4 作者）；DOI 解析 `302` → ieeexplore.ieee.org，落页 `202`；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：MIS（多级逻辑综合；保持 I/O 行为；面积 fast/optimal 两档 + 全局时序优化；don't-cares 输入语言；IEEE TCAD 1987；OA 1,151 / S2 1,126 / CR 818）→ serves **designflow / harness / pretrain / data / zhulong**；语言（判据=姓名族属+机构）：Robert K. Brayton 英文；Richard L. Rudell 英文；Alberto L. Sangiovanni-Vincentelli Italiano问候+English正文（意大利姓名族属 + UC Berkeley）；Albert R. Wang 中文（华人姓名族属 + UC Berkeley，🚫 不因美国机构判英文）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+---
+
+## 1602. Scalable high performance main memory system using phase-change memory technology（PCM · 基于相变存储器的混合主存系统 · ISCA 2009）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Scalable high performance main memory system using phase-change memory technology |
+| 作者（前 3） | Moinuddin K. Qureshi · Vijayalakshmi Srinivasan · Jude A. Rivers（共 **3** 位；论文时 **IBM Research - Thomas J. Watson Research Center**〔OpenAlex〕；无公开个人邮箱；新增 **#4592–#4594** 共 3 人） |
+| 年份 | **2009**（ISCA '09，2009-06-20〔Crossref〕；无 arXiv 条目） |
+| 会议 / 期刊 | **ISCA '09**（Proceedings of the 36th Annual International Symposium on Computer Architecture，pp.**24–33**，Austin, TX, USA；DOI `10.1145/1555754.1555760`；Crossref `proceedings-article`；同期 ACM SIGARCH Computer Architecture News 37(3):24–33 版 DOI `10.1145/1555815.1555760` 单列不合计；查询日 **2026-12-31**） |
+| 被引数 | OpenAlex **1,227**（W2048588974；conference-paper；2009；查询日 **2026-12-31**）/ Crossref **835**（DOI `10.1145/1555754.1555760`；查询日 2026-12-31；期刊版 267 单列不合计）/ Semantic Scholar **1,248**（同 DOI；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | **无 arXiv** ｜ DOI <https://doi.org/10.1145/1555754.1555760> ｜ DOI 解析 `302` → dl.acm.org；Unpaywall `is_oa=false`（**PDF 未取**；摘要据 OpenAlex `abstract_inverted_index` 逐字，未逐字核原文） |
+| 一句话贡献 | 据 OpenAlex 摘要（摘要已核）：DRAM 主存逼近功耗/成本上限，PCM 密度高于 DRAM；论文用架构级 PCM 模型分析 **PCM + 小容量 DRAM 缓冲** 的混合主存（DRAM 给延迟、PCM 给容量）。以 **16 核 + 8GB DRAM** 为基线，作者报 PCM 可使缺页平均降 **5×**、性能加速 **3×**；又因 PCM 写寿命有限，提出混合主存的组织/管理方案降低写入流量，把寿命从 **3 年** 提升到 **9.7 年**。局限：作者自报、未复现；PDF 未取；结论基于架构级建模/评估。 |
+| 与我们工作的关系 | **zhulong（主 · 存储层次成本口径）**：混合主存 = DRAM 延迟 + PCM 容量，两者代价分列 ⇒ <b>动作</b>：zhulong 成本表把「DRAM 容量/带宽、非易失介质容量、写流量、写寿命」分列登记，并注明工作负载读写比与功耗预算。<br>**data（主 · 索引写放大与寿命预算）**：缺页 ↓5× / 加速 3× / 寿命 3→9.7 年可直接借作三列口径 ⇒ <b>动作</b>：data 线为去重/元数据 KV 建「写入字节 × 单元写次数 → 预计寿命」账本，把写放大列为硬指标。<br>**pretrain（辅 · 容量换成本）**：容量可用非易失介质扩，但受写寿命约束 ⇒ <b>动作</b>：pretrain 线检查点/数据分层时登记「写入频率 × 介质寿命」，禁止把高频检查点写入写寿命受限介质。<br>**harness（辅 · 评测环境口径）**：结论依赖 16 核/8GB DRAM 基线 ⇒ <b>动作</b>：harness 线性能类评测卡固定并披露内存容量/带宽/介质类型。<br>**SLM（辅 · 端侧内存层次）**：端侧容量受限可用混合介质思路 ⇒ <b>动作</b>：SLM 线成本表登记权重常驻介质与换入换出策略。<br>**vision / designflow / posttrain**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r679） |
+| 核验状态 | 条目级查重 0（`Scalable high performance main memory` / `Phase-Change Memory` / `1555754.1555760` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（1,227 / W2048588974 / conference-paper / 2009 / pp.24–33 / 3 作者 / 摘要逐字）；Crossref `200`（835 / DOI / proceedings-article / pp.24–33 / 2009-06-20；期刊版 267）；Semantic Scholar `200`（1,248 / 同 DOI；摘要 null）；DOI 解析 `302` → dl.acm.org；Unpaywall `is_oa=false`；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PCM 混合主存（DRAM 缓冲 + PCM 容量；缺页 ↓5× / 加速 3×；寿命 3→9.7 年；ISCA 2009；OA 1,227 / S2 1,248 / CR 835）→ serves **zhulong / data / pretrain / harness / SLM**；语言（判据=姓名族属+机构）：Moinuddin K. Qureshi 英文兜底（南亚姓名族属 + 美国 IBM Research）；Vijayalakshmi Srinivasan 英文兜底（印度姓名族属 + 美国 IBM Research）；Jude A. Rivers 英文（英语姓名族属 + 美国 IBM Research）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+
+---
+
+## 1603. Tiresias: A GPU Cluster Manager for Distributed Deep Learning（GPU 集群调度 · 离散二维 Gittins/LAS + 放置 · NSDI 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning |
+| 作者（前 3） | Juncheng Gu · Mosharaf Chowdhury · Kang G. Shin（共 **8** 位：+ Yibo Zhu · Myeongjae Jeon · Junjie Qian · Hongqiang Liu · Chuanxiong Guo；论文时 **University of Michigan, Ann Arbor / Microsoft / Bytedance / UNIST / Alibaba**〔PDF 首页〕；无公开个人邮箱；新增 **#4595–#4601** 共 7 人；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作） |
+| 年份 | **2019**（NSDI '19，2019-02-26–28，Boston, MA；无 arXiv 条目） |
+| 会议 / 期刊 | **USENIX NSDI '19**（16th USENIX Symposium on Networked Systems Design and Implementation，pp.**485–500**，ISBN 978-1-931971-49-2；无 DOI；OpenAlex `conference-paper`（W2919594608；2019；查询日 **2026-12-31**）） |
+| 被引数 | OpenAlex **580**（W2919594608；conference-paper；2019；查询日 **2026-12-31**）/ Crossref 无精确记录（NSDI 无 DOI）/ Semantic Scholar 未查（`429`）— ≥500 ✔ |
+| arXiv / DOI | **无 arXiv** ｜ 无 DOI ｜ 官方页 <https://www.usenix.org/conference/nsdi19/presentation/gu>（`200`）｜ PDF <https://www.usenix.org/system/files/nsdi19-gu.pdf>（`200`，1,069,962 B / 17 页 / 13,239 词；`%PDF-` + `pdftotext` 核） |
+| 一句话贡献 | 据摘要/PDF：DL 训练作业有「执行时间不可预测 / all-or-nothing / GPU 共享不灵活」三大挑战；Tiresias 做共享 GPU 集群调度与放置以最小化平均 JCT：两个调度算法（**Discretized Two-Dimensional Gittins index**〔利用部分信息〕与 **Discretized Two-Dimensional LAS**〔信息无感知〕）+ 放宽 consolidated placement 约束的放置算法（无需用户输入）。在 Michigan ConFlux **60 块 P100 GPU** 集群与大规模 trace 驱动模拟上，平均 JCT 比生产用 Apache YARN 资源管理器最高好 **5.5×**、比 Gandiva 好 **2×**，且接近「完美知道作业信息」的方案。局限：作者自报、未复现；trace 来自 2019 前生产集群。 |
+| 与我们工作的关系 | **pretrain（主 · 集群调度与 JCT 口径）**：作业时长不可预测 + all-or-nothing ⇒ 调度策略直接决定平均 JCT ⇒ <b>动作</b>：pretrain 线对调度做两臂预注册（info-aware 用历史时长分桶 vs info-agnostic 按已得服务量优先），固定集群规模与到达 trace，报「平均 JCT / 排队延迟 / p90 / 利用率」四项。<br>**zhulong（主 · 成本要含排队）**：JCT = 排队 + 执行，只报单作业吞吐会漏掉排队 ⇒ <b>动作</b>：zhulong 成本表新增「排队时延 / 集群利用率 / 平均 JCT」，与单步成本分列。<br>**harness（主 · 长任务评测的 infra 记账）**：调度与放置失败/排队不是模型能力 ⇒ <b>动作</b>：harness 线长任务评测把排队、抢占、all-or-nothing 重跑记入 infra 账，不计入模型失败。<br>**data（辅 · 数据管线作业调度）**：预处理/训练作业混合时同样受调度影响 ⇒ <b>动作</b>：data 线记录数据作业到达率与排队时间，避免把数据等待算成训练慢。<br>**posttrain（辅 · 微调作业）**：小作业被长作业拥塞 ⇒ <b>动作</b>：posttrain 线微调任务登记优先级与预期时长分布。<br>**designflow（辅 · 多步 EDA 作业调度）**：可借用「consolidation vs network skew」放置权衡 ⇒ <b>动作</b>：designflow 线批处理 EDA 作业时记录放置约束与网络敏感度。<br>**vision / SLM**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r679） |
+| 核验状态 | 条目级查重 0（`Tiresias` / `GPU Cluster Manager` / `nsdi19-gu` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（580 / W2919594608 / conference-paper / 2019 / 8 作者 / 摘要已核，摘要中 ??? 乱码已用官方 PDF 校正）；Crossref 无精确记录（NSDI 无 DOI）；Semantic Scholar `429` 未查；官方页 `200`；官方 PDF `200`（17 页 / 13,239 词 / 1,069,962 B；`%PDF-` + `pdftotext` 核 5.5× / 2× Gandiva / 60 P100 / ConFlux）；PDF 未列个人明文邮箱；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Tiresias（GPU 集群调度；2D Gittins / 2D LAS 两算法；放宽 consolidation 放置；60 P100 ConFlux + trace 模拟；平均 JCT 较 YARN 最高 5.5×、较 Gandiva 2×、接近完美信息；NSDI 2019；OA 580）→ serves **pretrain / zhulong / harness / data / posttrain / designflow**；语言（判据=姓名族属+机构）：Juncheng Gu 中文（华人姓名族属 + 美国 University of Michigan）、Kang G. Shin 한국어（韩国姓名族属 + 美国 University of Michigan）、Yibo Zhu 中文（华人姓名族属 + Microsoft/Bytedance）、Myeongjae Jeon 한국어（韩国姓名族属 + Microsoft/UNIST）、Junjie Qian 中文（华人姓名族属 + 美国 Microsoft）、Hongqiang Liu 中文（华人姓名族属 + 美国 Alibaba）、Chuanxiong Guo 中文（华人姓名族属 + Bytedance）；Mosharaf Chowdhury 英文兜底（既有 #1036，孟加拉姓名族属 + 美国 Michigan）；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+
+---
+
+## 1604. Splitwise: Efficient Generative LLM Inference Using Phase Splitting（LLM 推理阶段拆分 · prompt/token 分机部署 · ISCA 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting |
+| 作者（前 3） | Pratyush Patel · Esha Choukse · Chaojie Zhang（共 **7** 位：+ Aashaka Shah · Íñigo Goiri · Saeed Maleki · Ricardo Bianchini；论文时 **University of Washington / Microsoft**〔PDF 首页 / OpenAlex〕；无公开个人邮箱；新增 **#4602–#4608** 共 7 人） |
+| 年份 | **2024**（arXiv:2311.18677v2，published **2023-11-30** / v2 updated **2024-05-20**，primary cs.AR；ISCA 2024，2024-06〔Crossref〕） |
+| 会议 / 期刊 | **ISCA 2024**（2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture，pp.**118–132**；DOI `10.1109/ISCA59077.2024.00019`；Crossref `proceedings-article`；扩展版 IEEE Micro 45(4):54–59 (2025) DOI `10.1109/MM.2025.3575361` 单列不合计；查询日 **2026-12-31**） |
+| 被引数 | OpenAlex **1,456**（W4401211704；conference-paper；2024；查询日 **2026-12-31**）/ Crossref **436**（DOI `10.1109/ISCA59077.2024.00019`；查询日 2026-12-31；IEEE Micro 版 3 单列）/ Semantic Scholar 未查（`429`）— ≥500 ✔（OpenAlex） |
+| arXiv / DOI | <https://arxiv.org/abs/2311.18677v2>（`200`；PDF v2 `200`，2,154,278 B / 15 页 / 11,944 词；`%PDF-` + `pdftotext` 核）｜ DOI <https://doi.org/10.1109/ISCA59077.2024.00019>（解析 `302` → ieeexplore.ieee.org/document/10609649/） |
+| 一句话贡献 | 据摘要/PDF：LLM 推理请求含两个特性迥异的阶段——**compute-intensive prompt computation** 与 **memory-intensive token generation**；即便有 batching/scheduling，token 生成仍浪费算力，可用更低功耗/成本硬件。Splitwise 把两阶段**拆到不同机器**、按阶段配硬件并独立配容，用优化网络库在 GPU 集群高速背板互连上转移请求状态（KV/context），设计同构与异构推理集群，优化吞吐/成本/功耗三项。作者报：相对现有设计，**同成本下吞吐最高 1.4× 且成本降 20%**；或**同成本同功耗下吞吐 2.35×**。评估含 A100/H100 对比、用生产 trace（coding 中位 prompt 1500 token / 生成 13；conversation 1020 / 129）、在 vLLM 上跑 BLOOM-176B 与 Llama2-70B（8×H100）。局限：作者自报、未复现；trace/硬件为当时口径。 |
+| 与我们工作的关系 | **zhulong（主 · 推理成本分阶段口径）**：prompt 计算密集 vs token 生成访存密集，硬件/功耗/成本应分阶段配 ⇒ <b>动作</b>：zhulong 成本表把 prefill 与 decode 分列（算力、HBM 带宽/容量、功耗、机器 $/hr），并登记 GPU 型号与功耗上限；禁只报端到端总成本。<br>**harness（主 · 服务指标固定四联）**：E2E / TTFT / TBT / throughput 四个指标 + SLO 才算完整 ⇒ <b>动作</b>：harness 线 LLM 服务评测卡固定四联与 SLO 阈值，分阶段报，并注明 batching 机制（request-level / continuous / mixed）。<br>**posttrain（辅 · RL rollout 成本）**：生成阶段访存受限 ⇒ <b>动作</b>：posttrain 线 rollout 成本按 prefill/decode 分列记录，别把采样成本当训练算力。<br>**data（辅 · 请求分布建模）**：生产 coding/conversation trace 的 prompt/output 长度差异 ⇒ <b>动作</b>：data 线为评测/训练请求集登记 prompt 与 output 长度分布（中位数/p90）及来源。<br>**SLM（辅 · 低成本硬件分档）**：token 生成可用更老/更低功耗 GPU ⇒ <b>动作</b>：SLM 线端侧/线上推理分档登记硬件代际与每 token 成本。<br>**designflow（辅 · 工具调用两阶段资源）**：agent 长上下文 prefill 与短输出 decode 也可分资源规划 ⇒ <b>动作</b>：designflow 线多步工具调用评测记录每步 prompt 长度与输出长度。<br>**pretrain / vision**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r679） |
+| 核验状态 | 条目级查重 0（`Splitwise` / `2311.18677` / `ISCA59077.2024.00019` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2023-11-30T16:24:42Z / updated 2024-05-20T15:37:36Z / cs.AR / 7 作者）；abs `200`；OpenAlex `200`（1,456 / W4401211704 / conference-paper / 2024 / pp.118–132 / 7 作者 / 摘要逐字）；Crossref `200`（436 / DOI / proceedings-article / pp.118–132 / 2024-06；IEEE Micro 版 3）；Semantic Scholar `429` 未查；DOI 解析 `302` → ieeexplore.ieee.org；PDF v2 `200`（15 页 / 11,944 词 / 2,154,278 B）；xianlun `/abs/2311.18677`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Splitwise（prompt/token 两阶段拆分部署；背板互连状态转移；同/异构集群；同成本吞吐 1.4× 且成本 ↓20%，或同成本同功耗吞吐 2.35×；A100/H100 + BLOOM-176B/Llama2-70B + vLLM；ISCA 2024；OA 1,456 / CR 436）→ serves **zhulong / harness / posttrain / data / SLM / designflow**；语言（判据=姓名族属+机构）：Pratyush Patel 英文兜底（印度姓名族属 + 美国 University of Washington）、Esha Choukse 英文兜底（印度姓名族属 + 美国 Microsoft）、Chaojie Zhang 中文（华人姓名族属 + 美国 Microsoft；🚫 不因美国机构判英文）、Aashaka Shah 英文兜底（印度姓名族属 + 美国 Microsoft）、Íñigo Goiri 西班牙语称谓问候+英文正文（西班牙/巴斯克姓名族属 + 美国 Microsoft）、Saeed Maleki 英文兜底（伊朗姓名族属 + 美国 Microsoft）、Ricardo Bianchini 英文兜底（葡语姓名族属 + 美国 Microsoft，葡萄牙语不在母语问候清单 ⇒ 英文兜底）；未发信：xianlun 无中文版（`/abs/2311.18677`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+
+---

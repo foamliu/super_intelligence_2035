@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 04:0x · r679 · 04:00 时窗）**：作者 **4608** 人（编号最大 **4608**，本轮 **+17**）：`#1602 Scalable high performance main memory system using phase-change memory technology` → 新 **#4592 Moinuddin K. Qureshi / #4593 Vijayalakshmi Srinivasan / #4594 Jude A. Rivers**（3；IBM Research；只建档）；`#1603 Tiresias: A GPU Cluster Manager for Distributed Deep Learning` → 新 **#4595 Juncheng Gu / #4596 Kang G. Shin / #4597 Yibo Zhu / #4598 Myeongjae Jeon / #4599 Junjie Qian / #4600 Hongqiang Liu / #4601 Chuanxiong Guo**（7；University of Michigan / Microsoft / Bytedance / UNIST / Alibaba；只建档；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作）；`#1604 Splitwise: Efficient Generative LLM Inference Using Phase Splitting` → 新 **#4602 Pratyush Patel / #4603 Esha Choukse / #4604 Chaojie Zhang / #4605 Aashaka Shah / #4606 Íñigo Goiri / #4607 Saeed Maleki / #4608 Ricardo Bianchini**（7；University of Washington / Microsoft；只建档）；X 已核验 **252** 不变（新 17 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 02:0x · r677 · 02:00 时窗）**：作者 **4578** 人（编号最大 **4578**，本轮 **+36**）：`#1596 VoxelNet` → 新 **#4543 Yin Zhou / #4544 Oncel Tuzel**（2；Apple Inc；只建档）；`#1597 MLPerf Inference Benchmark` → 新 **#4545–#4577**（33；Harvard / Intel / Google / Microsoft / Facebook / NVIDIA / Qualcomm / Stanford 等 28 家机构；只建档；既有 **#1261 Vijay Janapa Reddi / #1237 Christine Cheng / #1254 David Kanter / #1236 Peter Mattson / #1265 Carole-Jean Wu / #1238 Cody Coleman / #1239 Greg Diamos / #1263 Tom St. John / #1256 Jeffery Liao / #980 Francisco Massa / #209 Paulius Micikevicius / #1259 Gennady Pekhimenko / #1240 Hanlin Tang / #1266 Lingjie Xu** 增补 #1597 代表作）；`#1598 MobileViT` → 新 **#4578 Sachin Mehta**（1；Apple；只建档；既有 **#2284 Mohammad Rastegari** 增补 #1598 代表作）；X 已核验 **252** 不变（新 36 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 01:0x · r676 · 01:00 时窗）**：作者 **4542** 人（编号最大 **4542**，本轮 **+20**）：`#1593 Hybrid computing using a neural network with dynamic external memory（DNC）` → 新 **#4523 Malcolm Reynolds / #4524 Tim Harley / #4525 Ivo Danihelka / #4526 Agnieszka Grabska-Barwińska / #4527 Tiago Ramalho / #4528 John Agapiou / #4529 Yori Zwols / #4530 Georg Ostrovski / #4531 Adam Cain / #4532 Helen King / #4533 Christopher Summerfield**（11；论文时 DeepMind, London；只建档；既有 **#408 Alex Graves / #3904 Greg Wayne / #2655 Sergio Gómez Colmenarejo / #3876 Edward Grefenstette / #3801 Adrià Puigdomènech Badia / #3874 Karl Moritz Hermann / #3879 Phil Blunsom / #31 Koray Kavukcuoglu / #30 Demis Hassabis** 增补 #1593 代表作）；`#1594 A simple neural network module for relational reasoning` → 新 **#4534 Adam Santoro / #4535 David Raposo / #4536 David G. T. Barrett / #4537 Mateusz Malinowski**（4；DeepMind, London；只建档；既有 **#677 Razvan Pascanu / #638·#2496 Peter Battaglia / #1729·#1835 Timothy Lillicrap** 增补 #1594 代表作）；`#1595 Dynamic Graph CNN for Learning on Point Clouds` → 新 **#4538 Yue Wang（MIT）/ #4539 Yongbin Sun / #4540 Sanjay E. Sarma / #4541 Michael M. Bronstein / #4542 Justin M. Solomon**（5；论文时 MIT / UC Berkeley / Imperial College London / USI Lugano；只建档；既有 **#290·#552 Ziwei Liu** 增补 #1595 代表作；⚠️ #4538 Yue Wang（MIT）与 #572 Yue Wang（Salesforce/CodeT5）同名不同人，未合并）；X 已核验 **252** 不变（新 20 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 00:2x · r675 · 00:00 时窗补轮）**：作者 **4522** 人（编号最大 **4522**，本轮 **+6**）：`#1590 Progressive Neural Architecture Search` → 新 **#4517 Chenxi Liu / #4518 Maxim Neumann / #4519 Wei Hua / #4520 Jonathan Huang**（4；论文时 JHU / Google AI / Stanford；只建档；既有 **#445 Barret Zoph / #605 Jonathon Shlens / #1793 Li-Jia Li / #1795 Fei-Fei Li / #2136 Alan Yuille / #2702 Kevin Murphy** 增补 #1590 代表作）；`#1591 Spectral Networks and Locally Connected Networks on Graphs` → 0 新（**#1805 Joan Bruna / #1804 Wojciech Zaremba / #1797 Arthur Szlam / #109 Yann LeCun** 均既有，增补 #1591 代表作）；`#1592 Generating Sentences from a Continuous Space` → 新 **#4521 Luke Vilnis / #4522 Rafal Jozefowicz**（2；论文时 UMass Amherst / Google Brain；只建档；既有 **#2178 Samuel R. Bowman / #1871 Andrew M. Dai / #486 Samy Bengio / #36 Oriol Vinyals** 增补 #1592 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
@@ -13970,7 +13971,7 @@
 |:--|:--|
 | 姓名 | Mosharaf Chowdhury（`语言=英文(判据=英文论文 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 **University of California, Berkeley**（现况本轮未逐字核） |
-| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，二作） |
+| 代表论文 | Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing（**#878**，USENIX NSDI '12 pp. 15–28，2012，二作）；Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603**，USENIX NSDI '19 pp.485–500，2019，二作） |
 | 邮箱 | 未核（同论文已发 Zaharia #347，守「同论文 ≤1」⇒ 只建档、不猜） |
 | 主页 | 未找到 |
 | X 账号 | 未找到 X（不猜） |
@@ -61283,3 +61284,224 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4592. Moinuddin K. Qureshi（待跟踪（只建档）· **#1602** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Moinuddin K. Qureshi（`语言=英文兜底(判据=南亚姓名族属 + 美国 IBM Research；未发信)`） |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；OpenAlex） |
+| 代表论文 | Scalable high performance main memory system using phase-change memory technology（**#1602** 一作；ISCA '09 pp.24–33，2009，DOI 10.1145/1555754.1555760） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4593. Vijayalakshmi Srinivasan（待跟踪（只建档）· **#1602** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vijayalakshmi Srinivasan（`语言=英文兜底(判据=印度姓名族属 + 美国 IBM Research；未发信)`） |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；OpenAlex） |
+| 代表论文 | Scalable high performance main memory system using phase-change memory technology（**#1602** 第2作；ISCA '09 pp.24–33，2009，DOI 10.1145/1555754.1555760） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4594. Jude A. Rivers（待跟踪（只建档）· **#1602** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jude A. Rivers（`语言=英文(判据=英语姓名族属 + 美国 IBM Research 机构；未发信)`） |
+| 机构 | IBM Research - Thomas J. Watson Research Center（论文时；OpenAlex） |
+| 代表论文 | Scalable high performance main memory system using phase-change memory technology（**#1602** 第3作；ISCA '09 pp.24–33，2009，DOI 10.1145/1555754.1555760） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4595. Juncheng Gu（待跟踪（只建档）· **#1603** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Juncheng Gu（`语言=中文(判据=华人姓名族属 + 美国 University of Michigan 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | University of Michigan, Ann Arbor（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 一作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4596. Kang G. Shin（待跟踪（只建档）· **#1603** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kang G. Shin（`语言=한국어(判据=韩国姓名族属 + 美国 University of Michigan 机构；未发信)`） |
+| 机构 | University of Michigan, Ann Arbor（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 第3作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4597. Yibo Zhu（待跟踪（只建档）· **#1603** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yibo Zhu（`语言=中文(判据=华人姓名族属 + Microsoft/Bytedance 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Microsoft / Bytedance（论文时；PDF 首页） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 第4作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4598. Myeongjae Jeon（待跟踪（只建档）· **#1603** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Myeongjae Jeon（`语言=한국어(判据=韩国姓名族属 + Microsoft/UNIST 机构；未发信)`） |
+| 机构 | Microsoft / UNIST（论文时；PDF 首页） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 第5作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4599. Junjie Qian（待跟踪（只建档）· **#1603** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junjie Qian（`语言=中文(判据=华人姓名族属 + 美国 Microsoft 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 第6作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4600. Hongqiang Liu（待跟踪（只建档）· **#1603** 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongqiang Liu（PDF 署 Hongqiang Liu；OpenAlex 记 Hongqiang Harry Liu；`语言=中文(判据=华人姓名族属 + 美国 Alibaba 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Alibaba（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 第7作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4601. Chuanxiong Guo（待跟踪（只建档）· **#1603** 第8作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chuanxiong Guo（`语言=中文(判据=华人姓名族属 + Bytedance 机构；未发信)`） |
+| 机构 | Bytedance（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Tiresias: A GPU Cluster Manager for Distributed Deep Learning（**#1603** 第8作；USENIX NSDI '19 pp.485–500，2019，无 DOI） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4602. Pratyush Patel（待跟踪（只建档）· **#1604** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pratyush Patel（`语言=英文兜底(判据=印度姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | University of Washington（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 一作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/2311.18677`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4603. Esha Choukse（待跟踪（只建档）· **#1604** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Esha Choukse（`语言=英文兜底(判据=印度姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 第2作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4604. Chaojie Zhang（待跟踪（只建档）· **#1604** 第3作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chaojie Zhang（`语言=中文(判据=华人姓名族属 + 美国 Microsoft 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 第3作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4605. Aashaka Shah（待跟踪（只建档）· **#1604** 第4作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aashaka Shah（`语言=英文兜底(判据=印度姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 第4作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4606. Íñigo Goiri（待跟踪（只建档）· **#1604** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Íñigo Goiri（`语言=西班牙语称谓问候+英文正文(判据=西班牙/巴斯克姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 第5作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4607. Saeed Maleki（待跟踪（只建档）· **#1604** 第6作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saeed Maleki（`语言=英文兜底(判据=伊朗姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 第6作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |
+
+### 4608. Ricardo Bianchini（待跟踪（只建档）· **#1604** 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ricardo Bianchini（`语言=英文兜底(判据=葡语姓名族属 + 美国 Microsoft 机构；葡萄牙语不在母语问候清单 ⇒ 英文；未发信)`） |
+| 机构 | Microsoft（论文时；PDF 首页 / OpenAlex） |
+| 代表论文 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting（**#1604** 第7作；ISCA 2024 pp.118–132，2024，DOI 10.1109/ISCA59077.2024.00019） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版 + 无公开邮箱 ⇒ 只建档。 | |

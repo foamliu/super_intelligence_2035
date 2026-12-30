@@ -328,6 +328,7 @@
   <tr><td>news_ready / voice_ready</td><td>📰 news_ready <b>2 条</b>（ZeroLattice / Hidden in the Picture，见上）；🗣 voice_ready 0 条。</td></tr>
   <tr><td>r677 增量</td><td>B 轨 +3 → 1598（#1596 VoxelNet / #1597 MLPerf Inference Benchmark / #1598 MobileViT）；OpenAlex 3/3 <code>200</code>（6,131 / 1,095 / 3,421）；Crossref 2/3 <code>200</code>（#1596 4,166 / #1597 480；#1598 无 DOI）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 <code>200</code>（#1596 10 页 / 7,350 词 / 12.39 MB &gt;5MB 仅 /tmp；#1597 15 页 / 12,816 词 / 1.19 MB；#1598 26 页 / 13,721 词 / 10.60 MB &gt;5MB 仅 /tmp）；作者网 +36 → 4578（X 252；新增 #4543–#4578；既有 15 条增补代表作）；归档 r672/r673 快照 + #1557–#1561 全文 → ARCHIVE（1,493,826 B）；<code>PAPERS.md</code> <b>5,206,740 B</b> &lt; 5 MiB（余 36,140 B）；<code>AUTHORS.md</code> <b>4,815,459 B</b>；xianlun 均 404；IMAP 117 无增；发信 +0 → 413。</td></tr>
   <tr><td>r678 增量</td><td>B 轨 +3 → 1601（#1599 GQN / #1600 SILT / #1601 MIS）；OpenAlex 3/3 <code>200</code>（725 / 403 / 1,151）；Crossref 3/3 <code>200</code>（368 / 235 / 818）；S2 3/3 <code>200</code>（695 / 356 / 1,126）；三篇均无 arXiv；DOI 解析 3/3 <code>302</code>；PDF 3/3 未取（Science 403 / ACM 403 / IEEE 202）；作者网 +13 → 4591（X 252；新增 #4579–#4591；既有 17 条增补代表作）；<code>PAPERS.md</code> <b>5,221,020 B</b> &lt; 5 MiB（余 21,860 B）；<code>AUTHORS.md</code> <b>4,827,794 B</b>；无 arXiv ⇒ xianlun 无版本 ⇒ 不发信；IMAP 117 无增；发信 +0 → 413。</td></tr>
+  <tr><td>r679 增量</td><td>B 轨 +3 → 1604（#1602 PCM / #1603 Tiresias / #1604 Splitwise）；OpenAlex 3/3 <code>200</code>（1,227 / 580 / 1,456）；Crossref #1602 835 / #1604 436 / #1603 NSDI 无 DOI；S2 #1602 <code>200</code> 1,248 / #1603 #1604 <code>429</code> 未查；arXiv 仅 #1604（2311.18677v2）；PDF 2/3 取得（#1603 17 页 / #1604 15 页；#1602 付费墙未取）；归档 #1584–#1588 全文腾体积；作者网 +17 → 4608（X 252；新增 #4592–#4608；既有 #1036 增补代表作）；<code>PAPERS.md</code> <b>5,207,896 B</b> &lt; 5 MiB（余 34,984 B）；<code>AUTHORS.md</code> <b>4,842,403 B</b>；xianlun 无中文版 ⇒ 不发信；IMAP 117 无增；发信 +0 → 413。</td></tr>
 </table>
 
 
@@ -375,8 +376,53 @@
   <tr><td><b>designflow</b></td><td>① 版图多视图数据定义「已见视角 → 未见视角」代理任务，表征接下游 DRC/等价性判分（#1599）；② L1–L5 综合类题目把功能等价设为硬门槛，面积/时序只作次级分（#1601）。</td></tr>
 </table>
 
+
+<div class="card">
+  <h4>#1602 Scalable high performance main memory system using phase-change memory technology（PCM） <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Moinuddin K. Qureshi · Vijayalakshmi Srinivasan · Jude A. Rivers（IBM Research - Thomas J. Watson Research Center）</td></tr>
+    <tr><th>出处</th><td>ISCA '09 pp.24–33，2009-06-20；DOI 10.1145/1555754.1555760；无 arXiv</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,227</b> · Crossref <b>835</b> · Semantic Scholar <b>1,248</b>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>架构级 PCM 模型分析 <b>PCM + 小容量 DRAM 缓冲</b> 混合主存（DRAM 给延迟、PCM 给容量）；16 核 + 8GB DRAM 基线下，缺页平均 ↓<b>5×</b>、加速 <b>3×</b>；组织/管理方案降低写流量，把 PCM 寿命从 <b>3 年</b> 提升到 <b>9.7 年</b>。PDF 未取（ACM 付费墙），摘要据 OpenAlex 已核。</td></tr>
+    <tr><th>与我们工作的关系</th><td>zhulong（主）存储层次成本表分列 DRAM/非易失容量、写流量、寿命 · data（主）KV 索引写放大与寿命账本 · pretrain（辅）检查点分层写入频率 × 介质寿命 · harness（辅）披露内存容量/带宽/介质 · SLM（辅）端侧混合介质；vision / designflow / posttrain：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1603 Tiresias: A GPU Cluster Manager for Distributed Deep Learning <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Juncheng Gu · Mosharaf Chowdhury · Kang G. Shin 等 8 位（University of Michigan, Ann Arbor / Microsoft / Bytedance / UNIST / Alibaba）</td></tr>
+    <tr><th>出处</th><td>USENIX NSDI '19 pp.485–500，2019-02-26–28；无 DOI；无 arXiv</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>580</b>（W2919594608）· Crossref 无精确记录 · Semantic Scholar 未查（429）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>面向 DL 训练的 GPU 集群调度与放置：<b>Discretized 2D Gittins index</b>（部分信息）与 <b>2D LAS</b>（信息无感知）两算法 + 放宽 consolidation 约束的放置算法；Michigan ConFlux <b>60 P100</b> + trace 模拟：平均 JCT 较生产 YARN 最高 <b>5.5×</b>、较 Gandiva <b>2×</b>，接近完美信息方案。官方 PDF 17 页 / 13,239 词已核。</td></tr>
+    <tr><th>与我们工作的关系</th><td>pretrain（主）调度两臂预注册 + 平均 JCT/排队/p90/利用率 · zhulong（主）成本表含排队时延与利用率 · harness（主）排队/抢占/重跑记 infra 账 · data（辅）数据作业到达率与排队 · posttrain（辅）微调作业优先级 · designflow（辅）批处理作业放置与网络敏感度；vision / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1604 Splitwise: Efficient Generative LLM Inference Using Phase Splitting <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Pratyush Patel · Esha Choukse · Chaojie Zhang 等 7 位（University of Washington / Microsoft）</td></tr>
+    <tr><th>出处</th><td>ISCA 2024 pp.118–132，2024-06；DOI 10.1109/ISCA59077.2024.00019；arXiv:2311.18677v2</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,456</b>（W4401211704）· Crossref <b>436</b> · Semantic Scholar 未查（429）（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>LLM 推理含 compute-intensive prompt 与 memory-intensive token generation 两阶段；Splitwise 把两阶段<b>拆到不同机器</b>、按阶段配硬件、经高速背板互连转移请求状态，设计同/异构集群优化吞吐/成本/功耗：同成本吞吐 <b>1.4×</b> 且成本 ↓<b>20%</b>，或同成本同功耗吞吐 <b>2.35×</b>。评估 A100/H100 + BLOOM-176B/Llama2-70B on vLLM。PDF v2 15 页 / 11,944 词已核。</td></tr>
+    <tr><th>与我们工作的关系</th><td>zhulong（主）prefill/decode 成本分列 + GPU 型号/功耗上限 · harness（主）E2E/TTFT/TBT/throughput 四联 + SLO + batching 机制 · posttrain（辅）rollout 成本分阶段 · data（辅）请求 prompt/output 长度分布 · SLM（辅）低成本硬件分档 · designflow（辅）每步 prompt/输出长度；pretrain / vision：无直接建议。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r679 增量建议（B 轨 #1602–#1604）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r679 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 调度两臂预注册（info-aware 历史时长分桶 vs info-agnostic 已得服务量优先），固定集群规模与到达 trace，报平均 JCT、排队延迟、p90、利用率（#1603）；② 检查点/数据分层登记写入频率 × 介质寿命，禁止高频检查点写寿命受限介质（#1602）。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 排队/抢占/重跑记 infra 账，不计模型失败（#1603）；② LLM 服务评测卡固定 E2E/TTFT/TBT/throughput 四联 + SLO，分 prefill/decode 报并注明 batching 机制（#1604）；③ 性能类评测卡披露内存容量/带宽/介质类型（#1602）。</td></tr>
+  <tr><td><b>data</b></td><td>① 去重/元数据 KV 建写入字节 × 单元写次数 → 预计寿命账本，写放大列硬指标（#1602）；② 预处理/训练作业记录到达率与排队时间（#1603）；③ 请求集登记 prompt/output 长度分布（中位数/p90）及来源（#1604）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列 DRAM 容量/带宽、非易失介质容量、写流量、写寿命并注明读写比（#1602）；② 新增排队时延/集群利用率/平均 JCT，与单步成本分列（#1603）；③ 推理成本表把 prefill 与 decode 分列（算力、HBM、功耗、$/hr），登记 GPU 型号与功耗上限（#1604）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 批处理 EDA 作业记录放置约束与网络敏感度（#1603）；② 多步工具调用评测记录每步 prompt 长度与输出长度（#1604）。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 03:0x CST（r674–r678 · 00:00–03:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 04:0x CST（r674–r679 · 00:00–04:00 时窗）
 </footer>
 </div>
 </body>
