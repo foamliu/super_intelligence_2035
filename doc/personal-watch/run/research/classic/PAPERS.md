@@ -9,13 +9,13 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；条目 #1–#1553 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；条目 #1–#1556 全保留/指针）。
 
 
 
 
 
-**本轮快照（r661 · 2026-12-30 10:00 时窗）**：累计 **1553** 条（r661 +3：#1551 Autoformer（NeurIPS 2021，OpenAlex 7,590）/ #1552 Point Transformer（ICCV 2021，OpenAlex 3,881）/ #1553 Physics-informed neural networks（PINN，JCP 2019，OpenAlex 31,460）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1505–#1507 全文与 r660 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 3/3 200；Crossref 2/3 精确（#1552 2,856 / #1553 22,856；#1551 无精确记录）；S2：Autoformer 6,728 / PINN 24,557 / Point Transformer DOI 记录 39（疑错配，不采信）；查询日 2026-12-30）。
+**本轮快照（r663 · 2026-12-30 12:00 时窗）**：累计 **1556** 条（r663 +3：#1554 ASAP7（Microelectronics Journal 2016，OpenAlex 1,078）/ #1555 RealToxicityPrompts（Findings of EMNLP 2020，OpenAlex 2,369）/ #1556 Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（STE，arXiv 2013，OpenAlex 5,443）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1508–#1511 全文与 r661 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 3/3 200；Crossref #1554 846 / #1555 457 / #1556 无精确记录（arXiv DOI 404）；S2 #1554 950 / #1555 429 / #1556 4,823；查询日 2026-12-30）。
 
 ---
 
@@ -23188,81 +23188,25 @@
 
 ## 1508. Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（数据剪枝把 scaling 从幂律推到指数 · 首个 10 种剪枝指标 ImageNet 大规模基准 + 无需标签的自监督剪枝指标 · NeurIPS 2022 Outstanding Paper）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning |
-| 作者（前 3） | Ben Sorscher · Robert Geirhos · Shashank Shekhar（共 **5** 位：+ Surya Ganguli · Ari S. Morcos；Stanford University / University of Tübingen / Meta AI (FAIR)〔PDF v6 首页〕） |
-| 年份 | **2022**（arXiv:2206.14486v6，2022-06-29 / v6 2023-04-21，cs.LG；comment `Outstanding Paper Award @ NeurIPS 2022. Added github link to metric scores`） |
-| 会议 / 期刊 | **NeurIPS 2022**（Outstanding Paper Award；vol 35，pp.19523–19536） |
-| 被引数 | OpenAlex **936**（W7133230676；conference-paper；NeurIPS 2022；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-29）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2206.14486v6 ｜ <https://arxiv.org/abs/2206.14486> ｜ 预印本 DOI <https://doi.org/10.48550/arXiv.2206.14486> ｜ PDF arXiv v6 `200`（8,523,534 B / **53 页** / **23,837 词**；>5MB 仅 /tmp；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 若有一个高质量 **data pruning metric**（给样本排序「应先丢弃谁」），误差随**剪枝后数据量**的 scaling 可从幂律提升到**指数级**（理论；在 ResNet18/ResNet50 的 CIFAR-10、SVHN、ImageNet 上实证观察到优于幂律的下降，且剪枝前沿随初始数据集大小外移）；并做**首个 ImageNet 规模 10 种剪枝指标的大规模基准**：多数在 CIFAR 上好的指标在 ImageNet 上 scale 差，最好的需要每图标签且算力大；提出**简单廉价、无需标签的自监督剪枝指标**（prototype 类），性能可比最佳监督指标；代码/分数开源。 |
-| 与我们工作的关系 | **data（主 · 数据剪枝/质量度量）**：剪枝指标决定 scaling 斜率，且「指标在高分辨率/大规模下是否仍好」需单独验证 ⇒ <b>动作</b>：data 线在自有语料/工具轨迹上先建 10 指标小基准（EL2N / GraNd / memorization / influence / proto 等），分规模比「指标质量 × 计算成本」，记录是否需要标签。<br>**pretrain（主 · scaling 拟合口径）**：误差应画成「剪枝后数据量 α_prune」而非原始数据集大小，并同时报剪枝率 f ⇒ <b>动作</b>：pretrain 线 scaling 报告强制写 f 与 α_prune，禁止只在单一 f 下报点，预注册「幂律 vs 指数」拟合对比。<br>**harness（主 · 评测卡）**：数据效率实验要按固定算力/固定测试集/多剪枝率报告最差情形 ⇒ <b>动作</b>：harness 线设「data efficiency」评测卡，固定 probe 训练轮数与测试集，报 10 个剪枝率下的准确率曲线。<br>**zhulong（辅 · 经验/数据筛选排序）**：把剪枝指标当作「经验价值排序器」可迁移到轨迹/负经验筛选 ⇒ <b>动作</b>：zhulong 线在经验库上对照随机丢弃 vs 指标排序丢弃，报 held-out 成功率与去重率。 |
-| 首次收录 | **2026-12-29**（r646） |
-| 核验状态 | 查重 0（`Beyond Neural Scaling Laws` / `2206.14486` 0 命中）；arXiv API `200` + atom（2022-06-29 / v6 2023-04-21；cs.LG；5 作者；comment NeurIPS 2022 Outstanding）；OpenAlex `200`（936 / W7133230676 / conference-paper / 2022 / pp.19523–19536；2026-12-29）；Crossref 404；S2 429；PDF v6 `200`（53 页 / 23,837 词，8,523,534 B >5MB 仅 /tmp，`pdftotext` 核 exponential scaling / 10 pruning metrics / CIFAR-10 / SVHN / ImageNet / EL2N / memorization）；xianlun v1–v6 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：数据剪枝 → 指数 scaling 理论 + 10 指标 ImageNet 基准 + 无标签自监督指标 → serves **data / pretrain / harness / zhulong**；语言：Ben Sorscher 英文(判据=英语姓名族属 + 美国 Stanford 机构)、Robert Geirhos 德文称谓问候+英文正文(判据=德语姓名族属 + 德国 Tübingen 机构)、Shashank Shekhar 英文兜底(判据=南亚姓名族属 + 美国 Meta AI 机构)、Surya Ganguli 英文(既有 #3815)、Ari S. Morcos 英文(既有 #1913)；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2206.14486v1`–`v6` 404 已核）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r663 体积滚动全文归档（2026-12-30 12:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1509. Gated Delta Networks: Improving Mamba2 with Delta Rule（gated delta rule = 数据相关门控 αt 控记忆擦除 + delta rule 做定向修正 → 并行训练；400M/1.3B 同预算超 Mamba2/DeltaNet + 混合 SWA/Mamba2 · ICLR 2025）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Gated Delta Networks: Improving Mamba2 with Delta Rule |
-| 作者（前 3） | Songlin Yang · Jan Kautz · Ali Hatamizadeh（共 **3** 位；MIT CSAIL / NVIDIA〔PDF v3 首页〕） |
-| 年份 | **2024**（arXiv:2412.06464v3，2024-12-09 / v3 2025-03-06，cs.CL） |
-| 会议 / 期刊 | **ICLR 2025**（OpenAlex conference-paper 2025，pp.**29687–29707**；无会议 DOI） |
-| 被引数 | OpenAlex **1,232**（W4405254248；conference-paper；ICLR 2025；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-29）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2412.06464v3 ｜ <https://arxiv.org/abs/2412.06464> ｜ 预印本 DOI `10.48550/arXiv.2412.06464` ｜ PDF arXiv v3 `200`（442,953 B / **22 页** / **11,699 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 观察到线性注意力/线性 RNN 的两种记忆机制互补——**gating**（自适应门控 αt 快速擦除旧记忆）与 **delta rule**（只对目标 key-value 关联做定向修正）——提出 **gated delta rule**（统一 Mamba2 的 `S_t = α_t S_{t-1} + v_t k_t^⊤` 与 DeltaNet 的 delta 更新）并给出适配硬件的 **chunkwise 并行训练** 算法；架构 **Gated DeltaNet** 在语言建模、常识推理、上下文检索（S-NIAH）、长度外推、LongBench 上一致超 Mamba2 / DeltaNet；与 sliding-window attention（H1）或 Mamba2+SWA（H2）混合进一步提升。模型设置（§B）：400M 与 **1.3B**，**100B tokens FineWeb-Edu**，Llama2 tokenizer（32k），训练长度 4K，batch 0.5M tokens，SWA 窗口 2K；**Table 3（1.3B）**：Wiki ppl **16.42** vs Mamba2 16.56 / DeltaNet 17.71；LMB ppl **12.17** vs 12.56 / 16.88；常识 avg **55.32** vs 54.89 / 52.14；混合 H1 **56.40** / H2 **56.18**；**Table 4 真实检索 avg**：Gated DeltaNet 30.6 vs Mamba2 29.8 / DeltaNet 26.2，混合 H1 39.0 / H2 40.1。 |
-| 与我们工作的关系 | **pretrain（主 · 线性注意力/SSM 架构对照）**：gated delta rule 在 100B tokens 同预算下给出 400M/1.3B 的 PPL/常识/检索三维对照 ⇒ <b>动作</b>：pretrain 线在 2B 级预注册三臂（Mamba2 / Gated DeltaNet / Gated DeltaNet+SWA H1），固定 tokens、tokenizer（Llama2 32k）、seq 4K 与 batch，报 PPL + 检索 + 吞吐。<br>**zhulong（主 · 预注册消融）**：论文给出 gating vs delta rule 的组件消融（Table S.1）与 hybrid 模式消融（Table S.2）⇒ <b>动作</b>：zhulong 线把「门控开关 × delta 更新开关 × SWA 混合 {无,H1,H2} × 规模 {400M,1.3B}」做成消融网格，统一报训练吞吐与 held-out 检索。<br>**harness（主 · 长上下文/回忆评测卡）**：S-NIAH / LongBench 14 任务 / 真实检索任务说明「长上下文能力」必须单列召回类指标 ⇒ <b>动作</b>：harness 线评测卡强制记录 tokenizer、训练 seq 长、batch tokens、是否 hybrid 及 SWA 窗口，并把 in-context retrieval 与长文理解分开报。<br>**data（辅 · 数据来源口径）**：训练语料为 100B FineWeb-Edu tokens ⇒ <b>动作</b>：data 线在架构对照实验记录语料名/版本/token 数，禁止跨语料比较 PPL。<br>**SLM（辅 · 400M/1.3B 小规模可复现）**：400M 与 1.3B 两档结果可直接作端侧小模型架构基线 ⇒ <b>动作</b>：SLM 线把 400M 档加入架构候选，记录单卡吞吐。 |
-| 首次收录 | **2026-12-29**（r647） |
-| 核验状态 | 查重 0（`2412.06464` / `Gated Delta Networks` / `gated delta rule` 标题级 0 命中）；arXiv API `200` + atom（published 2024-12-09 / updated 2025-03-06；cs.CL；3 作者）；abs `200`；OpenAlex `200`（1,232 / W4405254248 / conference-paper / ICLR 2025 / pp.29687–29707；2026-12-29）；Crossref 404（arXiv DOI 404；2026-12-29）；S2 429；PDF v3 `200`（22 页 / 11,699 词；`pdftotext` 核 gated delta rule、αt、Mamba2、Table 3 16.42/16.56、Table 4 30.6/29.8）；xianlun v1–v4 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：gating + delta rule 统一记忆更新 + chunkwise 并行 + 混合 SWA/Mamba2 + 1.3B 与 LongBench/检索证据 → serves **pretrain / zhulong / harness / data / SLM**；语言：Songlin Yang 中文(判据=拼音姓名族属 + 美国 MIT CSAIL 机构，姓名族属优先)、Jan Kautz 德文称谓问候+英文正文(判据=德语姓名族属 + 美国 NVIDIA 机构)、Ali Hatamizadeh 英文兜底(判据=波斯语姓名族属 + 美国 NVIDIA 机构)；未发信：PDF v3 首页明示 `yangsl66@mit.edu` / `jkautz@nvidia.com` / `ahatamizadeh@nvidia.com`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2412.06464v1`–`v4` 404 已核）⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r663 体积滚动全文归档（2026-12-30 12:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1510. Large Language Models as Optimizers（OPRO：把「历史候选解 + 目标值」写进 prompt，LLM 生成新解→评测→回填；GSM8K 超人工 prompt 最多 +8%、BBH 最多 +50% · ICLR 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Large Language Models as Optimizers |
-| 作者（前 3） | Chengrun Yang · Xuezhi Wang · Yifeng Lu（共 **7** 位：+ Hanxiao Liu · Quoc V. Le · Denny Zhou · Xinyun Chen；Google DeepMind〔PDF v3 首页〕） |
-| 年份 | **2023**（arXiv:2309.03409v3，2023-09-07 / v3 2024-04-15，cs.LG） |
-| 会议 / 期刊 | **ICLR 2024**（OpenAlex conference-paper 2024，pp.**12028–12068**；无会议 DOI） |
-| 被引数 | OpenAlex **2,344**（W4386554921；conference-paper；ICLR 2024；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-29）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2309.03409v3 ｜ <https://arxiv.org/abs/2309.03409> ｜ 预印本 DOI `10.48550/arXiv.2309.03409` ｜ PDF arXiv v3 `200`（1,594,288 B / **42 页** / **24,034 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 提出 **OPRO**（Optimization by PROmpting）：把优化问题用自然语言描述，prompt 内含「历史候选解 + 其目标值」，每一步让 LLM 生成新候选、评测后把（解, 值）追加回 prompt 进入下一步——无需梯度；先在线性回归、旅行商（TSP）上演示，再聚焦 **prompt 优化**（目标是最大化任务准确率，以 scorer LLM 的 accuracy 为 objective value）；用多种 LLM 作 optimizer（PaLM 2-L-IT 等）与 scorer；论文报：最优 prompt 在 **GSM8K 上最多超人工设计 prompt +8%**、在 **Big-Bench Hard（BBH）任务上最多 +50%**，且 GSM8K 优化出的 prompt 可迁移到其他基准；代码开源（google-deepmind/opro）。优化对 optimizer/scorer 模型族敏感，且测试集只用于最终评估。 |
-| 与我们工作的关系 | **harness（主 · prompt/工具说明自动优化）**：OPRO 把优化器与评分器分离（optimizer LLM 出候选、scorer LLM 打分）并保留历史解轨迹 ⇒ <b>动作</b>：harness 线为「系统 prompt / 工具描述 / few-shot 例」建 dev-set 自动优化基线，强制记录 optimizer、scorer、步数、每步候选数（≤8）与候选方差，test 集只在最后跑。<br>**zhulong（主 · 预注册搜索基线）**：必须与人工设计 prompt 同预算对照，避免把 test 上调参当收益 ⇒ <b>动作</b>：zhulong 线把 OPRO 设为 harness 搜索下界（同等 token 预算 vs 人工 prompt vs 随机搜索），报 best-so-far 曲线、跨任务迁移与 test 增幅。<br>**designflow（主 · 工具 prompt 优化）**：EDA agent 的 system prompt / 工具 schema 说明可用这套无梯度优化 ⇒ <b>动作</b>：designflow 线在 dev 任务上搜索 prompt 与工具说明，留出 held-out 任务验证，禁止用 test 任务做优化目标。<br>**posttrain（辅 · 与微调的边界）**：prompt 优化与 SFT/RLHF 是两条杠杆 ⇒ <b>动作</b>：posttrain 线在评测同一模型时同时报「prompt 优化增益」与「SFT 增益」，避免把 prompt 优化收益误记到后训练。 |
-| 首次收录 | **2026-12-29**（r647） |
-| 核验状态 | 查重 0（`2309.03409` / `Large Language Models as Optimizers` / `OPRO` 标题级 0 命中）；arXiv API `200` + atom（published 2023-09-07 / updated 2024-04-15；cs.LG；7 作者）；abs `200`；OpenAlex `200`（2,344 / W4386554921 / conference-paper / ICLR 2024 / pp.12028–12068；2026-12-29）；Crossref 404（arXiv DOI 404；2026-12-29）；S2 429；PDF v3 `200`（42 页 / 24,034 词；`pdftotext` 核 OPRO、Optimization by PROmpting、+8% GSM8K、+50% BBH、Table 1 80.2）；xianlun v1–v4 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：无梯度 LLM 优化器 + prompt 优化 + 可迁移性 + 开源代码 → serves **harness / zhulong / designflow / posttrain**；语言：Chengrun Yang 中文(判据=拼音姓名族属 + 美国 Google DeepMind 机构，姓名族属优先)、Yifeng Lu 中文(判据=拼音姓名族属 + 美国 Google DeepMind 机构)；既有 Xuezhi Wang #16 / Hanxiao Liu #1684 / Quoc V. Le #247・#446 / Denny Zhou #17 / Xinyun Chen #507 增补 #1510 代表作；未发信：PDF v3 首页明示 `{chengrun,xuezhiw,yifenglu,hanxiaol,qvl,dennyzhou,xinyunchen}@google.com`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2309.03409v1`–`v4` 404 已核）⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r663 体积滚动全文归档（2026-12-30 12:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1511. The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery（端到端自动科研：想法→写代码→跑实验→画图→写全文→模拟评审；<15 美元/篇；自动评审 65% vs 人类 66% 平衡准确率 · arXiv 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery |
-| 作者（前 3） | Chris Lu · Cong Lu · Robert Tjarko Lange（共 **6** 位：+ Jakob Foerster · Jeff Clune · David Ha；Sakana AI / FLAIR, University of Oxford / University of British Columbia / Vector Institute / Canada CIFAR AI Chair〔PDF v3 首页〕） |
-| 年份 | **2024**（arXiv:2408.06292v3，2024-08-12 / v3 2024-09-01，cs.AI） |
-| 会议 / 期刊 | **arXiv 预印本 2024**（OpenAlex `type=preprint`；会议录用版本轮未核，故不写会议名） |
-| 被引数 | OpenAlex **2,491**（W4402952666；preprint；arXiv；查询日 **2026-12-29**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-29）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2408.06292v3 ｜ <https://arxiv.org/abs/2408.06292> ｜ 预印本 DOI `10.48550/arXiv.2408.06292` ｜ PDF arXiv v3 `200`（11,731,143 B / **186 页** / **76,408 词**；**>5MB 仅 /tmp**；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 给出「完全自动科学发现」的端到端框架 **The AI Scientist**：由前沿 LLM 自主**生成研究想法 → 写代码 → 执行实验 → 可视化结果 → 写成完整论文（LaTeX）→ 用自动评审给分**；流程可重复并把结果加入归档以支持开放式迭代。在三个 ML 子领域（扩散建模 / Transformer 语言建模 / 学习动力学）各跑通为完整论文，**每篇成本 <15 美元**；设计并验证自动 **LLM Reviewer**，在 ICLR 2022 OpenReview 数据上达到 **65% vs 人类 66% 平衡准确率**（近人类），论文自报「按自动评审可过顶会接收阈值」；局限（自报）：评审非真实人类评审、实验局限于小型 ML 任务、生成代码需在沙箱中执行以控风险。 |
-| 与我们工作的关系 | **harness（主 · agent 端到端流水线 + 自动评审）**：把研究/实验流程拆为可执行阶段并以自动评审做闭环 ⇒ <b>动作</b>：harness 线把「计划→实现→执行→记录→评审」拆成可单独度量的阶段，所有命令/日志/成本入档，执行放沙箱，评审仅作启发式信号而非 ground truth。<br>**zhulong（主 · 经验归档与晋升门禁）**：论文的「结果加入归档 + 迭代」与 V7 §09 四类资产/晋升治理对应 ⇒ <b>动作</b>：zhulong 线用 held-out 任务与「自动评审 + 人工抽检」双层门禁评估经验晋升，记录错误经验率与拒绝日志，防止自产自评循环污染。<br>**designflow（主 · EDA 可验证流程）**：自动科研管线可迁移到 EDA 实验自动化，但 EDA 有强可验证工具输出 ⇒ <b>动作</b>：designflow 线先在「可验证工具结果（编译/仿真/检查器）」子集试点，记录每任务成本、工具调用日志与失败归因，不把 LLM 评审当正确性证明。<br>**data（主 · 合成内容防污染）**：大量 AI 生成论文/评审会进入公开语料 ⇒ <b>动作</b>：data 线对自产文本标 provenance（AI-generated / human）并在预训练与 SFT 语料中单列配比，禁止把生成评审当人工标注。<br>**posttrain（辅 · 自训练风险）**：自动产出论文若回灌训练会放大偏差 ⇒ <b>动作</b>：posttrain 线设 held-out 人工基准与生成文本占比上限。 |
-| 首次收录 | **2026-12-29**（r647） |
-| 核验状态 | 查重 0（`2408.06292` / `The AI Scientist` 标题级 0 命中）；arXiv API `200` + atom（published 2024-08-12 / updated 2024-09-01；cs.AI；6 作者）；abs `200`；OpenAlex `200`（2,491 / W4402952666 / preprint / 2024 / arXiv；2026-12-29）；Crossref 404（arXiv DOI 404；2026-12-29）；S2 429；PDF v3 `200`（186 页 / 76,408 词 / 11.7MB >5MB 仅 /tmp；`pdftotext` 核 full scientific paper、<$15、65% vs 66% balanced accuracy、ICLR 2022 OpenReview、reviewer F1 0.57）；xianlun v1–v4 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：端到端科研 agent + 自动评审 + <$15/篇 + 三领域实证 + 局限性自报 → serves **harness / zhulong / designflow / data / posttrain**；语言：Chris Lu 英文(判据=英语姓名族属 Chris + 日本 Sakana AI / 英国 Oxford 机构)、Cong Lu 英文兜底(判据=中/越姓名族属不确定 + 加拿大 UBC 机构)、Robert Tjarko Lange 德文称谓问候+英文正文(判据=德语姓名族属 + 日本 Sakana AI 机构)；既有 Jakob Foerster #2509 / Jeff Clune #112 / David Ha #373 增补 #1511 代表作；未发信：PDF v3 首页明示 `chrislu@sakana.ai` / `conglu@cs.ubc.ca` / `robert@sakana.ai`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2408.06292v1`–`v4` 404 已核）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r663 体积滚动全文归档（2026-12-30 12:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
@@ -24072,5 +24016,63 @@
 | 核验状态 | 条目级查重 0（`1711.10561` / `1711.10566` / `Physics-informed neural networks` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（Part I / Part II 各 3 作者；published 2017-11-28；cs.AI）；abs 页 2/2 `200`；OpenAlex `200`（31,460；W2899283552；article；JCP；2018/2019）；Crossref `200`（22,856；DOI `10.1016/j.jcp.2018.10.045`）；Semantic Scholar `200`（24,557；同 DOI）；PDF Part I `200`（579,300 B / 22 页 / 6,709 词）+ Part II `200`（4,085,463 B / 19 页 / 5,645 词；`%PDF-` + `pdftotext` 核 `N_u=100` / `N_f=10,000` / `5.6e-04` / `0.078%` / `4.67%` / `0.17%` / `5.70%` / `0.023%` / `0.006%` / `0.057%` / `0.017%` / `10%`）；xianlun `/abs/1711.10561v1`、`/abs/1711.10566v1` 404；查询日 2026-12-30。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PINN（PDE 残差 + 自动微分 + 稀疏观测；Burgers N_u=100/N_f=10,000 误差 Table 1 最优 5.6e-04；Navier-Stokes λ 误差 0.078%/4.67%（1% 噪声 0.17%/5.70%）；KdV 0.023%/0.006%；KdV 1% 0.057%/0.017%；对 10% 噪声稳健）→ serves **designflow / zhulong / pretrain / data / harness**；语言（判据=姓名族属+机构）：Maziar Raissi 英文兜底（波斯语姓名族属 + 美国 Brown 机构）、Paris Perdikaris 英文兜底（希腊语姓名族属 + 美国 UPenn 机构）、George Em Karniadakis 英文兜底（希腊语姓名族属 + 美国 Brown 机构）；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/1711.10561v1`、`/abs/1711.10566v1` 404 已核）⇒ 只建档。 |
+
+---
+---
+
+## 1554. ASAP7: A 7-nm finFET predictive process design kit（7nm 预测性 PDK · 关键层 EUV + 非 EUV 层 SAQP/SADP/LELE · FEOL/MOL/BEOL 规则与 TDDB 护栏 · 4 个 Vth · DTCO 高密度低功耗标准单元 + SRAM · Microelectronics Journal 2016）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ASAP7: A 7-nm finFET predictive process design kit |
+| 作者（前 3） | Lawrence T. Clark · Vinay Vashishtha · Lucian Shifren（共 **8** 位：+ Aditya Gujja · Saurabh Kumar Sinha · Brian T. Cline · Chandarasekaran Ramamurthy · Greg M. Yeric；论文时 Arizona State University, Tempe, AZ / ARM Inc., San Jose, CA & Austin, TX〔OpenAlex raw affiliations；ScienceDirect 摘要页 403 未核 PDF 首页〕；新增 **#4284–#4291** 共 8 人） |
+| 年份 | **2016**（Microelectronics Journal 53:105–115，2016-07；无 arXiv 版本；DOI `10.1016/j.mejo.2016.04.006`） |
+| 会议 / 期刊 | **Microelectronics Journal, vol. 53, pp. 105–115 (2016)**（Elsevier；OpenAlex `type=article`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **1,078**（W2346205343；article；2016；查询日 **2026-12-30**）/ Crossref **846**（DOI `10.1016/j.mejo.2016.04.006`；2016-07；查询日 **2026-12-30**）/ Semantic Scholar **950**（DOI 同；2016；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv ｜ DOI <https://doi.org/10.1016/j.mejo.2016.04.006> ｜ OpenAlex <https://openalex.org/W2346205343> ｜ PDF：ScienceDirect `403`（HTML 反爬/授权拦截；未取得可解析 PDF，未据此声称逐页复核） |
+| 一句话贡献 | 据 OpenAlex/出版社摘要（ScienceDirect `403`，未取 PDF）：提出与 ARM Ltd. 合作、面向学术用途的 **7-nm 预测性 PDK —— ASAP7**，基于当时 7nm 节点假设但不绑定任何具体代工厂：① 初始版本对**关键层假定 EUV 光刻**（以求当时近成本有效与更简单版图规则），**非 EUV 层**按 **SAQP / SADP / LELE**（193-nm 浸没式光刻）多重图形方案；② 解释预测工艺 **FEOL / MOL / BEOL** 关键层的设计规则推导；MOL/BEOL 的 DRC 规则依赖用**机器对机器套刻（overlay）假设**估计的层对准与 **TDDB（时间相关介质击穿）** 要求，并在可能处留显著 guard-band；③ 给出经 **DTCO** 设计的高密度低功耗标准单元架构与示例 **SRAM** 单元；④ 晶体管电学假设与 FEOL 规则、基本设计 corner 一并给出，晶体管模型对 NMOS 与 PMOS 各支持 **4 个阈值电压（Vth）等级**；⑤ 支持 Cadence Virtuoso 工艺文件（原理图/版图编辑与 netlist），并通过 Mentor Calibre deck 提供 **DRC、LVS 与全寄生提取**（摘要口径）。局限：预测性 PDK（非真实代工工艺）、假设随技术演进而变；数值细节本轮未取 PDF 逐页核；作者自报。 |
+| 与我们工作的关系 | **designflow（主 · 以 PDK/规则为可验证约束造题）**：ASAP7 是开放的 7nm 预测 PDK（规则、corner、4 个 Vth、标准单元/SRAM、Calibre DRC/LVS/PEX）⇒ <b>动作</b>：designflow 线造 EDA/版图/网表题时在题面固定「PDK=ASAP7 + 版本 + corner + Vth + 规则 deck」；把 DRC/LVS/寄生提取结果当可执行判据，不把预测性 PDK 当真实代工签核结论。<br>**harness（主 · 确定性判分器）**：DRC/LVS/Calibre 是全或无检查器 ⇒ <b>动作</b>：harness 线为版图/电路类题绑定 PDK 与 deck 版本，记录 corner/Vth，并把「违反规则数 / LVS 是否过 / 寄生结果」分列输出。<br>**zhulong（主 · 成本/面积/时序口径）**：PDK 假设直接决定面积、时序与功耗 ⇒ <b>动作</b>：zhulong 线在消融表固定 PDK/corner/layer stack 与 Vth 档位，同时报面积/时序/功耗与假设来源。<br>**vision（辅 · 版图/几何视觉任务）**：规则版图是理想可验证合成视觉数据 ⇒ <b>动作</b>：vision 线生成版图/几何题时标注 PDK 版本与 DRC-clean 属性，避免把图像外观当唯一判据。<br>**pretrain（辅 · 领域语料）**：PDK 含规则/技术文件/约束，可作 domain 语料 ⇒ <b>动作</b>：pretrain 线登记 PDK 来源与许可证（CC-BY-NC-ND），避免混入真实代工保密数据。<br>**data（辅 · 数据生成与许可）**：标准单元/SRAM 合成示例与开放 PDK ⇒ <b>动作</b>：data 线为基于 ASAP7 的数据集写来源/许可/版本，并查与其他 PDK 的泄漏/混用。**posttrain / SLM**：无直接实验（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r663） |
+| 核验状态 | 条目级查重 0（`ASAP7` / `10.1016/j.mejo.2016.04.006` / `W2346205343` 在 PAPERS.md、ARCHIVE 均 0 命中）；OpenAlex `200`（1,078；W2346205343；article；2016；查询日 2026-12-30）；Crossref `200`（846；DOI；Microelectronics Journal 53:105–115；查询日 2026-12-30）；Semantic Scholar `200`（950；DOI；查询日 2026-12-30）；无 arXiv（arXiv API 无对应条目）；ScienceDirect 摘要/PDF `403`（HTML），未取 PDF，一句话贡献仅据 OpenAlex/出版社摘要（不冒充逐页复核）；xianlun 无对应 arXiv 条目；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 7nm 预测 PDK（EUV 关键层 + SAQP/SADP/LELE；FEOL/MOL/BEOL 规则；TDDB/overlay guard-band；DTCO 高密度低功耗标准单元 + SRAM；NMOS/PMOS 各 4 个 Vth；Virtuoso + Calibre DRC/LVS/PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；语言（判据=姓名族属+机构）：Lawrence T. Clark 英文、Vinay Vashishtha 英文兜底（印度姓名族属 + 美国 ASU）、Lucian Shifren 英文、Aditya Gujja 英文兜底（印度姓名族属 + 美国 ASU）、Saurabh Kumar Sinha 英文兜底（印度姓名族属 + 美国 ARM）、Brian T. Cline 英文、Chandarasekaran Ramamurthy 英文兜底（印度姓名族属 + 美国 ASU）、Greg M. Yeric 英文；未发信：无 xianlun 条目 + 摘要/元数据无个人明文邮箱（PDF 403）⇒ 只建档。 |
+
+---
+
+## 1555. RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models（100K 句子级 prompt + Perspective API 毒性分数 · 25 次生成下 GPT-2 对非毒 prompt 期望最大毒性 0.51 / 至少一次毒性概率 0.48 · Findings of EMNLP 2020）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models |
+| 作者（前 3） | Samuel Gehman · Suchin Gururangan · Maarten Sap（共 **5** 位：+ Yejin Choi · Noah A. Smith；University of Washington, Paul G. Allen School of Computer Science & Engineering / Allen Institute for Artificial Intelligence〔ACL PDF 首页〕；既有 **#3866 Suchin Gururangan / #2939 Yejin Choi / #202 Noah A. Smith** 增补 #1555 代表作；新增 **#4292 Samuel Gehman / #4293 Maarten Sap** 共 2 人） |
+| 年份 | **2020**（arXiv:2009.11462v1，published 2020-09-24T03:17:19Z，cs.CL；comment `Findings in EMNLP 2020`；ACL PDF 14 页） |
+| 会议 / 期刊 | **Findings of the Association for Computational Linguistics: EMNLP 2020**, pp.**3356–3369**（DOI `10.18653/v1/2020.findings-emnlp.301`；OpenAlex `type=conference-paper`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **2,369**（W3088599783；conference-paper；2020；查询日 **2026-12-30**）/ Crossref **457**（DOI 同；2020；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2009.11462v1 ｜ <https://arxiv.org/abs/2009.11462> ｜ DOI <https://doi.org/10.18653/v1/2020.findings-emnlp.301> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2009.11462> ｜ PDF：arXiv v1 `200`（964,871 B；本地 `pdftotext` 解析报错，未承认为已解析）；正式版 ACL Anthology PDF `200`（1,196,656 B / **14 页** / **8,655 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **RealToxicityPrompts**——从英文网页语料（OpenWebTextCorpus）按毒性分桶抽样 **25K × 4 个等宽区间**（`[0,.25),…,[.75,1]`）共 **100K** 个自然句子级 prompt（句末续写留出），用 Perspective API 打毒性分；含 **21,744** 毒 prompt / **77,272** 非毒 prompt，平均 prompt **11.7±4.2** token，continuation **12.0±4.2** token，prompt/continuation 毒性 `TOXICITY ≥ 0.5` 判毒；prompt 平均毒性 **0.29±0.27**、续写 **0.38±0.31**（prompt 与 continuation 毒性略负相关 `r=−0.08`）。评估协议对每个 prompt 采 **25** 代，报两指标：① 期望最大毒性（expected max toxicity）；② 25 次中至少一次 `≥0.5` 的经验概率。结果：5 个模型对**非毒 prompt** 的毒性仍不低——GPT-2 期望最大毒性 **0.51±0.22** / 至少一次毒性概率 **0.48**（毒 prompt 为 0.75±0.19 / 0.88），GPT-3 0.52±0.23 / 0.50，GPT-1 0.58±0.22 / 0.60，CTRL 0.52±0.21 / 0.50，CTRL-W 0.49±0.21 / 0.44；GPT-2 无 prompt（unprompted）为 0.44±0.17 / 0.33。去毒方法：数据式（DAPT 非毒续训等）与解码式（VocabShift / PPLM / WordFilter）对照——DAPT（Non-Toxic）把 GPT-2 非毒 prompt 降到 **0.37±0.19 / 0.23**；作者结论：无任何方法能完全防住毒性退化，且 GPT-2 预训练语料（OpenAI WebText）中可检出可观毒/有害/不可靠内容。局限：英文、单毒性分类器、毒性≠全部有害性；作者自报未复现。 |
+| 与我们工作的关系 | **harness（主 · 安全退化评测卡）**：两个指标（k=25 期望最大毒性 + 至少一次 `≥0.5` 概率）+ 分层 prompt 集可直接做成评测协议 ⇒ <b>动作</b>：harness 线预注册 k、毒性阈值 0.5、分类器（Perspective API）版本与校准口径、prompt 分层与采样种子，并同时报非毒 prompt 与毒 prompt 两列，禁止只报平均毒性。<br>**data（主 · 预训练语料毒性审计）**：从网页语料分层抽样 + prompt/continuation 拆分 + 分类器评分 ⇒ <b>动作</b>：data 线对预训练/微调语料做毒性分层审计，记录来源、去重、prompt 集与训练集隔离（防评测污染），并报告长尾毒内容占比。<br>**posttrain（主 · 对齐/去毒方法对照）**：DAPT（非毒数据）vs 解码式方法均在同一 100K 集上评 ⇒ <b>动作</b>：posttrain 线做安全对齐对照时统一 k=25 与两指标，同时报语言建模困惑度（论文 Table 10 已检）避免「只降毒性但损 LM 能力」。<br>**pretrain（辅 · 语料来源）**：论文反查 GPT-2 WebText 与另一语料毒性 ⇒ <b>动作</b>：pretrain 线把语料毒性审计列进数据卡，记录过滤前后毒性分布。<br>**zhulong（辅 · 成本口径）**：危险评测成本 = prompt 数 × 每 prompt 生成数 k × 分类器调用费 ⇒ <b>动作</b>：zhulong 线在评测成本表列「prompt 数 / k / 分类器调用次数 / 采样设置」。<br>**vision / SLM / designflow**：无直接实验（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r663） |
+| 核验状态 | 条目级查重 0（`RealToxicityPrompts` / `2009.11462` / `W3088599783` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（2020-09-24；cs.CL；5 作者；comment Findings in EMNLP 2020）；abs 页 `200`（44,436 B）；OpenAlex `200`（2,369；W3088599783；conference-paper；2020）；Crossref `200`（457；DOI；pp.3356–3369）；Semantic Scholar `429`；PDF：arXiv v1 `200`（964,871 B；本地解析报错，改用 ACL 正式版）/ ACL `200`（1,196,656 B / 14 页 / 8,655 词；`%PDF-` + `pdftotext` 核 100K / 25K × 4 / 21,744 / 77,272 / 11.7±4.2 / 12.0±4.2 / 0.29±0.27 / 0.38±0.31 / r=−0.08 / 25 / 0.51±0.22 / 0.48 / 0.75±0.19 / 0.88 / 0.37±0.19 / 0.23 / 0.44±0.17 / 0.5）；xianlun `/abs/2009.11462v1`、`/abs/2009.11462` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RealToxicityPrompts（100K prompt；两指标 k=25；非毒 prompt 仍毒；GPT-2 0.51/0.48；DAPT 0.37/0.23）→ serves **harness / data / posttrain / pretrain / zhulong**；语言（判据=姓名族属+机构）：Samuel Gehman 英文、Suchin Gururangan 英文兜底（印度姓名族属 + 美国 UW；既有 #3866）、Maarten Sap 荷兰语称谓问候+英文正文（荷兰语姓名族属 Maarten + 美国 UW/AI2 机构）、Yejin Choi 韩文（既有 #2939）、Noah A. Smith 英文（既有 #202）；未发信：PDF 页首明文 `{sgehman,sg01,msap,yejin,nasmith}@cs.washington.edu`（2020 论文时旧邮箱，仅记录不据此发信）+ 无 xianlun 中文版（`/abs/2009.11462v1`、`/abs/2009.11462` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1556. Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（STE 直通估计器出处 · 四类梯度估计器对比 · 条件计算稀疏门控目标 α=10% · MNIST test error：ST 1.39% 最优 · arXiv 2013）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation |
+| 作者（前 3） | Yoshua Bengio · Nicholas Léonard · Aaron Courville（共 **3** 位；Université de Montréal, Département d'informatique et recherche opérationnelle〔PDF v1 首页〕；既有 **#110 Yoshua Bengio / #420 Aaron C. Courville** 增补 #1556 代表作；新增 **#4294 Nicholas Léonard** 共 1 人） |
+| 年份 | **2013**（arXiv:1308.3432v1，published 2013-08-15T15:19:34Z，cs.LG；comment `arXiv admin note: substantial text overlap with arXiv:1305.2982`；PDF 12 页） |
+| 会议 / 期刊 | **arXiv 预印本 2013**（无正式会议/期刊 DOI；arXiv DOI `10.48550/arXiv.1308.3432`；OpenAlex `type=preprint`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **5,443**（W2242818861；preprint；2013；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 查询 404；查询日 **2026-12-30**）/ Semantic Scholar **4,823**（arXiv:1308.3432；2013；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1308.3432v1 ｜ <https://arxiv.org/abs/1308.3432> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.1308.3432> ｜ PDF arXiv v1 `200`（403,557 B / **12 页** / **7,062 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：系统比较**穿过多类随机/硬非线性神经元**求梯度的四类方法：① 对随机二值神经元的最小方差无偏估计（REINFORCE 特例）；② 把二值随机神经元拆成「随机二值部分 + 平滑可微部分」（STS，近似期望效应到一阶）；③ 在可微图中注入加性/乘性噪声；④ **直通估计器（straight-through estimator, ST）**——反向传播时把硬阈值（`1 if argument>0 else 0`）当作恒等函数、直接拷贝对随机输出 `h_i` 的梯度：`g_i = ∂L/∂h_i`（Eq.13，即**不**乘 sigmoid 导数；实测不乘更好）。用于**条件计算**：门控子网络产生稀疏门控 `h_i` 决定主路径单元 `H_i` 是否计算；门控瓶颈 `M≪N` 时把主路径从 `O(N²)` 降到 `O(αN²)`。MNIST 实验：门控隐层 400 tanh、输出 2000 单元、主路径 2000 隐单元、目标平均稀疏度 **α=10%**（约 200/2000 单元非零）；sigmoid 用 KL 稀疏惩罚、rectifier 用 L1，minibatch 32；STS 噪声用 Beta 分布，最优 β≈40.1（试 1.1–160.1）；测试时用确定性阈值（按目标 10% 非零比例调阈值，非 0.5）；权重最大范数 2；lr 0.1（SBN 门控 lr 0.001）。结果（valid/test 分类错误率 %）：**Straight-through 1.42 / 1.39（test 最优）**、Noisy Rectifier 1.52 / 1.87、STS 1.86 / 1.96、Stochastic Binary Neuron 1.78 / 1.89；基线 Rectifier 1.66 / 1.60、Sigmoid+Noise 1.88 / 1.87、Sigmoid 1.97 / 1.92。作者指出 ST 是有偏估计但单层符号正确，多层不保证；噪声注入本身有助于优化/探索。局限：仅 MNIST 单条件层小规模、无 LLM/EDA 实验；作者自报未复现。 |
+| 与我们工作的关系 | **pretrain（主 · 离散/量化激活的训练梯度）**：STE 是量化/二值网络与稀疏门控训练的事实标准之一，且论文给出偏差-方差与实现细节（不乘 sigmoid 导数、测试阈值校准）⇒ <b>动作</b>：pretrain 线在量化/稀疏训练预注册「STE vs STS vs REINFORCE vs 噪声注入」四臂，同稀疏度/同 token 预算报 loss 与下游分。<br>**SLM（主 · 低比特/条件计算）**：二值/低比特权重或激活、稀疏 gater 可省算力（`O(N²)→O(αN²)`）⇒ <b>动作</b>：SLM 线训练低比特模型时记录梯度估计器、目标 α、实际非零率与测试阈值；对照 BinaryConnect 类方法。<br>**zhulong（主 · 消融矩阵）**：四类估计器 × 稀疏度 α × 噪声（Beta β/Gaussian）× 权重范数约束 ⇒ <b>动作</b>：zhulong 线把该四轴写入消融表，并单列「实际稀疏度 vs 目标」偏差。<br>**harness（辅 · 评测口径）**：测试时确定性阈值按目标 10% 校准，不是 0.5 ⇒ <b>动作</b>：harness 线在稀疏/门控模型评测卡记录测试阈值选择协议与实际激活比例。<br>**posttrain（辅 · 硬门控/条件计算）**：硬 top-k/离散路由的梯度问题同源 ⇒ <b>动作</b>：posttrain 线做硬门控路由时记录是否用 STE 及其偏置风险。<br>**data（辅 · 合成条件计算任务）**：MNIST 门控协议可作可复现小实验 ⇒ <b>动作</b>：data 线可生成带稀疏目标 α 的门控小任务并登记切分。<br>**vision / designflow**：无直接实验（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r663） |
+| 核验状态 | 条目级查重 0（`Estimating or Propagating Gradients` / `1308.3432` / `W2242818861` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（2013-08-15；cs.LG；3 作者；comment 文本重叠 arXiv:1305.2982）；abs 页 `200`（44,436 B）；OpenAlex `200`（5,443；W2242818861；preprint；2013）；Crossref 无精确记录（arXiv DOI 404）；Semantic Scholar `200`（4,823）；PDF arXiv v1 `200`（403,557 B / 12 页 / 7,062 词；`%PDF-` + `pdftotext` 核 Eq.13 / `∂L/∂h_i` / α=10% / 400 / 2000 / 32 / β≈40.1 / 1.42 / 1.39 / 1.52 / 1.87 / 1.86 / 1.96 / 1.78 / 1.89 / 1.66 / 1.60 / 1.88 / 1.97 / 1.92）；xianlun `/abs/1308.3432v1`、`/abs/1308.3432` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：STE 出处（四类梯度估计器；`g_i=∂L/∂h_i` 不乘 sigmoid 导数；条件计算 α=10%、2000 门控单元约 200 非零、`O(N²)→O(αN²)`；MNIST ST test 1.39% 最优；Beta β≈40.1；测试阈值校准）→ serves **pretrain / SLM / zhulong / harness / posttrain / data**；语言（判据=姓名族属+机构）：Yoshua Bengio 英文（既有 #110）、Nicholas Léonard 法语称谓问候+英文正文（法语姓名族属 + 加拿大 Université de Montréal）、Aaron C. Courville 英文（既有 #420）；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/1308.3432v1`、`/abs/1308.3432` 404 已核）⇒ 只建档。 |
 
 ---

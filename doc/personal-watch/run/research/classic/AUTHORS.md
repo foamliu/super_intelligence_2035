@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 12:00 时窗 · r663）**：作者 **4294** 人（编号最大 **4294**，本轮 **+11**）：`#1554 ASAP7` → 新 **#4284 Lawrence T. Clark / #4285 Vinay Vashishtha / #4286 Lucian Shifren / #4287 Aditya Gujja / #4288 Saurabh Kumar Sinha / #4289 Brian T. Cline / #4290 Chandarasekaran Ramamurthy / #4291 Greg M. Yeric**（8；论文时 Arizona State University / ARM Inc.〔OpenAlex raw affiliations；ScienceDirect PDF 403〕；只建档）；`#1555 RealToxicityPrompts` → 新 **#4292 Samuel Gehman / #4293 Maarten Sap**（2；论文时 University of Washington / Allen Institute for AI；只建档；既有 **#3866 Suchin Gururangan / #2939 Yejin Choi / #202 Noah A. Smith** 增补 #1555 代表作）；`#1556 Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation` → 新 **#4294 Nicholas Léonard**（1；论文时 Université de Montréal；只建档；既有 **#110 Yoshua Bengio / #420 Aaron C. Courville** 增补 #1556 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 10:00 时窗 · r661）**：作者 **4283** 人（编号最大 **4283**，本轮 **+9**）：`#1551 Autoformer` → 新 **#4275 Haixu Wu / #4276 Jiehui Xu / #4277 Jianmin Wang / #4278 Mingsheng Long**（4；论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；只建档）；`#1552 Point Transformer` → 新 **#4279 Li Jiang / #4280 Philip Torr**（2；论文时 The Chinese University of Hong Kong / University of Oxford〔PDF v2 首页〕；只建档；既有 **Hengshuang Zhao #296 / Jiaya Jia #2536 / Vladlen Koltun #2529** 增补 #1552 代表作）；`#1553 Physics-informed neural networks（PINN）` → 新 **#4281 Maziar Raissi / #4282 Paris Perdikaris / #4283 George Em Karniadakis**（3；论文时 Brown University / University of Pennsylvania〔arXiv Part I/II 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 07:00 时窗 · r658）**：作者 **4224** 人（编号最大 **4224**，本轮 **+16**）：`#1542 HyperNetworks` → 0 新（David Ha #373 / Andrew Dai #2141 / Quoc V. Le #247·#446 均既有，增补 #1542 代表作）；`#1543 Risks from Learned Optimization` → 新 **#4209 Chris van Merwijk / #4210 Vladimir Mikulik / #4211 Joar Skalse / #4212 Scott Garrabrant**（4；论文未列个人机构，仅脚注 MIRI 资助；只建档；既有 **Evan Hubinger #2152** 增补 #1543 代表作）；`#1544 Representation Engineering（RepE）` → 新 **#4213 Sarah Chen / #4214 James Campbell / #4215 Phillip Guo / #4216 Alexander Pan / #4217 Xuwang Yin / #4218 Ann-Kathrin Dombrowski / #4219 Shashwat Goel / #4220 Michael J. Byun / #4221 Zifan Wang / #4222 Alex Mallen / #4223 Steven Basart / #4224 Matt Fredrikson**（12；论文时 Center for AI Safety / CMU / UC Berkeley / Stanford / UMD / EleutherAI / Cornell / UPenn / UIUC〔PDF v4 首页〕；只建档；既有 **Andy Zou #504 / Long Phan #4151 / Richard Ren #4166 / Mantas Mazeika #4169 / Nathaniel Li #4154 / Sanmi Koyejo #249 / Dawn Song #1759 / J. Zico Kolter #505 / Dan Hendrycks #187·#545** 增补 #1544 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 06:00 时窗 · r657）**：作者 **4208** 人（编号最大 **4208**，本轮 **+3**）：`#1539 DualPrompt` → 新 **#4206 Sayna Ebrahimi**（1；论文时 Google Cloud AI〔PDF v2 首页〕；只建档；既有 **Zifeng Wang #3819 / Zizhao Zhang #1920 / Ruoxi Sun #3821 / Han Zhang #581 / Chen-Yu Lee #3820 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825 / Tomas Pfister #3687** 增补 #1539 代表作）；`#1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat）` → 新 **#4207 Chao-Yuan Wu**（1；论文时 Facebook AI Research (FAIR)〔PDF v2 首页〕；只建档；既有 **Chen Wei #2132 / Haoqi Fan #2317 / Saining Xie #3077 / Alan Yuille #2136 / Christoph Feichtenhofer #2457** 增补 #1540 代表作）；`#1541 Center-based 3D Object Detection and Tracking（CenterPoint）` → 新 **#4208 Tianwei Yin**（1；论文时 University of Texas at Austin〔PDF v2 首页〕；只建档；既有 **Xingyi Zhou #3045 / Philipp Krähenbühl #3047** 增补 #1541 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -2050,7 +2051,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 末作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· **Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（#1556 一作；arXiv:1308.3432v1，2013；STE 出处）** · A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 末作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -3522,7 +3523,7 @@
 |:--|:--|
 | 姓名 | Noah A. Smith（英语姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington（Paul G. Allen School）+ Allen Institute for AI**（OLMo 2 作者之一，B 轨 #221） |
-| 代表论文 | **2 OLMo 2 Furious**（`2501.00656`，作者列表末段）· OLMo 系列 / 大模型评测方法 |
+| 代表论文 | **2 OLMo 2 Furious**（`2501.00656`，作者列表末段）· OLMo 系列 / 大模型评测方法 · **RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models（#1555 末位；Findings of EMNLP 2020 pp.3356–3369，arXiv:2009.11462v1）** |
 | 邮箱 | **`nasmith@cs.washington.edu`**（本人主页 `Contact` 页 <https://nasmith.github.io/contact/> `200` / 13,752 B，页内 `mailto:` 明文） |
 | 主页 | <https://nasmith.github.io/>（`200` / 24,943 B） |
 | X 账号 | `@nlpnoah`（主页自链 `twitter.com/nlpnoah`；⚠️ X 本轮不可达，未双源，不计入已核验） |
@@ -6313,7 +6314,7 @@
 |:--|:--|
 | 姓名 | Aaron C. Courville |
 | 机构 | **Mila – Quebec AI Institute / Université de Montréal** 教授（深度学习、生成模型） |
-| 代表论文 | **Show, Attend and Tell: Neural Image Caption Generation with Visual Attention**（`1502.03044`，B 轨 2026-11-28 收录，资深作者）；**FiLM: Visual Reasoning with a General Conditioning Layer**（`1709.07871`，B 轨 **#1287**，末位；AAAI 2018，论文时 MILA/Université de Montréal + CIFAR Fellow） |
+| 代表论文 | **Show, Attend and Tell: Neural Image Caption Generation with Visual Attention**（`1502.03044`，B 轨 2026-11-28 收录，资深作者）；**FiLM: Visual Reasoning with a General Conditioning Layer**（`1709.07871`，B 轨 **#1287**，末位；AAAI 2018，论文时 MILA/Université de Montréal + CIFAR Fellow）· **Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（#1556 末作；arXiv:1308.3432v1，2013）** |
 | 邮箱 | **A 级** `courvila@mila.quebec`（MILA 官方人员页 <https://mila.quebec/en/person/aaron-courville/> `HTTP 200` / 165,375 B 页内 `mailto:courvila@mila.quebec` 明文） |
 | 主页 | <https://mila.quebec/en/person/aaron-courville/>（`200` / 165,375 B） |
 | X 账号 | **未找到 X**（该页仅 Mila 机构账号 `@Mila_Quebec`，无本人 handle；未猜） |
@@ -39312,7 +39313,7 @@
 |:--|:--|
 | 姓名 | Yejin Choi（`语言=韩文(判据=韩文姓名族属 + 美国 UW/AI2 机构)；未发信`） |
 | 机构 | 论文时 Allen Institute for Artificial Intelligence / University of Washington〔PDF 首页〕；现况未核 |
-| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 七作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） |
+| 代表论文 | WinoGrande: An Adversarial Winograd Schema Challenge at Scale（**#1339** **末位**（共 4 位）；AAAI 2020 pp.8732–8740，arXiv:1907.10641v2）· RewardBench（**#1407** 第 10 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十一作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · VinVL: Revisiting Visual Representations in Vision-Language Models（**#1487** 七作；CVPR 2021 pp.5575–5584，arXiv:2101.00529v2） · **RealToxicityPrompts（#1555 第 4 作者；Findings of EMNLP 2020 pp.3356–3369，arXiv:2009.11462v1）** |
 | 邮箱 | PDF 首页明文 `yejinc@allenai.org`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51383,7 +51384,7 @@
 |:--|:--|
 | 姓名 | Suchin Gururangan（`语言=英文兜底(判据=印度姓名族属 + 美国 University of Washington 机构)；未发信`） |
 | 机构 | 论文时 University of Washington〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Editing Models with Task Arithmetic（**#1495** 第 4 作者；ICLR 2023，arXiv:2212.04089v3） |
+| 代表论文 | Editing Models with Task Arithmetic（**#1495** 第 4 作者；ICLR 2023，arXiv:2212.04089v3）· **RealToxicityPrompts（#1555 第 2 作者；Findings of EMNLP 2020 pp.3356–3369，arXiv:2009.11462v1）** |
 | 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -57528,5 +57529,149 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：PINN（PDE 残差 + 自动微分 + 稀疏观测；Navier-Stokes λ 误差 0.078%/4.67%；KdV 0.023%/0.006%）→ serves **designflow / zhulong / pretrain / data / harness**；未发信：无 xianlun 中文版（`/abs/1711.10561v1`、`/abs/1711.10566v1` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+### 4284. Lawrence T. Clark（待跟踪（只建档）· ASAP7: A 7-nm finFET predictive process design kit #1554 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lawrence T. Clark（`语言=英文(判据=英语姓名族属 + 美国 Arizona State University 机构；未发信)`） |
+| 机构 | 论文时 Arizona State University, Tempe, AZ〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 一作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 7nm 预测 PDK（EUV 关键层 + SAQP/SADP/LELE；FEOL/MOL/BEOL 规则；TDDB/overlay guard-band；DTCO 标准单元 + SRAM；4 个 Vth；Virtuoso + Calibre DRC/LVS/PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 摘要/元数据无个人明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4285. Vinay Vashishtha（待跟踪（只建档）· ASAP7 #1554 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vinay Vashishtha（`语言=英文兜底(判据=印度姓名族属 + 美国 Arizona State University 机构；未发信)`） |
+| 机构 | 论文时 Arizona State University, Tempe, AZ〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 二作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4286. Lucian Shifren（待跟踪（只建档）· ASAP7 #1554 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lucian Shifren（`语言=英文兜底(判据=罗马尼亚/英语姓名族属 + 美国 ARM Inc. 机构；未发信)`） |
+| 机构 | 论文时 ARM Inc., San Jose, CA〔OpenAlex raw affiliation；Crossref 作 L. Shifren / Lucian Shifren〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 三作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4287. Aditya Gujja（待跟踪（只建档）· ASAP7 #1554 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Gujja（`语言=英文兜底(判据=印度姓名族属 + 美国 Arizona State University 机构；未发信)`） |
+| 机构 | 论文时 Arizona State University, Tempe, AZ〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 四作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4288. Saurabh Kumar Sinha（待跟踪（只建档）· ASAP7 #1554 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Saurabh Kumar Sinha（`语言=英文兜底(判据=印度姓名族属 + 美国 ARM Inc. 机构；未发信)`） |
+| 机构 | 论文时 ARM Inc., Austin, TX〔OpenAlex raw affiliation；Crossref 作 Saurabh Sinha〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 五作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4289. Brian T. Cline（待跟踪（只建档）· ASAP7 #1554 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian T. Cline（`语言=英文(判据=英语姓名族属 + 美国 ARM Inc. 机构；未发信)`） |
+| 机构 | 论文时 ARM Inc., Austin, TX〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 六作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4290. Chandarasekaran Ramamurthy（待跟踪（只建档）· ASAP7 #1554 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chandarasekaran Ramamurthy（`语言=英文兜底(判据=印度姓名族属 + 美国 Arizona State University 机构；未发信)`） |
+| 机构 | 论文时 Arizona State University, Tempe, AZ〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 七作；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4291. Greg M. Yeric（待跟踪（只建档）· ASAP7 #1554 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Greg M. Yeric（`语言=英文(判据=英语姓名族属 + 美国 ARM Inc. 机构；未发信)`） |
+| 机构 | 论文时 ARM Inc., Austin, TX〔OpenAlex raw affiliation〕；现况未核 |
+| 代表论文 | ASAP7: A 7-nm finFET predictive process design kit（**#1554** 末位；Microelectronics Journal 53:105–115, 2016；DOI `10.1016/j.mejo.2016.04.006`） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ASAP7 PDK（7nm 预测工艺规则/标准单元/SRAM/DRC-LVS-PEX）→ serves **designflow / harness / zhulong / vision / pretrain / data**；未发信：无 xianlun 条目 + 无明文邮箱（PDF 403）⇒ 只建档。 |
+
+### 4292. Samuel Gehman（待跟踪（只建档）· RealToxicityPrompts #1555 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel Gehman（`语言=英文(判据=英语姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | 论文时 University of Washington, Paul G. Allen School of Computer Science & Engineering〔ACL PDF 首页〕；现况未核 |
+| 代表论文 | RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models（**#1555** 一作；Findings of EMNLP 2020 pp.3356–3369，DOI `10.18653/v1/2020.findings-emnlp.301`，arXiv:2009.11462v1） |
+| 邮箱 | 论文 PDF 页首明文 `sgehman@cs.washington.edu`（2020 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RealToxicityPrompts（100K prompt；k=25 两指标；非毒 prompt GPT-2 0.51/0.48；DAPT 0.37/0.23）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2009.11462v1`、`/abs/2009.11462` 404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4293. Maarten Sap（待跟踪（只建档）· RealToxicityPrompts #1555 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maarten Sap（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 Maarten + 美国 University of Washington / Allen Institute for AI 机构；未发信)`） |
+| 机构 | 论文时 University of Washington / Allen Institute for Artificial Intelligence〔ACL PDF 首页〕；现况未核 |
+| 代表论文 | RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models（**#1555** 三作；Findings of EMNLP 2020 pp.3356–3369，DOI `10.18653/v1/2020.findings-emnlp.301`，arXiv:2009.11462v1） |
+| 邮箱 | 论文 PDF 页首明文 `msap@cs.washington.edu`（2020 旧邮箱，仅记录，不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RealToxicityPrompts（100K prompt；k=25 两指标；非毒 prompt GPT-2 0.51/0.48；DAPT 0.37/0.23）→ serves **harness / data / posttrain / pretrain / zhulong**；未发信：无 xianlun 中文版（`/abs/2009.11462v1`、`/abs/2009.11462` 404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+### 4294. Nicholas Léonard（待跟踪（只建档）· Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation #1556 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Léonard（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 加拿大 Université de Montréal 机构；未发信)`） |
+| 机构 | 论文时 Université de Montréal, Département d'informatique et recherche opérationnelle〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（**#1556** 二作；arXiv:1308.3432v1，2013；STE 直通估计器出处） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：STE 与四类梯度估计器对比（条件计算 α=10%；MNIST ST test 1.39% 最优；测试阈值校准）→ serves **pretrain / SLM / zhulong / harness / posttrain / data**；未发信：无 xianlun 中文版（`/abs/1308.3432v1`、`/abs/1308.3432` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
 
 ---
