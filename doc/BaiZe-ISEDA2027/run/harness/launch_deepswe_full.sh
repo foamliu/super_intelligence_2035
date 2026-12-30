@@ -46,18 +46,19 @@ print(k, u)
 echo "== harness=$HARNESS model=$MODEL port=$PORT n_concurrent=$N_CONCURRENT host_ip=$HOST_IP"
 
 # 1) gw_proxy 0.0.0.0 + usage jsonl 隔离。
-if ! ss -tln 2>/dev/null | grep -q ":$PORT "; then
+# NOTE: avoid `grep -q` with `set -o pipefail` (SIGPIPE race -> spurious "not up").
+if ! ss -tln 2>/dev/null | grep ":$PORT " >/dev/null; then
   : > "/tmp/gw_proxy_usage_${RUN_TAG}.jsonl"
   GW_API_KEY="$TARGET_KEY" GW_UPSTREAM="$TARGET_UPSTREAM" \
     GW_PROXY_PORT="$PORT" GW_PROXY_HOST=0.0.0.0 \
     GW_USAGE_LOG="/tmp/gw_proxy_usage_${RUN_TAG}.jsonl" \
     setsid python3 "$GW_PROXY_PY" > "/tmp/gw_proxy_${RUN_TAG}.log" 2>&1 &
   for _ in $(seq 1 30); do
-    ss -tln 2>/dev/null | grep -q ":$PORT " && break
+    ss -tln 2>/dev/null | grep ":$PORT " >/dev/null && break
     sleep 1
   done
 fi
-ss -tln 2>/dev/null | grep -q ":$PORT " && echo "gw_proxy UP :$PORT (0.0.0.0)" || { echo "ERROR: gw_proxy not up"; exit 1; }
+ss -tln 2>/dev/null | grep ":$PORT " >/dev/null && echo "gw_proxy UP :$PORT (0.0.0.0)" || { echo "ERROR: gw_proxy not up"; exit 1; }
 
 # 2) pier run 全量 113 题。
 export no_proxy="127.0.0.1,localhost"
