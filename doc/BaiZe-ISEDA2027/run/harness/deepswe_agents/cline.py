@@ -79,7 +79,7 @@ class ClineAgent(GwProxyInstalledAgent):
         api_key = self._gw_api_key()
         model = self.command_model
 
-        env = self.build_process_env()
+        env = self.build_process_env({"CLINE_TRUST_WORKSPACE": "1"})
 
         auth_cmd = (
             f"{NVM_SETUP}; "
