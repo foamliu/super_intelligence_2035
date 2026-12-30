@@ -2589,3 +2589,89 @@
 | 备注 | 价值点：query 感知 KV 页选择 + 7.03× 自注意力加速 + 2.23× 端到端延迟 + 长依赖精度可保持 → serves **zhulong / harness / pretrain / data / SLM**；语言：Jiaming Tang 中文(判据=拼音姓名族属 + 美国 MIT/SJTU 机构)、Yilong Zhao 中文(判据=拼音姓名族属 + 美国 UW/SJTU 机构)、Kan Zhu 中文(判据=拼音姓名族属 + 美国 UW 机构)、Baris Kasikci 英文兜底(判据=土耳其/英语姓名族属 + 美国 UW 机构)、Guangxuan Xiao 中文(既有 #258)、Song Han 中文(既有 #134 韩松)；未发信：PDF 首页通讯 `songhan@mit.edu` / Baris Kasikci（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2406.10774v1` 404）⇒ 只建档。 |
 
 ---
+
+
+---
+
+**r665 体积滚动全文归档（2026-12-30 14:00 时窗）**：r664 快照 + #1516–#1519 全文（`PAPERS.md` 留短指针）。
+
+**本轮快照（r664 · 2026-12-30 13:00 时窗）**：累计 **1559** 条（r664 +3：#1557 ESRGAN（ECCV 2018 Workshops，Crossref 2,586）/ #1558 Panoptic Segmentation（CVPR 2019，Crossref 1,375）/ #1559 Rethinking the Role of Demonstrations（EMNLP 2022，Crossref 600）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1512–#1515 全文与 r663 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 429（daily budget exhausted，重置 23:38 UTC）/ Crossref 3/3 精确（2,586 / 1,375 / 600）/ S2 3/3 429（未取得）；查询日 2026-12-30）。
+
+## 1516. MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention（三种长上下文注意力模式 A-shape / Vertical-Slash / Block-Sparse + 每头离线选模式/在线动态稀疏索引 · A100 预填充最高 10× 加速 · NeurIPS 2024 Spotlight）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention |
+| 作者（前 3） | Huiqiang Jiang · Yucheng Li · Chengruidong Zhang（共 **12** 位：+ Qianhui Wu · Xufang Luo · Surin Ahn · Zhenhua Han · Amir H. Abdi · Dongsheng Li · Chin-Yew Lin · Yuqing Yang · Lili Qiu；Microsoft Corporation / University of Surrey〔PDF v2 首页〕；既有 **Huiqiang Jiang #3652 / Qianhui Wu #3653 / Chin-Yew Lin #1645 / Yuqing Yang #3654 / Lili Qiu #3655** 增补 #1516 代表作） |
+| 年份 | **2024**（arXiv:2407.02490v2，2024-07-02 / v2 2024-10-30，cs.CL；comment `Accepted at NeurIPS 2024 (Spotlight)`） |
+| 会议 / 期刊 | **NeurIPS 2024**（Advances in Neural Information Processing Systems 37，pp.**52481–52515**；OpenAlex conference-paper；Spotlight） |
+| 被引数 | OpenAlex **627**（W4415797534；conference-paper；2024；pp.52481–52515；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2407.02490v2 ｜ <https://arxiv.org/abs/2407.02490> ｜ 预印本 DOI `10.48550/arXiv.2407.02490` ｜ 代码 <https://aka.ms/MInference> ｜ PDF arXiv v2 `200`（4,875,412 B / **27 页** / **14,388 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **MInference**（Million-tokens Inference）加速长上下文 LLM 的 **pre-filling**（摘要：8B 模型处理 1M token 的预填充在单张 A100 上要 30 分钟）。识别长上下文注意力矩阵的三种模式——**A-shape、Vertical-Slash、Block-Sparse**（§1/Figure 1：128K 上下文注意力权重稀疏度最高 **96.8%**），对每个注意力头离线选最优模式、推理时动态构建稀疏索引，再用优化 GPU kernel 计算；**不加训练/不改预训练即可套用现有 LLM**。在 InfiniteBench、RULER、PG-19、Needle-in-a-Haystack 上，覆盖 LLaMA-3-1M、GLM4-1M、Yi-200K、Phi-3-128K、Qwen2-128K 等模型：作者自报 A100 预填充延迟最高降 **10×** 而精度保持。局限：需为每模型/每头做离线 profile，稀疏 kernel 对硬件/实现敏感，作者自报未复现。 |
+| 与我们工作的关系 | **zhulong（主 · 长上下文预填充与稀疏注意力）**：每头离线选 A-shape/Vertical-Slash/Block-Sparse + 在线稀疏索引 ⇒ <b>动作</b>：zhulong 线预注册「dense vs MInference 式稀疏」在固定上下文长度的延迟-精度消融，报 A100 时延与 InfiniteBench/RULER/NIAH 分数。<br>**harness（主 · 长上下文评测卡）**：多基准（InfiniteBench / RULER / PG-19 / NIAH）+ 多模型 ⇒ <b>动作</b>：harness 线评测卡强制写 context length、稀疏模式、是否重训，禁止只报单一 NIAH 分数。<br>**pretrain（主 · 推理加速不改训练）**：离线 profile 不改预训练 ⇒ <b>动作</b>：pretrain 线记录推理侧加速对训练配方无依赖的前提，单列「是否改训练」字段。<br>**vision（辅 · 长视觉序列）**：长序列稀疏注意力可迁移到高分辨率/多图 token ⇒ <b>动作</b>：vision 线在长视觉 token 序列上试点稀疏 prefill。<br>**data（辅 · NIAH/长依赖数据）**：Needle-in-a-Haystack 式样本 ⇒ <b>动作</b>：data 线登记长依赖评测样本来源与长度分布。<br>**SLM（辅 · 长上下文成本）**：降低 prefill 延迟可放宽小模型上下文 ⇒ <b>动作</b>：SLM 线记录稀疏 prefill 的时延-精度折中。<br>**posttrain / designflow**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r649） |
+| 核验状态 | 条目级查重 0（`2407.02490` / `MInference 1.0` 在 `PAPERS.md` 0 命中）；arXiv API `200` + atom（published 2024-07-02 / updated 2024-10-30；cs.CL；12 作者；comment NeurIPS 2024 Spotlight）；OpenAlex `200`（627 / W4415797534 / conference-paper / NeurIPS 2024 / pp.52481–52515；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 429；PDF v2 `200`（27 页 / 14,388 词 / 4,875,412 B；`pdftotext` 核 96.8% sparsity、10×、1M、A-shape/Vertical-Slash/Block-Sparse）；xianlun `/abs/2407.02490v1` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：动态稀疏注意力加速长上下文预填充 + 每头模式选择 + 不改训练 + 多基准评估 → serves **zhulong / harness / pretrain / vision / data / SLM**；语言：作者多为拼音姓名（Huiqiang Jiang / Yucheng Li / Chengruidong Zhang / Qianhui Wu / Xufang Luo / Zhenhua Han / Dongsheng Li / Chin-Yew Lin / Yuqing Yang / Lili Qiu ⇒ 中文；Surin Ahn 韩文；Amir H. Abdi 英文兜底）+ 美国 Microsoft / 英国 Surrey 机构；未发信：PDF 首页明文 `hjiang@microsoft.com` / `chengzhang@microsoft.com` / `yuqyang@microsoft.com` / `yucheng.li@surrey.ac.uk`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2407.02490v1` 404）⇒ 只建档。 |
+
+---
+
+## 1517. AlphaEvolve: A coding agent for scientific and algorithmic discovery（进化式编码 agent：LLM 生成/批评/进化算法 + 自动评测器闭环 · 数据中心调度回收全 fleet 0.7% 算力 / 内核加速 23% / Gemini 训练省 1% / 4×4 复矩阵 48 次标量乘法破 Strassen 56 年纪录 · Google DeepMind 2025）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | AlphaEvolve: A coding agent for scientific and algorithmic discovery |
+| 作者（前 3） | Alexander Novikov · Ngân Vũ · Marvin Eisenberger（共 **18** 位：+ Emilien Dupont · Po-Sen Huang · Adam Zsolt Wagner · Sergey Shirobokov · Borislav Kozlovskii · Francisco J. R. Ruiz · Abbas Mehrabian · M. Pawan Kumar · Abigail See · Swarat Chaudhuri · George Holland · Alex Davies · Sebastian Nowozin · Pushmeet Kohli · Matej Balog；Google DeepMind〔PDF v1 首页〕；既有 **Alexander Novikov #1574 / Emilien Dupont #1577 / Francisco J. R. Ruiz #1578 / Abigail See #1670 / George Holland #2493 / Pushmeet Kohli #1582 / Matej Balog #1575** 增补 #1517 代表作） |
+| 年份 | **2025**（arXiv:2506.13131v1，2025-06-16，cs.AI；白皮书） |
+| 会议 / 期刊 | 预印本 / 技术白皮书（arXiv；OpenAlex type=preprint；2025） |
+| 被引数 | OpenAlex **2,250**（W4415108068；preprint；2025；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2506.13131v1 ｜ <https://arxiv.org/abs/2506.13131> ｜ 预印本 DOI `10.48550/arXiv.2506.13131` ｜ PDF arXiv v1 `200`（3,525,996 B / **44 页** / **23,280 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **AlphaEvolve**——用多 LLM（Gemini 系列）生成/批评/进化算法候选、并由一个或多个**自动评测器**闭环打分的进化式编码 agent（Prompt 采样 + 候选池 + 评估反馈；§1）。应用与作者自报结果：① 优化 Google 数据中心调度启发式，部署到全 fleet 后平均回收 **0.7%** 原本搁置的算力；② 为硬件加速器电路设计找到**功能等价简化**；③ 优化底层内核，相对专家启发式平均 **23%** kernel 加速（其中某 FlashAttention 配置 +32%），并使承载 AlphaEvolve 自身的 Gemini 训练整体时间减少 **1%**；④ 发现可证明正确的新算法，包括用 **48 次标量乘法** 乘两个 4×4 复矩阵（56 年来首次改进 Strassen 在该设定的结果）；⑤ 还用于开放数学问题与矩阵乘法展示广泛适用性。局限：白皮书、需可自动评测的问题、依赖内部 LLM 与算力，作者自报未复现。 |
+| 与我们工作的关系 | **designflow（主 · 自动化算法/代码发现与可验证优化）**：可自动评测的候选算法进化 + 评测器闭环 ⇒ <b>动作</b>：designflow 线把设计流中的可验证子任务（脚本/约束/调度）包成「候选代码 + 自动评测器」，预注册进化轮次与验收判据。<br>**harness（主 · 评测器与证据闭环）**：多评测器反馈防错误建议进入候选池 ⇒ <b>动作</b>：harness 线评测卡要求 agent 产物附「由哪个评测器、什么证据」通过，并记录失败候选为何被淘汰。<br>**zhulong（主 · RSI/自进化消融）**：LLM 生成-批评-进化 + 自动评测的可验证增益 ⇒ <b>动作</b>：zhulong 线预注册「无进化 / 仅单轮 LLM / 进化式」三臂对照，报可验证指标与成本。<br>**pretrain（辅 · 算法/内核优化）**：内核加速与训练时间节省的口径 ⇒ <b>动作</b>：pretrain 线记录优化收益的基线、硬件与测量方法。<br>**data（辅 · 候选与评测日志）**：候选代码与评分轨迹可作经验库 ⇒ <b>动作</b>：data 线登记候选/评测日志 schema 与去重，防错误经验污染。<br>**posttrain（辅 · 自我改进）**：自生成与筛选 ⇒ <b>动作</b>：posttrain 线对照「用自生成候选做 SFT」与 held-out 指标。<br>**vision / SLM**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r649） |
+| 核验状态 | 条目级查重 0（`2506.13131` / `AlphaEvolve: A coding agent` 在 `PAPERS.md` 0 命中）；arXiv API `200` + atom（published 2025-06-16；cs.AI；18 作者）；OpenAlex `200`（2,250 / W4415108068 / preprint / 2025；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 429；PDF v1 `200`（44 页 / 23,280 词 / 3,525,996 B；`pdftotext` 核 0.7% fleet、23% kernel speedup、1% training time、48 scalar multiplications、4×4 complex、Strassen 56 years）；xianlun `/abs/2506.13131v1` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：进化式编码 agent + 自动评测器 + 可验证算法/系统发现（调度 0.7% / 内核 23% / 训练 -1% / 48 次乘法）→ serves **designflow / harness / zhulong / pretrain / data / posttrain**；语言：Alexander Novikov 俄语称谓问候(既有 #1574)、Ngân Vũ 越南语/英文兜底、Marvin Eisenberger 德文称谓问候、Emilien Dupont 法语(既有 #1577)、Francisco J. R. Ruiz 西语(既有 #1578)、Abbas Mehrabian / M. Pawan Kumar 英文兜底(南亚姓名族属)、其余英文(既有 #1670 / #2493 / #1582 / #1575)；未发信：无 xianlun 中文版（`/abs/2506.13131v1` 404）⇒ 只建档。 |
+
+---
+
+---
+
+## 1518. KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache（per-channel Key + per-token Value 的非对称 2-bit KV cache 量化 · 免微调 · 峰值显存降 2.6× / 吞吐 2.35×–3.47× / 批量最高 4× · ICML 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache |
+| 作者（前 3） | Zirui Liu · Jiayi Yuan · Hongye Jin（共 **8** 位：+ Shaochen (Henry) Zhong · Zhaozhuo Xu · Vladimir Braverman · Beidi Chen · Xia Hu；Rice University / Texas A&M University / Stevens Institute of Technology / Carnegie Mellon University〔PDF v2 首页〕；Zirui Liu / Jiayi Yuan 标 * 共同一作；通讯 `zl105@rice.edu` / `jy101@rice.edu`〔仅记录、不据此发信〕；既有 **Beidi Chen #68** 增补 #1518 代表作） |
+| 年份 | **2024**（arXiv:2402.02750v2，published 2024-02-05 / updated 2024-07-25，primary cs.CL；comment `ICML2024`；PDF v2 15 页） |
+| 会议 / 期刊 | **ICML 2024**（PMLR 235，pp.**32332–32344**；OpenAlex conference-paper；W6966825443） |
+| 被引数 | OpenAlex **1,215**（W6966825443；conference-paper；ICML 2024；pp.32332–32344；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2402.02750v2 ｜ <https://arxiv.org/abs/2402.02750> ｜ 预印本 DOI `10.48550/arXiv.2402.02750` ｜ 代码 <https://github.com/jy-yuan/KIVI> ｜ PDF arXiv v2 `200`（2,194,402 B / **15 页** / **8,834 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：针对批量/长上下文推理中 KV cache 成为显存与速度瓶颈（§1：540B PaLM、batch 512、ctx 2048 时 KV cache 可占 **3TB**，约为模型参数的 3 倍），提出免微调的非对称 **2-bit KV cache 量化 KIVI**：分析发现 Key cache 应按 **per-channel**、Value cache 应按 **per-token** 量化（分组，group size **32**）——两个维度离群值分布不同；作者自报在 Llama-2-7B 上以 **2.6×** 峰值显存下降（含模型权重）做到**几乎不掉精度**（little to no accuracy drop），并因此支持最高 **4×** 更大 batch、在真实推理负载上带来 **2.35×–3.47×** 吞吐。局限：2-bit 极端量化对分布/分组敏感、依赖 kernel 实现，数字为作者自报、未复现。 |
+| 与我们工作的关系 | **zhulong（主 · KV cache 显存/延迟预算与量化消融）**：Key per-channel / Value per-token + 2-bit 分组量化 ⇒ <b>动作</b>：zhulong 线预注册「FP16 vs 2-bit（per-channel Key + per-token Value）vs 同维度/对称量化」消融，固定 group size（32）与上下文长度，报峰值显存（含权重）、batch、吞吐与精度。<br>**harness（主 · 评测卡须记量化档位）**：长上下文/多批量结果必须注明 KV 量化位数、分组与是否含权重显存 ⇒ <b>动作</b>：harness 线评测卡加 `kv_precision / kv_group_size / peak_mem_includes_weights` 三字段，禁止跨量化档比较分数。<br>**pretrain（辅 · 推理量化不改训练）**：KIVI 为后处理、免微调 ⇒ <b>动作</b>：pretrain 线把「是否需重训/校准」单列一字段并记录校准集需求。<br>**data（辅 · 校准/评测样本）**：量化校准与评测分布相关 ⇒ <b>动作</b>：data 线登记校准集来源与长度分布，防评测泄漏。<br>**SLM（辅 · 端侧显存）**：显存下降可放宽端侧上下文/批量 ⇒ <b>动作</b>：SLM 线在端侧预算表分开列「权重显存 / KV 显存」，不把权重压缩收益当端到端。<br>**vision / designflow**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r650） |
+| 核验状态 | 条目级查重 0（`2402.02750` / `KIVI: A Tuning-Free Asymmetric` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2024-02-05 / updated 2024-07-25；cs.CL；8 作者；comment ICML2024）；OpenAlex `200`（1,215 / W6966825443 / conference-paper / ICML 2024 / pp.32332–32344；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `429`；PDF v2 `200`（15 页 / 8,834 词 / 2,194,402 B；`pdftotext` 核 2-bit、per-channel、per-token、group size 32、2.6×、4×、2.35×、3.47×、3TB、Llama-2-7B）；xianlun `/abs/2402.02750v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：免微调 2-bit 非对称 KV cache 量化（per-channel Key + per-token Value）+ 2.6× 峰值显存 / 4× batch / 2.35×–3.47× 吞吐 + Llama-2-7B 近无损 → serves **zhulong / harness / pretrain / data / SLM**；语言：Zirui Liu / Jiayi Yuan / Hongye Jin / Shaochen (Henry) Zhong / Zhaozhuo Xu / Xia Hu 中文(判据=拼音姓名族属 + 美国 Rice/Texas A&M/Stevens 机构)、Vladimir Braverman 俄文称谓问候+英文正文(判据=斯拉夫姓名族属 + 美国 Rice 机构)、Beidi Chen 中文(既有 #68)；未发信：PDF v2 首页通讯 `zl105@rice.edu` / `jy101@rice.edu`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2402.02750v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1519. P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks（逐层连续提示 deep prompt tuning · 0.1%–3% 可训参数在 330M–10B 与序列标注等难 NLU 任务上追平全参微调 · ACL 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks |
+| 作者（前 3） | Xiao Liu · Kaixuan Ji · Yicheng Fu（共 **7** 位〔arXiv 元数据：+ Weng Lam Tam · Zhengxiao Du · Zhilin Yang · Jie Tang；PDF v2 首页作者行列 6 位、未列 Weng Lam Tam〕；Tsinghua University / Beijing Academy of Artificial Intelligence (BAAI)〔PDF v2 首页〕；Xiao Liu / Kaixuan Ji / Yicheng Fu 标 * 共同一作；通讯 Zhilin Yang / Jie Tang） |
+| 年份 | **2021**（arXiv:2110.07602v2，published 2021-10-14 / updated 2022-03-20，primary cs.CL；comment `Proceedings of the 60th Annual Meeting of the Association of Computational Linguistics, 2022`；PDF v2 11 页） |
+| 会议 / 期刊 | **ACL 2022**（arXiv comment / Proceedings of the 60th ACL；OpenAlex 记 preprint 2021，如实标注双口径） |
+| 被引数 | OpenAlex **1,086**（W3205270560；preprint；2021；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2110.07602v2 ｜ <https://arxiv.org/abs/2110.07602> ｜ 预印本 DOI `10.48550/arXiv.2110.07602` ｜ PDF arXiv v2 `200`（729,704 B / **11 页** / **6,368 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **P-Tuning v2**（深度提示 / 逐层连续提示——把可训练连续 prompt 加到**每一层** transformer 的输入，各层 prompt 相互独立；作者明言本质是 prefix-tuning 针对 NLU 的优化版）：用 **0.1%–3%** 可训练参数，在 **330M–10B** 多档预训练模型与含**序列标注**在内的难 NLU 任务（GLUE / SuperGLUE 等）上**可媲美全参微调**；弥补了此前 prompt tuning 只在 10B 规模、且做不动序列标注的短板；定位为「微调的替代方案 + 强基线」。局限：主要验证 NLU（非生成/agent），依赖深提示实现与超参（层数/长度/重参数化），作者自报未复现。 |
+| 与我们工作的关系 | **pretrain（主 · 冻结主干 + 深层适配的可行性）**：0.1%–3% 可训参数、跨 330M–10B 可比全参 ⇒ <b>动作</b>：pretrain 线在多档规模上对照「全参微调 vs 深提示」，报达到同分的可训参数比例与显存。<br>**harness（主 · 模板/层数敏感性评测）**：prompt 方法与模板、层深相关 ⇒ <b>动作</b>：harness 线评测卡要求报 prompt 长度、注入层范围与多模板方差，禁止只报单模板最好分；序列标注类任务单列。<br>**data（辅 · 少样本与模板数据）**：模板/字段顺序影响结果 ⇒ <b>动作</b>：data 线登记模板与少样本划分。<br>**zhulong（辅 · 参数/存储成本口径）**：每任务只存 0.1%–3% 参数 ⇒ <b>动作</b>：zhulong 线把「每任务增量参数 + 训练/推理成本」分栏记账。<br>**posttrain（主 · PEFT 配方候选）**：可与 LoRA 并列做三臂对照 ⇒ <b>动作</b>：posttrain 线预注册「全参 vs P-Tuning v2 vs LoRA」同预算、同评判。<br>**vision / designflow**：无直接建议（显式记「无」）。 |
+| 首次收录 | **2026-12-30**（r650） |
+| 核验状态 | 条目级查重 0（`2110.07602` / `P-Tuning v2` 在 PAPERS.md、ARCHIVE 均 0 命中；#449 为 P-Tuning v1，不同论文/ID）；arXiv API `200` + atom（published 2021-10-14 / updated 2022-03-20；cs.CL；7 作者；comment ACL 2022）；OpenAlex `200`（1,086 / W3205270560 / preprint / 2021；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；S2 `429`；PDF v2 `200`（11 页 / 6,368 词 / 729,704 B；`pdftotext` 核 0.1%-3%、330M、10B、deep prompt tuning、GLUE、SuperGLUE、sequence tagging、prefix-tuning）；xianlun `/abs/2110.07602v1`、`v2` 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：P-Tuning v2（逐层连续提示 deep prompt tuning + 0.1%–3% 参数追平全参微调、覆盖 330M–10B 与序列标注 + ACL 2022）→ serves **pretrain / harness / data / zhulong / posttrain**；语言：Xiao Liu / Kaixuan Ji / Yicheng Fu / Weng Lam Tam / Zhengxiao Du / Zhilin Yang / Jie Tang 均中文(判据=拼音/粤语姓名族属 + 中国 Tsinghua/BAAI 机构)；既有 **Xiao Liu #2633** 增补 #1519 代表作、**Kaixuan Ji #1802**（疑似同一人：清华→UCLA，未强核）、**Weng Lam Tam #2762 / Zhengxiao Du #2755 / Zhilin Yang #352 / Jie Tang #304** 增补 #1519 代表作；新增 **Yicheng Fu**；未发信：PDF v2 首页 `{liuxiao21,jkx19,fyc19}@mails.tsinghua.edu.cn`、通讯 `zhiliny@tsinghua.edu.cn`/`jietang@tsinghua.edu.cn`（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2110.07602v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+

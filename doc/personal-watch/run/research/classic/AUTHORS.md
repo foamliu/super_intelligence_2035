@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 14:00 时窗 · r665）**：作者 **4323** 人（编号最大 **4323**，本轮 **+20**）：`#1560 DianNao` → 新 **#4304 Tianshi Chen / #4305 Zidong Du / #4306 Ninghui Sun / #4307 Jia Wang / #4308 Chengyong Wu / #4309 Yunji Chen / #4310 Olivier Temam**（7；论文时 Institute of Computing Technology (ICT), CAS, Beijing / Inria, Saclay〔OpenAlex raw affiliations〕；只建档）；`#1561 DaDianNao` → 新 **#4311 Tao Luo / #4312 Shaoli Liu / #4313 Shijin Zhang / #4314 Liqiang He / #4315 Ling Li / #4316 Zhiwei Xu**（6；论文时 SKL of Computer Architecture, ICT, CAS / University of CAS / Inner Mongolia University / Inria〔OpenAlex raw affiliations〕；只建档；既有 **#4304 Tianshi Chen / #4306 Ninghui Sun / #4307 Jia Wang / #4309 Yunji Chen / #4310 Olivier Temam** 增补 #1561 代表作）；`#1562 ISAAC` → 新 **#4317 Ali Shafiee / #4318 Anirban Nag / #4319 Naveen Muralimanohar / #4320 Rajeev Balasubramonian / #4321 John Paul Strachan / #4322 Miao Hu / #4323 Vivek Srikumar**（7；论文时 University of Utah School of Computing / Hewlett Packard Labs〔OpenAlex raw affiliations〕；只建档；既有 **#1153 R. Stanley Williams** 增补 #1562 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 13:00 时窗 · r664）**：作者 **4303** 人（编号最大 **4303**，本轮 **+9**）：`#1557 ESRGAN` → 新 **#4295 Xintao Wang / #4296 Ke Yu / #4297 Shixiang Wu / #4298 Jinjin Gu / #4299 Yihao Liu**（5；论文时 CUHK-SenseTime Joint Lab / SIAT-SenseTime Joint Lab, CAS / CUHK-Shenzhen / UCAS〔PDF v2 首页〕；只建档；既有 **#2402 Chao Dong / #1768 Chen Change Loy / #2276 Yu Qiao** 增补 #1557 代表作；**#2403 Xiaoou Tang** 只留史未动）；`#1558 Panoptic Segmentation` → 新 **#4300 Carsten Rother**（1；论文时 HCI/IWR, Heidelberg University, Germany〔PDF v3 首页〕；只建档；既有 **#2191 Alexander Kirillov / #24 Kaiming He / #271 Ross Girshick / #2231 Piotr Dollár** 增补 #1558 代表作）；`#1559 Rethinking the Role of Demonstrations` → 新 **#4301 Xinxi Lyu / #4302 Ari Holtzman / #4303 Mikel Artetxe**（3；论文时 University of Washington / Meta AI〔PDF v2 首页〕；只建档；既有 **#1772 Sewon Min / #231 Mike Lewis / #206 Hannaneh Hajishirzi / #228 Luke Zettlemoyer** 增补 #1559 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 12:00 时窗 · r663）**：作者 **4294** 人（编号最大 **4294**，本轮 **+11**）：`#1554 ASAP7` → 新 **#4284 Lawrence T. Clark / #4285 Vinay Vashishtha / #4286 Lucian Shifren / #4287 Aditya Gujja / #4288 Saurabh Kumar Sinha / #4289 Brian T. Cline / #4290 Chandarasekaran Ramamurthy / #4291 Greg M. Yeric**（8；论文时 Arizona State University / ARM Inc.〔OpenAlex raw affiliations；ScienceDirect PDF 403〕；只建档）；`#1555 RealToxicityPrompts` → 新 **#4292 Samuel Gehman / #4293 Maarten Sap**（2；论文时 University of Washington / Allen Institute for AI；只建档；既有 **#3866 Suchin Gururangan / #2939 Yejin Choi / #202 Noah A. Smith** 增补 #1555 代表作）；`#1556 Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation` → 新 **#4294 Nicholas Léonard**（1；论文时 Université de Montréal；只建档；既有 **#110 Yoshua Bengio / #420 Aaron C. Courville** 增补 #1556 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 10:00 时窗 · r661）**：作者 **4283** 人（编号最大 **4283**，本轮 **+9**）：`#1551 Autoformer` → 新 **#4275 Haixu Wu / #4276 Jiehui Xu / #4277 Jianmin Wang / #4278 Mingsheng Long**（4；论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；只建档）；`#1552 Point Transformer` → 新 **#4279 Li Jiang / #4280 Philip Torr**（2；论文时 The Chinese University of Hong Kong / University of Oxford〔PDF v2 首页〕；只建档；既有 **Hengshuang Zhao #296 / Jiaya Jia #2536 / Vladlen Koltun #2529** 增补 #1552 代表作）；`#1553 Physics-informed neural networks（PINN）` → 新 **#4281 Maziar Raissi / #4282 Paris Perdikaris / #4283 George Em Karniadakis**（3；论文时 Brown University / University of Pennsylvania〔arXiv Part I/II 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -15851,12 +15852,12 @@
 |:--|:--|
 | 姓名 | R. Stanley Williams（`语言=英文(判据=英语姓名族属 + 美国机构)`） |
 | 机构 | 论文时 Hewlett-Packard Labs（OpenAlex 署名；现机构页本轮未核到，TAMU 路径 `404`） |
-| 代表论文 | The missing memristor found（**#925**，Nature 453(7191):80–83，2008，末位） |
+| 代表论文 | The missing memristor found（**#925**，Nature 453(7191):80–83，2008，末位）；ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 七作，ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 本轮未核到现行官方页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：**忆阻器 / 纳米器件 / 非易失存储** → serves **data / designflow / pretrain**。 |
+| 备注 | 价值点：**忆阻器 / 纳米器件 / 非易失存储** → serves **data / designflow / pretrain**；r665 增补 **#1562 ISAAC** 代表作（忆阻器 crossbar 存内计算加速器）→ serves **zhulong / pretrain / SLM / vision**。 |
 
 ### 1154. Martín Abadi（待跟踪（只建档）· TensorFlow 一作）
 
@@ -57792,5 +57793,268 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ICL 演示成分分析（随机标签仅掉 0–5%；格式/标签空间/输入分布）→ serves **harness / pretrain / posttrain / zhulong / data**；未发信：无 xianlun 中文版（404 已核）+ 仅旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4304. Tianshi Chen（待跟踪（只建档）· DianNao #1560 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianshi Chen（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 Institute of Computing Technology (ICT), CAS, Beijing, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 一作；ASPLOS 2014 pp.269–284，DOI 10.1145/2541940.2541967）；DaDianNao: A Machine-Learning Supercomputer（**#1561** 八作；MICRO 2014 pp.609–622） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao/DaDianNao 加速器（访存优先；多芯片片上存储换内部带宽） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4305. Zidong Du（待跟踪（只建档）· DianNao #1560 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zidong Du（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 Institute of Computing Technology (ICT), CAS, Beijing, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 二作；ASPLOS 2014 pp.269–284，DOI 10.1145/2541940.2541967） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao 加速器（以访存为中心；65nm 452 GOP/s / 3.02 mm² / 485 mW） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4306. Ninghui Sun（待跟踪（只建档）· DianNao #1560 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ninghui Sun（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 Institute of Computing Technology (ICT), CAS, Beijing, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 三作；ASPLOS 2014 pp.269–284）；DaDianNao: A Machine-Learning Supercomputer（**#1561** 十作；MICRO 2014 pp.609–622） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao/DaDianNao 加速器（访存中心 + 多芯片片上存储） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4307. Jia Wang（待跟踪（只建档）· DianNao #1560 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jia Wang（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 Institute of Computing Technology (ICT), CAS, Beijing, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 四作；ASPLOS 2014 pp.269–284）；DaDianNao: A Machine-Learning Supercomputer（**#1561** 六作；MICRO 2014 pp.609–622） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao/DaDianNao 加速器（访存中心 + 多芯片片上存储） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4308. Chengyong Wu（待跟踪（只建档）· DianNao #1560 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengyong Wu（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 Institute of Computing Technology (ICT), CAS, Beijing, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 五作；ASPLOS 2014 pp.269–284，DOI 10.1145/2541940.2541967） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao 加速器（以访存为中心；65nm 452 GOP/s / 3.02 mm² / 485 mW） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4309. Yunji Chen（待跟踪（只建档）· DaDianNao #1561 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunji Chen（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 Institute of Computing Technology (ICT), CAS, Beijing, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 一作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58）；DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 六作；ASPLOS 2014 pp.269–284） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（64 芯片比 GPU 快 450.65× / 能耗 150.31× / 28nm） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4310. Olivier Temam（待跟踪（只建档）· DianNao #1560 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olivier Temam（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 法国 Inria Saclay 机构)；未发信`） |
+| 机构 | 论文时 Inria, Saclay, France〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（**#1560** 七作；ASPLOS 2014 pp.269–284）；DaDianNao: A Machine-Learning Supercomputer（**#1561** 末作；MICRO 2014 pp.609–622） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao/DaDianNao 加速器（访存中心 + 多芯片片上存储） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4311. Tao Luo（待跟踪（只建档）· DaDianNao #1561 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Luo（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 SKL of Computer Architecture, ICT, CAS / University of CAS, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 二作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（64 芯片比 GPU 快 450.65× / 能耗 150.31× / 28nm） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4312. Shaoli Liu（待跟踪（只建档）· DaDianNao #1561 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shaoli Liu（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 SKL of Computer Architecture, ICT, CAS, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 三作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（片上存储换内部带宽；64 芯片 450.65×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4313. Shijin Zhang（待跟踪（只建档）· DaDianNao #1561 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shijin Zhang（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 SKL of Computer Architecture, ICT, CAS, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 四作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（片上存储换内部带宽；64 芯片 450.65×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4314. Liqiang He（待跟踪（只建档）· DaDianNao #1561 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Liqiang He（`语言=中文(判据=拼音姓名族属 + 中国 Inner Mongolia University / 法国 Inria 机构)；未发信`） |
+| 机构 | 论文时 Inner Mongolia University, China / Inria, Saclay, France〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 五作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（片上存储换内部带宽；64 芯片 450.65×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4315. Ling Li（待跟踪（只建档）· DaDianNao #1561 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ling Li（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 SKL of Computer Architecture, ICT, CAS, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 七作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（片上存储换内部带宽；64 芯片 450.65×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4316. Zhiwei Xu（待跟踪（只建档）· DaDianNao #1561 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiwei Xu（`语言=中文(判据=拼音姓名族属 + 中国科学院计算所 ICT 机构)；未发信`） |
+| 机构 | 论文时 SKL of Computer Architecture, ICT, CAS, China〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | DaDianNao: A Machine-Learning Supercomputer（**#1561** 九作；MICRO 2014 pp.609–622，DOI 10.1109/MICRO.2014.58） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao 多芯片 CNN/DNN 超算（片上存储换内部带宽；64 芯片 450.65×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4317. Ali Shafiee（待跟踪（只建档）· ISAAC #1562 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ali Shafiee（`语言=英文兜底(判据=波斯/英语姓名族属 + 美国 University of Utah 机构)；未发信`） |
+| 机构 | 论文时 School of Computing, University of Utah, USA〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 一作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4318. Anirban Nag（待跟踪（只建档）· ISAAC #1562 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anirban Nag（`语言=英文兜底(判据=南亚姓名族属 + 美国 University of Utah 机构)；未发信`） |
+| 机构 | 论文时 School of Computing, University of Utah, USA〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 二作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4319. Naveen Muralimanohar（待跟踪（只建档）· ISAAC #1562 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Naveen Muralimanohar（`语言=英文兜底(判据=南亚姓名族属 + 美国 University of Utah / HP Labs 机构)；未发信`） |
+| 机构 | 论文时 School of Computing, University of Utah / Hewlett Packard Labs〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 三作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4320. Rajeev Balasubramonian（待跟踪（只建档）· ISAAC #1562 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rajeev Balasubramonian（`语言=英文兜底(判据=南亚姓名族属 + 美国 University of Utah 机构)；未发信`） |
+| 机构 | 论文时 School of Computing, University of Utah, USA〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 四作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4321. John Paul Strachan（待跟踪（只建档）· ISAAC #1562 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Paul Strachan（`语言=英文兜底(判据=英语姓名族属 + 美国 University of Utah / HP Labs 机构)；未发信`） |
+| 机构 | 论文时 School of Computing, University of Utah / Hewlett Packard Labs〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 五作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4322. Miao Hu（待跟踪（只建档）· ISAAC #1562 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miao Hu（`语言=中文(判据=拼音姓名族属 + 美国 Hewlett Packard Labs 机构)；未发信`） |
+| 机构 | 论文时 Hewlett Packard Labs, Palo Alto, California, USA〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 六作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+### 4323. Vivek Srikumar（待跟踪（只建档）· ISAAC #1562 末作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vivek Srikumar（`语言=英文兜底(判据=南亚姓名族属 + 美国 University of Utah 机构)；未发信`） |
+| 机构 | 论文时 School of Computing, University of Utah, USA〔OpenAlex raw affiliations〕；现况未核 |
+| 代表论文 | ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars（**#1562** 末作；ISCA 2016 pp.14–26，DOI 10.1109/ISCA.2016.12） |
+| 邮箱 | 未找到（未取 PDF；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ISAAC 忆阻器 crossbar 原位模拟点积加速器（相对 DaDianNao 吞吐 14.8× / 能效 5.5× / 密度 7.5×） → serves **zhulong / pretrain / SLM / vision**；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
 
 ---
