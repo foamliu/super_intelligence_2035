@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 17:00 时窗 · r667）**：作者 **4378** 人（编号最大 **4378**，本轮 **+6**）：`#1566 A Survey on Transfer Learning` → 新 **#4373 Sinno Jialin Pan / #4374 Qiang Yang**（2；论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology〔PDF 首页脚注/作者简介〕；只建档）；`#1567 Efficient Processing of Deep Neural Networks: A Tutorial and Survey` → 新 **#4375 Tien-Ju Yang**（1；论文时 MIT EECS〔PDF 首页脚注〕；只建档；既有 **#1523 Vivienne Sze / #1521 Yu-Hsin Chen / #1522 Joel Emer** 增补 #1567 代表作）；`#1568 Deep Neural Networks for YouTube Recommendations` → 新 **#4376 Paul Covington / #4377 Jay Adams / #4378 Emre Sargin**（3；论文时 Google, Mountain View, CA〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 16:00 时窗 · r666）**：作者 **4372** 人（编号最大 **4372**，本轮 **+49**）：`#1563 A Distributional Perspective on RL（C51）` → 新 **#4324 Marc G. Bellemare / #4325 Will Dabney**（2；论文时 DeepMind, London, UK〔PDF v1 首页〕；只建档；既有 **#2786 Rémi Munos** 增补 #1563 代表作）；`#1564 StarGAN` → 新 **#4326 Yunjey Choi / #4327 Minje Choi / #4328 Munyoung Kim / #4329 Jung-Woo Ha / #4330 Sunghun Kim / #4331 Jaegul Choo**（6；论文时 Korea University / Clova AI Research, NAVER Corp. / The College of New Jersey / HKUST〔PDF v3 首页〕；只建档）；`#1565 AlphaFold 3` → 新 **#4332–#4372**（41；论文时 Google DeepMind / Isomorphic Labs, London, UK / Stanford / Princeton〔Nature PDF 首页上标〕；只建档；既有 **#30 Demis Hassabis / #40 John Jumper / #307 Olaf Ronneberger / #1582 Pushmeet Kohli / #2203 Max Jaderberg / #2359 Tim Green / #2495 Alexander Pritzel** 增补 #1565 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 14:00 时窗 · r665）**：作者 **4323** 人（编号最大 **4323**，本轮 **+20**）：`#1560 DianNao` → 新 **#4304 Tianshi Chen / #4305 Zidong Du / #4306 Ninghui Sun / #4307 Jia Wang / #4308 Chengyong Wu / #4309 Yunji Chen / #4310 Olivier Temam**（7；论文时 Institute of Computing Technology (ICT), CAS, Beijing / Inria, Saclay〔OpenAlex raw affiliations〕；只建档）；`#1561 DaDianNao` → 新 **#4311 Tao Luo / #4312 Shaoli Liu / #4313 Shijin Zhang / #4314 Liqiang He / #4315 Ling Li / #4316 Zhiwei Xu**（6；论文时 SKL of Computer Architecture, ICT, CAS / University of CAS / Inner Mongolia University / Inria〔OpenAlex raw affiliations〕；只建档；既有 **#4304 Tianshi Chen / #4306 Ninghui Sun / #4307 Jia Wang / #4309 Yunji Chen / #4310 Olivier Temam** 增补 #1561 代表作）；`#1562 ISAAC` → 新 **#4317 Ali Shafiee / #4318 Anirban Nag / #4319 Naveen Muralimanohar / #4320 Rajeev Balasubramonian / #4321 John Paul Strachan / #4322 Miao Hu / #4323 Vivek Srikumar**（7；论文时 University of Utah School of Computing / Hewlett Packard Labs〔OpenAlex raw affiliations〕；只建档；既有 **#1153 R. Stanley Williams** 增补 #1562 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 13:00 时窗 · r664）**：作者 **4303** 人（编号最大 **4303**，本轮 **+9**）：`#1557 ESRGAN` → 新 **#4295 Xintao Wang / #4296 Ke Yu / #4297 Shixiang Wu / #4298 Jinjin Gu / #4299 Yihao Liu**（5；论文时 CUHK-SenseTime Joint Lab / SIAT-SenseTime Joint Lab, CAS / CUHK-Shenzhen / UCAS〔PDF v2 首页〕；只建档；既有 **#2402 Chao Dong / #1768 Chen Change Loy / #2276 Yu Qiao** 增补 #1557 代表作；**#2403 Xiaoou Tang** 只留史未动）；`#1558 Panoptic Segmentation` → 新 **#4300 Carsten Rother**（1；论文时 HCI/IWR, Heidelberg University, Germany〔PDF v3 首页〕；只建档；既有 **#2191 Alexander Kirillov / #24 Kaiming He / #271 Ross Girshick / #2231 Piotr Dollár** 增补 #1558 代表作）；`#1559 Rethinking the Role of Demonstrations` → 新 **#4301 Xinxi Lyu / #4302 Ari Holtzman / #4303 Mikel Artetxe**（3；论文时 University of Washington / Meta AI〔PDF v2 首页〕；只建档；既有 **#1772 Sewon Min / #231 Mike Lewis / #206 Hannaneh Hajishirzi / #228 Luke Zettlemoyer** 增补 #1559 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -20639,7 +20640,7 @@
 |:--|:--|
 | 姓名 | Yu-Hsin Chen（`语言=中文(判据=华人姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | 论文时 MIT EECS（PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，二作） |
 | 邮箱 | 未找到 A 级明文现行页（2016 PDF 首页旧地址不采用）⇒ 只建档 |
 | 主页 | `https://people.csail.mit.edu/yhchen/` 本轮 `200` / 668 B 仅跳转/无明文邮箱 ⇒ 未找到可核现行页 |
 | X 账号 | 未找到 X（不猜） |
@@ -20652,7 +20653,7 @@
 |:--|:--|
 | 姓名 | Joel Emer（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | MIT CSAIL（现）· NVIDIA Research（论文时，PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作） |
 | 邮箱 | `emer@csail.mit.edu`（**A 级**：MIT CSAIL 官方人物页 `https://www.csail.mit.edu/person/joel-emer` `200` / 75,186 B 明文） |
 | 主页 | <https://people.csail.mit.edu/emer/>（`200` / 10,392 B，邮箱页内混淆） |
 | X 账号 | 未找到 X（不猜；CSAIL 页外链 `twitter.com/Joel_Emer` 单源未核验、不计数） |
@@ -20665,7 +20666,7 @@
 |:--|:--|
 | 姓名 | Vivienne Sze（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | MIT EECS（现，Professor；官方页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，三作） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，三作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，一作） |
 | 邮箱 | `sze@mit.edu`（**A 级**：MIT EECS 官方教师页 `https://www.eecs.mit.edu/people/vivienne-sze/` `200` / 83,901 B 明文 + `mailto:`） |
 | 主页 | <https://www.eecs.mit.edu/people/vivienne-sze/>（`200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -58694,5 +58695,85 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：AlphaFold 3（Pairformer + 扩散原子坐标 + 交叉蒸馏；PoseBusters 428 蛋白-配体）→ serves **pretrain / posttrain / data / harness**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4373. Sinno Jialin Pan（待跟踪（只建档）· A Survey on Transfer Learning #1566 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sinno Jialin Pan（`语言=中文(判据=华人性名族属 + 香港科技大学机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology, Clearwater Bay, Kowloon, Hong Kong〔PDF 首页脚注/作者简介〕；现况未核 |
+| 代表论文 | A Survey on Transfer Learning（**#1566**，IEEE TKDE 22(10):1345–1359，2010，一作；DOI 10.1109/TKDE.2009.191） |
+| 邮箱 | PDF 作者简介明文 `sinnopan@cse.ust.hk`（2010 历史地址，未核现行；仅记录、不据此发信） |
+| 主页 | PDF 记 `http://www.cse.ust.hk/~sinnopan`（历史地址，未核现行） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：迁移学习系统综述（三设定 + 四类迁移 + 负迁移）→ serves **pretrain / posttrain / data / harness / vision / SLM**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4374. Qiang Yang（待跟踪（只建档）· A Survey on Transfer Learning #1566 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiang Yang（`语言=中文(判据=华人性名族属 + 香港科技大学机构；未发信)`） |
+| 机构 | 论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology〔PDF 作者简介〕；现况未核 |
+| 代表论文 | A Survey on Transfer Learning（**#1566**，IEEE TKDE 22(10):1345–1359，2010，二作；DOI 10.1109/TKDE.2009.191） |
+| 邮箱 | PDF 作者简介明文 `qyang@cse.ust.hk`（2010 历史地址，未核现行；仅记录、不据此发信） |
+| 主页 | PDF 记 `http://www.cse.ust.hk/~qyang`（历史地址，未核现行） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：迁移学习系统综述（三设定 + 四类迁移 + 负迁移）→ serves **pretrain / posttrain / data / harness / vision / SLM**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4375. Tien-Ju Yang（待跟踪（只建档）· Efficient Processing of DNNs #1567 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tien-Ju Yang（`语言=中文(判据=华人性名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, MA〔PDF 首页脚注〕；现况未核 |
+| 代表论文 | Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 105(12):2295–2329，2017，三作；DOI 10.1109/JPROC.2017.2761740） |
+| 邮箱 | PDF 首页脚注明文 `tjy@mit.edu`（2017 地址，未核现行；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DNN 硬件教程综述（数据流 + 存储层级能耗 + 软硬协同）→ serves **zhulong / pretrain / vision / SLM / harness / data / designflow**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4376. Paul Covington（待跟踪（只建档）· Deep Neural Networks for YouTube Recommendations #1568 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Covington（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google, Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Neural Networks for YouTube Recommendations（**#1568**，RecSys 2016 pp.191–198，一作；DOI 10.1145/2959100.2959190） |
+| 邮箱 | PDF 首页明文 `pcovington@google.com`（2016 地址，未核现行；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：工业级两阶段推荐（候选采样 + 加权 LR 期望观看时长 + example age + 防泄漏）→ serves **data / harness / posttrain / zhulong / pretrain**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4377. Jay Adams（待跟踪（只建档）· Deep Neural Networks for YouTube Recommendations #1568 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jay Adams（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google, Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Neural Networks for YouTube Recommendations（**#1568**，RecSys 2016 pp.191–198，二作；DOI 10.1145/2959100.2959190） |
+| 邮箱 | PDF 首页明文 `jka@google.com`（2016 地址，未核现行；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：工业级两阶段推荐（候选采样 + 加权 LR 期望观看时长 + example age + 防泄漏）→ serves **data / harness / posttrain / zhulong / pretrain**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
+
+### 4378. Emre Sargin（待跟踪（只建档）· Deep Neural Networks for YouTube Recommendations #1568 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Emre Sargin（`语言=英文兜底(判据=姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | 论文时 Google, Mountain View, CA〔PDF 首页〕；现况未核 |
+| 代表论文 | Deep Neural Networks for YouTube Recommendations（**#1568**，RecSys 2016 pp.191–198，三作；DOI 10.1145/2959100.2959190） |
+| 邮箱 | PDF 首页明文 `msargin@google.com`（2016 地址，未核现行；仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：工业级两阶段推荐（候选采样 + 加权 LR 期望观看时长 + example age + 防泄漏）→ serves **data / harness / posttrain / zhulong / pretrain**；未发信：xianlun 无中文版 + 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---

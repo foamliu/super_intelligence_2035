@@ -9,13 +9,13 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；条目 #1–#1565 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；r667 归档 #1522–#1526 全文与 r666 快照留指针；条目 #1–#1568 全保留/指针）。
 
 
 
 
 
-**本轮快照（r666 · 2026-12-30 16:00 时窗）**：累计 **1565** 条（r666 +3：#1563 A Distributional Perspective on Reinforcement Learning（C51；ICML 2017，OpenAlex 2,463 / Crossref 无精确记录 / S2 429）/ #1564 StarGAN（CVPR 2018 Oral，Crossref 3,273 / OpenAlex 429 配额耗尽 / S2 429）/ #1565 AlphaFold 3（Nature 2024，Crossref 20,152 / OpenAlex 429 / S2 429）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1520–#1521 全文与 r665 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；PDF：#1563 19 页 / 13,352 词、#1564 15 页 / 7,273 词（>5MB 仅 /tmp）、#1565 24 页 / 11,631 词（>5MB 仅 /tmp），均 `%PDF-` + `pdftotext`；查询日 2026-12-30）。
+**本轮快照（r667 · 2026-12-30 17:00 时窗）**：累计 **1568** 条（r667 +3：#1566 A Survey on Transfer Learning（IEEE TKDE 2010，Crossref 20,628 / OpenAlex 429 / S2 429）/ #1567 Efficient Processing of Deep Neural Networks: A Tutorial and Survey（Proc. IEEE 2017，Crossref 3,945 / OpenAlex 429 / S2 429）/ #1568 Deep Neural Networks for YouTube Recommendations（RecSys 2016，Crossref 2,965 / OpenAlex 429 / S2 429）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1522–#1526 全文与 r666 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；PDF：#1566 15 页 / 14,622 词、#1567 32 页 / 28,507 词（>5MB 仅 /tmp）、#1568 8 页 / 5,888 词，均 `%PDF-` + `pdftotext`；查询日 2026-12-30）。
 
 ---
 
@@ -23272,98 +23272,33 @@
 
 ## 1522. The Case for Learned Index Structures（把索引看作模型：B-Tree = key→position 回归树 · LIF + 递归模型索引 RMI + 标准误差界搜索 · 较 cache-optimized B-Tree 最高 70% 速度提升 / 内存省一个数量级 · SIGMOD 2018）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | The Case for Learned Index Structures |
-| 作者（前 3） | Tim Kraska · Alex Beutel · Ed H. Chi（共 **5** 位：+ Jeffrey Dean · Neoklis Polyzotis；MIT / Google, Inc., Mountain View〔PDF v3 首页〕；Tim Kraska 论文工作于 Google 完成，现 MIT；PDF 首页明文 `kraska@mit.edu` / `alexbeutel@google.com` / `edchi@google.com` / `jeff@google.com` / `npolyzotis@google.com`〔仅记录、不据此发信〕；既有 **Jeffrey Dean #883・#919** 增补 #1522 代表作） |
-| 年份 | **2017**（arXiv:1712.01208v3，published 2017-12-04 / updated 2018-04-30，primary cs.DB；PDF v3 30 页） |
-| 会议 / 期刊 | **ACM SIGMOD 2018**（Proceedings of the 2018 International Conference on Management of Data，pp.**489–504**，DOI `10.1145/3183713.3196909`；OpenAlex conference-paper；W2773466258；Crossref `200` 核 pp.489–504 / 2018-05-27） |
-| 被引数 | OpenAlex **1,568**（W2773466258；conference-paper；SIGMOD 2018；pp.489–504；查询日 **2026-12-30**）/ Crossref `200`（ACM DOI `10.1145/3183713.3196909`；SIGMOD 2018；pp.489–504；查询日 2026-12-30；该接口不返回被引数）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:1712.01208v3 ｜ <https://arxiv.org/abs/1712.01208> ｜ 会议 DOI `10.1145/3183713.3196909` ｜ 预印本 DOI `10.48550/arXiv.1712.01208` ｜ PDF arXiv v3 `200`（1,114,498 B / **30 页** / **16,310 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出「**索引即模型**（indexes are models）」——B-Tree 可视为把 key 映射到有序数组位置的模型、Hash-Index 映射到无序数组位置、BitMap-Index 预测存在性；据此用学习模型（含神经网络）学习 key 的排序顺序/累积分布（CDF）来预测记录位置，即 **learned index**；作者给出 **learning index framework（LIF）**、**recursive model indexes（RMI）**（多阶段模型、不要求阶段间搜索、可混合模型、用标准误差界保证查找正确性）与 **standard-error-based search**（以最坏高估/低估误差为界）；在多个真实数据集上作者自报较 **cache-optimized B-Trees** 最高 **70%** 速度提升、同时省一个数量级（order-of-magnitude）内存；讨论「last mile」高精度成本、非单调模型导致的误差界/最坏保证、重训练与数据分布漂移等挑战。局限：结果强依赖数据分布（连续整数/时间戳/字符串），误差界与重训练成本、「last mile」为关键难点；作者自报、未复现；未涉 LLM/EDA。 |
-| 与我们工作的关系 | **zhulong（主 · 学习型索引/存储数据结构）**：B-Tree 视为模型 + RMI 多阶段结构 + 标准误差界搜索；2nd-stage 模型 50k/100k 对照；较 cache-optimized B-Tree 最高 70% 提速 / 省一个数量级内存 → <b>动作</b>：zhulong 线预注册「B-Tree vs learned index（RMI）」对照，固定数据分布、page size 与误差上界，报查询延迟、内存占用与最坏情况误差。<br>**data（主 · 数据分布与索引/存储格式）**：性能强依赖 key 分布与重训练策略 → <b>动作</b>：data 线登记 key 分布、重训练触发条件与误差上界，并报分布漂移下的退化。<br>**harness（主 · 评测口径与可复现）**：与 cache-optimized B-Tree 基线比较延迟/内存 → <b>动作</b>：harness 线评测卡要求报「B-Tree 基线实现、page size、是否 cache-optimized、误差界、重训练成本」，禁止跨数据集混比。<br>**pretrain（辅 · 学习 CDF/排序分布表征）**：用模型拟合累积分布/排序结构 → <b>动作</b>：pretrain 线若做分布建模/检索增强，登记模型容量、误差界与训练成本。<br>**designflow（辅 · 通用数据结构候选）**：论文未涉 EDA，仅作方法候选 → <b>动作</b>：designflow 线若用于排序/范围查询，须自测误差界与最坏延迟，不直接外推。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r651） |
-| 核验状态 | 条目级查重 0（`1712.01208` / `The Case for Learned Index Structures` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-12-04 / updated 2018-04-30；cs.DB；5 作者）；OpenAlex `200`（1,568 / W2773466258 / conference-paper / SIGMOD 2018 / pp.489–504；2026-12-30）；Crossref venue DOI `200`（`10.1145/3183713.3196909`；SIGMOD 2018；pp.489–504；2026-12-30）；Crossref arXiv DOI 404（2026-12-30）；Semantic Scholar 429（未取得；2026-12-30）；PDF v3 `200`（30 页 / 16,310 词 / 1,114,498 B；`pdftotext` 核 70%、order-of-magnitude、RMI、LIF、100M、50k/100k、last mile）；xianlun `/abs/1712.01208v1`、`v3` 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：学习型索引（B-Tree 即模型 + RMI + 误差界 + 最高 70% 提速 / 内存省一个数量级 + SIGMOD 2018）→ serves **zhulong / data / harness / pretrain / designflow**；语言：Tim Kraska 德文称谓问候+英文正文(判据=德语姓名族属 + 美国 MIT/原 Google 机构)、Alex Beutel 英文(判据=英语姓名族属 + 美国 Google)、Ed H. Chi 中文(判据=华人姓氏族属 + 美国 Google 机构)、Jeffrey Dean 英文(既有 #883・#919)、Neoklis Polyzotis 英文兜底(判据=希腊姓名族属 + 美国 Google)；未发信：PDF v3 首页明文邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/1712.01208v1`、`v3` 404 已核）⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r667 体积滚动全文归档（2026-12-30 17:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1523. ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware（path binarization 把可微 NAS 显存从 O(N) 降为 O(1) + 硬件延迟正则化直接搜索 · CIFAR-10 2.08%/5.7M · ImageNet 75.1% 超 MobileNetV2 3.1% 且快 1.2× · 200 GPU-hours · ICLR 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | ProxylessNAS: Direct Neural Architecture Search on Target Task and Hardware |
-| 作者（前 3） | Han Cai · Ligeng Zhu · Song Han（共 **3** 位；Massachusetts Institute of Technology〔PDF v2 首页〕；`{hancai,ligeng,songhan}@mit.edu`〔PDF v2 首页，仅记录、不据此发信〕；**三位均已建档**：Han Cai #2010 / Ligeng Zhu #1807 / Song Han #134 增补 #1523 代表作） |
-| 年份 | **2018**（arXiv:1812.00332v2，published 2018-12-02 / updated 2019-02-23，primary cs.LG；comment `ICLR 2019`；PDF v2 13 页） |
-| 会议 / 期刊 | **ICLR 2019**（PDF 页眉 `Published as a conference paper at ICLR 2019`；OpenAlex 记 arXiv preprint 2018，如实标注双口径；无会议 DOI） |
-| 被引数 | OpenAlex **2,091**（W2902251695；preprint；2018；查询日 **2026-12-30**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-30）/ Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:1812.00332v2 ｜ <https://arxiv.org/abs/1812.00332> ｜ 预印本 DOI `10.48550/arXiv.1812.00332` ｜ PDF arXiv v2 `200`（2,325,253 B / **13 页** / **7,784 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 **ProxylessNAS**——直接在**目标大任务与目标硬件**上做可分（differentiable）NAS，不再依赖 proxy 任务（小数据集/少 block/少 epoch）；核心一：**path binarization / binary gates**（每层仅采样一条路径为 1、其余为 0，把候选集大小的显存消耗从线性 O(N) 降到 O(1)），使搜索的 GPU 小时与 GPU 显存回到常规训练量级（ImageNet 约 **200 GPU hours**）；核心二：**latency regularization loss**（把非可微的硬件延迟建模为可微函数/查表并按期望延迟做正则，直接在 GPU/CPU/Mobile 上做硬件特化搜索）；结果：CIFAR-10 **2.08%** test error、仅 **5.7M** 参数（较 AmoebaNet-B 参数少 6×）；ImageNet **75.1%** top-1，较 MobileNetV2 **+3.1%** 且实测 GPU 延迟 **快 1.2×**；在 200 GPU-hours 预算下可达 MobileNetV2 1.4 同级精度且快 1.8×。局限：依赖延迟预测器/测量硬件与实现；搜索仍对目标平台延迟口径敏感；作者自报、未复现。 |
-| 与我们工作的关系 | **vision（主 · 高效视觉 backbone 架构搜索）**：CIFAR-10 2.08% / 5.7M 参数、ImageNet 75.1% top-1 → <b>动作</b>：vision 线把「proxyless vs proxy NAS」列为架构消融，固定目标硬件与延迟测量口径并报精度-参数-延迟。<br>**zhulong（主 · 硬件感知延迟约束消融）**：binary gates + latency regularization loss 直接针对 GPU/CPU/Mobile 目标硬件 → <b>动作</b>：zhulong 线预注册「无延迟约束 vs 延迟约束」消融，报精度-延迟 Pareto 与约束权重。<br>**SLM（主 · 端侧/小模型架构）**：5.7M 小参数 + 目标硬件专用架构 → <b>动作</b>：SLM 线在端侧预算表分列「参数 / 实测延迟 / 目标硬件」三列，不把参数收益当端到端。<br>**harness（主 · 延迟评测口径）**：延迟直接测量 vs 延迟模型、GPU/CPU/Mobile 三平台 → <b>动作</b>：harness 线评测卡要求写「延迟测量硬件、batch、输入分辨率、是否含预处理」，禁止跨硬件比延迟。<br>**pretrain（辅 · 搜索与训练成本）**：把 NAS 成本压到常规训练量级（约 200 GPU-hours）→ <b>动作</b>：pretrain 线登记搜索/训练 GPU 小时与峰值显存。<br>**data（辅 · 搜索数据与代理任务）**：CIFAR-10 / ImageNet 上直接搜索、避免 proxy task 偏差 → <b>动作</b>：data 线登记搜索数据与目标数据是否一致、划分是否泄漏。<br>**designflow（辅 · 硬件约束自动设计候选）**：仅作通用方法候选，无 EDA 证据 → <b>动作</b>：designflow 线若做自动化设计，须报约束违例率与验证成本。<br>**posttrain**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r651） |
-| 核验状态 | 条目级查重 0（`1812.00332` / `ProxylessNAS: Direct Neural Architecture Search` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2018-12-02 / updated 2019-02-23；cs.LG；3 作者；comment ICLR 2019）；OpenAlex `200`（2,091 / W2902251695 / preprint / 2018；2026-12-30）；Crossref 404（arXiv DOI 404；2026-12-30）；Semantic Scholar 429（未取得；2026-12-30）；PDF v2 `200`（13 页 / 7,784 词 / 2,325,253 B；`pdftotext` 核 2.08%、5.7M、3.1%、1.2×、75.1%、200 GPU hours、binary gate、latency regularization）；xianlun `/abs/1812.00332v1`、`v2` 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：proxyless 可微 NAS（binary gates + 延迟正则 + 直接目标硬件搜索 + CIFAR-10 2.08%/5.7M + ImageNet 75.1% 超 MobileNetV2 3.1% 快 1.2× + 200 GPU-hours + ICLR 2019）→ serves **vision / zhulong / SLM / harness / pretrain / data / designflow**；语言：Han Cai / Ligeng Zhu / Song Han 均中文(判据=拼音/华人姓名族属 + 美国 MIT 机构；姓名族属优先)；三位均已建档（#2010 / #1807 / #134，增补 #1523 代表作）；未发信：PDF v2 首页群组邮箱（仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/1812.00332v1`、`v2` 404 已核）⇒ 只建档。 |
-
----
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r667 体积滚动全文归档（2026-12-30 17:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1524. Triton: an intermediate language and compiler for tiled neural network computations（以 tile 为原语的 DSL + LLVM IR + tile 级优化 pass · 可移植 matmul/conv kernel 达 cuBLAS/cuDNN 水平 · MAPL@PLDI 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Triton: an intermediate language and compiler for tiled neural network computations |
-| 作者（前 3） | Philippe Tillet · H. T. Kung · David Daniel Cox（共 **3** 位；Harvard University / IBM（David Daniel Cox 合署）〔OpenAlex authorships〕；**H. T. Kung #853 已建档**，增补 #1524 代表作；无 arXiv ⇒ 无 PDF 首页明文邮箱，未记邮箱） |
-| 年份 | **2019**（**无 arXiv 预印本**；DOI `10.1145/3315508.3329973`，Crossref published **2019-06-22**；会议 MAPL@PLDI 2019；PDF 未取） |
-| 会议 / 期刊 | **MAPL@PLDI 2019**（Proceedings of the 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages，pp.**10–19**；DOI `10.1145/3315508.3329973`；OpenAlex conference-paper W2954698171；Crossref `200`） |
-| 被引数 | OpenAlex **1,480**（W2954698171；conference-paper；MAPL；2019；pp.10–19；查询日 **2026-12-30**）/ Crossref **409**（DOI `10.1145/3315508.3329973`；pp.10–19；查询日 2026-12-30；Crossref 计数口径与 OpenAlex 不同）/ Semantic Scholar **1,357**（DOI lookup；MAPL@PLDI；2019；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | **无 arXiv**（arXiv 题名检索空）｜ DOI <https://doi.org/10.1145/3315508.3329973> ｜ PDF 未取（ACM DL PDF `403`，2026-12-30 实测；贡献据 OpenAlex `abstract_inverted_index` 摘要，未逐页核原文） |
-| 一句话贡献 | 据 OpenAlex 摘要：提出 **Triton**——以 **tile（静态形状的多维子数组）**为核心概念的语言与编译器：① 基于 C 的语言 + 基于 LLVM 的中间表示（IR），用参数化 tile 变量上的操作表达张量程序；② 一组新的 **tile 级优化 pass**，把这些程序编译为高效 GPU 代码；作者称可据此构建可移植的矩阵乘与卷积 kernel，性能与手调 vendor 库（cuBLAS / cuDNN）相当，并降低定制 kernel 门槛、避免受限于 cuBLAS/cuDNN 覆盖。局限：摘要未给具体基准数字；作者自报；PDF 未取、未逐页核原文。 |
-| 与我们工作的关系 | **pretrain（主 · 训练内核/算子与 IR）**：用 tile 级 DSL + LLVM IR 生成自定义 GPU kernel（matmul / conv 与 cuBLAS/cuDNN 同级）→ <b>动作</b>：pretrain 线在自研/自定义算子消融中登记「kernel 语言、tile 大小、目标 GPU、对比库版本」，报同硬件同精度下 TFLOPS 与端到端步时。<br>**harness（主 · 内核评测口径）**：tile 级编译与 vendor 库对比属「kernel 级」口径 → <b>动作</b>：harness 线评测卡强制记录「kernel 维度、dtype、GPU 型号、cuBLAS/cuDNN 版本、是否含预处理」，禁止跨硬件/跨库版本比吞吐。<br>**zhulong（主 · 工具链/编译器分层）**：语言层（C-based）→ LLVM IR → tile 优化 pass → GPU 代码的三级结构 → <b>动作</b>：zhulong 线把 IR/编译 pass 作为工具链保真度分层示例，预注册「手写 kernel vs 编译器生成」的精度/性能对照。<br>**data（辅 · 程序/算子语料）**：参数化 tile 程序是结构化程序语料 → <b>动作</b>：data 线若造「规范→tile 程序」类题目，登记 tile 维度、dtype、目标硬件与正确性判据。<br>**designflow（辅 · 编译 pass 思想）**：tile 级局部优化可借鉴到设计自动化 pass 设计 → <b>动作</b>：designflow 线只在有可执行判分（正确性 + 延迟）时引入，不把通用 GPU 结果外推到 EDA。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r652） |
-| 核验状态 | 条目级查重 0（`3315508.3329973` / `Triton: an intermediate language` 在 PAPERS.md、ARCHIVE 均 0 命中；#692 TritonRoute 为 EDA detailed router、不同论文）；arXiv 题名检索空 feed；OpenAlex `200`（1,480 / W2954698171 / conference-paper / MAPL / pp.10–19；2026-12-30）；Crossref `200`（409 / DOI `10.1145/3315508.3329973` / 2019-06-22 / pp.10–19；2026-12-30）；Semantic Scholar `200`（1,357 / MAPL@PLDI / 2019；2026-12-30）；PDF 未取（ACM DL `403`；2026-12-30）；无 arXiv ⇒ xianlun 无 `/abs/` 版本。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：tile 级 DSL/编译器（LLVM IR + tile 优化 pass + 可移植 matmul/conv 达 cuBLAS/cuDNN 水平 + MAPL@PLDI 2019）→ serves **pretrain / harness / zhulong / data / designflow**；语言：Philippe Tillet 法文称谓问候+英文正文(判据=法语姓名族属 + 美国 Harvard 机构)、H. T. Kung 英文兜底(既有 #853)、David Daniel Cox 英文(判据=英语姓名族属 + 美国 Harvard/IBM 机构)；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行邮箱（不猜）⇒ 只建档；新增 Philippe Tillet #4121 / David Daniel Cox #4122；既有 H. T. Kung #853 增补 #1524 代表作。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r667 体积滚动全文归档（2026-12-30 17:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1525. DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（多 GPU 推理 + CPU/NVMe 异构 ZeRO-Inference · 延迟最高降 7.3× / 吞吐 +1.5× / 比 GPU-only 大 25× 模型 / 84 TFLOPS（A6000 峰值 >50%）· SC 2022）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale |
-| 作者（前 3） | Reza Yazdani Aminabadi · Samyam Rajbhandari · Minjia Zhang（共 **11** 位：+ Ammar Ahmad Awan · Cheng Li · Du Li · Elton Zheng · Jeff Rasley · Shaden Smith · Olatunji Ruwase · Yuxiong He；Microsoft Corporation, Redmond, WA, USA〔OpenAlex authorships〕；⚠️ arXiv v1 第 3 位为 Minjia Zhang，SC/Crossref 第 3 位为 Ammar Ahmad Awan〔版本/源差异，如实标注〕；既有 **Reza #1735 / Samyam #1734 / Minjia #1738 / Jeff #2547 / Shaden #2548 / Olatunji #1736 / Yuxiong #1740** 增补 #1525 代表作） |
-| 年份 | **2022**（arXiv:2207.00032v1，published 2022-06-30 / updated 同，primary cs.LG；SC 2022；PDF v1 13 页） |
-| 会议 / 期刊 | **SC 2022**（SC22: International Conference for High Performance Computing, Networking, Storage and Analysis，pp.**1–15**，DOI `10.1109/SC41404.2022.00051`；OpenAlex conference-paper；Crossref `200`） |
-| 被引数 | OpenAlex **961**（W4321636575；conference-paper；SC 2022；pp.1–15；查询日 **2026-12-30**）/ Crossref **346**（SC DOI `10.1109/SC41404.2022.00051`；pp.1–15；2022-11；查询日 2026-12-30）/ Semantic Scholar **804**（SC DOI lookup；SC；2022；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2207.00032v1 ｜ <https://arxiv.org/abs/2207.00032> ｜ SC DOI <https://doi.org/10.1109/SC41404.2022.00051> ｜ 预印本 DOI `10.48550/arXiv.2207.00032`（Crossref 404，如实标注）｜ PDF arXiv v1 `200`（1,627,274 B / **13 页** / **11,293 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 据摘要/PDF：提出 **DeepSpeed Inference**——面向 transformer 推理多样性的系统方案：① **多 GPU 推理**：稠密与稀疏（MoE）transformer 在聚合 GPU 显存可容纳时，最小化延迟并最大化吞吐（含训练态 kernel 与推理态 kernel 的差异优化、并行切分策略）；② **异构推理 ZeRO-Inference**：在 GPU 显存/算力之外利用 CPU 与 NVMe 内存/存储，对超出聚合 GPU 显存的大模型提供高吞吐推理（ZeRO-Inference 以带宽为中心把权重分区到 GPU/CPU/NVMe）。作者自报：延迟较 SOTA 最高降 **7.3×**（arXiv v1 / PDF 口径；OpenAlex/SC 摘要记 **6.4×**，版本差异如实标注），吞吐提升 **>1.5×**；可在实时延迟约束下用数百 GPU 做 **万亿参数** 推理（比 GPU-only 方案可推理 **25×** 更大的模型），吞吐达 **84 TFLOPS**（A6000 峰值 >50%）。局限：数字作者自报、依赖具体硬件/实现/版本；arXiv 与 SC 版本摘要数字有差异（7.3× vs 6.4×）；未复现。 |
-| 与我们工作的关系 | **pretrain（主 · 推理系统与显存层次）**：多 GPU 切分 + 稀疏/稠密 kernel + CPU/NVMe offload → <b>动作</b>：pretrain 线在做 2B/更大模型推理评估时登记「并行度、是否 ZeRO-Inference、offload 设备、batch、输入/输出长度」，报延迟与吞吐双列。<br>**harness（主 · 延迟/吞吐评测口径）**：论文分别报延迟导向（降 7.3× / 6.4×）与吞吐导向（+1.5×）→ <b>动作</b>：harness 线评测卡强制区分 latency-oriented 与 throughput-oriented 两种场景，记录硬件（A6000 等）、batch、序列长度，禁止跨场景混比。<br>**zhulong（主 · 异构内存/成本口径）**：ZeRO-Inference 用 GPU+CPU+NVMe 三级存储换显存容量 → <b>动作</b>：zhulong 线预注册「纯 GPU vs GPU+CPU vs GPU+CPU+NVMe」消融，报吞吐、延迟、模型规模上限与单位请求成本。<br>**data（辅 · KV cache / 内存流量）**：推理受内存带宽约束、长输入/大 batch 放大 KV cache → <b>动作</b>：data 线在负载设计里记录输入长度分布与 batch，避免只报短序列峰值。<br>**vision（辅 · 多模态推理候选）**：<b>动作</b>：vision 线若部署大视觉/多模态模型，把视觉编码器与 LLM 的显存占用分列，测试 offload 对端到端延迟影响。<br>**SLM / designflow / posttrain**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r652） |
-| 核验状态 | 条目级查重 0（`2207.00032` / `DeepSpeed-Inference` 在 PAPERS.md、ARCHIVE 均 0 命中；#1100 ZeRO-Offload / #1281 ZeRO-Infinity 为训练系统不同论文）；arXiv API `200` + atom（published 2022-06-30；cs.LG；11 作者）；OpenAlex `200`（961 / W4321636575 / conference-paper / SC 2022 / pp.1–15；2026-12-30）；Crossref SC DOI `200`（346 / 2022-11 / pp.1–15；2026-12-30）；Crossref arXiv DOI `404`（2026-12-30）；Semantic Scholar `200`（804 / SC / 2022；2026-12-30）；PDF arXiv v1 `200`（13 页 / 11,293 词 / 1,627,274 B；`pdftotext` 核 7.3×、1.5x、25×、84 TFLOPS、trillion、ZeRO-Inference、NVMe）；xianlun `/abs/2207.00032v1`–`v3` 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：DeepSpeed Inference（多 GPU + CPU/NVMe 异构 ZeRO-Inference · 延迟最高降 7.3×（SC 摘要记 6.4×）· 吞吐 +1.5× · 25× 更大模型 · 万亿参数实时推理 · 84 TFLOPS · SC 2022）→ serves **pretrain / harness / zhulong / data / vision**；语言：Reza Yazdani Aminabadi 英文兜底(波斯姓名族属 + 美国 Microsoft)、Samyam Rajbhandari 英文兜底(南亚姓名族属 + 美国 Microsoft)、Minjia Zhang 中文(既有 #1738)、Ammar Ahmad Awan 英文兜底(南亚姓名族属 + 美国 Microsoft)、Cheng Li 中文(判据=拼音姓名族属 + 美国 Microsoft)、Du Li 中文(判据=拼音姓名族属 + 美国 Microsoft)、Elton Zheng 中文(判据=华人姓氏族属 Zheng + 美国 Microsoft)、Jeff Rasley / Shaden Smith 英文(既有)、Olatunji Ruwase 英文(既有)、Yuxiong He 中文(既有)；未发信：无 xianlun 中文版（`/abs/2207.00032v1`–`v3` 404 已核）+ 无 A 级现行明文邮箱（不猜）⇒ 只建档；新增 Ammar Ahmad Awan #4123 / Cheng Li #4124 / Du Li #4125 / Elton Zheng #4126；既有 7 位增补 #1525 代表作。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r667 体积滚动全文归档（2026-12-30 17:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1526. RePlAce: Advancing Solution Quality and Routability Validation in Global Placement（Nesterov 解析布局 + 约束导向局部平滑 + 动态步长自适应 · ISPD-05/06 平均 HPWL 再降 2.00% / MMS 2.73% / DAC-12·ICCAD-12 可布线性 8.50%–9.59% · IEEE TCAD 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | RePlAce: Advancing Solution Quality and Routability Validation in Global Placement |
-| 作者（前 3） | Chung-Kuan Cheng · Andrew B. Kahng · Ilgweon Kang（共 **4** 位：+ Lutong Wang；Department of Computer Science and Engineering / Department of Electrical and Computer Engineering, University of California at San Diego, La Jolla, CA, USA〔OpenAlex authorships〕；既有 **Andrew B. Kahng #74・#554 / Lutong Wang #655** 增补 #1526 代表作） |
-| 年份 | **2018**（OpenAlex publication_year 2018〔在线优先〕/ Crossref issued **2019-09**；IEEE TCAD 38(9):1717–1730；查询日 **2026-12-30**；双口径如实标注） |
-| 会议 / 期刊 | **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems（TCAD）**，vol.**38**, no.**9**, pp.**1717–1730**（2019-09）；DOI `10.1109/TCAD.2018.2859220`；OpenAlex article W2884307971；Crossref `200` |
-| 被引数 | OpenAlex **333**（W2884307971；article；TCAD 38(9):1717–1730；2018；查询日 2026-12-30）/ Crossref **219**（DOI `10.1109/TCAD.2018.2859220`；TCAD；pp.1717–1730；查询日 2026-12-30）/ Semantic Scholar **281**（DOI lookup；TCAD；2019；查询日 2026-12-30；禁跨源比较）— **<500**；按 B 轨判据④「**本领域权威 / 方法论常青**」收录（EDA 解析式全局布局 RePlAce 为该方向标志性工具与方法源头；非跨源比较） |
-| arXiv / DOI | **无 arXiv**（arXiv 题名检索空）｜ DOI <https://doi.org/10.1109/TCAD.2018.2859220> ｜ PDF 未取（IEEE Xplore `418`，2026-12-30 实测；贡献据 OpenAlex `abstract_inverted_index` 摘要，未逐页核原文） |
-| 一句话贡献 | 据 OpenAlex 摘要：解析式布局的 Nesterov 方法此前已展示强解质量与可扩展性；本文剖析其实现并给两个改进杠杆：① **constraint-oriented local smoothing**——提出理解局部面积资源溢出的新密度函数，按 per-bin 粒度做约束导向局部平滑；② **dynamic step size adaptation**——自动决定步长并有效分配优化精力，不显著增加运行时。作者自报：全局布局工具 **RePlAce** 不做任何 benchmark-specific 代码/调优，相对 ISPD-2005 与 ISPD-2006 全部 best-known 结果平均 **2.00% HPWL reduction**，相对现代 mixed-size（MMS）基准平均 **2.73%**；进一步扩展路由可布线性后，在 DAC-2012 与 ICCAD-2012 基准上相对先前领先学术 placer 平均 **8.50%–9.59% scaled HPWL reduction**。局限：摘要未给运行时间/内存明细；PDF 未取；作者自报、未复现；未涉 LLM/EDA 基准之外任务。 |
-| 与我们工作的关系 | **designflow（主 · 解析式全局布局与可复现工具链）**：RePlAce 的 HPWL/密度目标、约束导向平滑与动态步长可直接作为 L4/L5 布局基线 → <b>动作</b>：designflow 线在布局类题目固定 RePlAce 版本/参数（或 OpenROAD 内同源流程）为参考基线，判分用相对基线的 HPWL/可布线性比值，并同时报 DRC 违例数。<br>**zhulong（主 · 布局目标函数与优化器消融）**：per-bin 局部溢出密度 + 动态步长 → <b>动作</b>：zhulong 线预注册「原 Nesterov vs +局部平滑 vs +动态步长」三档消融，固定基准与迭代预算，报 HPWL、运行时与溢出。<br>**harness（主 · 基准与口径）**：ISPD-2005/2006、MMS、DAC-2012、ICCAD-2012 多套基准、指标含 HPWL / scaled HPWL → <b>动作</b>：harness 线评测卡要求写明「基准套件、网表版本、是否合法化后测量、是否 scaled HPWL、placer 版本」，禁止跨套件混比。<br>**data（辅 · 基准/网表数据）**：多套公开布局基准与 mixed-size 网表 → <b>动作</b>：data 线登记基准来源、版本与划分，避免基准泄漏进训练/调参集。<br>**pretrain（辅 · 数值优化启发）**：平滑 + 步长自适应是通用优化思想 → <b>动作</b>：pretrain 线仅在可测训练稳定性实验里登记超参变化，不外推布局数字。<br>**vision / posttrain / SLM**：无直接建议（显式记「无」）。 |
-| 首次收录 | **2026-12-30**（r652） |
-| 核验状态 | 条目级查重 0（`10.1109/tcad.2018.2859220` / `RePlAce: Advancing` 在 PAPERS.md、ARCHIVE 均 0 命中；正文中 DREAMPlace 等条目提及 RePlAce 仅作对照，非独立条目）；arXiv 题名检索空；OpenAlex `200`（333 / W2884307971 / article / TCAD 38(9):1717–1730 / 2018；2026-12-30）；Crossref `200`（219 / 2019-09 / pp.1717–1730；2026-12-30）；Semantic Scholar `200`（281 / TCAD / 2019；2026-12-30）；PDF 未取（IEEE Xplore `418`；2026-12-30）；无 arXiv ⇒ xianlun 无 `/abs/` 版本。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：RePlAce（Nesterov 解析布局 + 约束导向局部平滑 + 动态步长自适应 · ISPD-05/06 平均 HPWL 再降 2.00% / MMS 2.73% / DAC-12·ICCAD-12 scaled HPWL 8.50%–9.59% · IEEE TCAD 2019）→ serves **designflow / zhulong / harness / data / pretrain**；语言：Chung-Kuan Cheng 中文(判据=华人/拼音姓名族属 + 美国 UC San Diego 机构；姓名族属优先)、Andrew B. Kahng 英文(既有 #74・#554)、Ilgweon Kang 한국어(判据=韩文姓名族属 Kang + 美国 UC San Diego 机构；姓名族属优先)、Lutong Wang 中文(既有 #655)；未发信：无 arXiv ⇒ 无 xianlun 中文版 + 无 A 级现行明文邮箱（PDF 未取，不猜）⇒ 只建档；新增 Chung-Kuan Cheng #4127 / Ilgweon Kang #4128；既有 #74・#554・#655 增补 #1526 代表作。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r667 体积滚动全文归档（2026-12-30 17:00 时窗）」；编号保留，条目计数不变。
+
+---
 
 ## 1527. Humanity's Last Exam（HLE：2,500 道专家级闭卷学术题 · >100 学科 · ~14% 图文多模态 / 24% 多选 · 抗简单检索筛选 + 私有 held-out 集 · RMS 校准误差 73%–89% · arXiv 2025 / Nature 2026）
 
@@ -24116,3 +24051,61 @@
 
 ---
 
+---
+
+## 1566. A Survey on Transfer Learning（迁移学习首篇系统综述：形式化域/任务差异 + 归纳/直推/无监督三设定 + 实例/特征表示/参数/关系四类「迁移什么」+ 负迁移问题 · IEEE TKDE 2010）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | A Survey on Transfer Learning |
+| 作者（前 3） | Sinno Jialin Pan · Qiang Yang（共 **2** 位；论文时 Department of Computer Science and Engineering, Hong Kong University of Science and Technology, Clearwater Bay, Kowloon, Hong Kong〔PDF 首页脚注 / 作者简介〕；PDF 明文书 `sinnopan@cse.ust.hk` / `qyang@cse.ust.hk`〔仅记录、不据此发信〕；均新增 **#4373–#4374**） |
+| 年份 | **2010**（IEEE TKDE 22(10):1345–1359，2010-10；PDF 为 accepted manuscript 版 15 页） |
+| 会议 / 期刊 | **IEEE Transactions on Knowledge and Data Engineering (TKDE)** 22(**10**):**1345–1359**（2010-10；DOI `10.1109/TKDE.2009.191`；Crossref journal-article） |
+| 被引数 | Crossref **20,628**（DOI `10.1109/TKDE.2009.191`；TKDE 2010；pp.1345–1359；查询日 **2026-12-30**）/ OpenAlex **429（daily_budget 配额耗尽，未查；23:38 UTC 重置）** / Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（IEEE 期刊）｜ DOI <https://doi.org/10.1109/TKDE.2009.191> ｜ 公开 PDF `200`（812,217 B / **15 页** / **14,622 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：系统综述**迁移学习**——当训练与未来数据不在同一特征空间或同一分布时，如何从源域/源任务迁移知识。形式化定义域 D={X,P(X)} 与任务 T={Y,P(Y|X)}，按源/目标域与任务异同分为 **inductive / transductive / unsupervised** 三种设定（Table 1）；按「迁移什么」分四类（Table 3）：**instance-transfer**（重加权源数据，如 TrAdaBoost）、**feature-representation-transfer**（学共享表示，含 MMDE / TCA 等）、**parameter-transfer**（共享参数/先验）、**relational-knowledge-transfer**（关系域知识映射）；并梳理与 domain adaptation、multi-task learning、sample selection bias、co-variate shift 的关系（Table 2、Table 4），讨论 **negative transfer（负迁移）** 与开放问题。局限：2010 年前的方法综述（早于深度迁移学习/预训练大模型）；作者自报、本线未复现。 |
+| 与我们工作的关系 | **pretrain（主 · 迁移/持续预训练框架）**：用「源域/目标域 + 源任务/目标任务」四元组把「预训练→微调/继续预训练」的假设写清楚，并显式区分 instance/feature/parameter 三类迁移 ⇒ <b>动作</b>：pretrain 线在任何继续预训练/领域自适应实验里填写 D_S/T_S/D_T/T_T 与迁移类别，并留「从头训练 / 不迁移」对照。<br>**posttrain（主 · 参数迁移与共享先验）**：parameter-transfer 对应 SFT/Adapter/LoRA 的共享参数假设 ⇒ <b>动作</b>：posttrain 线记录「迁移了什么参数/先验、冻结哪些层」，并报目标域增益与源域退化。<br>**data（主 · 分布差异与重加权）**：sample selection bias / covariate shift 与 TrAdaBoost 重加权思路 ⇒ <b>动作</b>：data 线在多源数据混合时登记每源分布、重加权比例与缺失/偏差，报「负迁移」案例。<br>**harness（主 · 负迁移评测口径）**：综述把 negative transfer 单列 ⇒ <b>动作</b>：harness 线评测卡新增「迁移收益 vs scratch」「是否出现负迁移（目标域掉点）」两栏，禁止只报最好域。<br>**vision（辅 · 域自适应）**：跨域图像（域偏移）可用 transductive 设定归因 ⇒ <b>动作</b>：vision 线记录源/目标域划分与混域比例。<br>**SLM（辅 · 大→小迁移）**：蒸馏/迁移同属 feature/parameter-transfer ⇒ <b>动作</b>：SLM 线标明迁移来源与目标容量。<br>**zhulong / designflow**：无直接实验（显式记「无」）。风险：方法较老、未覆盖深度预训练范式；数字/结论为综述作者归纳。 |
+| 首次收录 | **2026-12-30**（r667） |
+| 核验状态 | 条目级查重 0（`A Survey on Transfer Learning` / `10.1109/TKDE.2009.191` / `sinnopan` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv（arXiv API 不适用）；Crossref `200`（20,628 / `10.1109/TKDE.2009.191` / journal-article / TKDE 22(10):1345–1359 / 2010-10 / 2 作者）；DOI 解析 `202`；公开 PDF `200`（812,217 B / 15 页 / 14,622 词；`%PDF-` + `pdftotext` 核 Table 1/3/4、TrAdaBoost、TCA、MMDE、negative transfer）；OpenAlex `429`；S2 `429`；xianlun 无 arXiv 条目 ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：迁移学习系统综述（三设定 + 四类迁移 + 负迁移；TKDE 2010，Crossref 20,628）→ serves **pretrain / posttrain / data / harness / vision / SLM**；语言（判据=姓名族属+机构）：Sinno Jialin Pan / Qiang Yang 中文（拼音华人姓名族属 + 香港科技大学机构）；未发信：无 arXiv 中文版 + PDF 仅旧机构明文邮箱（仅记录、不据此发信）⇒ 只建档。 |
+
+---
+
+## 1567. Efficient Processing of Deep Neural Networks: A Tutorial and Survey（DNN 硬件教程与综述：WS/OS/RS/NLR 四类数据流 + 存储层级能耗（DRAM 访问 200× ALU）+ AlexNet 61M 权重 / 724M MACs / 近 3000M DRAM 访问、最优复用可降到 61M + 软硬件协同 · Proc. IEEE 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Efficient Processing of Deep Neural Networks: A Tutorial and Survey |
+| 作者（前 3） | Vivienne Sze · Yu-Hsin Chen · Tien-Ju Yang（共 **4** 位：+ Joel Emer；论文时 Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, MA / Joel Emer 兼 Nvidia Corporation, Westford, MA〔PDF 首页脚注〕；PDF 明文书 `sze@mit.edu` / `yhchen@mit.edu` / `tjy@mit.edu` / `jsemer@mit.edu`〔仅记录、不据此发信〕；既有 **#1523 Vivienne Sze / #1521 Yu-Hsin Chen / #1522 Joel Emer** 增补 #1567 代表作；新增 **#4375 Tien-Ju Yang**） |
+| 年份 | **2017**（arXiv:1703.09039v2，published 2017-03-27 / updated 2017-08-13，primary cs.CV；comment `Based on tutorial on DNN Hardware at eyeriss.mit.edu/tutorial.html`；PDF v2 32 页；Proc. IEEE 105(12):2295–2329，2017-12） |
+| 会议 / 期刊 | **Proceedings of the IEEE** 105(**12**):**2295–2329**（2017-12；DOI `10.1109/JPROC.2017.2761740`；Crossref journal-article） |
+| 被引数 | Crossref **3,945**（DOI `10.1109/JPROC.2017.2761740`；Proc. IEEE 105(12):2295–2329；2017；查询日 **2026-12-30**）/ OpenAlex **429（daily_budget 配额耗尽，未查；23:38 UTC 重置）** / Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1703.09039v2 ｜ <https://arxiv.org/abs/1703.09039> ｜ 期刊 DOI `10.1109/JPROC.2017.2761740` ｜ 预印本 DOI `10.48550/arXiv.1703.09039` ｜ abs `200` ｜ PDF v2 `200`（**6,325,765 B >5MB 仅 /tmp** / **32 页** / **28,507 词**；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：面向 DNN 加速的**教程 + 综述**——覆盖 DNN 基础与常用模型（AlexNet 61M 权重 / 724M MACs；VGG-16 138M 权重 / 15.5G MACs；GoogLeNet 22 层等）、硬件平台（CPU/GPU/FPGA/ASIC）、数据流分类（**weight stationary / output stationary / row stationary / no local reuse**）、存储层级与数据搬运能耗（**DRAM 访问能耗 ~200× ALU**；AlexNet 支持 724M MACs 需近 **3000M DRAM 访问**，靠局部存储复用 CONV 层 DRAM 读可降最高 **500×**，理想全复用可把 3000M 降到 **61M**）、稀疏/压缩/量化等软硬件协同优化、以及吞吐/能效/面积等评测指标与设计考量。局限：2017 年视角（早于大模型/Transformer 时代）；硬件数值为文献综述与示例、作者未复现。 |
+| 与我们工作的关系 | **zhulong（主 · 存储层级/数据流成本结构）**：DRAM 访问 200× 能耗、AlexNet 3000M→61M DRAM 访问、四类数据流 ⇒ <b>动作</b>：zhulong 线在存储层级/数据流消融里同时报「DRAM 访问次数、片上缓冲容量、吞吐、能耗」，并固定 batch size / 精度 / 工艺。<br>**pretrain（主 · 训练/推理成本口径）**：模型大小（权重数）、MACs 与访存比是「等价预算」的底层量 ⇒ <b>动作</b>：pretrain 线在算力/能效对照里单列参数量、MACs、访存次数与数据搬运能耗，不把 FLOPs 当唯一成本。<br>**vision（主 · CNN 负载与复用）**：CONV/FC 层的卷积/特征图/权重三类复用与稀疏性 ⇒ <b>动作</b>：vision 线记录视觉主干的层形状、复用机会与稀疏度，作为硬件/加速选型输入。<br>**SLM（主 · 端侧能效）**：能效/面积/片上容量约束 ⇒ <b>动作</b>：SLM 线端侧评测表新增「片上容量、DRAM 访问能耗、吞吐/功耗」三项。<br>**harness（主 · 硬件评测口径）**：§VIII 的 benchmark 指标（throughput/energy/area）⇒ <b>动作</b>：harness 线评测卡要求写清 batch size、精度、工艺节点、面积/功耗与对比基线，缺字段不得横比。<br>**data（辅 · 稀疏/压缩数据）**：权重/激活稀疏与压缩率影响访存 ⇒ <b>动作</b>：data 线记录稀疏度/量化位宽对精度与访存的影响。<br>**designflow（辅 · 成本模型）**：可用 roofline/访存-算力比做设计流成本预估 ⇒ <b>动作</b>：designflow 线成本表增加「MACs、访存量、片上容量」三列。<br>**posttrain**：无直接实验（显式记「无」）。风险：2017 综述，未覆盖大模型推理；数字为文献汇总/作者示例。 |
+| 首次收录 | **2026-12-30**（r667） |
+| 核验状态 | 条目级查重 0（`1703.09039` / `Efficient Processing of Deep Neural Networks` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-03-27 / updated 2017-08-13；cs.CV；4 作者；comment 已核）；abs `200`；Crossref `200`（3,945 / `10.1109/JPROC.2017.2761740` / journal-article / Proc. IEEE 105(12):2295–2329 / 2017-12）；DOI 解析 `202`；PDF v2 `200`（6,325,765 B / 32 页 / 28,507 词；`%PDF-` + `pdftotext` 核 61M/724M/3000M/61M/500×/200×、数据流、Eyeriss）；OpenAlex `429`；S2 `429`；xianlun `/abs/1703.09039v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DNN 硬件教程综述（数据流 WS/OS/RS/NLR + 存储层级能耗 200× + AlexNet 3000M→61M DRAM 访问 + 软硬协同；Proc. IEEE 2017，Crossref 3,945）→ serves **zhulong / pretrain / vision / SLM / harness / data / designflow**；语言（判据=姓名族属+机构）：Vivienne Sze / Joel Emer 英文（英语姓名族属 + 美国 MIT）；Yu-Hsin Chen / Tien-Ju Yang 中文（华人姓名族属 + 美国 MIT 机构，姓名族属优先）；未发信：xianlun 无中文版 + PDF 邮箱仅记录不据此发信 ⇒ 只建档。 |
+
+---
+
+## 1568. Deep Neural Networks for YouTube Recommendations（两阶段推荐：候选生成（采样 softmax / 候选采样 >100× 加速 / 1M 视频词表 256 维嵌入）+ 排序（加权 LR 预测期望观看时长）· 特征/标签防泄漏 + 量化归一化 · RecSys 2016）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Deep Neural Networks for YouTube Recommendations |
+| 作者（前 3） | Paul Covington · Jay Adams · Emre Sargin（共 **3** 位；论文时 Google, Mountain View, CA〔PDF 首页〕；PDF 明文书 `{pcovington, jka, msargin}@google.com`〔仅记录、不据此发信〕；均新增 **#4376–#4378**） |
+| 年份 | **2016**（RecSys '16，2016-09-15/19，Boston, MA, USA；PDF 8 页） |
+| 会议 / 期刊 | **ACM RecSys 2016**（Proceedings of the 10th ACM Conference on Recommender Systems，pp.**191–198**，DOI `10.1145/2959100.2959190`；Crossref proceedings-article） |
+| 被引数 | Crossref **2,965**（DOI `10.1145/2959100.2959190`；RecSys 2016；pp.191–198；2016-09-07；查询日 **2026-12-30**）/ OpenAlex **429（daily_budget 配额耗尽，未查；23:38 UTC 重置）** / Semantic Scholar **429**（未取得；查询日 2026-12-30；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（ACM 会议）｜ DOI <https://doi.org/10.1145/2959100.2959190>（解析 `403` 为 ACM 付费墙；Crossref 记录已核）｜ 公开 PDF `200`（898,498 B / **8 页** / **5,888 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：把 YouTube 推荐系统拆成**两阶段**——(i) **候选生成**：深度协同过滤，把「预测下一次观看」当极端多分类（1M 视频词表、1M 搜索 token；均值池化嵌入 + 全连接塔，深度 0=线性 / 1=256 / 2=512→256 / 3=1024→512→256 / 4=2048→1024→512→256；1M 类训练用**候选采样 negative sampling + importance weighting**，每样本采几千负例、相对传统 softmax **>100× 加速**；把训练样本的 **example age** 作特征消除对旧视频的偏置；用「预测未来观看」而非随机留一避免泄漏）；(ii) **排序**：用**加权逻辑回归预测期望观看时长**（正例按观看时长加权、负例权重 1；odds ≈ E[T](1+P)），特征分 categorical/continuous、univalent/multivalent，连续特征做**分位数归一化**并喂 `x̃²`、`√x̃`；Table 1 加权 per-user loss 从无隐层 **41.6%** 降到 1024→512→256 的 **34.6%**；等权正负例使损失上升 **4.1%**，去掉连续特征幂次上升 **0.2%**。局限：工业系统细节/数据不可复现；指标依赖线上 A/B；作者自报。 |
+| 与我们工作的关系 | **data（主 · 标签构造与防泄漏/采样）**：预测下一次观看 vs 随机留一、example age 特征、候选采样与负例比例、分位数归一化 ⇒ <b>动作</b>：data 线在序列/推荐类数据上登记「标签=下一事件还是随机留出、是否 rollback 历史、负采样比例、样本年龄特征」，并做未来信息泄漏检查。<br>**harness（主 · 离线-在线口径差异）**：论文明确 live A/B 与离线指标不总是相关；加权 per-user loss ⇒ <b>动作</b>：harness 线评测卡并列离线指标与在线/人工指标，报 weighted per-user loss / 均值-中位数与最差样本，禁止只报离线均值。<br>**posttrain（主 · 代理损失与目标不一致）**：排序用加权逻辑回归代理「期望观看时长」而非点击率 ⇒ <b>动作</b>：posttrain 线记录代理损失与业务目标的映射关系，并检查代理与目标偏离（如 clickbait）。<br>**zhulong（辅 · 服务成本/候选池）**：百万级候选需次线性近似最近邻打分、毫秒级延迟预算 ⇒ <b>动作</b>：zhulong 线在检索/排序成本表记录候选池规模、ANN 方式、延迟与召回。<br>**pretrain（辅 · 嵌入与特征归一化）**：1M 词表 256 维嵌入 + 分位数归一化 + 幂次特征 ⇒ <b>动作</b>：pretrain 线在表格/序列模型里记录特征归一化与嵌入维度。<br>**vision / SLM / designflow**：无直接实验（显式记「无」；designflow 可借鉴「采样负例 + 归一化」的评测/成本记录模板）。风险：YouTube 内部数据不可复现；线上结果依赖 A/B，作者自报。 |
+| 首次收录 | **2026-12-30**（r667） |
+| 核验状态 | 条目级查重 0（`Deep Neural Networks for YouTube` / `2959100.2959190` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv（arXiv API 不适用）；Crossref `200`（2,965 / `10.1145/2959100.2959190` / proceedings-article / RecSys 2016 pp.191–198 / 2016-09-07 / 3 作者）；DOI 解析 `403`（ACM 付费墙，Crossref 已核）；公开 PDF `200`（898,498 B / 8 页 / 5,888 词；`%PDF-` + `pdftotext` 核两阶段、候选采样 >100×、1M 词表 256 维、最大 bag 50、Table 1 41.6%→34.6%、4.1%、0.2%、分位数归一化）；OpenAlex `429`；S2 `429`；xianlun 无 arXiv 条目 ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：工业级两阶段推荐（候选采样 >100× 加速 + 加权 LR 期望观看时长 + example age + 防未来泄漏 + 分位数归一化；RecSys 2016，Crossref 2,965）→ serves **data / harness / posttrain / zhulong / pretrain**；语言（判据=姓名族属+机构）：Paul Covington / Jay Adams / Emre Sargin 英文兜底（姓名族属 + 美国 Google 机构）；未发信：无 arXiv 中文版 + PDF 邮箱仅记录不据此发信 ⇒ 只建档。 |
+
+---
