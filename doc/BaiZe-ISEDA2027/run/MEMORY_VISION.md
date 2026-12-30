@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 13:3x · **心跳·650k pipeline Stage1 ~92%·无新令**：
-> ① **Stage1.0 训练健康**：PID 2188755（etime ~3h）· GPU7（20GB·100%）· step 11080/11994（~92%）· loss ~3.7 avg（正常）· 2.6 samples/s · 22 ckpt saved（最新 checkpoint-11000）· ETA Stage1.0 ≈ 13:40（~12min）。
-> ② **pipeline 全自动**：Stage1.0(~12min)→Stage1.5(LoRA r=64·max_steps 59000·~8h)→Stage2(150K·~21h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
-> ③ **L2 base 对比 GPU6**：600k gsm8k=14.0% ✅ · 600k math=1.0% ✅ · humaneval 运行中（PID 2310035·13:15 起）。序列：gsm8k✅→math✅→humaneval(跑)→mbpp→bbh→mmlu→650k 全套。另 BBH 也在跑（PID 2287761·sft_focused_150k_600k）。
-> ④ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=L2 eval(humaneval 生成中) · 7=vision Stage1(20GB·100%)。
-> ⑤ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
-> ⑥ **research daily 12-30**：vision 建议=跨模态蒸馏先修评测工具(答案抽取+幻觉匹配)·behavior-preserving 权重插值·MInference 稀疏 prefill — 均为后续实验参考，本轮不动。
+> 🚀 opencode session 2026-12-30 13:4x · **心跳·650k pipeline Stage1.0 ~95%即将完成·无新令**：
+> ① **Stage1.0 训练健康**：PID 2188755（etime ~3h）· GPU7（14.6GB·100%）· step 11440/11994（~95%）· loss ~3.5 avg（正常）· 2.6 samples/s · 最新 checkpoint-11000 · ETA Stage1.0 ≈ 13:45（~4min）。
+> ② **pipeline 全自动**：Stage1.0(~4min)→Stage1.5(LoRA r=64·max_steps 59000·~8h)→Stage2(150K·~21h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
+> ③ **L2 base 对比 GPU6**：600k gsm8k=14.0% ✅ · 600k math=1.0% ✅ · humaneval 运行中（PID 2310035·13:15 起）。另 BBH sft_focused_150k_600k 也在跑（PID 2287761）。
+> ④ **GPU**：0-3=sglang(0%·45GB驻留) · 4-5=posttrain(100%) · 6=L2 eval(4.9GB·42%) · 7=vision Stage1(14.6GB·100%)。
+> ⑤ **inbox 无 vision 令**（RUN 373/374 TARGET=.29 harness 只读诊断）。
+> ⑥ **research daily 12-30**：vision 建议=跨模态蒸馏先修评测工具(已闭合)·behavior-preserving 权重插值·MInference 稀疏 prefill — 后两者为后续实验参考，本轮不动。
 > **WAITING: 0**（650k pipeline + L2 eval 均运行中 · 自动推进 · 待全部完成后出报告）。
 
 > 📦 12-30 04:3x~12:3x 心跳（watcher 自动启动 650k pipeline + Stage1 推进 + eval_rice.py bug 修复）已归档至 `daily-memories-vision/2026-12-30.md`。
@@ -52,10 +52,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline Stage1 ~90%·L2 base 600k math=1%** |
+| PHASE | **12-30 用户令·650k pipeline Stage1.0 ~95%即将完成·L2 base 600k humaneval 运行中** |
 | WAITING | 0 |
 | 已完成 | **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT pipeline Stage1.0 运行中（PID 2188755 · step 10780/11994 · ~90%）。L2 base 对比 GPU6（600k gsm8k=14% ✅，600k math=1% ✅，humaneval 运行中）。 |
+| 当前动作 | 650k+RiCEViT pipeline Stage1.0 运行中（PID 2188755 · step 11440/11994 · ~95%）。L2 base 对比 GPU6（600k gsm8k=14% ✅，math=1% ✅，humaneval 运行中）。 |
 | 下一步 | pipeline 自动推进 Stage1.0→1.5→2→13 benchmark eval。L2 eval 自动推进 humaneval→mbpp→bbh→mmlu→650k 全套。 |
 | 阻塞 | 无。pipeline + L2 eval 均全自动。 |
-| 更新 | **2026-12-30 13:2x**：Stage1.0 ~90%。L2 600k math=1%。无新令。 |
+| 更新 | **2026-12-30 13:4x**：Stage1.0 ~95%。L2 humaneval 运行中。无新令。 |
