@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 15:59 · **心跳·650k pipeline 自动推进中·Stage1.5 Step15000/59K（25.4%·Loss~1.45·2.2 s/s·ETA~21:30）·GPU6空闲**：
+> 🚀 opencode session 2026-12-30 16:10 · **心跳·650k pipeline 自动推进中·Stage1.5 Step15900/59K（27%·Loss~1.2-2.4 noisy·2.2 s/s·ETA~21:30）·GPU6空闲**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step15000/59000（25.4%）** Loss~1.45 · Speed 2.2 s/s · ETA ~21:30 → Stage2(150K·~19h) → 13 benchmark eval。总 ETA ≈ **2027-01-01 晚**。
+> ② **650k+RiCEViT pipeline 运行中**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 **Step15900/59000（27%）** Loss~1.2-2.4(noisy) · Speed 2.2 s/s · ETA ~21:30 → Stage2(150K·~19h) → 13 benchmark eval。总 ETA ≈ **2027-01-01 晚**。
 > ③ **OOM warning 非致命**：stage1.5_rice.log 有 7 次 OOM warning（14:10~15:31），但训练正常推进（Step 持续增长），非阻塞。
 > ④ **pipeline 脚本验证**：`run_pipeline_630k.sh` 自动完成 Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印，无需人工干预。
 > ⑤ **GPU**：0-3=sglang · 4-5=posttrain · 6=**空闲** · 7=vision Stage1.5(100%)。
@@ -56,7 +56,7 @@
 | PHASE | **12-30 用户令·650k pipeline 自动推进中✅（Stage1.5 Step15000/59K·25.4%·Loss~1.45）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7·Step15000/59K Loss~1.45·2.2 s/s·ETA ~21:30）。L2 base_650k 6/6 ALL DONE（负结果）。GPU6 空闲。 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7·Step15900/59K Loss~1.2-2.4·2.2 s/s·ETA ~21:30）。L2 base_650k 6/6 ALL DONE（负结果）。GPU6 空闲。pipeline eval_rice.py 已含 bug 修复（CountBench number 字段 / OCRBench [0] 提取）。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。 |
 | 阻塞 | 无。pipeline 自动推进。 |
 | 更新 | **2026-12-30 15:59**：Stage1.5 Step15000/59K（25.4%·Loss~1.45）。pipeline 脚本验证通过。 |
