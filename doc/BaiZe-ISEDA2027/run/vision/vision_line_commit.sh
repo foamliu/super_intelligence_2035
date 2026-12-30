@@ -51,6 +51,8 @@ VISION_WHITELIST=(
   doc/BaiZe-ISEDA2027/run/daily-memories-vision
   doc/BaiZe-ISEDA2027/run/vision
   doc/BaiZe-ISEDA2027/run/baize_vision_loop.sh
+  doc/BaiZe-ISEDA2027/run/run_base_l2_gpu6.sh
+  doc/BaiZe-ISEDA2027/run/l2_eval_20261216/gpu6
   doc/BaiZe-ISEDA2027/run/reports
   doc/BaiZe-ISEDA2027/run/GPU29_ALLOC.md
   doc/BaiZe-ISEDA2027/BaiZe-NeurIPS2027/NeurIPS2027/6_domain_rl.tex
