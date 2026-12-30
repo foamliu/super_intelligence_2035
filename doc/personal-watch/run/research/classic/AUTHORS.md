@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-30 10:00 时窗 · r661）**：作者 **4283** 人（编号最大 **4283**，本轮 **+9**）：`#1551 Autoformer` → 新 **#4275 Haixu Wu / #4276 Jiehui Xu / #4277 Jianmin Wang / #4278 Mingsheng Long**（4；论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；只建档）；`#1552 Point Transformer` → 新 **#4279 Li Jiang / #4280 Philip Torr**（2；论文时 The Chinese University of Hong Kong / University of Oxford〔PDF v2 首页〕；只建档；既有 **Hengshuang Zhao #296 / Jiaya Jia #2536 / Vladlen Koltun #2529** 增补 #1552 代表作）；`#1553 Physics-informed neural networks（PINN）` → 新 **#4281 Maziar Raissi / #4282 Paris Perdikaris / #4283 George Em Karniadakis**（3；论文时 Brown University / University of Pennsylvania〔arXiv Part I/II 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 07:00 时窗 · r658）**：作者 **4224** 人（编号最大 **4224**，本轮 **+16**）：`#1542 HyperNetworks` → 0 新（David Ha #373 / Andrew Dai #2141 / Quoc V. Le #247·#446 均既有，增补 #1542 代表作）；`#1543 Risks from Learned Optimization` → 新 **#4209 Chris van Merwijk / #4210 Vladimir Mikulik / #4211 Joar Skalse / #4212 Scott Garrabrant**（4；论文未列个人机构，仅脚注 MIRI 资助；只建档；既有 **Evan Hubinger #2152** 增补 #1543 代表作）；`#1544 Representation Engineering（RepE）` → 新 **#4213 Sarah Chen / #4214 James Campbell / #4215 Phillip Guo / #4216 Alexander Pan / #4217 Xuwang Yin / #4218 Ann-Kathrin Dombrowski / #4219 Shashwat Goel / #4220 Michael J. Byun / #4221 Zifan Wang / #4222 Alex Mallen / #4223 Steven Basart / #4224 Matt Fredrikson**（12；论文时 Center for AI Safety / CMU / UC Berkeley / Stanford / UMD / EleutherAI / Cornell / UPenn / UIUC〔PDF v4 首页〕；只建档；既有 **Andy Zou #504 / Long Phan #4151 / Richard Ren #4166 / Mantas Mazeika #4169 / Nathaniel Li #4154 / Sanmi Koyejo #249 / Dawn Song #1759 / J. Zico Kolter #505 / Dan Hendrycks #187·#545** 增补 #1544 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 06:00 时窗 · r657）**：作者 **4208** 人（编号最大 **4208**，本轮 **+3**）：`#1539 DualPrompt` → 新 **#4206 Sayna Ebrahimi**（1；论文时 Google Cloud AI〔PDF v2 首页〕；只建档；既有 **Zifeng Wang #3819 / Zizhao Zhang #1920 / Ruoxi Sun #3821 / Han Zhang #581 / Chen-Yu Lee #3820 / Xiaoqi Ren #3822 / Guolong Su #3823 / Vincent Perot #3824 / Jennifer Dy #3825 / Tomas Pfister #3687** 增补 #1539 代表作）；`#1540 Masked Feature Prediction for Self-Supervised Visual Pre-Training（MaskFeat）` → 新 **#4207 Chao-Yuan Wu**（1；论文时 Facebook AI Research (FAIR)〔PDF v2 首页〕；只建档；既有 **Chen Wei #2132 / Haoqi Fan #2317 / Saining Xie #3077 / Alan Yuille #2136 / Christoph Feichtenhofer #2457** 增补 #1540 代表作）；`#1541 Center-based 3D Object Detection and Tracking（CenterPoint）` → 新 **#4208 Tianwei Yin**（1；论文时 University of Texas at Austin〔PDF v2 首页〕；只建档；既有 **Xingyi Zhou #3045 / Philipp Krähenbühl #3047** 增补 #1541 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-30 05:00 时窗 · r656）**：作者 **4205** 人（编号最大 **4205**，本轮 **+10**）：`#1536 The Reversible Residual Network（RevNet）` → 新 **#4196 Aidan N. Gomez / #4197 Mengye Ren / #4198 Raquel Urtasun**（3；论文时 University of Toronto / Uber Advanced Technologies Group〔PDF 首页〕；只建档；既有 **Roger B. Grosse #1817** 增补 #1536 代表作）；`#1537 C-Pack` → 新 **#4199 Shitao Xiao / #4200 Zheng Liu / #4201 Peitian Zhang / #4202 Defu Lian / #4203 Jian-Yun Nie**（5；论文时 Beijing Academy of AI (BAAI) / Renmin University of China / USTC / University of Montreal〔PDF v5 首页〕；只建档；既有 **Niklas Muennighoff #67/#236/#576** 增补 #1537 代表作）；`#1538 Ignore Previous Prompt` → 新 **#4204 Fábio Perez / #4205 Ian Ribeiro**（2；论文时 AE Studio〔PDF 首页〕；只建档）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -4691,7 +4692,7 @@
 |:--|:--|
 | 姓名 | Hengshuang Zhao（拼音姓名族属 ⇒ 中文全文发信） |
 | 机构 | **The University of Hong Kong** 助理教授（School of Computing and Data Science，Rm424 Chow Yei Ching Building；本人页 2026-11-21 18:0x 实测原文 `Assistant Professor ... The University of Hong Kong`），主持 **SAIL（Super Artificial Intelligence Lab）**；曾任 MIT CSAIL（导师 Antonio Torralba）与牛津 Torr Vision Group 博士后；CUHK 博士（导师 Jiaya Jia） |
-| 代表论文 | **Depth Anything**（`2401.10891`，B 轨 #318，末位 / 通讯方向）· **Pyramid Scene Parsing Network（PSPNet）**（**#1278** 一作；arXiv:1612.01105v2 / CVPR 2017；论文时 The Chinese University of Hong Kong） |
+| 代表论文 | **Depth Anything**（`2401.10891`，B 轨 #318，末位 / 通讯方向）· **Pyramid Scene Parsing Network（PSPNet）**（**#1278** 一作；arXiv:1612.01105v2 / CVPR 2017；论文时 The Chinese University of Hong Kong） · **Point Transformer**（**#1552** 一作；arXiv:2012.09164v2 / ICCV 2021；论文时 University of Oxford / The University of Hong Kong） |
 | 邮箱 | **A 级** `hszhao[at]cs.hku.hk`（港大个人页 `https://i.cs.hku.hk/~hszhao/` 实测 `HTTP 200` / 36,107 B，页内 `Email: hszhao[at]cs.hku.hk` 明文；`[at]` 按站内写法还原为 `@`） |
 | 主页 | <https://i.cs.hku.hk/~hszhao/> |
 | X 账号 | **未找到**（页面未挂 X 链接；`x.com/hszhao` 经代理实测 **`404`**（`og:title` = `User Profile Not Found - X | 404 Error`）⇒ 不记、不猜） |
@@ -33979,7 +33980,7 @@
 |:--|:--|
 | 姓名 | Vladlen Koltun（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Vladlen Koltun + 美国 Intel Labs 机构；未发信)`） |
 | 机构 | 论文时 Intel Labs, Santa Clara, CA〔PDF 首页〕；现况未核 |
-| 代表论文 | An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（**#1276** 末位；arXiv:1803.01271v2 / 预印本 2018）· **Vision Transformers for Dense Prediction（DPT）**（**#1356** 末位作者；ICCV 2021 pp.12159–12168，DOI 10.1109/ICCV48922.2021.01196，arXiv:2103.13413v1）· **Multi-Scale Context Aggregation by Dilated Convolutions**（**#1370** 末位（共 2 位）；ICLR 2016，arXiv:1511.07122v3） |
+| 代表论文 | An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（**#1276** 末位；arXiv:1803.01271v2 / 预印本 2018）· **Vision Transformers for Dense Prediction（DPT）**（**#1356** 末位作者；ICCV 2021 pp.12159–12168，DOI 10.1109/ICCV48922.2021.01196，arXiv:2103.13413v1）· **Multi-Scale Context Aggregation by Dilated Convolutions**（**#1370** 末位（共 2 位）；ICLR 2016，arXiv:1511.07122v3） · **Point Transformer**（**#1552** 末位；arXiv:2012.09164v2 / ICCV 2021；论文时 Intel Labs） |
 | 邮箱 | PDF 首页明文 2018 通讯邮箱 `vkoltun@gmail.edu`（仅记录不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -34071,7 +34072,7 @@
 |:--|:--|
 | 姓名 | Jiaya Jia（`语言=中文(判据=拼音姓名族属 Jiaya Jia + 中国香港机构；未发信)`） |
 | 机构 | 论文时 The Chinese University of Hong Kong〔PDF 首页〕；现况未核 |
-| 代表论文 | Pyramid Scene Parsing Network（**#1278** 五作（末位）；DOI 10.1109/CVPR.2017.660 / CVPR 2017 / arXiv:1612.01105v2） |
+| 代表论文 | Pyramid Scene Parsing Network（**#1278** 五作（末位）；DOI 10.1109/CVPR.2017.660 / CVPR 2017 / arXiv:1612.01105v2） · **Point Transformer**（**#1552** 三作；arXiv:2012.09164v2 / ICCV 2021；论文时 The Chinese University of Hong Kong） |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2017 旧邮箱 `leojia@cse.cuhk.edu.hk` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -57394,3 +57395,138 @@
 
 ---
 
+
+### 4275. Haixu Wu（待跟踪（只建档）· Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting #1551 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haixu Wu（`语言=中文(判据=拼音姓名族属 Haixu Wu + 清华机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting（**#1551** 一作；arXiv:2106.13008v5 / NeurIPS 2021） |
+| 邮箱 | PDF 首页明文 `whx20@mails.tsinghua.edu.cn`（2021 论文时，仅记录不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Autoformer（模型内序列分解 + 基于周期的 Auto-Correlation + O(L log L) + 六基准平均 MSE −38%）→ serves **vision / zhulong / data / pretrain / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2106.13008v1`、`v5` 404 已核）+ 仅 2021 旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4276. Jiehui Xu（待跟踪（只建档）· Autoformer #1551 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiehui Xu（`语言=中文(判据=拼音姓名族属 Jiehui Xu + 清华机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting（**#1551** 二作；arXiv:2106.13008v5 / NeurIPS 2021） |
+| 邮箱 | PDF 首页明文 `xjh20@mails.tsinghua.edu.cn`（2021 论文时，仅记录不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Autoformer（模型内序列分解 + 基于周期的 Auto-Correlation + O(L log L) + 六基准平均 MSE −38%）→ serves **vision / zhulong / data / pretrain / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2106.13008v1`、`v5` 404 已核）+ 仅 2021 旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4277. Jianmin Wang（待跟踪（只建档）· Autoformer #1551 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianmin Wang（`语言=中文(判据=拼音姓名族属 Jianmin Wang + 清华机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting（**#1551** 三作；arXiv:2106.13008v5 / NeurIPS 2021） |
+| 邮箱 | PDF 首页明文 `jimwang@tsinghua.edu.cn`（2021 论文时，仅记录不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Autoformer（模型内序列分解 + 基于周期的 Auto-Correlation + O(L log L) + 六基准平均 MSE −38%）→ serves **vision / zhulong / data / pretrain / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2106.13008v1`、`v5` 404 已核）+ 仅 2021 旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4278. Mingsheng Long（待跟踪（只建档）· Autoformer #1551 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mingsheng Long（`语言=中文(判据=拼音姓名族属 Mingsheng Long + 清华机构；未发信)`） |
+| 机构 | 论文时 Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；现况未核 |
+| 代表论文 | Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting（**#1551** 末位；arXiv:2106.13008v5 / NeurIPS 2021） |
+| 邮箱 | PDF 首页明文 `mingsheng@tsinghua.edu.cn`（2021 论文时，仅记录不用于发信）；未找到 A 级现行明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Autoformer（模型内序列分解 + 基于周期的 Auto-Correlation + O(L log L) + 六基准平均 MSE −38%）→ serves **vision / zhulong / data / pretrain / harness / designflow**；未发信：无 xianlun 中文版（`/abs/2106.13008v1`、`v5` 404 已核）+ 仅 2021 旧邮箱 ⇒ 只建档。 |
+
+---
+
+### 4279. Li Jiang（待跟踪（只建档）· Point Transformer #1552 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Li Jiang（`语言=中文(判据=拼音姓名族属 Li Jiang + 中国香港机构；未发信)`） |
+| 机构 | 论文时 The Chinese University of Hong Kong〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Point Transformer（**#1552** 二作；arXiv:2012.09164v2 / ICCV 2021） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Point Transformer（vector self-attention + 可训练相对位置编码 δ；S3DIS Area5 70.4 / ModelNet40 93.7 / ShapeNetPart 86.6）→ serves **vision / designflow / zhulong / harness / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2012.09164v1`、`v2` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4280. Philip Torr（待跟踪（只建档）· Point Transformer #1552 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Philip Torr（`语言=英文(判据=英语姓名族属 Philip Torr + 英国 Oxford 机构；未发信)`） |
+| 机构 | 论文时 University of Oxford〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Point Transformer（**#1552** 四作；arXiv:2012.09164v2 / ICCV 2021） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Point Transformer（vector self-attention + 可训练相对位置编码 δ；S3DIS Area5 70.4 / ModelNet40 93.7 / ShapeNetPart 86.6）→ serves **vision / designflow / zhulong / harness / data / pretrain**；未发信：无 xianlun 中文版（`/abs/2012.09164v1`、`v2` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4281. Maziar Raissi（待跟踪（只建档）· Physics-informed neural networks #1553 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maziar Raissi（`语言=英文兜底(判据=波斯语姓名族属 Maziar Raissi + 美国 Brown 机构；未发信)`） |
+| 机构 | 论文时 Brown University, Division of Applied Mathematics〔arXiv Part I 首页〕；现况未核 |
+| 代表论文 | Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations（**#1553** 一作；JCP 378:686–707, 2019；DOI 10.1016/j.jcp.2018.10.045；arXiv:1711.10561v1 / 1711.10566v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PINN（PDE 残差 + 自动微分 + 稀疏观测；Navier-Stokes λ 误差 0.078%/4.67%；KdV 0.023%/0.006%）→ serves **designflow / zhulong / pretrain / data / harness**；未发信：无 xianlun 中文版（`/abs/1711.10561v1`、`/abs/1711.10566v1` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4282. Paris Perdikaris（待跟踪（只建档）· Physics-informed neural networks #1553 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paris Perdikaris（`语言=英文兜底(判据=希腊语姓名族属 Paris Perdikaris + 美国 UPenn 机构；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania, Dept. of Mechanical Engineering and Applied Mechanics〔arXiv Part II 首页〕；现况未核 |
+| 代表论文 | Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations（**#1553** 二作；JCP 378:686–707, 2019；DOI 10.1016/j.jcp.2018.10.045；arXiv:1711.10561v1 / 1711.10566v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PINN（PDE 残差 + 自动微分 + 稀疏观测；Navier-Stokes λ 误差 0.078%/4.67%；KdV 0.023%/0.006%）→ serves **designflow / zhulong / pretrain / data / harness**；未发信：无 xianlun 中文版（`/abs/1711.10561v1`、`/abs/1711.10566v1` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4283. George Em Karniadakis（待跟踪（只建档）· Physics-informed neural networks #1553 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | George Em Karniadakis（`语言=英文兜底(判据=希腊语姓名族属 George Em Karniadakis + 美国 Brown 机构；未发信)`） |
+| 机构 | 论文时 Brown University, Division of Applied Mathematics〔arXiv Part I 首页〕；现况未核 |
+| 代表论文 | Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations（**#1553** 末位；JCP 378:686–707, 2019；DOI 10.1016/j.jcp.2018.10.045；arXiv:1711.10561v1 / 1711.10566v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PINN（PDE 残差 + 自动微分 + 稀疏观测；Navier-Stokes λ 误差 0.078%/4.67%；KdV 0.023%/0.006%）→ serves **designflow / zhulong / pretrain / data / harness**；未发信：无 xianlun 中文版（`/abs/1711.10561v1`、`/abs/1711.10566v1` 404 已核）+ PDF 无明文邮箱 ⇒ 只建档。 |
+
+---

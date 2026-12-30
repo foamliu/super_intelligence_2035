@@ -9,13 +9,13 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；条目 #1–#1550 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；条目 #1–#1553 全保留/指针）。
 
 
 
 
 
-**本轮快照（r660 · 2026-12-30 09:00 时窗）**：累计 **1550** 条（r660 +3：#1548 DLRM（arXiv 2019，OpenAlex 1,256）/ #1549 BEVFusion（ICRA 2023，OpenAlex 2,375）/ #1550 Occupancy Networks（CVPR 2019，OpenAlex 4,126）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1502–#1504 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积（r658 快照已在 ARCHIVE）；OpenAlex 3/3 200；Crossref 1/3 精确（#1549 1,358 / #1550 2,565；#1548 无精确记录）；S2 3/3 429；查询日 2026-12-30）。
+**本轮快照（r661 · 2026-12-30 10:00 时窗）**：累计 **1553** 条（r661 +3：#1551 Autoformer（NeurIPS 2021，OpenAlex 7,590）/ #1552 Point Transformer（ICCV 2021，OpenAlex 3,881）/ #1553 Physics-informed neural networks（PINN，JCP 2019，OpenAlex 31,460）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1505–#1507 全文与 r660 快照移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积；OpenAlex 3/3 200；Crossref 2/3 精确（#1552 2,856 / #1553 22,856；#1551 无精确记录）；S2：Autoformer 6,728 / PINN 24,557 / Point Transformer DOI 记录 39（疑错配，不采信）；查询日 2026-12-30）。
 
 ---
 
@@ -23170,56 +23170,19 @@
 
 ## 1505. Online Continual Learning with Maximally Interfered Retrieval（MIR：按「预测将被参数更新伤害最大」检索回放样本 · ER-MIR/GEN-MIR · NeurIPS 2019）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Online Continual Learning with Maximally Interfered Retrieval |
-| 作者（前 3） | Rahaf Aljundi · Lucas Caccia · Eugene Belilovsky（共 **7** 位，含 Min Lin / Laurent Charlin / Tinne Tuytelaars；KU Leuven / Mila） |
-| 年份 | **2019**（arXiv:1908.04742v3，2019-08-11 / v3 2019-10-29，cs.LG；无 comment） |
-| 会议 / 期刊 | **NeurIPS 2019**（DOI `10.48550/arXiv.1908.04742`） |
-| 被引数 | OpenAlex **729** / S2 **429** — ≥500 ✔ |
-| arXiv / DOI | arXiv:1908.04742v3 ｜ <https://arxiv.org/abs/1908.04742> ｜ PDF v3 `200`（981,355 B / 15 页 / 7,677 词） |
-| 一句话贡献 | online single-pass 持续学习中不随机回放，而是先做一步虚拟参数更新、检索「预测会被该更新伤害最大」的样本（ER-MIR/GEN-MIR）；MiniImageNet 100 memories/class：acc 25.2 vs ER 24.7、forgetting 18.0 vs 23.5；生成回放 MNIST Split 上 acc/forgetting +2.8%/+2.5%；代码开源。 |
-| 与我们工作的关系 | **zhulong（主 · 负经验检索）**：回放对象由随机改为「最可能被新更新破坏」⇒ §09 Negative Experience 应按干扰度检索 ⇒ <b>动作</b>：经验库检索器加 `predicted_interference` 列，先做 1 步虚拟更新再排序。<br>**harness（主 · 长期评测）**：ACC + Forgetting 双指标、online 单遍口径 ⇒ <b>动作</b>：长期能力曲线同时报旧任务保留与新任务获取，固定 single-pass 协议。<br>**posttrain（辅）**：虚拟更新打分可作在线轨迹进入参数内化前的筛选器。<br>**风险**：① 小规模图像流，不可直接迁移 LLM 轨迹；② 虚拟更新成本未给；③ 仅方法论先例。 |
-| 首次收录 | **2026-12-29**（r645） |
-| 核验状态 | 查重 0；arXiv API `200` + atom（2019-08-11 / v3 2019-10-29；cs.LG；7 作者）；OpenAlex `200`（729 / W2967925425 / conference-paper / 2019；2026-12-29）；Crossref 404；S2 429；PDF v3 `200`（15 页 / 7,677 词，`pdftotext` 核 Table 4 的 24.7/25.2、23.5/18.0 与 +2.8%/+2.5%）；xianlun v1–v3 404。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r661 体积滚动全文归档（2026-12-30 10:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1506. The Curse of Recursion: Training on Generated Data Makes Models Forget（模型崩溃 Model Collapse：递归训练先尾部消失、逐代收敛到点估计 · Nature 2024 版「AI models collapse when trained on recursively generated data」· arXiv 2305.17493v3）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | The Curse of Recursion: Training on Generated Data Makes Models Forget（Nature 期刊版题名：AI models collapse when trained on recursively generated data） |
-| 作者（前 3） | Ilia Shumailov · Zakhar Shumaylov · Yiren Zhao（共 **6** 位：+ Yarin Gal · Nicolas Papernot · Ross Anderson；University of Oxford / University of Cambridge / Imperial College London / University of Toronto & Vector Institute / University of Edinburgh〔PDF v3 首页〕） |
-| 年份 | **2023**（arXiv:2305.17493v3，2023-05-27 / v3 2024-04-14，cs.LG；comment `Fixed typos in eqn 4,5`）；期刊版 **2024** |
-| 会议 / 期刊 | **Nature 631, 755–759 (2024)**（DOI `10.1038/s41586-024-07566-y`） |
-| 被引数 | OpenAlex **3,650**（W4400949264；article；Nature 2024；查询日 **2026-12-29**）/ Crossref **942**（DOI `10.1038/s41586-024-07566-y`；查询日 **2026-12-29**）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | arXiv:2305.17493v3 ｜ <https://arxiv.org/abs/2305.17493> ｜ 期刊 DOI <https://doi.org/10.1038/s41586-024-07566-y> ｜ 预印本 DOI <https://doi.org/10.48550/arXiv.2305.17493> ｜ PDF arXiv v3 `200`（2,354,065 B / **18 页** / **10,640 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 理论与实证证明**递归训练**（用上一代模型生成数据再训练下一代）造成不可逆的 **Model Collapse**：来自有限采样与函数逼近的误差逐代累积，**先消失分布的尾部**，随后代际行为收敛到点估计（如 GMM 方差逐代收缩、Gen 50 几乎看到完整分布）；在 VAE、GMM 与 **OPT-125m 语言模型**（WikiText-2/Gen 9 文本退化示例）上都能观察到；作者结论：要避免崩溃，训练必须保留对**真实人类生成内容**的访问（α_i 混合比例与 β_i/γ_i 旧代数据直接影响崩溃速度）。 |
-| 与我们工作的关系 | **data（主 · 合成数据/递归训练红线）**：生成数据回灌训练会让尾部与多样性不可逆流失 ⇒ <b>动作</b>：data 线数据卡强制记录「人类 / 模型生成 / 混合比例」三列，并把「每代合成数据占比 α」作为可预注册超参；对同一语料做 1–5 代递归训练小实验，报尾部覆盖（罕见 token/长尾概念）与有效词表。<br>**zhulong（主 · 在线轨迹/自我训练污染）**：在线轨迹与自生成经验若无限回流会复现同一退化 ⇒ <b>动作</b>：zhulong 线把「轨迹回收比例 / 是否保留人类锚点 / 代际数」纳入消融，held-out 测旧任务保留 + 长尾分布。<br>**pretrain（主 · 预训练数据配方）**：预训练语料中合成数据占比与代际深度需设上限 ⇒ <b>动作</b>：pretrain 线预注册「合成占比 {0,10,25,50}% × 代际 {1,2} × 是否混入原始人类数据」小规模对照，报 loss/尾部熵/评测退化。<br>**harness（辅 · 长期监控）**：不能只看均值/抽取样本，要测分布尾部与多样性 ⇒ <b>动作</b>：harness 线在长期迭代评测中增「tail coverage / distinct-n / 稀有 token 召回」指标。 |
-| 首次收录 | **2026-12-29**（r646） |
-| 核验状态 | 查重 0（`Curse of Recursion` / `Model Collapse` / `2305.17493` 0 命中）；arXiv API `200` + atom（2023-05-27 / v3 2024-04-14；cs.LG；6 作者）；OpenAlex `200`（3,650 / W4400949264 / article / Nature 2024 / 631(8022):755–759；2026-12-29）；Crossref `200`（942 / 同 DOI；2026-12-29）；S2 429；PDF v3 `200`（18 页 / 10,640 词，`pdftotext` 核 Model Collapse / OPT-125m / Gen 9 / 50 iterations / irreversible）；xianlun v1–v3 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Model Collapse 机制 + 尾部消失 + 递归训练风险 → serves **data / zhulong / pretrain / harness**；语言：Ilia Shumailov 英文兜底(判据=斯拉夫/希伯来姓名族属与英国 Oxford 机构冲突)、Zakhar Shumaylov 英文兜底(判据=斯拉夫姓名族属 + 英国 Cambridge 机构)、Yiren Zhao 中文(判据=拼音姓名族属 + 英国 Imperial College London 机构；姓名族属优先)、Yarin Gal 英文(既有 #619)、Nicolas Papernot 法文称谓问候+英文正文(既有 #2794)、Ross Anderson 英文(判据=英语姓名族属 + 英国 Cambridge/Edinburgh 机构)；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2305.17493v1`–`v3` 404 已核）⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r661 体积滚动全文归档（2026-12-30 10:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
 ## 1507. LLM in a flash: Efficient Large Language Model Inference with Limited Memory（权重放 flash、按需调入 DRAM：windowing 复用已激活 neuron + row-column bundling 放大连续读块 · 可跑 2× DRAM 容量 · CPU 4–5× / GPU 20–25× 加速 · ACL 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory |
-| 作者（前 3） | Keivan Alizadeh · Iman Mirzadeh · Dmitry Belenko（共 **8** 位：+ S. Karen Khatamifard · Minsik Cho · Carlo C Del Mundo · Mohammad Rastegari · Mehrdad Farajtabar；Apple〔PDF v3 首页〕） |
-| 年份 | **2023**（arXiv:2312.11514v3，2023-12-12 / v3 2024-07-30，cs.CL；comment `ACL 2024`） |
-| 会议 / 期刊 | **ACL 2024**（Proceedings of the 62nd Annual Meeting of the ACL, Volume 1: Long Papers，pp.**12562–12584**；DOI `10.18653/v1/2024.acl-long.678`） |
-| 被引数 | OpenAlex **499**（W4402671659；conference-paper；ACL 2024；查询日 **2026-12-29**）/ Crossref **130**（同 DOI；查询日 **2026-12-29**）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ⚠️ 距 500 仅差 1，按「存储（DRAM/flash）+ LLM 推理标志性工作」收录 |
-| arXiv / DOI | arXiv:2312.11514v3 ｜ <https://arxiv.org/abs/2312.11514> ｜ DOI <https://doi.org/10.18653/v1/2024.acl-long.678> ｜ 预印本 DOI <https://doi.org/10.48550/arXiv.2312.11514> ｜ PDF arXiv v3 `200`（1,333,354 B / **23 页** / **14,444 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
-| 一句话贡献 | 让超过 DRAM 容量的 LLM 把权重存 **flash**、按需读入 **DRAM**：先建「考虑 flash 延迟/带宽/能量特性的 inference cost model」，据此做两件事——① **windowing** 复用已激活 neuron 减少传输量，② **row-column bundling** 把 FFN 上下投影行捆绑成更大连续块（flash 顺序读快、小块读慢）；再配合稀疏感知（OPT-6.7B FFN 稀疏度 97%、Falcon-7B 95%、Llama-2 90% 引用）与上下文自适应加载；在 Apple MacBook M1 Max（1TB SSD）半内存条件下可跑 **2× DRAM 容量**模型，推理速度较 naive loading 在 CPU 提升 **4–5×**、GPU 提升 **20–25×**（摘要口径），并报能耗/量化和 IO 延迟分解。 |
-| 与我们工作的关系 | **harness（主 · 受限内存评测协议）**：在固定 DRAM 预算/半内存/低电量条件下同时报延迟、吞吐与任务精度 ⇒ <b>动作</b>：harness 线端侧/受限内存评测卡强制记录 DRAM 容量、flash 型号、模型精度、batch/seq、延迟分解（compute / load / memory management）与 16-bit/量化口径。<br>**zhulong（主 · 成本口径）**：把「读量（bytes/token）—延迟—能耗」与精度一起纳入成本模型 ⇒ <b>动作</b>：zhulong 线对推理优化策略统一报 per-token latency / energy / bytes loaded，而非只报加速倍数。<br>**pretrain（主 · 权重布局与稀疏/量化）**：FFN 激活稀疏与 row-column bundling 说明布局影响可读性 ⇒ <b>动作</b>：pretrain 线在端侧小模型预训练/剪枝时记录稀疏结构（结构稀疏 vs 非结构化）与存储布局对加载的影响。<br>**designflow（辅 · 端侧部署约束）**：若 EDA 工具链做端侧/本地部署，DRAM↔flash 带宽是设计约束 ⇒ <b>动作</b>：designflow 线在端侧评测中固定内存预算并记录缓存命中/IO 字节。 |
-| 首次收录 | **2026-12-29**（r646） |
-| 核验状态 | 查重 0（`LLM in a flash` / `2312.11514` 0 命中）；arXiv API `200` + atom（2023-12-12 / v3 2024-07-30；cs.CL；8 作者；comment ACL 2024）；OpenAlex `200`（499 / W4402671659 / conference-paper / 2024 / pp.12562–12584；2026-12-29）；Crossref `200`（130 / 同 DOI；2026-12-29）；S2 429；PDF v3 `200`（23 页 / 14,444 词，`pdftotext` 核 2× DRAM、4–5×、20–25×、97% sparsity、OPT 6.7B、M1 Max 1TB）；xianlun v1–v3 404。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：DRAM/flash 分层推理 + cost model + windowing + row-column bundling + 能耗/延迟分解 → serves **harness / zhulong / pretrain / designflow**；语言：Keivan Alizadeh / Iman Mirzadeh / S. Karen Khatamifard / Mehrdad Farajtabar 英文兜底(判据=波斯语姓名族属 + 美国 Apple 机构)、Dmitry Belenko 英文兜底(判据=斯拉夫姓名族属 + 美国 Apple 机构)、Minsik Cho 한국어(判据=韩文姓名族属 + 美国 Apple 机构)、Carlo C Del Mundo 英文兜底(判据=西语/菲律宾姓名族属 + 美国 Apple 机构)、Mohammad Rastegari 英文(既有 #2284)；未发信：PDF 明示 `{kalizadehvahid, imirzadeh, d_belenko, skhatamifard, minsik, cdelmundo, mrastegari, farajtabar}@apple.com`（2024 旧邮箱，仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r661 体积滚动全文归档（2026-12-30 10:00 时窗）」；编号保留，条目计数不变。
 
 ---
 
@@ -24050,5 +24013,64 @@
 | 核验状态 | 条目级查重 0（`1812.03828` / `Occupancy Networks` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（5 作者；published 2018-12-10 / v2 2019-04-30；cs.CV）；abs 页 `200`；OpenAlex `200`（4,126；W2904383797；conference-paper；2019；查询日 2026-12-30）；Crossref `200`（2,565；DOI `10.1109/cvpr.2019.00459`）；Semantic Scholar `429`；PDF arXiv v2 `200`（2,117,613 B / 11 页 / 8,098 词；`%PDF-` + `pdftotext` 核 0.89 / 4746 / 6M / 0.571 / 0.493 / 0.480 / 0.834 / 0.778 / 0.2 / 100k）；xianlun `/abs/1812.03828v1`、`v2` 404；查询日 2026-12-30。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：Occupancy Networks（连续决策边界隐式占用函数；任意分辨率；ShapeNet chair 0.89 IoU / 4746 形状 / 6M 参数；单图 IoU 0.571；点云 0.778；τ=0.2）→ serves **vision / designflow / zhulong / harness / pretrain / data**；语言（判据=姓名族属+机构）：Lars Mescheder 英文兜底（德语姓名族属 + 德国机构）、Michael Oechsle 英文兜底（德语姓名族属）、Michael Niemeyer 英文兜底（德语姓名族属）、Sebastian Nowozin 德文称谓问候+英文正文（德语姓名族属）、Andreas Geiger 英文兜底（德语姓名族属 + 德国机构）；未发信：无 xianlun 中文版（`/abs/1812.03828v1`、`v2` 404 已核）+ PDF 仅 `nowozin@gmail.com`（2019 旧地址）⇒ 只建档。 |
+
+---
+
+---
+
+## 1551. Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting（把序列分解做成模型内块 + 基于周期性的 Auto-Correlation 替换自注意力 · O(L log L) · 六基准平均 MSE −38% · NeurIPS 2021）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting |
+| 作者（前 3） | Haixu Wu · Jiehui Xu · Jianmin Wang（共 **4** 位，+ Mingsheng Long；Tsinghua University, School of Software, BNRist〔PDF v5 首页〕；新增 **#4275–#4278** 共 4 人） |
+| 年份 | **2021**（arXiv:2106.13008v5，published 2021-06-24T13:43:43Z / v5 updated 2022-01-07T13:39:16Z，primary cs.LG；PDF v5 20 页） |
+| 会议 / 期刊 | **NeurIPS 2021**（35th Conference on Neural Information Processing Systems；OpenAlex `conference-paper`，vol 34, pp.22419–22430；arXiv DOI `10.48550/arXiv.2106.13008`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **7,590**（W3173539742；conference-paper；2021；查询日 **2026-12-30**）/ Crossref 无精确记录（题名检索无匹配；查询日 **2026-12-30**）/ Semantic Scholar **6,728**（DOI `10.48550/arxiv.2106.13008`；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2106.13008v5 ｜ <https://arxiv.org/abs/2106.13008> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2106.13008> ｜ PDF arXiv v5 `200`（12,212,707 B / **20 页** / **11,315 词**；`>5MB` 仅存 `/tmp`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Autoformer**——把**序列分解**从预处理改造成模型内部基本块（`SeriesDecomp`：对输入做 moving-average 得趋势项 `X_t = AvgPool(X)`、残差为季节项 `X_s = X − X_t`，编码器逐层消去趋势、解码器逐层累加趋势），并用 **Auto-Correlation** 替换点级自注意力：基于序列周期性用 FFT 计算自相关 `R(τ)`、取 top-k 个周期 `τ_1..τ_k` 做 sub-series 级依赖发现 + **Time Delay Aggregation** 聚合相似子序列，复杂度 **O(L log L)**；六个真实基准（ETT / Electricity / Exchange / Traffic / Weather / ILI）多变量长期预测（预测长度 96/192/336/720，输入 96；ILI 输入 36）平均 MSE 相对 **−38%**：input-96→336 时 ETT 1.334→0.339（−74%）、Electricity 0.280→0.231（−18%）、Exchange 1.357→0.509（−61%）、Traffic 0.733→0.622（−15%）、Weather 0.455→0.359（−21%），ILI input-36→60 4.882→2.770（−43%）；模型 2 编码层 + 1 解码层。局限：作者自报未复现；非 EDA 领域，但方法直接可迁移到波形/时序感知。 |
+| 与我们工作的关系 | **vision（主 · §07 波形/时序感知）**：分解块 + 周期性自相关适合先从原始采样/时序信号取趋势与周期，而非一上来让 MLLM 看图 ⇒ <b>动作</b>：§07 波形感知先跑「moving-average 分解 + FFT 自相关」基线并报周期估计误差，再与图像问答对比。<br>**zhulong（主 · 消融与成本口径）**：O(L log L) vs 自注意力 O(L²) ⇒ <b>动作</b>：zhulong 线在长序列消融里把「序列长度 × 延迟/显存」列为列，固定输入 96 / 输出 96–720 档。<br>**data（辅 · 时序数据集与预处理）**：ETT/Electricity/Exchange/Traffic/Weather/ILI 六个公开基准与标准化口径 ⇒ <b>动作</b>：data 线登记时序数据集切分、归一化与缺失处理，查与预训练泄漏。<br>**pretrain（辅 · 序列架构）**：分解与子序列聚合思路可做时序/日志预训练目标对照。<br>**harness（辅 · 评测）**：统一报 MSE/MAE 多预测长度曲线，不报单点最好值。<br>**designflow（辅 · 工程日志/波形题）**：用同一「先结构化时序、再问答」路径造可验证波形题。<br>**posttrain / SLM**：无直接实验（显式记「无」）。风险：2021 基准与今日 MLLM 不可直接比较；指标为作者自报。 |
+| 首次收录 | **2026-12-30**（r661） |
+| 核验状态 | 条目级查重 0（`2106.13008` / `Autoformer` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（4 作者；published 2021-06-24 / v5 2022-01-07；cs.LG）；abs 页 `200`；OpenAlex `200`（7,590；W3173539742；conference-paper；2021）；Crossref 无精确记录（题名检索无匹配）；Semantic Scholar `200`（6,728）；PDF arXiv v5 `200`（12,212,707 B / 20 页 / 11,315 词；`%PDF-` + `pdftotext` 核 `O(L log L)` / `Time Delay Aggregation` / `38%` / `1.334→0.339` / `0.280→0.231` / `1.357→0.509` / `0.733→0.622` / `0.455→0.359` / `4.882→2.770`）；xianlun `/abs/2106.13008v1`、`v5` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Autoformer（模型内序列分解 + 基于周期的 Auto-Correlation + O(L log L) + 六基准平均 MSE −38%；input-96→336 ETT −74% 等）→ serves **vision / zhulong / data / pretrain / harness / designflow**；语言（判据=姓名族属+机构）：Haixu Wu 中文、Jiehui Xu 中文、Jianmin Wang 中文、Mingsheng Long 中文（拼音姓名族属 + 清华机构）；未发信：PDF 首页明文 `{whx20,xjh20}@mails.tsinghua.edu.cn` / `{jimwang,mingsheng}@tsinghua.edu.cn`（2021 论文时，仅记录不用于发信）+ 无 xianlun 中文版（`/abs/2106.13008v1`、`v5` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1552. Point Transformer（纯自注意力的 3D 点云骨干 · 向量自注意力 + 可学习相对位置编码 δ · S3DIS Area5 mIoU 70.4 / ModelNet40 93.7% / ShapeNetPart 86.6% · ICCV 2021）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Point Transformer |
+| 作者（前 3） | Hengshuang Zhao · Li Jiang · Jiaya Jia（共 **5** 位，+ Philip Torr · Vladlen Koltun；University of Oxford / The University of Hong Kong / The Chinese University of Hong Kong / Intel Labs〔PDF v2 首页〕；既有 **#296 Hengshuang Zhao / #2536 Jiaya Jia / #2529 Vladlen Koltun** 增补 #1552 代表作；新增 **#4279–#4280** 共 2 人） |
+| 年份 | **2020**（arXiv:2012.09164v2，published 2020-12-16T18:58:56Z / v2 updated 2021-09-26T15:33:47Z，primary cs.CV；PDF v2 11 页） |
+| 会议 / 期刊 | **ICCV 2021**（2021 IEEE/CVF International Conference on Computer Vision，pp.16239–16248；DOI `10.1109/iccv48922.2021.01595`；OpenAlex `conference-paper`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **3,881**（W4214755140；conference-paper；2021；查询日 **2026-12-30**）/ Crossref **2,856**（DOI `10.1109/iccv48922.2021.01595`；2021-10；查询日 **2026-12-30**）/ Semantic Scholar DOI 查询得 **39**（明显偏低，疑记录错配，不采信；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2012.09164v2 ｜ <https://arxiv.org/abs/2012.09164> ｜ DOI <https://doi.org/10.1109/iccv48922.2021.01595> ｜ arXiv DOI <https://doi.org/10.48550/arXiv.2012.09164> ｜ PDF arXiv v2 `200`（10,299,645 B / **11 页** / **7,164 词**；`>5MB` 仅存 `/tmp`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **Point Transformer**——完全基于**自注意力 + 逐点运算**的 3D 点云网络：① 设计对点集（**置换/基数不变**）的 **vector self-attention** 层，借用 subtraction relation，把可训练 **相对位置编码 δ** 同时加到注意力向量 `γ` 与被变换特征 `α` 上（Table 6 位置编码消融）；② 由残差 point transformer block + transition down / up 组成 encoder-decoder，S3DIS 语义分割 Area 5 达 mIoU **70.4% / mAcc 76.5% / OA 90.8%**（首次越过 70%，较此前 SOTA +3.3 mIoU；6-fold 73.5%；参数量 **4.9M** vs KPConv 14.9M / SparseConv 30.1M）；ModelNet40 分类 **93.7%**；ShapeNetPart 部件分割 **86.6%** instance mIoU；消融：vector vs scalar attention 70.4% vs 64.6%（+5.8）、去掉 softmax 归一化明显掉点、邻域 k 与位置编码均有表；训练 SGD momentum 0.9 / wd 1e-4，S3DIS 40K iter（lr 0.5，24K/32K ×0.1），分类/部件 200 epoch（lr 0.05，120/160 ×0.1）。局限：数据集为室内点云/合成物，非 EDA 版图/缺陷；作者自报未复现。 |
+| 与我们工作的关系 | **vision（主 · 3D/几何点云骨干）**：纯注意力 + 相对位置编码适合处理无序点集 ⇒ <b>动作</b>：vision 线在 3D/几何感知任务上把「点云 Transformer vs 体素 CNN」列为同参数/同显存对照，报 mIoU 与延迟。<br>**designflow（主 · 几何/约束题）**：版图/器件几何可表示为点集 ⇒ <b>动作</b>：designflow 线对几何约束题固定采样点数 k 与邻域半径，并把位置编码方式写进题面配置。<br>**zhulong（辅 · 位置编码/邻域消融）**：k 与位置编码消融模板 ⇒ <b>动作</b>：zhulong 线消融表增加「邻域 k / 位置编码有无 / attention 形式」三列。<br>**harness（辅 · 指标）**：mIoU/mAcc/OA 三指标 + 参数规模 ⇒ <b>动作</b>：harness 线几何任务同时报精度与参数量，不只报单一 mIoU。<br>**data（辅 · 数据集切分）**：S3DIS Area5 与 6-fold、ModelNet40、ShapeNetPart 切分口径 ⇒ <b>动作</b>：data 线登记点云采样数与评测协议。<br>**pretrain（辅）**：相对位置编码可并入 3D 自监督预训练；**posttrain / SLM**：无直接实验（显式记「无」）。风险：室内点云与 EDA 版图分布差异大；指标作者自报。 |
+| 首次收录 | **2026-12-30**（r661） |
+| 核验状态 | 条目级查重 0（`2012.09164` / `Point Transformer` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（5 作者；published 2020-12-16 / v2 2021-09-26；cs.CV）；abs 页 `200`；OpenAlex `200`（3,881；W4214755140；conference-paper；2021）；Crossref `200`（2,856；DOI `10.1109/iccv48922.2021.01595`）；Semantic Scholar DOI 查询 39（疑错配，不采信）；PDF arXiv v2 `200`（10,299,645 B / 11 页 / 7,164 词；`%PDF-` + `pdftotext` 核 `70.4` / `76.5` / `90.8` / `73.5` / `93.7` / `86.6` / `4.9M` / `64.6` / `vector self-attention` / `position encoding`）；xianlun `/abs/2012.09164v1`、`v2` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Point Transformer（vector self-attention + 可训练相对位置编码 δ；S3DIS Area5 70.4/76.5/90.8、6-fold 73.5、ModelNet40 93.7、ShapeNetPart 86.6、4.9M 参数；vector vs scalar +5.8）→ serves **vision / designflow / zhulong / harness / data / pretrain**；语言（判据=姓名族属+机构）：Hengshuang Zhao 中文（既有 #296）、Li Jiang 中文、Jiaya Jia 中文（既有 #2536）、Philip Torr 英文（英语姓名族属 + 英国 Oxford 机构）、Vladlen Koltun 俄语称谓问候+英文正文（既有 #2529）；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2012.09164v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1553. Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations（PINN：用自动微分把 PDE 残差作为物理正则/损失，从稀疏观测同时解正问题与反演方程参数 · JCP 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations |
+| 作者（前 3） | Maziar Raissi · Paris Perdikaris · George Em Karniadakis（共 **3** 位；Brown University, Division of Applied Mathematics / University of Pennsylvania, Dept. of Mechanical Engineering and Applied Mechanics〔arXiv Part I / Part II 首页〕；新增 **#4281–#4283** 共 3 人） |
+| 年份 | **2019**（期刊 JCP 378:686–707；预印本为两部分 arXiv:1711.10561v1〔Part I，2017-11-28〕/ arXiv:1711.10566v1〔Part II，2017-11-28〕，primary cs.AI；PDF Part I 22 页、Part II 19 页） |
+| 会议 / 期刊 | **Journal of Computational Physics 378, 686–707 (2019)**（DOI `10.1016/j.jcp.2018.10.045`；OpenAlex `article`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **31,460**（W2899283552；article；2018；查询日 **2026-12-30**）/ Crossref **22,856**（DOI `10.1016/j.jcp.2018.10.045`；2019-02；查询日 **2026-12-30**）/ Semantic Scholar **24,557**（DOI 同；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 期刊 DOI <https://doi.org/10.1016/j.jcp.2018.10.045> ｜ 预印本 arXiv:1711.10561v1（Part I，<https://arxiv.org/abs/1711.10561>）· arXiv:1711.10566v1（Part II，<https://arxiv.org/abs/1711.10566>）｜ PDF Part I `200`（579,300 B / **22 页** / **6,709 词**）+ Part II `200`（4,085,463 B / **19 页** / **5,645 词**；均 `<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **physics-informed neural networks（PINNs）**——用神经网络 `u(t,x;θ)` 同时拟合稀疏观测数据与给定非线性 PDE：① 用**自动微分**对 `u` 求偏导构造残差 `f := u_t + N[u;λ]`，损失 `MSE = MSE_u`（初始/边界观测）+ `MSE_f`（在 `N_f` 个配点上强制 PDE）——**物理项作为正则**，小数据下仍泛化；② 正问题（data-driven solution）：Burgers 方程，`N_u=100` 初始/边界点 + `N_f=10,000` 配点，9 层 20 神经元网络相对 L2 误差可到 **~1e-3 量级**（Table 1 最优 5.6e-04，8 层 40 神经元），并处理 Schrödinger（复值/周期边界）；③ 反问题（data-driven discovery）：把 PDE 系数 `λ` 当可学参数，从带 1% 噪声的观测识别 PDE——Burgers、Navier-Stokes、KdV；Navier-Stokes 干净数据 `λ1/λ2` 误差 **0.078% / 4.67%**（1% 噪声 0.17% / 5.70%），KdV 干净 0.023% / 0.006%（1% 噪声 0.057% / 0.017%），Burgers 对最高 10% 噪声仍稳健；④ 无需网格、可微，可作代理模型/反问题求解器。局限：实验为 1D/2D 经典 PDE 与中等规模网络（9 层 20 神经元 / 5 层等），高维与强非线性 PDE 的配点成本/收敛是难点；论文为 2019 合并版，arXiv 为 2017 Part I/II；作者自报未复现。 |
+| 与我们工作的关系 | **designflow（主 · 物理约束 / 可验证仿真题）**：PDE 残差可当作「可执行判分」的硬约束 ⇒ <b>动作</b>：designflow 线为器件/热/IR-drop 类仿真题预注册「数据拟合误差 + PDE/物理残差」双判据，不允许只拟合观测。<br>**zhulong（主 · 成本/消融口径）**：`N_f` 配点数 × 网络深度 × 精度/反演误差 ⇒ <b>动作</b>：zhulong 线在消融表把「观测点数 N_u / 配点数 N_f / 噪声水平」列为三轴并报误差。<br>**pretrain（主 · 物理正则）**：物理残差作为辅助损失/正则项 ⇒ <b>动作</b>：pretrain 线在小数据/仿真代理任务预注册「仅数据损失 vs 数据+PDE 残差」两臂。<br>**data（辅 · 稀疏观测与配点生成）**：`N_u`、`N_f` 与噪声水平如何生成 ⇒ <b>动作</b>：data 线登记配点采样策略与噪声注入口径，查测试泄漏。<br>**harness（辅 · 物理一致性评测）**：报告数据误差同时报 PDE residual / 参数误差 ⇒ <b>动作</b>：harness 线为物理类任务增「残差守恒」指标。<br>**vision（辅）**：无直接视觉实验（显式记「无」）；可借鉴其「先验约束 + 小数据」思路。**posttrain / SLM**：无直接实验（显式记「无」）。风险：1D/2D 小规模、未见 EDA/器件实测；JCP 与 arXiv 版本差异需对齐。 |
+| 首次收录 | **2026-12-30**（r661） |
+| 核验状态 | 条目级查重 0（`1711.10561` / `1711.10566` / `Physics-informed neural networks` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（Part I / Part II 各 3 作者；published 2017-11-28；cs.AI）；abs 页 2/2 `200`；OpenAlex `200`（31,460；W2899283552；article；JCP；2018/2019）；Crossref `200`（22,856；DOI `10.1016/j.jcp.2018.10.045`）；Semantic Scholar `200`（24,557；同 DOI）；PDF Part I `200`（579,300 B / 22 页 / 6,709 词）+ Part II `200`（4,085,463 B / 19 页 / 5,645 词；`%PDF-` + `pdftotext` 核 `N_u=100` / `N_f=10,000` / `5.6e-04` / `0.078%` / `4.67%` / `0.17%` / `5.70%` / `0.023%` / `0.006%` / `0.057%` / `0.017%` / `10%`）；xianlun `/abs/1711.10561v1`、`/abs/1711.10566v1` 404；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：PINN（PDE 残差 + 自动微分 + 稀疏观测；Burgers N_u=100/N_f=10,000 误差 Table 1 最优 5.6e-04；Navier-Stokes λ 误差 0.078%/4.67%（1% 噪声 0.17%/5.70%）；KdV 0.023%/0.006%；KdV 1% 0.057%/0.017%；对 10% 噪声稳健）→ serves **designflow / zhulong / pretrain / data / harness**；语言（判据=姓名族属+机构）：Maziar Raissi 英文兜底（波斯语姓名族属 + 美国 Brown 机构）、Paris Perdikaris 英文兜底（希腊语姓名族属 + 美国 UPenn 机构）、George Em Karniadakis 英文兜底（希腊语姓名族属 + 美国 Brown 机构）；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/1711.10561v1`、`/abs/1711.10566v1` 404 已核）⇒ 只建档。 |
 
 ---

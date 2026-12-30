@@ -2354,3 +2354,70 @@
 | 核验状态 | 查重 0；arXiv API `200` + atom（2019-09-03 / v3 2020-02-01；cs.CV；WACV 2020；4 作者）；OpenAlex `200`（636 / W2998792441 / conference-paper / 2020；2026-12-29）；Crossref 404；S2 429；PDF v3 `200`（18 页 / 10,422 词，`pdftotext` 核 28.9 million/224,377/80.76%/22.52%/80.47%）；xianlun v1–v3 404。 |
 
 ---
+
+
+
+## r661 体积滚动全文归档（2026-12-30 10:00 时窗）
+
+## 1505. Online Continual Learning with Maximally Interfered Retrieval（MIR：按「预测将被参数更新伤害最大」检索回放样本 · ER-MIR/GEN-MIR · NeurIPS 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Online Continual Learning with Maximally Interfered Retrieval |
+| 作者（前 3） | Rahaf Aljundi · Lucas Caccia · Eugene Belilovsky（共 **7** 位，含 Min Lin / Laurent Charlin / Tinne Tuytelaars；KU Leuven / Mila） |
+| 年份 | **2019**（arXiv:1908.04742v3，2019-08-11 / v3 2019-10-29，cs.LG；无 comment） |
+| 会议 / 期刊 | **NeurIPS 2019**（DOI `10.48550/arXiv.1908.04742`） |
+| 被引数 | OpenAlex **729** / S2 **429** — ≥500 ✔ |
+| arXiv / DOI | arXiv:1908.04742v3 ｜ <https://arxiv.org/abs/1908.04742> ｜ PDF v3 `200`（981,355 B / 15 页 / 7,677 词） |
+| 一句话贡献 | online single-pass 持续学习中不随机回放，而是先做一步虚拟参数更新、检索「预测会被该更新伤害最大」的样本（ER-MIR/GEN-MIR）；MiniImageNet 100 memories/class：acc 25.2 vs ER 24.7、forgetting 18.0 vs 23.5；生成回放 MNIST Split 上 acc/forgetting +2.8%/+2.5%；代码开源。 |
+| 与我们工作的关系 | **zhulong（主 · 负经验检索）**：回放对象由随机改为「最可能被新更新破坏」⇒ §09 Negative Experience 应按干扰度检索 ⇒ <b>动作</b>：经验库检索器加 `predicted_interference` 列，先做 1 步虚拟更新再排序。<br>**harness（主 · 长期评测）**：ACC + Forgetting 双指标、online 单遍口径 ⇒ <b>动作</b>：长期能力曲线同时报旧任务保留与新任务获取，固定 single-pass 协议。<br>**posttrain（辅）**：虚拟更新打分可作在线轨迹进入参数内化前的筛选器。<br>**风险**：① 小规模图像流，不可直接迁移 LLM 轨迹；② 虚拟更新成本未给；③ 仅方法论先例。 |
+| 首次收录 | **2026-12-29**（r645） |
+| 核验状态 | 查重 0；arXiv API `200` + atom（2019-08-11 / v3 2019-10-29；cs.LG；7 作者）；OpenAlex `200`（729 / W2967925425 / conference-paper / 2019；2026-12-29）；Crossref 404；S2 429；PDF v3 `200`（15 页 / 7,677 词，`pdftotext` 核 Table 4 的 24.7/25.2、23.5/18.0 与 +2.8%/+2.5%）；xianlun v1–v3 404。 |
+
+---
+
+---
+## 1506. The Curse of Recursion: Training on Generated Data Makes Models Forget（模型崩溃 Model Collapse：递归训练先尾部消失、逐代收敛到点估计 · Nature 2024 版「AI models collapse when trained on recursively generated data」· arXiv 2305.17493v3）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | The Curse of Recursion: Training on Generated Data Makes Models Forget（Nature 期刊版题名：AI models collapse when trained on recursively generated data） |
+| 作者（前 3） | Ilia Shumailov · Zakhar Shumaylov · Yiren Zhao（共 **6** 位：+ Yarin Gal · Nicolas Papernot · Ross Anderson；University of Oxford / University of Cambridge / Imperial College London / University of Toronto & Vector Institute / University of Edinburgh〔PDF v3 首页〕） |
+| 年份 | **2023**（arXiv:2305.17493v3，2023-05-27 / v3 2024-04-14，cs.LG；comment `Fixed typos in eqn 4,5`）；期刊版 **2024** |
+| 会议 / 期刊 | **Nature 631, 755–759 (2024)**（DOI `10.1038/s41586-024-07566-y`） |
+| 被引数 | OpenAlex **3,650**（W4400949264；article；Nature 2024；查询日 **2026-12-29**）/ Crossref **942**（DOI `10.1038/s41586-024-07566-y`；查询日 **2026-12-29**）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2305.17493v3 ｜ <https://arxiv.org/abs/2305.17493> ｜ 期刊 DOI <https://doi.org/10.1038/s41586-024-07566-y> ｜ 预印本 DOI <https://doi.org/10.48550/arXiv.2305.17493> ｜ PDF arXiv v3 `200`（2,354,065 B / **18 页** / **10,640 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 理论与实证证明**递归训练**（用上一代模型生成数据再训练下一代）造成不可逆的 **Model Collapse**：来自有限采样与函数逼近的误差逐代累积，**先消失分布的尾部**，随后代际行为收敛到点估计（如 GMM 方差逐代收缩、Gen 50 几乎看到完整分布）；在 VAE、GMM 与 **OPT-125m 语言模型**（WikiText-2/Gen 9 文本退化示例）上都能观察到；作者结论：要避免崩溃，训练必须保留对**真实人类生成内容**的访问（α_i 混合比例与 β_i/γ_i 旧代数据直接影响崩溃速度）。 |
+| 与我们工作的关系 | **data（主 · 合成数据/递归训练红线）**：生成数据回灌训练会让尾部与多样性不可逆流失 ⇒ <b>动作</b>：data 线数据卡强制记录「人类 / 模型生成 / 混合比例」三列，并把「每代合成数据占比 α」作为可预注册超参；对同一语料做 1–5 代递归训练小实验，报尾部覆盖（罕见 token/长尾概念）与有效词表。<br>**zhulong（主 · 在线轨迹/自我训练污染）**：在线轨迹与自生成经验若无限回流会复现同一退化 ⇒ <b>动作</b>：zhulong 线把「轨迹回收比例 / 是否保留人类锚点 / 代际数」纳入消融，held-out 测旧任务保留 + 长尾分布。<br>**pretrain（主 · 预训练数据配方）**：预训练语料中合成数据占比与代际深度需设上限 ⇒ <b>动作</b>：pretrain 线预注册「合成占比 {0,10,25,50}% × 代际 {1,2} × 是否混入原始人类数据」小规模对照，报 loss/尾部熵/评测退化。<br>**harness（辅 · 长期监控）**：不能只看均值/抽取样本，要测分布尾部与多样性 ⇒ <b>动作</b>：harness 线在长期迭代评测中增「tail coverage / distinct-n / 稀有 token 召回」指标。 |
+| 首次收录 | **2026-12-29**（r646） |
+| 核验状态 | 查重 0（`Curse of Recursion` / `Model Collapse` / `2305.17493` 0 命中）；arXiv API `200` + atom（2023-05-27 / v3 2024-04-14；cs.LG；6 作者）；OpenAlex `200`（3,650 / W4400949264 / article / Nature 2024 / 631(8022):755–759；2026-12-29）；Crossref `200`（942 / 同 DOI；2026-12-29）；S2 429；PDF v3 `200`（18 页 / 10,640 词，`pdftotext` 核 Model Collapse / OPT-125m / Gen 9 / 50 iterations / irreversible）；xianlun v1–v3 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Model Collapse 机制 + 尾部消失 + 递归训练风险 → serves **data / zhulong / pretrain / harness**；语言：Ilia Shumailov 英文兜底(判据=斯拉夫/希伯来姓名族属与英国 Oxford 机构冲突)、Zakhar Shumaylov 英文兜底(判据=斯拉夫姓名族属 + 英国 Cambridge 机构)、Yiren Zhao 中文(判据=拼音姓名族属 + 英国 Imperial College London 机构；姓名族属优先)、Yarin Gal 英文(既有 #619)、Nicolas Papernot 法文称谓问候+英文正文(既有 #2794)、Ross Anderson 英文(判据=英语姓名族属 + 英国 Cambridge/Edinburgh 机构)；未发信：PDF 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/2305.17493v1`–`v3` 404 已核）⇒ 只建档。 |
+
+---
+
+---
+## 1507. LLM in a flash: Efficient Large Language Model Inference with Limited Memory（权重放 flash、按需调入 DRAM：windowing 复用已激活 neuron + row-column bundling 放大连续读块 · 可跑 2× DRAM 容量 · CPU 4–5× / GPU 20–25× 加速 · ACL 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | LLM in a flash: Efficient Large Language Model Inference with Limited Memory |
+| 作者（前 3） | Keivan Alizadeh · Iman Mirzadeh · Dmitry Belenko（共 **8** 位：+ S. Karen Khatamifard · Minsik Cho · Carlo C Del Mundo · Mohammad Rastegari · Mehrdad Farajtabar；Apple〔PDF v3 首页〕） |
+| 年份 | **2023**（arXiv:2312.11514v3，2023-12-12 / v3 2024-07-30，cs.CL；comment `ACL 2024`） |
+| 会议 / 期刊 | **ACL 2024**（Proceedings of the 62nd Annual Meeting of the ACL, Volume 1: Long Papers，pp.**12562–12584**；DOI `10.18653/v1/2024.acl-long.678`） |
+| 被引数 | OpenAlex **499**（W4402671659；conference-paper；ACL 2024；查询日 **2026-12-29**）/ Crossref **130**（同 DOI；查询日 **2026-12-29**）/ S2 **429**（未取得；查询日 2026-12-29；禁跨源比较）— ⚠️ 距 500 仅差 1，按「存储（DRAM/flash）+ LLM 推理标志性工作」收录 |
+| arXiv / DOI | arXiv:2312.11514v3 ｜ <https://arxiv.org/abs/2312.11514> ｜ DOI <https://doi.org/10.18653/v1/2024.acl-long.678> ｜ 预印本 DOI <https://doi.org/10.48550/arXiv.2312.11514> ｜ PDF arXiv v3 `200`（1,333,354 B / **23 页** / **14,444 词**；<5MB；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 让超过 DRAM 容量的 LLM 把权重存 **flash**、按需读入 **DRAM**：先建「考虑 flash 延迟/带宽/能量特性的 inference cost model」，据此做两件事——① **windowing** 复用已激活 neuron 减少传输量，② **row-column bundling** 把 FFN 上下投影行捆绑成更大连续块（flash 顺序读快、小块读慢）；再配合稀疏感知（OPT-6.7B FFN 稀疏度 97%、Falcon-7B 95%、Llama-2 90% 引用）与上下文自适应加载；在 Apple MacBook M1 Max（1TB SSD）半内存条件下可跑 **2× DRAM 容量**模型，推理速度较 naive loading 在 CPU 提升 **4–5×**、GPU 提升 **20–25×**（摘要口径），并报能耗/量化和 IO 延迟分解。 |
+| 与我们工作的关系 | **harness（主 · 受限内存评测协议）**：在固定 DRAM 预算/半内存/低电量条件下同时报延迟、吞吐与任务精度 ⇒ <b>动作</b>：harness 线端侧/受限内存评测卡强制记录 DRAM 容量、flash 型号、模型精度、batch/seq、延迟分解（compute / load / memory management）与 16-bit/量化口径。<br>**zhulong（主 · 成本口径）**：把「读量（bytes/token）—延迟—能耗」与精度一起纳入成本模型 ⇒ <b>动作</b>：zhulong 线对推理优化策略统一报 per-token latency / energy / bytes loaded，而非只报加速倍数。<br>**pretrain（主 · 权重布局与稀疏/量化）**：FFN 激活稀疏与 row-column bundling 说明布局影响可读性 ⇒ <b>动作</b>：pretrain 线在端侧小模型预训练/剪枝时记录稀疏结构（结构稀疏 vs 非结构化）与存储布局对加载的影响。<br>**designflow（辅 · 端侧部署约束）**：若 EDA 工具链做端侧/本地部署，DRAM↔flash 带宽是设计约束 ⇒ <b>动作</b>：designflow 线在端侧评测中固定内存预算并记录缓存命中/IO 字节。 |
+| 首次收录 | **2026-12-29**（r646） |
+| 核验状态 | 查重 0（`LLM in a flash` / `2312.11514` 0 命中）；arXiv API `200` + atom（2023-12-12 / v3 2024-07-30；cs.CL；8 作者；comment ACL 2024）；OpenAlex `200`（499 / W4402671659 / conference-paper / 2024 / pp.12562–12584；2026-12-29）；Crossref `200`（130 / 同 DOI；2026-12-29）；S2 429；PDF v3 `200`（23 页 / 14,444 词，`pdftotext` 核 2× DRAM、4–5×、20–25×、97% sparsity、OPT 6.7B、M1 Max 1TB）；xianlun v1–v3 404。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DRAM/flash 分层推理 + cost model + windowing + row-column bundling + 能耗/延迟分解 → serves **harness / zhulong / pretrain / designflow**；语言：Keivan Alizadeh / Iman Mirzadeh / S. Karen Khatamifard / Mehrdad Farajtabar 英文兜底(判据=波斯语姓名族属 + 美国 Apple 机构)、Dmitry Belenko 英文兜底(判据=斯拉夫姓名族属 + 美国 Apple 机构)、Minsik Cho 한국어(判据=韩文姓名族属 + 美国 Apple 机构)、Carlo C Del Mundo 英文兜底(判据=西语/菲律宾姓名族属 + 美国 Apple 机构)、Mohammad Rastegari 英文(既有 #2284)；未发信：PDF 明示 `{kalizadehvahid, imirzadeh, d_belenko, skhatamifard, minsik, cdelmundo, mrastegari, farajtabar}@apple.com`（2024 旧邮箱，仅记录、不据此发信）+ 无 xianlun 中文版（`/abs/2312.11514v1`–`v3` 404 已核）⇒ 只建档。 |
+
+---
+
+---
+
+**归档快照（r660 · 2026-12-30 09:00 时窗）**：累计 **1550** 条（r660 +3：#1548 DLRM（arXiv 2019，OpenAlex 1,256）/ #1549 BEVFusion（ICRA 2023，OpenAlex 2,375）/ #1550 Occupancy Networks（CVPR 2019，OpenAlex 4,126）；A 轨今日 5/5 已满（r649）⇒ 0 新收，papers 577；查重 0（PAPERS.md 与 ARCHIVE 均 0 命中）；#1502–#1504 全文移入 `PAPERS_SNAPSHOTS_ARCHIVE.md` 留指针腾体积（r658 快照已在 ARCHIVE）；OpenAlex 3/3 200；Crossref 1/3 精确（#1549 1,358 / #1550 2,565；#1548 无精确记录）；S2 3/3 429；查询日 2026-12-30）。
+
+---
