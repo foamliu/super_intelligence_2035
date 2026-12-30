@@ -113,7 +113,7 @@ def main():
             q, gt = prob["input"], prob["target"]
             prompt = build_prompt(subtask, q)
             inp = tok(prompt, return_tensors="pt", truncation=True, max_length=2048)
-        inp = {k: v.to("cuda") for k, v in inp.items()}
+            inp = {k: v.to("cuda") for k, v in inp.items()}
             t0 = time.time()
             with torch.no_grad():
                 out = model.generate(**inp, max_new_tokens=args.max_new_tokens, do_sample=False, pad_token_id=tok.eos_token_id)
