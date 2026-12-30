@@ -1,5 +1,16 @@
 ﻿# BAIZE_POSTTRAIN_TASK.md
 
+> ## 🔴 用户令 · 2026-12-30 · **650k ckpt 已落盘 NFS，可用于后续实验**
+>
+> **用户原话**：「告诉 posttrain 和 vision，650k 来了」
+>
+> **内容**：`hf_iter_650000` 已落盘 NFS，路径 = `/nas_data/app.e0031982/models/baize2b/hf_iter_650000`
+>
+> **posttrain 可做**：
+> - 用 650k 作为新基座重跑 SFT 实验（对比 600k 基座的效果差异）
+> - 600k 上的最佳配方（sft_balanced_295k）可在 650k 上复跑对比
+> - 也可继续当前 600k 上的实验（metamath_394k / focused_150k），不阻塞
+
 > ## 🔴 用户令 · 2026-12-16 10:5x — **允许重启 `.17` ops relay 来应用修复**（kill 没关系）→ 详见 `MEMORY_POSTTRAIN.md` 顶 · WAITING: 0
 
 > ## 🔴 用户令 · 2026-12-16 08:2x（**本机 ops 中继：若不在 → 拉起来**）— 最高优先

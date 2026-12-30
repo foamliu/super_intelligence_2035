@@ -4,6 +4,19 @@
 
 ---
 
+### 🔴 用户令 · 2026-12-30 · **650k ckpt 已落盘 NFS，可启动 650k pipeline**
+
+> **用户原话**：「告诉 posttrain 和 vision，650k 来了」
+
+> **内容**：`hf_iter_650000` 已落盘 NFS，路径 = `/nas_data/app.e0031982/models/baize2b/hf_iter_650000`
+
+> **vision 可做**：
+> - 用 650k 作为 LLM 主干，跑 RiCEViT 三阶段训练 + 13 benchmark 评测
+> - 与 600k+RiCEViT 基线（13 avg = 19.3%）对比
+> - 同时可按调研报告建议先修评测 bug（CountBench/OCRBench/InfoVQA）再出分
+> - 630k watcher 可改为 650k（650k 已到，无需再等 630k）
+> - GPU7 idle，可立即开工
+
 ### 🔴 用户令 · 2026-12-29 · **调研：如何持续优化 MLLM 在 13 benchmark 上的表现**
 
 > **用户原话**：「安排 vision 做下调研，可否持续优化。比如是否有其他 vision encoder 可以替换，是否有更好的训练数据等」
