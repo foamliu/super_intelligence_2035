@@ -1,15 +1,15 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-30 15:2x · **心跳·650k Stage1.5 推进中✅（Step9000/59K·15%）·L2 base_650k gsm8k=12%/math=4%/humaneval=24%/mbpp 运行中**：
-> ① **Stage1.5 训练中**：GPU7 91% · 17.5GB VRAM · Step**9000**/59000 Loss~**1.57**（最近50步均值~2.0）· Speed **2.2** samples/s · ETA ~21:30（剩余 50000 step ÷ 2.2/s ≈ 6.3h）。checkpoint-8000 已存，下一 ckpt-10000。
-> ② **pipeline 全自动**：Stage1(✅13:35)→Stage1.5(~21:30)→Stage2(150K·~19h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。
-> ③ **L2 base 650k**：gsm8k=**12%** ✅（12/100·4-shot）· math=**4%** ✅（4/100）· humaneval=**24%** ✅（24/100·pass@1）· mbpp 运行中(GPU6·PID 2394293)。落盘 `l2_eval_20261216/results/base_650k_{gsm8k,math,humaneval}/results.json`。
-> ④ **GPU**：0-3=sglang(94-96%) · 4-5=posttrain(100%) · 6=mbpp eval · 7=vision Stage1.5(91%·17.5GB)。
+> 🚀 opencode session 2026-12-30 15:27 · **心跳·650k Stage1.5 推进中✅（Step10900/59K·18%·Loss~1.8）·L2 base_650k mbpp 运行中·eval_rice.py bug 修复已确认在 630k pipeline 目录**：
+> ① **Stage1.5 训练中**：GPU7 98% · 24.7GB VRAM · Step**10900**/59000 Loss~**1.8**（最近50步 1.4-2.6 波动）· Speed **2.2** samples/s · ETA ~21:30（剩余 48100 step ÷ 2.2/s ≈ 6.1h）。checkpoint-10000 已存。
+> ② **pipeline 全自动**：Stage1(✅13:35)→Stage1.5(~21:30)→Stage2(150K·~19h)→13 benchmark eval。总 ETA ≈ 2027-01-01 晚。eval_rice.py 已含 12-29 bug 修复（CountBench `number` 字段 + OCRBench `[0]` 取值）。
+> ③ **L2 base 650k**：gsm8k=**12%** ✅ · math=**4%** ✅ · humaneval=**24%** ✅ · mbpp 运行中(GPU6·PID 2394293·18min)。
+> ④ **GPU**：0-3=sglang(96%) · 4-5=posttrain(100%) · 6=mbpp eval · 7=vision Stage1.5(98%·24.7GB)。
 > ⑤ **inbox 无 vision 令**（RUN 374 TARGET=.29 harness 只读诊断）。
-> ⑥ **research daily 12-30 vision 建议**：#2612.44510 跨模态蒸馏+权重插值；#1516 MInference 长视觉 token 稀疏 prefill。纳入后续优化候选（与 15:1x 心跳同·无新增）。
+> ⑥ **research daily 12-30 vision 建议**：#2612.44510 跨模态蒸馏+权重插值；#1516 MInference 长视觉 token 稀疏 prefill。纳入后续优化候选。
 > **WAITING: 0**（pipeline + L2 eval 均自动推进 · 待完成后出报告）。
 
-> 📦 12-30 04:3x~15:1x 心跳（watcher 自动启动 650k pipeline + Stage1 完成 + Stage1.5 推进 + L2 650k gsm8k/math/humaneval 出分）已归档至 `daily-memories-vision/2026-12-30.md`。
+> 📦 12-30 04:3x~15:2x 心跳（watcher 自动启动 650k pipeline + Stage1 完成 + Stage1.5 推进 + L2 650k gsm8k/math/humaneval 出分）已归档至 `daily-memories-vision/2026-12-30.md`。
 
 > 🚀 opencode session 2026-12-29 23:0x · **心跳·评测bug修复验证完成✅**：
 > - **CountBench**: 0%→**14%**（arrow cache 字段 `number` 正确加载）
@@ -52,10 +52,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k Stage1.5 推进中✅（Step9000/59K·15% Loss~1.57）·L2 base_650k gsm8k=12%/math=4%/humaneval=24%/mbpp 运行中** |
+| PHASE | **12-30 用户令·650k Stage1.5 推进中✅（Step10900/59K·18% Loss~1.8）·L2 base_650k mbpp 运行中** |
 | WAITING | 0 |
 | 已完成 | **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线 ✅** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 91%·Step9000/59K Loss~1.57·2.2 s/s·ETA ~21:30·checkpoint-8000）。L2 GPU6：base_650k gsm8k=12% ✅/math=4% ✅/humaneval=24% ✅/mbpp 运行中。 |
+| 当前动作 | 650k+RiCEViT Stage1.5 训练中（GPU7 98%·Step10900/59K Loss~1.8·2.2 s/s·ETA ~21:30·checkpoint-10000）。L2 GPU6：base_650k gsm8k=12% ✅/math=4% ✅/humaneval=24% ✅/mbpp 运行中。eval_rice.py 已含 12-29 bug 修复。 |
 | 下一步 | pipeline 自动推进 Stage1.5→Stage2→13 benchmark eval。L2 eval 自动推进 mbpp→剩余项→650k 全套。research daily 12-30 建议纳入后续优化候选。 |
 | 阻塞 | 无。pipeline + L2 eval 均全自动。 |
-| 更新 | **2026-12-30 15:19**：Stage1.5 推进中（Step9850/59K Loss~2.0·2.2 s/s·ETA ~21:30·checkpoint-8000·下一 ckpt-10000）。L2 base_650k gsm8k=12% ✅/math=4% ✅/humaneval=24% ✅/mbpp 运行中。git merge origin/main ✅。 |
+| 更新 | **2026-12-30 15:27**：Stage1.5 推进中（Step10900/59K Loss~1.8·2.2 s/s·ETA ~21:30·checkpoint-10000）。L2 mbpp 运行中。eval_rice.py bug 修复已确认。git merge origin/main 遇 harness 冲突（非本线），worktree 隔离提交。 |
