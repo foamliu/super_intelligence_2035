@@ -3467,3 +3467,114 @@
 
 ---
 ---
+
+---
+
+## r677 · 快照滚动归档（2026-12-31 02:00 时窗 · 从 PAPERS.md 移入 r672/r673 快照，原文不改）
+
+**本轮快照（r672 · 2026-12-30 22:00 时窗）**：累计 **1583** 条（r672 +3：#1581 Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research（ACL 2024，arXiv:2402.00159v2；OpenAlex 851 / Crossref 65 / S2 429；PDF v2 64 页 / 36,828 词，9.32MB >5MB 仅 /tmp）/ #1582 Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference（ICML 2024，arXiv:2403.04132v1；OpenAlex 2,533 / Crossref 无精确记录 / S2 429；PDF v1 29 页 / 14,202 词）/ #1583 TravelPlanner: A Benchmark for Real-World Planning with Language Agents（ICML 2024 Spotlight，arXiv:2402.01622v4；OpenAlex 671 / Crossref 无精确记录 / S2 429；PDF v4 24 页 / 14,708 词）；A 轨今日 5/5 已满（r649）⇒ 0 新收（papers 577 不变）；作者网 +31 → 4455（X 252）；发信 413（今日 0/36）；IMAP 121；查询日 2026-12-30）。
+
+**本轮快照（r673 · 2026-12-30 23:00 时窗）**：累计 **1586** 条（r673 +3：#1584 A Survey on Multimodal Large Language Models（National Science Review 11(12):nwae403, 2024，arXiv:2306.13549v4；OpenAlex 2,742 / Crossref 1,024 / S2 429；PDF v4 18 页 / 17,891 词）/ #1585 A Survey on Evaluation of Large Language Models（ACM TIST 15(3):1–45, 2024，arXiv:2307.03109v9；OpenAlex 6,810 / Crossref 3,224 / S2 429；PDF v9 45 页 / 28,107 词）/ #1586 A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions（ACM TOIS 43(2):1–55, 2025，arXiv:2311.05232v2；OpenAlex 8,505 / Crossref 2,857 / S2 429；PDF v2 58 页 / 36,590 词）；A 轨今日 5/5 已满（r649）⇒ 0 新收（papers 577 不变）；作者网 +26 → 4481（X 252）；发信 413（今日 0/36）；IMAP 121；查询日 2026-12-30）。
+
+---
+
+## r677 · 体积滚动全文归档（2026-12-31 02:00 时窗 · #1557–#1561 从 PAPERS.md 移入，原文不改）
+
+## 1557. ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（RRDB 无 BN 块 + RaGAN 相对判别器 + 激活前特征感知损失 · 两阶段训练 + 网络插值 · PIRM2018-SR Challenge region 3 第一 · ECCV 2018 Workshops）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks |
+| 作者（前 3） | Xintao Wang · Ke Yu · Shixiang Wu（共 **9** 位：+ Jinjin Gu · Yihao Liu · Chao Dong · Chen Change Loy · Yu Qiao · Xiaoou Tang；CUHK-SenseTime Joint Lab, The Chinese University of Hong Kong / SIAT-SenseTime Joint Lab, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences / The Chinese University of Hong Kong, Shenzhen / University of Chinese Academy of Sciences / Nanyang Technological University, Singapore〔PDF v2 首页；arXiv API 9 作者；Crossref 8 作者未含 Xiaoou Tang，差异如实记录〕；既有 **#2402 Chao Dong / #1768 Chen Change Loy / #2276 Yu Qiao / #2403 Xiaoou Tang（只留史）** 增补 #1557 代表作；新增 **#4295–#4299** 共 5 人） |
+| 年份 | **2018**（arXiv:1809.00219v2，published 2018-09-01 / v2 updated 2018-09-17，primary cs.CV；comment `To appear in ECCV 2018 workshop. Won Region 3 in the PIRM2018-SR Challenge. Code and models are at https://github.com/xinntao/ESRGAN`；PDF v2 23 页 / 8,048 词） |
+| 会议 / 期刊 | **Computer Vision – ECCV 2018 Workshops**（Lecture Notes in Computer Science，pp.**63–79**，Springer 2019；DOI `10.1007/978-3-030-11021-5_5`；Crossref `book-chapter`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **未查**（本轮 API 返回 `429 daily_budget`（共享 IP 免费配额耗尽，23:38 UTC 重置）；查询日 **2026-12-30**）/ Crossref **2,586**（DOI `10.1007/978-3-030-11021-5_5`；2019；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1809.00219v2 ｜ <https://arxiv.org/abs/1809.00219> ｜ DOI <https://doi.org/10.1007/978-3-030-11021-5_5> ｜ arXiv DOI `10.48550/arXiv.1809.00219` ｜ PDF arXiv v2 `200`（5,513,943 B / **23 页** / **8,048 词**；`>5MB` 仅存 `/tmp`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：系统改 SRGAN 三个关键部分得到 **ESRGAN**：① 网络——提出**无 BatchNorm 的 Residual-in-Residual Dense Block（RRDB）**（多层残差 + 稠密连接，残差缩放 0.2），并给 16 残差块 / 23 RRDB 块两档生成器；② 判别器——采用 **Relativistic average GAN（RaGAN）** 预测「相对真实性」而非绝对值；③ 感知损失——用**激活前（before activation）特征**，对亮度一致性与纹理恢复监督更强；训练两阶段：先 L1 训 PSNR 导向模型（lr 2e-4 每 2e5 更新减半；batch 16，HR patch 128×128），再以其初始化 GAN 阶段（λ=5e-3 / η=1e-2，lr 1e-4 在 50k/100k/200k/300k 减半，Adam β1=0.9 β2=0.999）；训练数据 DIV2K 800 + Flickr2K 2,650 + OST，评测 Set5/Set14/BSD100/Urban100/PIRM self_val；**网络插值**（α 从 0 到 1、步长 0.2）在 PSNR 与感知质量间连续调节（优于图像插值）；论文自报在 **PIRM2018-SR Challenge region 3 获第一名且 perceptual index 最好**（PIRM self_val：ESRGAN PI **2.040** / RMSE **15.15**，EnhanceNet 2.688/15.99，EDSR 5.243/11.16，RCAN 4.831/10.87）；PSNR 导向版（RRDB 23 块，DF2K）Table 2：Set5 **32.73/0.9011**、Set14 28.99/0.7917、BSD100 27.85/0.7455、Urban100 27.03/0.8153、Manga109 31.66/0.9196。局限：4× 单图超分基准与感知指标争议（PI 非标准）；作者自报未复现。 |
+| 与我们工作的关系 | **vision（主 · 超分/图像复原骨干与损失）**：无 BN 的 RRDB + 相对判别器 + 激活前感知损失是图像复原/GAN 事实基线 ⇒ <b>动作</b>：vision 线对 SEM/版图等低质图像做超分/去噪时，预注册「PSNR 导向 vs GAN 感知导向 vs 网络插值 α」三档对照，报 PSNR/SSIM 与下游检测/可读性双列，不只看感知指标。<br>**designflow（主 · 视觉判据与退化链）**：低分辨率/模糊是版图与缺陷图的常见退化 ⇒ <b>动作</b>：designflow 线造视觉题时固定退化核/放大倍率/噪声，并把「可读性/量测误差」列为可执行判据，而非外观评分。<br>**harness（主 · 评测协议）**：PSNR/SSIM 与感知 PI 冲突、亮度偏移需单列 ⇒ <b>动作</b>：harness 线图像质量评测卡同时报全参考指标与无参考指标，记录评测集（Set5/Set14/BSD100/Urban100/Manga109）与颜色空间/Y 通道口径。<br>**data（辅 · 训练数据与旧邮箱/数据卡）**：DIV2K 800 + Flickr2K 2,650 + OST 组合 & 随机翻转/90° 旋转增广 ⇒ <b>动作</b>：data 线登记超分/复原训练数据的来源、许可与增广口径，防与评测集泄漏。<br>**pretrain（辅 · 感知损失/残差缩放）**：激活前特征损失、0.2 残差缩放、无 BN 深层稳定化可借鉴到视觉编码器训练 ⇒ <b>动作</b>：pretrain 线在视觉塔预训练对照中单列「激活前 vs 激活后特征损失」「残差缩放值」两轴。**SLM / zhulong / posttrain**：无直接实验（显式记「无」）。风险：感知导向会牺牲保真度（PSNR 降）；GAN 生成纹理可能「编造」细节，EDA 图像判读场景须防幻觉。 |
+| 首次收录 | **2026-12-30**（r664） |
+| 核验状态 | 条目级查重 0（`ESRGAN` / `Enhanced Super-Resolution` / `1809.00219` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（9 作者；published 2018-09-01 / v2 2018-09-17；cs.CV；comment `ECCV 2018 workshop` / `Won Region 3`）；abs 页 `200`；Crossref `200`（2,586；DOI `10.1007/978-3-030-11021-5_5`；pp.63–79；book-chapter；2019）；OpenAlex `429 daily_budget`（未查）；Semantic Scholar `429`；DOI `200`；PDF arXiv v2 `200`（5,513,943 B / 23 页 / 8,048 词；`%PDF-` + `pdftotext` 核 `RRDB` / `Residual-in-Residual Dense Block` / `RaGAN` / `before activation` / `0.2` / `16` / `23` / `128 × 128` / `2 × 10−4` / `1 × 10−4` / `5 × 10−3` / `1 × 10−2` / `63–79` 未见〔页码来自 Crossref〕 / `2.040` / `15.15` / `32.73` / `0.9011`）；xianlun `/abs/1809.00219v1`、`v2` 404；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ESRGAN（无 BN RRDB + RaGAN 相对判别器 + 激活前感知损失；两阶段 PSNR→GAN；网络插值 α 0–1 步长 0.2；PIRM2018-SR region 3 第一 / PI 2.040；4× 超分）→ serves **vision / designflow / harness / data / pretrain**；语言（判据=姓名族属+机构）：Xintao Wang 中文、Ke Yu 中文、Shixiang Wu 中文、Jinjin Gu 中文、Yihao Liu 中文（拼音姓名族属 + 中国 CUHK/SIAT/CUHK-SZ/UCAS 机构）、Chao Dong 中文（既有 #2402）、Chen Change Loy 中文（既有 #1768）、Yu Qiao 中文（既有 #2276）、Xiaoou Tang 中文（既有 #2403 只留史）；未发信：PDF v2 首页明文 `{wx016,yk017,xtang}@ie.cuhk.edu.hk` / `{sx.wu,chao.dong,yu.qiao}@siat.ac.cn` / `liuyihao14@mails.ucas.ac.cn` / `115010148@link.cuhk.edu.cn` / `ccloy@ntu.edu.sg`（2018 旧邮箱，仅记录，不据此发信）+ 无 xianlun 中文版（`/abs/1809.00219v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1558. Panoptic Segmentation（统一语义 + 实例分割的全景分割任务与 PQ 指标 · PQ = SQ × RQ · 三数据集人机一致性 · CVPR 2019）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Panoptic Segmentation |
+| 作者（前 3） | Alexander Kirillov · Kaiming He · Ross Girshick（共 **5** 位：+ Carsten Rother · Piotr Dollár；Facebook AI Research (FAIR) / HCI/IWR, Heidelberg University, Germany〔PDF v3 首页〕；既有 **#2191 Alexander Kirillov / #24 Kaiming He / #271 Ross Girshick / #2231 Piotr Dollár** 增补 #1558 代表作；新增 **#4300 Carsten Rother** 共 1 人） |
+| 年份 | **2018**（arXiv:1801.00868v3，published 2018-01-03 / v3 updated 2019-04-10，primary cs.CV；comment `accepted to CVPR 2019`；PDF v3 10 页 / 8,601 词） |
+| 会议 / 期刊 | **2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)**, pp.**9396–9405**（DOI `10.1109/CVPR.2019.00963`；Crossref `proceedings-article`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **未查**（本轮 API `429 daily_budget`，共享 IP 配额耗尽；查询日 **2026-12-30**）/ Crossref **1,375**（DOI 同；2019-06；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:1801.00868v3 ｜ <https://arxiv.org/abs/1801.00868> ｜ DOI <https://doi.org/10.1109/CVPR.2019.00963> ｜ arXiv DOI `10.48550/arXiv.1801.00868` ｜ PDF arXiv v3 `200`（3,382,750 B / **10 页** / **8,601 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：提出 **panoptic segmentation（PS）** 任务，把语义分割（每像素类标签）与实例分割（检测并分割每个物体实例）统一：输出格式为**每像素（语义标签 + 实例 id）**，同时覆盖 **stuff（stuff 类忽略 instance id）与 things**；提出统一指标 **panoptic quality（PQ）**：匹配按类独立、IoU>0.5 唯一匹配，`PQ = ΣIoU(TP) / (|TP| + 0.5|FP| + 0.5|FN|) = SQ × RQ`（segmentation quality × recognition quality；默认 α=0.5 的 `RQα` 可调 FP/FN 权重）；在 Cityscapes（5,000：2,975 train / 500 val / 1,525 test）、ADE20k（>25k：20k/2k/3k；research edition 28 stuff + 37 thing 类、98% 像素覆盖）、Mapillary Vistas（25k：18k/2k/5k）上做**人机一致性研究**：人类一致性 Table 1 PQ **69.7 / 67.1 / 57.5**（SQ 84.2/85.8/79.5，RQ 82.1/78.0/71.4）；按尺寸（Table 2）大物体 SQ/RQ 均 >80，小物体 RQ 骤降；机器基线（top 语义+实例系统经 NMS 式去重+thing 优先合并）Table 6：Cityscapes machine PQ **61.2** vs human 69.6、ADE20k **35.6** vs 67.6、Vistas **38.3** vs 57.7（RQ 差距最大）；并用启发式组合验证 PQ 与 AP/IoU 趋势一致、IoU 0.5 匹配下不到 16% 匹配对象 IoU<0.5；COCO 与 Mapillary Vistas 随之开设 PS 赛道（ECCV 2018）。局限：机器基线为启发式组合非端到端模型；人类结果基于小样本双标图；作者自报未复现。 |
+| 与我们工作的关系 | **vision（主 · 分割任务定义与统一判分）**：PS 的「things + stuff 同时报、每像素标签+实例 id」格式直接适配版图/缺陷图（instance=缺陷/元件，stuff=介质/背景）⇒ <b>动作</b>：vision 线为缺陷/版图分割评测预注册「语义 IoU vs 实例 AP vs PQ」三列同报，报每类 PQ 与尺寸分层（S/M/L）。<br>**harness（主 · 可解释统一指标）**：PQ=SQ×RQ 且匹配规则明确（IoU 0.5、one-to-one）⇒ <b>动作</b>：harness 线为分割/定位类题固定匹配阈值与指标实现版本，并要求报 SQ/RQ 分解，禁止只报单一 IoU/准确率。<br>**designflow（主 · 几何-语义联合判分）**：版图/器件识别同时有「类别」与「个体」两面 ⇒ <b>动作</b>：designflow 线为版图/缺陷视觉题用「类标签 + 个体实例」双字段输出格式，并把未标注/歧义区域显式处理（参考 stuff/things 区分）。<br>**data（主 · 数据集分层与标注审计）**：三数据集规模/切分与双标一致性（human PQ 57.5–69.7）⇒ <b>动作</b>：data 线登记分割数据切分、类别数、标注一致性与小物体占比，防小物体 RQ 偏低被均值掩盖。<br>**pretrain（辅 · 视觉表征）**：像素级类+实例标签可作预训练监督信号 ⇒ <b>动作</b>：pretrain 线在视觉预训练任务对照中加入「语义标签 vs 语义+实例标签」两臂。**zhulong / SLM / posttrain**：无直接实验（显式记「无」）。风险：三数据集类别体系差异不可横比 PQ；人机对比样本小；作者自报。 |
+| 首次收录 | **2026-12-30**（r664） |
+| 核验状态 | 条目级查重 0（`Panoptic Segmentation` / `1801.00868` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（5 作者；published 2018-01-03 / v3 2019-04-10；cs.CV；comment accepted to CVPR 2019）；abs 页 `200`；Crossref `200`（1,375；DOI `10.1109/CVPR.2019.00963`；pp.9396–9405；proceedings-article；2019-06）；OpenAlex `429 daily_budget`（未查）；Semantic Scholar `429`；DOI `202`（解析可达）；PDF arXiv v3 `200`（3,382,750 B / 10 页 / 8,601 词；`%PDF-` + `pdftotext` 核 `PQ` / `SQ × RQ` / `0.5` / `69.7` / `67.1` / `57.5` / `84.2` / `82.1` / `9396` 未见〔页码来自 Crossref〕 / `61.2` / `35.6` / `38.3` / `2975` / `500` / `1525` / `28 stuff and 37 thing` / `16%`）；xianlun `/abs/1801.00868v1`、`v3` 404；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Panoptic Segmentation（统一 stuff+things；每像素语义标签+实例 id；PQ=SQ×RQ，IoU 0.5 匹配，`RQα` 可调；Cityscapes/ADE20k/Vistas 人机一致性 PQ 69.7/67.1/57.5 vs 机器 61.2/35.6/38.3；小物体 RQ 骤降）→ serves **vision / harness / designflow / data / pretrain**；语言（判据=姓名族属+机构）：Alexander Kirillov 俄语称谓问候+英文正文（既有 #2191）、Kaiming He 中文（既有 #24）、Ross Girshick 英文（既有 #271）、Carsten Rother 德语称谓问候+英文正文（德语姓名族属 + 德国 Heidelberg 机构）、Piotr Dollár 英文兜底（既有 #2231）；未发信：PDF v3 未列个人明文邮箱 + 无 xianlun 中文版（`/abs/1801.00868v1`、`v3` 404 已核）⇒ 只建档。 |
+
+---
+
+## 1559. Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（随机标签 demonstrations 仅小幅掉点 0–5% · 关键驱动是标签空间/输入分布/格式而非输入-标签映射 · 12 模型 26 数据集 · EMNLP 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work? |
+| 作者（前 3） | Sewon Min · Xinxi Lyu · Ari Holtzman（共 **7** 位：+ Mikel Artetxe · Mike Lewis · Hannaneh Hajishirzi · Luke Zettlemoyer；University of Washington / Meta AI / Allen Institute for AI〔PDF v2 首页〕；既有 **#1772 Sewon Min / #231 Mike Lewis / #206 Hannaneh Hajishirzi / #228 Luke Zettlemoyer** 增补 #1559 代表作；新增 **#4301 Xinxi Lyu / #4302 Ari Holtzman / #4303 Mikel Artetxe** 共 3 人） |
+| 年份 | **2022**（arXiv:2202.12837v2，published 2022-02-25 / v2 updated 2022-10-20，primary cs.CL / cs.AI；comment `17 pages; 12 figures. Published as a conference paper at EMNLP 2022 (long)`；PDF v2 19 页 / 11,514 词） |
+| 会议 / 期刊 | **Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP 2022)**, pp.**11048–11064**（DOI `10.18653/v1/2022.emnlp-main.759`；Crossref `proceedings-article`；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **未查**（本轮 API `429 daily_budget`，共享 IP 配额耗尽；查询日 **2026-12-30**）/ Crossref **600**（DOI 同；2022；查询日 **2026-12-30**）/ Semantic Scholar **429**（限速未取得；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | arXiv:2202.12837v2 ｜ <https://arxiv.org/abs/2202.12837> ｜ DOI <https://doi.org/10.18653/v1/2022.emnlp-main.759> ｜ arXiv DOI `10.48550/arXiv.2202.12837` ｜ PDF arXiv v2 `200`（719,608 B / **19 页** / **11,514 词**；`<5MB`；`%PDF-` + `pdftotext` 已核） |
+| 一句话贡献 | 据摘要/PDF：检验 in-context learning 中 demonstrations 各成分的作用——在 **12 个模型**（GPT-2 / MetaICL / GPT-J / fairseq / GPT-3 族等）与 **26 个数据集**（分类 + 多选；GLUE/SuperGLUE/情感/自然语言推断/问答等）、默认 **k=16** demos、5 随机种子、direct/channel 两种方法上：把 demonstrations 的 gold labels **随机替换**为随机标签后性能仅小幅下降（**0–5% 绝对值**；分类平均 **2.6%**，多选平均 **1.7%**；MetaICL 仅 **0.1–0.9%**），远优于 no demonstrations；关键驱动不是输入-标签映射，而是：① **标签空间**（label space；用标签空间内随机标签 vs 随机英文词：direct 模型掉 **5–16%** 绝对值，channel 模型 0–2%）；② **输入文本分布**（OOD 输入替换掉 **3–16%** 绝对值）；③ **整体格式**（input-label 配对）；另：全部用错误标签仍显著优于无 demonstrations；k 从 4→32 时 gold vs random 差距约 0.8–1.6%（k=4 例外 4.4%）；手动模板下结论一致；meta-training（MetaICL）会放大格式/标签空间等简单成分的依赖。局限：分类/多选任务为主、未覆盖生成式任务；作者自报未复现。 |
+| 与我们工作的关系 | **harness（主 · 示例/提示评测口径）**：评测中 demonstrations 的数量、标签正确性、标签空间与输入分布必须作为**显式变量**，不能只报「few-shot 分数」⇒ <b>动作</b>：harness 线为 agent/工具评测卡增加「k、gold vs 随机标签、标签空间、输入是否同分布、模板、direct/channel」字段，并预注册 no-demo / gold / random 三臂对照。<br>**pretrain（主 · 上下文学习机制）**：ICL 主要依赖格式与分布而非映射 ⇒ <b>动作</b>：pretrain 线分析上下文学习能力时设置「输入分布内 vs OOD」「标签空间有无」消融，避免把 ICL 收益归因为隐式监督。<br>**posttrain（主 · SFT/元训练设计）**：MetaICL 式元训练会强化利用格式等简单成分 ⇒ <b>动作</b>：posttrain 线在指令微调/元训练对照中加入随机标签演示臂，检测是否学成「抄格式」而非任务映射。<br>**zhulong（主 · 消融与经验校验）**：把「标签正确性 × 标签空间 × 输入分布 × 格式」四轴用于经验库/示例库筛选 ⇒ <b>动作</b>：zhulong 线在经验晋升/反例检验里增加「换错误标签/换 OOD 输入」鲁棒性测试，防止把格式记忆当能力。<br>**data（辅 · 示例数据审计）**：26 数据集切分与 k 抽样口径 ⇒ <b>动作</b>：data 线登记 few-shot 示例来源、抽样种子与训练/测试隔离，防演示样本泄漏。<br>**vision / designflow / SLM**：无直接实验（显式记「无」，可借鉴评测卡字段）。风险：结论限于分类/多选与 2022 年模型；生成式任务与 2026 模型待复验；作者自报。 |
+| 首次收录 | **2026-12-30**（r664） |
+| 核验状态 | 条目级查重 0（`Rethinking the Role of Demonstrations` / `2202.12837` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（7 作者；published 2022-02-25 / v2 2022-10-20；cs.CL / cs.AI；comment EMNLP 2022 long）；abs 页 `200`；Crossref `200`（600；DOI `10.18653/v1/2022.emnlp-main.759`；pp.11048–11064；proceedings-article；2022）；OpenAlex `429 daily_budget`（未查）；Semantic Scholar `429`；DOI `200`；PDF arXiv v2 `200`（719,608 B / 19 页 / 11,514 词；`%PDF-` + `pdftotext` 核 `12 different models` / `26 datasets` / `k = 16` / `0–5%` / `2.6%` / `1.7%` / `0.1–0.9%` / `5–16%` / `3–16%` / `0–2%` / `label space` / `distribution of the input text` / `format` / `0.8–1.6%` / `4.4%` / `11048` 未见〔页码来自 Crossref〕）；xianlun `/abs/2202.12837v1`、`v2` 404；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：ICL 演示中 gold labels 非必需（随机标签仅掉 0–5%）；真正驱动是标签空间/输入分布/格式；12 模型 26 数据集 k=16；direct 模型换标签空间掉 5–16%；MetaICL 0.1–0.9% → serves **harness / pretrain / posttrain / zhulong / data**；语言（判据=姓名族属+机构）：Sewon Min 韩文（既有 #1772）、Xinxi Lyu 中文（拼音姓名族属 + 美国 UW 机构）、Ari Holtzman 英文、Mikel Artetxe 西班牙语称谓问候+英文正文（西班牙/巴斯克姓名族属 + 美国 Meta AI 机构）、Mike Lewis 英文（既有 #231）、Hannaneh Hajishirzi 英文兜底（波斯语姓名族属；既有 #206）、Luke Zettlemoyer 英文（既有 #228）；未发信：PDF v2 首页明文 `{sewon,alrope,ahai,hannaneh,lsz}@cs.washington.edu` / `{artetxe,mikelewis}@meta.com`（2022 旧邮箱，仅记录，不据此发信；未逐人对应）+ 无 xianlun 中文版（`/abs/2202.12837v1`、`v2` 404 已核）⇒ 只建档。 |
+
+---
+
+---
+
+## 1560. DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning（面向大规模 CNN/DNN 的专用加速器 · 以访存为中心 · 65nm 452 GOP/s / 3.02 mm² / 485 mW / 比 128-bit 2GHz SIMD 快 117.87×、能耗降 21.08× · ASPLOS 2014）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DianNao: A Small-Footprint High-Throughput Accelerator for Ubiquitous Machine-Learning |
+| 作者（前 3） | Tianshi Chen · Zidong Du · Ninghui Sun（共 **7** 位：+ Jia Wang · Chengyong Wu · Yunji Chen · Olivier Temam；论文时 Institute of Computing Technology (ICT), Chinese Academy of Sciences, Beijing, China / Inria, Saclay, France〔OpenAlex raw affiliations〕；新增 **#4304–#4310** 共 7 人） |
+| 年份 | **2014**（ASPLOS 2014，2014-02-24；无 arXiv） |
+| 会议 / 期刊 | **ASPLOS 2014**（Proceedings of the 19th International Conference on Architectural Support for Programming Languages and Operating Systems）, pp.**269–284**, DOI `10.1145/2541940.2541967`（Crossref `proceedings-article`；同期版本 DOI `10.1145/2644865.2541967` SIGPLAN Notices / `10.1145/2654822.2541967` ACM SIGARCH Comput. Archit. News；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **1,145**（W2152839228；2014；ASPLOS；查询日 **2026-12-30**）/ Crossref **849**（DOI `10.1145/2541940.2541967`；2014-02-24；查询日 **2026-12-30**）/ Semantic Scholar **1,719**（DOI `10.1145/2541940.2541967`；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（会议论文）｜ DOI <https://doi.org/10.1145/2541940.2541967> ｜ 同期 DOI `10.1145/2644865.2541967` / `10.1145/2654822.2541967` ｜ PDF 未取（ACM DL 付费墙；贡献与数字据 OpenAlex `abstract_inverted_index` 摘要逐字，未逐字核原文） |
+| 一句话贡献 | 据 OpenAlex 摘要：DianNao 面向大规模 CNN/DNN 设计专用加速器，核心主张是不能只优化计算部分，必须把**访存（memory）对加速器设计、性能与能耗的影响**放在中心；作者报告在 **65 nm** 版图下，以 **3.02 mm²** 面积、**485 mW** 功耗实现 **452 GOP/s**（突触权重乘与神经元输出加等关键运算）；相比 **128-bit 2 GHz SIMD** 处理器**快 117.87×**、总能耗**降 21.08×**；高吞吐 + 小 footprint 使最先进机器学习算法可部署到从嵌入式到数据中心的广泛系统。局限：工作负载限于 CNN/DNN；数字为作者自报、未复现。 |
+| 与我们工作的关系 | **zhulong（主 · 访存/数据流与成本口径）**：以访存而非只算力为中心，直接对应 KV/存储预算与成本模型 ⇒ <b>动作</b>：zhulong 线把「访存占比 / 外部带宽 / 片上缓存容量」列入加速比报表明细，算力与能耗双列同报。<br>**pretrain（主 · 硬件效率口径）**：65nm / 452 GOP/s / 3.02mm² / 485mW / 117.87× / 21.08× ⇒ <b>动作</b>：pretrain 线在性能基线卡登记工艺节点、面积、功耗与对比基线（128-bit 2GHz SIMD），禁止跨工艺/跨平台横比。<br>**SLM（辅 · 端侧/小模型部署）**：小 footprint + 低功耗是端侧口径 ⇒ <b>动作</b>：SLM 线把「面积 mm² / 功耗 mW / GOP/s」纳入端侧部署预算表。<br>**vision（辅 · 视觉 CNN/DNN 负载）**：加速对象为 CNN/DNN ⇒ <b>动作</b>：vision 线记录视觉主干 FLOPs 与访存比供硬件选型对照。<br>**harness / data / posttrain / designflow**：无直接实验（显式记「无」，可借鉴成本口径）。风险：非 arXiv 会议论文、数字据 OpenAlex 摘要未逐字核 PDF；作者自报未复现。 |
+| 首次收录 | **2026-12-30**（r665） |
+| 核验状态 | 条目级查重 0（`DianNao` / `2541940.2541967` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv（arXiv API 不适用）；OpenAlex `200`（1,145 / W2152839228 / 2014 / ASPLOS / pp.269–284 / 7 作者 / 摘要逐字）；Crossref `200`（849 / `10.1145/2541940.2541967` / proceedings-article / pp.269–284 / 2014-02-24）；Semantic Scholar `200`（1,719 / 同 DOI）；DOI 解析 `403`（ACM DL 付费墙/Cloudflare；DOI 已由 Crossref 记录）；PDF 未取；xianlun 无 arXiv 条目 ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DianNao（大规模 CNN/DNN 专用加速器；访存中心；65nm 452 GOP/s / 3.02 mm² / 485 mW / 比 128-bit 2GHz SIMD 快 117.87× / 能耗降 21.08×）→ serves **zhulong / pretrain / SLM / vision**；语言（判据=姓名族属+机构）：Tianshi Chen 中文、Zidong Du 中文、Ninghui Sun 中文、Jia Wang 中文、Chengyong Wu 中文、Yunji Chen 中文（拼音姓名族属 + 中科院计算所 ICT 机构）、Olivier Temam 法文称谓问候+英文正文（法语姓名族属 + 法国 Inria 机构）；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+## 1561. DaDianNao: A Machine-Learning Supercomputer（多芯片专用机器学习超算 · 把 CNN/DNN 权重放进多芯片片上存储换高内部带宽 · 64 芯片比 GPU 加速 450.65×、能耗降 150.31× · 28nm · MICRO 2014）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DaDianNao: A Machine-Learning Supercomputer |
+| 作者（前 3） | Yunji Chen · Tao Luo · Shaoli Liu（共 **11** 位：+ Shijin Zhang · Liqiang He · Jia Wang · Ling Li · Tianshi Chen · Zhiwei Xu · Ninghui Sun · Olivier Temam；论文时 SKL of Computer Architecture, ICT, CAS, China / University of CAS / Inner Mongolia University / Inria, Saclay, France〔OpenAlex raw affiliations〕；既有 **#4304 Tianshi Chen / #4306 Ninghui Sun / #4307 Jia Wang / #4309 Yunji Chen / #4310 Olivier Temam** 增补 #1561 代表作；新增 **#4311–#4316** 共 6 人） |
+| 年份 | **2014**（MICRO 2014，2014-12；无 arXiv） |
+| 会议 / 期刊 | **MICRO 2014**（2014 47th Annual IEEE/ACM International Symposium on Microarchitecture）, pp.**609–622**, DOI `10.1109/MICRO.2014.58`（Crossref `proceedings-article`；期刊扩展版 DaDianNao: A Neural Network Supercomputer, IEEE Transactions on Computers 66(1):73–88 (2017), DOI `10.1109/TC.2016.2574353`, Crossref 152 单列不合计；查询日 **2026-12-30**） |
+| 被引数 | OpenAlex **1,748**（W2048266589；2014；MICRO；查询日 **2026-12-30**）/ Crossref **1,171**（DOI `10.1109/MICRO.2014.58`；查询日 **2026-12-30**；期刊扩展版 152 单列）/ Semantic Scholar **1,484**（DOI `10.1109/MICRO.2014.58`；查询日 **2026-12-30**；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | 无 arXiv（会议论文）｜ DOI <https://doi.org/10.1109/MICRO.2014.58> ｜ 期刊扩展版 DOI `10.1109/TC.2016.2574353` ｜ PDF 未取（IEEE/ACM 付费墙；贡献与数字据 OpenAlex `abstract_inverted_index` 摘要逐字，未逐字核原文） |
+| 一句话贡献 | 据 OpenAlex 摘要：面向 CNN/DNN 设计**多芯片（multi-chip）专用机器学习超算架构**；核心洞见是「CNN/DNN 的内存占用虽大，但未超出多芯片系统的片上存储能力」⇒ 可得到极高内部带宽与低外部通信、以合理面积代价实现高度并行。在最大已知神经网络层的子集上，**64 芯片系统相比 GPU 加速 450.65×、平均能耗降 150.31×**；节点用 **28 nm** 完成 place & route（定制存储 + 计算单元 + 工业级互连）。局限：面向最大已知层子集；作者自报未复现。 |
+| 与我们工作的关系 | **zhulong（主 · 存储层次/片上容量约束）**：把「权重放片上 / 多芯片大内存」作为主线 ⇒ <b>动作</b>：zhulong 线按片上容量与片间带宽分档做 KV/权重放置对照，报外部通信量而非只报算力。<br>**pretrain（主 · 多芯片/分布式训练口径）**：450.65× vs GPU、150.31× 能耗、28nm、64 芯片 ⇒ <b>动作</b>：pretrain 线在集群性能卡登记芯片数、工艺节点、片上容量与互连，禁止跨系统横比。<br>**SLM（辅 · 权重驻留层级）**：权重驻留片上/多芯片方案 ⇒ <b>动作</b>：SLM 线把「权重驻留层级（片上/片外/存储）」纳入成本模型。<br>**vision（辅 · CNN/DNN 层并行）**：CNN/DNN 层的并行切分 ⇒ <b>动作</b>：vision 线记录卷积/DNN 层的内存占用与并行切分方式。<br>**harness / data / posttrain / designflow**：无直接实验（显式记「无」，可借鉴成本口径）。风险：非 arXiv、数字据 OpenAlex 摘要未核 PDF；作者自报未复现。 |
+| 首次收录 | **2026-12-30**（r665） |
+| 核验状态 | 条目级查重 0（`DaDianNao` / `MICRO.2014.58` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv（arXiv API 不适用）；OpenAlex `200`（1,748 / W2048266589 / 2014 / MICRO / pp.609–622 / 11 作者 / 摘要逐字）；Crossref `200`（1,171 / `10.1109/MICRO.2014.58` / proceedings-article / pp.609–622 / 2014-12；扩展版 152）；Semantic Scholar `200`（1,484 / 同 DOI）；DOI 解析 `202`；PDF 未取；xianlun 无 arXiv 条目 ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中；查询日 2026-12-30。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DaDianNao（多芯片 CNN/DNN 超算；片上大存储换内部带宽；64 芯片比 GPU 快 450.65× / 能耗降 150.31×；28nm）→ serves **zhulong / pretrain / SLM / vision**；语言（判据=姓名族属+机构）：Yunji Chen / Tao Luo / Shaoli Liu / Shijin Zhang / Liqiang He / Jia Wang / Ling Li / Tianshi Chen / Zhiwei Xu / Ninghui Sun 中文（拼音姓名族属 + 中科院计算所 ICT 等中国机构）、Olivier Temam 法文称谓问候+英文正文（法语姓名族属 + 法国 Inria 机构，既有 #4310）；未发信：无 arXiv 中文版 + PDF 未取未见个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+

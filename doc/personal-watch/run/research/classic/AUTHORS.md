@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 02:0x · r677 · 02:00 时窗）**：作者 **4578** 人（编号最大 **4578**，本轮 **+36**）：`#1596 VoxelNet` → 新 **#4543 Yin Zhou / #4544 Oncel Tuzel**（2；Apple Inc；只建档）；`#1597 MLPerf Inference Benchmark` → 新 **#4545–#4577**（33；Harvard / Intel / Google / Microsoft / Facebook / NVIDIA / Qualcomm / Stanford 等 28 家机构；只建档；既有 **#1261 Vijay Janapa Reddi / #1237 Christine Cheng / #1254 David Kanter / #1236 Peter Mattson / #1265 Carole-Jean Wu / #1238 Cody Coleman / #1239 Greg Diamos / #1263 Tom St. John / #1256 Jeffery Liao / #980 Francisco Massa / #209 Paulius Micikevicius / #1259 Gennady Pekhimenko / #1240 Hanlin Tang / #1266 Lingjie Xu** 增补 #1597 代表作）；`#1598 MobileViT` → 新 **#4578 Sachin Mehta**（1；Apple；只建档；既有 **#2284 Mohammad Rastegari** 增补 #1598 代表作）；X 已核验 **252** 不变（新 36 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 01:0x · r676 · 01:00 时窗）**：作者 **4542** 人（编号最大 **4542**，本轮 **+20**）：`#1593 Hybrid computing using a neural network with dynamic external memory（DNC）` → 新 **#4523 Malcolm Reynolds / #4524 Tim Harley / #4525 Ivo Danihelka / #4526 Agnieszka Grabska-Barwińska / #4527 Tiago Ramalho / #4528 John Agapiou / #4529 Yori Zwols / #4530 Georg Ostrovski / #4531 Adam Cain / #4532 Helen King / #4533 Christopher Summerfield**（11；论文时 DeepMind, London；只建档；既有 **#408 Alex Graves / #3904 Greg Wayne / #2655 Sergio Gómez Colmenarejo / #3876 Edward Grefenstette / #3801 Adrià Puigdomènech Badia / #3874 Karl Moritz Hermann / #3879 Phil Blunsom / #31 Koray Kavukcuoglu / #30 Demis Hassabis** 增补 #1593 代表作）；`#1594 A simple neural network module for relational reasoning` → 新 **#4534 Adam Santoro / #4535 David Raposo / #4536 David G. T. Barrett / #4537 Mateusz Malinowski**（4；DeepMind, London；只建档；既有 **#677 Razvan Pascanu / #638·#2496 Peter Battaglia / #1729·#1835 Timothy Lillicrap** 增补 #1594 代表作）；`#1595 Dynamic Graph CNN for Learning on Point Clouds` → 新 **#4538 Yue Wang（MIT）/ #4539 Yongbin Sun / #4540 Sanjay E. Sarma / #4541 Michael M. Bronstein / #4542 Justin M. Solomon**（5；论文时 MIT / UC Berkeley / Imperial College London / USI Lugano；只建档；既有 **#290·#552 Ziwei Liu** 增补 #1595 代表作；⚠️ #4538 Yue Wang（MIT）与 #572 Yue Wang（Salesforce/CodeT5）同名不同人，未合并）；X 已核验 **252** 不变（新 20 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 00:2x · r675 · 00:00 时窗补轮）**：作者 **4522** 人（编号最大 **4522**，本轮 **+6**）：`#1590 Progressive Neural Architecture Search` → 新 **#4517 Chenxi Liu / #4518 Maxim Neumann / #4519 Wei Hua / #4520 Jonathan Huang**（4；论文时 JHU / Google AI / Stanford；只建档；既有 **#445 Barret Zoph / #605 Jonathon Shlens / #1793 Li-Jia Li / #1795 Fei-Fei Li / #2136 Alan Yuille / #2702 Kevin Murphy** 增补 #1590 代表作）；`#1591 Spectral Networks and Locally Connected Networks on Graphs` → 0 新（**#1805 Joan Bruna / #1804 Wojciech Zaremba / #1797 Arthur Szlam / #109 Yann LeCun** 均既有，增补 #1591 代表作）；`#1592 Generating Sentences from a Continuous Space` → 新 **#4521 Luke Vilnis / #4522 Rafal Jozefowicz**（2；论文时 UMass Amherst / Google Brain；只建档；既有 **#2178 Samuel R. Bowman / #1871 Andrew M. Dai / #486 Samy Bengio / #36 Oriol Vinyals** 增补 #1592 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 00:0x · r674 · 00:00 时窗）**：作者 **4516** 人（编号最大 **4516**，本轮 **+35**）：A 轨 5 篇 → 新 19 位（#4482–#4500：Toner 4 / ZeroLattice 3 / EchoCUA 5〔Jimmy Lin 既有 #617 增补〕/ Tell Only What You Know 5 / Hidden in the Picture 2）；`#1587 AlphaCodium` → 新 **#4501 Tal Ridnik / #4502 Dedy Kredo / #4503 Itamar Friedman**（3；CodiumAI）；`#1588 Design2Code` → 新 **#4504 Chenglei Si / #4505 Yanzhe Zhang / #4506 Ryan Li / #4507 Ruibo Liu / #4508 Diyi Yang**（5；既有 **#3263 Zhengyuan Yang** 增补 #1588 代表作）；`#1589 RepoCoder` → 新 **#4509 Fengji Zhang / #4510 Bei Chen / #4511 Yue Zhang（CityU/Microsoft，与 #4471 Westlake 同名未合并） / #4512 Jacky Keung / #4513 Jin Liu / #4514 Daoguang Zan / #4515 Yi Mao / #4516 Jian-Guang Lou**（8；既有 **#2324 Weizhu Chen** 增补 #1589 代表作）；X 已核验 **252** 不变（新 35 人均未找到 X，不猜）。
@@ -3254,7 +3255,7 @@
 |:--|:--|
 | 姓名 | Paulius Micikevicius（立陶宛语族姓名 + 美国机构 ⇒ 英文信；立陶宛语不作外发语言） |
 | 机构 | **NVIDIA**（`1710.03740` 一作，B 轨 #227） |
-| 代表论文 | **Mixed Precision Training**（`1710.03740`）· 后续 FP8 / 低精度格式工作（本轮未核，故不列具体条目） |
+| 代表论文 | **Mixed Precision Training**（`1710.03740`）· 后续 FP8 / 低精度格式工作（本轮未核，故不列具体条目） · **MLPerf Inference Benchmark（#1597 第30作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | **`pauliusm@nvidia.com`**（来源：PDF **首页明文**，`1710.03740v3` 第 1 页作者块；⚠️ **2017 年地址** ⇒ 按令发信前须先核现行主页，🚫 不得直接沿用） |
 | 主页 | **未找到**（本轮未取到可核个人页） |
 | X 账号 | **未核验**（`x.com` `000`） |
@@ -13241,7 +13242,7 @@
 |:--|:--|
 | 姓名 | Francisco Massa（姓名族属属葡/英 ⇒ 英文） |
 | 机构 | 据公开信息 **Meta AI（FAIR）**（现职未逐字核） |
-| 代表论文 | PyTorch（**#854**） |
+| 代表论文 | PyTorch（**#854**） · **MLPerf Inference Benchmark（#1597 第28作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜） |
 | 主页 | 未核到现行个人主页 |
 | X 账号 | 未找到 X（不猜） |
@@ -16568,7 +16569,7 @@
 |:--|:--|
 | 姓名 | Peter Mattson（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
 | 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，一作/通讯） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，一作/通讯） · **MLPerf Inference Benchmark（#1597 第4作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | petermattson@google.com（PDF 首页通讯地址，论文内地址，未在现行官方页二次核验）⇒ 不据此发信 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16581,7 +16582,7 @@
 |:--|:--|
 | 姓名 | Christine Cheng（`语言=待核(判据=姓名族属 + 美国机构 Intel；未发信)`） |
 | 机构 | 论文时 **Intel**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二作） · **MLPerf Inference Benchmark（#1597 第2作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（`x.com/cchristinecheng` 404，不猜） |
@@ -16594,7 +16595,7 @@
 |:--|:--|
 | 姓名 | Cody Coleman（`语言=英文(判据=英语姓名族属 + 美国机构 Stanford University；未发信)`） |
 | 机构 | 论文时 **Stanford University**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三作） · **MLPerf Inference Benchmark（#1597 第12作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（`@CodyColeman` 经核为同名他人〔bio 自述 Farmer/MSU〕，不登记） |
@@ -16607,7 +16608,7 @@
 |:--|:--|
 | 姓名 | Greg Diamos（`语言=英文(判据=英语姓名族属 + 美国机构 Landing AI；未发信)`） |
 | 机构 | 论文时 **Landing AI**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，四作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，四作） · **MLPerf Inference Benchmark（#1597 第15作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16620,7 +16621,7 @@
 |:--|:--|
 | 姓名 | Hanlin Tang（`语言=待核(判据=姓名族属 + 美国机构 Intel；未发信)`） |
 | 机构 | 论文时 **Intel**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，七作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，七作） · **MLPerf Inference Benchmark（#1597 第37作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16802,7 +16803,7 @@
 |:--|:--|
 | 姓名 | David Kanter（`语言=英文(判据=英语姓名族属 + 美国机构 Real World Technologies；未发信)`） |
 | 机构 | 论文时 **Real World Technologies**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十一作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十一作） · **MLPerf Inference Benchmark（#1597 第3作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16828,7 +16829,7 @@
 |:--|:--|
 | 姓名 | Jeffery Liao（`语言=待核(判据=拼音姓名族属 + 美国机构 Synopsys；未发信)`） |
 | 机构 | 论文时 **Synopsys**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十三作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十三作） · **MLPerf Inference Benchmark（#1597 第26作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16867,7 +16868,7 @@
 |:--|:--|
 | 姓名 | Gennady Pekhimenko（`语言=待核(判据=东欧姓名族属 + 加拿大机构 University of Toronto；未发信)`） |
 | 机构 | 论文时 **University of Toronto / Vector Institute**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十七作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十七作） · **MLPerf Inference Benchmark（#1597 第32作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16893,7 +16894,7 @@
 |:--|:--|
 | 姓名 | Vijay Janapa Reddi（`语言=英文(判据=印度姓名族属 + 美国机构 Harvard University；未发信)`） |
 | 机构 | 论文时 **Harvard University**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十九作）· Pin: Building Customized Program Analysis Tools with Dynamic Instrumentation（**#997**，PLDI '05，pp.190–200，八作；论文时 University of Colorado / Intel Corporation〔OpenAlex〕） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，二十九作）· Pin: Building Customized Program Analysis Tools with Dynamic Instrumentation（**#997**，PLDI '05，pp.190–200，八作；论文时 University of Colorado / Intel Corporation〔OpenAlex〕） · **MLPerf Inference Benchmark（#1597 第1作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16919,7 +16920,7 @@
 |:--|:--|
 | 姓名 | Tom St. John（`语言=英文(判据=英语姓名族属 + 美国机构 Tesla；未发信)`） |
 | 机构 | 论文时 **Tesla**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十一作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十一作） · **MLPerf Inference Benchmark（#1597 第23作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16945,7 +16946,7 @@
 |:--|:--|
 | 姓名 | Carole-Jean Wu（`语言=待核(判据=姓名族属 + 美国机构 Facebook；未发信)`） |
 | 机构 | 论文时 **Facebook**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十三作） · DLRM（**#1548** 九作；arXiv:1906.00091v1） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十三作） · DLRM（**#1548** 九作；arXiv:1906.00091v1） · **MLPerf Inference Benchmark（#1597 第6作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -16958,7 +16959,7 @@
 |:--|:--|
 | 姓名 | Lingjie Xu（`语言=待核(判据=拼音姓名族属 + 中国机构 Alibaba；未发信)`） |
 | 机构 | 论文时 **Alibaba**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十四作） |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十四作） · **MLPerf Inference Benchmark（#1597 第41作；ISCA 2020，arXiv:1911.02549v2）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -30435,7 +30436,7 @@
 |:--|:--|
 | 姓名 | Mohammad Rastegari（`语言=英文(判据=波斯语族姓名 + 美国 Allen Institute for AI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
-| 代表论文 | XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（**#1219** 一作；ECCV 2016，DOI 10.1007/978-3-319-46493-0_32，arXiv:1603.05279v4） · LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 七作/共 8 位；ACL 2024，pp.12562–12584；arXiv:2312.11514v3；论文时 Apple） |
+| 代表论文 | XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（**#1219** 一作；ECCV 2016，DOI 10.1007/978-3-319-46493-0_32，arXiv:1603.05279v4） · LLM in a flash: Efficient Large Language Model Inference with Limited Memory（**#1507** 七作/共 8 位；ACL 2024，pp.12562–12584；arXiv:2312.11514v3；论文时 Apple） · **MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer（#1598 第2作；ICLR 2022，arXiv:2110.02178v2）** |
 | 邮箱 | PDF 首页明文 `mohammadr@allenai.org`（2016；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -60642,3 +60643,473 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1801.07829`、`v1`、`v2` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+---
+
+### 4543. Yin Zhou（待跟踪（只建档）· **#1596** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yin Zhou（`语言=中文(判据=华人姓名族属 + 美国 Apple 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Apple Inc（论文时；PDF v1 首页 / OpenAlex） |
+| 代表论文 | VoxelNet: End-to-End Learning for Point Cloud Based 3D Object Detection（**#1596** 一作；CVPR 2018，DOI 10.1109/CVPR.2018.00472，arXiv:1711.06396v1） |
+| 邮箱 | PDF 明文 `yzhou3@apple.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1711.06396`、`v1` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4544. Oncel Tuzel（待跟踪（只建档）· **#1596** 第2作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oncel Tuzel（`语言=英文兜底(判据=土耳其姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | Apple Inc（论文时；PDF v1 首页 / OpenAlex） |
+| 代表论文 | VoxelNet: End-to-End Learning for Point Cloud Based 3D Object Detection（**#1596** 第2作；CVPR 2018，DOI 10.1109/CVPR.2018.00472，arXiv:1711.06396v1） |
+| 邮箱 | PDF 明文 `otuzel@apple.com`（仅记录、不据此发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1711.06396`、`v1` 404 已核）+ 仅记录 PDF 明文邮箱（不据此发信） ⇒ 只建档。 | |
+
+### 4545. Guenther Schmuelling（待跟踪（只建档）· **#1597** 第5作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guenther Schmuelling（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 美国 Microsoft 机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第5作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4546. Brian Anderson（待跟踪（只建档）· **#1597** 第7作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Brian Anderson（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | Google（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第7作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4547. Maximilien Breughe（待跟踪（只建档）· **#1597** 第8作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maximilien Breughe（`语言=英文兜底(判据=姓名族属不确定 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | NVIDIA（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第8作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4548. Mark Charlebois（待跟踪（只建档）· **#1597** 第9作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Charlebois（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + 美国 Qualcomm 机构；未发信)`） |
+| 机构 | Qualcomm（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第9作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4549. William Chou（待跟踪（只建档）· **#1597** 第10作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Chou（`语言=中文(判据=华人姓名族属 + 美国 Qualcomm 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Qualcomm（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第10作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4550. Ramesh Chukka（待跟踪（只建档）· **#1597** 第12作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ramesh Chukka（`语言=英文兜底(判据=印度姓名族属 + 美国 Intel 机构；未发信)`） |
+| 机构 | Intel（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第12作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4551. Sam Davis（待跟踪（只建档）· **#1597** 第13作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sam Davis（`语言=英文(判据=英语姓名族属 + 美国 Myrtle 机构；未发信)`） |
+| 机构 | Myrtle（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第13作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4552. Pan Deng（待跟踪（只建档）· **#1597** 第14作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pan Deng（`语言=中文(判据=拼音姓名族属 + 美国 Landing AI 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Landing AI（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第14作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4553. Jared Duke（待跟踪（只建档）· **#1597** 第16作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jared Duke（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | Google（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第16作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4554. Dave Fick（待跟踪（只建档）· **#1597** 第17作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dave Fick（`语言=英文(判据=英语姓名族属 + 美国 Mythic 机构；未发信)`） |
+| 机构 | Mythic（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第17作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4555. J. Scott Gardner（待跟踪（只建档）· **#1597** 第18作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | J. Scott Gardner（`语言=英文(判据=英语姓名族属 + 美国 Advantage Engineering 机构；未发信)`） |
+| 机构 | Advantage Engineering（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第18作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4556. Itay Hubara（待跟踪（只建档）· **#1597** 第19作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Itay Hubara（`语言=英文兜底(判据=希伯来姓名族属 + 以色列/美国 Habana Labs 机构；未发信)`） |
+| 机构 | Habana Labs（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第19作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4557. Sachin Idgunji（待跟踪（只建档）· **#1597** 第20作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sachin Idgunji（`语言=英文兜底(判据=印度姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | NVIDIA（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第20作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4558. Thomas B. Jablin（待跟踪（只建档）· **#1597** 第21作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas B. Jablin（`语言=英文(判据=英语姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | Google（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第21作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4559. Jeff Jiao（待跟踪（只建档）· **#1597** 第22作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jeff Jiao（`语言=中文(判据=华人姓名族属 + 中国 Alibaba T-Head 机构；未发信)`） |
+| 机构 | Alibaba T-Head（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第22作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4560. Pankaj Kanwar（待跟踪（只建档）· **#1597** 第24作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pankaj Kanwar（`语言=英文兜底(判据=印度姓名族属 + 美国 Google 机构；未发信)`） |
+| 机构 | Google（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第24作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4561. David Lee（待跟踪（只建档）· **#1597** 第25作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Lee（`语言=英文兜底(判据=姓名族属冲突/不确定 + 美国 Facebook 机构；未发信)`） |
+| 机构 | Facebook（formerly at MediaTek）（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第25作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4562. Anton Lokhmotov（待跟踪（只建档）· **#1597** 第27作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anton Lokhmotov（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 + 英国 dividiti 机构；未发信)`） |
+| 机构 | dividiti（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第27作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4563. Peng Meng（待跟踪（只建档）· **#1597** 第29作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Meng（`语言=中文(判据=拼音姓名族属 + 中国 Tencent 机构；未发信)`） |
+| 机构 | Tencent（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第29作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4564. Colin Osborne（待跟踪（只建档）· **#1597** 第31作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Colin Osborne（`语言=英文(判据=英语姓名族属 + 英国 Arm 机构；未发信)`） |
+| 机构 | Arm（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第31作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4565. Arun Tejusve Raghunath Rajan（待跟踪（只建档）· **#1597** 第33作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arun Tejusve Raghunath Rajan（`语言=英文兜底(判据=印度姓名族属 + 美国 Intel 机构；未发信)`） |
+| 机构 | Intel（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第33作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4566. Dilip Sequeira（待跟踪（只建档）· **#1597** 第34作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dilip Sequeira（`语言=英文兜底(判据=印度/葡裔姓名族属 + 美国 NVIDIA 机构；未发信)`） |
+| 机构 | NVIDIA（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第34作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4567. Ashish Sirasao（待跟踪（只建档）· **#1597** 第35作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashish Sirasao（`语言=英文兜底(判据=印度姓名族属 + 美国 Xilinx 机构；未发信)`） |
+| 机构 | Xilinx（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第35作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4568. Fei Sun（待跟踪（只建档）· **#1597** 第36作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fei Sun（`语言=中文(判据=华人姓名族属 + 中国 Alibaba 机构；未发信)`） |
+| 机构 | Alibaba（formerly at Facebook）（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第36作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4569. Michael Thomson（待跟踪（只建档）· **#1597** 第38作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Thomson（`语言=英文(判据=英语姓名族属 + 美国 Centaur Technology 机构；未发信)`） |
+| 机构 | Centaur Technology（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第38作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4570. Frank Wei（待跟踪（只建档）· **#1597** 第39作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Frank Wei（`语言=中文(判据=华人姓名族属 + 中国 Alibaba Cloud 机构；未发信)`） |
+| 机构 | Alibaba Cloud（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第39作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4571. Ephrem Wu（待跟踪（只建档）· **#1597** 第40作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ephrem Wu（`语言=中文(判据=华人姓名族属 + 美国 Xilinx 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Xilinx（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第40作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4572. Koichi Yamada（待跟踪（只建档）· **#1597** 第42作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Koichi Yamada（`语言=日本語(判据=日文姓名族属 + 美国 Intel 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Intel（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第42作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4573. Bing Yu（待跟踪（只建档）· **#1597** 第43作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bing Yu（`语言=中文(判据=华人姓名族属 + 美国 Facebook 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Facebook（formerly at MediaTek）（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第43作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4574. George Yuan（待跟踪（只建档）· **#1597** 第44作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | George Yuan（`语言=中文(判据=华人姓名族属 + 美国 NVIDIA 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | NVIDIA（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第44作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4575. Aaron Zhong（待跟踪（只建档）· **#1597** 第45作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aaron Zhong（`语言=中文(判据=华人姓名族属 + 中国 Alibaba T-Head 机构；未发信)`） |
+| 机构 | Alibaba T-Head（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第45作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4576. Peizhao Zhang（待跟踪（只建档）· **#1597** 第46作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peizhao Zhang（`语言=中文(判据=拼音姓名族属 + 美国 Meta/Facebook 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | Meta/Facebook（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第46作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4577. Yuchen Zhou（待跟踪（只建档）· **#1597** 第47作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuchen Zhou（`语言=中文(判据=拼音姓名族属 + 美国 General Motors 机构；🚫 不因美国机构判英文；未发信)`） |
+| 机构 | General Motors（论文时；PDF v2 首页脚注 / OpenAlex） |
+| 代表论文 | MLPerf Inference Benchmark（**#1597** 第47作；ISCA 2020，DOI 10.1109/ISCA45697.2020.00045，arXiv:1911.02549v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/1911.02549`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
+
+### 4578. Sachin Mehta（待跟踪（只建档）· **#1598** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sachin Mehta（`语言=英文兜底(判据=印度姓名族属 + 美国 Apple 机构；未发信)`） |
+| 机构 | Apple（论文时；PDF v2 首页 / OpenAlex） |
+| 代表论文 | MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer（**#1598** 一作；ICLR 2022，arXiv:2110.02178v2） |
+| 邮箱 | 未找到公开邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；未发信：xianlun 无中文版（`/abs/2110.02178`、`v1`、`v2` 404 已核）+ 无公开邮箱 ⇒ 只建档。 | |
