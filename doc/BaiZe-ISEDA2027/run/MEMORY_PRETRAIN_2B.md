@@ -1,5 +1,5 @@
 WAITING: 0
-> 📋 **心跳（12:58·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~654000 推进中/700000**（master.log 12:58 仍写·step **7.81–8.12s≈8.0s**（偶发 9.36s）·TFLOP/s 775–928·tail 400 行 0 NaN/inf/skip ✅）·**ckpt 652000 ✅ 已落盘（08:27）→654000 途中/未落盘**（`latest_checkpointed_iteration.txt`=652000·`iter_0654000` 未生成·ETA ~12:5x 临近）·**inbox 无 pretrain 令**（RUN 373/374 均 TARGET .29=harness 只读诊断，非本线；`.last_run_id.12`=372）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ COMPLETE Avg=20.5%**·train 进程活（`train.sh` 1987411·torchrun 2003902·`pretrain_launcher.py` 2011677/2011678·`.12` rank0 + `.29` rank1 16 卡·blockwise FP8·flash·WSD lr=1e-3）·`.12` relay v2 活（PID **693857**·ppid=1·13d）·**eval 在 `.29`**（`.12` 无 autoq ✅ 已核）·`.12` 内存 avail **43G**（total 2015G）·PageTables≈**680.1G**（713180708 kB·S2 32-worker 固有·内存根治待 S3/Decay 令 B，S2 期不动）·next ckpt/eval **654000**
+> 📋 **心跳（13:02·12-30·无新令·训练健康✅）**：训练**未崩**·iter **~654000→656000 推进中/700000**（master.log 13:02 仍写·step **7.81–8.12s≈8.0s**（偶发 9.36s）·TFLOP/s 775–928·tail 400 行 0 NaN/inf/skip ✅）·**ckpt 654000 ✅ 已落盘（13:01，`successfully saved checkpoint from iteration 654000`）**（`latest_checkpointed_iteration.txt`=654000·`iter_0654000` 已生成）·**inbox 无 pretrain 令**（RUN 373/374 均 TARGET .29=harness 只读诊断，非本线；`.last_run_id.12`=372）·**L1 650000 ✅ Avg=61.75% / L2 650000 ✅ COMPLETE Avg=20.5%**·train 进程活（`train.sh`/torchrun/`pretrain_launcher.py` 46 进程·`.12` rank0 + `.29` rank1 16 卡·blockwise FP8·flash·WSD lr=1e-3）·`.12` relay v2 活（PID **693857**·ppid=1）·**eval 在 `.29`**（`.12` 无 autoq ✅）·`.12` 内存 avail **45G**（total 2015G）·PageTables≈**680.2G**（713213644 kB·S2 32-worker 固有·内存根治待 S3/Decay 令 B，S2 期不动）·next ckpt/eval **656000**
 > 📦 12:55 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 12:49 心跳已归档 → daily-memories/2026-12-30.md。
 > 📦 12:45 心跳已归档 → daily-memories/2026-12-30.md。
@@ -112,3 +112,10 @@ WAITING: 0
 **MiniCPM5-2B 参照线**（12-11令·llama.cpp·limit=100）：L1 Avg=66.12% / L2 Avg=58.50% · 交付: pretrain/minicpm5_2b_l1_l2_reference.json · 报告已含参照线虚线
 **当前数据口径**: TSV=`configs/blend_s2_preblend.tsv`(9src) · cursor=`cursor_offsets_350k_120shard.json` · 9src/120shard/web40/code40/math20
 **下一步**: 监控训练健康·iter=~654000 途中（next ckpt 654000 即将落盘，~8.0s/步）·**L1 650000 ✅ Avg=61.75%；L2 650000 ✅ COMPLETE Avg=20.5%**·无新令（`.last_run_id.12`=372，RUN 372=通知别线·373/374 均 TARGET 29=harness，非本线）·next eval **654000（L1/L2 待 autoq 拾取，`.29` autoq sleeping 等 654000）**·**内存根治（S3/Decay 起训前改 dataloader 代码 3 条 + num_workers 4→2）为下一阶段待办，S2 期不动**·git 本线走 worktree 隔离提交（共享树有别线 rebase/autostash 残留，不碰）
+
+## 进度快照（#654k 途中 iter · 2026-12-30 13:02 巡检）· WAITING=0
+
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 当前 iter=**~654000（ckpt 654000 ✅ 13:01 落盘）→656000 推进中/700000（ETA ~2027-01-03 下午）**（master.log=/tmp/baize_s1_baize2b_master.log 仍写·step 稳态 **7.81–8.12s≈8.0s**·TFLOP/s 775–928·tail 0 NaN/skip·两机 16 卡全跑 `.12`=rank0 + `.29`=rank1）· **raw ckpt 最新=654000 ✅·next 656000** · **L1 650000 ✅ Avg=61.75
+## 进度快照（#654k 途中 iter · 2026-12-30 13:02 巡检）· WAITING=0
+
+**production 状态**：**🟢 S2 训练长跑中（9src/120shard + cursor offset）** · 当前 iter=**~654000（ckpt 654000 ✅ 13:01 落盘）→656000 推进中/700000（ETA ~2027-01-03 下午）**（master.log 仍写·step 稳态 **7.81–8.12s≈8.0s**·TFLOP/s 775–928·tail 0 NaN/skip·两机 16 卡全跑 `.12`=rank0 + `.29`=rank1）· **raw ckpt 最新=654000 ✅·next 656000** · **L1 650000 ✅ Avg=61.75%** · **L2 650000 ✅ COMPLETE Avg=20.5%** · blockwise FP8·flash·WSD lr=1e-3 · **⚠️ eval 已迁 `.29`（`.12` 无 autoq ✅）；`.29` autoq 活（sleeping 等 654000/656000）；`.12` 内存 `available ~45G`·PageTables≈680G（713213644 kB·S2 32-worker 固有，内存根治待 S3/Decay 令 B，S2 期不动）**
