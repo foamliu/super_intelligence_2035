@@ -130,11 +130,6 @@ class PiTB(TBBaseAgent):
             f'  }}\n'
             f'}}\n'
         )
-        from pathlib import Path
-        import tempfile
-        with tempfile.NamedTemporaryFile(mode="w", suffix="_models.json", delete=False) as f:
-            f.write(models_config)
-            config_local = Path(f.name)
         # models.json MUST live at $HOME/.pi/agent so pi registers the gw
         # provider.  ADB runs the agent as uid 1000 (HOME=/home/agent), TB
         # 2.1/4.0 as root (HOME=/root) — writing a fixed /root path fails for
@@ -143,8 +138,22 @@ class PiTB(TBBaseAgent):
             command='getent passwd "$(id -u)" | cut -d: -f6'
         )
         home = (home_res.stdout or "").strip() or "/root"
-        await environment.exec(command=f"mkdir -p {home}/.pi/agent")
-        await environment.upload_file(config_local, f"{home}/.pi/agent/models.json")
+        # FIX (2026-12-31): upload_file docker-cp's the config AS ROOT
+        # (root:root 0600), so a non-root ADB agent (uid 1000) cannot READ it —
+        # pi then reports "Unknown provider gw".  Write the config via a `cat`
+        # heredoc AS the agent user (same proven pattern as qiming.py) so file
+        # ownership matches the running uid.
+        write_result = await environment.exec(
+            command=(
+                f"mkdir -p {home}/.pi/agent && "
+                f"cat > {home}/.pi/agent/models.json <<'PMF_EOF'\n"
+                f"{models_config}\n"
+                f"PMF_EOF\n"
+                f"test -s {home}/.pi/agent/models.json && echo WROTE || echo FAIL"
+            )
+        )
+        if "WROTE" not in (write_result.stdout or ""):
+            raise RuntimeError("failed to write models.json inside container")
 
         # Try pi directly, fall back to node cli.js.  --api-key is a DUMMY key;
         # the real key is injected by gw_proxy (which pi reaches via baseURL).

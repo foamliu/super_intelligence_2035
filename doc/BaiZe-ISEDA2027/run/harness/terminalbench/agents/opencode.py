@@ -121,11 +121,6 @@ class OpenCodeTB(TBBaseAgent):
             f'  }}\n'
             f'}}\n'
         )
-        from pathlib import Path
-        import tempfile
-        with tempfile.NamedTemporaryFile(mode="w", suffix="_opencode.json", delete=False) as f:
-            f.write(config_content)
-            config_local = Path(f.name)
         # config MUST live at $HOME/.config/opencode so opencode loads the gw
         # provider.  ADB runs the agent as uid 1000 (HOME=/home/agent), TB
         # 2.1/4.0 as root (HOME=/root) — a fixed /root path is invisible to a
@@ -135,8 +130,23 @@ class OpenCodeTB(TBBaseAgent):
             command='getent passwd "$(id -u)" | cut -d: -f6'
         )
         home = (home_res.stdout or "").strip() or "/root"
-        await environment.exec(command=f"mkdir -p {home}/.config/opencode")
-        await environment.upload_file(config_local, f"{home}/.config/opencode/opencode.json")
+        # FIX (2026-12-31): upload_file docker-cp's the config AS ROOT
+        # (root:root 0600), so a non-root ADB agent (uid 1000) cannot READ it —
+        # opencode then falls back to the default provider (err_XXXX "Unexpected
+        # server error", 0 gw_proxy requests).  Write the config via a `cat`
+        # heredoc AS the agent user (same proven pattern as qiming.py) so file
+        # ownership matches the running uid.
+        write_result = await environment.exec(
+            command=(
+                f"mkdir -p {home}/.config/opencode && "
+                f"cat > {home}/.config/opencode/opencode.json <<'OCFG_EOF'\n"
+                f"{config_content}\n"
+                f"OCFG_EOF\n"
+                f"test -s {home}/.config/opencode/opencode.json && echo WROTE || echo FAIL"
+            )
+        )
+        if "WROTE" not in (write_result.stdout or ""):
+            raise RuntimeError("failed to write opencode.json inside container")
 
         cmd = (
             f"opencode run "
