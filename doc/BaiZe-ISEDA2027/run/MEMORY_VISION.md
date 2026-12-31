@@ -1,12 +1,12 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 04:45 · **心跳·双 pipeline 正常训练中·SigLIP2 Stage2 step 38900/150K（25.9%·4.3 s/s·ETA ~11:20 Jan 1·auto eval×2 后）+ augmented v2 step 60100/70074（85.7%·1.7 s/s·ETA ~06:00 Jan 1·watcher PID 3628365 存活·auto eval 后）**。inbox 无 vision 新令。
-> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·19GB GPU·99% util·Stage1+1.5 已完成·step 38900/150K·loss ~1.1-2.6·576 num_patches·4.3 samples/s·pipeline 脚本自带 13-bench eval×2 后）：
-> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·26GB GPU·100% util·step 60100/70074 85.7%·1601 num_patches·1.7 samples/s·LR 2.46e-07（cosine 尾段）·OOM 非致命·**watcher PID 3628365 存活**：训练退出后自动跑 13-bench eval on GPU7）：
-> ③ **inbox 无 vision 新令**（RUN 373/374 = .29 harness 线只读诊断）
-> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(19GB·99%) · 7=augmented v2(26GB·100%)
+> 🚀 opencode session 2027-01-01 04:55 · **心跳·双 pipeline 正常训练中·SigLIP2 Stage2 step 41050/150K（27.4%·4.3 s/s·ETA ~12:00 Jan 1·auto eval×2 后）+ augmented v2 step 61000/70074（87.0%·1.7 s/s·ETA ~06:30 Jan 1·watcher PID 3628365 存活·auto eval 后）**。inbox 无 vision 新令。
+> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·22GB GPU·99% util·Stage1+1.5 已完成·step 41050/150K·loss 0.3-3.9·576 num_patches·4.3 samples/s·pipeline 脚本 PID 3368862 自带 13-bench eval×2 后）：
+> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·27GB GPU·100% util·step 61000/70074 87.0%·1601 num_patches·1.7 samples/s·LR 2.04e-07（cosine 尾段）·OOM 非致命·**watcher PID 3628365 存活**：训练退出后自动跑 13-bench eval on GPU7）：
+> ③ **inbox 无 vision 新令**（最后更新 12-27·无 vision 专项）
+> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(22GB·99%) · 7=augmented v2(27GB·100%)
 > ⑤ **磁盘**：/nas_data 14TB avail（90% used）·本地盘 294GB free
-> ⑥ **research daily 12-31 已扫**：vision 相关建议为通用参考（VLM 隐写检测 / Design2Code），当前 MLLM 训练阶段无直接可执行项
+> ⑥ **650k ckpt 已确认落盘** `/nas_data/app.e0031982/models/baize2b/hf_iter_650000`（650k+RiCEViT pipeline 已于 12-31 完成 ✅）
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
@@ -106,10 +106,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：SigLIP2 Stage2 训练中 🔄（GPU6·PID 3551306·step 38900/150K 25.9%·4.3 s/s·ETA ~11:20 Jan 1）+ augmented v2 训练中 🔄（GPU7·step 60100/70074 85.7%·1.7 s/s·ETA ~06:00 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：SigLIP2 Stage2 训练中 🔄（GPU6·PID 3551306·step 41050/150K 27.4%·4.3 s/s·ETA ~12:00 Jan 1）+ augmented v2 训练中 🔄（GPU7·step 61000/70074 87.0%·1.7 s/s·ETA ~06:30 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 Stage1+1.5 完成 ✅（avg loss=1.7215）** · **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | SigLIP2 Stage 2 训练中（GPU6·PID 3551306·19GB·99% util·step 38900/150K 25.9%·loss ~1.1-2.6·4.3 samples/s·ckpt-38000@04:08·auto 13-bench eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·26GB·100% util·step 60100/70074 85.7%·ckpt-60000@04:26·1.7 samples/s·LR 2.46e-07 cosine 尾段·OOM 非致命·watcher PID 3628365 存活·auto 13-bench eval 后）。 |
-| 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 Stage2 完成后对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 当前动作 | SigLIP2 Stage 2 训练中（GPU6·PID 3551306·22GB·99% util·step 41050/150K 27.4%·loss 0.3-3.9·4.3 samples/s·ckpt-40000@04:32·auto 13-bench eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·27GB·100% util·step 61000/70074 87.0%·ckpt-60000@04:26·1.7 samples/s·LR 2.04e-07 cosine 尾段·OOM 非致命·watcher PID 3628365 存活·auto 13-bench eval 后）。 |
+| 下一步 | augmented v2 ETA ~06:30 → auto 13-bench eval → 检查是否解决 InfoVQA 遗忘。SigLIP2 Stage2 ETA ~12:00 → auto eval×2 → 对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 04:45**：SigLIP2 Stage2 step 38900/150K 25.9%·4.3 s/s·ETA ~11:20 Jan 1。augmented v2 step 60100/70074 85.7%·1.7 s/s·ETA ~06:00 Jan 1。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2027-01-01 04:55**：SigLIP2 Stage2 step 41050/150K 27.4%·4.3 s/s·ETA ~12:00 Jan 1。augmented v2 step 61000/70074 87.0%·1.7 s/s·ETA ~06:30 Jan 1。inbox 无 vision 新令。磁盘 14TB free。 |
