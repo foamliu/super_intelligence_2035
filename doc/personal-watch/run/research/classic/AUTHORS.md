@@ -172,9 +172,11 @@
 
 > 📦 早期各轮增量/计数快照（31 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r703 体积滚动归档（2027-01-01）」；原文不改。
 
-> **当前计数（2027-01-01 04:xx · r704 · 04:00 时窗）**：作者 **5002** 人（编号最大 **5002**，本轮 **+10**）：`#1674 Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators` → 新 **#4993 Yann Dubois / #4994 Balázs Galambosi**（2；既有 #62/#524 Percy Liang / #4714 Tatsunori Hashimoto 增补 #1674 代表作）；`#1675 Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs` → 新 **#4995 Miao Xiong / #4996 Zhiyuan Hu / #4997 Xinyang Lu / #4998 Yifei Li / #4999 Jie Fu / #5000 Bryan Hooi**（6；既有 #610 Junxian He 增补 #1675 代表作）；`#1676 M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation` → 新 **#5001 Jianlv Chen / #5002 Kun Luo**（2；既有 #4199 Shitao Xiao / #4201 Peitian Zhang / #4202 Defu Lian / #4200 Zheng Liu 增补 #1676 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> 📦 早期计数快照（1 条，r704）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r706 体积滚动归档（2027-01-01）」；原文不改。
 
 > **当前计数（2027-01-01 05:xx · r705 · 05:00 时窗）**：作者 **5008** 人（编号最大 **5008**，本轮 **+6**）：`#1677 RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models` → 新 **#5003 Yun-Da Tsai**（1；既有 #12/#153/#331 Mingjie Liu、#11/#332 Haoxing Ren 增补 #1677 代表作）；`#1678 DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model` → 新 **#5004 Yi Liu（CUHK，⚠️ 与 #3678/#4231 同名不同人，未合并）/ #5005 Changran Xu / #5006 Yunhao Zhou / #5007 Zeju Li**（4；既有 #438 Qiang Xu 增补 #1678 代表作）；`#1679 MegaBlocks: Efficient Sparse Training with Mixture-of-Experts` → 新 **#5008 Trevor Gale**（1；既有 #281 Deepak Narayanan / #1268 Cliff Young / #346 Matei Zaharia 增补 #1679 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
+> **当前计数（2027-01-01 06:xx · r706 · 06:00 时窗）**：作者 **5020** 人（编号最大 **5020**，本轮 **+12**）：`#1680 Matryoshka Representation Learning` → 新 **#5009 Aditya Kusupati / #5010 Gantavya Bhatt / #5011 Aniket Rege / #5012 Matthew Wallingford / #5013 Aditya Sinha / #5014 Vivek Ramanujan / #5015 William Howard-Snyder / #5016 Kaifeng Chen / #5017 Sham Kakade / #5018 Prateek Jain**（10；既有 #205 Ali Farhadi 增补 #1680 代表作）；`#1681 Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates` → 0 新（既有 #359 Taku Kudo 增补 #1681 代表作）；`#1682 CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge` → 新 **#5019 Alon Talmor / #5020 Nicholas Lourie**（2；既有 #2439 Jonathan Herzig / #2459 Jonathan Berant 增补 #1682 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > 📦 早期各轮计数快照（5 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r704 体积滚动归档（2027-01-01）」；原文不改。
 
@@ -3159,7 +3161,7 @@
 |:--|:--|
 | 姓名 | Ali Farhadi（波斯语族姓名 ⇒ 英文信） |
 | 机构 | **University of Washington（Paul G. Allen School）+ Allen Institute for AI（Ai2）**（OLMoE 资深作者，B 轨 #223） |
-| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（#1219 末位；ECCV 2016，arXiv:1603.05279v4）** · **Editing Models with Task Arithmetic**（**#1495** 七作；ICLR 2023，arXiv:2212.04089v3） |
+| 代表论文 | **OLMoE: Open Mixture-of-Experts Language Models**（`2409.02060`）· **YOLOv3**（`1804.02767`，B 轨 **#1209**，末位作者）· Molmo · Model soups（**#1139** 八作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · **XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks（#1219 末位；ECCV 2016，arXiv:1603.05279v4）** · **Editing Models with Task Arithmetic**（**#1495** 七作；ICLR 2023，arXiv:2212.04089v3） · **Matryoshka Representation Learning（#1680 末位；NeurIPS 2022）** |
 | 邮箱 | **`ali@cs.washington.edu`**（UW 官方人员页 <https://www.cs.washington.edu/people/faculty/ali> `200` / 113,422 B，页内明文） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/ali>（`200`） |
 | X 账号 | **未找到**（本轮未取得可核验 handle；🚫 不猜） |
@@ -5115,7 +5117,7 @@
 |:--|:--|
 | 姓名 | Taku Kudo（工藤拓）（`语言=日本語(判据=日文姓名族属 + 日本姓名；机构 Google 日本相关)`） |
 | 机构 | **Google**（SentencePiece 作者；论文期 Google Research） |
-| 代表论文 | **SentencePiece**（`1808.06226`，B 轨 #392，一作）· **Subword Regularization**（`1804.10959`，B 轨表内） |
+| 代表论文 | **SentencePiece**（`1808.06226`，B 轨 #392，一作）· **Subword Regularization**（`1804.10959`，B 轨 **#1681**，一作；ACL 2018） |
 | 邮箱 | **未找到当前明文**（GitHub 个人页 `https://github.com/taku910` `HTTP 200` / 167,121 B 无 `mailto:`；未发现可核个人主页 ⇒ 不用论文旧地址、不猜） |
 | 主页 | **未找到**（仅 GitHub `github.com/taku910`，`200` / 167,121 B，`itemprop="name"` = `Taku Kudo`） |
 | X 账号 | **@taku910**（跨平台双源 2026-11-24 21:0x：GitHub 个人页 `github.com/taku910`（`200` / 167,121 B，`itemprop="name"` = `Taku Kudo`）+ 代理抓 `x.com/taku910` `200` / 143,680 B，`og:title` = `Taku Kudo (@taku910) on X`；`og:description` 为空已如实记） |
@@ -32400,7 +32402,7 @@
 |:--|:--|
 | 姓名 | Jonathan Herzig（`语言=英文(判据=希伯来姓名族属 Jonathan Herzig + 以色列 Tel-Aviv University / Google Research 机构；英文兜底)；未发信`） |
 | 机构 | 论文时 Google Research / School of Computer Science, Tel-Aviv University〔PDF 首页〕；现况未核 |
-| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 一作；arXiv:2004.02349v2 / ACL 2020） |
+| 代表论文 | TAPAS: Weakly Supervised Table Parsing via Pre-training（**#1253** 一作；arXiv:2004.02349v2 / ACL 2020）· **CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge**（**#1682** 共同一作；NAACL 2019，arXiv:1811.00937v2） |
 | 邮箱 | PDF 首页明文 `jherzig@google.com`（2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32660,7 +32662,7 @@
 |:--|:--|
 | 姓名 | Jonathan Berant（`语言=英文(判据=希伯来姓名族属 Jonathan Berant + Tel Aviv University 机构；未发信)`） |
 | 机构 | 论文时 Tel Aviv University〔OpenAlex〕；现况未核 |
-| 代表论文 | Diagonal State Spaces are as Effective as Structured State Spaces（**#1260** 三作；arXiv:2203.14343v3 / NeurIPS 2022） |
+| 代表论文 | Diagonal State Spaces are as Effective as Structured State Spaces（**#1260** 三作；arXiv:2203.14343v3 / NeurIPS 2022）· **CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge**（**#1682** 末位作者；NAACL 2019，arXiv:1811.00937v2） |
 | 邮箱 | PDF 首页未见个人明文邮箱（不猜）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -67079,5 +67081,185 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点同 #1679；未发信：xianlun 无中文版（`/abs/2211.15841` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5009. Aditya Kusupati（待跟踪（只建档）· Matryoshka Representation Learning #1680 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Kusupati（`语言=英文(判据=印度姓名族属 + University of Washington / Google Research；英文兜底；未发信)`） |
+| 机构 | University of Washington / Google Research（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 共同一作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | PDF v4 首页明文 `kusupati@cs.washington.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5010. Gantavya Bhatt（待跟踪（只建档）· Matryoshka Representation Learning #1680 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gantavya Bhatt（`语言=英文(判据=印度姓名族属 + University of Washington；英文兜底；未发信)`） |
+| 机构 | University of Washington（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 共同一作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5011. Aniket Rege（待跟踪（只建档）· Matryoshka Representation Learning #1680 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aniket Rege（`语言=英文(判据=印度姓名族属 + University of Washington；英文兜底；未发信)`） |
+| 机构 | University of Washington（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 共同一作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5012. Matthew Wallingford（待跟踪（只建档）· Matryoshka Representation Learning #1680 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Wallingford（`语言=英文(判据=英语姓名族属 + University of Washington；未发信)`） |
+| 机构 | University of Washington（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 四作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5013. Aditya Sinha（待跟踪（只建档）· Matryoshka Representation Learning #1680 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Sinha（`语言=英文(判据=印度姓名族属 + Google Research；英文兜底；未发信)`） |
+| 机构 | Google Research（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 五作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5014. Vivek Ramanujan（待跟踪（只建档）· Matryoshka Representation Learning #1680 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vivek Ramanujan（`语言=英文(判据=印度姓名族属 + University of Washington；英文兜底；未发信)`） |
+| 机构 | University of Washington（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 六作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5015. William Howard-Snyder（待跟踪（只建档）· Matryoshka Representation Learning #1680 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | William Howard-Snyder（`语言=英文(判据=英语姓名族属 + University of Washington；未发信)`） |
+| 机构 | University of Washington（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 七作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5016. Kaifeng Chen（待跟踪（只建档）· Matryoshka Representation Learning #1680 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaifeng Chen（`语言=中文(判据=拼音姓名族属 + Google Research；不因美国机构判英文)；未发信`） |
+| 机构 | Google Research（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 八作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5017. Sham Kakade（待跟踪（只建档）· Matryoshka Representation Learning #1680 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sham Kakade（`语言=英文(判据=印度姓名族属 + Harvard University；英文兜底；未发信)`） |
+| 机构 | Harvard University（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 九作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5018. Prateek Jain（待跟踪（只建档）· Matryoshka Representation Learning #1680 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prateek Jain（`语言=英文(判据=印度姓名族属 + Google Research；英文兜底；未发信)`） |
+| 机构 | Google Research（PDF v4 首页）；现况未核 |
+| 代表论文 | **Matryoshka Representation Learning**（**#1680** 十作；NeurIPS 2022，arXiv:2205.13147v4） |
+| 邮箱 | PDF v4 首页明文 `prajain@google.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1680；未发信：xianlun 无中文版（`/abs/2205.13147` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5019. Alon Talmor（待跟踪（只建档）· CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge #1682 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alon Talmor（`语言=英文(判据=希伯来姓名族属 + Tel-Aviv University / Allen Institute for AI；英文兜底；未发信)`） |
+| 机构 | School of Computer Science, Tel-Aviv University / Allen Institute for Artificial Intelligence（PDF v2 首页）；现况未核 |
+| 代表论文 | **CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge**（**#1682** 共同一作；NAACL 2019，arXiv:1811.00937v2） |
+| 邮箱 | PDF v2 首页明文 `alontalmor@mail.tau.ac.il`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1682；未发信：xianlun 无中文版（`/abs/1811.00937` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5020. Nicholas Lourie（待跟踪（只建档）· CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge #1682 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas Lourie（`语言=英文(判据=英语姓名族属 + Allen Institute for AI；未发信)`） |
+| 机构 | Allen Institute for Artificial Intelligence（PDF v2 首页）；现况未核 |
+| 代表论文 | **CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge**（**#1682** 三作；NAACL 2019，arXiv:1811.00937v2） |
+| 邮箱 | PDF v2 首页明文 `nicholasl@allenai.org`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1682；未发信：xianlun 无中文版（`/abs/1811.00937` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
 
 ---
