@@ -1336,8 +1336,63 @@
   <tr><td>r697 增量</td><td>B 轨 +3 → 1655（#1653 SemDeDup / #1654 DeepSeek-Coder-V2 / #1655 Qwen2-Audio）；OpenAlex 3/3 <code>200</code>（491 / 739 / 1,564，直连 <code>--noproxy '*'</code>；DOI 查询；搜索接口 429 daily_budget）；Crossref 3/3 <code>404</code>（arXiv DOI 无记录）；Semantic Scholar 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（42,338 / 46,775 / 44,655 B）；PDF 3/3 <code>200</code>（#1653 34 页 / 14,205 词 / 18,814,320 B〔&gt;5 MiB 仅 /tmp〕；#1654 19 页 / 8,114 词 / 396,316 B；#1655 16 页 / 5,437 词 / 1,644,312 B）；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +20 → 4842；发信 413；IMAP 119；归档 #1637–#1640 后 PAPERS 5,215,012 B / AUTHORS 5,107,288 B。</td></tr>
 </table>
 
+
+<h3 class="sec">r698 增量经典论文（B 轨 +3 → 1658 · #1656–#1658）</h3>
+
+<div class="card">
+  <h4>#1656 Scalability in Perception for Autonomous Driving: Waymo Open Dataset <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Pei Sun · Henrik Kretzschmar · Xerxes Dotiwalla 等 25 位（Waymo LLC / Google LLC）</td></tr>
+    <tr><th>出处</th><td>CVPR 2020 pp.2443–2451，DOI <code>10.1109/CVPR42600.2020.00252</code>（OpenAlex W3035172746）；arXiv:1912.04838v7（2019-12-10 / v7 2020-05-12，cs.CV）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>5,944</b>（W3035172746）· Crossref <b>3,442</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td><b>Waymo Open Dataset</b>：1150 个 20 秒场景（1000 train+val / 150 地理 holdout test），5 LiDAR + 5 相机，230K 标注 LiDAR 帧 / 6.4 小时 / 76 km²（地理覆盖多样性 15.2×）；约 <b>12M</b> 3D LiDAR 框 + 约 <b>12M</b> 2D 相机框（Table 1 单列 9.9M 独立 2D 框）、~113k LiDAR 轨迹 / ~254k 图像轨迹；2D/3D 检测与多目标跟踪、LEVEL 1/2、AP/APH/MOTA；PointPillars 车辆 3D AP <b>63.7/53.3</b>、行人 <b>55.8/52.7</b>；2D 跟踪车辆 MOTA <b>34.8/28.3</b>。局限：作者自报、未复现。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）多传感器 2D/3D 感知基准 · data（主）地理 split/轨迹 ID/标注治理 · harness（主）L1/L2 与 AP/APH/MOTA 分列 · pretrain（次）多传感器表征预训练 · zhulong（次）多传感器数据/存储成本 · posttrain / SLM / designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1657 Video Swin Transformer <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Ze Liu* · Jia Ning* · Yue Cao† 等 7 位（Microsoft Research Asia / USTC / HUST / Tsinghua）</td></tr>
+    <tr><th>出处</th><td>CVPR 2022 pp.3192–3201，DOI <code>10.1109/CVPR52688.2022.00320</code>（OpenAlex W4312560592）；arXiv:2106.13230v1（2021-06-24，cs.CV）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>3,549</b>（W4312560592）· Crossref <b>2,157</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Video Swin Transformer</b>：3D 移位窗口 MSA + 局部窗口归纳偏置；3D patch <b>2×4×4×3</b>（96 维）、窗口 <b>P=8 / M=7</b>、Swin-T/B/L（C=96/128/192）；可复用图像预训练。作者自报：K400 <b>84.9%</b> / K600 <b>86.1%</b> / SSv2 <b>69.6%</b>；Swin-L 200.0M 参数 vs ViViT-H 647.5M，ImageNet-21K 预训练（称 ~20× 更少预训练数据、~3× 更小模型）；backbone 学习率约为 head 的 <b>0.1×</b>。局限：仅视频识别/时序建模，依赖预训练与多 view 推理协议，作者自报、未复现。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）视频骨干/时空局部性 · harness（主）view/分辨率/clip 协议分列 · pretrain（次）ImageNet-1K vs 21K 迁移与 lr 倍率 · zhulong（次）FLOPs/参数/view 成本 · SLM（次）Swin-T 轻量视频基线 · data（次）K400/K600/SSv2 数据卡 · posttrain / designflow：无直接建议（posttrain 可参考 0.1× backbone lr）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1658 OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Wenqi Shao† · Mengzhao Chen† · Zhaoyang Zhang 等 10 位（OpenGVLab, Shanghai AI Laboratory / HKU / CUHK）</td></tr>
+    <tr><th>出处</th><td>ICLR 2024（OpenAlex conference-paper W4386231419，pp.45472–45496；Crossref 404）；arXiv:2308.13137v3（2023-08-25 / v3 2024-03-18，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>875</b>（W4386231419）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td><b>OmniQuant</b>：LLM 训练后量化（PTQ），块级可微误差最小化下优化 <b>LWC</b>（可学习权重裁剪阈值）与 <b>LET</b>（可学习等价变换，并扩展到 attention 内矩阵乘）；支持权重-only 与权重-激活量化，覆盖 <b>W4A4 / W6A6 / W4A16 / W3A16 / W2A16</b>。LLaMA-2 7–70B 单卡 A100-40G、128 样本、<b>1–16 小时</b>；LLaMA-13B W2A16 WikiText2 PPL <b>13.21</b> vs GPTQ <b>3832</b>；LLaMA-7B W4A16g128 WM 3.8G / RM 5.7G / <b>134.2 tok/s</b>（FP 12.6G/14.4G/69.2）；LLaMA-2-chat 7B 对 RTN 胜率 80.3% vs 69.4%。局限：W4A4/W6A6 缺开箱即用硬件支持，真机只测 weight-only；INT3/INT2 内核待优化；作者自报、未复现。</td></tr>
+    <tr><th>与我们工作的关系</th><td>SLM（主）低比特 PTQ 流程与校准 · zhulong（主）WM/RM/tokens/s 成本口径 · harness（主）PPL+零样本+chat 评测协议 · pretrain（次）校准依赖/低比特接口 · posttrain（次）指令微调模型量化 · data（次）128 样本校准 manifest · vision / designflow：无直接建议（原文仅文本 LLM）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r698 增量建议（B 轨 #1656–#1658）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r698 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 视频/图像预训练迁移登记预训练数据规模（ImageNet-1K vs 21K）、backbone lr 倍率（约 head 的 0.1×）与冻结策略，做同数据量对照（#1657）；② 多传感器感知预训练登记输入表征（range image/点云/voxel）、5 LiDAR+5 相机同步与位姿特征、地理 holdout（#1656，次）；③ 低比特量化/校准记录 128 样本来源与域分布、块级目标、LWC/LET 开关，做校准域漂移对照（#1658，次）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 视频骨干实验登记 3D patch（2×4×4×3）、窗口（P=8/M=7）、层数/通道、clip 长度、分辨率、view 数与 ImageNet 预训练来源，按 K400/K600/SSv2 同协议报（#1657）；② 自动驾驶数据实验登记 5 LiDAR+5 相机、20s 场景、1000/150 地理 split、3D/2D 框与轨迹 ID 口径、LEVEL 1/2 分档（#1656）；③ 视觉塔量化需另测（#1658 仅文本 LLM，视觉塔无直接建议，显式「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 视频评测卡固定 view 协议（时间 clip×空间 crop，如 4×3 / 10×5）、clip 长度、采样帧率、分辨率（384↑）、预训练数据，按协议分列 top-1/top-5（#1657）；② 驾驶感知评测分列 2D/3D、检测/跟踪、L1/L2、逐类 AP/APH/MOTA，固定 IoU/匹配阈值与隐藏测试/地理 holdout 版本，禁止混报单均值（#1656）；③ 量化评测卡固定 W/A 位宽、group size（g128/g512）、校准样本数与来源、PPL+零样本+chat judge 协议（80 题×双序=160 trials），禁止跨设置横比（#1658）。</td></tr>
+  <tr><td><b>data</b></td><td>① 驾驶数据卡记录 1150 场景×20s、1000 train+val/150 地理 holdout test、230K LiDAR 帧、~12M 3D 框+~12M 2D 框、~113k LiDAR/~254k 图像轨迹、类别/距离/遮挡分布与 track ID 连续性（#1656）；② 视频数据卡记录 K400（~240k/20k）、K600（~370k/28.3k）、SSv2（168.9K/24.7K/174 类）的版本、采样/去重/许可与 view 协议（#1657）；③ 量化校准数据卡记录 128 样本来源（Pile 等）、长度/领域分布与去重，做 EDA/代码域 vs 通用域校准对照（#1658，次）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 多传感器数据成本分列 6.4h/230K 帧/5 LiDAR+5 相机/76 km² 的采集、存储、带宽、预处理与标注工时（#1656）；② 视频模型成本分列 FLOPs/参数量/推理 view 数与实际 GPU 秒/帧，注明 Swin-T 88G/28.2M 到 Swin-L 2107G/197M，禁止只用 FLOPs 推算延迟（#1657）；③ 量化成本表分列 W/A 位宽、group size、WM/RM、tokens/s、A100-80G 与 128 样本校准开销，标注 INT3/INT2 内核支持缺口（#1658）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（本轮三篇为自动驾驶数据/视频骨干/LLM 量化，未涉及 EDA 设计流；显式写「无」）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 指令微调后量化（LLaMA-2-chat）登记对齐前后 checkpoint、Vicuna-Bench 80 题×双序=160 trials、judge 协议与对 RTN/AWQ 胜率，设无量化对照（#1658）；② 视频动作识别微调登记 backbone 与随机初始化 head 学习率倍率（0.1×）与层衰减策略（#1657，次）；③ 驾驶感知下游微调使用地理 holdout 测试，区分同域/跨域（#1656，次）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 轻量视频骨干纳入 Swin-T（28.2M 参数/88 GFLOPs）基线，报参数量/FLOPs/单 clip 延迟与多 view 精度，注明 21K 预训练上界（#1657）；② 小模型量化对照采用 W4A16/W3A16/W2A16，记录 128 样本校准与 WM/RM/tokens/s（#1658）；③ 轻量 3D 检测基线（PointPillars）补齐参数量/延迟后再比较（#1656，次）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r698 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r698 增量</td><td>B 轨 +3 → 1658（#1656 Waymo Open Dataset / #1657 Video Swin Transformer / #1658 OmniQuant）；OpenAlex 3/3 <code>200</code>（5,944 / 3,549 / 875，直连 <code>--noproxy '*'</code>；DOI 查询）；Crossref 2/3 <code>200</code>（#1656 3,442 / #1657 2,157；#1658 arXiv DOI <code>404</code>）；Semantic Scholar 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（47,870 / 42,508 / 45,530 B）；PDF 3/3 <code>200</code>（#1656 9 页 / 6,538 词 / 1,986,991 B；#1657 12 页 / 6,448 词 / 1,335,519 B；#1658 25 页 / 12,357 词 / 1,020,535 B）；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +29 → 4871；发信 413；IMAP 126（+7 PyPI 通知，0 实质回信）；归档 #1641–#1644 后 PAPERS 5,210,180 B / AUTHORS 5,142,395 B。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 22:0x CST（r674–r697 · 00:00–22:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 23:0x CST（r674–r698 · 00:00–23:00 时窗）
 </footer>
 </div>
 </body>

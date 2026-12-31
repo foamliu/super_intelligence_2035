@@ -5,6 +5,8 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
+> **当前计数（2026-12-31 23:0x · r698 · 23:00 时窗）**：作者 **4871** 人（编号最大 **4871**，本轮 **+29**）：`#1656 Waymo Open Dataset` → 新 **#4843–#4863**（21：Pei Sun / Henrik Kretzschmar / Xerxes Dotiwalla / Aurélien Chouard / Vijaysai Patnaik / Paul Tsui / James Guo / Yin Zhou（⚠️ 与既有 #4543 Yin Zhou〔Apple/VoxelNet〕同名不同机构未合并）/ Yuning Chai / Benjamin Caine / Jiquan Ngiam / Hang Zhao / Aleksei Timofeev / Scott Ettinger / Maxim Krivokon / Amy Gao / Aditya Joshi / Sheng Zhao（⚠️ 与既有 #2679 Sheng Zhao〔Microsoft〕同名不同机构未合并）/ Shuyang Cheng / Yu Zhang（⚠️ 与既有 #2001 Yu Zhang〔Google/Conformer〕同名不同机构未合并）/ Dragomir Anguelov；既有 #1167 Vijay Vasudevan / #2002 Wei Han / #605 Jonathon Shlens / #1157 Zhifeng Chen 增补 #1656 代表作）；`#1657 Video Swin Transformer` → 新 **#4864 Stephen Lin**（1；既有 #161 Ze Liu / #2999 Jia Ning / #2916 Yue Cao / #2998 Yixuan Wei / #2915 Zheng Zhang / #2093 Han Hu 增补 #1657 代表作）；`#1658 OmniQuant` → 新 **#4865–#4871**（7：Wenqi Shao / Mengzhao Chen / Zhaoyang Zhang / Peng Xu（⚠️ 与既有 #3085 Peng Xu〔Robotics at Google / Code as Policies〕同名不同机构未合并）/ Lirui Zhao / Zhiqian Li / Kaipeng Zhang；既有 #2271 Peng Gao / #2276 Yu Qiao / #534 Ping Luo 增补 #1658 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
 > **当前计数（2026-12-31 22:0x · r697 · 22:00 时窗）**：作者 **4842** 人（编号最大 **4842**，本轮 **+20**）：`#1653 SemDeDup` → 新 **#4823–#4825**（3：Amro Abbas / Kushal Tirumala / Dániel Simig；既有 #3815 Surya Ganguli / #1913 Ari S. Morcos 增补 #1653 代表作）；`#1654 DeepSeek-Coder-V2` → 新 **#4826–#4833**（8：Runxin Xu / Wangding Zeng / Zihui Gu / Zhibin Gou / Aixin Liu / Xuan Lu / Qinyu Chen / Yukun Li（DeepSeek-AI；⚠️ 与既有 #2044 Yukun Li（ERNIE）同名不同机构未合并）；既有 #82/#2884/#240/#2849/#2868/#241/#2860/#2812/#2839/#2802/#2865/#2806/#2809/#2875/#2842/#2862/#2914/#2819/#2855/#2850/#2803/#2861/#2816/#2869/#2810/#2814/#2857/#2807/#2825/#2880/#2847/#2838/#2828 增补 #1654 代表作）；`#1655 Qwen2-Audio` → 新 **#4834–#4842**（9：Yunfei Chu / Jin Xu / Qian Yang / Haojie Wei / Xipin Wei / Zhifang Guo / Yichong Leng / Yuanjun Lv / Jinzheng He；既有 #135 Junyang Lin / #2967 Chang Zhou / #3097 Jingren Zhou 增补 #1655 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > **当前计数（2026-12-31 22:0x · r696 · 22:00 时窗）**：作者 **4822** 人（编号最大 **4822**，本轮 **+14**）：`#1650 Timeloop` → 新 **#4809–#4814**（6：Angshuman Parashar / Priyanka Raina / Victor A. Ying / Anurag Mukkara / Rangharajan Venkatesan / Stephen William Keckler；既有 **#4235 Yakun Sophia Shao / #1521 Yu-Hsin Chen / #449 Brucek Khailany / #1522 Joel Emer** 增补 #1650 代表作）；`#1651 MAESTRO` → 新 **#4815–#4818**（4：Hyoukjun Kwon / Prasanth Chatarasi / Michael Pellauer / Vivek Sarkar；#4809 同轮建；既有 **#1592 Tushar Krishna** 增补 #1651 代表作）；`#1652 SCALE-Sim` → 新 **#4819–#4822**（4：Ananda Samajdar / Yuhao Zhu / Paul Whatmough / Matthew Mattina；既有 **#1592 Tushar Krishna** 增补 #1652 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
@@ -2645,7 +2647,7 @@
 |:--|:--|
 | 姓名 | Ze Liu（刘泽；本人主页 `<title>` = `Ze Liu (刘泽)`） |
 | 机构 | **xAI**（本人 X bio 自述 `@xAI (Grok Video Gen, Grok Vision, Grok Voice Mode, Grok3)`；论文署名机构为 USTC / MSRA） |
-| 代表论文 | Swin Transformer（arXiv `2103.14030`，**一作**，B 轨 #171）· Swin Transformer V2（arXiv `2111.09883`） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 共同一作；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2）** |
+| 代表论文 | Swin Transformer（arXiv `2103.14030`，**一作**，B 轨 #171）· Swin Transformer V2（arXiv `2111.09883`） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 共同一作；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2）** · **Video Swin Transformer（#1657，共同一作；CVPR 2022 pp.3192–3201，arXiv:2106.13230v1）** |
 | 邮箱 | **`liuzeeeee@gmail.com`**（本人主页 <https://zeliu98.github.io/> 的 `mailto:` 明文；2026-11-16 实测 `200` / 27,094 B） |
 | 主页 | <https://zeliu98.github.io/> |
 | X 账号 | **`@zeliu_`**（本人主页 `href` 指向 `x.com/zeliu_`；X 页 `200` / 189,651 B，`og:title` = `Ze Liu (@zeliu_) on X`，`og:description` = `@xAI (Grok Video Gen, Grok Vision, Grok Voice Mode, Grok3). ICCV 21 Marr Prize.` ⇒ 双源一致） |
@@ -7453,7 +7455,7 @@
 |:--|:--|
 | 姓名 | Ping Luo（`语言=中文(判据=拼音姓名「Ping Luo」可还原中文名 + 华裔族属；机构香港大学 ⇒ 中文)`） |
 | 机构 | **The University of Hong Kong**（MaskPlace 末位 / 通讯；PDF 首页 `The University of Hong Kong`，邮箱 `{ylai,ymu,pluo}@cs.hku.hk`） |
-| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） · **PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis**（**#1301** 九作；ICLR 2024，arXiv:2310.00426v3） · **AnalogCoder: Analog Circuit Design via Training-Free Code Generation**（`2405.14918`，B 轨 **#1330**，末位 / 通讯，AAAI 2025） |
+| 代表论文 | MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning（arXiv `2211.13382`，B 轨 **#569**，**末位 / 通讯**，NeurIPS 2022；共 3 位） · **Sparse R-CNN: End-to-End Object Detection with Learnable Proposals**（**#1273** 末位；arXiv:2011.12450v2 / CVPR 2021） · **Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions（PVT）**（**#1279** 八作；arXiv:2102.12122v2 / ICCV 2021；论文时 The University of Hong Kong） · **PixArt-α: Fast Training of Diffusion Transformer for Photorealistic Text-to-Image Synthesis**（**#1301** 九作；ICLR 2024，arXiv:2310.00426v3） · **AnalogCoder: Analog Circuit Design via Training-Free Code Generation**（`2405.14918`，B 轨 **#1330**，末位 / 通讯，AAAI 2025） · **OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（#1658，末位 / 通讯；ICLR 2024，arXiv:2308.13137v3）** |
 | 邮箱 | **A 级** `pluo@cs.hku.hk`（arXiv `2211.13382` PDF 首页明文 `{ylai,ymu,pluo}@cs.hku.hk`；2026-12-02 复核 PDF `200`） |
 | 主页 | 未找到可信公开主页（本轮 `luoping.github.io` / `pingluo-hku.github.io` 均 `404`；`i.cs.hku.hk/~pluo/` 返回极小页 ⇒ 不据此断言） |
 | X 账号 | **未找到可信 X**（本轮未定位到强绑定账号 ⇒ 不猜） |
@@ -8377,7 +8379,7 @@
 |:--|:--|
 | 姓名 | Jonathon Shlens（英文姓名族属 ⇒ 英文写信） |
 | 机构 | **Google DeepMind**（本人主页自述 senior director of research and distinguished scientist，视觉/语言/物理接地） |
-| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 第 3 位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · Progressive Neural Architecture Search（**#1590** 第4作；ECCV 2018，arXiv:1712.00559v3） |
+| 代表论文 | **Rethinking the Inception Architecture for Computer Vision（Inception-v3）**（`1512.00567`，B 轨 **#643**，第 4 作者，2015 arXiv）· Explaining and Harnessing Adversarial Examples（**#1042**，二作，arXiv `1412.6572v3`，ICLR 2015；论文时 Google） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，二十七作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 第 3 位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · Progressive Neural Architecture Search（**#1590** 第4作；ECCV 2018，arXiv:1712.00559v3） · **Scalability in Perception for Autonomous Driving: Waymo Open Dataset（#1656，第 23 作者；CVPR 2020，arXiv:1912.04838v7）** |
 | 邮箱 | **shlens@google.com**（A 级：论文 PDF 首页明文 2015；本人主页现署 Google DeepMind、域名一致 ⇒ 本轮据此发信） |
 | 主页 | <https://shlens.github.io/>（经代理 `200`，页面自述 Google DeepMind） |
 | X 账号 | **未找到 X**（`x.com/shlens` 返回 `200` 但无 `og:title` / bio，无法确认同一人 ⇒ 不认定、不猜其它 handle） |
@@ -15554,7 +15556,7 @@
 |:--|:--|
 | 姓名 | Zhifeng Chen（`语言=英文(判据=英文论文署名 + 美国机构 Google Brain；姓名族属未作母语判据)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 十六作；arXiv:2105.04663v2）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** |
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，四作） · **Mixture-of-Experts with Expert Choice Routing（#1197，八作；arXiv:2202.09368v2 / NeurIPS 2022）** · **Alpa（#1220 五作；OSDI 2022，arXiv:2201.12023v3）** · **GSPMD（#1223 十六作；arXiv:2105.04663v2）** · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，五作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **Scalability in Perception for Autonomous Driving: Waymo Open Dataset（#1656，第 24 作者；CVPR 2020，arXiv:1912.04838v7）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -15684,7 +15686,7 @@
 |:--|:--|
 | 姓名 | Vijay Vasudevan（`语言=英文(判据=印度裔姓名族属 + 美国机构 Google Brain)`） |
 | 机构 | 论文时 Google Brain（OSDI PDF / OpenAlex 署名） |
-| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，四作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 第 2 位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4）
+| 代表论文 | TensorFlow: A system for large-scale machine learning（**#926**，OSDI '16 pp. 265–283，2016，十八作） · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，三十三作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** | · **MnasNet: Platform-Aware Neural Architecture Search for Mobile（#1244，四作；arXiv:1807.11626v3；CVPR 2019；论文时 Google Brain / Google Inc.）** · **Learning Transferable Architectures for Scalable Image Recognition（NASNet）**（**#1340** 第 2 位；CVPR 2018 pp.8697–8710，arXiv:1707.07012v4） · **Scalability in Perception for Autonomous Driving: Waymo Open Dataset（#1656，第 11 作者；CVPR 2020，arXiv:1912.04838v7）** |
 | 邮箱 | 无 A 级明文现行邮箱 ⇒ 不猜、不发信 |
 | 主页 | 未找到（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -26643,7 +26645,7 @@
 |:--|:--|
 | 姓名 | Wei Han（`语言=中文(判据=拼音姓名族属 + 美国 Google 机构；🚫 未因论文英文/邮箱域名判英文；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 七作；Interspeech 2020，arXiv:2005.08100v1） |
+| 代表论文 | Conformer: Convolution-augmented Transformer for Speech Recognition（**#1161** 七作；Interspeech 2020，arXiv:2005.08100v1） · **Scalability in Perception for Autonomous Driving: Waymo Open Dataset（#1656，第 12 作者；CVPR 2020，arXiv:1912.04838v7）** |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `weihan@google.com`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27826,7 +27828,7 @@
 |:--|:--|
 | 姓名 | Han Hu（`语言=中文(判据=拼音姓名族属 Han Hu + 中国/微软亚洲研究院机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） · **SimMIM: A Simple Framework for Masked Image Modeling（#1335 八作〔末位；PDF 首页星标〕；CVPR 2022 pp.9643–9653，arXiv:2111.09886v2）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 共同一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
+| 代表论文 | Deformable Convolutional Networks（**#1187** 六作；ICCV 2017，arXiv:1703.06211v3） · **SimMIM: A Simple Framework for Masked Image Modeling（#1335 八作〔末位；PDF 首页星标〕；CVPR 2022 pp.9643–9653，arXiv:2111.09886v2）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 共同一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Video Swin Transformer（#1657，第 7 作者 / † Equal Advising；CVPR 2022 pp.3192–3201，arXiv:2106.13230v1）** |
 | 邮箱 | PDF 首页明文 2017 旧邮箱 `hanhu@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30270,7 +30272,7 @@
 |:--|:--|
 | 姓名 | Peng Gao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 四作（arXiv 元数据；PDF v3 首页列为末位通讯/项目负责人，顺序两版不一致，如实标）；ICLR 2024，arXiv:2303.16199v3） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 四作（arXiv 元数据；PDF v3 首页列为末位通讯/项目负责人，顺序两版不一致，如实标）；ICLR 2024，arXiv:2303.16199v3） · **OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（#1658，第 8 作者；ICLR 2024，arXiv:2308.13137v3）** |
 | 邮箱 | PDF 首页明文 `gaopeng@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30340,7 +30342,7 @@
 |:--|:--|
 | 姓名 | Yu Qiao（`语言=中文(判据=拼音姓名族属 + 中国上海人工智能实验室机构；未发信)`） |
 | 机构 | 论文时 Shanghai Artificial Intelligence Laboratory〔PDF 首页〕；现况未核 |
-| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（#1557 八作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2）** · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） · **BEVFormer**（**#1500** 七作；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十五作；CVPR 2023） |
+| 代表论文 | LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention（**#1214** 十作（末位；arXiv 元数据；PDF v3 首页标通讯†）；ICLR 2024，arXiv:2303.16199v3） · **ESRGAN: Enhanced Super-Resolution Generative Adversarial Networks（#1557 八作；ECCV 2018 Workshops LNCS pp.63–79，arXiv:1809.00219v2）** · **VideoMAE V2: Scaling Video Masked Autoencoders with Dual Masking（#1337 八作〔末位〕；CVPR 2023 pp.14549–14560，arXiv:2303.16727v2）** · **InternVideo: General Video Foundation Models via Generative and Discriminative Learning**（**#1466** 第 17 作者〔末位／通讯 †〕；arXiv:2212.03191v2，2022） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 6 作者；ICLR 2024，arXiv:2307.04725v2） · **BEVFormer**（**#1500** 七作；ECCV 2022）· **Planning-oriented Autonomous Driving（UniAD）**（**#1502** 十五作；CVPR 2023） · **OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（#1658，第 9 作者；ICLR 2024，arXiv:2308.13137v3）** |
 | 邮箱 | PDF 首页明文 `qiaoyu@pjlab.org.cn`（2024；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38649,7 +38651,7 @@
 |:--|:--|
 | 姓名 | Zheng Zhang（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 九作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 2 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 九作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Video Swin Transformer（#1657，第 5 作者；CVPR 2022 pp.3192–3201，arXiv:2106.13230v1）** |
 | 邮箱 | `zhez@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38662,7 +38664,7 @@
 |:--|:--|
 | 姓名 | Yue Cao（`语言=中文(判据=拼音姓名族属 + 美国 MSRA 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 3 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 八作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 3 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 八作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Video Swin Transformer（#1657，第 3 作者 / † Equal Advising；CVPR 2022 pp.3192–3201，arXiv:2106.13230v1）** |
 | 邮箱 | `yuecao@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39727,7 +39729,7 @@
 |:--|:--|
 | 姓名 | Yixuan Wei（`语言=中文(判据=拼音姓名族属 + 中国清华/MSRA 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research Asia（PDF 脚注：MSRA 长期实习生；OpenAlex 记 Tsinghua University）；现况未核 |
-| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 六作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） |
+| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 六作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） · **Video Swin Transformer（#1657，第 4 作者；CVPR 2022 pp.3192–3201，arXiv:2106.13230v1）** |
 | 邮箱 | PDF 首页明文 `t-yixuanwei@microsoft.com`（2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39740,7 +39742,7 @@
 |:--|:--|
 | 姓名 | Jia Ning（`语言=中文(判据=拼音姓名族属 + 中国 HUST/MSRA 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research Asia（PDF 脚注：MSRA 长期实习生；OpenAlex 记 Huazhong University of Science and Technology）；现况未核 |
-| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 七作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） |
+| 代表论文 | Swin Transformer V2: Scaling Up Capacity and Resolution（**#1355** 七作（共 12 位）；CVPR 2022 pp.11999–12009，DOI 10.1109/CVPR52688.2022.01170，arXiv:2111.09883v2） · **Video Swin Transformer（#1657，共同一作；CVPR 2022 pp.3192–3201，arXiv:2106.13230v1）** |
 | 邮箱 | PDF 首页明文 `v-jianing@microsoft.com`（2021 旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -64696,3 +64698,410 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+### 4843. Pei Sun（待跟踪（只建档）· Waymo Open Dataset #1656 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pei Sun（`语言=中文(判据=中文姓名族属 + 美国 Waymo；不因海外/论文英文判英文；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 1 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4844. Henrik Kretzschmar（待跟踪（只建档）· Waymo Open Dataset #1656 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Henrik Kretzschmar（`语言=英文(判据=德语姓名族属 + 美国 Waymo；若发信按令加德语称谓)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 2 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4845. Xerxes Dotiwalla（待跟踪（只建档）· Waymo Open Dataset #1656 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xerxes Dotiwalla（`语言=英文(判据=南亚/帕西姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 3 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4846. Aurélien Chouard（待跟踪（只建档）· Waymo Open Dataset #1656 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aurélien Chouard（`语言=英文(判据=法文姓名族属 + 美国 Waymo；若发信按令加法语称谓)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 4 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4847. Vijaysai Patnaik（待跟踪（只建档）· Waymo Open Dataset #1656 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vijaysai Patnaik（`语言=英文(判据=印度姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 5 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4848. Paul Tsui（待跟踪（只建档）· Waymo Open Dataset #1656 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Tsui（`语言=中文(判据=华人姓氏 Tsui + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 6 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4849. James Guo（待跟踪（只建档）· Waymo Open Dataset #1656 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | James Guo（`语言=中文(判据=华人姓氏 Guo + 美国 Waymo；名 James 为英文写法)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 7 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4850. Yin Zhou（待跟踪（只建档）· Waymo Open Dataset #1656 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yin Zhou（`语言=中文(判据=中文姓名族属 + 美国 Waymo；⚠️ 与 #4543 Yin Zhou Apple/VoxelNet 同名不同机构未合并；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 8 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4851. Yuning Chai（待跟踪（只建档）· Waymo Open Dataset #1656 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuning Chai（`语言=中文(判据=中文姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 9 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4852. Benjamin Caine（待跟踪（只建档）· Waymo Open Dataset #1656 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Caine（`语言=英文(判据=英语姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 10 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4853. Jiquan Ngiam（待跟踪（只建档）· Waymo Open Dataset #1656 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiquan Ngiam（`语言=中文(判据=中文姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 13 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4854. Hang Zhao（待跟踪（只建档）· Waymo Open Dataset #1656 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hang Zhao（`语言=中文(判据=中文姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 14 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4855. Aleksei Timofeev（待跟踪（只建档）· Waymo Open Dataset #1656 第 15 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aleksei Timofeev（`语言=英文(判据=俄语姓名族属 + 美国 Waymo；若发信按令加俄语称谓)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 15 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4856. Scott Ettinger（待跟踪（只建档）· Waymo Open Dataset #1656 第 16 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Ettinger（`语言=英文(判据=英语姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 16 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4857. Maxim Krivokon（待跟踪（只建档）· Waymo Open Dataset #1656 第 17 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Maxim Krivokon（`语言=英文(判据=俄语姓名族属 + 美国 Waymo；若发信按令加俄语称谓)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 17 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4858. Amy Gao（待跟踪（只建档）· Waymo Open Dataset #1656 第 18 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amy Gao（`语言=中文(判据=华人姓氏 Gao + 美国 Waymo；名 Amy 为英文写法)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 18 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4859. Aditya Joshi（待跟踪（只建档）· Waymo Open Dataset #1656 第 19 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aditya Joshi（`语言=英文(判据=印度姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 19 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4860. Sheng Zhao（待跟踪（只建档）· Waymo Open Dataset #1656 第 20 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sheng Zhao（`语言=中文(判据=中文姓名族属 + 美国 Waymo；⚠️ 与 #2679 Sheng Zhao Microsoft 同名不同机构未合并；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 20 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4861. Shuyang Cheng（待跟踪（只建档）· Waymo Open Dataset #1656 第 21 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuyang Cheng（`语言=中文(判据=中文姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 21 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4862. Yu Zhang（待跟踪（只建档）· Waymo Open Dataset #1656 第 22 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Zhang（`语言=中文(判据=中文姓名族属 + 美国 Waymo；⚠️ 与 #2001 Yu Zhang Google/Conformer 同名不同机构未合并；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 22 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4863. Dragomir Anguelov（待跟踪（只建档）· Waymo Open Dataset #1656 第 25 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dragomir Anguelov（`语言=英文(判据=保加利亚/斯拉夫姓名族属 + 美国 Waymo；未发信)`） |
+| 机构 | 论文时 Waymo LLC / Google LLC〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Scalability in Perception for Autonomous Driving: Waymo Open Dataset（**#1656** 第 25 作者；CVPR 2020 pp.2443–2451，DOI 10.1109/CVPR42600.2020.00252，arXiv:1912.04838v7） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Waymo Open Dataset（1150 场景×20s；5 LiDAR+5 相机；~12M 3D/2D 框+轨迹；地理 holdout；2D/3D 检测与跟踪基准）→ serves vision / data / harness / pretrain / zhulong；未发信：xianlun 无中文版（`/abs/1912.04838`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4864. Stephen Lin（待跟踪（只建档）· Video Swin Transformer #1657 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephen Lin（`语言=中文(判据=华人姓氏 Lin + MSRA；名 Stephen 为英文写法；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Video Swin Transformer（**#1657** 第 6 作者；CVPR 2022 pp.3192–3201，DOI 10.1109/CVPR52688.2022.00320，arXiv:2106.13230v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Video Swin Transformer（3D 移位窗口视频 Transformer；3D patch 2×4×4×3；窗口 P=8/M=7；K400 84.9% / K600 86.1% / SSv2 69.6%；CVPR 2022）→ serves vision / harness / pretrain / zhulong / SLM / data；未发信：xianlun 无中文版（`/abs/2106.13230`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4865. Wenqi Shao（待跟踪（只建档）· OmniQuant #1658 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenqi Shao（`语言=中文(判据=中文姓名族属 + 上海 AI Lab；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 1 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+### 4866. Mengzhao Chen（待跟踪（只建档）· OmniQuant #1658 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mengzhao Chen（`语言=中文(判据=中文姓名族属 + 上海 AI Lab；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 2 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+### 4867. Zhaoyang Zhang（待跟踪（只建档）· OmniQuant #1658 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaoyang Zhang（`语言=中文(判据=中文姓名族属 + 上海 AI Lab / CUHK；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 3 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+### 4868. Peng Xu（待跟踪（只建档）· OmniQuant #1658 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peng Xu（`语言=中文(判据=中文姓名族属 + 上海 AI Lab / HKU；⚠️ 与 #3085 Peng Xu〔Robotics at Google / Code as Policies〕同名不同机构未合并；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 4 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+### 4869. Lirui Zhao（待跟踪（只建档）· OmniQuant #1658 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lirui Zhao（`语言=中文(判据=中文姓名族属 + 上海 AI Lab；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 5 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+### 4870. Zhiqian Li（待跟踪（只建档）· OmniQuant #1658 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiqian Li（`语言=中文(判据=中文姓名族属 + 上海 AI Lab / HKU；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 6 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+### 4871. Kaipeng Zhang（待跟踪（只建档）· OmniQuant #1658 第 7 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kaipeng Zhang（`语言=中文(判据=中文姓名族属 + 上海 AI Lab；未发信)`） |
+| 机构 | 论文时 OpenGVLab, Shanghai AI Laboratory / The University of Hong Kong / The Chinese University of Hong Kong〔PDF v3 首页〕；现况未核 |
+| 代表论文 | OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models（**#1658** 第 7 作者；ICLR 2024，arXiv:2308.13137v3） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
