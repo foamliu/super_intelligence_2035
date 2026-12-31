@@ -5,6 +5,8 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
+> **当前计数（2026-12-31 22:0x · r696 · 22:00 时窗）**：作者 **4822** 人（编号最大 **4822**，本轮 **+14**）：`#1650 Timeloop` → 新 **#4809–#4814**（6：Angshuman Parashar / Priyanka Raina / Victor A. Ying / Anurag Mukkara / Rangharajan Venkatesan / Stephen William Keckler；既有 **#4235 Yakun Sophia Shao / #1521 Yu-Hsin Chen / #449 Brucek Khailany / #1522 Joel Emer** 增补 #1650 代表作）；`#1651 MAESTRO` → 新 **#4815–#4818**（4：Hyoukjun Kwon / Prasanth Chatarasi / Michael Pellauer / Vivek Sarkar；#4809 同轮建；既有 **#1592 Tushar Krishna** 增补 #1651 代表作）；`#1652 SCALE-Sim` → 新 **#4819–#4822**（4：Ananda Samajdar / Yuhao Zhu / Paul Whatmough / Matthew Mattina；既有 **#1592 Tushar Krishna** 增补 #1652 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
 > **当前计数（2026-12-31 21:0x · r695 · 21:00 时窗）**：作者 **4808** 人（编号最大 **4808**，本轮 **+31**）：`#1647 Gemmini` → 新 **#4778–#4792**（15：Hasan Genc / Seah Kim / Alon Amid / Ameer Haj-Ali / Vighnesh Iyer / Pranav Prakash / Jerry Zhao / Daniel Grubb / Harrison Liew / Howard Mao / Albert Ou / Colin Schmidt / Samuel Steffl / John Wright / Borivoje Nikolic；既有 #1003 Ion Stoica / #1133 Jonathan Ragan-Kelley / #1505 Krste Asanović / #4235 Yakun Sophia Shao 增补 #1647 代表作）；`#1648 Memory Survey` → 新 **#4793–#4800**（8：Zeyu Zhang / Xiaohe Bo / Chen Ma / Rui Li（Renmin，⚠️ 与 #4419 Rui Li（PKU）同名不同机构未合并） / Xu Chen / Quanyu Dai / Jieming Zhu / Zhenhua Dong；既有 #4666 Ji-Rong Wen 增补 #1648 代表作）；`#1649 BLINK` → 新 **#4801–#4808**（8：Xingyu Fu / Yushi Hu / Bangzheng Li / Yu Feng / Haoyu Wang / Xudong Lin / Dan Roth / Wei-Chiu Ma；既有 #3228 Noah A. Smith / #1826 Ranjay Krishna 增补 #1649 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > **当前计数（2026-12-31 20:0x · r694 · 20:00 时窗）**：作者 **4777** 人（编号最大 **4777**，本轮 **+20**）：`#1644 CodeSearchNet Challenge` → 新 **#4758 Hamel Husain / #4759 Ho-Hsiang Wu / #4760 Tiferet Gazit**（3；既有 **#1480 Miltiadis Allamanis / #1481 Marc Brockschmidt** 增补 #1644 代表作）；`#1645 CodeXGLUE` → 新 **#4761 Junjie Huang / #4762 Ambrosio Blanco / #4763 Ge Li / #4764 Lidong Zhou**（4；既有 **#1889 Shuai Lu / #240 Daya Guo / #1888 Shuo Ren / #1894 Alexey Svyatkovskiy / #1898 Colin Clement / #1899 Dawn Drain / #1902 Daxin Jiang / #1891 Duyu Tang / #2034 Linjun Shou / #163 Long Zhou / #1896 Michele Tufano / #2033 Ming Gong / #1903 Ming Zhou / #1893 Nan Duan / #1900 Neel Sundaresan / #1897 Shao Kun Deng / #1895 Shengyu Fu / #1892 Shujie Liu** 增补 #1645 代表作）；`#1646 MultiPL-E` → 新 **#4765–#4777**（13：Federico Cassano / John Gouwar / Daniel Nguyen / Sydney Nguyen / Luna Phipps-Costin / Donald Pinckney / Ming-Ho Yee / Yangtian Zi / Carolyn Jane Anderson / Molly Q Feldman / Arjun Guha / Michael Greenberg / Abhinav Jangda）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
@@ -6343,7 +6345,7 @@
 |:--|:--|
 | 姓名 | Brucek Khailany（英文姓名族属；美国 NVIDIA） |
 | 机构 | **NVIDIA Research**（NVCell 合作者；硬件 / EDA 研究） |
-| 代表论文 | **NVCell: Standard Cell Layout in Advanced Technology Nodes with Reinforcement Learning**（2021，合作者，B 轨 **#482**，arXiv `2107.07044`） |
+| 代表论文 | **NVCell: Standard Cell Layout in Advanced Technology Nodes with Reinforcement Learning**（2021，合作者，B 轨 **#482**，arXiv `2107.07044`） · **Timeloop（#1650 八作；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** |
 | 邮箱 | **未找到 A 级明文**（NVIDIA Research 个人页 <https://research.nvidia.com/person/brucek-khailany> `HTTP 200` / 102,718 B，页面以 JS `mailto` 类渲染、无明文邮箱；不猜、不编） |
 | 主页 | <https://research.nvidia.com/person/brucek-khailany>（`200` / 102,718 B） |
 | X 账号 | **未找到 X**（未定位到本人可核账号，不猜 handle） |
@@ -20284,7 +20286,7 @@
 |:--|:--|
 | 姓名 | Yu-Hsin Chen（`语言=中文(判据=华人姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | 论文时 MIT EECS（PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，二作） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，二作） · **Timeloop（#1650 四作；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** |
 | 邮箱 | 未找到 A 级明文现行页（2016 PDF 首页旧地址不采用）⇒ 只建档 |
 | 主页 | `https://people.csail.mit.edu/yhchen/` 本轮 `200` / 668 B 仅跳转/无明文邮箱 ⇒ 未找到可核现行页 |
 | X 账号 | 未找到 X（不猜） |
@@ -20297,7 +20299,7 @@
 |:--|:--|
 | 姓名 | Joel Emer（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | MIT CSAIL（现）· NVIDIA Research（论文时，PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作）· There's plenty of room at the Top（**#1573**，三作；Science 368(6495):eaam9744, 2020） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作）· There's plenty of room at the Top（**#1573**，三作；Science 368(6495):eaam9744, 2020） · **Timeloop（#1650 末位；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** |
 | 邮箱 | `emer@csail.mit.edu`（**A 级**：MIT CSAIL 官方人物页 `https://www.csail.mit.edu/person/joel-emer` `200` / 75,186 B 明文） |
 | 主页 | <https://people.csail.mit.edu/emer/>（`200` / 10,392 B，邮箱页内混淆） |
 | X 账号 | 未找到 X（不猜；CSAIL 页外链 `twitter.com/Joel_Emer` 单源未核验、不计数） |
@@ -21208,7 +21210,7 @@
 |:--|:--|
 | 姓名 | Tushar Krishna（`语言=英文(判据=英语姓名族属 + 美国机构；未发信)`） |
 | 机构 | Massachusetts Institute of Technology（论文时） |
-| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） · **The gem5 Simulator: Version 20.0+（#1521，共 78 位；arXiv:2007.03152v2；2020）** |
+| 代表论文 | The gem5 simulator（**#1036**，ACM SIGARCH Computer Architecture News 39(2):1–7，2011，DOI `10.1145/2024716.2024718`） · **The gem5 Simulator: Version 20.0+（#1521，共 78 位；arXiv:2007.03152v2；2020）** · **MAESTRO（#1651 末位；MICRO 2019，arXiv:1805.02566v6）** · **SCALE-Sim（#1652 末位；arXiv 2018，arXiv:1811.02883v2）** |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56445,7 +56447,7 @@
 |:--|:--|
 | 姓名 | Yakun Sophia Shao（`语言=中文(判据=华人姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
 | 机构 | 论文时 University of California, Berkeley / ICSI / LBNL〔PDF 首页〕；现况未核 |
-| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 五作；NeurIPS 2024，arXiv:2401.18079v6） · **Gemmini（#1647 末位；DAC 2021，arXiv:1911.09925v3）** |
+| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 五作；NeurIPS 2024，arXiv:2401.18079v6） · **Gemmini（#1647 末位；DAC 2021，arXiv:1911.09925v3）** · **Timeloop（#1650 三作；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** |
 | 邮箱 | PDF 明文 `ysshao@berkeley.edu`（论文期；未核现行页 ⇒ 仅建档） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -64169,3 +64171,227 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4809. Angshuman Parashar（待跟踪（只建档）· #1650 第 1 作；#1651 第 4 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Angshuman Parashar（`语言=英文兜底(判据=印度姓名族属 + 美国 NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔OpenAlex；MAESTRO PDF 首页〕；现况未核 |
+| 代表论文 | Timeloop: A Systematic Approach to DNN Accelerator Evaluation（**#1650** 第 1 作；ISPASS 2019，DOI `10.1109/ISPASS.2019.00042`） · Understanding Reuse, Performance, and Hardware Cost of DNN Dataflows: A Data-Centric Approach Using MAESTRO（**#1651** 第 4 作；MICRO 2019 / arXiv:1805.02566v6） |
+| 邮箱 | PDF 明文 `aparashar@nvidia.com`（MAESTRO v6；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Timeloop / MAESTRO —— DNN 加速器 DSE 统一表示 + 解析性能/能耗建模 → serves designflow / zhulong / harness / pretrain / vision / data / SLM；未发信：无 xianlun 中文版 + 仅通讯明文 ⇒ 只建档。 |
+
+
+---
+
+### 4810. Priyanka Raina（待跟踪（只建档）· #1650 第 2 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Priyanka Raina（`语言=英文兜底(判据=印度姓名族属 + 美国 NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔OpenAlex；无 PDF 未逐页核〕；现况未核 |
+| 代表论文 | Timeloop: A Systematic Approach to DNN Accelerator Evaluation（**#1650** 第 2 作；ISPASS 2019，DOI `10.1109/ISPASS.2019.00042`） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Timeloop（加速器架构设计空间探索与性能/能耗投影）→ serves designflow / zhulong / harness；未发信：无 xianlun 中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4811. Victor A. Ying（待跟踪（只建档）· #1650 第 5 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Victor A. Ying（`语言=中文(判据=中文姓氏 Ying 族属 + 美国 MIT；不因海外判英文；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔OpenAlex；无 PDF 未逐页核〕；现况未核 |
+| 代表论文 | Timeloop: A Systematic Approach to DNN Accelerator Evaluation（**#1650** 第 5 作；ISPASS 2019，DOI `10.1109/ISPASS.2019.00042`） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Timeloop（架构/映射表示 + 性能能耗投影）→ serves designflow / zhulong / harness；未发信：无 xianlun 中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4812. Anurag Mukkara（待跟踪（只建档）· #1650 第 6 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anurag Mukkara（`语言=英文兜底(判据=印度姓名族属 + 美国 MIT；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology〔OpenAlex；无 PDF 未逐页核〕；现况未核 |
+| 代表论文 | Timeloop: A Systematic Approach to DNN Accelerator Evaluation（**#1650** 第 6 作；ISPASS 2019，DOI `10.1109/ISPASS.2019.00042`） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Timeloop（DNN 加速器架构评估）→ serves designflow / zhulong / harness；未发信：无 xianlun 中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4813. Rangharajan Venkatesan（待跟踪（只建档）· #1650 第 7 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rangharajan Venkatesan（`语言=英文兜底(判据=印度姓名族属 + 美国 NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔OpenAlex；无 PDF 未逐页核〕；现况未核 |
+| 代表论文 | Timeloop: A Systematic Approach to DNN Accelerator Evaluation（**#1650** 第 7 作；ISPASS 2019，DOI `10.1109/ISPASS.2019.00042`） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Timeloop（DNN 加速器架构评估）→ serves designflow / zhulong / harness；未发信：无 xianlun 中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4814. Stephen William Keckler（待跟踪（只建档）· #1650 第 9 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stephen William Keckler（`语言=英文兜底(判据=英文姓名族属 + 美国 NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔OpenAlex；无 PDF 未逐页核〕；现况未核 |
+| 代表论文 | Timeloop: A Systematic Approach to DNN Accelerator Evaluation（**#1650** 第 9 作；ISPASS 2019，DOI `10.1109/ISPASS.2019.00042`） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Timeloop（DNN 加速器架构评估）→ serves designflow / zhulong / harness；未发信：无 xianlun 中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4815. Hyoukjun Kwon（待跟踪（只建档）· #1651 第 1 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hyoukjun Kwon（`语言=韩语(判据=韩语姓名族属 + Georgia Tech；不因海外判英文；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Understanding Reuse, Performance, and Hardware Cost of DNN Dataflows: A Data-Centric Approach Using MAESTRO（**#1651** 第 1 作；MICRO 2019 / arXiv:1805.02566v6） |
+| 邮箱 | PDF 明文 `hyoukjun@gatech.edu`（v6；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAESTRO（data-centric dataflow 指令 + 解析代价模型；480M→2.5M designs / 24min）→ serves designflow / zhulong / harness / pretrain / vision / data / SLM；未发信：xianlun 无中文版 + 仅通讯明文 ⇒ 只建档。 |
+
+
+---
+
+### 4816. Prasanth Chatarasi（待跟踪（只建档）· #1651 第 2 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prasanth Chatarasi（`语言=英文兜底(判据=印度姓名族属 + Georgia Tech；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Understanding Reuse, Performance, and Hardware Cost of DNN Dataflows: A Data-Centric Approach Using MAESTRO（**#1651** 第 2 作；MICRO 2019 / arXiv:1805.02566v6） |
+| 邮箱 | PDF 明文 `cprasanth@gatech.edu`（v6；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAESTRO（数据流/复用分析 + 代价模型）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 仅通讯明文 ⇒ 只建档。 |
+
+
+---
+
+### 4817. Michael Pellauer（待跟踪（只建档）· #1651 第 3 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Pellauer（`语言=英文兜底(判据=英文姓名族属 + 美国 NVIDIA；未发信)`） |
+| 机构 | 论文时 NVIDIA〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Understanding Reuse, Performance, and Hardware Cost of DNN Dataflows: A Data-Centric Approach Using MAESTRO（**#1651** 第 3 作；MICRO 2019 / arXiv:1805.02566v6） |
+| 邮箱 | PDF 明文 `mpellauer@nvidia.com`（v6；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAESTRO（数据流解析代价模型与 DSE）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 仅通讯明文 ⇒ 只建档。 |
+
+
+---
+
+### 4818. Vivek Sarkar（待跟踪（只建档）· #1651 第 5 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vivek Sarkar（`语言=英文兜底(判据=印度姓名族属 + Georgia Tech；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v6 首页〕；现况未核 |
+| 代表论文 | Understanding Reuse, Performance, and Hardware Cost of DNN Dataflows: A Data-Centric Approach Using MAESTRO（**#1651** 第 5 作；MICRO 2019 / arXiv:1805.02566v6） |
+| 邮箱 | PDF 明文 `vsarkar@gatech.edu`（v6；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAESTRO（编译器友好数据流指令 + 代价模型）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 仅通讯明文 ⇒ 只建档。 |
+
+
+---
+
+### 4819. Ananda Samajdar（待跟踪（只建档）· #1652 第 1 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ananda Samajdar（`语言=英文兜底(判据=印度姓名族属 + Georgia Tech；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v2 首页〕；现况未核 |
+| 代表论文 | SCALE-Sim: Systolic CNN Accelerator Simulator（**#1652** 第 1 作；arXiv:1811.02883v2，2018/2019） |
+| 邮箱 | PDF 明文 `anandsamajdar@gatech.edu`（v2；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SCALE-Sim（可配置周期精确 systolic array 模拟器；周期/利用率/带宽）→ serves designflow / zhulong / harness / pretrain / vision / data / SLM；未发信：xianlun 无中文版 + 仅通讯明文 ⇒ 只建档。 |
+
+
+---
+
+### 4820. Yuhao Zhu（待跟踪（只建档）· #1652 第 2 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhao Zhu（`语言=中文(判据=中文拼音姓名族属 + University of Rochester；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of Rochester〔PDF v2 首页；OpenAlex 标 Georgia Tech 不一致，按 PDF〕；现况未核 |
+| 代表论文 | SCALE-Sim: Systolic CNN Accelerator Simulator（**#1652** 第 2 作；arXiv:1811.02883v2，2018/2019） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SCALE-Sim（systolic array 周期精确模拟与设计洞察）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4821. Paul Whatmough（待跟踪（只建档）· #1652 第 3 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Whatmough（`语言=英文兜底(判据=英文姓名族属 + 美国 ARM Research；未发信)`） |
+| 机构 | 论文时 ARM Research, Boston〔PDF v2 首页〕；现况未核 |
+| 代表论文 | SCALE-Sim: Systolic CNN Accelerator Simulator（**#1652** 第 3 作；arXiv:1811.02883v2，2018/2019） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SCALE-Sim（加速器架构/内存带宽评估）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+
+---
+
+### 4822. Matthew Mattina（待跟踪（只建档）· #1652 第 4 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthew Mattina（`语言=英文兜底(判据=英文姓名族属 + 美国 ARM Research；未发信)`） |
+| 机构 | 论文时 ARM Research, Boston〔PDF v2 首页〕；现况未核 |
+| 代表论文 | SCALE-Sim: Systolic CNN Accelerator Simulator（**#1652** 第 4 作；arXiv:1811.02883v2，2018/2019） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SCALE-Sim（systolic array 模拟与架构设计权衡）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+

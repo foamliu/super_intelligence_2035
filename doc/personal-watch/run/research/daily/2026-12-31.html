@@ -1226,8 +1226,63 @@
   <tr><td>r695 增量</td><td>B 轨 +3 → 1649（#1647 Gemmini / #1648 LLM Agent Memory Survey / #1649 BLINK）；OpenAlex 3/3 <code>200</code>（655 / 1,259 / 1,123，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>200</code>（369 / 189 / 137）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（44,698 / 42,783 / 42,799 B）；PDF 3/3 取得（6 页 / 5,531 词 / 1,266,691 B；39 页 / 23,163 词 / 2,040,345 B；37 页 / 14,931 词 / 12,902,485 B〔>5 MiB 仅 /tmp〕）；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +31 → 4808；发信 413；IMAP 119；PAPERS 5,223,778 B / AUTHORS 5,065,260 B。</td></tr>
 </table>
 
+
+<h3 class="sec">r696 增量经典论文（B 轨 +3 → 1652 · #1650–#1652）</h3>
+
+<div class="card">
+  <h4>#1650 Timeloop: A Systematic Approach to DNN Accelerator Evaluation <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Angshuman Parashar · Priyanka Raina · Yakun Sophia Shao 等 10 位（NVIDIA / MIT；OpenAlex 机构标注）</td></tr>
+    <tr><th>出处</th><td>ISPASS 2019，DOI <code>10.1109/ISPASS.2019.00042</code>（OpenAlex conference-paper W2940862705；Crossref 578）；无 arXiv；PDF 未取得（IEEE 付费墙，如实标注）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>898</b>（W2940862705）· Crossref <b>578</b> · Semantic Scholar <b>778</b>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>DNN 加速器架构设计空间探索基础设施：用简洁统一的表示描述架构/实现属性，mapper 为负载搜索最佳算子调度与数据暂存（staging），投影性能与能效；案例指出 <b>数据流与存储层次协同设计</b>至关重要，且因灵活性与效率权衡，<b>没有单一架构在所有负载上同时最优</b>。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）四元组 manifest：拓扑+数据流+存储层次+映射 · zhulong（主）计算/搬运/暂存/存储分项、性能-能效 Pareto · harness（主）固定负载/架构参数/映射预算做公平比较 · pretrain/vision（次）对齐算子形状与访存模式 · data（次）负载算子分布 · SLM 端侧联合评估口径；posttrain 无</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1651 Understanding Reuse, Performance, and Hardware Cost of DNN Dataflow: A Data-Centric Approach Using MAESTRO <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Hyoukjun Kwon · Prasanth Chatarasi · Michael Pellauer 等 6 位（Georgia Tech / NVIDIA）</td></tr>
+    <tr><th>出处</th><td>MICRO-52 2019，DOI <code>10.1145/3352460.3358252</code>（OpenAlex conference-paper W2980200167；Crossref 303）；期刊扩展 IEEE Micro 2020（DOI <code>10.1109/MM.2020.2985963</code>，OA 316）；arXiv:1805.02566v6（2018-05-04 / v6 2020-05-11，cs.DC）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>408</b>（W2980200167）· Crossref <b>303</b> · Semantic Scholar <b>386</b>（查询日 2026-12-31，禁跨源比较）；IEEE Micro 扩展版 OA <b>316</b>；多版本长期高引、方法论常青 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>用 <b>data-centric directives</b>（SpatialMap / TemporalMap / Cluster 等）编译器友好地描述 DNN 数据流空间，分析空间/时间复用并提出解析代价模型 <b>MAESTRO</b> 估计执行时间与能效；256 PEs / 32 GBps NoC 上比较 5 种数据流 × ResNet50/VGG16/ResNeXt50/MobileNetV2/UNet，KC-P 总体低但 VGG16 能效不如 YR-P、UNet runtime 不如 YX-P；DSE <b>480M→2.5M</b> 有效设计 / <b>24 分钟</b> / <b>0.17M designs/s</b> 并给 Pareto 点；VGG16 CONV11 功率差最高 <b>2.16×</b>（10.6× SRAM / 80% PEs / EDP 65% / 吞吐 62%）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）数据流/映射 DSE 与 Pareto · zhulong（主）计算/存储/NoC/映射成本分项、能耗基值与 EDP · harness（主）数据流对比协议按算子类型分桶 · pretrain/vision（次）early/late/pw/dw/residual 算子复用与带宽偏好 · data（次）负载算子分布 · SLM 端侧效率口径；posttrain 无</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1652 SCALE-Sim: Systolic CNN Accelerator Simulator <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Ananda Samajdar · Yuhao Zhu · Paul Whatmough 等 5 位（Georgia Tech / University of Rochester / ARM Research, Boston〔PDF 首页〕）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2018/2019，arXiv:1811.02883v2（2018-10-16 / v2 2019-02-02，cs.DC）；无正式会议 DOI（Crossref <code>404</code>）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>491</b>（W2911491685；preprint）· Crossref <code>404</code> · Semantic Scholar <b>132</b>（查询日 2026-12-31，禁跨源比较）— 接近 500 + 领域权威/方法论常青 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>可配置、<b>周期精确</b>的 systolic-array DNN 加速器模拟器：配置 + 拓扑 CSV 输入，输出 cycle 数、阵列利用率、SRAM/DRAM 访问与 DRAM 带宽；用内部 RTL 校验（Fig. 4）；默认 128×128 MACs / 1B / 1024KB scratchpad（filter/IFMAP 各 512KB），7 个 MLPerf 负载（AlphaGoZero / DeepSpeech2 / FasterRCNN / NCF / Resnet50 / Sentimental CNN / Transformer）：数据流（OS/WS/IS）与阵列大小/超参相关；存储带宽拐点随负载差异大（常见约 1MB，W1 256KB，W6 >1024KB）；阵列形状 8×2048–2048×8 与数据流组合显著影响 runtime；没有单一数据流通吃。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）阵列形状/数据流/SRAM/字节宽度配置与周期/利用率/带宽输出 · zhulong（主）计算周期+SRAM 存取+DRAM 流量能耗分项、存储拐点 · harness（主）固定负载与配置、RTL 校验来源 · pretrain/vision（次）按层形状分桶报 memory/compute-bound · data（次）负载任务域与层表 manifest · SLM 端侧拐点分析；posttrain 无</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r696 增量建议（B 轨 #1650–#1652）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r696 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 负载登记算子形状与访存模式（能否复用、是否 memory-bound），与加速器映射假设对齐（#1650/#1651）；② 结构消融按 early/late/dw/pw/residual 分桶报周期与带宽（#1651/#1652）；③ 架构对照记录 PE 数、NoC 带宽、SRAM/L2 容量与字节宽度（#1651/#1652）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 结构对照登记层 H/W/C/R/S 与复用类型，memory-bound 与 compute-bound 分开报（#1651/#1652）；② 固定 8×2048–2048×8 等阵列形状与数据流（OS/WS/IS），保留 RTL/实测校验来源（#1652）；③ 做阵列/带宽敏感性对照，不把单一配置加速比外推（#1650/#1651）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 架构评测卡登记负载/层表版本、精度/字节宽度、阵列形状、数据流、SRAM 配置、mapper 预算与仿真器版本（#1650–#1652）；② 跨架构公平比较固定对照架构集合与输入形状，禁止不同映射/能耗基值横比（#1650）；③ 按算子类型分桶报 runtime/energy，并报 RTL 校验负载与误差（#1651/#1652）。</td></tr>
+  <tr><td><b>data</b></td><td>① 负载 manifest 记录模型层类型与算子形状分布（C/Y/X/R/S），支撑按 operator 分桶评测（#1650/#1651）；② 负载卡登记输入形状/通道/层列表及任务域（#1652）；③ 数据集与负载版本一起固化，避免数据/模型变化混入架构对比（#1650，次）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列计算活动、片上 SRAM 存取/能耗、片外 DRAM 流量/带宽/能耗与 NoC 搬运，标注能耗基值来源与是否 stall-free（#1651/#1652）；② 报性能-能效 EDP/Pareto，记录 SRAM/PE 交换比（#1651）；③ 记录 mapper/搜索开销与时间、存储拐点（W1 256KB / 常见 ~1MB / W6 >1024KB）（#1650–#1652）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① manifest 固化「拓扑+数据流+存储层次+映射」四元组，支持 data-centric directives 与大规模 DSE（#1650/#1651）；② 固定阵列形状/数据流/SRAM/NoC/字节宽度，输出 cycle/利用率/带宽/能耗并同时报性能+面积+能效（#1651/#1652）；③ 保留 RTL/实测校验与基线对照，按负载/算子分桶，禁止只报核内峰值（#1650/#1652）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 端侧选型复用性能-能耗 Pareto + 存储拐点评估口径，同时报面积/能效/带宽（#1650–#1652）；② 轻量模型结构对照登记层形状与 memory-bound 占比，按阵列/带宽敏感性报告退化（#1651/#1652）；③ 端侧配置报 SRAM/PE/数据流假设，与既有 #1647 Gemmini 边缘配置对照（#1650，次）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r696 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r696 增量</td><td>B 轨 +3 → 1652（#1650 Timeloop / #1651 MAESTRO / #1652 SCALE-Sim）；OpenAlex 3/3 <code>200</code>（898 / 408 / 491，直连 <code>--noproxy '*'</code>）；Crossref 2/3 <code>200</code>（#1650 578 / #1651 303；#1652 arXiv DOI 404）；Semantic Scholar 3/3 <code>200</code>（778 / 386 / 132）；arXiv API 2/2 <code>200</code> + atom（#1651 1805.02566v6 / #1652 1811.02883v2）；abs 2/2 <code>200</code>（43,768 / 41,458 B）；PDF 2/3 取得（#1651 15 页 / 14,313 词 / 2,046,135 B；#1652 11 页 / 9,367 词 / 696,044 B；#1650 PDF 未取得—IEEE 付费墙，如实标注）；xianlun #1651/#1652 <code>/abs</code>、<code>v1</code>–<code>v4</code>（含 v6）全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +14 → 4822；发信 413；IMAP 119；归档 #1580–#1583 后 PAPERS 5,220,379 B / AUTHORS 5,079,607 B。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 21:0x CST（r674–r695 · 00:00–21:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 22:0x CST（r674–r696 · 00:00–22:00 时窗）
 </footer>
 </div>
 </body>
