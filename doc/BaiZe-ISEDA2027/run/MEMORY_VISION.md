@@ -1,14 +1,14 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 01:07 · **心跳·双实验并行健康推进：augmented v2（GPU7·step ~39000/70074 56%·1.75 s/s·ckpt-38000@00:53·ETA ~06:00 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·step 50550/59000 86%·4.2 s/s·ckpt-50000@01:05·Stage1.5 ETA ~01:40 Jan 1→auto Stage2(150K·~10h)→eval×2）**。inbox 无 vision 新令。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step ~39000/70074 56%·1.75 s/s·ckpt-38000@00:53·ETA ~06:00 Jan 1·auto 13-bench eval 后·进程存活 35GB GPU mem·有 OOM warning 但非致命已恢复）：
-> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·step 50550/59000 86%·4.2 s/s·ckpt-50000@01:05·Stage1.5 ETA ~01:40 Jan 1→自动接 Stage2(150K·~10h)→13 bench eval×2）：
+> 🚀 opencode session 2027-01-01 01:18 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 39900/70074 57%·1.7 s/s·ckpt-38000@00:53·ETA ~06:00 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·step 51650/59000 88%·4.2 s/s·ckpt-50000@01:05·Stage1.5 ETA ~01:45 Jan 1→auto Stage2(150K·~10h)→eval×2）**。inbox 无 vision 新令。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 39900/70074 57%·1.7 s/s·ckpt-38000@00:53·ETA ~06:00 Jan 1·auto 13-bench eval 后·loss ~1.5 波动正常·GPU7 100% util 31GB）：
+> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·step 51650/59000 88%·4.2 s/s·ckpt-50000@01:05·Stage1.5 ETA ~01:45 Jan 1→自动接 Stage2(150K·~10h)→13 bench eval×2）：
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断 harness loop）
-> ④ **GPU**：0-3=sglang(99%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1.5(98%) · 7=augmented v2(0% util 但 PID 活·ckpt 持续落盘)
-> ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 289GB free
-> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/Design2Code 视觉-代码对齐）为通用参考，当前 MLLM 训练阶段无直接可执行项
+> ④ **GPU**：0-3=sglang(96-97%) · 4=posttrain(98%) · 5=idle · 6=SigLIP2 Stage1.5(93%) · 7=augmented v2(100%)
+> ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 295GB free
+> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/Design2Code 视觉-代码对齐/MobileViT 轻量编码器/多视图一致性）为通用参考，当前 MLLM 训练阶段无直接可执行项
 
-> 📦 00:58 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同本轮·无变化）。
+> 📦 01:07 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同上轮·无变化）。
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
@@ -108,10 +108,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step ~39000/70074 56%·1.75 s/s·ETA ~06:00 Jan 1）+ SigLIP2 Stage 1.5 训练中 🔄（GPU6·step 50550/59000 86%·4.2 s/s·Stage1.5 ETA ~01:40 Jan 1→auto Stage2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step 39900/70074 57%·1.7 s/s·ETA ~06:00 Jan 1）+ SigLIP2 Stage 1.5 训练中 🔄（GPU6·step 51650/59000 88%·4.2 s/s·Stage1.5 ETA ~01:45 Jan 1→auto Stage2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step ~39000/70074 56%·1.75 s/s·ETA ~06:00 Jan 1·auto eval 后）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·step 50550/59000 86%·4.2 s/s·Stage1.5 ETA ~01:40 Jan 1·自动接 Stage2(150K·~10h)→eval）。 |
+| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step 39900/70074 57%·1.7 s/s·ETA ~06:00 Jan 1·auto eval 后）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·step 51650/59000 88%·4.2 s/s·Stage1.5 ETA ~01:45 Jan 1·自动接 Stage2(150K·~10h)→eval）。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 01:07**：双实验并行健康：augmented v2（GPU7·step ~39000/70074 56%·ETA ~06:00 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 50550/59000 86%·ETA ~01:40 Jan 1）。双 pipeline auto-eval 配置已确认正确。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2027-01-01 01:18**：双实验并行健康：augmented v2（GPU7·step 39900/70074 57%·ETA ~06:00 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 51650/59000 88%·ETA ~01:45 Jan 1）。双 pipeline auto-eval 配置已确认正确。inbox 无 vision 新令。磁盘 14TB free。 |
