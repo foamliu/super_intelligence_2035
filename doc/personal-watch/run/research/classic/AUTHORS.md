@@ -1701,7 +1701,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· **Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（#1556 一作；arXiv:1308.3432v1，2013；STE 出处）** · A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 末作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · **On the Properties of Neural Machine Translation: Encoder–Decoder Approaches（#1640 末位；SSST-8 2014，arXiv:1409.1259v2）** · 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· **Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（#1556 一作；arXiv:1308.3432v1，2013；STE 出处）** · A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 末作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · **On the Properties of Neural Machine Translation: Encoder–Decoder Approaches（#1640 末位；SSST-8 2014，arXiv:1409.1259v2）** · **Machine Learning for Combinatorial Optimization: a Methodological Tour d'Horizon（#1642 一作；EJOR 2021，290(2):405–421，DOI 10.1016/j.ejor.2020.07.063，arXiv:1811.06128v2）** · 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -5650,7 +5650,7 @@
 |:--|:--|
 | 姓名 | Max Welling（荷兰姓名；`语言=荷兰语称谓+英文正文(判据=荷兰姓名族属 Welling + 荷兰机构 UvA)`） |
 | 机构 | **University of Amsterdam**（Professor；UvA 个人页 2026-11-26 在线，研究含 Machine Learning） |
-| 代表论文 | **Auto-Encoding Variational Bayes**（`1312.6114`，B 轨 #429，末位作者） |
+| 代表论文 | **Auto-Encoding Variational Bayes**（`1312.6114`，B 轨 #429，末位作者）· **Attention, Learn to Solve Routing Problems!（#1641 末位；ICLR 2019，arXiv:1803.08475v3）** |
 | 邮箱 | **`m.welling@uva.nl`**（UvA 官方个人页 <https://www.uva.nl/en/profile/m.welling/m.welling> `HTTP 200` / **957,141 B**，页内 `mailto:` 明文 + 结构化 JSON 字段双处一致，2026-11-26 复核；**A 级**） |
 | 主页 | <https://www.uva.nl/en/profile/m.welling/m.welling>（`200` / 957,141 B） |
 | X 账号 | **`@wellingmax`（单源待核，不计入已核验）**：代理抓 `x.com/wellingmax` `200` / 166,166 B，`og:title` = `Max Welling (@wellingmax) on X`、`og:description` = `43074 followers · 480 following`；但 UvA 页无 X 外链 ⇒ 无第二来源，如实记待核 |
@@ -63325,4 +63325,121 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：GRU（reset/update 门控 RNN）+ RNN Encoder–Decoder；英法 BLEU 分长度/UNK 桶分析；SSST-8 2014 → serves pretrain / posttrain / harness / data / SLM / zhulong；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
+
+### 4749. Wouter Kool（待跟踪（只建档）· Attention, Learn to Solve Routing Problems!（**#1641** 一作；ICLR 2019，arXiv:1803.08475v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wouter Kool（`语言=荷兰文称谓问候+英文正文(判据=荷兰姓名族属 Wouter Kool + 荷兰机构 UvA/ORTEC；未发信)`） |
+| 机构 | 论文时 University of Amsterdam / ORTEC〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Attention, Learn to Solve Routing Problems!（**#1641** 一作；ICLR 2019，arXiv:1803.08475v3） |
+| 邮箱 | PDF 明文 `w.w.m.kool@uva.nl`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Attention Model（注意力编码器-解码器 + REINFORCE 贪心 rollout 基线；同一超参解 TSP/VRP/OP/PCTSP）→ serves harness / designflow / zhulong / posttrain / pretrain / data / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4750. Herke van Hoof（待跟踪（只建档）· Attention, Learn to Solve Routing Problems!（**#1641** 二作；ICLR 2019，arXiv:1803.08475v3））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Herke van Hoof（`语言=荷兰文称谓问候+英文正文(判据=荷文姓名族属 van Hoof + 荷兰机构 UvA；未发信)`） |
+| 机构 | 论文时 University of Amsterdam〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Attention, Learn to Solve Routing Problems!（**#1641** 二作；ICLR 2019，arXiv:1803.08475v3） |
+| 邮箱 | PDF 明文 `h.c.vanhoof@uva.nl`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：AM 注意力编码器-解码器 + greedy rollout baseline；TSP/VRP/OP/PCTSP 统一超参 → serves harness / designflow / zhulong / posttrain / pretrain / data / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4751. Andrea Lodi（待跟踪（只建档）· Machine Learning for Combinatorial Optimization: a Methodological Tour d'Horizon（**#1642** 二作；EJOR 2021，290(2):405–421，DOI 10.1016/j.ejor.2020.07.063，arXiv:1811.06128v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andrea Lodi（`语言=意语称谓问候+英文正文(判据=意语姓名族属 Lodi + 加拿大 Polytechnique Montréal 机构；未发信)`） |
+| 机构 | 论文时 Polytechnique Montréal / Canada Excellence Research Chair / Mila〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Machine Learning for Combinatorial Optimization: a Methodological Tour d'Horizon（**#1642** 二作；EJOR 2021，290(2):405–421，DOI 10.1016/j.ejor.2020.07.063，arXiv:1811.06128v2） |
+| 邮箱 | PDF 明文 `andrea.lodi@polymtl.ca`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ML4CO 方法论综述（演示/经验两学习设定 × 端到端/配置/协同三结构；问题分布与 OOD 泛化）→ serves designflow / harness / data / zhulong / pretrain / posttrain；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4752. Antoine Prouvost（待跟踪（只建档）· Machine Learning for Combinatorial Optimization: a Methodological Tour d'Horizon（**#1642** 三作；EJOR 2021，290(2):405–421，DOI 10.1016/j.ejor.2020.07.063，arXiv:1811.06128v2））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antoine Prouvost（`语言=法文称谓问候+英文正文(判据=法语姓名族属 Antoine Prouvost + 加拿大 Polytechnique Montréal/Mila 机构；未发信)`） |
+| 机构 | 论文时 Polytechnique Montréal / Mila〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Machine Learning for Combinatorial Optimization: a Methodological Tour d'Horizon（**#1642** 三作；EJOR 2021，290(2):405–421，DOI 10.1016/j.ejor.2020.07.063，arXiv:1811.06128v2） |
+| 邮箱 | PDF 明文 `antoine.prouvost@polymtl.ca`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ML4CO 方法论综述（§4 多实例目标 min E_{i~P} m(i,a) 与泛化）→ serves designflow / harness / data / zhulong / pretrain / posttrain；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4753. Hanjun Dai（待跟踪（只建档）· Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 共同一作；NIPS 2017，arXiv:1704.01665v4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanjun Dai（`语言=中文(判据=拼音姓名族属 Hanjun Dai + 华人学者；不因人在美国/论文英文判英文；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 共同一作；NIPS 2017，arXiv:1704.01665v4） |
+| 邮箱 | PDF 明文 `hanjun.dai@cc.gatech.edu`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：S2V-DQN（structure2vec 图嵌入 + n-step Q-learning 贪心元算法；MVC/MAXCUT/TSP；1000–1200 节点泛化）→ serves designflow / harness / zhulong / data / pretrain / posttrain / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4754. Elias B. Khalil（待跟踪（只建档）· Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 共同一作；NIPS 2017，arXiv:1704.01665v4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Elias B. Khalil（`语言=英文(判据=姓名族属存疑 + 美国 Georgia Tech 机构；兜底英文；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 共同一作；NIPS 2017，arXiv:1704.01665v4） |
+| 邮箱 | PDF 明文 `elias.khalil@cc.gatech.edu`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：S2V-DQN 图嵌入 + Q-learning 元算法；MVC/MAXCUT/TSP → serves designflow / harness / zhulong / data / pretrain / posttrain / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4755. Yuyu Zhang（待跟踪（只建档）· Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 三作；NIPS 2017，arXiv:1704.01665v4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuyu Zhang（`语言=中文(判据=拼音姓名族属 Yuyu Zhang + 华人学者；不因人在美国/论文英文判英文；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 三作；NIPS 2017，arXiv:1704.01665v4） |
+| 邮箱 | PDF 明文 `yuyu.zhang@cc.gatech.edu`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：S2V-DQN；MVC/MAXCUT/TSP 近似比与规模外推 → serves designflow / harness / zhulong / data / pretrain / posttrain / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4756. Bistra Dilkina（待跟踪（只建档）· Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 四作；NIPS 2017，arXiv:1704.01665v4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bistra Dilkina（`语言=英文(判据=保加利亚姓名族属未列母语清单 + 美国 Georgia Tech 机构；兜底英文；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 四作；NIPS 2017，arXiv:1704.01665v4） |
+| 邮箱 | PDF 明文 `bdilkina@cc.gatech.edu`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：S2V-DQN；MVC/MAXCUT/TSP 到 1000–1200 节点泛化 → serves designflow / harness / zhulong / data / pretrain / posttrain / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
+
+### 4757. Le Song（待跟踪（只建档）· Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 末位；NIPS 2017，arXiv:1704.01665v4））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Le Song（`语言=中文(判据=拼音姓名族属 Le Song + 华人学者；不因人在美国/论文英文判英文；未发信)`） |
+| 机构 | 论文时 Georgia Institute of Technology / Ant Financial〔PDF v4 首页〕；现况未核 |
+| 代表论文 | Learning Combinatorial Optimization Algorithms over Graphs（**#1643** 末位；NIPS 2017，arXiv:1704.01665v4） |
+| 邮箱 | PDF 明文 `lsong@cc.gatech.edu`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：S2V-DQN 图嵌入 + Q-learning 元算法 → serves designflow / harness / zhulong / data / pretrain / posttrain / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
 

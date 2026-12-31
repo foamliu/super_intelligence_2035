@@ -1063,8 +1063,63 @@
   <tr><td>r692 增量</td><td>B 轨 +3 → 1640（#1638 LPIPS / #1639 Transformers / #1640 GRU Encoder–Decoder）；OpenAlex 3/3 <code>200</code>（27,208 / 18,969 / 10,201，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>200</code>（15,474 / 5,731 / 4,570）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（43,496 / 45,861 / 42,281 B）；PDF 3/3 取得（#1638 CVPR 官方 PDF 1,712,552 B / 10 页 / 7,344 词〔arXiv v2 5.54MB 下载受限未取全〕；#1639 512,815 B / 8 页 / 4,669 词；#1640 364,541 B / 9 页 / 5,588 词）；作者网 +20 → 4748（X 252；新增 #4729–#4748；既有 #78/#169/#3251/#337/#362/#4179/#1776/#1936/#361/#310/#110/#402/#404 增补代表作）；<code>PAPERS.md</code> <b>5,212,314 B</b> &lt; 5 MiB（余 30,566 B）；<code>AUTHORS.md</code> <b>4,996,965 B</b> &lt; 5 MiB；xianlun 无中文版（#1638/#1639/#1640 的 /abs 与 v1/v2/v3 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 118 无新实质回信（new msg118 阿里巴巴招聘营销）；发信 +0 → 413。</td></tr>
 </table>
 
+
+<h3 class="sec">r693 增量经典论文（B 轨 +3 → 1643 · #1641–#1643）</h3>
+
+<div class="card">
+  <h4>#1641 Attention, Learn to Solve Routing Problems! <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Wouter Kool · Herke van Hoof · Max Welling（University of Amsterdam / ORTEC / CIFAR）</td></tr>
+    <tr><th>出处</th><td>ICLR 2019（无会议 DOI；OpenAlex preprint W2912555327；Crossref 404）；arXiv:1803.08475v3（2018-03-22 / v3 2019-02-07，stat.ML）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,384</b>（W2912555327）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Attention Model（AM）</b>：N=3 个注意力层编码器（d_h=128 / 8 头 / d_Mh=16 / FF 512 / batch norm）+ context-node 解码器逐步选点；用 <b>REINFORCE + 确定性贪心 rollout 基线</b>训练。同一套超参解 TSP/CVRP/SDVRP/OP/PCTSP/SPCTSP：TSP20/50/100 贪心 gap <b>0.34%/1.76%/4.53%</b>、采样 1280 解 <b>0.08%/0.52%/2.26%</b>（1080Ti &lt;1s）；CVRP 贪心 4.97%/5.86%/7.34%、采样 2.49%/2.40%/3.72%。局限：作者自报、未复现；需按问题/规模训练；对 Concorde/LKH3 等专用求解器仍有差距。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）greedy vs 采样 k 解 + 时间 + 实例分布 + 最优参照 · designflow（主）构造式策略/可行性掩码基线 · zhulong（主）训练 rollout 与推理采样成本分列 · posttrain（次）值函数 vs rollout baseline · pretrain（次）层数/头数/归一化消融 · data（次）实例生成器与规模 manifest · SLM（次）轻量构造策略基线 · vision：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1642 Machine Learning for Combinatorial Optimization: a Methodological Tour d'Horizon <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Yoshua Bengio · Andrea Lodi · Antoine Prouvost（Université de Montréal / Polytechnique Montréal / Mila）</td></tr>
+    <tr><th>出处</th><td>EJOR 2021，290(2):405–421，DOI <code>10.1016/j.ejor.2020.07.063</code>（OpenAlex article W2900896126；Crossref 1,414）；arXiv:1811.06128v2（2018-11-15 / v2 2020-03-12，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,795</b>（W2900896126）· Crossref <b>1,414</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>ML 与组合优化（CO）方法论综述，两条正交轴：① 学习设定（<b>demonstration</b> 模仿专家 vs <b>experience</b> 用奖励学新策略）；② 算法结构（<b>end-to-end</b> 直接输出解 / <b>learning to configure</b> 配参 / <b>alongside</b> 被 B&amp;B 等反复查询）。核心论点：把优化问题视作数据点，定义实例分布 <code>P</code> 与性能度量 <code>m(i,a)</code>，学习目标 <code>min_a E_{i~P} m(i,a)</code>（Eq. 6/8），并讨论代理目标与 OOD 泛化。无新实验（综述）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）ML 在三类结构中的位置 + 实例分布/OOD · harness（主）m 的组成、样本分布与同/偏移分布评测 · data（主）按实例划分与分布漂移 manifest · zhulong（主）运行时间/资源纳入度量并报 Pareto · pretrain（次）MDP 形式化 · posttrain（次）演示 vs 经验信号区分 · SLM/vision：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1643 Learning Combinatorial Optimization Algorithms over Graphs <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Hanjun Dai · Elias B. Khalil · Yuyu Zhang 等 5 位（Georgia Institute of Technology / Ant Financial）</td></tr>
+    <tr><th>出处</th><td>NIPS 2017（无会议 DOI；OpenAlex preprint W2607264901；Crossref 404）；arXiv:1704.01665v4（2017-04-05 / v4 2018-02-21，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,589</b>（W2607264901）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td><b>S2V-DQN</b> = structure2vec 图嵌入（p 维节点嵌入、T 次迭代、7 参数 Θ）+ <b>n-step Q-learning</b> 贪心元算法，逐步加节点/加边构造解（MVC/MAXCUT/TSP）。仅 50–100 节点训练泛化到 1000–1200 节点（Table 2）：MVC(BA) <b>1.0033→1.0062</b>、MAXCUT <b>1.0150→1.0038</b>、TSP(clustered) <b>1.0730→1.1065</b>（平均近似比，1000 测试实例）；1200 节点 MVC 单 GPU <b>11 秒</b>；复杂度 O(k|E|)，TSP 用 KNN K=10。局限：作者自报、未复现；无最优性保证；依赖实例分布；最优参照为 CPLEX/Concorde 1 小时时限内最好解。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）图结构题状态-动作-helper 可行性构造式基线 · harness（主）近似比 R(S,G) + 跨规模/跨图族评测 · zhulong（主）O(k|E|)、GPU 秒与最优参照超时成本 · data（主）ER/BA/DIMACS 生成器与规模 manifest · pretrain（次）structure2vec T-hop 迭代消融 · posttrain（次）n-step Q 与策略梯度对照 · SLM（次）轻量图嵌入基线 · vision：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r693 增量建议（B 轨 #1641–#1643）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r693 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 小规模结构化任务消融登记注意力层数/头数/FF 宽度/归一化位置（N=3、d_h=128、8 头、FF 512、batch norm；#1641，次）；② 图/网表编码器记录 structure2vec 消息传递迭代 T、嵌入维 p、聚合函数（#1643，次）；③ 序列决策实验按 MDP 写明状态/动作/奖励来源（#1642，次）。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 路由/布局/布线类求解评测分列 greedy 单解 vs 采样 k 解与实测时间，记录 n、实例分布、训练/测试规模与最优参照求解器版本/时限（#1641）；② 图结构题报与最优界的近似比、规模分桶（含训练未见规模）与图族、随机种子（#1643）；③ 评测卡写明实例分布/样本量、m 的组成（目标值/运行时间/资源/失败）、同分布与偏移分布分别报告（#1642）。</td></tr>
+  <tr><td><b>data</b></td><td>① 组合优化实例 manifest 记录生成器与分布（ER/BA/聚类点集）、节点数范围、train/test 规模是否一致、KNN K=10 等稀疏化（#1641/#1643）；② 按实例而非按步划分 train/val/test 并做分布漂移检查（#1642）；③ 记录最优参照 solver 版本与 1 小时超时（#1643）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列训练 epoch×rollout 次数、GPU 型号、greedy vs sampling k×单实例时间（#1641）；② 记录 O(k|E|) 复杂度、1200 节点 11s 等实际 GPU 秒与参照 solver 1h 超时成本（#1643）；③ 成本含求解时间/ML 推断/配置搜索/失败重试，报告指标-时间 Pareto（#1642）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 对布局/布线/分区/调度定义状态-动作-helper 可行性约束，先建 AM/S2V-DQN 构造式基线再比 LLM agent，并保留最近邻/插入/2-approx 下界（#1641/#1643）；② 每题登记 ML 在算法中的位置（输出解/输出参数/被求解器查询）、实例分布与 OOD 测试（#1642）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 序列决策对照值函数 baseline vs 贪心 rollout baseline，记录 baseline 更新周期（#1641）；② 记录 n-step Q-learning 的 n/γ/目标拟合频率并与 REINFORCE 对照（#1643）；③ 注明监督信号是专家示范、结果奖励或两者混合（#1642）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 纳入轻量构造策略基线（AM/指针、S2V-DQN）并报参数量/推理延迟/采样预算/跨规模退化（#1641/#1643）；② 小模型作组合优化/EDA 题基线时登记训练数据与实例分布（#1642，次）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r693 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r693 增量</td><td>B 轨 +3 → 1643（#1641 Attention Routing / #1642 ML4CO Tour / #1643 S2V-DQN）；OpenAlex 3/3 <code>200</code>（2,384 / 2,795 / 1,589，直连 <code>--noproxy '*'</code>）；Crossref 1/3 <code>200</code>（#1642 1,414 / 10.1016/j.ejor.2020.07.063；#1641/#1643 arXiv DOI <code>404</code>、会议无 DOI）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（40,416 / 42,687 / 43,241 B）；PDF 3/3 取得（#1641 1,554,354 B / 25 页 / 14,493 词；#1642 445,457 B / 47 页 / 17,877 词；#1643 3,052,888 B / 24 页 / 13,258 词）；作者网 +9 → 4757（X 252；新增 #4749–#4757；既有 #110/#396 增补代表作）；归档 #1629–#1631 全文 → <code>PAPERS_SNAPSHOTS_ARCHIVE.md</code>；<code>PAPERS.md</code> <b>5,213,673 B</b> &lt; 5 MiB（余 29,207 B）；<code>AUTHORS.md</code> <b>5,007,302 B</b> &lt; 5 MiB；xianlun 无中文版（#1641/#1642/#1643 的 /abs 与 v1–v4 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 118 无增；发信 +0 → 413。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 18:1x CST（r674–r692 · 00:00–18:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 19:4x CST（r674–r693 · 00:00–19:00 时窗）
 </footer>
 </div>
 </body>
