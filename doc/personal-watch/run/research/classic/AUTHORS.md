@@ -5,6 +5,7 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
+> **当前计数（2027-01-01 03:xx · r703 · 03:00 时窗）**：作者 **4992** 人（编号最大 **4992**，本轮 **+28**）：`#1671 ReZero is All You Need: Fast Convergence at Large Depth` → 新 **#4965–#4968**（4：Thomas Bachlechner / Bodhisattwa Prasad Majumder / Huanru Henry Mao / Garrison W. Cottrell；既有 #571 Julian McAuley 增补 #1671 代表作）；`#1672 Sparse Autoencoders Find Highly Interpretable Features in Language Models` → 新 **#4969–#4973**（5：Hoagy Cunningham / Aidan Ewart / Logan Riggs / Robert Huben / Lee Sharkey）；`#1673 Text and Code Embeddings by Contrastive Pre-Training` → 新 **#4974–#4992**（19：Arvind Neelakantan / Tao Xu / Raul Puri / Jesse Michael Han / Qiming Yuan / Chris Hallacy / Johannes Heidecke / Pranav Shyam / Boris Power / Tyna Eloundou Nekoul / Girish Sastry / Gretchen Krueger / David Schnurr / Felipe Petroski Such / Kenny Hsu / Madeleine Thompson / Tabarak Khan / Toki Sherbakov / Joanne Jang；既有 #33 Alec Radford / #2905 Jerry Tworek / #2903 Nikolas Tezak / #137 Jong Wook Kim / #3345 Peter Welinder / #3346 Lilian Weng 增补 #1673 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2027-01-01 02:xx · r702 · 02:00 时窗）**：作者 **4964** 人（编号最大 **4964**，本轮 **+13**）：`#1668 A Survey of Transformers` → 新 **#4952 Tianyang Lin / #4953 Yuxin Wang**（2；既有 #3166 Xiangyang Liu / #289 Xipeng Qiu 增补 #1668 代表作）；`#1669 Knowledge distillation: A good teacher is patient and consistent` → 新 **#4954 Amélie Royer / #4955 Larisa Markeeva**（2；既有 #94/#398 Lucas Beyer / #118/#279 Xiaohua Zhai / #2083 Rohan Anil / #3811 Alexander Kolesnikov 增补 #1669 代表作）；`#1670 BloombergGPT: A Large Language Model for Finance` → 新 **#4956–#4964**（9：Shijie Wu / Ozan İrsoy / Steven Lu / Vadim Dabravolski / Mark Dredze / Sebastian Gehrmann / Prabhanjan Kambadur / David Rosenberg / Gideon Mann）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2027-01-01 01:xx · r701 · 01:00 时窗）**：作者 **4951** 人（编号最大 **4951**，本轮 **+10**）：`#1665 Soft Actor-Critic Algorithms and Applications` → 新 **#4942–#4950**（9：Tuomas Haarnoja / Aurick Zhou / Kristian Hartikainen / George Tucker / Sehoon Ha / Jie Tan / Vikash Kumar / Henry Zhu / Abhishek Gupta；既有 #97 Pieter Abbeel / #37 Sergey Levine 增补 #1665 代表作）；`#1666 An overview of gradient descent optimization algorithms` → 0 新（既有 #234 Sebastian Ruder 增补 #1666 代表作）；`#1667 word2vec Parameter Learning Explained` → 新 **#4951 Xin Rong**（1）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2027-01-01 01:0x · r700 · 01:00 时窗）**：作者 **4941** 人（编号最大 **4941**，本轮 **+11**）：`#1662 Efficient Transformers: A Survey` → 0 新（既有 **#1818 Yi Tay / #338 Mostafa Dehghani / #1821 Dara Bahri / #1825 Donald Metzler** 增补 #1662 代表作）；`#1663 Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate` → 新 **#4931–#4938**（8：Tian Liang / Zhiwei He / Wenxiang Jiao / Xing Wang / Yan Wang（⚠️ 与既有 #3281 Yan Wang〔Zhipu AI / CogAgent〕同名不同机构未合并）/ Rui Wang / Shuming Shi / Zhaopeng Tu；既有 #503 Yujiu Yang 增补 #1663 代表作）；`#1664 ANN-Benchmarks` → 新 **#4939–#4941**（3：Martin Aumüller / Erik Bernhardsson / Alexander Faithfull）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
@@ -114,7 +115,6 @@
 
 
 
-> **第八十一轮增量（2026-11-21 09:0x）**：作者网 287 → **290**（#288 Limin Wang 王利民 **A 级** `lmwang.nju@gmail.com`（`wanglimin.github.io` 页内明文 `lmwang.nju [at] gmail.com`，`200` / 55,527 B；页内写明南京大学 +「王利民」）/ #289 Xipeng Qiu 邱锡鹏 **A 级** `xpqiu@fudan.edu.cn`（`xpqiu.github.io` 页内 `mailto:`，`200` / 33,632 B）/ #290 Ziwei Liu 刘子纬 **无邮箱**（`liuziwei7.github.io` `200` / 39,458 B 无 `mailto:`；X = `@liuziwei7` 已双源核验 ⇒ 状态「待跟踪 / 已核验 X」）），来自本轮 B 轨 #309 VideoMAE / #311 RoPE Scaling Laws / #308 LLaVA-OneVision；#310 DINO-X 的作者（Tianhe Ren / Lei Zhang 等）**原生 HTML 页内无公开邮箱** ⇒ 只计不建、不猜地址；已发信 125 → **127**（#126 中文 228 字 `SENT OK 09:07:13` / #127 中文 257 字 `09:07:14`）；回信 **0**（0/127）。⚠️ **计数校正**：第八十轮（06:0x）已落 #286 / #287 两条正文但顶部计数行当时漏改，本轮以 **287** 为基线续记。
 
 
 
@@ -124,85 +124,58 @@
 
 
 
-> **第七十八轮增量（2026-11-21 00:0x）**：作者网 276 → **280**（#277 Xizhou Zhu **B 级** `zhuwalter@sensetime.com`（ar5iv HTML `200` / 267,916 B 脚注明文；**2020 年地址，疑失效 ⇒ 只建档不发**）/ #278 Michael Tschannen **未找到**（`tschannen.github.io` `404`）/ #279 Xiaohua Zhai **未找到**（`xiaohuazhai.com` 本轮 `000`）/ #280 Alexander Sergeev **未找到**（论文未给邮箱）），来自第七十八轮 B 轨 #297 Horovod / #298 Deformable DETR / #299 SigLIP 2；已发信 116 → **119**（#117 NeRF 英文 181 词 `SENT OK 00:04:19` / #118 Faster R-CNN 英文 178 词 `00:04:21` / #119 Quiet-STaR 英文 182 词 `00:04:24`）；回信 **0**（0/119）。
-
-
-> **第七十七轮增量（2026-11-20 21:0x）**：作者网 271 → **276**（#272 Eric Zelikman **A 级** `eric@humansand.ai`（`ezelikman.github.io` 页内明文，`200` / 19,986 B；页内明文 Stanford University）/ #273 Longhui Yu **B 级** `yulonghui@stu.pku.edu.cn`（arXiv 原生 HTML `200` / 304,026 B 的 `mailto:`，渲染把 `7.5pt` 前缀粘入 ⇒ 按上下文还原；X 双源核到现职 **Moonshot AI · Post-train KIMI**，学生邮箱可能已失效 ⇒ 暂不发）/ #274 Weisen Jiang **B 级** `wjiangar@cse.ust.hk`（同源 HTML 作者块）/ #275 Nicolas Carion **未找到**（`nicolascarion.github.io` `404`、GitHub `email=null`、ar5iv 页无邮箱明文）/ #276 Joseph Redmon **未找到**（`pjreddie.com` `200` / 14,063 B 无 `mailto:`、GitHub `email=null`）），来自本轮 B 轨 #293 DETR / #294 YOLO / #295 Quiet-STaR / #296 MetaMath；已发信仍 **116**（今日 12/12 满，只备 11-21 第 3 封草稿）；回信 **0**。
 
 
 
-> **第七十三轮增量（2026-11-20 09:0x）**：作者网 255 → **260**（#256 Ji Lin **A 级** `jilin.eecs@gmail.com`（`linji.me` 页内 `jilin.eecs AT gmail`，`200` / 58,984 B）/ #257 Tony Z. Zhao **A 级** `tonyzihaozhao@gmail.com`（`tonyzhaozh.github.io` 页内 `mailto:`，`200` / 24,093 B）/ #258 Guangxuan Xiao **A 级** `xiaoguangxuan@gmail.com`（`guangxuanx.com` 页内 `mailto:`，`200` / 15,305 B，经代理）/ #259 Luca Soldaini **A 级** `luca@soldaini.net`（`soldaini.net` 页内 `mailto:`，`200` / 12,855 B）/ #260 Wei-Lin Chiang **无邮箱**（主页 `200` / 20,604 B 无明文 ⇒ 待跟踪））；⚠️ **同作者去重**：Guangxuan Xiao 已于 11-17 收 #69、Soldaini 已于 11-18 收 #89 ⇒ 本轮两篇经典改投 Ji Lin（SmoothQuant 二作）与不投（Dolma），未重复发信。
 
 
-> **第七十二轮增量（2026-11-20 06:0x）**：作者网 251 → **255**（#252 Jacob Steinhardt **A 级** `jsteinhardt@berkeley.edu`（本人主页明文，`200` / 13,887 B）/ #253 Eugene Agichtein **B 级** `eugene.agichtein@emory.edu`（arXiv 原生 HTML，`200` / 970,388 B；主页 `403`）/ #254 Yi Lu **B 级** `luyi06@gmail.com`（arXiv 原生 HTML，`200` / 348,321 B；南京审计大学）/ #255 Charles L. A. Clarke **B 级** `claclark@gmail.com`（同源 HTML；主页 `200` / 1,342 B）），来自 B 轨 #273 MMLU 与 A 轨 `2611.24849` / `2611.24071`；已发信 109 → **112**（#110 英文 173 词 `SENT OK 06:03:52` / #111 英文 189 词 `06:03:55` / #112 中文 297 字 `06:03:59`）；⚠️ **事故如实记**：#112 的主题行被 shell 二次转义成以 `u5173` 开头的字面量，已于 `06:04:04` 补发一封**主题行更正**（不计为第 113 封）并写入台账。X 保持 **106**，四人均写「未找到 X」。
 
 
-> **第七十一轮增量（2026-11-20 03:0x）**：作者网 247 → **251**（#248 Zhuang Liu 刘壮 **A 级** `zhuangl@princeton.edu`（`liuzhuang13.github.io` 页内明文，200 / 42,671 B）/ #249 Sanmi Koyejo **A 级** `sanmi@cs.stanford.edu`（`cs.stanford.edu/~sanmi/` 明文，200 / 7,785 B）/ #250 Biswa Sengupta **B 级** `biswa.sengupta@jpmorgan.com`（arXiv 原生 HTML 正文，200 / 122,470 B）/ #251 Alethea Power **C 级** `alethea@openai.com`（2022 年论文 `comment`，未复核 ⇒ 不发）），来自本轮 B 轨 #270 ConvNeXt / #272 Mirage / #271 Grokking 与 A 轨 #5 `2611.24540`；已发信 106 → **109**（#107 中文 194 字 `SENT OK 03:03:13` / #108 英文 171 词 `03:03:18` / #109 英文 161 词 `03:03:18`）。
 
 
-> **第七十轮增量（2026-11-20 00:0x）**：作者网 245 → **247**（#246 Tianle Cai 蔡天乐 **B 级** `tianle.cai@princeton.edu`（ar5iv 作者块 + 主页 `200` / 6,114 B 核身份，页内无 `mailto:`）/ #247 Quoc V. Le **C 级** `qvl@google.com`（2019 年论文作者块，未在现行页复核）），来自本轮 B 轨 #267 Medusa / #265 Transformer-XL；Emu3 一作 Xinlong Wang（`wangxinlong.github.io` 与 `xinlongwang.github.io` 均 **404**）· Janus 一作 Chengyue Wu / Xiaokang Chen（`xiaokang2022.github.io` 实测是**同名中文博客「小康笔记本」**，非本人 ⇒ 拒用）⇒ 只计数不建档、不猜地址；X 保持 **106**（两人页面均无可读 handle）；已发信 104 → **106**（#105 中文 227 字 `SENT OK 00:05:38` / #106 中文 241 字 `SENT OK 00:05:45`）。
 
 
-> **第六十九轮增量（2026-11-19 21:0x）**：作者网 242 → **245**（#243 Lingming Zhang 张令明 **A 级** `lingming@illinois.edu`（`lingming.cs.illinois.edu` `mailto:`，200 / 22,815 B；⚠️ `llingming.github.io` 已 404）/ #244 Chunqiu Steven Xia **B 级** `chunqiu2@illinois.edu`（论文 PDF 首页分组明文，按确定性还原）/ #245 Vidya A. Chhabria **A 级** `vidyachhabria@asu.edu`（ASU 官方 profile 页明文，200 / 124,745 B）），来自本轮 B 轨 #262 Agentless / #264 EDA Corpus；Transfusion #261（Meta FAIR，无个人主页可核）/ Massive Activations #263（Mingjie Sun `mingjiesun.com` 与 `cs.cmu.edu/~mingjies/` 均 `000`/`404`）⇒ 只计数不建档、不猜地址；X 保持 **106**（三人页内均无可读 handle）；已发信仍 **104**（今日 12/12 额度已满，本轮只建档并备 11-20 草稿）。
->
-> **第六十八轮增量（2026-11-19 18:1x）**：作者网 239 → **242**（#240 Daya Guo 郭达雅 **A 级** `guody5@mail2.sysu.edu.cn`（主页 `mailto:`）/ #241 Peiyi Wang 王培懿 无地址 / #242 Sirui Hong 洪思睿 无地址），来自本轮 B 轨 #258 DeepSeek-Coder / #259 Math-Shepherd / #260 MetaGPT；**DiT #257 两位作者 Bill Peebles / Saining Xie 早已建档 ⇒ 本轮不重复计数**；X 保持 **106**（三人主页/GitHub 均无可读 handle ⇒ 🚫 不猜）；已发信仍 **104**（今日 12/12 额度已满，本轮只建档并备 11-20 草稿）。⚠️ `x.com` 本轮直连与代理均 `200`（较前几轮 `000` 有变化），但**尚未做单条推文 `og:title` 双源核验** ⇒ `voice_ready` 仍记 0，不抢发。
+
+
 >
 >
-> **第六十七轮增量（2026-11-19 15:3x）**：作者网 235 → **239**（#236 Niklas Muennighoff **A 级** `n.muennighoff@gmail.com`（主页 `mailto:`）/ #237 Morgane Riviere 无地址 / #238 Artidoro Pagnoni 无地址（候选页 `000`）/ #239 Frank F. Xu 徐方政 **B 级** `fangzhengxu@microsoft.com`（主页 `[at]` 形式明文）），来自本轮 B 轨 #253 s1 / #254 Gemma 2 / #255 BLT / #256 TheAgentCompany；X 保持 **106**（`@Muennighoff` 仅主页 href 候选，未二次核验 ⇒ 不计数）；已发信仍 **104**（今日 12/12 额度已满，本轮只建档不发）。
+>
 >
 
 >
-> **第六十六轮增量（2026-11-19 15:0x）**：作者网 231 → **235**（#232 Wen-tau Yih 易文韬 / #233 Jeremy Howard / #234 Sebastian Ruder / #235 Daniel S. Park，来自本轮 B 轨 #251 DPR / #250 ULMFiT ×2 / #252 SpecAugment）；已发信 102 → **104**（#103 中文 250 字 · `SENT OK 15:04:39`；#104 英文 182 词 · `SENT OK 15:04:42`）；X 已核验 **106 不变**（`x.com` 直连 `000`、经 `127.0.0.1:7897` 亦 `000` ⇒ 🚫 不猜 handle，`voice_ready` 0）。地址级别：#232 **A**（本人主页 `mailto:`）· #233 **C**（2018 PDF 首页，现行页无 `mailto:`）· #234 / #235 未找到 ⇒ 只建档。今日发信 **12/12**（已达每日硬上限，剩余时窗只做选题与草稿）。
 >
 >
-> **第六十五轮增量（2026-11-19 12:2x）**：作者网 227 → **231**（#228 Luke Zettlemoyer / #229 Jinze Bai / #230 Bo Peng / #231 Mike Lewis，来自本轮 B 轨 #246 BART / #248 Qwen-VL / #249 RWKV / #246 BART 一作）；已发信 101 → **102**（#102 英文 180 词，`SENT OK 12:22:05`）；X 已核验 **106 不变**（`x.com` 直连 `000`、经 `127.0.0.1:7897` 亦 `000` ⇒ 不猜 handle，voice_ready 0）。地址级别：#228 为 **B（UW 官方教职页明文）**；#229 / #230 / #231 均**未找到**可核现行邮箱 ⇒ 只建档不发（`api.github.com/users/BlinkDL` 的 `email` = `null`）。⚠️ 本轮纠错：候选池旧记「Muon `2410.21276`」实测是 **GPT-4o System Card**，不收。
 >
-> **第六十四轮增量（2026-11-19 09:0x）**：作者网 223 → **227**（#224 Ofir Press / #225 Xin Jin 金鑫 / #226 Mingxing Zhang 张明星 / #227 Ruoyu Qin，来自本轮 B 轨 #242 ALiBi / #244 DistServe / #245 Mooncake）；已发信 98 → **100**（#100 / #101 均中文，见 `发送记录.md` §09:0x）；X 已核验 **106 不变**（`x.com` 直连 `000`、经 `127.0.0.1:7897` 亦 `000` ⇒ 不猜 handle，voice_ready 0）。地址级别：#225 为 **A（本人现行主页 `xinjin.github.io` `200` / 14,919 B，页内反爬写法按确定性还原）**；#226 为 **C（论文 PDF 首页明文；`mzhang2021.github.io` / `zhangmingxing.github.io` / 清华软院候选页均 `404`）**；#224 / #227 无可核现行邮箱 ⇒ 只建档不发。⚠️ 纠错记录：`mzhang.io` 实测为 **Northeastern 博士生 Michael Zhang**，与 Mooncake 作者 Mingxing Zhang **无关** ⇒ 已拒用，不以其身份/邮箱入表。
 
 >
-> **第六十三轮增量（2026-11-19 06:0x）**：作者网 219 → **223**（#220 Mirac Suzgun / #221 Cheng-Ping Hsieh / #222 Ramachandran Ramjee / #223 Amey Agrawal，来自本轮 B 轨 #238 BBH / #240 RULER / #241 Sarathi-Serve）；已发信 96 → **98**（#98 中文 / #99 英文，见 `发送记录.md` §06:0x）；X 已核验 **106 不变**（`x.com` 直连 `000`、经 `127.0.0.1:7897` 亦 `000` ⇒ 不猜 handle；#221 的 `@ChengPingHsieh` 只有主页 href 单一来源，**不计入已核验**）。地址级别：#221 为 **A（本人现行主页 `mailto:`，`hsiehjackson.github.io` `200`）**；#222 为 **B（MSR 官方人员页，`200`）**；#220 为 **C（2022 论文 PDF）**；#223 无已核邮箱、只建档不发。⚠️ 本轮**先查重后才收**：`2101.00027`（The Pile）/ `2402.00159`（Dolma）/ `2306.11644`（phi-1）/ `2309.07544`（VerilogEval）均在表内 ⇒ 作废，改收 #238–#241。
 >
-> **第六十二轮增量（2026-11-19 03:0x）**：作者网 215 → **219**（#216 Nikit Srivastava / #217 Shengding Hu 胡声鼎 / #218 Mingxuan Wang 王明轩 / #219 Xueping Gao，依次来自 A 轨 `2611.23158`、B 轨 #236 MiniCPM、B 轨 #237 DAPO、A 轨 `2611.22835`）；已发信 93 → **96**（#94 英文 192 词 / #95 中文 196 字 / #96 中文 231 字，均 `SENT OK 03:03`）；X 已核验 **106 不变**（`x.com` 直连与代理均 `000` ⇒ 不猜 handle，voice_ready 0）。地址级别：#217 为 **A（本人主页 mailto，`shengdinghu.github.io` `200`）**；#216 / #218 为 **C（论文 PDF 首页）**；#219 未找到公开邮箱、只建档不发。
 >
-> **第六十一轮增量（2026-11-19 00:1x）**：作者网 212 → **215**（#213 Kushagra Bainsla / #214 Hai Huang / #215 Kewei Tu 屠可伟，依次来自本轮 A 轨 `2611.23035` / `2611.23197` / `2611.23026`）；已发信 91 → **93**（#92 / #93，均 `SENT OK 00:10:13`）；X 已核验 **106 不变**（`x.com` 直连与代理均 `000` ⇒ 不猜 handle，voice_ready 0）。三人邮箱均为**论文 PDF 首页明文（地址级别 C）**；#213 / #215 的论文为 2026-11-17 新提交，地址即现行，但**仍按下限口径记录**，不写成 A/B。
 >
-> **第六十轮增量（2026-11-18 21:0x）**：作者网 209 → **212**（#210 Michael Tschannen / #211 Stella Biderman / #212 Hailey Schoelkopf，依次来自本轮 B 轨 #230 SigLIP 2 / #231 Pythia）；已发信 **91 不变**（今日 12/12 已满 ⇒ 只建档不发信）；X 已核验 104 → **106**（`@mtschannen`：profile `200` + bio `Research Scientist @GoogleDeepMind` + 单推页 `og:title` = `Michael Tschannen (@mtschannen) on X`；`@BlancheMinerva`：profile `200` + bio 含 `@AiEleuther` + 单推页 `og:title` = `Stella Biderman (@BlancheMinerva) on X`；`x.com/haileyschoelkopf` **404** ⇒ 未找到 X，不猜）；三人均 **待跟踪** —— 邮箱仅见于论文 PDF 首页（2023 / 2025 年地址），按令**发信前须先核现行主页**。
 >
-> **第五十九轮增量（2026-11-18 18:0x）**：作者网 206 → **209**（#207 Zhifang Sui 穗志方 / #208 Mitchell Wortsman / #209 Paulius Micikevicius，依次来自本轮 B 轨 #225 DeepSeekMoE / #226 Small-scale proxies / #227 Mixed Precision）；已发信 **91 不变**（今日额度 12/12 已满，按 `RESEARCH_MAIL_SPEC §3` 只做选题与草稿，**不发**）；X 已核验 **104 不变**（`x.com` 直连与代理均 `000`）；已 follow 仍 **0**（需登录态，未假装）。⚠️ 本轮三人**均未取得可核现行邮箱**：#207 PKU 页 `000`、#208 三个主页全 `404`、#209 只有 PDF 首页 2017 年地址（已标「发信前须先核现行页」）⇒ 三人一律 `待跟踪`，🚫 不猜地址。
 >
-> **第五十八轮增量（2026-11-18 15:0x）**：作者网 203 → **206**（#204 Hao Liu / #205 Ali Farhadi / #206 Hannaneh Hajishirzi，均来自本轮 B 轨 #223 OLMoE 与 #224 Ring Attention）；已发信 90 → **91**（#91 Hao Liu · Ring Attention，中文 CJK **206** 字，`SENT OK 15:05:21`）；X 已核验 **104 不变**（本轮 `x.com` 直连与代理均超时 `000` ⇒ 三人均写「未找到 X」，**不猜 handle**）；已 follow 仍 **0**（需登录态，未假装）。
-
-**第五十四轮增量（2026-11-18 03:0x）**：作者网 190 → **194**（#191 Hammond Pearce / #192 Shailja Thakur / #193 Zeynab Anbiaee / #194 Arunkumar V）；已发信 82 → **84**（#83 Pearce 英文 195 词 · #84 Arunkumar 英文 197 词，`SENT OK 03:04:49 / 03:04:53`）；X 已核验 103 → **104**（`@kiwihammond`：`x.com/kiwihammond` 的 `og:title` = `Hammond Pearce (@kiwihammond) on X` + bio 一致 ⇒ 双源；**本轮 X 直连 `200`、无需代理**）。两人无公开邮箱（Thakur / Anbiaee）⇒ 只建档不发信，不猜地址。
-
-**第五十三轮增量（2026-11-18 00:0x）**：作者网 187 → **190**（#188 Hao Wang / #189 Rohit Gandikota / #190 Srinath Srinivasan）；已发信 79 → **82**（本轮 3 封，今日 3/12）；X 已核验 **103（不变）** —— `x.com` 直连 `000`、代理 `7897` 亦 `000`（`mihomo` active、端口在听）⇒ 判上游节点故障，本轮**不猜 handle、不补地址**。
-
-**第四十四轮增量（2026-11-16 15:0x）**：作者网 162 → **165**（#161 Ze Liu 刘泽 / #162 Junyi Ao / #163 Long Zhou）；已发信 **67 → 67**（今日 12 封 = 每日硬上限已满，本轮**只建档不发信**）；X 已核验 92 → **93**（`@zeliu_`：本人主页 `href` + X 页 `og:title` / `og:description` 双源）；已 follow 仍 **0**（需登录态，未假装）。三条「不猜 / 不硬发」记录：① `x.com/zeliu98` `404` ⇒ 不登记，改按本人主页给的 `x.com/zeliu_` 核验；② `@yanping_huang` 虽 `200` 但 `og:description` 仅 `0 followers · 38 following`、无 bio ⇒ 无法确认是 GPipe 一作本人，**按「未找到 X」处理**；③ `@longzhou` `og:title` = `Long Jiu Zhou Kaskus`（他人账号）⇒ 不登记，Long Zhou 记为「未找到 X」。
-
-> **本轮计数（2026-11-17 18:0x）**：作者 **187** 人（编号最大 **187**）· X 已核验 **103** · 已发信 **79** · 回信 **0**。以下历史快照行保留原文（不追改），计数以本行为准。
-
-**第五十二轮增量（2026-11-17 18:0x）**：作者网 183 → **187**（#184–#187，均来自本轮 B 轨四篇经典）；已发信 78 → **79**（#79 Wenhu Chen · MMMU，中文 CJK **248** 字，`SENT OK 18:03:16`）；X 已核验 102 → **103**（`@WenhuChen`：本人主页 `href="twitter.com/WenhuChen"` + `x.com/WenhuChen` 页 `og:title`=`Wenhu Chen (@WenhuChen) on X`、`og:description` 自述「I led PoT, MMMU, MMLU-Pro, MAmmoTH, General-Reasoner」⇒ 双源且能对上本论文）；已 follow 仍 **0**（需登录态，未假装）。三条「不猜」记录：① `@DanHendrycks` 实测 `x.com/DanHendrycks` **`404`**（`og:title`=`User Profile Not Found`）⇒ Dan Hendrycks 记「未找到 X」，🚫 不换猜变体；② Xiang Yue 主页 `xiangyue.site` 直连 `000` / `http` `502` ⇒ 邮箱与 X 均「未找到」，只按论文作者块建档；③ David Rein 邮箱取 PDF 首页 `idavidrein@gmail.com`（2023 年论文内地址，**非当前主页**，送达率不可验证 ⇒ 本轮不发、只建档）。
 
 
 
 
 
-**第五十一轮增量（2026-11-17 12:0x）**：作者网 180 → **183**（#181 Jifeng Dai 代季峰 / #182 Wenhai Wang 王文海 / #183 Zhe Chen 陈喆，均来自 **InternVL** #199）；已发信 77 → **78**（#78 Jifeng Dai，中文 CJK **241** 字，`SENT OK 12:04:53`）；X 已核验 99 → **99 不变**（三人主页均无 x.com/twitter 链接 ⇒ 一律写「未找到 X」，**不猜 handle、不计数**）；已 follow 仍 **0**（需登录态，未假装）。三条「不猜 / 不硬发」记录：① 同论文 #199 已发末位作者 Jifeng Dai ⇒ 三作 Wenhai Wang（有邮箱）与一作 Zhe Chen（有邮箱）本轮**均不发**，守「同一论文 ≤1」；② Wenhai Wang 的邮箱是 `whwang[at]ie.cuhk.edu.hk` 反爬写法，登记时明确标「拼装、发送前须再核」；③ Zhe Chen 主页另有一个 `wztxy89[at]163.com`（他人地址）⇒ 不采用。**本轮 `voice_ready` 0**：`@giffmana` 时间线里 1 条（Perturbing Inputs Improves Pretraining Distillation）经单推页 `og:title` 核出作者是 **Jack Ziyang Cai（@jackcai1206）** ⇒ 他人推文，丢弃；另 1 条（蒸馏 + mixup）确为本人但 `og:description` 只到首段、正文需上下文 ⇒ 按「正文不完整不采用」弃。
 
-> **本轮计数（2026-11-17 09:0x）**：作者 **180** 人（编号最大 **180**）· X 已核验 **102** · 已发信 **77** · 回信 **0**。以下历史快照行保留原文（不追改），计数以本行为准。
 
-**第五十轮增量（2026-11-17 09:0x）**：作者网 177 → **180**（#178 Cheng Chi / #179 Yilun Du / #180 Shuran Song，均来自 Diffusion Policy #197）；已发信 75 → **77**（#76 Yilun Du · Diffusion Policy，中文 294 字，`SENT OK 09:04:12`；#77 Hao Su 苏昊 · Open X-Embodiment，中文 295 字，`SENT OK 09:04:14`；Hao Su 本次只发信、档案下轮补）；X 已核验 99 → **102**（`@chichengcc` / `@du_yilun` / `@SongShuran`，均 `og:title` + `og:description` 双源）；言论台账 V30–V32 之后新增 **V33**（Yilun Du 2026-11-06 原推：`RAX is able to directly allow coding agents to unscrew a jar using real dexterous hands!`，单推页 `og:title` + `og:description` 双源且正文完整）；已 follow 仍 **0**（需登录态，未假装）。两条「不猜 / 不硬发」记录：① Cheng Chi、Shuran Song 主页均无明文邮箱 ⇒ 只建档不发信；② 同论文 #197 已发 Yilun Du ⇒ Russ Tedrake 有邮箱也不发（同论文 ≤1）。
+
+
+
+
+
 
 （编号 **#172–#174**；编号最大值 174）（**第四十八轮 2026-11-17 03:0x +3：Yu Su 苏禹（OSU；`ysu1989.github.io` `200` / 97,338 B，`mailto: su.809@osu.edu` 明文；X `@ysu_nlp` `og:title` + bio（`co-founder @NeoCognition \| prof. @osunlp`）双源 ⇒ **已发信，第 71 封**，中文）/ Ming He（天津大学；`heming01@foxmail.com` 取自 PDF 首页通讯标注；X 未找到 ⇒ **已发信，第 72 封**，中文）/ Disha Sheshanarayana（Manipal University Jaipur；`disha.229301161@muj.manipal.edu` 取自 PDF 首页；X 未找到 ⇒ **已发信，第 73 封**，英文）**（**第四十五轮 2026-11-16 18:0x +2：Yang You（LAMB `1904.00962` 一作；主页 `200` / 3,767 B，邮箱写法 `yangyou (at) nus (dot) edu`（域名后缀待复核）；X `@YangYou1991` 双源已核 ⇒ **待跟踪、下轮发**）/ Guangxuan Xiao（StreamingLLM `2309.17453` 一作；主页 `200` / 15,305 B，`mailto:xiaoguangxuan@gmail.com` 明文；X `@Guangxuan_Xiao` 仅主页 `href` 单源、`x.com` 两次抓取 `000` ⇒ **未核验不计数** ⇒ **待跟踪**）**（**第三十八轮 2026-11-15 21:0x +3：Greg Yang（`thegregyang.com` `200` / 16,870 B，邮箱只在**被注释的 HTML** 里 ⇒ 不采用；X `@TheGregYang` 双源已核 ⇒ **待跟踪、不发信**）/ Wei-Ning Hsu 徐煒甯（`wnhsu.github.io` `200` / 10,859 B，`mailto:wnhsu@fb.com` 明文；`x.com/wnhsu` `404` ⇒ 未找到 X ⇒ **已发信，第 55 封**，中文 216 汉字）/ Karl Cobbe（`karl@openai.com` 取自论文 PDF 首页明文；X `@karlcobbe` 双源已核；今日已达 12 封上限 ⇒ **待跟踪、下轮发**）**；**第三十七轮 2026-11-15 18:0x +3：Furu Wei 韦福如（本人主页 `thegenerality.com` `200` / 10,937 B 明文 `fuwei@microsoft.com` ×4；`x.com/furuwei` `404` ⇒ 未找到 X ⇒ **已发信，第 54 封**，中文 186 汉字）/ Shuming Ma（`shumingma.com` `200` / 9,464 B 无明文邮箱；`x.com/shumingma` 200 但 6 followers + Oakland ⇒ 非本人、不登记 ⇒ 待跟踪）/ Alexei Baevski（`alexeib.github.io` `404`、`ai.meta.com` 仅 `302`、`x.com/alexeib` `404` ⇒ 邮箱与 X 均未找到，只建档）**；**第三十六轮 2026-11-15 15:0x +3：Lianmin Zheng（主页 `lmzheng.net` 的 `email-protection#` 混淆串按 key `0xf3` 还原为 `lianminzheng@gmail.com`，X `@lm_zheng` 双源已核 ⇒ **已发信，第 52 封**，中文 177 汉字）/ Jong Wook Kim（`jongwook.kim` `mailto:` 明文 `jongwook@nyu.edu`；`x.com/jongwook` 经 `og:title` 判为 `jongwookbahn` 他人账号 ⇒ 不登记 ⇒ **已发信，第 53 封**，韩文 293 자）/ Scott Reed（`scottreed.ai` `200` 但仅 1,468 B JS 单页、`x.com/scottreed_ai` `404` ⇒ **邮箱与 X 均未找到，只建档不发信**）**；**第三十五轮 2026-11-15 12:0x +3：Sebastian Riedel（主页所挂现行 CV `sebastian.riedel@gmail.com`，X `@riedelcastro` 双源已核 ⇒ **已发信，第 50 封**，德文问候 + 英文正文 198 词）/ Song Han 韩松（主页页脚 `hanlab@mit.edu` **实验室公共邮箱**，X `@songhan_mit` 已核 ⇒ **已发信，第 51 封**，中文 249 汉字）/ Junyang Lin 林俊旸（`@JustinLin610` 已核，个人主页 `404` / `jasonlin.tech` 实为 GitHub Pages `Site not found` ⇒ **邮箱未找到，不发信**）**；**第三十三轮 +3：Yankai Lin（RUC；`yankailin@ruc.edu.cn` 本人页 `mailto:` 明文 `200`/22,319 B；X 未找到 ⇒ **已发信，第 47 封**，中文）/ Yongliang Shen（ZJU；`@itricktreat` X `og:title` + bio 双核，且与 GitHub 同名 `tricktreat` 互证；邮箱未找到 ⇒ 不发信）/ Anima Anandkumar（Caltech；`@AnimaAnandkumar` X 已核；邮箱未找到 ⇒ 不发信）**；**第三十二轮 +2：Tomohiro Sawada（Georgia Tech；`tsawada@gatech.edu` 本人页明文 + `@tsawada_ml` X bio 自述 GT / 「日本語 DMs Open」⇒ **已发信，第 46 封**，日文）/ Kartik Goyal（Georgia Tech；`kartikgo@gatech.edu` 取自 GT 人员页；`@kartikgoyal` 身份不符 ⇒ 不登记，同论文已发一作 ⇒ 不发信）**；**第三十一轮 +4：Tianyi Zhang（Purdue；`@tian_yi_zhang` X 已核 + `tianyi@purdue.edu` 取自本人页且与 PDF 一致 ⇒ **已发信，第 44 封**）/ Wei Xu（Georgia Tech；`@cocoweixu` X 已核 + `wei.xu@cc.gatech.edu` 本人页且与 PDF 一致 ⇒ **已发信，第 45 封**）/ Ruixin Wang（SatisFix 一作；邮箱取自 PDF 首页；同论文已发二作 ⇒ 本轮不发）/ Leo Gao（The Pile 一作；`@nabla_theta` X 已核；个人主页无 `mailto:` ⇒ 不发信）**；**第三十轮 +3：Xiaohua Zhai（SigLIP 一作；邮箱取自本人主页 Contact 区块 `xiaohuazhai[at]gmail.com`、X `@XiaohuaZhai` 已核 ⇒ **已发信，第 40 封**）/ Samuel Williams（Roofline 一作；LBNL / NERSC 页面均无明文邮箱 ⇒ 仅建档）/ Katherine Lee（去重一作；ACL 页无邮箱 ⇒ 仅建档）**；**第二十九轮 +3：Tianbao Xie（OSWorld 一作；`tianbaoxiexxx@gmail.com` 取自官方仓库 README「current maintainer」⇒ **已发信，第 39 封**）/ Bei Yu（ML-for-EDA 综述末位；`byu@cse.cuhk.edu.hk` 取自本人页 `byu[at]` 写法 ⇒ 待跟踪，本轮不发）/ Suriya Gunasekar（phi-1 一作；MSR 人员页 `404` ⇒ 邮箱与 X 均未找到，仅建档）**；**第二十八轮 +6：Yann LeCun `@ylecun`（主页明文 + `og:title` 核验）/ Yoshua Bengio `@Yoshua_Bengio`（Mila 目录页 `href` + `og:title` 核验）/ Tim Rocktäschel `@_rockt`（本人站 `href` + `og:title` + bio 核验）/ Jeff Clune `@jeffclune`（`og:title` + bio 核验；**`jeff.clune@ubc.ca` 取自 UBC 现行人员页 ⇒ 已发信，第 38 封**）/ Alex Krizhevsky（AlexNet 一作；X 与邮箱均未找到）/ Sally A. McKee（Memory Wall 二作；X 与邮箱均未找到）**；**第二十七轮 +4：Robin Rombach `@robrombach`（LDM 一作，X 已核验）/ Björn Ommer（LDM 通讯；`b.ommer@lmu.de` 取自课题组现行页 ⇒ 已发信）/ Sung Kyu Lim（DREAM-GAN 末位；`sl186@gatech.edu` 取自 GT ECE 现行目录 ⇒ 已发信）/ Patrick Esser（LDM 四作；X 与邮箱均未找到）**；第八轮 +4：John Jumper / Igor Babuschkin / Danny Driess / Kimi Team；第九轮 +4：Team GLM / MiniMax / Karl Pertsch / Pete Florence；第十轮 +1：Kilian Lieret；第十一轮 +3：Jan Leike / Paul Christiano / Nisan Stiennon；**第十二轮 +3：Bill Peebles `@billpeeb` / Tim Brooks `@_tim_brooks` / Gerald Tesauro（未找到 X）**；**第十三轮 +3：Rafael Rafailov `@rm_rafailov` / Archit Sharma `@archit_sharma97` / Onur Mutlu `@_onurmutlu_`**；**第十四轮 +4：Danqi Chen `@danqi_chen` / Yibo Lin（未找到 X）/ Nathan Lambert `@natolambert` / Lewis Tunstall `@_lewtun`**；**第十五轮 +4：Percy Liang `@percyliang` / James Thorne `@j6mes` / Nelson F. Liu（X 待核实）/ Woosuk Kwon（未找到 X）**；**第十六轮 +4：Yizhong Wang `@yizhongwyz` / Niklas Muennighoff `@Muennighoff` / Beidi Chen `@BeidiChen` / Kawin Ethayarajh（未找到 X）**；**第十七轮 +4：Azalia Mirhoseini `@Azaliamirh` / Jeffrey Quesnelle `@theemozilla`（核验链见 #71）/ Elias Frantar（未找到 X）/ Dan Alistarh（未找到 X）**；**第十八轮 +4：Andrew B. Kahng（邮箱已核，X 无 bio 不登记）/ Li Lyna Zhang `@LynaZhang` / Yoongu Kim（X 无 bio 不登记）/ Tutu Ajayi（X 无 bio 不登记）**；**第十九轮 +5：Thomas Wolf `@Thom_Wolf`（已发信）/ Bryan Catanzaro `@ctnzr` / Clémentine Fourrier `@clefourrier` / David A. Patterson（X 未找到，已发信）/ DeepSeek-AI `@deepseek_ai`（机构账号，不发信）**；**第二十轮 +4：Ankur Srivastava（`ankurs@umd.edu` 已核、已发信；X 未找到）/ Bruce Jacob（邮箱在页面上是图片 ⇒ 不猜；X 未找到）/ Jacob Devlin（`@jacobdevlin` 7 followers、无身份信息 ⇒ 判非本人）/ Ming-Wei Chang（`@mingweichang` 4 followers、0 推文 ⇒ 不登记）**；**第二十一轮 +4：Tim Dettmers `@Tim_Dettmers`（`dettmers@cmu.edu` 取自本人页 `lastname@cmu.edu` 反爬写法，已发信）/ Colin Raffel（无邮箱、`@colinraffel` 404 ⇒ 未找到 X）/ Patrick Lewis `@PSH_Lewis`（主页邮箱为模板占位 ⇒ 不发信）/ Timo Schick `@timo_schick`（主页无邮箱 ⇒ 不发信）**；**第二十二轮 +3：Geoffrey Hinton `@geoffreyhinton`（邮箱取自本人主页 `Email: geoffrey [dot] hinton [at] gmail [dot] com`，已发信）/ Jeff Dean `@JeffDean`（无个人邮箱 ⇒ 不发信）/ Joshua Ainslie（邮箱与 X 均未找到）；另**更正** Arthur Mensch 补上 `@arthurmensch`（bio 自证 Mistral CEO）**；**第二十三轮 +2：Lucas Beyer `@giffmana`（ViT 二作；X bio 自述 `now: Meta`；**邮箱未找到 ⇒ 不发信**）/ Graham Neubig `@gneubig`（CMU LTI 副教授 / `@OpenHandsDev` 联合创始人；邮箱取自 LTI 现行页反爬写法 `gneubig(through)cs.cmu.edu` ⇒ 按页面规则还原，**已发信**）**；**第二十四轮 +2：John Schulman `@johnschulman2`（PPO 一作；`joschu.net` 无邮箱 ⇒ 不发信）· Pieter Abbeel `@pabbeel`（DDPM 三作；`pabbeel@cs.berkeley.edu` 取自 contact 页 ⇒ 已发信）**；**第二十五轮 +2：Saining Xie `@sainingxie`（MAE 三作；`saining.xie@nyu.edu` 取自本人页 `data-user`/`data-domain` ⇒ 已发信）· Danijar Hafner `@danijarh`（DreamerV3 一作；`danijar.com` 无邮箱 ⇒ 不发信）**；**第二十六轮 +7：Ian Goodfellow `@goodfellow_ian`（GAN 一作；无邮箱）/ Diederik P. Kingma（Adam 一作；`diederikkingma.com` `000` ⇒ 无邮箱；`@diederikkingma` 17 followers 无 bio ⇒ 不登记）/ Jimmy Ba（Adam 二作 + DreamerV3 三作；主页无邮箱；`@jimmyba` 无账号信息）/ Sergey Ioffe / Christian Szegedy（BN 两作者；均未找到主页与 X）/ David Z. Pan（DREAMPlace 末位；`dpan@ece.utexas.edu` 取自 UT Austin 现行页 ⇒ 已发信）· Jim Fan `@DrJimFan`（Voyager 作者之一；无邮箱）**）｜已发信 **47**（Tri Dao · Shunyu Yao · Haoxing Ren · Jason Wei · Noah Shinn · Kaiming He · Haotian Liu · Karthik Narasimhan · Moo Jin Kim · Danny Driess · Pete Florence · Karl Pertsch · Jan Leike · **Nisan Stiennon** · **Archit Sharma** · **Onur Mutlu** · **Danqi Chen** · **Yibo Lin** · **Nathan Lambert** · **James Thorne** · **Nelson F. Liu** · **Yizhong Wang** · **Niklas Muennighoff** · **Beidi Chen** · **Dan Alistarh** · **Andrew B. Kahng** · **Thomas Wolf** · **David A. Patterson** · **Ankur Srivastava** · **Geoffrey Hinton** · **Graham Neubig** · **Pieter Abbeel** · **Saining Xie** · **David Z. Pan** · **Jeff Clune** · **Tianbao Xie** · **Bei Yu** · **Xiaohua Zhai** · **Tianyi Zhang** · **Wei Xu** · **Tomohiro Sawada** · **Yankai Lin** · **Sebastian Riedel** · **Song Han**）｜X 已核验 **94**（`@tri_dao` / `@_albertgu` / `@ShunyuYao12` / `@edwardjhu` / `@jyangballin` / `@_jasonwei` / `@ilyasut` / `@RichardSSutton` / `@imhaotian` / `@ChunyuanLi` / `@karthik_r_n` / `@demishassabis` / `@koraykv` / `@OriolVinyalsML` / `@svlevine` / `@chelseabfinn` / `@moo_jin_kim` / `@ibab` / `@DannyDriess` / `@Kimi_Moonshot` / `@ZhipuAI` / `@MiniMax_AI` / `@KarlPertsch` / `@peteflorence` / `@KLieret` / `@janleike` / `@paulfchristiano` / `@billpeeb` / `@_tim_brooks` / `@rm_rafailov` / `@archit_sharma97` / `@_onurmutlu_` / `@danqi_chen` / `@natolambert` / `@_lewtun` / **`@percyliang`** / **`@j6mes`** / **`@yizhongwyz`** / **`@Muennighoff`** / **`@BeidiChen`** · **`@Azaliamirh`** · **`@theemozilla`** · **`@LynaZhang`** · **`@Thom_Wolf`** · **`@ctnzr`** · **`@clefourrier`** · **`@deepseek_ai`** · **`@Tim_Dettmers`** · **`@PSH_Lewis`** · **`@timo_schick`** · **`@geoffreyhinton`** · **`@JeffDean`** · **`@arthurmensch`** · **`@giffmana`** · **`@gneubig`** · **`@sainingxie`** · **`@danijarh`** · **`@goodfellow_ian`** · **`@DrJimFan`** · **`@XiaohuaZhai`** · **`@tian_yi_zhang`** · **`@cocoweixu`** · **`@tsawada_ml`** · **`@nabla_theta`** · **`@itricktreat`** · **`@AnimaAnandkumar`** · **`@riedelcastro`** · **`@songhan_mit`** · **`@JustinLin610`** · **`@YangYou1991`**）｜X 未找到 / 未核验 **73**（167 人中 **94** 已核验；`@colinraffel` **404**、`@DavePatterson` **bio 与推文均为牙科营销（2010–2012）⇒ 明确非 Patterson 本人**、`@nelsonfliu` 无 bio、`@woosuk_kwon` 仅 3 followers、`@EliasFrantar` 无 bio、`@DanAlistarh` 404、`@bloc97` 与 `@BowenPeng` 无 bio、**`@AndrewKahng` / `@yoongukim` / `@TutuAjayi` 无 bio（0 / 18 / 85 followers）** ⇒ 均**不登记**）｜**X 可达（本机 Mihomo 7897；2026-11-12 21:0x 实测：本 shell 仍无 `HTTPS_PROXY` ⇒ 直连 `x.com` `000`、显式 `-x http://127.0.0.1:7897` 返回 `200` 且出口 IP `178.249.213.185`；`x_fetch.py` 内部默认走代理）**｜已 follow **0**（follow 需登录态 ⇒ 仍靠用户手动，见第二节）｜言论台账 **29 条**（V1–V29；**V29 = Yang You `@YangYou1991` 2026-11-04 原推（The Trinity：verifiable world generation + agent harness 演化，`Mean performance improves by 26 points across 18 unseen benchmarks`），推文页 `og:title` = `Yang You (@YangYou1991) on X` + `og:description` 全文已取，本期首发**；**V27 = Percy Liang 2026-11-10 原推（Marin 535B-A23B 设计权衡），已采用；V28 = Tri Dao 2026-10-28 原推（H-Net 动态分词 vs BPE），本期采用**；**V25 = Demis Hassabis 2026-11-11 原推（AlphaGenome 2），`og:title` + `og:description` 全文核验，本期采用**；V13–V16 均经单条推文页 `og:title` 核验为**他人推文** ⇒ 作废；**V17 = Percy Liang 2026-11-11 原推，已采用**；**V18 = Jason Wei 2026-11-12 原推，已采用**；**V19 = Thomas Wolf 2026-11-07 原推（`og:title` + `og:description` 全文核验），本期首发**；**V20 = Albert Gu 2026-11-07 原推（`og:description` 全文核验），本期采用**；**V21 = Tim Dettmers 2026-10-18 原推（推文页 `og:title` = `Tim Dettmers (@Tim_Dettmers) on X`，`og:description` 全文已取），下一期首发**；**V22 = Jeff Dean 2026-11-06 原推（`og:title` + `og:description` 全文核验），本期采用**；**V23 / V24 = 第二十五轮候选，均不采用（V23 实为他人推文、V24 为上下文依赖短句）**；**第二十六轮 0 新增**：`@goodfellow_ian` 时间线首条为 pinned 玩笑（GAN-dalf，2026-08-14）、`@DrJimFan` GR00T 2 两条（2026-11-10 / 11）推文页**无 `og:description`**（只有 `og:title` + 页面正文）⇒ 不满足「双源一致」⇒ 均不采用）
-**第四十一轮增量（2026-11-16 06:0x）**：作者网 152 → **155**（#151 Shishir G. Patil / #152 Shuai Bai 白帅 / #153 Mingjie Liu）；已发信 59 → **62**（#60 Shishir · Gorilla，英文 183 词，`SENT OK 06:04:00`；#61 Karl Cobbe · Let's Verify Step by Step，英文 183 词，`SENT OK 06:04:04`；#62 白帅 · Qwen2.5-VL，中文 179 汉字，`SENT OK 06:04:08`）；X 已核验 84 → **86**（`@shishirpatil_` `og:title` + `og:description` 双源；`@shuai_bai_` **仅 `og:title` 单源**，`og:description` 未取到 ⇒ 如实标注）；已 follow 仍 **0**（需登录态，未假装）。三个「不猜 / 不硬发」记录：① Mingjie Liu 只有 NVIDIA 机构页、无公开邮箱 ⇒ 只建档；② 白帅的 X 未做双源 ⇒ 只记单源可核；③ Karl Cobbe 邮箱仍取自 2023 年论文 PDF 首页，非当前主页（已在备注标明送达率不可验证）。
 
-**第三十八轮增量（2026-11-15 21:0x）**：作者网 143 → **146**（#142 Greg Yang / #143 Wei-Ning Hsu / #144 Karl Cobbe）；已发信 54 → **55**（#55 Wei-Ning Hsu · HuBERT，中文 216 汉字，`SENT OK 21:02:30`）；X 已核验 80 → **82**（`@TheGregYang`、`@karlcobbe`，均 `og:title` + bio 双源；`x.com/wnhsu` `404` ⇒ 未找到）；已 follow 仍 **0**（需登录态，未假装）。两个「不猜 / 不硬发」的正向例子：① Greg Yang 主页邮箱只在**被注释的 HTML** 里 ⇒ 视为已撤回，不发信；② Karl Cobbe 邮箱取自 2021 年论文 PDF 首页（非当前主页）+ 今日已满 12 封 ⇒ 本轮不发、下轮先核现行地址。
 
-**第三十七轮增量（2026-11-15 18:0x）**：作者网 140 → **143**（#139 Furu Wei / #140 Shuming Ma / #141 Alexei Baevski）；已发信 53 → **54**；X 已核验 **80 → 80**（本轮 3 个候选 handle：`x.com/furuwei` `404`、`x.com/alexeib` `404`、`x.com/shumingma` 200 但 6 followers + Oakland 与 Microsoft Research 作者不符 ⇒ **无一登记**）；已 follow 仍 **0**（需登录态，未假装）。
-**第三十六轮增量（2026-11-15 15:0x）**：作者网 137 → **140**（#136 Lianmin Zheng / #137 Jong Wook Kim / #138 Scott Reed）；已发信 51 → **53**；X 已核验 79 → **80**（+ `@lm_zheng`）；已 follow 仍 **0**（需登录态，未假装）。反向例子两个：`x.com/jongwook` 经 `og:title` 判为 `jongwookbahn (@jongwook)`（2 followers）⇒ **非本人、不登记**；`x.com/scottreed_ai` **`404`** ⇒ 未找到。
 
 
 
 ---
+
+
+> 📦 早期各轮增量/计数快照（31 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r703 体积滚动归档（2027-01-01）」；原文不改。
 
 ## 一、关系网主表
 
@@ -630,7 +603,7 @@
 |:--|:--|
 | 姓名 | Alec Radford |
 | 机构 | OpenAI（研究科学家；GPT-1 / GPT-2 / CLIP 一作） |
-| 代表论文 | GPT-1（一作，无 arXiv）· GPT-2（一作，无 arXiv）· CLIP（arXiv `2103.00020`） · **Improved Techniques for Training GANs**（#1269 五作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） |
+| 代表论文 | GPT-1（一作，无 arXiv）· GPT-2（一作，无 arXiv）· CLIP（arXiv `2103.00020`） · **Improved Techniques for Training GANs**（#1269 五作；arXiv:1606.03498v1 / NeurIPS 2016；论文时 OpenAI） · **Text and Code Embeddings by Contrastive Pre-Training**（**#1673**；arXiv:2201.10005v1，2022） |
 | 邮箱 | **未找到**（无公开个人主页可核） |
 | 主页 | **未找到**（`https://radford.ai/` 实测 `HTTP 200` 但仅 **114 B** ⇒ 占位/跳转页，**不采信为个人主页**） |
 | X 账号 | **未找到 X**（`x.com/AlecRadford` 实测 `200`，但 `og:description` = `8 followers · 1 following. Joined Feb 2011.` —— **无任何身份信息、粉丝数异常** ⇒ 判定为同名占位 / 非本人，**不登记**） |
@@ -2293,7 +2266,7 @@
 |:--|:--|
 | 姓名 | Jong Wook Kim（韩文姓名族属 ⇒ 发信应用**한국어**） |
 | 机构 | **New York University**（助理教授）· Whisper 论文（OpenAI）二作 |
-| 代表论文 | Robust Speech Recognition via Large-Scale Weak Supervision（Whisper，arXiv `2212.04356`，二作，B 轨 #138） |
+| 代表论文 | Robust Speech Recognition via Large-Scale Weak Supervision（Whisper，arXiv `2212.04356`，二作，B 轨 #138） · **Text and Code Embeddings by Contrastive Pre-Training**（**#1673**；arXiv:2201.10005v1，2022） |
 | 邮箱 | **jongwook@nyu.edu**（来源：本人主页 `jongwook.kim`（`HTTP 200` / 4,953 B）`mailto:` **明文**） |
 | 主页 | <https://jongwook.kim/>（`200` / 4,953 B） |
 | X 账号 | **未找到 X**（`x.com/jongwook` `200` 但 `og:title` = `jongwookbahn (@jongwook)`、`og:description` = `2 followers · 1 following` ⇒ **非本人，不登记**） |
@@ -7901,7 +7874,7 @@
 |:--|:--|
 | 姓名 | Julian McAuley（英文姓名族属） |
 | 机构 | **University of California, San Diego**（RepoBench 首页机构块） |
-| 代表论文 | RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems（arXiv `2306.03091`，B 轨 **#608**，资深/通讯作者，ICLR 2024） |
+| 代表论文 | RepoBench: Benchmarking Repository-Level Code Auto-Completion Systems（arXiv `2306.03091`，B 轨 **#608**，资深/通讯作者，ICLR 2024） · **ReZero is All You Need: Fast Convergence at Large Depth**（**#1671**；arXiv:2003.04887v2，2020） |
 | 邮箱 | **`jmcauley@ucsd.edu`**（RepoBench PDF 首页作者邮箱块 `{til040, cxu, jmcauley}@ucsd.edu` 明文，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（不猜） |
@@ -38459,7 +38432,7 @@
 |:--|:--|
 | 姓名 | Nikolas Tezak（`语言=英文(判据=中东欧/斯拉夫姓名族属；非表内语言→英文兜底)；未发信`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 3 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 3 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） · **Text and Code Embeddings by Contrastive Pre-Training**（**#1673**；arXiv:2201.10005v1，2022） |
 | 邮箱 | 未找到个人邮箱（PDF 首页仅列通讯 `mobav@openai.com` / `heewoo@openai.com`；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38485,7 +38458,7 @@
 |:--|:--|
 | 姓名 | Jerry Tworek（`语言=英文(判据=波兰姓名族属；非表内语言→英文兜底)；未发信`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 6 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） |
+| 代表论文 | Efficient Training of Language Models to Fill in the Middle（**#1333** 第 6 位共作（共 7 位）；arXiv:2207.14255v1，OpenAI） · **Text and Code Embeddings by Contrastive Pre-Training**（**#1673**；arXiv:2201.10005v1，2022） |
 | 邮箱 | 未找到个人邮箱（PDF 首页仅列通讯；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44206,7 +44179,7 @@
 |:--|:--|
 | 姓名 | Peter Welinder（`语言=英文(判据=瑞典姓名族属 + 美国 OpenAI 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十五作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十五作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） · **Text and Code Embeddings by Contrastive Pre-Training**（**#1673**；arXiv:2201.10005v1，2022） |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44219,7 +44192,7 @@
 |:--|:--|
 | 姓名 | Lilian Weng（`语言=中文(判据=中文姓名族属 + 美国 OpenAI 机构；华人学者在海外也按中文；未发信)`） |
 | 机构 | 论文时 OpenAI〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十六作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） |
+| 代表论文 | Learning Dexterous In-Hand Manipulation（**#1417** 十六作（共 17 位，arXiv 署名首作者 OpenAI）；IJRR 2019，arXiv:1808.00177v5） · **Text and Code Embeddings by Contrastive Pre-Training**（**#1673**；arXiv:2201.10005v1，2022） |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到可核 X（不猜） |
@@ -66444,5 +66417,425 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4965. Thomas Bachlechner（待跟踪（只建档）· ReZero is All You Need: Fast Convergence at Large Depth #1671 共同一作（一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Bachlechner（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Bachlechner + UC San Diego；不因美国机构判英文)；未发信`） |
+| 机构 | UC San Diego（PDF v2 首页）；现况未核 |
+| 代表论文 | **ReZero is All You Need: Fast Convergence at Large Depth**（**#1671** 共同一作（一作）；arXiv 2020，arXiv:2003.04887v2） |
+| 邮箱 | PDF v2 首页明文 `tbachlechner@physics.ucsd.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1671；未发信：xianlun 无中文版（`/abs/2003.04887` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 4966. Bodhisattwa Prasad Majumder（待跟踪（只建档）· ReZero is All You Need: Fast Convergence at Large Depth #1671 共同一作（二作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bodhisattwa Prasad Majumder（`语言=英文兜底(判据=印度姓名族属 + UC San Diego；非中/日/韩/德法西意荷北欧俄)；未发信`） |
+| 机构 | UC San Diego（PDF v2 首页）；现况未核 |
+| 代表论文 | **ReZero is All You Need: Fast Convergence at Large Depth**（**#1671** 共同一作（二作）；arXiv 2020，arXiv:2003.04887v2） |
+| 邮箱 | PDF v2 首页明文 `bmajumde@eng.ucsd.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1671；未发信：xianlun 无中文版（`/abs/2003.04887` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 4967. Huanru Henry Mao（待跟踪（只建档）· ReZero is All You Need: Fast Convergence at Large Depth #1671 共同一作（三作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Huanru Henry Mao（`语言=中文(判据=拼音姓名族属 Huanru + UC San Diego；不因美国机构/英文论文判英文)；未发信`） |
+| 机构 | UC San Diego（PDF v2 首页）；现况未核 |
+| 代表论文 | **ReZero is All You Need: Fast Convergence at Large Depth**（**#1671** 共同一作（三作）；arXiv 2020，arXiv:2003.04887v2） |
+| 邮箱 | PDF v2 首页明文 `hhmao@eng.ucsd.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1671；未发信：xianlun 无中文版（`/abs/2003.04887` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 4968. Garrison W. Cottrell（待跟踪（只建档）· ReZero is All You Need: Fast Convergence at Large Depth #1671 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Garrison W. Cottrell（`语言=英文(判据=英语姓名族属 + UC San Diego)；未发信`） |
+| 机构 | UC San Diego（PDF v2 首页）；现况未核 |
+| 代表论文 | **ReZero is All You Need: Fast Convergence at Large Depth**（**#1671** 四作；arXiv 2020，arXiv:2003.04887v2） |
+| 邮箱 | PDF v2 首页明文 `gary@eng.ucsd.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1671；未发信：xianlun 无中文版（`/abs/2003.04887` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 4969. Hoagy Cunningham（待跟踪（只建档）· Sparse Autoencoders Find Highly Interpretable Features in Language Models #1672 共同一作（一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hoagy Cunningham（`语言=英文(判据=英语姓名族属 + EleutherAI / MATS)；未发信`） |
+| 机构 | EleutherAI / MATS（PDF v3 首页）；现况未核 |
+| 代表论文 | **Sparse Autoencoders Find Highly Interpretable Features in Language Models**（**#1672** 共同一作（一作）；ICLR 2024，arXiv:2309.08600v3） |
+| 邮箱 | PDF v3 首页明文 `hoagycunningham@gmail.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1672；未发信：xianlun 无中文版（`/abs/2309.08600` 等 404 已核）+ PDF 仅前 3 位明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4970. Aidan Ewart（待跟踪（只建档）· Sparse Autoencoders Find Highly Interpretable Features in Language Models #1672 共同一作（二作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aidan Ewart（`语言=英文(判据=英语姓名族属 + EleutherAI / Bristol AI Safety Centre)；未发信`） |
+| 机构 | EleutherAI / Bristol AI Safety Centre（PDF v3 首页）；现况未核 |
+| 代表论文 | **Sparse Autoencoders Find Highly Interpretable Features in Language Models**（**#1672** 共同一作（二作）；ICLR 2024，arXiv:2309.08600v3） |
+| 邮箱 | PDF v3 首页明文 `aidanprattewart@gmail.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1672；未发信：xianlun 无中文版（`/abs/2309.08600` 等 404 已核）+ PDF 仅前 3 位明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4971. Logan Riggs（待跟踪（只建档）· Sparse Autoencoders Find Highly Interpretable Features in Language Models #1672 共同一作（三作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Logan Riggs（`语言=英文(判据=英语姓名族属 + EleutherAI)；未发信`） |
+| 机构 | EleutherAI（PDF v3 首页）；现况未核 |
+| 代表论文 | **Sparse Autoencoders Find Highly Interpretable Features in Language Models**（**#1672** 共同一作（三作）；ICLR 2024，arXiv:2309.08600v3） |
+| 邮箱 | PDF v3 首页明文 `logansmith5@gmail.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1672；未发信：xianlun 无中文版（`/abs/2309.08600` 等 404 已核）+ PDF 仅前 3 位明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4972. Robert Huben（待跟踪（只建档）· Sparse Autoencoders Find Highly Interpretable Features in Language Models #1672 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Huben（`语言=英文兜底(判据=名 Robert 英文 + 姓 Huben 未定 + Bristol AI Safety Centre；判据冲突)；未发信`） |
+| 机构 | Bristol AI Safety Centre（OpenAlex 口径；PDF 未标上标）；现况未核 |
+| 代表论文 | **Sparse Autoencoders Find Highly Interpretable Features in Language Models**（**#1672** 四作；ICLR 2024，arXiv:2309.08600v3） |
+| 邮箱 | 论文 PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1672；未发信：xianlun 无中文版（`/abs/2309.08600` 等 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4973. Lee Sharkey（待跟踪（只建档）· Sparse Autoencoders Find Highly Interpretable Features in Language Models #1672 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lee Sharkey（`语言=英文(判据=英语姓名族属 + Apollo Research)；未发信`） |
+| 机构 | Apollo Research（PDF v3 首页）；现况未核 |
+| 代表论文 | **Sparse Autoencoders Find Highly Interpretable Features in Language Models**（**#1672** 五作；ICLR 2024，arXiv:2309.08600v3） |
+| 邮箱 | 论文 PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1672；未发信：xianlun 无中文版（`/abs/2309.08600` 等 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4974. Arvind Neelakantan（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 共同一作（一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arvind Neelakantan（`语言=英文兜底(判据=印度姓名族属 + OpenAI；非表列语种)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 共同一作（一作）；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4975. Tao Xu（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 共同一作（二作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tao Xu（`语言=中文(判据=拼音姓名族属 Tao Xu + OpenAI；不因美国机构判英文)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 共同一作（二作）；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4976. Raul Puri（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Raul Puri（`语言=英文兜底(判据=南亚/西语混合姓名族属 + OpenAI；判据冲突)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 三作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4977. Jesse Michael Han（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jesse Michael Han（`语言=英文兜底(判据=名 Jesse Michael 英文 + 姓 Han 歧义 + OpenAI；判据冲突)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 五作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4978. Qiming Yuan（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qiming Yuan（`语言=中文(判据=拼音姓名族属 Qiming Yuan + OpenAI；不因美国机构判英文)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 七作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4979. Chris Hallacy（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris Hallacy（`语言=英文(判据=英语姓名族属 + OpenAI)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4980. Johannes Heidecke（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Johannes Heidecke（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Heidecke + OpenAI；不因美国机构判英文)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十一作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4981. Pranav Shyam（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pranav Shyam（`语言=英文兜底(判据=印度姓名族属 + OpenAI；非表列语种)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十二作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4982. Boris Power（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Boris Power（`语言=英文兜底(判据=名 Boris 斯拉夫 + 姓 Power 英文 + OpenAI；判据冲突)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十三作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4983. Tyna Eloundou Nekoul（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tyna Eloundou Nekoul（`语言=英文兜底(判据=非洲/法语混合姓名族属 + OpenAI；判据冲突)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十四作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4984. Girish Sastry（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Girish Sastry（`语言=英文兜底(判据=印度姓名族属 + OpenAI；非表列语种)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十五作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4985. Gretchen Krueger（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gretchen Krueger（`语言=英文(判据=英语姓名族属 + OpenAI)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十六作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4986. David Schnurr（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Schnurr（`语言=德文称谓问候+英文正文(判据=德文姓氏族属 Schnurr + OpenAI；不因美国机构判英文)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十七作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4987. Felipe Petroski Such（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Felipe Petroski Such（`语言=英文兜底(判据=巴西/葡语姓名族属 + OpenAI；非表列语种)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十八作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4988. Kenny Hsu（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 十九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kenny Hsu（`语言=中文(判据=拼音/中文姓名族属 Hsu + OpenAI；不因美国机构判英文)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 十九作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4989. Madeleine Thompson（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 二十作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Madeleine Thompson（`语言=英文(判据=英语姓名族属 + OpenAI)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 二十作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4990. Tabarak Khan（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 二十一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tabarak Khan（`语言=英文兜底(判据=南亚/中东姓名族属 + OpenAI；非表列语种)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 二十一作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4991. Toki Sherbakov（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 二十二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Toki Sherbakov（`语言=俄文称谓问候+英文正文(判据=俄文姓氏族属 Sherbakov + OpenAI；不因美国机构判英文)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 二十二作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4992. Joanne Jang（待跟踪（只建档）· Text and Code Embeddings by Contrastive Pre-Training #1673 二十三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joanne Jang（`语言=英文兜底(判据=名 Joanne 英文 + 姓 Jang 韩文歧义 + OpenAI；判据冲突)；未发信`） |
+| 机构 | OpenAI（PDF v1 首页）；现况未核 |
+| 代表论文 | **Text and Code Embeddings by Contrastive Pre-Training**（**#1673** 二十三作；arXiv 2022，arXiv:2201.10005v1） |
+| 邮箱 | 论文 PDF 仅列通讯 `arvind@openai.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
 
 ---

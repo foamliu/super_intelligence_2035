@@ -46,7 +46,7 @@
 <div class="wrap">
 <header class="hero">
   <h1>论文观察日报 · 2027-01-01</h1>
-  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r699–r702（00:00 时窗 + 补轮 + 01:00/02:00 时窗 · 新日第一至四轮）</b> · A 轨 5/5 · B 轨 +12 → 1670（#1659–#1670）；作者网 4964（X 252）；发信 413（今日 0/36）· 回信 0 新（IMAP 122；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31 封/30 人 ≈7.51%）· 每日译介 0 新（今日 0/2 待办）· 每日视频今日 0/1 待办</div>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r699–r703（00:00 时窗 + 补轮 + 01:00/02:00/03:00 时窗 · 新日第一至五轮）</b> · A 轨 5/5 · B 轨 +15 → 1673（#1659–#1673）；作者网 4992（X 252）；发信 413（今日 0/36）· 回信 0 新（IMAP 122；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31 封/30 人 ≈7.51%）· 每日译介 0 新（今日 0/2 待办）· 每日视频今日 0/1 待办</div>
   <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+12 → 1670</b> ｜ 作者网 <b>4964</b>（X 252；r699 +59 / r700 +11 / r701 +10 / r702 +13）｜ 发信 <b>413</b>（今日 0/36）｜ 回信 <b>0 新</b>（IMAP 122；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%）｜ 每日译介 <b>0 / 2</b> ｜ 每日视频 <b>0 / 1</b></div>
 </header>
 
@@ -360,8 +360,62 @@
   <tr><td>r702 增量</td><td>A 轨 0 新收（今日 5/5 已满，r699）；B 轨 +3 → 1670（#1668 A Survey of Transformers / #1669 Knowledge distillation: A good teacher is patient and consistent / #1670 BloombergGPT: A Large Language Model for Finance）；OpenAlex 3/3 <code>200</code>（2,308 / 561 / 2,687）；Crossref：#1668 DOI <code>200</code> 1,334、#1669 DOI <code>200</code> 252、#1670 arXiv DOI <code>404</code>（题名查询无精确记录）；Semantic Scholar 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（41,757 / 43,641 / 43,545 B）；PDF 3/3 <code>200</code>（40 / 17 / 76 页；20,836 / 9,239 / 31,905 词；#1669 10,474,805 B &gt;5MiB 仅 /tmp）；归档 #1653–#1655 后 PAPERS <b>5,219,375 B</b> &lt; 5 MiB（余 23,505 B）；AUTHORS <b>5,218,278 B</b> &lt; 5 MiB（余 24,602 B）；ARCHIVE <b>1,968,788 B</b>；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +13 → 4964（X 252）；发信 0 → 413；IMAP 122（与 r699/r700/r701 一致；0 实质回信）</td></tr>
 </table>
 
+
+<h3 class="sec">r703 增量经典论文（B 轨 +3 → 1673 · #1671–#1673）</h3>
+
+<div class="card">
+  <h4>#1671 ReZero is All You Need: Fast Convergence at Large Depth <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Thomas Bachlechner* · Bodhisattwa Prasad Majumder* · Huanru Henry Mao* 等 5 位（UC San Diego）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2020（Preprint. Under review.；无会议 DOI）；arXiv:2003.04887v2（2020-03-10 / v2 2020-06-25，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>562</b>（W3010768098）· Crossref <code>404</code>（题名仅无关结果）· Semantic Scholar <code>429</code>（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>零初始化残差门控 α_i（x_{i+1}=x_i+α_iF(x_i)，α_i=0）：初始化即恒等映射 + 动力学等距；10,000 层 FC 可训；12 层 Transformer enwiki8 达 1.2 BPB 用 8,800 步 vs vanilla+warm-up 13,690 步（快 56%）；64 层 1.11 BPB、128 层 1.08 BPB（无需 LayerNorm/warm-up/辅助损失）；PreAct ResNet-18 6.38→5.43%。</td></tr>
+    <tr><th>与我们工作的关系</th><td>pretrain（主）深层训练稳定性 · harness（主）复现/发散诊断 · zhulong（主）迭代数 vs FLOPs 成本 · SLM（辅）小模型稳定性 · vision（辅）ResNet 骨干 · data（辅）消融固定条件 · posttrain（辅）深层微调 · designflow 无直接建议</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1672 Sparse Autoencoders Find Highly Interpretable Features in Language Models <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Hoagy Cunningham* · Aidan Ewart* · Logan Riggs* 等 5 位（EleutherAI / MATS / Bristol AI Safety Centre / Apollo Research）</td></tr>
+    <tr><th>出处</th><td>ICLR 2024（OpenAlex conference-paper；proceedings.iclr.cc，无会议 DOI）；arXiv:2309.08600v3（2023-09-15 / v3 2023-10-04，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,015</b>（W4386839891）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>用 tied-weight ReLU 稀疏自编码器（L=||x−x̂||²+α||c||₁）分解 Pythia-70M/410M 残差流；Pile 前 10,000 元素（约 7M 激活）；autointerpretability 分数优于 default/random/PCA/ICA；IOI 任务上 activation patching + ACDC 更精确定位因果特征；feature 556 撇号 / 52027 右括号；重建非无损（Pile PPL 25→40）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）可解释性审计 · pretrain（主）表示/叠加诊断 · data（主）探针语料 · zhulong（主）审计成本 · SLM（辅）小模型解释 · posttrain（辅）失败行为定位 · vision（辅）方法可迁移 · designflow 无直接建议</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1673 Text and Code Embeddings by Contrastive Pre-Training <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Arvind Neelakantan* · Tao Xu* · Raul Puri 等 25 位（OpenAI）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2022（无会议 DOI）；arXiv:2201.10005v1（2022-01-24，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>901</b>（W4225576545）· Crossref <code>404</code> · Semantic Scholar <b>692</b>（<code>200</code>；查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>cpt-text / cpt-code：对比学习 + 批内负样本预训练 Transformer encoder，取 [EOS] 隐状态为向量；300M–175B 四档；SentEval 7 任务线性探针 91.8/92.2；MSMARCO MRR@10 22.7；BEIR 11 任务 52.8；CodeSearchNet 93.4（1K 候选）；batch 1536→71.4 vs 12288→84.7；代码嵌入 300M→1.2B 无提升。</td></tr>
+    <tr><th>与我们工作的关系</th><td>data（主）对比数据/正负样本 · pretrain（主）初始化与对比预训练 · harness（主）embedding/检索评测 · SLM（主）小模型嵌入 · zhulong（主）向量检索成本 · designflow（辅）EDA 文档/代码检索 · posttrain（辅）NLI/领域微调迁移 · vision（辅）对比学习对照</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r703 增量建议（B 轨 #1671–#1673）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r703 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① ReZero 三臂对照（α=0 / α=1 / Pre-LN/Post-LN），固定深度 12/64/128、token 预算、data order 与 seed，报「到目标 BPB 步数」与发散 run；记录 α 单独 lr/wd 排除/|α_i| 曲线（#1671）；② SAE 探针仅作训练后验诊断，不改训练目标、不用重建替换激活（#1672）；③ 对比预训练登记 batch/批内负样本池/可训练 τ/[SOS]/[EOS]，做 batch 1536 vs 12288 消融（#1673）。</td></tr>
+  <tr><td><b>vision</b></td><td>① Pre-act ResNet-18/50 零初始化 α 残差对照（BN 留/去分开），记录 val error 与到 80% acc 的 epochs（CIFAR-10 6.38→5.43 / 5.37→4.80）（#1671）；② 对比学习实验固定 batch/温度/负样本数，与 CLIP 对齐；视觉结论只引用视觉实验（#1673）；③ SAE 用于视觉编码器审计需另立实验（#1672）。</td></tr>
+  <tr><td><b>harness</b></td><td>① ReZero 复现卡固定深度/初始化/warm-up/优化器/seed，报告发散 run 与 Jacobian 奇异值诊断（#1671）；② 模型审计卡增设 SAE 探针（固定层/探针语料、R/α/激活数/epochs/A40 小时、autointerpretability top-and-random 分数 + baseline 对照）（#1672）；③ 检索评测分列 linear probe/kNN/zero-shot/STS/search，固定候选池 1K/10K、MRR@10、Recall@20/100 与 FAISS 索引（#1673）。</td></tr>
+  <tr><td><b>data</b></td><td>① 嵌入数据卡登记正样本构造（相邻文本/docstring-code）、去重、负样本池与难例比例；EDA 规格↔RTL/脚本配对单列域与许可（#1673）；② SAE 探针语料固定 Pile 前 10,000 元素（约 7M 激活）或 5–50M 激活，训练/评测探针分离（#1672）；③ 初始化/稳定性消融固定数据顺序与 shuffle seed（#1671）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① ReZero 成本表分列层数/参数/warm-up 步数/到目标指标的迭代数与墙钟；56% 是迭代数口径（8,800 vs 13,690），需另测每步开销与显存（#1671）；② SAE 审计成本分列激活缓存大小、R、α、GPU 小时与显存（单 A40 <1h）（#1672）；③ 向量检索成本分列 embedding 维度（1024/2048/4096/12288）、FAISS 索引大小、build/query 时延与候选池大小（#1673）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 可把 cpt-code 的 (docstring, code) 对比配方迁到 EDA 规格↔RTL/脚本检索：先建小规模配对集，照 CodeSearchNet 1K/10K 候选池口径评测（#1673，辅；原文未测 Verilog/EDA，不作证据）；② ReZero/SAE 不涉及 EDA 设计流 ⇒ 无直接建议（显式写「无」；用于 EDA agent 失败归因/深层稳定性需另立实验）。</td></tr>
+  <tr><td><b>posttrain / SLM（附）</b></td><td>posttrain：深层微调对照「α_i 冻结 vs 重新零初始化」并记发散率（#1671）；embedding 领域微调固定 base/对比损失并报域内/域外回归（#1673）；IOI 式 activation patching 做失败定位（#1672）。SLM：34M–101M 小 Transformer ReZero vs Pre-LN 稳定性对照（#1671）；300M cpt-text 作端侧 embedding 基线（代码嵌入 300M→1.2B 无提升，#1673）；Pythia-70M/410M 上 SAE 字典 sweep R=1–2（#1672）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r703 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r703 增量</td><td>A 轨 0 新收（今日 5/5 已满，r699）；B 轨 +3 → 1673（#1671 ReZero is All You Need / #1672 Sparse Autoencoders Find Highly Interpretable Features in Language Models / #1673 Text and Code Embeddings by Contrastive Pre-Training）；OpenAlex 3/3 <code>200</code>（562 / 2,015 / 901）；Crossref arXiv DOI 3/3 <code>404</code>（题名查询无精确记录）；Semantic Scholar：#1673 <code>200</code> 692、#1671/#1672 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（43,559 / 44,281 / 45,649 B）；PDF 3/3 <code>200</code>（14 / 20 / 13 页；7,885 / 7,821 / 8,526 词；均 &lt;5MiB 仅 /tmp）；归档 #1665–#1667 后 PAPERS <b>5,224,510 B</b> &lt; 5 MiB（余 18,370 B）；AUTHORS <b>5,222,589 B</b> &lt; 5 MiB（余 20,291 B）；ARCHIVE <b>1,985,950 B</b>；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +28 → 4992（X 252）；发信 0 → 413；IMAP 122（与 r699–r702 一致；0 实质回信）</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2027-01-01.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2027-01-01 02:xx CST（r699–r702 · 00:00 时窗 + 补轮 + 01:00/02:00 时窗）
+  research 线 · <code>research/daily/2027-01-01.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2027-01-01 03:xx CST（r699–r703 · 00:00 时窗 + 补轮 + 01:00/02:00/03:00 时窗）
 </footer>
 </div>
 </body>

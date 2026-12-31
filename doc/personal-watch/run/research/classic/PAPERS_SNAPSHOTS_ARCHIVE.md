@@ -5114,3 +5114,68 @@
 
 ---
 
+
+
+---
+
+## r703 体积滚动全文归档（2027-01-01）
+
+## 1665. Soft Actor-Critic Algorithms and Applications（SAC 技术报告 · 最大熵 off-policy actor-critic · 自动调节温度 α · 跨随机种子稳定 · 实机四足/灵巧手）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Soft Actor-Critic Algorithms and Applications |
+| 作者（前 3） | **Tuomas Haarnoja**∗†‡ · **Aurick Zhou**∗† · **Kristian Hartikainen**∗†（共 **11** 位：+ George Tucker‡ · Sehoon Ha‡ · Jie Tan‡ · Vikash Kumar‡ · Henry Zhu† · Abhishek Gupta† · Pieter Abbeel† · Sergey Levine†‡；`†` UC Berkeley / `‡` Google Brain / `∗` Contributed equally〔PDF v2 首页〕；PDF 首页无明文邮箱；新增 **#4942–#4950**（9）；既有 **#97 Pieter Abbeel / #37 Sergey Levine** 增补 #1665 代表作） |
+| 年份 | **2018**（arXiv:1812.05905v2，published **2018-12-13**T04:44:29Z / v2 updated **2019-01-29**T12:10:47Z，primary cs.LG；comment `arXiv admin note: substantial text overlap with arXiv:1801.01290`；PDF v2 17 页） |
+| 会议 / 期刊 | arXiv 技术报告（preprint，2018；与 ICML 2018 的 SAC 正式论文 arXiv:1801.01290 高度重叠，后者已另行收录；本条无 DOI） |
+| 被引数 | OpenAlex **4,789**（W2904246096；preprint；2018；查询日 **2027-01-01**）/ Crossref `404`（arXiv DOI 无记录，题名查询无精确记录；查询日 2027-01-01）/ Semantic Scholar `429`（限速未取得；查询日 2027-01-01；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/1812.05905v2>（`200`，46,770 B；PDF v2 `200`，**6,750,542 B / 17 页 / 9,583 词**〔>5 MiB 仅存 /tmp，不入 git〕；`%PDF-` + `pdftotext` 核）｜ 无 DOI ｜ arXiv DOI `10.48550/arXiv.1812.05905`（Crossref `404`） |
+| 一句话贡献 | 据摘要/PDF（§1–§4 已核）：在 **maximum entropy RL** 框架下给出 **Soft Actor-Critic（SAC）** 的扩展版本：actor 同时最大化期望回报与熵（「成功同时尽可能随机」），沿用 off-policy actor-critic 以复用历史数据提高样本效率；本报告加入多项加速训练、提升对超参鲁棒性的修改，**核心是约束形式自动调节温度超参 α（automatic temperature tuning / target entropy）**，并系统评测一组基准任务以及实机任务（四足机器人 locomotion、灵巧手 dexterous hand 操作）；作者自报在样本效率与渐近性能上优于先前的 on-policy 与 off-policy 方法，且与其他 off-policy 算法相比**对随机种子稳定**（`seed` 复现实验）。局限：作者自报、本线未复现；与 arXiv:1801.01290 内容高度重叠（admin note），引用口径需注明版本/技术报告。 |
+| 与我们工作的关系 | **posttrain（主 · off-policy RL 训练稳定性）**：最大熵目标 + 自动温度约束（target entropy）+ 多随机种子稳定性报告 ⇒ <b>动作</b>：posttrain 线在 RL 微调/偏好优化实验卡记录 entropy 系数是否自动调节、target entropy、Q 网络数/延迟更新、随机种子数与方差，对比固定温度与自动温度。<br>**harness（主 · 随机种子稳定性）**：作者强调跨 seed 稳定 ⇒ <b>动作</b>：harness 线要求任何 agent/RL 评测至少 3 seeds，报 mean±std 与最差 seed，禁止单 seed 报 SOTA；固定环境版本与动作空间。<br>**zhulong（主 · 样本效率与超参成本）**：sample-efficiency 与 hyperparameter brittleness 是动机；off-policy replay 复用数据 ⇒ <b>动作</b>：zhulong 成本表记录环境交互步数/梯度步数、replay buffer 大小、每任务调参次数与失败重试成本。<br>**pretrain（辅 · 熵正则/优化）**：maximum entropy 目标与稳定性修改 ⇒ <b>动作</b>：pretrain 线在优化器/正则消融中把熵或温度项作为单独开关，记录对训练曲线稳定性的影响，不与学习率混在一起。<br>**SLM / vision（辅 · 端侧与视觉运动控制）**：SAC 面向连续控制/机器人（四足、灵巧手）与样本效率 ⇒ <b>动作</b>：SLM/vision 线做小模型控制或视觉-动作策略时，固定动作空间、观测维度与随机种子，报样本效率与最差 seed。<br>**data（辅 · replay 数据复用）**：off-policy 数据复用与 replay buffer ⇒ <b>动作</b>：data 线记录 replay 容量、采样比例、数据陈旧度与清理策略，防止陈旧数据污染评估。<br>**designflow**：无直接建议（显式写「无」；原文为通用 RL 算法与机器人控制，不涉及 EDA 设计流）。 |
+| 首次收录 | **2027-01-01**（r701） |
+| 核验状态 | 条目级查重 0（`1812.05905` / `Soft Actor-Critic Algorithms and Applications` 在 PAPERS.md、ARCHIVE 均 0 命中；注意与已收录的 `1801.01290` 同名 SAC 正式论文区分）；arXiv API `200` + atom（published 2018-12-13T04:44:29Z / v2 updated 2019-01-29T12:10:47Z / cs.LG / 11 作者 / comment substantial text overlap with arXiv:1801.01290）；abs `200`（46,770 B）；OpenAlex `200`（4,789 / W2904246096 / preprint / 2018 / arXiv / 11 authorships）；Crossref arXiv DOI `404`，题名查询无精确记录；Semantic Scholar `429`；PDF v2 `200`（6,750,542 B / 17 页 / 9,583 词；`%PDF-` + `pdftotext` 核 maximum entropy / temperature / tanh / seed / Adam / UC Berkeley / Google Brain）；xianlun `/abs/1812.05905`、`v1`–`v4` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SAC 技术报告（最大熵 off-policy actor-critic；自动温度 α/target entropy；四足 locomotion + 灵巧手；跨随机种子稳定；OpenAlex 4,789；与 1801.01290 高度重叠）→ serves **posttrain / harness / zhulong / pretrain / SLM / vision / data**；语言（判据=姓名族属+机构）：Tuomas Haarnoja 芬兰姓名族属（北欧；UC Berkeley/Google Brain）⇒ 母语称谓问候（芬兰语）+ 英文正文，Aurick Zhou / Jie Tan / Henry Zhu 中文（中文姓名族属+美国机构），Sehoon Ha 韩文（韩文姓名族属+Google Brain），Kristian Hartikainen 英文兜底（芬兰姓名族属+美国机构，判据冲突），George Tucker 英文（英语姓名族属），Vikash Kumar / Abhishek Gupta 英文（南亚姓名族属+美国机构），Pieter Abbeel 荷兰语问候+英文，Sergey Levine 俄语问候+英文；未发信：xianlun 无中文版（`/abs/1812.05905`、`v1`–`v4` 404 已核）+ 首页无明文邮箱 ⇒ 只建档。 |
+
+---
+
+
+## 1666. An overview of gradient descent optimization algorithms（梯度下降优化器综述 · Momentum/Nesterov/Adagrad/Adadelta/RMSprop/Adam/AdaMax/Nadam · 并行分布式与优化策略 · Sebastian Ruder 2016/2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | An overview of gradient descent optimization algorithms |
+| 作者（前 3） | **Sebastian Ruder**（共 **1** 位；PDF v2 首页 **Insight Centre for Data Analytics, NUI Galway / Aylien Ltd., Dublin**；PDF 首页明文邮箱 `ruder.sebastian@gmail.com`〔仅记录；未发信〕；既有 **#234 Sebastian Ruder** 增补 #1666 代表作） |
+| 年份 | **2016**（arXiv:1609.04747v2，published **2016-09-15**T17:32:34Z / v2 updated **2017-06-15**T13:21:04Z，primary cs.LG；comment `Added derivations of AdaMax and Nadam`；PDF v2 14 页） |
+| 会议 / 期刊 | arXiv 综述/技术文章（preprint，2016；作者注明原为博客文章；无 DOI） |
+| 被引数 | OpenAlex **11,774**（W2523246573；preprint；2016；查询日 **2027-01-01**）/ Crossref `404`（arXiv DOI 无记录，题名查询无精确记录；查询日 2027-01-01）/ Semantic Scholar `429`（限速未取得；查询日 2027-01-01；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/1609.04747v2>（`200`，40,660 B；PDF v2 `200`，**659,026 B / 14 页 / 6,158 词**〔<5 MiB〕；`%PDF-` + `pdftotext` 核）｜ 无 DOI ｜ arXiv DOI `10.48550/arXiv.1609.04747`（Crossref `404`） |
+| 一句话贡献 | 据摘要/PDF（§1–§6 已核）：综述梯度下降优化算法——先讲三种梯度下降变体（批量/随机/小批量）、训练中的常见挑战（学习率选择、鞍点等），再系统介绍常用优化器：**Momentum、Nesterov accelerated gradient、Adagrad、Adadelta、RMSprop、Adam、AdaMax、Nadam** 及其更新式推导；随后讨论并行与分布式训练架构（Hogwild!、Downpour SGD、Delay-tolerant algorithms、TensorFlow、Elastic Averaging SGD 等），最后汇总其它梯度下降优化策略（数据打乱/课程学习、批归一化、早停、梯度噪声等）；提供直观解释与统一符号便于对比。局限：综述/教程性质，无新算法与统一实测；不同优化器跨论文数字不可直接横比。 |
+| 与我们工作的关系 | **pretrain（主 · 优化器与学习率）**：8 类优化器 + 学习率/鞍点/梯度噪声讨论 ⇒ <b>动作</b>：pretrain 线实验卡固定记录 optimizer（Adam/AdamW/Nadam 等）、β1/β2/ε、weight decay、学习率 schedule、warmup、batch size 与梯度裁剪，优化器替换做等 token/等算力对照。<br>**posttrain（主 · 微调优化器）**：不同优化器对稀疏梯度/稳定性差异 ⇒ <b>动作</b>：posttrain 线微调/RLHF 阶段记录是否换 optimizer、是否重设学习率与 β、是否冻结层后再解冻，报同 base 对照。<br>**zhulong（主 · 收敛与成本口径）**：并行/分布式架构与延迟容忍、梯度噪声、batch 归一化等 ⇒ <b>动作</b>：zhulong 成本表分列硬件数、通信拓扑/同步策略、每秒样本吞吐、到目标 loss 的训练步数与 wall-clock，禁止只报步数。<br>**harness（主 · 复现记录）**：综述强调黑盒使用导致难解释优劣 ⇒ <b>动作</b>：harness 线评测配置卡强制含 optimizer/schedule/seed/硬件/精度，复现实验至少 3 seeds；报告失败训练曲线与发散。<br>**SLM（辅 · 小模型训练）**：小批量/学习率敏感性与内存节省优化器（Adafactor 类不在本文，但 Adam 内存开销讨论）⇒ <b>动作</b>：SLM 线在内存/吞吐预算下比较 optimizer 状态大小（如 Adam m/v）、batch size 与收敛步数。<br>**vision（辅 · 视觉训练）**：批归一化、数据打乱与优化器选择 ⇒ <b>动作</b>：vision 线图像训练实验卡记录 BN、augmentation order 与 optimizer，同架构对比。<br>**data（辅 · 数据顺序）**：shuffling/curriculum learning ⇒ <b>动作</b>：data 线数据加载器记录是否固定 shuffle seed、课程顺序与去重，防止数据顺序带来不可复现差异。<br>**designflow**：无直接建议（显式写「无」；原文为通用优化器综述，不涉及 EDA 设计流）。 |
+| 首次收录 | **2027-01-01**（r701） |
+| 核验状态 | 条目级查重 0（`1609.04747` / `An overview of gradient descent optimization algorithms` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2016-09-15T17:32:34Z / v2 updated 2017-06-15T13:21:04Z / cs.LG / 1 作者 / comment Added derivations of AdaMax and Nadam）；abs `200`（40,660 B）；OpenAlex `200`（11,774 / W2523246573 / preprint / 2016 / arXiv / 1 authorship）；Crossref arXiv DOI `404`，题名查询无精确记录；Semantic Scholar `429`；PDF v2 `200`（659,026 B / 14 页 / 6,158 词；`%PDF-` + `pdftotext` 核 Momentum / Adam / Adagrad / RMSprop / Nadam / AdaMax / Insight Centre / NUI Galway）；xianlun `/abs/1609.04747`、`v1`–`v4` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：梯度下降优化器综述（Momentum/Nesterov/Adagrad/Adadelta/RMSprop/Adam/AdaMax/Nadam + 并行分布式架构 + shuffling/BN/早停/梯度噪声；OpenAlex 11,774）→ serves **pretrain / posttrain / zhulong / harness / SLM / vision / data**；语言（判据=姓名族属+机构）：Sebastian Ruder 德文姓名族属 + 爱尔兰 NUI Galway/都柏林机构 ⇒ 母语称谓问候（德语）+ 英文正文（≤200 词）；未发信：xianlun 无中文版（`/abs/1609.04747`、`v1`–`v4` 404 已核）+ 仅 PDF 首页旧邮箱（#234 已记录现主页无 mailto）⇒ 只建档。 |
+
+---
+
+
+## 1667. word2vec Parameter Learning Explained（CBOW / Skip-gram 参数学习与梯度推导 · 层次 softmax 与负采样 · Xin Rong 2014/2016）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | word2vec Parameter Learning Explained |
+| 作者（前 3） | **Xin Rong**（共 **1** 位；PDF v4 首页明文邮箱 `ronxin@umich.edu`〔仅记录；未发信〕；论文时机构 PDF 未单列，邮箱域 umich.edu ⇒ University of Michigan（推断标注）；新增 **#4951 Xin Rong**） |
+| 年份 | **2014**（arXiv:1411.2738v4，published **2014-11-11**T09:24:00Z / v4 updated **2016-06-05**T07:17:40Z，primary cs.CL；PDF v4 21 页） |
+| 会议 / 期刊 | arXiv 技术笔记（preprint，2014；无 DOI） |
+| 被引数 | OpenAlex **1,406**（W295894637；preprint；2014；查询日 **2027-01-01**）/ Crossref `404`（arXiv DOI 无记录，题名查询无精确记录；查询日 2027-01-01）/ Semantic Scholar `429`（限速未取得；查询日 2027-01-01；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/1411.2738v4>（`200`，41,467 B；PDF v4 `200`，**816,833 B / 21 页 / 6,967 词**〔<5 MiB〕；`%PDF-` + `pdftotext` 核）｜ 无 DOI ｜ arXiv DOI `10.48550/arXiv.1411.2738`（Crossref `404`） |
+| 一句话贡献 | 据摘要/PDF（§1–§4 已核）：针对 word2vec（Mikolov et al.）缺乏完整参数学习推导的问题，给出 **CBOW 与 skip-gram**（含 one-word context 到 multi-word context）的**参数更新方程逐项推导与直观解释**，并覆盖两项高级优化：**hierarchical softmax（层次 softmax）**与 **negative sampling（负采样）**；附录复习神经网络基础与反向传播，另提供交互式 demo `wevi`。建立统一记号（词表大小 V、隐层维度 N、上下文窗口 c、负样本数等）便于核对实现；局限：笔记性质、无新模型/无统一基准实测。 |
+| 与我们工作的关系 | **pretrain（主 · 嵌入训练目标）**：CBOW/Skip-gram 更新式与层次 softmax/负采样 ⇒ <b>动作</b>：pretrain 线在小规模嵌入/分词器相关预训练消融中固定窗口 c、负样本数 k、词表 V 与 N，记录 loss 与下游，比较负采样 vs 层次 softmax 的成本与效果。<br>**data（主 · 语料与负采样数据）**：负采样分布与词表构建依赖语料 ⇒ <b>动作</b>：data 线数据卡记录词表大小/最小词频/OOV 处理、负采样分布（unigram^0.75 类）、窗口 c 与子采样策略，防数据泄露与重复。<br>**zhulong（主 · 训练成本）**：负采样 k 与层次 softmax 树结构影响每步成本 ⇒ <b>动作</b>：zhulong 成本表记录 V、N、k、窗口 c 与每 token 更新次数，报告到目标 loss 的墙钟时间与内存。<br>**harness（主 · 复现与推导核对）**：统一符号与梯度方程 ⇒ <b>动作</b>：harness 线实现核对清单加入梯度公式单元测试（数值梯度 vs 解析梯度），固定初始化与随机种子。<br>**SLM（辅 · 小模型嵌入）**：小维度 N/小词表端侧嵌入 ⇒ <b>动作</b>：SLM 线端侧词嵌入实验记录 N、V、量化后体积与内存，禁只报精度不报体积。<br>**posttrain（辅 · 嵌入微调/初始化）**：word2vec 嵌入作初始化 ⇒ <b>动作</b>：posttrain 线微调实验区分随机初始化与预训练嵌入初始化，固定语料与窗口。<br>**vision**：无直接建议（显式写「无」；文本词嵌入推导，无视觉内容）。<br>**designflow**：无直接建议（显式写「无」；不涉及 EDA 设计流）。 |
+| 首次收录 | **2027-01-01**（r701） |
+| 核验状态 | 条目级查重 0（`1411.2738` / `word2vec Parameter Learning Explained` 在 PAPERS.md、ARCHIVE 均 0 命中；注意本 ID 不是 GloVe，GloVe 未在 arXiv 发布）；arXiv API `200` + atom（published 2014-11-11T09:24:00Z / v4 updated 2016-06-05T07:17:40Z / cs.CL / 1 作者）；abs `200`（41,467 B）；OpenAlex `200`（1,406 / W295894637 / preprint / 2014 / arXiv / 1 authorship）；Crossref arXiv DOI `404`，题名查询无精确记录；Semantic Scholar `429`；PDF v4 `200`（816,833 B / 21 页 / 6,967 词；`%PDF-` + `pdftotext` 核 skip-gram / CBOW / hierarchical softmax / negative sampling / ronxin@umich.edu）；xianlun `/abs/1411.2738`、`v1`–`v4` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：word2vec 参数学习详解（CBOW/Skip-gram 梯度推导；hierarchical softmax 与 negative sampling；统一记号 V/N/c/k；附录反向传播；OpenAlex 1,406）→ serves **pretrain / data / zhulong / harness / SLM / posttrain**；语言（判据=姓名族属+机构）：Xin Rong 中文（中文姓名族属 + 密歇根大学/umich.edu 邮箱；不因美国机构判英文）⇒ 中文全文（≤300 字）；未发信：xianlun 无中文版（`/abs/1411.2738`、`v1`–`v4` 404 已核）+ 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+
