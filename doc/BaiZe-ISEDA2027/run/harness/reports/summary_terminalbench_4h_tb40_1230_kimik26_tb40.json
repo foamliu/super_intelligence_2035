@@ -1,0 +1,108 @@
+{
+  "run_tag": "1230_kimik26_tb40",
+  "model": "kimi-k2.6",
+  "benchmark": "terminal-bench-4.0",
+  "N_official": 66,
+  "N_cpu": 63,
+  "gpu_excluded": [
+    "fp8-rmsnorm-gemm",
+    "jax-speedrun-gpu",
+    "math-eval-grader"
+  ],
+  "classification": {
+    "pass": "reward=1.0",
+    "ability": "reward=0.0 或 无 reward 文件",
+    "timeout": "agent 执行超时 1800s",
+    "infra": "docker 构建/写文件/skills-MCP/OOM/setup·verifier 超时"
+  },
+  "arms": {
+    "qiming": {
+      "arm": 0,
+      "pass": 0,
+      "ability": 8,
+      "timeout": 47,
+      "infra": 8,
+      "Pass@1_cpu63_pct": 0.0,
+      "non_infra_denom": 55,
+      "Pass@1_noninfra_pct": 0.0,
+      "cover": 63,
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 47
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "harness 写文件失败": 4,
+          "docker compose 环境构建失败": 2
+        }
+      }
+    },
+    "cline-patched": {
+      "arm": 1,
+      "pass": 2,
+      "ability": 24,
+      "timeout": 32,
+      "infra": 5,
+      "Pass@1_cpu63_pct": 3.17,
+      "non_infra_denom": 58,
+      "Pass@1_noninfra_pct": 3.45,
+      "cover": 63,
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 32
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "docker compose 环境构建失败": 2,
+          "agent OOM (SIGKILL 137)": 1
+        }
+      }
+    },
+    "opencode": {
+      "arm": 2,
+      "pass": 0,
+      "ability": 11,
+      "timeout": 33,
+      "infra": 19,
+      "Pass@1_cpu63_pct": 0.0,
+      "non_infra_denom": 44,
+      "Pass@1_noninfra_pct": 0.0,
+      "cover": 63,
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 33
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "docker compose 环境构建失败": 2,
+          "verifier 超时 900s": 1,
+          "agent setup 超时": 14
+        }
+      }
+    },
+    "pi": {
+      "arm": 3,
+      "pass": 0,
+      "ability": 34,
+      "timeout": 24,
+      "infra": 5,
+      "Pass@1_cpu63_pct": 0.0,
+      "non_infra_denom": 58,
+      "Pass@1_noninfra_pct": 0.0,
+      "cover": 63,
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 24
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "docker compose 环境构建失败": 2,
+          "verifier 超时 900s": 1
+        },
+        "ability": {
+          "无 reward 文件（agent 未产出可判分产物）": 1
+        }
+      }
+    }
+  }
+}
