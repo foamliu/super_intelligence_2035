@@ -1,14 +1,14 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 02:50 · **心跳·双 pipeline 正常训练中·SigLIP2 Stage2 step 11150/150K（7.4%·4.4 s/s·ETA ~11:15 Jan 1·auto eval×2 后）+ augmented v2 step ~49000/70074（70%·1.7 s/s·ETA ~06:10 Jan 1·auto eval 后）**。inbox 无 vision 新令。
-> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·15GB GPU·79% util·Stage1+1.5 已完成·step 11150/150K·loss ~1.5 avg·ckpt-10000@02:35·576 num_patches·4.4 samples/s·auto 13-bench eval×2 后）：
-> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·33GB GPU·100% util·step ~49000/70074 70%·ckpt-48000@02:31·1601 num_patches·1.7 samples/s·OOM warning 非致命（gradient ckpt active）·stdout buffered（log 不刷新但 ckpt 正常落盘）·auto 13-bench eval 后）：
+> 🚀 opencode session 2027-01-01 02:55 · **心跳·双 pipeline 正常训练中·SigLIP2 Stage2 step 12150/150K（8.1%·4.4 s/s·ETA ~11:15 Jan 1·auto eval×2 后）+ augmented v2 step 49300/70074（70.4%·1.7 s/s·ETA ~06:10 Jan 1·auto eval 后）**。inbox 无 vision 新令。
+> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·26GB GPU·89% util·Stage1+1.5 已完成·step 12150/150K·loss ~1.3 avg·ckpt-12000@02:43·576 num_patches·4.4 samples/s·auto 13-bench eval×2 后）：
+> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·35GB GPU·100% util·step 49300/70074 70.4%·ckpt-48000@02:31·1601 num_patches·1.7 samples/s·OOM warning 非致命（gradient ckpt active）·auto 13-bench eval 后）：
 > ③ **inbox 无 vision 新令**（RUN 373/374 = .29 harness 线只读诊断）
-> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(15GB·79%) · 7=augmented v2(33GB·100%)
+> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(26GB·89%) · 7=augmented v2(35GB·100%)
 > ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 295GB free
 > ⑥ **research daily 12-31 已扫**：vision 相关建议为通用参考（VLM 隐写检测 / Design2Code），当前 MLLM 训练阶段无直接可执行项
 
-> 📦 02:40 心跳已归档至 `daily-memories-vision/2027-01-01.md`（内容同上轮·无变化）。
+> 📦 02:50 心跳已归档至 `daily-memories-vision/2027-01-01.md`（内容同上轮·无变化）。
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
