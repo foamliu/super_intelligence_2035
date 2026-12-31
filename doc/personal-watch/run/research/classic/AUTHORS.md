@@ -7,6 +7,7 @@
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
 > **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
+> **当前计数（2026-12-31 09:0x · r684 · 09:00 时窗）**：作者 **4648** 人（编号最大 **4648**，本轮 **+8**）：`#1617 DeepSpeed-MoE` → **0 新**（既有 **#1734 Samyam Rajbhandari / #2252 Conglong Li / #2250 Zhewei Yao / #1738 Minjia Zhang / #1735 Reza Yazdani Aminabadi / #4123 Ammar Ahmad Awan / #2547 Jeff Rasley / #1740 Yuxiong He** 增补 #1617 代表作）；`#1618 ANCE` → 新 **#4641 Lee Xiong / #4642 Chenyan Xiong / #4643 Ye Li / #4644 Kwok-Fung Tang / #4645 Jialin Liu / #4646 Paul Bennett / #4647 Junaid Ahmed / #4648 Arnold Overwijk**（8；Microsoft；只建档）；`#1619 MuSiQue` → **0 新**（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1619 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 07:0x · r682 · 07:00 时窗）**：作者 **4634** 人（编号最大 **4634**，本轮 **+12**）：`#1611 GhostNet: More Features from Cheap Operations` → 新 **#4623 Kai Han / #4624 Yunhe Wang / #4625 Qi Tian / #4626 Jianyuan Guo / #4627 Chunjing Xu / #4628 Chang Xu**（6；Huawei Noah's Ark Lab / Peking University / University of Sydney；只建档）；`#1612 Deep Learning with Limited Numerical Precision` → 新 **#4629 Suyog Gupta / #4630 Ankur Agrawal / #4631 Kailash Gopalakrishnan / #4632 Pritish Narayanan**（4；IBM Research - T.J. Watson / IBM Research - Almaden；只建档）；`#1613 ARC: A Self-Tuning, Low Overhead Replacement Cache` → 新 **#4633 Nimrod Megiddo / #4634 Dharmendra S. Modha**（2；IBM Almaden Research Center；只建档）；X 已核验 **252** 不变（新 12 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 06:0x · r681 · 06:00 时窗）**：作者 **4622** 人（编号最大 **4622**，本轮 **+3**）：`#1608 Improved Regularization of Convolutional Neural Networks with Cutout` → 新 **#4620 Terrance DeVries / #4621 Graham W. Taylor**（2；University of Guelph / CIFAR & Vector Institute；只建档）；`#1609 The Case for Energy-Proportional Computing` → 新 **#4622 Urs Hölzle**（1；Google；只建档；既有 **#927 Luiz André Barroso** 增补 #1609 代表作）；`#1610 Dominant Resource Fairness` → 0 新（既有 **#1186 Ali Ghodsi / #346 Matei Zaharia / #1184 Benjamin Hindman / #1185 Andy Konwinski / #1042 Scott Shenker / #1003 Ion Stoica** 增补 #1610 代表作）；X 已核验 **252** 不变（新 3 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 04:0x · r679 · 04:00 时窗）**：作者 **4608** 人（编号最大 **4608**，本轮 **+17**）：`#1602 Scalable high performance main memory system using phase-change memory technology` → 新 **#4592 Moinuddin K. Qureshi / #4593 Vijayalakshmi Srinivasan / #4594 Jude A. Rivers**（3；IBM Research；只建档）；`#1603 Tiresias: A GPU Cluster Manager for Distributed Deep Learning` → 新 **#4595 Juncheng Gu / #4596 Kang G. Shin / #4597 Yibo Zhu / #4598 Myeongjae Jeon / #4599 Junjie Qian / #4600 Hongqiang Liu / #4601 Chuanxiong Guo**（7；University of Michigan / Microsoft / Bytedance / UNIST / Alibaba；只建档；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作）；`#1604 Splitwise: Efficient Generative LLM Inference Using Phase Splitting` → 新 **#4602 Pratyush Patel / #4603 Esha Choukse / #4604 Chaojie Zhang / #4605 Aashaka Shah / #4606 Íñigo Goiri / #4607 Saeed Maleki / #4608 Ricardo Bianchini**（7；University of Washington / Microsoft；只建档）；X 已核验 **252** 不变（新 17 人均未找到 X，不猜）。
@@ -23153,7 +23154,7 @@
 |:--|:--|
 | 姓名 | Samyam Rajbhandari（`语言=英文(判据=南亚姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 一作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，二作；SC 2022，arXiv:2207.00032v1）** |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 二作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 一作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，二作；SC 2022，arXiv:2207.00032v1）** · **DeepSpeed-MoE（#1617，第 1 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | PDF 首页明文 `samyamr@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23166,7 +23167,7 @@
 |:--|:--|
 | 姓名 | Reza Yazdani Aminabadi（`语言=英文(判据=伊朗/波斯姓名族属 + Microsoft 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 二作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（#1525，一作；SC 2022，arXiv:2207.00032v1）** |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 三作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 二作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（#1525，一作；SC 2022，arXiv:2207.00032v1）** · **DeepSpeed-MoE（#1617，第 5 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | PDF 首页明文 `yazdani.reza@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23205,7 +23206,7 @@
 |:--|:--|
 | 姓名 | Minjia Zhang（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 三作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed Inference（#1525，arXiv 第 3 作 / SC 第 9 作；SC 2022，arXiv:2207.00032v1）** |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 六作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 三作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed Inference（#1525，arXiv 第 3 作 / SC 第 9 作；SC 2022，arXiv:2207.00032v1）** · **DeepSpeed-MoE（#1617，第 4 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | PDF 首页明文 `minjiaz@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -23231,7 +23232,7 @@
 |:--|:--|
 | 姓名 | Yuxiong He（`语言=中文(判据=拼音姓名族属 + Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 五作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，末位 / 通讯；SC 2022，arXiv:2207.00032v1）** |
+| 代表论文 | ZeRO-Offload: Democratizing Billion-Scale Model Training（**#1100** 八作；USENIX ATC 2021〔S2〕，arXiv:2101.06840v1，2021-01-18）<br>ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 六作；NeurIPS 2022，arXiv:2206.01861v1）<br>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 五作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，末位 / 通讯；SC 2022，arXiv:2207.00032v1）** · **DeepSpeed-MoE（#1617，第 8 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | PDF 首页明文 `yuxhe@microsoft.com`（2021；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -29972,7 +29973,7 @@
 |:--|:--|
 | 姓名 | Zhewei Yao（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 一作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 一作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed-MoE（#1617，第 3 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | PDF 首页明文 `zheweiyao@microsoft.com`（2022；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -30000,7 +30001,7 @@
 |:--|:--|
 | 姓名 | Conglong Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft 机构；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 五作；NeurIPS 2022，arXiv:2206.01861v1） |
+| 代表论文 | ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers（**#1212** 五作；NeurIPS 2022，arXiv:2206.01861v1） · **DeepSpeed-MoE（#1617，第 2 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | PDF 首页明文 `conglong.li@microsoft.com`（2022；未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33860,7 +33861,7 @@
 |:--|:--|
 | 姓名 | Jeff Rasley（`语言=英文(判据=英文姓名族属 + Microsoft 美国机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft〔PDF 首页〕；现况未核 |
-| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 三作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，第 8 作；SC 2022，arXiv:2207.00032v1）** |
+| 代表论文 | ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning（**#1281** 三作；SC 2021，DOI `10.1145/3458817.3476205`，arXiv:2104.07857v1） · **DeepSpeed Inference（#1525，第 8 作；SC 2022，arXiv:2207.00032v1）** · **DeepSpeed-MoE（#1617，第 7 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | 未找到 A 级现行明文邮箱（PDF 首页 2021 旧邮箱 `jerasley@microsoft.com` 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44002,7 +44003,7 @@
 |:--|:--|
 | 姓名 | Harsh Trivedi（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第一作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 一作；ACL 2023 / arXiv:2212.10509v2）** |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第一作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 一作；ACL 2023 / arXiv:2212.10509v2）** · **MuSiQue（#1619，第 1 作；TACL 2022，arXiv:2108.00573v3）** |
 | 邮箱 | PDF 首页明文 `hjtrivedi@cs.stonybrook.edu`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44015,7 +44016,7 @@
 |:--|:--|
 | 姓名 | Tushar Khot（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第二作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 三作；ACL 2023 / arXiv:2212.10509v2）** |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第二作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 三作；ACL 2023 / arXiv:2212.10509v2）** · **MuSiQue（#1619，第 3 作；TACL 2022，arXiv:2108.00573v3）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44093,7 +44094,7 @@
 |:--|:--|
 | 姓名 | Ashish Sabharwal（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第八作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 四作；ACL 2023 / arXiv:2212.10509v2）** |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第八作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 四作；ACL 2023 / arXiv:2212.10509v2）** · **MuSiQue（#1619，第 4 作；TACL 2022，arXiv:2108.00573v3）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44106,7 +44107,7 @@
 |:--|:--|
 | 姓名 | Niranjan Balasubramanian（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第九作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 二作；ACL 2023 / arXiv:2212.10509v2）** |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第九作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 二作；ACL 2023 / arXiv:2212.10509v2）** · **MuSiQue（#1619，第 2 作；TACL 2022，arXiv:2108.00573v3）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -54756,7 +54757,7 @@
 |:--|:--|
 | 姓名 | Ammar Ahmad Awan（`语言=英文兜底(判据=南亚姓名族属 + 美国 Microsoft 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Corporation, Redmond, WA, USA〔OpenAlex authorships〕；现况未核 |
-| 代表论文 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（**#1525** arXiv 第 4 作 / SC 第 3 作；SC 2022，arXiv:2207.00032v1） |
+| 代表论文 | DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale（**#1525** arXiv 第 4 作 / SC 第 3 作；SC 2022，arXiv:2207.00032v1） · **DeepSpeed-MoE（#1617，第 6 作；ICML 2022，arXiv:2201.05596v2）** |
 | 邮箱 | 未找到 A 级现行明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -61924,3 +61925,107 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：SPLADE 稀疏词法+扩展第一级检索 → serves harness / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2107.05720`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4641. Lee Xiong（待跟踪（只建档）· **#1618** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lee Xiong（`语言=英文兜底(判据=姓名族属不确定〔Hmong/华裔难判〕+ Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 共同一作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `lexion@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（英文兜底）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4642. Chenyan Xiong（待跟踪（只建档）· **#1618** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenyan Xiong（`语言=中文(判据=中文姓名族属 + Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 共同一作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `chenyan.xiong@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4643. Ye Li（待跟踪（只建档）· **#1618** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ye Li（`语言=中文(判据=中文姓名族属 + Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 三作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `yeli1@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4644. Kwok-Fung Tang（待跟踪（只建档）· **#1618** 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kwok-Fung Tang（`语言=中文(判据=中文姓名族属 + Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 四作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `kwokfung.tang@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4645. Jialin Liu（待跟踪（只建档）· **#1618** 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jialin Liu（`语言=中文(判据=中文姓名族属 + Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 五作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `jialliu@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4646. Paul Bennett（待跟踪（只建档）· **#1618** 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Bennett（`语言=英文(判据=英文姓名族属 + Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 六作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `paul.n.bennett@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4647. Junaid Ahmed（待跟踪（只建档）· **#1618** 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junaid Ahmed（`语言=英文(判据=南亚姓名族属 + Microsoft 美国机构；英文兜底；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 七作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `jahmed@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4648. Arnold Overwijk（待跟踪（只建档）· **#1618** 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arnold Overwijk（`语言=荷兰语称谓问候+英文正文(判据=荷兰语姓名族属 + Microsoft 美国机构；未发信)`） |
+| 机构 | Microsoft（论文时；PDF v2 首页） |
+| 代表论文 | Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval（**#1618** 八作；ICLR 2021，arXiv:2007.00808v2） |
+| 邮箱 | `arnold.overwijk@microsoft.com`（PDF v2 首页分组邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（荷兰语称谓问候+英文正文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
