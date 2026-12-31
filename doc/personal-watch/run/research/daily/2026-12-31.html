@@ -955,8 +955,62 @@
   <tr><td>r690 增量</td><td>B 轨 +3 → 1634（#1632 LM-BFF / #1633 PET / #1634 RRHF）；OpenAlex 3/3 <code>200</code>（2,718 / 1,330 / 749，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>200</code>（#1632 704 / #1633 311 / #1634 34）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 取得（#1632 15 页 / 9,673 词 / 1,441,484 B；#1633 14 页 / 9,956 词 / 468,372 B；#1634 16 页 / 8,803 词 / 676,973 B；均 <code>&lt;5MB</code> 仅 /tmp）；作者网 +7 → 4726（X 252；新增 #4720–#4726；既有 #1849/#58/#90/#3768 增补代表作）；<code>PAPERS.md</code> <b>5,172,222 B</b> &lt; 5 MiB（余 70,658 B）；<code>AUTHORS.md</code> <b>4,971,799 B</b>；xianlun 无中文版（#1632/#1633/#1634 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
 </table>
 
+<h3 class="sec">r691 增量经典论文（B 轨 +3 → 1637 · #1635–#1637）</h3>
+
+<div class="card">
+  <h4>#1635 Big Self-Supervised Models are Strong Semi-Supervised Learners（SimCLRv2） <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Ting Chen · Simon Kornblith · Kevin Swersky 等 5 位（Google Research, Brain Team）</td></tr>
+    <tr><th>出处</th><td>NeurIPS 2020，pp.22243–22255（OpenAlex conference-paper W3036982689；Crossref 404）；arXiv:2006.10029v2（2020-06-17 / v2 2020-10-26，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,765</b>（W3036982689）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>SimCLRv2</b> 三阶段半监督框架：① 大 ResNet 自监督预训练（3× 宽 + selective kernels、800 epochs、memory 64K、EMA 0.999）；② 少标签监督微调（1%/10% 时从 projection head 第一层微调）；③ 固定 teacher 用无标签数据蒸馏到同架构或 ResNet-50。ImageNet：linear <b>79.8%</b>；1%/10% 标签同架构蒸馏 <b>76.6%/80.9%</b>；蒸馏 ResNet-50 <b>73.9%/77.5%</b>（10× 标签效率；10% 已超全标签监督 76.6%）。标签越少大模型收益越大；3× 宽+SK 相对 +29%，deeper projection head 最多 +14%。局限：作者自报、未复现；ImageNet 为主；预训练成本高。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）1%/10%/100% 标签三档对照（监督 ResNet-50 vs SimCLRv2 大模型 vs 蒸馏）；data（主）无标签池两次使用与 pseudo-label 记录；harness（主）linear/fine-tune/distill 协议分离；SLM（主）teacher→ResNet-50 蒸馏；pretrain（次）SK/投影头/中间层微调消融；zhulong（次）预训练/蒸馏成本；posttrain（次）低标签微调+蒸馏；designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1636 Patches Are All You Need?（ConvMixer） <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Asher Trockman · J. Zico Kolter（Carnegie Mellon University / Bosch Center for AI）</td></tr>
+    <tr><th>出处</th><td>TMLR 2023（OpenAlex article W4226068675；Crossref 404）；arXiv:2201.09792v1（2022-01-24，cs.CV）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>730</b>（W4226068675）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>追问 ViT 性能来自 Transformer 还是 <b>patch 表示</b>，提出 <b>ConvMixer</b>：patch embedding + 重复 block（大核 depthwise 空间混合 + pointwise 通道混合），全程不下采样。ImageNet-1k 仅 224、无预训练/额外数据：ConvMixer-1536/20（<b>51.6M</b>，150 epochs）top-1 <b>81.37%</b>；ConvMixer-768/32（21.1M，300 epochs）<b>80.16%</b>；对照 DeiT-B 81.8 / ResMLP-B24 81.0 / ResNet-152 79.64。kernel 9→3 掉 ≈1%；patch 7→14 得 78.9% 但 ≈4× 快；重调正则后 82.2%；CIFAR-10 <b>0.7M</b> >96%。局限：作者自报、未复现；少量调参；推理比竞争者慢；未做预训练/检测分割。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）同参数/同 epoch 的 ConvMixer/DeiT/ResNet 对照，解耦 patch 表示 vs 注意力；SLM（主）21.1M 轻量视觉骨干并报推理延迟；pretrain（次）ImageNet-1k-only 配方；harness（次）参数量/吞吐/epoch/patch/kernel 公平对比字段；zhulong（次）训练吞吐与推理延迟分列；data（次）小数据与增广记录；posttrain/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1637 BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Zhiliang Peng · Li Dong · Hangbo Bao 等 5 位（University of Chinese Academy of Sciences / Microsoft Research）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2022（OpenAlex preprint W4301914798；Crossref 404）；arXiv:2208.06366v2（2022-08-12 / v2 2022-10-03，cs.CV）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>561</b>（W4301914798）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>把 MIM 从像素重构推进到语义级：<b>VQ-KD</b> 用 CLIP-B/16 教师训练语义 tokenizer（码本 <b>K=8192</b>/D=32），以离散 token 为掩码预测目标（block-wise mask <b>40%</b>，≈75 patch），加 <b>patch aggregation</b>（ViT-B l=9 / ViT-L l=21，深度 2）。ImageNet-1k ViT-B/16 800 epochs <b>85.5%</b> fine-tune / <b>80.1%</b> linear；ViT-L/16 <b>87.3%</b> fine-tune、ADE20K <b>56.7 mIoU</b>；384 输入 89.0%；ImageNet-21k 中间微调约 +1%。局限：作者自报、未复现；ImageNet-1k 预训练（非网络级）；VQ-KD 依赖 CLIP 教师与码本利用率监控；未见正式会议/期刊。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）语义 tokenizer MIM 与 MAE/BEiT 同参数同 epoch 对照；pretrain（主）mask ratio 40%/epochs/语义目标/patch aggregation 消融；data（主）tokenizer manifest（教师、码本 K/D、使用率、去重）；harness（主）linear vs fine-tune、分辨率、epochs、ImageNet-21k 中间微调四字段；SLM（次）ViT-B 轻量视觉塔；zhulong（次）tokenizer/MIM/中间微调/高分辨率成本分列；posttrain（次）中间微调独立阶段记账；designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r691 增量建议（B 轨 #1635–#1637）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r691 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 视觉/多模态预训练做 MIM 重构目标对照（像素 vs 语义 token；#1637）与无外部数据配方基线（RandAug/mixup/CutMix、AdamW 三角学习率；#1636）；② 自监督预训练消融逐项开关 selective kernels / 投影头深度 / 中间层微调，记录 800 epochs、memory 64K、EMA 0.999（#1635）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 同参数/同 epoch/224 ImageNet-1k 下比较 ConvMixer/DeiT/ResNet，登记 patch size 7 vs 14、kernel 9 vs 3（#1636）；② 视觉塔预训练对比 BEiT v2（VQ-KD 语义 token）vs MAE（像素）vs BEiT（dVAE），登记 CLIP-B/16 教师、码本 K=8192/D=32、mask ratio 40%、patch aggregation l=9/21（#1637）；③ 少标签 1%/10%/100% 三档对照监督 ResNet-50 vs SimCLRv2 大模型 vs 蒸馏 ResNet-50（#1635）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 视觉评测卡登记「linear vs fine-tune」「分辨率」「预训练 epochs」「是否 ImageNet-21k 中间微调」四字段（#1637）；② 视觉对比同时列参数量、吞吐/延迟、输入分辨率、patch size、epoch、是否额外数据（#1636）；③ 半监督评测登记标签比例、每类样本数、阶段（linear/fine-tune/distill）与教师/蒸馏无标签数据量（#1635）。</td></tr>
+  <tr><td><b>data</b></td><td>① 语义 tokenizer manifest（教师模型/版本、码本 K/D、训练数据/去重、码本使用率/困惑度），防 tokenizer 与下游评测集重叠（#1637）；② 无标签池两次使用（预训练 task-agnostic + 蒸馏 task-specific）记录来源/去重、pseudo-label 温度/阈值与蒸馏轮次（#1635）；③ 小数据/领域数据实验登记增广组合与数据规模（#1636）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列「tokenizer VQ-KD 训练」「MIM 预训练 epochs×模型规模」「中间微调」与推理分辨率成本（#1637）；② 视觉模型同时记录训练吞吐与推理延迟，给「分辨率-精度-延迟」曲线（#1636）；③ 自监督预训练分列 GPU 天、微调轮次、蒸馏前向次数与 teacher/student 显存（#1635）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 中间域微调作为独立阶段记录数据/epoch/增益（ImageNet-21k 中间微调约 +1%），不与最终监督微调混并（#1637）；② 低标签下游对比「仅微调 vs 微调+无标签蒸馏」，记录教师来源与标签量（#1635）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 轻量视觉骨干纳入 ConvMixer-768/32（21.1M 80.16%）与同参数 ViT/ResNet，报参数量/吞吐/推理延迟（#1636）；② 评估 ViT-B 量级语义 tokenizer+MIM 作为轻量视觉塔（85.5% fine-tune / 80.1% linear；#1637）；③ 记录 teacher/student 参数量、蒸馏精度差与标签预算（#1635）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r691 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r691 增量</td><td>B 轨 +3 → 1637（#1635 SimCLRv2 / #1636 ConvMixer / #1637 BEiT v2）；OpenAlex 3/3 <code>200</code>（2,765 / 730 / 561，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>404</code>（arXiv DOI 无记录）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（45,796 / 42,249 / 42,601 B）；PDF 3/3 取得（#1635 18 页 / 9,017 词 / 823,706 B；#1636 16 页 / 7,427 词 / 2,031,055 B；#1637 15 页 / 6,766 词 / 10,317,634 B <code>&gt;5MB</code> 仅 /tmp）；作者网 +2 → 4728（X 252；新增 #4727–#4728；既有 #269/#595/#1721/#425/#91/#505/#2801/#485/#3088/#139 增补代表作）；<code>PAPERS.md</code> <b>5,192,065 B</b> &lt; 5 MiB（余 50,815 B）；<code>AUTHORS.md</code> <b>4,975,831 B</b>；xianlun 无中文版（#1635/#1636/#1637 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 15:1x CST（r674–r690 · 00:00–15:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 17:1x CST（r674–r691 · 00:00–17:00 时窗）
 </footer>
 </div>
 </body>

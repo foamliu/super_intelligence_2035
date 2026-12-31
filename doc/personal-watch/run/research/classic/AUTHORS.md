@@ -8,6 +8,7 @@
 
 > **当前计数（2026-12-31 11:0x · r686 · 11:00 时窗）**：作者 **4672** 人（编号最大 **4672**，本轮 **+9**）：`#1623 HaluEval` → 新 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**（3；既有 #575 Wayne Xin Zhao / #4203 Jian-Yun Nie 增补代表作）；`#1624 DS-1000` → 新 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**（5；既有 #1782/#228/#1777/#1780/#1874 增补代表作）；`#1625 Seq2SQL` → 新 **#4672 Victor Zhong**（1；既有 #312 Caiming Xiong / #1028 Richard Socher 增补代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 12:0x · r687 · 12:00 时窗）**：作者 **4697** 人（编号最大 **4697**，本轮 **+25**）：`#1626 Data Shapley` → 新 **#4673 Amirata Ghorbani**（1；既有 #450 James Zou 增补代表作）；`#1627 Influence Functions` → 新 **#4674 Pang Wei Koh**（1；既有 #62/#524 Percy Liang 增补代表作）；`#1628 PaliGemma` → 新 **#4675–#4697**（23；Google DeepMind；⚠️ #4677 Xiao Wang 与 #3160 同名不同人、#4690 Xi Chen 与 #2117 同名不同人，均未合并）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> **当前计数（2026-12-31 17:0x · r691 · 17:00 时窗）**：作者 **4728** 人（编号最大 **4728**，本轮 **+2**）：`#1635 SimCLRv2` → 0 新（**#269 Ting Chen / #595 Simon Kornblith / #1721 Kevin Swersky / #425 Mohammad Norouzi / #91 Geoffrey Hinton** 均既有，增补 #1635 代表作）；`#1636 ConvMixer` → 新 **#4727 Asher Trockman**（既有 **#505 J. Zico Kolter** 增补 #1636 代表作）；`#1637 BEiT v2` → 新 **#4728 Qixiang Ye**（既有 **#2801 Zhiliang Peng / #485 Li Dong / #3088 Hangbo Bao / #139 Furu Wei** 增补 #1637 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 13:0x · r688 · 13:00 时窗）**：作者 **4719** 人（编号最大 **4719**，本轮 **+22**）：`#1629 MedPrompt` → 新 **#4698–#4711**（14；Microsoft；既有 **#3723/#3724/#3725/#2696** 增补代表作）；`#1630 Contrastive Decoding` → 新 **#4712–#4714**（3；Stanford / JHU；既有 **#62/#524/#4302/#1777/#228/#231** 增补代表作）；`#1631 Exploring the Limits of Weakly Supervised Pretraining` → 新 **#4715–#4719**（5；Facebook；既有 **#24/#271/#3057** 增补代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 10:0x · r685 · 10:00 时窗）**：作者 **4663** 人（编号最大 **4663**，本轮 **+15**）：`#1620 A Watermark for Large Language Models` → 新 **#4649 John Kirchenbauer / #4650 Jonas Geiping / #4651 Yuxin Wen / #4652 Jonathan Katz / #4653 Ian Miers**（5；University of Maryland；只建档；既有 **#3862 Tom Goldstein** 增补 #1620 代表作）；`#1621 Solving math word problems with process- and outcome-based feedback` → 新 **#4654 Nate Kushman / #4655 Ramana Kumar / #4656 Noah Siegel / #4657 Lisa Wang / #4658 Antonia Creswell**（5；DeepMind；只建档；既有 **#4244 Jonathan Uesato / #2711 Francis Song / #484 Geoffrey Irving / #586 Irina Higgins** 增补 #1621 代表作）；`#1622 Distilling Step-by-Step!` → 新 **#4659 Cheng-Yu Hsieh / #4660 Chih-Kuan Yeh / #4661 Hootan Nakhost / #4662 Yasuhisa Fujii / #4663 Alexander Ratner**（5；University of Washington / Google Cloud AI Research / Google Research；只建档；既有 **#1919 Chun-Liang Li / #1826 Ranjay Krishna / #3820 Chen-Yu Lee / #3687 Tomas Pfister** 增补 #1622 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1424,7 +1425,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Hinton（按英文写） |
 | 机构 | University of Toronto（计算机科学系荣休教授；Google 荣誉研究员，据其主页自述） |
-| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，一作）· AlexNet（2012）· **Dynamic Routing Between Capsules**（arXiv `1710.09829`，B 轨 **#1167**，末位；NIPS 2017） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 三作；NeurIPS 2019，arXiv:1907.08610v2） |
+| 代表论文 | Distilling the Knowledge in a Neural Network（arXiv `1503.02531`，B 轨 #84，一作）· AlexNet（2012）· **Dynamic Routing Between Capsules**（arXiv `1710.09829`，B 轨 **#1167**，末位；NIPS 2017） · Lookahead Optimizer: k steps forward, 1 step back（**#1224** 三作；NeurIPS 2019，arXiv:1907.08610v2） · **Big Self-Supervised Models are Strong Semi-Supervised Learners（SimCLRv2）**（**#1635** 末位；NeurIPS 2020，arXiv:2006.10029v2） |
 | 邮箱 | **geoffrey.hinton@gmail.com**（来源：本人当前主页 `https://www.cs.toronto.edu/~hinton/` 实测 `HTTP 200` / 30,693 B，页面原文 `Email: geoffrey [dot] hinton [at] gmail [dot] com` ⇒ 按页面规则还原；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.cs.toronto.edu/~hinton/>（实测 `HTTP 200` / 30,693 B） |
 | X 账号 | **@geoffreyhinton**（核验：`x.com/geoffreyhinton` 实测 `HTTP 200` / 160,021 B，`og:title` = `Geoffrey Hinton (@geoffreyhinton) on X`，bio = `deep learning`） |
@@ -2347,7 +2348,7 @@
 |:--|:--|
 | 姓名 | Furu Wei（韦福如；中文姓名族属 ⇒ 中文） |
 | 机构 | **Microsoft Research**（论文 `⋄` 通讯作者；论文脚注：F. Wei 等 with Microsoft Research） |
-| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十九作/末位；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 末位（八作）；arXiv preprint 2022，arXiv:2212.03533v2） |
+| 代表论文 | The Era of 1-bit LLMs（BitNet b1.58，arXiv `2402.17764`，**通讯作者**，B 轨 #144）· **BEiT: BERT Pre-Training of Image Transformers**（arXiv `2106.08254`，**末位作者**，B 轨 **#518**，2026-11-30 补录）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 长期负责 Microsoft Research 的 NLP / 大模型研究线 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 十三作/末位；IEEE TASLP 2025，arXiv:2301.02111v1）· Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 十八作/通讯；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 末作/通讯 †；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 七作〔末位/通讯〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十一作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 末作/通讯；CVPR 2023，arXiv:2208.10442v2）** · **TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models（#1424 末作/通讯；AAAI 2023 37(11):13094–13102，arXiv:2109.10282v5）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 十作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十九作/末位；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 末位（八作）；arXiv preprint 2022，arXiv:2212.03533v2） · **BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers**（**#1637** 末位/通讯；arXiv 2022，arXiv:2208.06366v2） |
 | 邮箱 | **fuwei@microsoft.com**（来源：本人主页 `https://thegenerality.com/`，实测 `HTTP 200` / 10,937 B，`<title>Furu Wei's Homepage</title>`，明文出现 **4 次**） |
 | 主页 | <https://thegenerality.com/>（`200` / 10,937 B） |
 | X 账号 | **未找到 X**（`x.com/furuwei` 实测 **`404`**；不尝试其它拼写猜测） |
@@ -3990,7 +3991,7 @@
 |:--|:--|
 | 姓名 | Ting Chen（拼音姓名族属 ⇒ 若发信应中文；汉字名未确认 ⇒ 不臆写） |
 | 机构 | **Google**（SimCLR 一作，论文时 Google Research；后转 Google DeepMind） |
-| 代表论文 | **SimCLR**（`2002.05709`，B 轨 #285，一作）· 视觉自监督对比学习 |
+| 代表论文 | **SimCLR**（`2002.05709`，B 轨 #285，一作）· 视觉自监督对比学习 · **Big Self-Supervised Models are Strong Semi-Supervised Learners（SimCLRv2）**（**#1635** 一作；NeurIPS 2020，arXiv:2006.10029v2） |
 | 邮箱 | **未找到**（个人页 `https://tingchen.me/` 实测 `200` / 2,565 B 但是 JS 单页应用、**页面无明文邮箱**；`research.google/people/tingchen/` `404`；Semantic Scholar 作者记录 `homepage=null` ⇒ 🚫 不猜 `tingchen@google.com` 这类记忆址） |
 | 主页 | <https://tingchen.me/>（`200` / 2,565 B，JS 渲染） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -6027,7 +6028,7 @@
 |:--|:--|
 | 姓名 | Mohammad Norouzi |
 | 机构 | **Google DeepMind**（论文发表时为 Google Brain Toronto）；X bio 现为 **Ideogram** Founder & CEO |
-| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 五作；NeurIPS 2022，arXiv:2204.03458v2）** · Mastering Atari with Discrete World Models（**#1425** 三作；ICLR 2021，arXiv:2010.02193v4） |
+| 代表论文 | **Dream to Control: Learning Behaviors by Latent Imagination**（`1912.01603`，B 轨 2026-11-28 收录，末位）· **Google's Neural Machine Translation System / GNMT**（`1609.08144`，B 轨 **#642**，第 5 作者，2016） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 九作；2022 预印本，arXiv:2210.02303v1） · **Cascaded Diffusion Models for High Fidelity Image Generation（#1385 五作；2021 预印本，arXiv:2106.15282v3）** · **Video Diffusion Models（#1389 五作；NeurIPS 2022，arXiv:2204.03458v2）** · Mastering Atari with Discrete World Models（**#1425** 三作；ICLR 2021，arXiv:2010.02193v4） · **Big Self-Supervised Models are Strong Semi-Supervised Learners（SimCLRv2）**（**#1635** 第 4 位；NeurIPS 2020，arXiv:2006.10029v2） |
 | 邮箱 | **未找到**（本人主页 <https://norouzi.github.io/> `200` / 23,647 B 无明文邮箱；按纪律不猜） |
 | 主页 | <https://norouzi.github.io/>（`200` / 23,647 B） |
 | X 账号 | **@mo_norouzi**（本人主页外链 `twitter.com/mo_norouzi` + 代理抓 `x.com/mo_norouzi` `200` / 198,504 B，`og:title` = `Mohammad Norouzi (@mo_norouzi) on X`、bio = `Founder and CEO at Ideogram` ⇒ 双源；⚠️ 身份已从学界转业界，当前机构以 bio 为准） |
@@ -6809,7 +6810,7 @@
 |:--|:--|
 | 姓名 | Li Dong（拼音姓名可还原中文名「李东」，**汉字未核**；MSR 页与 PDF 均用 Li Dong） |
 | 机构 | **Microsoft Research（Redmond / MSRA）**（MSR 官方 people 页 + BEiT PDF 首页邮箱域 `microsoft.com`；BEiT 二作 / 共同核心作者） |
-| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 三作/共同一作；CVPR 2023，arXiv:2208.10442v2）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 九作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） |
+| 代表论文 | **BEiT: BERT Pre-Training of Image Transformers**（ICLR 2022，B 轨 **#518**，arXiv `2106.08254`，**二作**）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 一作 / 共同一作；NeurIPS 2019，arXiv:1905.03197v3）· 掩码图像建模 / 视觉预训练 | · Language Is Not All You Need: Aligning Perception with Language Models（**#1307** 二作/共同一作；NeurIPS 2023，arXiv:2302.14045v2） · DeepNet: Scaling Transformers to 1,000 Layers（**#1320** 三作；TPAMI 2024，arXiv:2203.00555v1） · **Kosmos-2: Grounding Multimodal Large Language Models to the World（#1327 三作〔共同一作〕；ICLR 2024，arXiv:2306.14824v3）** · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 十作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **Image as a Foreign Language: BEiT-3（#1387 三作/共同一作；CVPR 2023，arXiv:2208.10442v2）** · Oscar: Object-Semantics Aligned Pre-training for Vision-Language Tasks（**#1435** 九作；ECCV 2020 LNCS pp.121–137，DOI `10.1007/978-3-030-58577-8_8`，arXiv:2004.06165v5） · **BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers**（**#1637** 二作；arXiv 2022，arXiv:2208.06366v2） |
 | 邮箱 | **A 级** `lidong1@microsoft.com`（MSR 官方 people 页 `https://www.microsoft.com/en-us/research/people/lidong1/` 的 `mailto:` HTML 实体解码 + BEiT PDF 首页逐字，**双源一致**，2026-11-30 18:0x 复核 / 页面 173,781 B） |
 | 主页 | **MSR 官方 people 页** <https://www.microsoft.com/en-us/research/people/lidong1/>（`HTTP 200`；个人 `donglixp.github.io` 已 `404`） |
 | X 账号 | **未找到 X**（不猜） |
@@ -7069,7 +7070,7 @@
 |:--|:--|
 | 姓名 | J. Zico Kolter（`语言=英文(判据=英文姓名族属)`） |
 | 机构 | **Carnegie Mellon University**（ML 系教授/系主任；OpenAI 董事、Qualcomm 董事、GraySwanAI 首席科学家〔X bio〕；GCG `2307.15043` 作者之一） |
-| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，第 5 作者；共 6 位） · **An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（TCN）**（**#1276** 二作；arXiv:1803.01271v2 / 预印本 2018；论文时 Carnegie Mellon University） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 二十作；arXiv:2310.01405v4；论文时 Carnegie Mellon University） |
+| 代表论文 | Universal and Transferable Adversarial Attacks on Aligned Language Models（arXiv `2307.15043`，B 轨 **#540**，第 5 作者；共 6 位） · **An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling（TCN）**（**#1276** 二作；arXiv:1803.01271v2 / 预印本 2018；论文时 Carnegie Mellon University） · **Representation Engineering: A Top-Down Approach to AI Transparency**（RepE；**#1544** 二十作；arXiv:2310.01405v4；论文时 Carnegie Mellon University） · **Patches Are All You Need?（ConvMixer）**（**#1636** 末位；TMLR 2023，arXiv:2201.09792v1） |
 | 邮箱 | **A 级** `zkolter@cs.cmu.edu`（本人主页 <https://zicokolter.com> `200` / 7,237 B 明文；2026-12-01 15:0x 复核） |
 | 主页 | <https://zicokolter.com>（`200`，页内外链 `twitter.com/zicokolter`） |
 | X 账号 | **`@zicokolter`**（本人主页外链 + 代理抓 `x.com/zicokolter` `200`，`og:title`=`Zico Kolter (@zicokolter) on X`、`og:description`=`Professor and Head of Machine Learning Department at @CarnegieMellon. Board member @OpenAI and @Qualcomm. Chief Scientist @GraySwanAI.` ⇒ 双源可核） |
@@ -8239,7 +8240,7 @@
 |:--|:--|
 | 姓名 | Simon Kornblith（`语言=英文(判据=英语姓名 + 美国 Google Research)`） |
 | 机构 | **Google Research, Brain Team**（论文时；后 Anthropic） |
-| 代表论文 | When Does Label Smoothing Help?（arXiv `1906.02629`，B 轨 **#631**，**共同一作**，NeurIPS 2019）· Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 十作 / 共同贡献；ICML 2022，arXiv:2203.05482v3） |
+| 代表论文 | When Does Label Smoothing Help?（arXiv `1906.02629`，B 轨 **#631**，**共同一作**，NeurIPS 2019）· Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 十作 / 共同贡献；ICML 2022，arXiv:2203.05482v3） · **Big Self-Supervised Models are Strong Semi-Supervised Learners（SimCLRv2）**（**#1635** 二作；NeurIPS 2020，arXiv:2006.10029v2） |
 | 邮箱 | 未找到（未在可核验页面定位 A 级邮箱） |
 | 主页 | 未找到（`simonkornblith.github.io`、`simonkornblith.com` 均 **000/404**，未定位可核验主页） |
 | X 账号 | 未找到 X（`x.com/simonkornblith`、`x.com/SimonKornblith` 均 **404**；不猜） |
@@ -22985,7 +22986,7 @@
 |:--|:--|
 | 姓名 | Kevin Swersky（`语言=英文(判据=英语姓名族属 + 美国 Twitter 机构；未发信)`） |
 | 机构 | 论文时 Twitter〔PDF 首页〕；现况未核 |
-| 代表论文 | Prototypical Networks for Few-shot Learning（**#1096** 二作；NeurIPS 2017，arXiv:1703.05175v2，2017-03-15，DOI `10.48550/arXiv.1703.05175`） |
+| 代表论文 | Prototypical Networks for Few-shot Learning（**#1096** 二作；NeurIPS 2017，arXiv:1703.05175v2，2017-03-15，DOI `10.48550/arXiv.1703.05175`） · **Big Self-Supervised Models are Strong Semi-Supervised Learners（SimCLRv2）**（**#1635** 三作；NeurIPS 2020，arXiv:2006.10029v2） |
 | 邮箱 | 未找到 A 级明文现行邮箱（不猜；PDF 未列明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37160,7 +37161,7 @@
 |:--|:--|
 | 姓名 | Zhiliang Peng（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构)；未发信`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Kosmos-2: Grounding Multimodal Large Language Models to the World（**#1327** 一作（共同一作）；ICLR 2024，arXiv:2306.14824v3） · **Image as a Foreign Language: BEiT-3（#1387 五作；CVPR 2023，arXiv:2208.10442v2）** |
+| 代表论文 | Kosmos-2: Grounding Multimodal Large Language Models to the World（**#1327** 一作（共同一作）；ICLR 2024，arXiv:2306.14824v3） · **Image as a Foreign Language: BEiT-3（#1387 五作；CVPR 2023，arXiv:2208.10442v2）** · **BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers**（**#1637** 一作；arXiv 2022，arXiv:2208.06366v2） |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40891,7 +40892,7 @@
 |:--|:--|
 | 姓名 | Hangbo Bao（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Corporation 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Corporation〔PDF 首页〕；现况未核 |
-| 代表论文 | Image as a Foreign Language: BEiT Pretraining for All Vision and Vision-Language Tasks（**#1387** 二作/共同一作；CVPR 2023 pp.19175–19186，arXiv:2208.10442v2） |
+| 代表论文 | Image as a Foreign Language: BEiT Pretraining for All Vision and Vision-Language Tasks（**#1387** 二作/共同一作；CVPR 2023 pp.19175–19186，arXiv:2208.10442v2） · **BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers**（**#1637** 三作；arXiv 2022，arXiv:2208.06366v2） |
 | 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -63038,4 +63039,30 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：RRHF（ranking loss 替代 PPO；1–2 模型 vs 4 模型；HH 数据集；best-of-n 学习；NeurIPS 2023） → serves posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
+
+### 4727. Asher Trockman（待跟踪（只建档）· ConvMixer #1636 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Asher Trockman（`语言=英文(判据=英文姓名族属 + 美国 Carnegie Mellon University 机构；未发信)`） |
+| 机构 | 论文时 Carnegie Mellon University / Bosch Center for AI〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Patches Are All You Need?（ConvMixer）（**#1636** 一作；TMLR 2023，arXiv:2201.09792v1） |
+| 邮箱 | PDF v1 首页未列个人邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ConvMixer（patch 表示 + 大核 depthwise/pointwise 卷积的同构网络；51.6M 81.37% / 21.1M 80.16%；kernel/patch 消融；TMLR 2023） → serves vision / SLM / pretrain / harness / zhulong / data；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
+
+### 4728. Qixiang Ye（待跟踪（只建档）· BEiT v2 #1637 第 4 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qixiang Ye（`语言=中文(判据=拼音姓名族属 + 中国 University of Chinese Academy of Sciences 机构；未发信)`） |
+| 机构 | 论文时 University of Chinese Academy of Sciences〔PDF v2 首页〕；现况未核 |
+| 代表论文 | BEiT v2: Masked Image Modeling with Vector-Quantized Visual Tokenizers（**#1637** 第 4 位；arXiv 2022，arXiv:2208.06366v2） |
+| 邮箱 | PDF v2 首页未列个人邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BEiT v2（VQ-KD 语义 tokenizer，码本 K=8192/D=32；40% block-wise mask；patch aggregation；ViT-B 85.5% / ViT-L 87.3% fine-tune） → serves vision / pretrain / data / harness / SLM / zhulong / posttrain；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
 
