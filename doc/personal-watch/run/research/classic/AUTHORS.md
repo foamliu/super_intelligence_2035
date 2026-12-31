@@ -161,7 +161,7 @@
 
 
 
-（编号 **#172–#174**；编号最大值 174）（**第四十八轮 2026-11-17 03:0x +3：Yu Su 苏禹（OSU；`ysu1989.github.io` `200` / 97,338 B，`mailto: su.809@osu.edu` 明文；X `@ysu_nlp` `og:title` + bio（`co-founder @NeoCognition \| prof. @osunlp`）双源 ⇒ **已发信，第 71 封**，中文）/ Ming He（天津大学；`heming01@foxmail.com` 取自 PDF 首页通讯标注；X 未找到 ⇒ **已发信，第 72 封**，中文）/ Disha Sheshanarayana（Manipal University Jaipur；`disha.229301161@muj.manipal.edu` 取自 PDF 首页；X 未找到 ⇒ **已发信，第 73 封**，英文）**（**第四十五轮 2026-11-16 18:0x +2：Yang You（LAMB `1904.00962` 一作；主页 `200` / 3,767 B，邮箱写法 `yangyou (at) nus (dot) edu`（域名后缀待复核）；X `@YangYou1991` 双源已核 ⇒ **待跟踪、下轮发**）/ Guangxuan Xiao（StreamingLLM `2309.17453` 一作；主页 `200` / 15,305 B，`mailto:xiaoguangxuan@gmail.com` 明文；X `@Guangxuan_Xiao` 仅主页 `href` 单源、`x.com` 两次抓取 `000` ⇒ **未核验不计数** ⇒ **待跟踪**）**（**第三十八轮 2026-11-15 21:0x +3：Greg Yang（`thegregyang.com` `200` / 16,870 B，邮箱只在**被注释的 HTML** 里 ⇒ 不采用；X `@TheGregYang` 双源已核 ⇒ **待跟踪、不发信**）/ Wei-Ning Hsu 徐煒甯（`wnhsu.github.io` `200` / 10,859 B，`mailto:wnhsu@fb.com` 明文；`x.com/wnhsu` `404` ⇒ 未找到 X ⇒ **已发信，第 55 封**，中文 216 汉字）/ Karl Cobbe（`karl@openai.com` 取自论文 PDF 首页明文；X `@karlcobbe` 双源已核；今日已达 12 封上限 ⇒ **待跟踪、下轮发**）**；**第三十七轮 2026-11-15 18:0x +3：Furu Wei 韦福如（本人主页 `thegenerality.com` `200` / 10,937 B 明文 `fuwei@microsoft.com` ×4；`x.com/furuwei` `404` ⇒ 未找到 X ⇒ **已发信，第 54 封**，中文 186 汉字）/ Shuming Ma（`shumingma.com` `200` / 9,464 B 无明文邮箱；`x.com/shumingma` 200 但 6 followers + Oakland ⇒ 非本人、不登记 ⇒ 待跟踪）/ Alexei Baevski（`alexeib.github.io` `404`、`ai.meta.com` 仅 `302`、`x.com/alexeib` `404` ⇒ 邮箱与 X 均未找到，只建档）**；**第三十六轮 2026-11-15 15:0x +3：Lianmin Zheng（主页 `lmzheng.net` 的 `email-protection#` 混淆串按 key `0xf3` 还原为 `lianminzheng@gmail.com`，X `@lm_zheng` 双源已核 ⇒ **已发信，第 52 封**，中文 177 汉字）/ Jong Wook Kim（`jongwook.kim` `mailto:` 明文 `jongwook@nyu.edu`；`x.com/jongwook` 经 `og:title` 判为 `jongwookbahn` 他人账号 ⇒ 不登记 ⇒ **已发信，第 53 封**，韩文 293 자）/ Scott Reed（`scottreed.ai` `200` 但仅 1,468 B JS 单页、`x.com/scottreed_ai` `404` ⇒ **邮箱与 X 均未找到，只建档不发信**）**；**第三十五轮 2026-11-15 12:0x +3：Sebastian Riedel（主页所挂现行 CV `sebastian.riedel@gmail.com`，X `@riedelcastro` 双源已核 ⇒ **已发信，第 50 封**，德文问候 + 英文正文 198 词）/ Song Han 韩松（主页页脚 `hanlab@mit.edu` **实验室公共邮箱**，X `@songhan_mit` 已核 ⇒ **已发信，第 51 封**，中文 249 汉字）/ Junyang Lin 林俊旸（`@JustinLin610` 已核，个人主页 `404` / `jasonlin.tech` 实为 GitHub Pages `Site not found` ⇒ **邮箱未找到，不发信**）**；**第三十三轮 +3：Yankai Lin（RUC；`yankailin@ruc.edu.cn` 本人页 `mailto:` 明文 `200`/22,319 B；X 未找到 ⇒ **已发信，第 47 封**，中文）/ Yongliang Shen（ZJU；`@itricktreat` X `og:title` + bio 双核，且与 GitHub 同名 `tricktreat` 互证；邮箱未找到 ⇒ 不发信）/ Anima Anandkumar（Caltech；`@AnimaAnandkumar` X 已核；邮箱未找到 ⇒ 不发信）**；**第三十二轮 +2：Tomohiro Sawada（Georgia Tech；`tsawada@gatech.edu` 本人页明文 + `@tsawada_ml` X bio 自述 GT / 「日本語 DMs Open」⇒ **已发信，第 46 封**，日文）/ Kartik Goyal（Georgia Tech；`kartikgo@gatech.edu` 取自 GT 人员页；`@kartikgoyal` 身份不符 ⇒ 不登记，同论文已发一作 ⇒ 不发信）**；**第三十一轮 +4：Tianyi Zhang（Purdue；`@tian_yi_zhang` X 已核 + `tianyi@purdue.edu` 取自本人页且与 PDF 一致 ⇒ **已发信，第 44 封**）/ Wei Xu（Georgia Tech；`@cocoweixu` X 已核 + `wei.xu@cc.gatech.edu` 本人页且与 PDF 一致 ⇒ **已发信，第 45 封**）/ Ruixin Wang（SatisFix 一作；邮箱取自 PDF 首页；同论文已发二作 ⇒ 本轮不发）/ Leo Gao（The Pile 一作；`@nabla_theta` X 已核；个人主页无 `mailto:` ⇒ 不发信）**；**第三十轮 +3：Xiaohua Zhai（SigLIP 一作；邮箱取自本人主页 Contact 区块 `xiaohuazhai[at]gmail.com`、X `@XiaohuaZhai` 已核 ⇒ **已发信，第 40 封**）/ Samuel Williams（Roofline 一作；LBNL / NERSC 页面均无明文邮箱 ⇒ 仅建档）/ Katherine Lee（去重一作；ACL 页无邮箱 ⇒ 仅建档）**；**第二十九轮 +3：Tianbao Xie（OSWorld 一作；`tianbaoxiexxx@gmail.com` 取自官方仓库 README「current maintainer」⇒ **已发信，第 39 封**）/ Bei Yu（ML-for-EDA 综述末位；`byu@cse.cuhk.edu.hk` 取自本人页 `byu[at]` 写法 ⇒ 待跟踪，本轮不发）/ Suriya Gunasekar（phi-1 一作；MSR 人员页 `404` ⇒ 邮箱与 X 均未找到，仅建档）**；**第二十八轮 +6：Yann LeCun `@ylecun`（主页明文 + `og:title` 核验）/ Yoshua Bengio `@Yoshua_Bengio`（Mila 目录页 `href` + `og:title` 核验）/ Tim Rocktäschel `@_rockt`（本人站 `href` + `og:title` + bio 核验）/ Jeff Clune `@jeffclune`（`og:title` + bio 核验；**`jeff.clune@ubc.ca` 取自 UBC 现行人员页 ⇒ 已发信，第 38 封**）/ Alex Krizhevsky（AlexNet 一作；X 与邮箱均未找到）/ Sally A. McKee（Memory Wall 二作；X 与邮箱均未找到）**；**第二十七轮 +4：Robin Rombach `@robrombach`（LDM 一作，X 已核验）/ Björn Ommer（LDM 通讯；`b.ommer@lmu.de` 取自课题组现行页 ⇒ 已发信）/ Sung Kyu Lim（DREAM-GAN 末位；`sl186@gatech.edu` 取自 GT ECE 现行目录 ⇒ 已发信）/ Patrick Esser（LDM 四作；X 与邮箱均未找到）**；第八轮 +4：John Jumper / Igor Babuschkin / Danny Driess / Kimi Team；第九轮 +4：Team GLM / MiniMax / Karl Pertsch / Pete Florence；第十轮 +1：Kilian Lieret；第十一轮 +3：Jan Leike / Paul Christiano / Nisan Stiennon；**第十二轮 +3：Bill Peebles `@billpeeb` / Tim Brooks `@_tim_brooks` / Gerald Tesauro（未找到 X）**；**第十三轮 +3：Rafael Rafailov `@rm_rafailov` / Archit Sharma `@archit_sharma97` / Onur Mutlu `@_onurmutlu_`**；**第十四轮 +4：Danqi Chen `@danqi_chen` / Yibo Lin（未找到 X）/ Nathan Lambert `@natolambert` / Lewis Tunstall `@_lewtun`**；**第十五轮 +4：Percy Liang `@percyliang` / James Thorne `@j6mes` / Nelson F. Liu（X 待核实）/ Woosuk Kwon（未找到 X）**；**第十六轮 +4：Yizhong Wang `@yizhongwyz` / Niklas Muennighoff `@Muennighoff` / Beidi Chen `@BeidiChen` / Kawin Ethayarajh（未找到 X）**；**第十七轮 +4：Azalia Mirhoseini `@Azaliamirh` / Jeffrey Quesnelle `@theemozilla`（核验链见 #71）/ Elias Frantar（未找到 X）/ Dan Alistarh（未找到 X）**；**第十八轮 +4：Andrew B. Kahng（邮箱已核，X 无 bio 不登记）/ Li Lyna Zhang `@LynaZhang` / Yoongu Kim（X 无 bio 不登记）/ Tutu Ajayi（X 无 bio 不登记）**；**第十九轮 +5：Thomas Wolf `@Thom_Wolf`（已发信）/ Bryan Catanzaro `@ctnzr` / Clémentine Fourrier `@clefourrier` / David A. Patterson（X 未找到，已发信）/ DeepSeek-AI `@deepseek_ai`（机构账号，不发信）**；**第二十轮 +4：Ankur Srivastava（`ankurs@umd.edu` 已核、已发信；X 未找到）/ Bruce Jacob（邮箱在页面上是图片 ⇒ 不猜；X 未找到）/ Jacob Devlin（`@jacobdevlin` 7 followers、无身份信息 ⇒ 判非本人）/ Ming-Wei Chang（`@mingweichang` 4 followers、0 推文 ⇒ 不登记）**；**第二十一轮 +4：Tim Dettmers `@Tim_Dettmers`（`dettmers@cmu.edu` 取自本人页 `lastname@cmu.edu` 反爬写法，已发信）/ Colin Raffel（无邮箱、`@colinraffel` 404 ⇒ 未找到 X）/ Patrick Lewis `@PSH_Lewis`（主页邮箱为模板占位 ⇒ 不发信）/ Timo Schick `@timo_schick`（主页无邮箱 ⇒ 不发信）**；**第二十二轮 +3：Geoffrey Hinton `@geoffreyhinton`（邮箱取自本人主页 `Email: geoffrey [dot] hinton [at] gmail [dot] com`，已发信）/ Jeff Dean `@JeffDean`（无个人邮箱 ⇒ 不发信）/ Joshua Ainslie（邮箱与 X 均未找到）；另**更正** Arthur Mensch 补上 `@arthurmensch`（bio 自证 Mistral CEO）**；**第二十三轮 +2：Lucas Beyer `@giffmana`（ViT 二作；X bio 自述 `now: Meta`；**邮箱未找到 ⇒ 不发信**）/ Graham Neubig `@gneubig`（CMU LTI 副教授 / `@OpenHandsDev` 联合创始人；邮箱取自 LTI 现行页反爬写法 `gneubig(through)cs.cmu.edu` ⇒ 按页面规则还原，**已发信**）**；**第二十四轮 +2：John Schulman `@johnschulman2`（PPO 一作；`joschu.net` 无邮箱 ⇒ 不发信）· Pieter Abbeel `@pabbeel`（DDPM 三作；`pabbeel@cs.berkeley.edu` 取自 contact 页 ⇒ 已发信）**；**第二十五轮 +2：Saining Xie `@sainingxie`（MAE 三作；`saining.xie@nyu.edu` 取自本人页 `data-user`/`data-domain` ⇒ 已发信）· Danijar Hafner `@danijarh`（DreamerV3 一作；`danijar.com` 无邮箱 ⇒ 不发信）**；**第二十六轮 +7：Ian Goodfellow `@goodfellow_ian`（GAN 一作；无邮箱）/ Diederik P. Kingma（Adam 一作；`diederikkingma.com` `000` ⇒ 无邮箱；`@diederikkingma` 17 followers 无 bio ⇒ 不登记）/ Jimmy Ba（Adam 二作 + DreamerV3 三作；主页无邮箱；`@jimmyba` 无账号信息）/ Sergey Ioffe / Christian Szegedy（BN 两作者；均未找到主页与 X）/ David Z. Pan（DREAMPlace 末位；`dpan@ece.utexas.edu` 取自 UT Austin 现行页 ⇒ 已发信）· Jim Fan `@DrJimFan`（Voyager 作者之一；无邮箱）**）｜已发信 **47**（Tri Dao · Shunyu Yao · Haoxing Ren · Jason Wei · Noah Shinn · Kaiming He · Haotian Liu · Karthik Narasimhan · Moo Jin Kim · Danny Driess · Pete Florence · Karl Pertsch · Jan Leike · **Nisan Stiennon** · **Archit Sharma** · **Onur Mutlu** · **Danqi Chen** · **Yibo Lin** · **Nathan Lambert** · **James Thorne** · **Nelson F. Liu** · **Yizhong Wang** · **Niklas Muennighoff** · **Beidi Chen** · **Dan Alistarh** · **Andrew B. Kahng** · **Thomas Wolf** · **David A. Patterson** · **Ankur Srivastava** · **Geoffrey Hinton** · **Graham Neubig** · **Pieter Abbeel** · **Saining Xie** · **David Z. Pan** · **Jeff Clune** · **Tianbao Xie** · **Bei Yu** · **Xiaohua Zhai** · **Tianyi Zhang** · **Wei Xu** · **Tomohiro Sawada** · **Yankai Lin** · **Sebastian Riedel** · **Song Han**）｜X 已核验 **94**（`@tri_dao` / `@_albertgu` / `@ShunyuYao12` / `@edwardjhu` / `@jyangballin` / `@_jasonwei` / `@ilyasut` / `@RichardSSutton` / `@imhaotian` / `@ChunyuanLi` / `@karthik_r_n` / `@demishassabis` / `@koraykv` / `@OriolVinyalsML` / `@svlevine` / `@chelseabfinn` / `@moo_jin_kim` / `@ibab` / `@DannyDriess` / `@Kimi_Moonshot` / `@ZhipuAI` / `@MiniMax_AI` / `@KarlPertsch` / `@peteflorence` / `@KLieret` / `@janleike` / `@paulfchristiano` / `@billpeeb` / `@_tim_brooks` / `@rm_rafailov` / `@archit_sharma97` / `@_onurmutlu_` / `@danqi_chen` / `@natolambert` / `@_lewtun` / **`@percyliang`** / **`@j6mes`** / **`@yizhongwyz`** / **`@Muennighoff`** / **`@BeidiChen`** · **`@Azaliamirh`** · **`@theemozilla`** · **`@LynaZhang`** · **`@Thom_Wolf`** · **`@ctnzr`** · **`@clefourrier`** · **`@deepseek_ai`** · **`@Tim_Dettmers`** · **`@PSH_Lewis`** · **`@timo_schick`** · **`@geoffreyhinton`** · **`@JeffDean`** · **`@arthurmensch`** · **`@giffmana`** · **`@gneubig`** · **`@sainingxie`** · **`@danijarh`** · **`@goodfellow_ian`** · **`@DrJimFan`** · **`@XiaohuaZhai`** · **`@tian_yi_zhang`** · **`@cocoweixu`** · **`@tsawada_ml`** · **`@nabla_theta`** · **`@itricktreat`** · **`@AnimaAnandkumar`** · **`@riedelcastro`** · **`@songhan_mit`** · **`@JustinLin610`** · **`@YangYou1991`**）｜X 未找到 / 未核验 **73**（167 人中 **94** 已核验；`@colinraffel` **404**、`@DavePatterson` **bio 与推文均为牙科营销（2010–2012）⇒ 明确非 Patterson 本人**、`@nelsonfliu` 无 bio、`@woosuk_kwon` 仅 3 followers、`@EliasFrantar` 无 bio、`@DanAlistarh` 404、`@bloc97` 与 `@BowenPeng` 无 bio、**`@AndrewKahng` / `@yoongukim` / `@TutuAjayi` 无 bio（0 / 18 / 85 followers）** ⇒ 均**不登记**）｜**X 可达（本机 Mihomo 7897；2026-11-12 21:0x 实测：本 shell 仍无 `HTTPS_PROXY` ⇒ 直连 `x.com` `000`、显式 `-x http://127.0.0.1:7897` 返回 `200` 且出口 IP `178.249.213.185`；`x_fetch.py` 内部默认走代理）**｜已 follow **0**（follow 需登录态 ⇒ 仍靠用户手动，见第二节）｜言论台账 **29 条**（V1–V29；**V29 = Yang You `@YangYou1991` 2026-11-04 原推（The Trinity：verifiable world generation + agent harness 演化，`Mean performance improves by 26 points across 18 unseen benchmarks`），推文页 `og:title` = `Yang You (@YangYou1991) on X` + `og:description` 全文已取，本期首发**；**V27 = Percy Liang 2026-11-10 原推（Marin 535B-A23B 设计权衡），已采用；V28 = Tri Dao 2026-10-28 原推（H-Net 动态分词 vs BPE），本期采用**；**V25 = Demis Hassabis 2026-11-11 原推（AlphaGenome 2），`og:title` + `og:description` 全文核验，本期采用**；V13–V16 均经单条推文页 `og:title` 核验为**他人推文** ⇒ 作废；**V17 = Percy Liang 2026-11-11 原推，已采用**；**V18 = Jason Wei 2026-11-12 原推，已采用**；**V19 = Thomas Wolf 2026-11-07 原推（`og:title` + `og:description` 全文核验），本期首发**；**V20 = Albert Gu 2026-11-07 原推（`og:description` 全文核验），本期采用**；**V21 = Tim Dettmers 2026-10-18 原推（推文页 `og:title` = `Tim Dettmers (@Tim_Dettmers) on X`，`og:description` 全文已取），下一期首发**；**V22 = Jeff Dean 2026-11-06 原推（`og:title` + `og:description` 全文核验），本期采用**；**V23 / V24 = 第二十五轮候选，均不采用（V23 实为他人推文、V24 为上下文依赖短句）**；**第二十六轮 0 新增**：`@goodfellow_ian` 时间线首条为 pinned 玩笑（GAN-dalf，2026-08-14）、`@DrJimFan` GR00T 2 两条（2026-11-10 / 11）推文页**无 `og:description`**（只有 `og:title` + 页面正文）⇒ 不满足「双源一致」⇒ 均不采用）
+> 📦 早期计数快照（1 条，含 #172–#174 等）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r705 体积滚动归档（2027-01-01）」；原文不改。
 
 
 
@@ -173,6 +173,8 @@
 > 📦 早期各轮增量/计数快照（31 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r703 体积滚动归档（2027-01-01）」；原文不改。
 
 > **当前计数（2027-01-01 04:xx · r704 · 04:00 时窗）**：作者 **5002** 人（编号最大 **5002**，本轮 **+10**）：`#1674 Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators` → 新 **#4993 Yann Dubois / #4994 Balázs Galambosi**（2；既有 #62/#524 Percy Liang / #4714 Tatsunori Hashimoto 增补 #1674 代表作）；`#1675 Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs` → 新 **#4995 Miao Xiong / #4996 Zhiyuan Hu / #4997 Xinyang Lu / #4998 Yifei Li / #4999 Jie Fu / #5000 Bryan Hooi**（6；既有 #610 Junxian He 增补 #1675 代表作）；`#1676 M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation` → 新 **#5001 Jianlv Chen / #5002 Kun Luo**（2；既有 #4199 Shitao Xiao / #4201 Peitian Zhang / #4202 Defu Lian / #4200 Zheng Liu 增补 #1676 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
+> **当前计数（2027-01-01 05:xx · r705 · 05:00 时窗）**：作者 **5008** 人（编号最大 **5008**，本轮 **+6**）：`#1677 RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models` → 新 **#5003 Yun-Da Tsai**（1；既有 #12/#153/#331 Mingjie Liu、#11/#332 Haoxing Ren 增补 #1677 代表作）；`#1678 DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model` → 新 **#5004 Yi Liu（CUHK，⚠️ 与 #3678/#4231 同名不同人，未合并）/ #5005 Changran Xu / #5006 Yunhao Zhou / #5007 Zeju Li**（4；既有 #438 Qiang Xu 增补 #1678 代表作）；`#1679 MegaBlocks: Efficient Sparse Training with Mixture-of-Experts` → 新 **#5008 Trevor Gale**（1；既有 #281 Deepak Narayanan / #1268 Cliff Young / #346 Matei Zaharia 增补 #1679 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > 📦 早期各轮计数快照（5 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r704 体积滚动归档（2027-01-01）」；原文不改。
 
@@ -315,7 +317,7 @@
 |:--|:--|
 | 姓名 | Haoxing Ren（主页自称 **Mark Ren**；中文汉字写法**未核实 ⇒ 不写**） |
 | 机构 | **Agentrys**（创始人，做 Agentic Design Automation）· 此前 NVIDIA Research（26 年 IBM Research + NVIDIA Research，主页自述） |
-| 代表论文 | ChipNeMo（`2311.00176`，末位作者 / 项目负责人）· VerilogEval（`2309.07544`，末位作者） |
+| 代表论文 | ChipNeMo（`2311.00176`，末位作者 / 项目负责人）· VerilogEval（`2309.07544`，末位作者）· **RTLFixer（#1677，末位作者；DAC 2024）** |
 | 邮箱 | **info@agentrys.ai**（来源：`https://agentrys.ai` 页内 `mailto:`，实测 `HTTP 200` / 14,610 B；**公司公开信箱，非个人邮箱**，信首已请转交） |
 | 主页 | <https://haoxingren.github.io/>（实测 `HTTP 200` / 16,340 B，内容自证 NVIDIA / ChipNeMo / VerilogEval） |
 | X 账号 | **未找到 X**（主页仅 Google Scholar + LinkedIn 链接，无 `x.com` / `twitter.com` href） |
@@ -328,7 +330,7 @@
 |:--|:--|
 | 姓名 | Mingjie Liu（中文名写法未核实 ⇒ 不写） |
 | 机构 | NVIDIA（OpenAlex 作者记录 `A5100681148` 的 `last_known_institutions` = Nvidia (United States)；ChipNeMo / VerilogEval 一作） |
-| 代表论文 | ChipNeMo（`2311.00176`，一作）· VerilogEval（`2309.07544`，一作） |
+| 代表论文 | ChipNeMo（`2311.00176`，一作）· VerilogEval（`2309.07544`，一作）· **RTLFixer（#1677，共同一作；DAC 2024）** |
 | 邮箱 | **未找到**（未找到可访问的本人主页；NVIDIA 企业邮箱不公开 ⇒ 不猜） |
 | 主页 | **未找到**（试 `mingjieliu.github.io` / `mingjiel.github.io` 均 `404`、`mingjieliu.com` DNS 不解析） |
 | X 账号 | **未找到 X** |
@@ -2478,7 +2480,7 @@
 |:--|:--|
 | 姓名 | Mingjie Liu（拼音姓名可还原中文名「刘明杰/刘明哲」等 ⇒ **无法确定具体汉字**，只记拼音；日后若确认为华人，发信应用中文） |
 | 机构 | **NVIDIA Research**（Electronic Design Automation 组；UT Austin ECE PhD 2022） |
-| 代表论文 | ChipNeMo: Domain-Adapted LLMs for Chip Design（arXiv `2311.00176`，**一作**，B 轨 #5）· VerilogEval（arXiv `2309.07544`）· Revisiting VerilogEval（arXiv `2408.11053`） |
+| 代表论文 | ChipNeMo: Domain-Adapted LLMs for Chip Design（arXiv `2311.00176`，**一作**，B 轨 #5）· VerilogEval（arXiv `2309.07544`）· Revisiting VerilogEval（arXiv `2408.11053`）· **RTLFixer（#1677，共同一作；DAC 2024）** |
 | 邮箱 | **未找到**（`research.nvidia.com/person/mingjie-liu` `HTTP 200` / 41,684 B，页内无 `mailto:`、无明文邮箱；Google Scholar 只显示「Verified email at nvidia.com」不公开地址 ⇒ **不拼装**） |
 | 主页 | <https://research.nvidia.com/person/mingjie-liu>（另有 EDA 组作者页 `research.nvidia.com/labs/electronic-design-automation/author/mingjie-liu/`） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -4092,7 +4094,7 @@
 |:--|:--|
 | 姓名 | Deepak Narayanan（英文姓名族属 + 美国机构 ⇒ 信按英文写） |
 | 机构 | NVIDIA（Megatron-LM / Megatron-Core 方向；本轮未逐页核职位） |
-| 代表论文 | Efficient Large-Scale LM Training on GPU Clusters Using Megatron-LM（arXiv `2104.04473`，一作）· Megatron-LM 系（`1909.08053` 合作者） |
+| 代表论文 | Efficient Large-Scale LM Training on GPU Clusters Using Megatron-LM（arXiv `2104.04473`，一作）· Megatron-LM 系（`1909.08053` 合作者）· **MegaBlocks（#1679，二作；MLSys 2022）** |
 | 邮箱 | **dnarayanan@nvidia.com**（来源：个人主页 `https://deepakn94.github.io/` 实测 `HTTP 200` / 10,161 B，页内明文；页面 `mailto:` 被 JS 混淆为空 ⇒ 按 **B 级**记，发信前需当场复核） |
 | 主页 | <https://deepakn94.github.io/>（实测 `200` / 10,161 B；页面内含 `megatron-sc21.pdf` 链接，与论文对应） |
 | X 账号 | **未找到**（主页无 X / Twitter 链接，🚫 不猜） |
@@ -4745,7 +4747,7 @@
 |:--|:--|
 | 姓名 | Mingjie Liu（`语言=中文(判据=拼音姓名族属「Mingjie Liu」+ 中文姓名可还原；机构为 NVIDIA 美国 ⇒ 按「姓名族属优先于机构」判中文；若回信为英文再切换)`） |
 | 机构 | **NVIDIA**（ar5iv 全文 `2309.07544` 作者块与邮箱域 `@nvidia.com`） |
-| 代表论文 | **VerilogEval: Evaluating Large Language Models for Verilog Code Generation**（`2309.07544`，B 轨 #7，一作） |
+| 代表论文 | **VerilogEval: Evaluating Large Language Models for Verilog Code Generation**（`2309.07544`，B 轨 #7，一作）· **RTLFixer（#1677，共同一作；DAC 2024）** |
 | 邮箱 | **mingjiel@nvidia.com**（来源：ar5iv 全文 `https://ar5iv.labs.arxiv.org/html/2309.07544` `200` / **181,517 B** 首页邮箱列表；单源） |
 | 主页 | **未找到**（`https://mingjieliu.github.io/` 实测 `404` ⇒ 不猜其他域名） |
 | X 账号 | **未找到**（无主页可核，论文页未挂 X；不猜 handle） |
@@ -4758,7 +4760,7 @@
 |:--|:--|
 | 姓名 | Haoxing Ren（`语言=中文(判据=拼音姓名族属「Haoxing Ren」+ 中文姓名可还原；机构 NVIDIA 美国 ⇒ 姓名族属优先判中文)`） |
 | 机构 | **NVIDIA**（ar5iv 全文 `2309.07544` 邮箱域 `@nvidia.com`） |
-| 代表论文 | **VerilogEval: Evaluating Large Language Models for Verilog Code Generation**（`2309.07544`，B 轨 #7，末位作者 / 通常为通讯） |
+| 代表论文 | **VerilogEval: Evaluating Large Language Models for Verilog Code Generation**（`2309.07544`，B 轨 #7，末位作者 / 通常为通讯）· **RTLFixer（#1677，末位作者；DAC 2024）** |
 | 邮箱 | **haoxingr@nvidia.com**（来源：同上 ar5iv 全文 `200` / 181,517 B 首页邮箱列表；单源） |
 | 主页 | **未找到**（本轮未取到可核个人主页；不猜） |
 | X 账号 | **未找到**（不猜 handle） |
@@ -4942,7 +4944,7 @@
 |:--|:--|
 | 姓名 | Matei Zaharia（`语言=英文(判据=罗马尼亚姓名族属不在中/日/韩/德法西意葡荷北欧俄；机构美国 ⇒ 英文兜底)`） |
 | 机构 | **UC Berkeley**（Professor of EECS；Databricks co-founder & CTO；主页 `people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内自述） |
-| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· **FrugalGPT**（**#1458**，arXiv:2305.05176，二作）· **Dominant Resource Fairness（#1610 三作；NSDI '11 pp. 323–336，2011）** · 另 MLflow 等项目作者 |
+| 代表论文 | **ColBERT**（`2004.12832`，B 轨 #380，二作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，一作）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，三作）· **FrugalGPT**（**#1458**，arXiv:2305.05176，二作）· **Dominant Resource Fairness（#1610 三作；NSDI '11 pp. 323–336，2011）** · **MegaBlocks（#1679，末位作者；MLSys 2022）** · 另 MLflow 等项目作者 |
 | 邮箱 | **matei@berkeley.edu**（本人主页 `https://people.eecs.berkeley.edu/~matei/` `200` / 57,922 B 页内明文，**当前地址，2026-11-24 06:0x 复核**；未用论文页 2020 旧地址 `matei@cs.stanford.edu`） |
 | 主页 | <https://people.eecs.berkeley.edu/~matei/>（`HTTP 200` / 57,922 B） |
 | X 账号 | **`@matei_zaharia`**（本人主页外链 `https://twitter.com/matei_zaharia`；`https://x.com/matei_zaharia` `200` / 192,728 B，title=`Matei Zaharia (@matei_zaharia) / X`，双源核验，2026-12-15） |
@@ -6142,7 +6144,7 @@
 |:--|:--|
 | 姓名 | Qiang Xu（拼音姓名；中文汉字写法未从一手页面取到 ⇒ 不写汉字） |
 | 机构 | **The Chinese University of Hong Kong**（CSE；个人主页自述 Associate Professor） |
-| 代表论文 | **The Dawn of AI-Native EDA**（B 轨 **#473**，作者按字母序 + 论文 contact 列名）· **LLM4EDA**（B 轨 **#472**，co-author） |
+| 代表论文 | **The Dawn of AI-Native EDA**（B 轨 **#473**，作者按字母序 + 论文 contact 列名）· **LLM4EDA**（B 轨 **#472**，co-author）· **DeepRTL（#1678，末位作者；ICLR 2025 Spotlight）** |
 | 邮箱 | **A 级** `qxu@cse.cuhk.edu.hk`（本人主页 <https://www.cse.cuhk.edu.hk/~qxu/> 实测 `HTTP 200` / 9,571 B，页内反爬写法 `qxu AT cse.cuhk.edu.hk` 还原） |
 | 主页 | <https://www.cse.cuhk.edu.hk/~qxu/>（`200` / 9,571 B） |
 | X 账号 | **未找到 X**（该页无本人 x/twitter 外链；不猜） |
@@ -16936,7 +16938,7 @@
 |:--|:--|
 | 姓名 | Cliff Young（`语言=英文(判据=英语姓名族属 + 美国机构 Google；未发信)`） |
 | 机构 | 论文时 **Google**（PDF 首页 / arXiv 1910.01500） |
-| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十六作） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，十作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** |
+| 代表论文 | MLPerf Training Benchmark（**#942**，MLSys 2020，三十六作） · **Mesh-TensorFlow: Deep Learning for Supercomputers（#1233，十作；arXiv:1811.02084v1；NeurIPS 2018；论文时 Google Brain）** · **MegaBlocks（#1679，三作；MLSys 2022）** |
 | 邮箱 | 本轮未检索 A 级明文现行页 ⇒ 只建档、不猜 |
 | 主页 | 未检索（不猜） |
 | X 账号 | 未找到 X（未检索/不猜） |
@@ -66987,5 +66989,95 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点同 #1676；未发信：xianlun 无中文版（`/abs/2402.03216` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5003. Yun-Da Tsai（待跟踪（只建档）· RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models #1677 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yun-Da Tsai（`语言=中文(判据=拼音姓名族属 + NVIDIA Taipei；不因美国公司页判英文)；未发信`） |
+| 机构 | NVIDIA, Taipei, Taiwan（PDF v3 首页；OpenAlex 署名 NVIDIA, Taipei）；现况未核 |
+| 代表论文 | **RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models**（**#1677** 共同一作；DAC 2024，arXiv:2311.16543v3） |
+| 邮箱 | PDF v3 首页明文 `yundat@nvidia.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1677；未发信：xianlun 无中文版（`/abs/2311.16543` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5004. Yi Liu（待跟踪（只建档）· DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model #1678 一作（⚠️ 与 #3678 Yi Liu〔SIAT/Shanghai AI Lab〕、#4231 Yi Liu〔Baidu/PKU〕同名不同人，未合并））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yi Liu（`语言=中文(判据=拼音姓名族属 + CUHK；不因英文论文判英文)；未发信`） |
+| 机构 | Department of Computer Science and Engineering, The Chinese University of Hong Kong（PDF v1 首页）；现况未核 |
+| 代表论文 | **DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model**（**#1678** 一作；ICLR 2025 Spotlight，arXiv:2502.15832v1） |
+| 邮箱 | PDF v1 首页明文 `yliu22@cse.cuhk.edu.hk`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1678；未发信：xianlun 无中文版（`/abs/2502.15832` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5005. Changran Xu（待跟踪（只建档）· DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model #1678 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Changran Xu（`语言=中文(判据=拼音姓名族属 + CUHK；不因英文论文判英文)；未发信`） |
+| 机构 | Department of Computer Science and Engineering, The Chinese University of Hong Kong（PDF v1 首页）；现况未核 |
+| 代表论文 | **DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model**（**#1678** 二作；ICLR 2025 Spotlight，arXiv:2502.15832v1） |
+| 邮箱 | PDF v1 首页明文 `xxuchangran@gmail.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1678；未发信：xianlun 无中文版（`/abs/2502.15832` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5006. Yunhao Zhou（待跟踪（只建档）· DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model #1678 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunhao Zhou（`语言=中文(判据=拼音姓名族属 + CUHK；不因英文论文判英文)；未发信`） |
+| 机构 | Department of Computer Science and Engineering, The Chinese University of Hong Kong（PDF v1 首页）；现况未核 |
+| 代表论文 | **DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model**（**#1678** 三作；ICLR 2025 Spotlight，arXiv:2502.15832v1） |
+| 邮箱 | PDF v1 首页明文 `yunhaoz.cs@gmail.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1678；未发信：xianlun 无中文版（`/abs/2502.15832` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5007. Zeju Li（待跟踪（只建档）· DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model #1678 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zeju Li（`语言=中文(判据=拼音姓名族属 + CUHK；不因英文论文判英文)；未发信`） |
+| 机构 | Department of Computer Science and Engineering, The Chinese University of Hong Kong（PDF v1 首页）；现况未核 |
+| 代表论文 | **DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model**（**#1678** 四作；ICLR 2025 Spotlight，arXiv:2502.15832v1） |
+| 邮箱 | PDF v1 首页明文 `zjli24@cse.cuhk.edu.hk`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1678；未发信：xianlun 无中文版（`/abs/2502.15832` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5008. Trevor Gale（待跟踪（只建档）· MegaBlocks: Efficient Sparse Training with Mixture-of-Experts #1679 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Trevor Gale（`语言=英文(判据=英语姓名族属 + Stanford；未发信)`） |
+| 机构 | Stanford University, Stanford, California, USA（PDF v1 首页）；现况未核 |
+| 代表论文 | **MegaBlocks: Efficient Sparse Training with Mixture-of-Experts**（**#1679** 一作；MLSys 2022，arXiv:2211.15841v1） |
+| 邮箱 | PDF v1 首页明文通讯 `tgale@cs.stanford.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1679；未发信：xianlun 无中文版（`/abs/2211.15841` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
 
 ---
