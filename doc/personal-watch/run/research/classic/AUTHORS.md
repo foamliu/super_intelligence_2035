@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 11:0x · r686 · 11:00 时窗）**：作者 **4672** 人（编号最大 **4672**，本轮 **+9**）：`#1623 HaluEval` → 新 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**（3；既有 #575 Wayne Xin Zhao / #4203 Jian-Yun Nie 增补代表作）；`#1624 DS-1000` → 新 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**（5；既有 #1782/#228/#1777/#1780/#1874 增补代表作）；`#1625 Seq2SQL` → 新 **#4672 Victor Zhong**（1；既有 #312 Caiming Xiong / #1028 Richard Socher 增补代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 10:0x · r685 · 10:00 时窗）**：作者 **4663** 人（编号最大 **4663**，本轮 **+15**）：`#1620 A Watermark for Large Language Models` → 新 **#4649 John Kirchenbauer / #4650 Jonas Geiping / #4651 Yuxin Wen / #4652 Jonathan Katz / #4653 Ian Miers**（5；University of Maryland；只建档；既有 **#3862 Tom Goldstein** 增补 #1620 代表作）；`#1621 Solving math word problems with process- and outcome-based feedback` → 新 **#4654 Nate Kushman / #4655 Ramana Kumar / #4656 Noah Siegel / #4657 Lisa Wang / #4658 Antonia Creswell**（5；DeepMind；只建档；既有 **#4244 Jonathan Uesato / #2711 Francis Song / #484 Geoffrey Irving / #586 Irina Higgins** 增补 #1621 代表作）；`#1622 Distilling Step-by-Step!` → 新 **#4659 Cheng-Yu Hsieh / #4660 Chih-Kuan Yeh / #4661 Hootan Nakhost / #4662 Yasuhisa Fujii / #4663 Alexander Ratner**（5；University of Washington / Google Cloud AI Research / Google Research；只建档；既有 **#1919 Chun-Liang Li / #1826 Ranjay Krishna / #3820 Chen-Yu Lee / #3687 Tomas Pfister** 增补 #1622 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 09:0x · r684 · 09:00 时窗）**：作者 **4648** 人（编号最大 **4648**，本轮 **+8**）：`#1617 DeepSpeed-MoE` → **0 新**（既有 **#1734 Samyam Rajbhandari / #2252 Conglong Li / #2250 Zhewei Yao / #1738 Minjia Zhang / #1735 Reza Yazdani Aminabadi / #4123 Ammar Ahmad Awan / #2547 Jeff Rasley / #1740 Yuxiong He** 增补 #1617 代表作）；`#1618 ANCE` → 新 **#4641 Lee Xiong / #4642 Chenyan Xiong / #4643 Ye Li / #4644 Kwok-Fung Tang / #4645 Jialin Liu / #4646 Paul Bennett / #4647 Junaid Ahmed / #4648 Arnold Overwijk**（8；Microsoft；只建档）；`#1619 MuSiQue` → **0 新**（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1619 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -3510,13 +3511,12 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** · **#1581** |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** · **#1581** · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 六作；ICML 2023，arXiv:2211.11501v1）** |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
 | 状态 | **已发信**（2026-11-19 12:22:05，第 102 封） |
 | 备注 | `语言=英文(判据=姓名族属非中/日/韩 + 美国机构)`。信只问 2 问、第 1 问二选一（infilling vs 15% token masking），专属细节 = 五种 noising function / `Poisson(λ = 3)` / `15%` / `+6 ROUGE` / `+1.1 BLEU`。回填 pretrain（去噪目标是否值得开一路）+ data（噪声即增广）。 |
-
 ### 229. Jinze Bai
 
 | 字段 | 内容 |
@@ -4548,13 +4548,12 @@
 |:--|:--|
 | 姓名 | Caiming Xiong（拼音姓名族属 Xiong = 熊；机构为美国 Salesforce ⇒ 按「姓名族属优先」判中文；本窗未发信故未定稿语言） |
 | 机构 | **Salesforce Research**（BLIP 署名时）；X bio 现自述 **Recursive SI** 联合创始人、前 Salesforce AI Research SVP |
-| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） · **Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（#1351 五作；NeurIPS 2021，arXiv:2107.07651v2）** · **Prototypical Contrastive Learning of Unsupervised Representations（#1484 第三作/共 4 位；ICLR 2021，arXiv:2005.04966v5）** |
+| 代表论文 | **BLIP: Bootstrapping Language-Image Pre-training…**（`2201.12086`，B 轨 #344，3 作 / 通讯方向）· 另有 relation networks / 视觉问答主线 · **CodeGen: An Open Large Language Model for Code with Multi-Turn Program Synthesis（#1234，八作；arXiv:2203.13474v5；ICLR 2023；论文时 Salesforce Research）** · FOLIO: Natural Language Reasoning with First-Order Logic（**#1316** 三十二作；EMNLP 2024，DOI 10.18653/v1/2024.emnlp-main.1229，arXiv:2209.00840v3） · **Align before Fuse: Vision and Language Representation Learning with Momentum Distillation（#1351 五作；NeurIPS 2021，arXiv:2107.07651v2）** · **Prototypical Contrastive Learning of Unsupervised Representations（#1484 第三作/共 4 位；ICLR 2021，arXiv:2005.04966v5）** · **Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning（**#1625** 二作；arXiv 2017，arXiv:1709.00103v7）** |
 | 邮箱 | **未找到**（`caimingxiong.github.io` `404`、`www.caimingxiong.com` `000`、Recursive 团队页 `recursive.com/team` `404` / `recursive.ai/team` `000` ⇒ 🚫 不猜地址、不发信） |
 | 主页 | **未找到**（以 X 页为公开身份页） |
 | X 账号 | **@CaimingXiong**（`x.com/CaimingXiong` 经代理 `200`；`og:title` = `Caiming Xiong (@CaimingXiong) on X`；`og:description` = `Co-founder of @Recursive_SI.  ex-SVP of Salesforce AI Research | ex-MetaMind (Opinions are personal.)` ⇒ 双源核验） |
 | 状态 | **待跟踪**（X 待 follow，需登录态；无可用邮箱 ⇒ 本线不发信） |
 | 备注 | `语言=中文(判据=拼音姓名族属 Xiong + 华人研究者；🚫 不因论文英文 / 美国机构判英文)`。价值点：BLIP 的 captioner + filter 自举清洗，是我们「噪声图文 / 图文-代码对」数据构造的直接参照；若日后拿到邮箱，问题应落到「filter 的判别阈值与误删率如何随领域漂移校准」，而非问代码是否开源（代码已公开）。 |
-
 ### 313. Guohao Li（李国豪）
 
 | 字段 | 内容 |
@@ -7979,13 +7978,12 @@
 |:--|:--|
 | 姓名 | Wayne Xin Zhao（赵鑫；拼音姓名可还原中文名，具体汉字未逐字核，不臆造） |
 | 机构 | **Renmin University of China（School of Information）**（survey PDF 首页机构块） |
-| 代表论文 | A Survey of Large Language Models（arXiv `2303.18223`，B 轨 **#612**，一作/通讯，Frontiers of Computer Science 2026） |
+| 代表论文 | A Survey of Large Language Models（arXiv `2303.18223`，B 轨 **#612**，一作/通讯，Frontiers of Computer Science 2026） · **HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 三作/通讯；EMNLP 2023，arXiv:2305.11747v3）** |
 | 邮箱 | **`batmanfly@gmail.com`**（survey PDF 首页 `Contact e-mail: batmanfly@gmail.com` 明文，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（`x.com/WayneXinZhao` 实测 **404**；不猜新 handle） |
 | 状态 | **已发信**（#260 · r340 · 2026-12-04 15:02:26，中文） |
 | 备注 | 语言=**中文**（判据=拼音姓名族属 + 中国人民大学机构）。LLM 综述对 **pretrain/data/harness** 相关。 |
-
 ### 576. Niklas Muennighoff
 
 | 字段 | 内容 |
@@ -13872,13 +13870,12 @@
 |:--|:--|
 | 姓名 | Richard Socher（`语言=英文(判据=德语姓名族属但现机构美国 / 论文 Stanford 属美国机构；判据冲突按英文兜底)`） |
 | 机构 | 论文时 **Stanford University**；现 you.com；个人主页 `socher.org`（2026-12-15 `HTTP 200`） |
-| 代表论文 | GloVe: Global Vectors for Word Representation（**#876**，EMNLP 2014 pp. 1532–1543，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，三作） |
+| 代表论文 | GloVe: Global Vectors for Word Representation（**#876**，EMNLP 2014 pp. 1532–1543，二作）· ImageNet: A Large-Scale Hierarchical Image Database（**#1113**，CVPR 2009 pp.248–255，三作） · **Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning（**#1625** 三作；arXiv 2017，arXiv:1709.00103v7）** |
 | 邮箱 | **`richard@socher.org`**（A 级：本人主页 `https://www.socher.org/` 页内明文；`HTTP 200` / 294,143 B，2026-12-15 复核；已发信 #348） |
 | 主页 | <https://www.socher.org/>（`HTTP 200` / 294,143 B，2026-12-15） |
 | X 账号 | **`@RichardSocher`**（本人主页外链 `https://twitter.com/RichardSocher`；`https://x.com/RichardSocher` `200` / 188,424 B，title=`Richard Socher (@RichardSocher) / X`，双源核验，2026-12-15） |
 | 状态 | **已发信（2026-12-15 r426 · #348 · GloVe #876，英文 183 词，`SENT OK 09:06:58`；待回）** |
 | 备注 | 价值点：**词向量 / GloVe / 表示学习与语义相似度** → serves **pretrain / data / zhulong**；草稿 `mail/drafts/emnlp2014-glove-socher.md`，正文 `mail/bodies/2026-12-15-r426-socher.txt`。 |
-
 ### 1029. Grzegorz Malewicz（待跟踪 · 只建档 · Pregel 一作）
 
 | 字段 | 内容 |
@@ -23715,13 +23712,12 @@
 |:--|:--|
 | 姓名 | Daniel Fried（`语言=英文(判据=英文姓名族属 + 美国 CMU/FAIR 机构；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025）· Agent Workflow Memory（**#1402** 三作；arXiv:2409.07429v1 / ICML 2025） |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025）· Agent Workflow Memory（**#1402** 三作；arXiv:2409.07429v1 / ICML 2025） · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 八作；ICML 2023，arXiv:2211.11501v1）** |
 | 邮箱 | PDF 2022/2023 旧邮箱 `dfried@cs.cmu.edu`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**代码填空 / 因果掩码 / 代码编辑** → serves **harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
-
 ### 1778. Armen Aghajanyan（待跟踪（只建档）· InCoder #1111 共同一作）
 
 | 字段 | 内容 |
@@ -23754,13 +23750,12 @@
 |:--|:--|
 | 姓名 | Sida Wang（`语言=中文(判据=拼音姓名族属 + 美国 FAIR 机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 四作；arXiv:2204.05999v3 / ICLR 2023） |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 四作；arXiv:2204.05999v3 / ICLR 2023） · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 九作；ICML 2023，arXiv:2211.11501v1）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯一作邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**代码 infilling / 自然语言处理** → serves **harness / data / pretrain**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
-
 ### 1781. Freda Shi（待跟踪（只建档）· InCoder #1111 六作）
 
 | 字段 | 内容 |
@@ -23780,13 +23775,12 @@
 |:--|:--|
 | 姓名 | Ruiqi Zhong（`语言=中文(判据=拼音姓名族属 + 美国 UC Berkeley 机构；未发信)`） |
 | 机构 | 论文时 University of California, Berkeley〔PDF 首页〕；现况未核 |
-| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 七作；arXiv:2204.05999v3 / ICLR 2023） |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 七作；arXiv:2204.05999v3 / ICLR 2023） · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 五作；ICML 2023，arXiv:2211.11501v1）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（PDF 仅通讯一作邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**代码生成与评估 / 诊断** → serves **harness / data**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
-
 ### 1783. Ross Taylor（待跟踪（只建档）· Galactica #1112 一作）
 
 | 字段 | 内容 |
@@ -24977,13 +24971,12 @@
 |:--|:--|
 | 姓名 | Tao Yu（`语言=中文(判据=拼音姓名族属 + 美国 Yale 机构；未发信)`） |
 | 机构 | 论文时 Department of Computer Science, Yale University〔PDF 首页〕；现况未核 |
-| 代表论文 | Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task（**#1135** 一作；EMNLP 2018 / arXiv:1809.08887v5） |
+| 代表论文 | Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task（**#1135** 一作；EMNLP 2018 / arXiv:1809.08887v5） · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 十作/通讯；ICML 2023，arXiv:2211.11501v1）** |
 | 邮箱 | PDF 首页明文 2018 旧邮箱 `tao.yu@yale.edu`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：**跨域 Text-to-SQL / 语义解析 / 可执行结构化查询** → serves **harness / data / designflow / posttrain / zhulong**；未发信：无 A 级现行邮箱 + 无 xianlun 中文版。 |
-
 ### 1875. Rui Zhang（待跟踪（只建档）· Spider #1135 二作）
 
 | 字段 | 内容 |
@@ -55964,7 +55957,7 @@
 |:--|:--|
 | 姓名 | Jian-Yun Nie（`语言=中文(判据=华人拼音姓名族属 + 加拿大 University of Montreal 机构；姓名族属优先；未发信)`） |
 | 机构 | 论文时 University of Montreal〔PDF v5 首页〕；现况未核 |
-| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 六作/末位；SIGIR 2024，arXiv:2309.07597v5） |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 六作/末位；SIGIR 2024，arXiv:2309.07597v5） · **HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 四作；EMNLP 2023，arXiv:2305.11747v3）** |
 | 邮箱 | PDF v5 首页明文 `nie@iro.umontreal.ca`（2024 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55972,7 +55965,6 @@
 | 备注 | 价值点：信息检索 / 中文检索与嵌入评测 → serves **data / harness / zhulong / pretrain / SLM / designflow**；未发信：无 xianlun 中文版（`/abs/2309.07597v1`–`v5` 404 已核）+ 无 A 级现行明文邮箱 ⇒ 只建档。 |
 
 ---
-
 ### 4204. Fábio Perez（待跟踪（只建档）· Ignore Previous Prompt #1538 一作/共同一作）
 
 | 字段 | 内容 |
@@ -62224,3 +62216,120 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：Distilling step-by-step（#1622）→ serves data / posttrain / SLM / harness / pretrain / zhulong；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4664. Junyi Li（待跟踪（只建档）· **#1623** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junyi Li（`语言=中文(判据=华人拼音姓名族属 + 加拿大 Université de Montréal / 中国人民大学机构；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）/ Université de Montréal（DIRO）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 共同一作；EMNLP 2023，arXiv:2305.11747v3） |
+| 邮箱 | `lijunyi@ruc.edu.cn`（PDF v3 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 幻觉评测基准 HaluEval（#1623）→ serves harness / data / posttrain / designflow / zhulong；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2305.11747`、`v1`、`v2`、`v3` 均 404 已核）。 |
+
+### 4665. Xiaoxue Cheng（待跟踪（只建档）· **#1623** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaoxue Cheng（`语言=中文(判据=华人拼音姓名族属 + 中国人民大学机构；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 共同一作；EMNLP 2023，arXiv:2305.11747v3） |
+| 邮箱 | `chengxiaoxue3@gmail.com`（PDF v3 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 幻觉评测基准 HaluEval（#1623）→ serves harness / data / posttrain / designflow / zhulong；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2305.11747`、`v1`、`v2`、`v3` 均 404 已核）。 |
+
+### 4666. Ji-Rong Wen（待跟踪（只建档）· **#1623** 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ji-Rong Wen（`语言=中文(判据=华人拼音姓名族属 + 中国人民大学机构；未发信)`） |
+| 机构 | 论文时 Renmin University of China（School of Information / Gaoling School of Artificial Intelligence）〔PDF v3 首页〕；现况未核 |
+| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 末位；EMNLP 2023，arXiv:2305.11747v3） |
+| 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 幻觉评测基准 HaluEval（#1623）→ serves harness / data / posttrain / designflow / zhulong；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2305.11747`、`v1`、`v2`、`v3` 均 404 已核）。 |
+
+### 4667. Yuhang Lai（待跟踪（只建档）· **#1624** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhang Lai（`语言=中文(判据=华人拼音姓名族属 + 中国香港大学机构；未发信)`） |
+| 机构 | 论文时 The University of Hong Kong〔PDF v1 首页〕；现况未核 |
+| 代表论文 | DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 一作；ICML 2023，arXiv:2211.11501v1） |
+| 邮箱 | PDF v1 仅列通讯邮箱 `tyu@cs.hku.hk`（通讯作者 Tao Yu；不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：数据科学代码生成基准 DS-1000（#1624）→ serves harness / data / designflow / SLM / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2211.11501`、`v1` 均 404 已核）。 |
+
+### 4668. Chengxi Li（待跟踪（只建档）· **#1624** 共同一作；⚠️ 与已有 #326 Chengxi Li〔CUHK〕同名不同人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chengxi Li（`语言=中文(判据=华人拼音姓名族属 + 中国香港大学机构；⚠️ 与 #326 Chengxi Li〔CUHK〕同名不同人；未发信)`） |
+| 机构 | 论文时 The University of Hong Kong〔PDF v1 首页〕；现况未核 |
+| 代表论文 | DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 共同一作；ICML 2023，arXiv:2211.11501v1） |
+| 邮箱 | PDF v1 仅列通讯邮箱 `tyu@cs.hku.hk`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：数据科学代码生成基准 DS-1000（#1624）→ serves harness / data / designflow / SLM / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2211.11501`、`v1` 均 404 已核）。 |
+
+### 4669. Yiming Wang（待跟踪（只建档）· **#1624** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiming Wang（`语言=中文(判据=华人拼音姓名族属 + 中国香港大学/北京大学机构；未发信)`） |
+| 机构 | 论文时 The University of Hong Kong / Peking University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 共同一作；ICML 2023，arXiv:2211.11501v1） |
+| 邮箱 | PDF v1 仅列通讯邮箱 `tyu@cs.hku.hk`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：数据科学代码生成基准 DS-1000（#1624）→ serves harness / data / designflow / SLM / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2211.11501`、`v1` 均 404 已核）。 |
+
+### 4670. Tianyi Zhang（待跟踪（只建档）· **#1624** 四作；⚠️ 与已有 #121/#651 Tianyi Zhang 均不同人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyi Zhang（`语言=中文(判据=华人拼音姓名族属 + 美国 Stanford University 机构；⚠️ 与 #121〔Purdue〕/#651〔ASAPP〕同名不同人；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF v1 首页〕；现况未核 |
+| 代表论文 | DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 四作；ICML 2023，arXiv:2211.11501v1） |
+| 邮箱 | PDF v1 仅列通讯邮箱 `tyu@cs.hku.hk`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：数据科学代码生成基准 DS-1000（#1624）→ serves harness / data / designflow / SLM / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2211.11501`、`v1` 均 404 已核）。 |
+
+### 4671. Scott Wen-tau Yih（待跟踪（只建档）· **#1624** 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Wen-tau Yih（`语言=中文(判据=华人拼音姓名族属 + 美国 Meta AI 机构；未发信)`） |
+| 机构 | 论文时 Meta AI〔PDF v1 首页机构脚注〕；现况未核 |
+| 代表论文 | DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 七作；ICML 2023，arXiv:2211.11501v1） |
+| 邮箱 | PDF v1 仅列通讯邮箱 `tyu@cs.hku.hk`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：数据科学代码生成基准 DS-1000（#1624）→ serves harness / data / designflow / SLM / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2211.11501`、`v1` 均 404 已核）。 |
+
+### 4672. Victor Zhong（待跟踪（只建档）· **#1625** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Victor Zhong（`语言=中文(判据=华人拼音姓名族属 + 美国 Salesforce Research 机构；未发信)`） |
+| 机构 | 论文时 Salesforce Research（Palo Alto, CA）〔PDF v7 首页〕；现况未核 |
+| 代表论文 | Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning（**#1625** 一作；arXiv 2017，arXiv:1709.00103v7） |
+| 邮箱 | `vzhong@salesforce.com`（PDF v7 首页组邮箱 `{vzhong,cxiong,rsocher}@salesforce.com` 拆分；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Seq2SQL + WikiSQL（#1625）→ serves posttrain / data / harness / designflow / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/1709.00103`、`v1`、`v2`、`v3`、`v7` 均 404 已核）。 |
