@@ -1,11 +1,11 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-31 22:25 · **心跳·双实验并行健康推进：augmented v2 训练（GPU7·step 16900/70074·24.1%·1.7 s/s·loss 0.02-5.65 noisy·ckpt-16000·ETA ~06:30 Jan 1）+ SigLIP2 Stage 1 完成✅→Stage 1.5 刚启动（GPU6·PID 3408065·权重已载入·训练即将开始·自动接 2→eval）**：
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 2h54m·step 16900/70074·24.1%·1.7 samples/s·loss 0.02-5.65 noisy normal·LR 4.32e-06·ckpt-16000 latest·ETA ~06:30 Jan 1）：
+> 🚀 opencode session 2026-12-31 22:45 · **心跳·双实验并行健康推进：augmented v2 训练（GPU7·step 18250/70074·26.0%·1.7 s/s·loss noisy normal·LR 4.21e-06·ETA ~08:00 Jan 1）+ SigLIP2 Stage 1.5 训练已开始（GPU6·PID 3408065·etime 23m·权重+projector 载入完成·max_steps 59000·自动接 2→eval）**：
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 3h07m·step 18250/70074·26.0%·1.7 samples/s·loss 0.02-4.10 noisy normal·LR 4.21e-06·ETA ~08:00 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
 > - 脚本内置 13-bench eval，训练完成后自动出分
-> ② **SigLIP2 Stage 1 完成 ✅ → Stage 1.5 启动** 🔄（GPU6·PID 3408065·Stage1 ckpt-11994 final 已存·projector+LLM 权重已载入·训练即将开始）：
+> ② **SigLIP2 Stage 1.5 训练开始** 🔄（GPU6·PID 3408065·etime 23m·Stage1 ckpt-11994 final 已存·projector+LLM 权重已载入·max_steps 59000·训练进行中）：
 > - SigLIP2-so400m-patch16-384（576 patches·hidden=1152）·全 pipeline：Stage1✅→1.5(59000 max)→2→13 bench eval×2
 > - 对比目标：600k+RiCEViT avg=21.72%·调研报告 P1 方向：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786）
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
@@ -109,10 +109,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step 16900/70074·24.1%·1.7 s/s·ckpt-16000·ETA ~06:30 Jan 1）+ SigLIP2 Stage 1 完成✅→Stage 1.5 刚启动 🔄（GPU6·自动接 2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step 18250/70074·26.0%·1.7 s/s·ETA ~08:00 Jan 1）+ SigLIP2 Stage 1.5 训练开始 🔄（GPU6·max_steps 59000·自动接 2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·step 16900/70074·24.1%·1.7 s/s·ETA ~06:30 Jan 1·脚本内置 13-bench eval）。SigLIP2 Stage 1 完成✅→Stage 1.5 刚启动（GPU6·PID 3408065·自动接 Stage2→eval）。 |
+| 当前动作 | augmented v2 训练中（GPU7·step 18250/70074·26.0%·1.7 s/s·ETA ~08:00 Jan 1·脚本内置 13-bench eval）。SigLIP2 Stage 1.5 训练开始（GPU6·PID 3408065·max_steps 59000·自动接 Stage2→eval）。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-31 22:25**：双实验并行健康：augmented v2（GPU7·step 16900/70074·24.1%·ckpt-16000·ETA ~06:30 Jan 1）+ SigLIP2 Stage 1 完成✅→Stage 1.5 启动（GPU6·PID 3408065）。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2026-12-31 22:45**：双实验并行健康：augmented v2（GPU7·step 18250/70074·26.0%·ETA ~08:00 Jan 1）+ SigLIP2 Stage 1.5 训练开始（GPU6·PID 3408065）。inbox 无 vision 新令。磁盘 14TB free。 |
