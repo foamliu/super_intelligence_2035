@@ -1,5 +1,39 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2027-01-01 — **超时口径错了：TB4.0 官方 8h，我们跑的是 1800s ⇒ 核实各 benchmark 官方 timeout，按需重跑**
+>
+> **用户原话**：「TB4.0 规定 agent 单题 timeout 是多少秒，现在设置 1800s 是否有依据？」→ 已核实：**无依据，是漏配**。现令核查 + 补救。
+>
+> **已核实的结论（运维侧查证，你直接采信并复核落点）**：
+> 1. **TB4.0 官方 = 每任务 flat 8 小时（28800s）**。证据：tbench.ai 官方博客《Terminal-Bench 4.0》原话 "All tasks in TB 4.0 are now set to a **flat agent timeout of 8 hours**"；EvalScope 文档 "Official agent timeout of 8 hours per task"；TB4.0 `task.toml` `[agent] timeout_sec = 28800`（我们自己在 12-30 canary 就撞见过：`atrx-vep-crispr` `expert_time_estimate=7.0h`、`[agent] timeout_sec=28800`，见 `ARCHIVE_OPERATOR_HARNESS.md:7523`）。**8h 是 TB4.0 的评测基线的一部分**（它就是为「消除 3.0 的 timeout 噪声」才统一抬到 8h 的）——不是可有可无的预算。
+> 2. **我们现在实际生效 = 1800s**。链条：`launch_terminalbench_4h_tb40.sh` **全文没有 `TB_AGENT_TIMEOUT`**（grep 0 命中）→ `terminalbench/agents/_base.py:83` `TB_AGENT_TIMEOUT = int(os.environ.get("TB_AGENT_TIMEOUT", "1800"))` → 4 个 adapter（qiming:59 / cline_patched:76 / opencode:58 / pi:62）`self._timeout = opts.timeout or TB_AGENT_TIMEOUT` → `environment.exec(..., timeout_sec=self._timeout)`。**1800 不是谁定的，是 `_base.py` 的 fallback 从没被覆盖。**
+> 3. **同一个坑 12-31 在 ADB 线已踩过并修了**：`launch_terminalbench_4h_adb.sh:88` `export TB_AGENT_TIMEOUT="${ADB_AGENT_TIMEOUT:-14400}"` + 注释（recanny4 里 pi 臂 30 calls 却被 1800s 杀死）。**但 TB4.0 与 TB2.1（`launch_terminalbench_4h_newround.sh`）这两条线没修** —— 两条都 grep 不到 `TB_AGENT_TIMEOUT`。
+> 4. **后果已写进报告**：`report_terminalbench_4h_tb40_1230_*_zh.html` 的 timeout 列 —— kimi·qiming **47/63**、kimi·cline **32/63**、kimi·opencode **33/63**、kimi·pi **24/63**；glm 19–30/63；ds-pro 11–13/63。`eval_terminalbench_4h_tb40.sh:42-43` 把 `1800` 硬编码进了归类文案（`"timed out after 1800 seconds"` → `("timeout","agent 执行超时 1800s")`）。⇒ 之前结论「几乎全灭」**是 30 分钟截断造成的，不是模型不行**。
+> 5. 顺带：`RUN_TAG` 里的 `_4h` 只是「新一轮 4 harness」的历史命名，**不代表超时 4 小时**（别再被这个名字误导）。
+>
+> **要做的事（先核实，再决定重跑；不许只改文档不改行为）**：
+> 1. **逐个 benchmark 核实官方 agent 单题 timeout**（要带证据：官方博客/论文/仓库 `task.toml`/框架文档 URL + 原文摘录 + 本地数据集里 `task.toml` 的实际值），至少覆盖本轮 4 个：
+>    - **TB4.0**：官方 28800（已核，见上）。**同时核**：本地 `~/terminal-bench-4.0/*/task.toml` 是不是真的都是 28800？有没有个别任务不同？
+>    - **TB2.1**：本地 `~/terminal-bench/*/task.toml` 的 `[agent] timeout_sec` 是多少？EvalScope 只说「继承上游」，**必须逐个读本地 89 个 task.toml 取实际值**（可给分布：min/中位/max + 是否有 600s 之类的短超时）。已知第三方记录：TB2.1 的 verifier 允许 360–12,000s。
+>    - **DeepSWE**：本地 `~/deep-swe/tasks/*/task.toml` 的 `[agent] timeout_sec`（上游仓库 `datacurve-ai/deep-swe` 是 **5400**；论文写 9000；官方 full 配置用 task.toml 的 90min；dev 配置 30min `override_timeout_sec`）。**我们的 pier 启动有没有覆盖它？**（`launch_deepswe_full.sh` 里 grep 不到 timeout 参数 —— 要确认 pier 默认会不会用 task.toml 的值、我们的 `deepswe_agents/*` 有没有传 timeout，别又是个 1800 的隐形默认）
+>    - **ADB**：`task.toml` `[agent] timeout_sec=14400` + 我们已经 export 14400（**这条已对**，只需复核确认）。
+>    - 结论写进 `MEMORY_HARNESS.md` 快照 + 令区回答；**每个数字必须带来源**（URL 或本地文件路径 + 行号）。
+> 2. **按需重跑**（判据 = 「我们设的值 vs 官方值」）：
+>    - **TB4.0 必须重跑**（1800 → 28800，差 16 倍）。修法对齐 ADB：`export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-28800}"`；`eval_terminalbench_4h_tb40.sh:42-43` 的硬编码 `1800` 改成读同一变量（否则报告归因文案还是「1800s」）。
+>    - **TB2.1 先核实再定**：若本地 task.toml 的 timeout 明显 > 1800 ⇒ 同样重跑；若就是 1800 ⇒ 记录「1800 有依据」并**不重跑**。
+>    - **DeepSWE**：若 pier 走 task.toml 的 5400 ⇒ 现状 OK 不用重跑；若也是 1800 默认 ⇒ 同样修 `TB_AGENT_TIMEOUT`（或 pier 等价物）并重跑。
+>    - **ADB**：不重跑（已 14400，复核即可）。
+> 3. **重跑要守的纪律**（写在 `ARCHIVE_OPERATOR_HARNESS.md:2097` 的规矩照办）：
+>    - ① 心跳里记「改之前值 / 改之后值 / 为什么」；
+>    - ② **旧/新参数结果分开记账、绝不混算**（新 run_tag，比如 `1231_<model>_tb40_8h`；旧 `1230_*_tb40_4h` 的结果保留但标注「timeout 口径错，仅存档不可与新版比」）；
+>    - ③ 报告里写清「参数差异是否影响归因」（旧的 timeout 数要在报告里显式标注「该列因 1800s 截断，已废弃」）。
+> 4. **重跑排期**：先动 TB4.0（差最大、结论最受影响）；重跑前先确认 H100 是否已释放（3 道 GPU 题，~Jan-2）；TB4.0 12 臂 × 63 题在 8h 口径下 wall 会显著变长 ⇒ **先给重排后的 ETA**（按新口径重算：单题上限 28800s ⇒ 最坏 63×8h/臂 = 21d/臂？—— 必须说明实际是按「跑满才占 8h」还是「大多提前收口」，用已有 12-31 的实测单题耗时分布外推，别拍脑袋）。
+> 5. **落盘**：`MEMORY_HARNESS.md` 快照（新增 `TIMEOUT:` 行，逐 benchmark 写「官方值 / 我们当前值 / 是否合规」）+ 令区回答 + `daily-memories-harness/2027-01-01.md`。
+>
+> **WAITING: 0（立刻执行。先出「各 benchmark 官方 timeout 核实表」，再改脚本、再排重跑）**。
+>
+> ---
+
 > ## 🔴 用户令 · 2026-12-31 — **补交 ETA（各评测线何时收口）**
 >
 > **用户原话**：「harness 是否有ETA，如果没有安排它出个ETA」。

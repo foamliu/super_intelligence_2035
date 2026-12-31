@@ -1,5 +1,58 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 375 | TARGET: 29 -->## RUN_ID 375 — 🔴 用户令：核实 4 个 benchmark 的官方 agent timeout，按需重跑（TB4.0 官方 8h，我们跑的是 1800s）
+
+> **用户原话**：「TB4.0 规定 agent 单题 timeout 是多少秒，现在设置 1800s 是否有依据？」→ 已核实：**无依据，是漏配**。完整令文已写入 `BAIZE_HARNESS_TASK.md` 顶部（2027-01-01 令），本轮唤醒会作为 prompt 读到。**本 inbox 只做一件事：只读核实 + 回报，不要动脚本、不要起重跑。**
+>
+> **已核实的结论（运维侧）**：
+> 1. **TB4.0 官方 = flat 8h = 28800s / task**（tbench.ai 官方博客原话；EvalScope 文档；task.toml `[agent] timeout_sec=28800`；我们 12-30 canary 已撞见过 `atrx-vep-crispr` expert_time_estimate=7.0h / timeout_sec=28800）。
+> 2. **我们实际生效 = 1800s**：`launch_terminalbench_4h_tb40.sh` 全文 grep 不到 `TB_AGENT_TIMEOUT` ⇒ 落到 `terminalbench/agents/_base.py:83` 的默认 `os.environ.get("TB_AGENT_TIMEOUT","1800")` ⇒ 4 个 adapter 全走 `self._timeout = opts.timeout or TB_AGENT_TIMEOUT`。
+> 3. **ADB 线 12-31 已踩过并修**（`launch_terminalbench_4h_adb.sh:88` export TB_AGENT_TIMEOUT=14400）；**TB4.0 与 TB2.1 两条线没修**。
+> 4. **后果**：report 里 timeout 列 kimi·qiming 47/63、kimi·cline 32/63、kimi·opencode 33/63、kimi·pi 24/63；glm 19–30/63。`eval_terminalbench_4h_tb40.sh:42-43` 还把 `1800` 硬编码进归类文案。
+>
+> **本 RUN 要做的（只读，全部用限长输出）**：
+> 1. **读本地 4 个数据集的 task.toml，取 `[agent] timeout_sec` 的实际值分布**（min/中位/max + 计数）：
+>    - `~/terminal-bench-4.0/*/task.toml`（TB4.0，66 题）
+>    - `~/terminal-bench/*/task.toml`（TB2.1，89 题）
+>    - `~/deep-swe/tasks/*/task.toml`（DeepSWE，113 题）
+>    - ADB 数据集目录（脚本里 `TB_DIR` 的取值，50 题）
+> 2. **确认 DeepSWE 的 pier 启动有没有覆盖 timeout**：`launch_deepswe_full.sh` / `launch_deepswe_full_direct.sh` 里 grep 不到 timeout 参数 ⇒ 请确认 `pier run` 默认是否采用 task.toml 的 `[agent] timeout_sec`（有没有类似 harbor 的默认 1800）。可查 `pier run --help` / pier 版本源码里的 queue/agent timeout 默认值。**如果 pier 也有 1800 默认，那 DeepSWE 16 组同样是错的** —— 这个判断很关键，请明确回答「是 / 否 / 不确定 + 证据」。
+> 3. **复核 `TB_AGENT_TIMEOUT` 在线上进程里实际是什么值**：`tr '\0' '\n' < /proc/$(pgrep -f 'harbor.*jobs_arm0.*tb40' | head -1)/environ | grep -i TB_AGENT_TIMEOUT` —— 有/没有、值是多少（这正是判定「1800 生效」的现场证据）。
+> 4. 回报写到 `run/ops/outbox.md`（照现有格式：=== 分隔 + 逐项结果）。
+>
+> **不要**：kill 任何进程、改任何脚本、起重跑（这一步只核实，改脚本/重跑由 harness 线在本轮唤醒里按令执行）。
+
+```bash
+echo "== now =="; hostname; date '+%F %T'
+echo "== [1] TB4.0 task.toml [agent] timeout_sec 分布 =="
+for d in "$HOME/terminal-bench-4.0" "$HOME/terminal-bench" "$HOME/deep-swe/tasks"; do
+  if [ -d "$d" ]; then
+    n=$(ls -d "$d"/*/ 2>/dev/null | wc -l)
+    echo "-- $d (n=$n) --"
+    grep -h -A2 '^\[agent\]' "$d"/*/task.toml 2>/dev/null | grep -o 'timeout_sec[[:space:]]*=[[:space:]]*[0-9.]*' | sort | uniq -c | sort -rn | head -12
+  else
+    echo "-- $d MISSING --"
+  fi
+done
+echo "== [2] TB_AGENT_TIMEOUT 在线上 harbor 进程 environ =="
+pid=$(pgrep -f 'harbor.*jobs_arm0.*tb40' | head -1); echo "pid=${pid:-none}"
+[ -n "$pid" ] && tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep -i 'TB_AGENT_TIMEOUT\|TB_MODEL' | cut -c1-80
+echo "== [3] DeepSWE pier 是否覆盖 timeout =="
+ls -l "$HOME/deep-swe" 2>/dev/null | head -8
+grep -n 'timeout' doc/BaiZe-ISEDA2027/run/harness/launch_deepswe_full.sh doc/BaiZe-ISEDA2027/run/harness/launch_deepswe_full_direct.sh 2>/dev/null | head -8
+pier run --help 2>&1 | grep -i -A2 'timeout' | cut -c1-140 | head -20
+echo "== [4] ADB dataset TB_DIR =="
+grep -n 'TB_DIR' doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh 2>/dev/null | head -4
+echo "== [5] 各 launch 脚本 TB_AGENT_TIMEOUT 命中 =="
+grep -n 'TB_AGENT_TIMEOUT' doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_tb40.sh doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_newround.sh doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh 2>/dev/null | cut -c1-160
+echo "== [6] _base.py 默认值 =="
+grep -n 'TB_AGENT_TIMEOUT' doc/BaiZe-ISEDA2027/run/harness/terminalbench/agents/_base.py | head -5
+echo "== [7] eval 脚本硬编码 1800 =="
+grep -n '1800' doc/BaiZe-ISEDA2027/run/harness/eval_terminalbench_4h_tb40.sh | head -6
+```
+
+---
+
 <!-- RUN_ID: 374 | TARGET: 29 -->## RUN_ID 374 — 只读续查 .29：RUN 373 输出被截断（opencode cmdline 太长），改限长取全量
 
 > **用户原话**：「安排 .29 的 ops 中继看看」（续）
@@ -9,7 +62,7 @@
 > **要求**：仍然**只读**（不 kill / 不重启 / 不改文件），且**每行都 `cut -c1-120` 限长**，不要 `pgrep -af`（改用 `pgrep -f` + `ps -o ...`）。
 > 重点回答：① opencode 那个进程从几点开始、ete 多久（是否超过 40min 超时阈值 / 是否僵死）；② `/tmp/baize_harness_loop.log` 最后几行写的是什么（最后的唤醒/结果时间）；③ 10-way arm7/8/9 的 predict 落盘数（对照 17:00：arm7 ds212/kimi103/glm209/flash147 · arm8 121/103/172/152 · arm9 44/90/76/44）；④ 近 30 分钟有没有新 json 落盘；⑤ run_single.py 还有几个在跑；⑥ gw_proxy 9170-9181 是否 LISTEN。
 
-```bash
+```text
 echo "== now ==" ; date '+%F %T'; cat /proc/loadavg
 echo "== harness loop ==" ; pgrep -f baize_harness_loop.sh | head -3 | while read p; do ps -o pid=,etime=,stat=,comm= -p "$p"; done
 echo "== log ==" ; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_harness_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -n 12 /tmp/baize_harness_loop.log 2>/dev/null | cut -c1-200
@@ -43,7 +96,7 @@ echo "== git log -1 ==" ; timeout 40 git log -1 --format='%h %ad %s' --date=form
 > 7. 近 30 分钟有没有新 `*.json` 落盘（判断 10-way 还在不在推进）；
 > 8. 如 loop 已死：**只在 outbox 里写出你建议的拉起命令，不要执行**。
 
-```bash
+```text
 echo "== 0. host/time =="; hostname; date '+%F %T'; cat /proc/loadavg
 echo "== 1. harness loop =="; pgrep -af baize_harness_loop.sh | head -5; echo "loop_count=$(pgrep -fc baize_harness_loop.sh 2>/dev/null || true)"
 echo "== 2. ops relay =="; pgrep -af ops_relay_v2.sh | head -5
@@ -92,7 +145,7 @@ echo "通知 posttrain & vision: 新 ckpt /nas_data/app.e0031982/models/baize2b/
 >
 > **GPU**：GPU7（当前空闲）
 
-```bash
+```text
 echo "用户令 RUN_ID 370: vision 用 hf_iter_580000 重跑 MLLM 三阶段训练+评测"
 ```
 
@@ -128,7 +181,7 @@ echo "通知 posttrain: 新 ckpt /nas_data/app.e0031982/models/baize2b/hf_iter_5
 >
 > **落盘**：蒸馏数据 + SFT ckpt + L2 评测结果
 
-```bash
+```text
 echo "用户令 RUN_ID 368: 停止 MiniCPM5-2B 蒸馏，改用 GLM-5.2/DeepSeek-V4-Pro 等强模型生成 CoT 蒸馏数据"
 ```
 
