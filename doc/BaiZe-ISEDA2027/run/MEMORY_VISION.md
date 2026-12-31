@@ -1,16 +1,18 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 19:52 · **心跳·augmented v2 训练健康（step 6800/70K·1.8 s/s·GPU7 100%·checkpoint-6000 已存·ETA ~05:50 Jan 1）·SigLIP2 下载近完成（model.safetensors 3.07GB 仍在增长·curl 存活·watcher PID 3355095 将自动启动 pipeline on GPU6）**：
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 6800/70074·~1.8 samples/s·checkpoint-6000 已存 @19:44·loss 0.2-5.9 正常范围）：
+> 🚀 opencode session 2026-12-31 20:12 · **心跳·双实验并行运行中：augmented v2 训练（GPU7·step ~8000+/70K·100%·checkpoint-8000 已存）+ SigLIP2 Stage 1 训练已启动（GPU6·23988 samples·576 patches·100%·PID 3368886）**：
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step ~8000/70074·~1.6 samples/s·checkpoint-8000 已存 @20:05·GPU7 100%·ETA ~07:00 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
 > - 脚本内置 13-bench eval，训练完成后自动出分
-> - ETA ~05:50 Jan 1（~10h）
-> ② **SigLIP2 下载中** 🔄（curl PID 3351521·model.safetensors 3.07GB 仍在增长·~21min elapsed）：
+> - ETA ~07:00 Jan 1（~11h）
+> ② **SigLIP2 下载完成 ✅ + Stage 1 训练已启动** 🔄（GPU6·PID 3368886·23988 samples·576 patches·GPU6 100%·16.4GB VRAM）：
+> - 下载完成：model.safetensors 4.3GB + tokenizer.json 33MB + tokenizer.model 4.1MB（落盘 `/nas_data/app.e0031982/models/vision_encoders/siglip2_so400m_patch16_384/`）
+> - watcher PID 3355095 已完成：检测下载完成 → 下载 tokenizer.model → 启动 pipeline PID 3368862 → watcher 退出
 > - 调研报告 P1 方向：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786）
 > - **已加 siglip2 代码支持**：train.py/model.py/eval_rice.py 新增 `siglip2` type（576 patches·SiglipVisionModel·SiglipImageProcessor）
-> - **已创建 pipeline 脚本**：`baize2b_mllm_600k_siglip2/run_pipeline_600k_siglip2.sh`（GPU6·3 阶段+13 bench eval）
-> - **watcher 存活**（PID 3355095·下载完成后自动验证模型+启动 pipeline on GPU6·GPU6 idle 45.7GB free）
+> - **pipeline 脚本**：`baize2b_mllm_600k_siglip2/run_pipeline_600k_siglip2.sh`（GPU6·3 阶段+13 bench eval）
+> - SigLIP2 vision encoder 加载成功（448 weights·text_model weights 正确忽略·889 tensors in safetensors）
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
@@ -111,10 +113,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v2 训练中 🔄（step ~6400/70K·1.75 s/s·混合数据+lr 5e-6·GPU7 100%·ETA ~05:50 Jan 1）·SigLIP2 下载中 🔄（curl 2.4GB/~3.5GB·watcher 自动启动 pipeline）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step ~8000/70K·100%·ETA ~07:00 Jan 1）+ SigLIP2 Stage 1 训练已启动 🔄（GPU6·23988 samples·576 patches·100%·PID 3368886）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
-| 已完成 | **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·step ~6400/70K·1.75 samples/s·ETA ~05:50 Jan 1）。SigLIP2 下载中（curl·2.4GB/~3.5GB·~2.4MB/s·ETA ~10min）。已加 siglip2 代码支持（train.py/model.py/eval_rice.py·576 patches）。已创建 SigLIP2 pipeline 脚本（GPU6·3 阶段+13 bench eval）。watcher PID 3355095 自动启动。 |
-| 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 下载完成后 watcher 自动验证+启动 600k+SigLIP2 pipeline on GPU6（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 已完成 | **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | augmented v2 训练中（GPU7·step ~8000/70K·100%·ETA ~07:00 Jan 1）。SigLIP2 Stage 1 训练已启动（GPU6·PID 3368886·23988 samples·576 patches·100%·16.4GB VRAM）。pipeline: Stage1→1.5→2→13 bench eval（自动）。 |
+| 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-31 19:52**：augmented v2 训练健康（step 6800/70K·1.8 s/s·checkpoint-6000 已存·GPU7 100%·ETA ~05:50 Jan 1）。SigLIP2 下载近完成（model.safetensors 3.07GB·curl 存活·watcher 将自动启动 GPU6 pipeline）。磁盘 14TB free。 |
+| 更新 | **2026-12-31 20:12**：双实验并行：augmented v2（GPU7·step ~8000/70K·100%·checkpoint-8000）+ SigLIP2 Stage 1（GPU6·23988 samples·576 patches·100%·PID 3368886）。SigLIP2 下载完成（4.3GB safetensors + tokenizer）。watcher 已退出。磁盘 14TB free。 |
