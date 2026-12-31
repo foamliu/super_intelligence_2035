@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>Terminal-Bench 4.0 · 4-harness 横评（deepseek-v4-pro）</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#222;margin:0;padding:24px;max-width:1180px;margin:0 auto;line-height:1.6}
+h1{font-size:1.5rem;border-bottom:3px solid #2b6cb0;padding-bottom:8px}
+h2{font-size:1.2rem;color:#2b6cb0;margin-top:32px;border-left:5px solid #2b6cb0;padding-left:10px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:18px 22px;margin:14px 0}
+.tldr{background:#ebf8ff;border:1px solid #bee3f8;border-radius:8px;padding:16px 20px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;background:#fff;margin:10px 0}
+th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:center}
+th{background:#edf2f7;font-weight:600} tr:nth-child(even){background:#f7fafc}
+td.l{text-align:left} td.pass{background:#c6f6d5;font-weight:700;color:#22543d}
+code{background:#edf2f7;padding:1px 5px;border-radius:3px;font-size:.82rem}
+.foot{color:#999;font-size:.78rem;margin-top:40px;border-top:1px solid #e2e8f0;padding-top:12px}</style></head><body>
+<h1>Terminal-Bench 4.0 · 4-harness 横评报告</h1>
+<div class="card">生成时间：1230_deepseek_v4_pro_cloud_tb40 · 模型：deepseek-v4-pro · 评测集：Terminal-Bench 4.0 官方 66 题（可评测 63，缺 ['atrx-vep-crispr', 'batched-eval-parity', 'biped-contact-dynamics', 'bun-sourcemap-leak', 'cad-model', 'cargo-flight-dispatch', 'coq-block-bound', 'ctr-optimization', 'cumulative-layout-shift', 'data-anonymization', 'distributed-dedup', 'embedding-drift-monitor', 'fin-saccr-rwa', 'foodstuff-beta-activity', 'formal-crypto', 'fp8-rmsnorm-gemm', 'freecad-impeller', 'freecad-platform-drawing', 'freecad-spring-clip', 'freight-dispatch-shift', 'glycan-ms2-elucidation', 'gsea-proteomics', 'heat-pump-warranty', 'hof-topology-interpenetration', 'html-js-filter', 'interleaved-vigenere', 'intrastat-meldung', 'jax-speedrun-gpu', 'ks-solver-cpp', 'kv-live-surgery', 'lake-temp-glm', 'layout-config-recreation', 'layout-config-recreation2', 'legacy-utility-triage', 'live-database-cutover', 'math-eval-grader', 'medical-claims-processing', 'mp-checkpoint-consolidation', 'music-harmony', 'mvcc-lsm-compaction', 'nextjs-performance', 'ontology-kg-querying', 'payments-pipeline-fix', 'photonic-waveguide-routing', 'pretrain-shard-corruption', 'production-planning', 'protein-autointerp-disulfide', 'react-lead-form', 'retro-console-soc', 'risk-scorer-replay', 'roy-polymorph-cn', 'rs-archive-clone', 'satb-audio-transcription', 'session-window-debug', 'sglang-qwen-burst', 'shadow-relay', 'sound-change-cascade', 'takens-embedding-lean', 'telecom-entity-resolution', 'uefi-bootkit', 'vba-userform-port', 'vf2-speedup-networkx', 'vllm-deepseek-streaming', 'vpp-loss-divergence', 'wal-recovery-ordering', 'wdm-design']）</div>
+<div class="tldr"><h3>新一轮 4 harness（用户令 2026-12-30）：</h3><ul><li>Qiming（--lang en）/ Cline（--thinking medium --compaction basic）/ OpenCode（v1.19.6）/ Pi（print mode）</li><li>判分：harbor verifier reward["1.0"]（task_name 去 __hash），infra（429/quota/超时）单列不计入能力 Pass@1</li><li>GPU 题（jax-speedrun-gpu/fp8-rmsnorm-gemm/math-eval-grader，需 H100）默认 excluded，CPU 口径 63 题</li></ul></div>
+<h2>一、结果总表（分母 = 官方 66 题；非infra口径 = 66−infra）</h2><div class="card"><table>
+<tr><th>arm</th><th>harness</th><th>配置</th><th>Pass@1 (66)</th><th>通过率</th><th>Pass@1 (非infra)</th><th>通过率(非infra)</th><th>异常数</th><th>覆盖</th></tr>
+<tr><td>0</td><td class="l">qiming</td><td class="l">qiming --lang en</td><td class="pass">1/66</td><td>1.5%</td><td>1/45</td><td>2.2%</td><td>21</td><td>63</td></tr>
+<tr><td>3</td><td class="l">pi</td><td class="l">pi print-mode</td><td class="pass">0/66</td><td>0.0%</td><td>0/47</td><td>0.0%</td><td>19</td><td>63</td></tr>
+<tr><td>2</td><td class="l">opencode</td><td class="l">opencode v1.19.6</td><td class="pass">0/66</td><td>0.0%</td><td>0/48</td><td>0.0%</td><td>18</td><td>63</td></tr>
+<tr><td>1</td><td class="l">cline-patched</td><td class="l">cline-patched --thinking medium</td><td class="pass">0/66</td><td>0.0%</td><td>0/46</td><td>0.0%</td><td>20</td><td>63</td></tr>
+</table></div>
+<h2>二、逐题配对 McNemar（可评测子集）</h2><div class="card"><table>
+<tr><th class="l">A</th><th class="l">B</th><th>A失B过</th><th>A过B失</th><th>p</th></tr>
+<tr><td class="l">qiming</td><td class="l">cline-patched</td><td>0</td><td>1</td><td>1.0000 ns</td></tr>
+<tr><td class="l">qiming</td><td class="l">opencode</td><td>0</td><td>1</td><td>1.0000 ns</td></tr>
+<tr><td class="l">qiming</td><td class="l">pi</td><td>0</td><td>1</td><td>1.0000 ns</td></tr>
+<tr><td class="l">cline-patched</td><td class="l">opencode</td><td>0</td><td>0</td><td>1.0000 ns</td></tr>
+<tr><td class="l">cline-patched</td><td class="l">pi</td><td>0</td><td>0</td><td>1.0000 ns</td></tr>
+<tr><td class="l">opencode</td><td class="l">pi</td><td>0</td><td>0</td><td>1.0000 ns</td></tr>
+</table></div>
+<h2>三、异常（infra）归因</h2><div class="card"><table>
+<tr><th class="l">harness</th><th class="l">异常类型</th><th>数量</th></tr>
+<tr><td class="l">qiming</td><td class="l">RuntimeError</td><td>17</td></tr>
+<tr><td class="l">qiming</td><td class="l">ValueError</td><td>2</td></tr>
+<tr><td class="l">qiming</td><td class="l">RewardFileNotFoundError</td><td>1</td></tr>
+<tr><td class="l">qiming</td><td class="l">VerifierTimeoutError</td><td>1</td></tr>
+<tr><td class="l">cline-patched</td><td class="l">RuntimeError</td><td>16</td></tr>
+<tr><td class="l">cline-patched</td><td class="l">ValueError</td><td>2</td></tr>
+<tr><td class="l">cline-patched</td><td class="l">RewardFileNotFoundError</td><td>1</td></tr>
+<tr><td class="l">cline-patched</td><td class="l">VerifierTimeoutError</td><td>1</td></tr>
+<tr><td class="l">opencode</td><td class="l">RuntimeError</td><td>13</td></tr>
+<tr><td class="l">opencode</td><td class="l">ValueError</td><td>2</td></tr>
+<tr><td class="l">opencode</td><td class="l">AgentSetupTimeoutError</td><td>2</td></tr>
+<tr><td class="l">opencode</td><td class="l">RewardFileNotFoundError</td><td>1</td></tr>
+<tr><td class="l">pi</td><td class="l">RuntimeError</td><td>15</td></tr>
+<tr><td class="l">pi</td><td class="l">ValueError</td><td>2</td></tr>
+<tr><td class="l">pi</td><td class="l">RewardFileNotFoundError</td><td>1</td></tr>
+<tr><td class="l">pi</td><td class="l">VerifierTimeoutError</td><td>1</td></tr>
+</table><p>infra 异常（429/quota/timeout/env）不计入 Pass@1（铁律 2）。</p></div>
+<div class="foot">数据源：/nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/harness/terminalbench/jobs_&lt;harness&gt;_1230_deepseek_v4_pro_cloud_tb40/*/result.json · 官方题集 ~/terminal-bench-4.0/（66 dirs）。</div>
+</body></html>
