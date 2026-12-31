@@ -1,6 +1,6 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-31 22:06 · **心跳·双实验并行健康推进：augmented v2（GPU7·checkpoint-20000@22:00·~103 steps/min·ETA ~06:17 Jan 1）+ SigLIP2 Stage1.5（GPU6·checkpoint-4000@22:05·~182 steps/min·Stage1.5 ETA ~02:44 Jan 1→auto Stage2→eval）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。
+> 🚀 opencode session 2026-12-31 22:12 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 20950/70074 30%·1.7 s/s·ETA ~06:12 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 5700/59000 9.7%·3.7 s/s·Stage1.5 ETA ~02:12 Jan 1→auto Stage2→eval）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。research daily 12-31 无当前 pipeline 可执行建议。
 > ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 3h28m·checkpoint-20000@22:00·~103 steps/min·70074 total·ETA ~06:17 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
