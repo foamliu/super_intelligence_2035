@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 12:10 · **心跳·650k pipeline Stage2 训练中（Step 113050/150K·75.4%·2.2 samples/s·loss 0.003–2.18 波动正常·ckpt-112000 已存·三 PID 均 alive（pipeline 2188752/monitor 2784672/train 2657697）·pipeline 完成后自动 13-bench eval→Stage1.5 eval→对比→monitor 生成 650k vs 600k HTML 报告·Stage2 ETA~16:50·总ETA~18:00·inbox 无 vision 新令·GPU6 idle·GPU7 30.6GB/100%·磁盘 15TB free）**：
+> 🚀 opencode session 2026-12-31 12:15 · **心跳·650k pipeline Stage2 训练中（Step 114000/150K·76%·2.2 samples/s·loss 0.04–4.50 波动正常·ckpt-114000 已存·三 PID 均 alive（pipeline 2188752/monitor 2784672/train 2657697）·pipeline 完成后自动 13-bench eval→Stage1.5 eval→对比→monitor 生成 650k vs 600k HTML 报告·Stage2 ETA~16:45·总ETA~18:00·inbox 无 vision 新令·GPU6 idle·GPU7 29.3GB/86%·磁盘 15TB free）**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
-> ② **650k+RiCEViT pipeline**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 ✅(21:48·59000 steps·avg loss 1.7900) → **Stage2 训练中**(21:48 启动·PID 2657697·Step 113050/150K·75.4%·2.2 samples/s·ETA~12-31 16:50) → 13 bench eval → Stage1.5 eval → 对比打印。总 ETA ≈ **12-31 18:00**。
+> ② **650k+RiCEViT pipeline**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 ✅(21:48·59000 steps·avg loss 1.7900) → **Stage2 训练中**(21:48 启动·PID 2657697·Step 114000/150K·76%·2.2 samples/s·ETA~12-31 16:45) → 13 bench eval → Stage1.5 eval → 对比打印。总 ETA ≈ **12-31 18:00**。
 > ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含**三个** bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1% + InfoVQA `vqa_match answer_stripped` 0%→16%），650k 用同修复版出分可直接对比 600k 基线。
 > ④ **600k rescored 基线 = avg 21.72%**（12-30 22:39 落盘 `baize2b_mllm_600k_rice/eval_13bench_fixed/summary_rice_600k_rice_stage2_13bench_rescored.json`：ai2d=33/blink=48/chartqa=8/countbench=14/docvqa=4/infovqa=16/mmmu=14/mmmu_pro=10/mme=58/mmstar=37/ocrbench=1/realworldqa=21/waveview=18.33）。旧口径 20.49%（infovqa=0）已作废，引用 21.72%。
 > ⑤ **训练数据审计完成**（落盘 `baize2b_mllm_630k/data_audit_report.json`）：Stage2 counting 5.1%/chart 0.7%/ocr 5.5% 解释短板。
@@ -60,4 +60,4 @@
 | 当前动作 | 650k+RiCEViT Stage2 训练中（PID 2657697·Step 112300/150K·2.2 samples/s·ETA~12-31 16:50）。pipeline 脚本（PID 2188752）自动推进 Stage2→13bench eval→Stage1.5 eval→对比打印。monitor_and_report.sh（PID 2784672）监控 pipeline 完成后自动调用 generate_650k_report.py 生成 650k vs 600k HTML 报告（引用 rescored 基线 avg=21.72%）。 |
 | 下一步 | pipeline 自动推进 Stage2→13 benchmark eval。总 ETA ≈ 12-31 18:00。600k rescored 基线（avg=21.72%）已就绪待对比。 |
 | 阻塞 | 无。pipeline 自动推进。watcher 已 kill（任务完成）。 |
-| 更新 | **2026-12-31 12:10**：Stage2 Step 113050/150K·75.4%·2.2 eff steps/s·ETA~12-31 16:50。pipeline PID 2188752 + train PID 2657697 + monitor PID 2784672 均 alive。GPU7 训练中(30.6GB·100% util)。GPU6 idle。inbox 无 vision 新令。磁盘 15TB free。 |
+| 更新 | **2026-12-31 12:15**：Stage2 Step 114000/150K·76%·2.2 eff steps/s·ETA~12-31 16:45。pipeline PID 2188752 + train PID 2657697 + monitor PID 2784672 均 alive。GPU7 训练中(29.3GB·86% util)。GPU6 idle。inbox 无 vision 新令。磁盘 15TB free。 |
