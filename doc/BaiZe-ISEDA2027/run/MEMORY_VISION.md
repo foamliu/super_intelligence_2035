@@ -1,8 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 06:05 · **心跳·aug v2 eval 进行中（ai2d=31%·blink=49%·chartqa 中）+ SigLIP2 Stage2 step 63500/150K（42.3%·4.3 s/s·ETA ~11:40）**。inbox 无 vision 新令。已杀重复 eval PID 3668255（pipeline 脚本启动的重复评测，缺少 vision_encoder flags 但默认同配置）。
-> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·100% util·20.5GB·step 63500/150K 42.3%·4.3 samples/s·lr 1.24e-5·ckpt-62000 最新·ETA ~11:40 Jan 1）：
-> ② **Augmented v2 13-bench eval 进行中** 🔄（GPU7·watcher PID 3628365·eval PID 3668568·ckpt-67990·ai2d=31%·blink=49%·chartqa 中 @06:01·20.7GB GPU·99% util·max_samples=100·ETA ~20-30min）：
+> 🚀 opencode session 2027-01-01 06:06 · **心跳·aug v2 eval 进行中（ai2d=31%·blink=49%·chartqa=14%·countbench 中·4/13·ETA ~06:50）+ SigLIP2 Stage2 step 65150/150K（43.4%·4.3 s/s·ETA ~11:30）**。inbox 无 vision 新令。
+> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·97% util·19.9GB·step 65150/150K 43.4%·4.3 samples/s·lr 1.20e-5·ckpt-64000 最新·ETA ~11:30 Jan 1）：
+> ② **Augmented v2 13-bench eval 进行中** 🔄（GPU7·eval PID 3668568·ckpt-67990·ai2d=31%·blink=49%·chartqa=14%·countbench 中 @06:06·10.3GB GPU·ETA ~06:50·max_samples=100）：
 > ③ **inbox 无 vision 新令**
 > ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(20.5GB·100%) · 7=aug v2 eval(20.7GB·99%)
 > ⑤ **磁盘**：/nas_data 14TB avail（90% used）
@@ -106,10 +106,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：aug v2 13-bench eval 进行中 🔄（GPU7·ai2d=31%·blink=49%·chartqa 中）+ SigLIP2 Stage2 训练中 🔄（GPU6·step 63500/150K 42.3%·ETA ~11:40）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：aug v2 13-bench eval 进行中 🔄（GPU7·4/13·countbench 中·ETA ~06:50）+ SigLIP2 Stage2 训练中 🔄（GPU6·step 65150/150K 43.4%·ETA ~11:30）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **augmented v2 训练完成 ✅（avg loss=1.6878·ckpt-67990）** · **SigLIP2 Stage1+1.5 完成 ✅（avg loss=1.7215）** · **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Aug v2 13-bench eval 进行中（GPU7·watcher PID 3628365·eval PID 3668568·ai2d=31%·blink=49%·chartqa 中·ckpt-67990）。已杀重复 eval PID 3668255（pipeline 脚本启动的重复评测）。SigLIP2 Stage2 训练中（GPU6·PID 3551306·step 63500/150K 42.3%·ckpt-62000·ETA ~11:40）。 |
-| 下一步 | aug v2 eval ~20-30min → 对比 aug v2 vs aug v1 vs baseline（重点看 InfoVQA 是否恢复）。SigLIP2 Stage2 ETA ~11:40 → auto eval×2 → 对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 当前动作 | Aug v2 13-bench eval 进行中（GPU7·eval PID 3668568·4/13 countbench 中·ai2d=31%·blink=49%·chartqa=14%·ckpt-67990·ETA ~06:50）。SigLIP2 Stage2 训练中（GPU6·PID 3551306·step 65150/150K 43.4%·ckpt-64000·ETA ~11:30）。 |
+| 下一步 | aug v2 eval ~06:50 完成 → 对比 aug v2 vs aug v1 vs baseline（重点看 InfoVQA 是否恢复）。SigLIP2 Stage2 ETA ~11:30 → auto eval×2 → 对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 06:05**：aug v2 eval 进行中（ai2d=31%·blink=49%·chartqa 中）。SigLIP2 Stage2 step 63500/150K 42.3%·ETA ~11:40。已杀重复 eval。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2027-01-01 06:06**：aug v2 eval 4/13（countbench 中·ai2d=31%·blink=49%·chartqa=14%·ETA ~06:50）。SigLIP2 Stage2 step 65150/150K 43.4%·ETA ~11:30。inbox 无 vision 新令。磁盘 14TB free。 |
