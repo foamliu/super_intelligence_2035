@@ -3,126 +3,115 @@
   "model": "deepseek-v4-pro",
   "benchmark": "terminal-bench-4.0",
   "N_official": 66,
-  "N_eval": 63,
-  "missing": [
-    "atrx-vep-crispr",
-    "batched-eval-parity",
-    "biped-contact-dynamics",
-    "bun-sourcemap-leak",
-    "cad-model",
-    "cargo-flight-dispatch",
-    "coq-block-bound",
-    "ctr-optimization",
-    "cumulative-layout-shift",
-    "data-anonymization",
-    "distributed-dedup",
-    "embedding-drift-monitor",
-    "fin-saccr-rwa",
-    "foodstuff-beta-activity",
-    "formal-crypto",
+  "N_cpu": 63,
+  "gpu_excluded": [
     "fp8-rmsnorm-gemm",
-    "freecad-impeller",
-    "freecad-platform-drawing",
-    "freecad-spring-clip",
-    "freight-dispatch-shift",
-    "glycan-ms2-elucidation",
-    "gsea-proteomics",
-    "heat-pump-warranty",
-    "hof-topology-interpenetration",
-    "html-js-filter",
-    "interleaved-vigenere",
-    "intrastat-meldung",
     "jax-speedrun-gpu",
-    "ks-solver-cpp",
-    "kv-live-surgery",
-    "lake-temp-glm",
-    "layout-config-recreation",
-    "layout-config-recreation2",
-    "legacy-utility-triage",
-    "live-database-cutover",
-    "math-eval-grader",
-    "medical-claims-processing",
-    "mp-checkpoint-consolidation",
-    "music-harmony",
-    "mvcc-lsm-compaction",
-    "nextjs-performance",
-    "ontology-kg-querying",
-    "payments-pipeline-fix",
-    "photonic-waveguide-routing",
-    "pretrain-shard-corruption",
-    "production-planning",
-    "protein-autointerp-disulfide",
-    "react-lead-form",
-    "retro-console-soc",
-    "risk-scorer-replay",
-    "roy-polymorph-cn",
-    "rs-archive-clone",
-    "satb-audio-transcription",
-    "session-window-debug",
-    "sglang-qwen-burst",
-    "shadow-relay",
-    "sound-change-cascade",
-    "takens-embedding-lean",
-    "telecom-entity-resolution",
-    "uefi-bootkit",
-    "vba-userform-port",
-    "vf2-speedup-networkx",
-    "vllm-deepseek-streaming",
-    "vpp-loss-divergence",
-    "wal-recovery-ordering",
-    "wdm-design"
+    "math-eval-grader"
   ],
+  "classification": {
+    "pass": "reward=1.0",
+    "ability": "reward=0.0 或 无 reward 文件",
+    "timeout": "agent 执行超时 1800s",
+    "infra": "docker 构建/写文件/skills-MCP/OOM/setup·verifier 超时"
+  },
   "arms": {
     "qiming": {
       "arm": 0,
       "pass": 1,
-      "non_infra_denom": 45,
-      "infra": 21,
+      "ability": 42,
+      "timeout": 11,
+      "infra": 9,
+      "Pass@1_cpu63_pct": 1.59,
+      "non_infra_denom": 54,
+      "Pass@1_noninfra_pct": 1.85,
       "cover": 63,
-      "err_types": {
-        "RuntimeError": 17,
-        "ValueError": 2,
-        "RewardFileNotFoundError": 1,
-        "VerifierTimeoutError": 1
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 11
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "harness 写文件失败": 4,
+          "docker compose 环境构建失败": 2,
+          "verifier 超时 900s": 1
+        },
+        "ability": {
+          "无 reward 文件（agent 未产出可判分产物）": 1
+        }
       }
     },
     "cline-patched": {
       "arm": 1,
       "pass": 0,
-      "non_infra_denom": 46,
-      "infra": 20,
+      "ability": 44,
+      "timeout": 13,
+      "infra": 6,
+      "Pass@1_cpu63_pct": 0.0,
+      "non_infra_denom": 57,
+      "Pass@1_noninfra_pct": 0.0,
       "cover": 63,
-      "err_types": {
-        "RuntimeError": 16,
-        "ValueError": 2,
-        "RewardFileNotFoundError": 1,
-        "VerifierTimeoutError": 1
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 13
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "docker compose 环境构建失败": 2,
+          "agent OOM (SIGKILL 137)": 1,
+          "verifier 超时 900s": 1
+        },
+        "ability": {
+          "无 reward 文件（agent 未产出可判分产物）": 1
+        }
       }
     },
     "opencode": {
       "arm": 2,
       "pass": 0,
-      "non_infra_denom": 48,
-      "infra": 18,
+      "ability": 46,
+      "timeout": 11,
+      "infra": 6,
+      "Pass@1_cpu63_pct": 0.0,
+      "non_infra_denom": 57,
+      "Pass@1_noninfra_pct": 0.0,
       "cover": 63,
-      "err_types": {
-        "RuntimeError": 13,
-        "ValueError": 2,
-        "RewardFileNotFoundError": 1,
-        "AgentSetupTimeoutError": 2
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 11
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "docker compose 环境构建失败": 2,
+          "agent setup 超时": 2
+        },
+        "ability": {
+          "无 reward 文件（agent 未产出可判分产物）": 1
+        }
       }
     },
     "pi": {
       "arm": 3,
       "pass": 0,
-      "non_infra_denom": 47,
-      "infra": 19,
+      "ability": 45,
+      "timeout": 13,
+      "infra": 5,
+      "Pass@1_cpu63_pct": 0.0,
+      "non_infra_denom": 58,
+      "Pass@1_noninfra_pct": 0.0,
       "cover": 63,
-      "err_types": {
-        "RuntimeError": 15,
-        "ValueError": 2,
-        "RewardFileNotFoundError": 1,
-        "VerifierTimeoutError": 1
+      "breakdown": {
+        "timeout": {
+          "agent 执行超时 1800s": 13
+        },
+        "infra": {
+          "task 配 skills/MCP 但 harness 不支持": 2,
+          "docker compose 环境构建失败": 2,
+          "verifier 超时 900s": 1
+        },
+        "ability": {
+          "无 reward 文件（agent 未产出可判分产物）": 1
+        }
       }
     }
   }
