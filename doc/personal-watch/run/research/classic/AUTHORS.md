@@ -8,6 +8,7 @@
 
 > **当前计数（2026-12-31 11:0x · r686 · 11:00 时窗）**：作者 **4672** 人（编号最大 **4672**，本轮 **+9**）：`#1623 HaluEval` → 新 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**（3；既有 #575 Wayne Xin Zhao / #4203 Jian-Yun Nie 增补代表作）；`#1624 DS-1000` → 新 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**（5；既有 #1782/#228/#1777/#1780/#1874 增补代表作）；`#1625 Seq2SQL` → 新 **#4672 Victor Zhong**（1；既有 #312 Caiming Xiong / #1028 Richard Socher 增补代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 12:0x · r687 · 12:00 时窗）**：作者 **4697** 人（编号最大 **4697**，本轮 **+25**）：`#1626 Data Shapley` → 新 **#4673 Amirata Ghorbani**（1；既有 #450 James Zou 增补代表作）；`#1627 Influence Functions` → 新 **#4674 Pang Wei Koh**（1；既有 #62/#524 Percy Liang 增补代表作）；`#1628 PaliGemma` → 新 **#4675–#4697**（23；Google DeepMind；⚠️ #4677 Xiao Wang 与 #3160 同名不同人、#4690 Xi Chen 与 #2117 同名不同人，均未合并）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> **当前计数（2026-12-31 13:0x · r688 · 13:00 时窗）**：作者 **4719** 人（编号最大 **4719**，本轮 **+22**）：`#1629 MedPrompt` → 新 **#4698–#4711**（14；Microsoft；既有 **#3723/#3724/#3725/#2696** 增补代表作）；`#1630 Contrastive Decoding` → 新 **#4712–#4714**（3；Stanford / JHU；既有 **#62/#524/#4302/#1777/#228/#231** 增补代表作）；`#1631 Exploring the Limits of Weakly Supervised Pretraining` → 新 **#4715–#4719**（5；Facebook；既有 **#24/#271/#3057** 增补代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 10:0x · r685 · 10:00 时窗）**：作者 **4663** 人（编号最大 **4663**，本轮 **+15**）：`#1620 A Watermark for Large Language Models` → 新 **#4649 John Kirchenbauer / #4650 Jonas Geiping / #4651 Yuxin Wen / #4652 Jonathan Katz / #4653 Ian Miers**（5；University of Maryland；只建档；既有 **#3862 Tom Goldstein** 增补 #1620 代表作）；`#1621 Solving math word problems with process- and outcome-based feedback` → 新 **#4654 Nate Kushman / #4655 Ramana Kumar / #4656 Noah Siegel / #4657 Lisa Wang / #4658 Antonia Creswell**（5；DeepMind；只建档；既有 **#4244 Jonathan Uesato / #2711 Francis Song / #484 Geoffrey Irving / #586 Irina Higgins** 增补 #1621 代表作）；`#1622 Distilling Step-by-Step!` → 新 **#4659 Cheng-Yu Hsieh / #4660 Chih-Kuan Yeh / #4661 Hootan Nakhost / #4662 Yasuhisa Fujii / #4663 Alexander Ratner**（5；University of Washington / Google Cloud AI Research / Google Research；只建档；既有 **#1919 Chun-Liang Li / #1826 Ranjay Krishna / #3820 Chen-Yu Lee / #3687 Tomas Pfister** 增补 #1622 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 09:0x · r684 · 09:00 时窗）**：作者 **4648** 人（编号最大 **4648**，本轮 **+8**）：`#1617 DeepSpeed-MoE` → **0 新**（既有 **#1734 Samyam Rajbhandari / #2252 Conglong Li / #2250 Zhewei Yao / #1738 Minjia Zhang / #1735 Reza Yazdani Aminabadi / #4123 Ammar Ahmad Awan / #2547 Jeff Rasley / #1740 Yuxiong He** 增补 #1617 代表作）；`#1618 ANCE` → 新 **#4641 Lee Xiong / #4642 Chenyan Xiong / #4643 Ye Li / #4644 Kwok-Fung Tang / #4645 Jialin Liu / #4646 Paul Bennett / #4647 Junaid Ahmed / #4648 Arnold Overwijk**（8；Microsoft；只建档）；`#1619 MuSiQue` → **0 新**（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1619 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -534,7 +535,7 @@
 |:--|:--|
 | 姓名 | Kaiming He（何恺明；中文作者 ⇒ 信按**中文**写） |
 | 机构 | **MIT**（EECS，Associate Professor；ResNet 发表时 Microsoft Research） |
-| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · **Panoptic Segmentation（#1558 二作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）** · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 末位；arXiv:2104.02057v4 / ICCV 2021；论文时 Facebook AI Research）** |
+| 代表论文 | ResNet（arXiv `1512.03385`，一作）· Mask R-CNN / Focal Loss 等检测线 · **Panoptic Segmentation（#1558 二作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）** · Delving Deep into Rectifiers（**#1052**，一作，ICCV 2015 / arXiv `1502.01852v1`；论文时 Microsoft Research）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，末位；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，九作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，末位；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，一作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Image Super-Resolution Using Deep Convolutional Networks（SRCNN；#1248 三作；arXiv:1501.00092v3 / IEEE TPAMI 2016；论文时 Microsoft Research Asia）** · **SlowFast Networks for Video Recognition（#1259 末位；arXiv:1812.03982v3 / ICCV 2019；论文时 Facebook AI Research）** · **R-FCN: Object Detection via Region-based Fully Convolutional Networks（#1275 三作；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research）** · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 一作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **An Empirical Study of Training Self-Supervised Vision Transformers（MoCo v3；#1380 末位；arXiv:2104.02057v4 / ICCV 2021；论文时 Facebook AI Research）** · **Exploring the Limits of Weakly Supervised Pretraining（#1631 第 4 位；arXiv:1805.00932v1，ECCV 2018）** |
 | 邮箱 | **kaiming@mit.edu**（来源：`https://people.csail.mit.edu/kaiming/` 页内明文，2026-11-11 实测 `HTTP 200` / 55,458 B） |
 | 主页 | <https://people.csail.mit.edu/kaiming/>（实测 `200`） |
 | X 账号 | **未找到 X**（主页面无 twitter / x.com 链接 ⇒ 按令不猜） |
@@ -1038,7 +1039,7 @@
 |:--|:--|
 | 姓名 | Percy Liang |
 | 机构 | **Stanford University**（Computer Science 教授；Stanford NLP / CRFM；X bio 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute, ...`） |
-| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** |
+| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 四作；arXiv:2210.15097v2，ACL 2023）** |
 | 邮箱 | **未找到**（本人主页 <https://cs.stanford.edu/~pliang/> 实测 `HTTP 200` / 4,395 B，页内**无可读邮箱**；`profiles.stanford.edu/percy-liang` 实测 `200` / 17,851 B，仅见**他人**信箱（页面维护者）⇒ 按令**不猜**） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（实测 `HTTP 200` / 4,395 B，2026-11-12 21:0x） |
 | X 账号 | **@percyliang**（核验：`x_fetch.py` 实测 `200`，`og:description` 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute`） |
@@ -3512,7 +3513,7 @@
 |:--|:--|
 | 姓名 | Luke Zettlemoyer（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **University of Washington**（Paul G. Allen School of Computer Science & Engineering；BART 末位作者，B 轨 #246；论文时期 Facebook AI 兼职） |
-| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** · **#1581** · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 六作；ICML 2023，arXiv:2211.11501v1）** |
+| 代表论文 | **BART: Denoising Sequence-to-Sequence Pre-training**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 末位；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，七作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，末位；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，九作；arXiv:2204.05999v3 / ICLR 2023）** · 另参与常识推理 / 语义解析多条线 · Unsupervised Cross-lingual Representation Learning at Scale（**#1194** 九作；ACL 2020，arXiv:1911.02116v2） · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 四作；ICLR 2020，arXiv:1911.00172v2）** · **TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension（#1285 末位；ACL 2017，arXiv:1705.03551v2；论文时 AI2 / UW）** · **#1581** · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 六作；ICML 2023，arXiv:2211.11501v1）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 第 7 位；arXiv:2210.15097v2，ACL 2023）** |
 | 邮箱 | **`lsz@cs.washington.edu`**（**B 级**：UW 官方教职页 `https://www.cs.washington.edu/people/faculty/lsz` 实测 `HTTP 200` / 115,720 B，页内明文 `Email: lsz@cs.washington.edu`；🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | <https://www.cs.washington.edu/people/faculty/lsz>（`200`） |
 | X 账号 | **未找到**（`x.com` 直连与代理均 `000`；🚫 不猜 handle） |
@@ -3550,7 +3551,7 @@
 |:--|:--|
 | 姓名 | Mike Lewis（非中/日/韩姓名族属 ⇒ 英文信） |
 | 机构 | **Meta AI（论文时期 Facebook AI Research）**（B 轨 #246 BART 一作） |
-| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 五作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 末位；ICLR 2020，arXiv:1911.00172v2）** |
+| 代表论文 | **BART**（`1910.13461`，ACL 2020）· **Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（#1559 五作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2）**· **REPLUG: Retrieval-Augmented Black-Box Language Models（#1109，六作；arXiv:2301.12652v4 / NAACL 2024）** · **8-bit Optimizers via Block-wise Quantization（#1110，二作；arXiv:2110.02861v2 / ICLR 2022 spotlight）** · **InCoder: A Generative Model for Code Infilling and Synthesis（#1111，末位；arXiv:2204.05999v3 / ICLR 2023）** · **Generalization through Memorization: Nearest Neighbor Language Models（#1215 末位；ICLR 2020，arXiv:1911.00172v2）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 末位；arXiv:2210.15097v2，ACL 2023）** |
 | 邮箱 | **未找到**（本轮未核到可确认的现行个人页 / 机构人员页；🚫 不猜 `@fb.com` 地址，🚫 不用 2019 年 PDF 旧地址） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（`x.com` 不可达；🚫 不猜 handle） |
@@ -4013,7 +4014,7 @@
 |:--|:--|
 | 姓名 | Ross Girshick（`rbg`；英语姓名族属 ⇒ 英文） |
 | 机构 | **未从主页核到**（`https://www.rossgirshick.info/` `200` / 7,882 B，页面极简无 affiliation 文本；论文时期为 Facebook AI Research，**本轮未核现状** ⇒ 不写现雇主） |
-| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Panoptic Segmentation（#1558 三作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）**· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，二作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** |
+| 代表论文 | **Faster R-CNN**（`1506.01497`，B 轨 #290，三作）· **Mask R-CNN**（#291，末位）· **Panoptic Segmentation（#1558 三作；CVPR 2019 pp.9396–9405，arXiv:1801.00868v3）**· **Fast R-CNN**（`1504.08083`，B 轨 #1003，ICCV 2015，一作）· R-CNN 系列 · **CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning**（**#1122** 六作；CVPR 2017 pp.1988–1997，arXiv:1612.06890v1，论文时 Facebook AI Research）· **Rich feature hierarchies for accurate object detection and semantic segmentation（R-CNN）**（`1311.2524`，B 轨 **#1170**，一作；CVPR 2014；论文时 UC Berkeley）· **Non-local Neural Networks**（`1711.07971`，B 轨 **#1171**，二作；CVPR 2018；论文时 Facebook AI Research）· **Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour**（`1706.02677`，B 轨 **#1210**，三作；论文时 Facebook）· **Improved Baselines with Momentum Contrastive Learning（MoCo v2）**（`2003.04297`，B 轨 **#1227**，三作；arXiv 2020，tech report；论文时 Facebook AI Research） · **Rethinking ImageNet Pre-training（#1237，二作；arXiv:1811.08883v1；ICCV 2019；论文时 FAIR）** · **Exploring the Limits of Weakly Supervised Pretraining（#1631 二作；arXiv:1805.00932v1，ECCV 2018）** |
 | 邮箱 | `ross.girshick@gmail.com`（**A 级**：主页页内明文） |
 | 主页 | <https://www.rossgirshick.info/> |
 | X 账号 | **未找到**（主页无 X 外链；🚫 不猜） |
@@ -7315,7 +7316,7 @@
 |:--|:--|
 | 姓名 | Percy Liang（`语言=英文(判据=given name Percy 非拼音、无中文主页信号 + 机构 Stanford 美国；英文兜底)`） |
 | 机构 | **Stanford University**（Sophia `2305.14342` 第 4 作者；ICLR 2024） |
-| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** |
+| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 四作；arXiv:2210.15097v2，ACL 2023）** |
 | 邮箱 | **A 级** `pliang@cs.stanford.edu`（arXiv `2305.14342` PDF 首页明文 `{hliu99, zhiyuanli, dlwh, pliang, tengyuma}@cs.stanford.edu`；2026-12-02 09:0x 复核 PDF `200` / 3,204,564 B / `%PDF-` / `pdftotext`） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（`200`，本人页；未见本人 X 外链） |
 | X 账号 | **`@percyliang`**（**X 单源**：<https://x.com/percyliang> 只读 `<title>Percy Liang (@percyliang) / X</title>`，姓名精确匹配，2026-12-02；本人主页无 X 外链 ⇒ 未双源） |
@@ -23713,7 +23714,7 @@
 |:--|:--|
 | 姓名 | Daniel Fried（`语言=英文(判据=英文姓名族属 + 美国 CMU/FAIR 机构；未发信)`） |
 | 机构 | 论文时 Carnegie Mellon University / Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025）· Agent Workflow Memory（**#1402** 三作；arXiv:2409.07429v1 / ICML 2025） · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 八作；ICML 2023，arXiv:2211.11501v1）** |
+| 代表论文 | InCoder: A Generative Model for Code Infilling and Synthesis（**#1111** 共同一作；arXiv:2204.05999v3 / ICLR 2023）· BigCodeBench（**#1252** 共同作者；arXiv:2406.15877v5 / ICLR 2025）· Agent Workflow Memory（**#1402** 三作；arXiv:2409.07429v1 / ICML 2025） · **DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（**#1624** 八作；ICML 2023，arXiv:2211.11501v1）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 三作；arXiv:2210.15097v2，ACL 2023）** |
 | 邮箱 | PDF 2022/2023 旧邮箱 `dfried@cs.cmu.edu`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35795,7 +35796,7 @@
 |:--|:--|
 | 姓名 | Tao Qin（`语言=中文(判据=华人/拼音姓名族属 + Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 三作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 三作 / 通讯；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Microsoft Research）** |
+| 代表论文 | FastSpeech: Fast, Robust and Controllable Text to Speech（**#1311** 四作；NeurIPS 2019，arXiv:1905.09263v5） · **MPNet: Masked and Permuted Pre-training for Language Understanding**（**#1373** 三作；NeurIPS 2020 pp.16857–16867，arXiv:2004.09297v2，论文时 Microsoft Research） · **MASS: Masked Sequence to Sequence Pre-training for Language Generation（#1443 三作 / 通讯；ICML 2019 pp.5926–5936，arXiv:1905.02450v5；论文时 Microsoft Research）** · **Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（#1629 第 15 位；arXiv:2311.16452v1，2023）** |
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `taoqin@microsoft.com`（仅记录、不用于发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40487,7 +40488,7 @@
 |:--|:--|
 | 姓名 | Manohar Paluri（`语言=英文(判据=印度姓名族属 + 美国 Facebook AI Research 机构；英文兜底)；未发信`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）（**#1375** 末作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4） |
+| 代表论文 | Learning Spatiotemporal Features with 3D Convolutional Networks（C3D）（**#1375** 末作（共 5 位）；ICCV 2015 pp.4489–4497，arXiv:1412.0767v4） · **Exploring the Limits of Weakly Supervised Pretraining（#1631 第 5 位；arXiv:1805.00932v1，ECCV 2018）** |
 | 邮箱 | PDF 首页明文旧邮箱 `{dutran,lorenzo}@cs.dartmouth.edu` / `{lubomir,robfergus,mano}@fb.com`（仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49146,7 +49147,7 @@
 |:--|:--|
 | 姓名 | Yin Tat Lee（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
-| 代表论文 | Phi-4 Technical Report（**#1472** 第 12 作者；arXiv:2412.08905v1） |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 12 作者；arXiv:2412.08905v1） · **Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（#1629 共同一作/二作；arXiv:2311.16452v1，2023）** |
 | 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49159,7 +49160,7 @@
 |:--|:--|
 | 姓名 | Yuanzhi Li（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
-| 代表论文 | Phi-4 Technical Report（**#1472** 第 13 作者；arXiv:2412.08905v1） |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 13 作者；arXiv:2412.08905v1） · **Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（#1629 第 9 位；arXiv:2311.16452v1，2023）** |
 | 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49172,7 +49173,7 @@
 |:--|:--|
 | 姓名 | Weishung Liu（`语言=中文(判据=拼音姓名族属 + 美国 Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research〔PDF v1 首页〕；现况未核 |
-| 代表论文 | Phi-4 Technical Report（**#1472** 第 14 作者；arXiv:2412.08905v1） |
+| 代表论文 | Phi-4 Technical Report（**#1472** 第 14 作者；arXiv:2412.08905v1） · **Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（#1629 第 10 位；arXiv:2311.16452v1，2023）** |
 | 邮箱 | PDF v1 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -57411,7 +57412,7 @@
 |:--|:--|
 | 姓名 | Ari Holtzman（`语言=英文(判据=英语姓名族属 + 美国 University of Washington 机构；未发信)`） |
 | 机构 | 论文时 University of Washington〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 三作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2） |
+| 代表论文 | Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?（**#1559** 三作；EMNLP 2022 pp.11048–11064，arXiv:2202.12837v2） · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 二作；arXiv:2210.15097v2，ACL 2023）** |
 | 邮箱 | PDF v2 首页仅列组邮箱 `{sewon,alrope,ahai,hannaneh,lsz}@cs.washington.edu`（2022 旧邮箱，未逐人对应，仅记录，不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62659,3 +62660,290 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4698. Harsha Nori（待跟踪（只建档）· #1629 一作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harsha Nori（`语言=英文(判据=印度姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页 / 通讯〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | `hanori@microsoft.com`（PDF v1 通讯明文）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4699. Sheng Zhang（待跟踪（只建档）· #1629 三作（共同一作））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sheng Zhang（`语言=中文(判据=华人拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4700. Dean Carignan（待跟踪（只建档）· #1629 第 4 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dean Carignan（`语言=英文(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4701. Richard Edgar（待跟踪（只建档）· #1629 第 5 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Edgar（`语言=英文(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4702. Nicolo Fusi（待跟踪（只建档）· #1629 第 6 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicolo Fusi（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4703. Nicholas King（待跟踪（只建档）· #1629 第 7 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nicholas King（`语言=英文(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4704. Jonathan Larson（待跟踪（只建档）· #1629 第 8 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Larson（`语言=英文(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4705. Renqian Luo（待跟踪（只建档）· #1629 第 11 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Renqian Luo（`语言=中文(判据=华人拼音姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4706. Scott Mayer McKinney（待跟踪（只建档）· #1629 第 12 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Scott Mayer McKinney（`语言=英文(判据=英语姓名族属 + Microsoft 机构；PDF 标注 † At OpenAI；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页；† At OpenAI〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4707. Robert Osazuwa Ness（待跟踪（只建档）· #1629 第 13 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Robert Osazuwa Ness（`语言=英文兜底(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4708. Hoifung Poon（待跟踪（只建档）· #1629 第 14 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hoifung Poon（`语言=中文(判据=华人姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4709. Naoto Usuyama（待跟踪（只建档）· #1629 第 16 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Naoto Usuyama（`语言=日本語(判据=日文姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4710. Chris White（待跟踪（只建档）· #1629 第 17 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chris White（`语言=英文(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | PDF v1 仅列通讯 `hanori@microsoft.com` / `horvitz@microsoft.com`（不猜本人邮箱）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4711. Eric Horvitz（待跟踪（只建档）· #1629 末位（共同一作/通讯））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eric Horvitz（`语言=英文(判据=英语姓名族属 + Microsoft 机构；未发信)`） |
+| 机构 | 论文时 Microsoft〔PDF v1 首页 / 通讯〕；现况未核 |
+| 代表论文 | Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine（**#1629** 共 18 位；arXiv:2311.16452v1，2023） |
+| 邮箱 | `horvitz@microsoft.com`（PDF v1 通讯明文）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Medprompt（dynamic few-shot + 自生成 CoT + choice-shuffling ensemble；MedQA 90.2%；MultiMedQA 9/9 SOTA；out-of-domain +7.3%） → serves posttrain / harness / data / designflow / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4712. Xiang Lisa Li（待跟踪（只建档）· #1630 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiang Lisa Li（`语言=中文(判据=华人姓名族属 + Stanford University；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Contrastive Decoding: Open-ended Text Generation as Optimization（**#1630** 共 8 位；arXiv:2210.15097v2，ACL 2023） |
+| 邮箱 | `xlisali@stanford.edu`（PDF v2 首页明文）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Contrastive Decoding（expert−amateur 对数概率差 + α=0.1 自适应合理性约束；零训练；MAUVE/COH 最优；人工偏好 2.6×/6.4×；ACL 2023） → serves posttrain / SLM / harness / zhulong / data；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4713. Jason Eisner（待跟踪（只建档）· #1630 第 5 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jason Eisner（`语言=英文(判据=英语姓名族属 + Johns Hopkins University；未发信)`） |
+| 机构 | 论文时 Johns Hopkins University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Contrastive Decoding: Open-ended Text Generation as Optimization（**#1630** 共 8 位；arXiv:2210.15097v2，ACL 2023） |
+| 邮箱 | `jason@cs.jhu.edu`（PDF v2 首页明文）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Contrastive Decoding（expert−amateur 对数概率差 + α=0.1 自适应合理性约束；零训练；MAUVE/COH 最优；人工偏好 2.6×/6.4×；ACL 2023） → serves posttrain / SLM / harness / zhulong / data；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4714. Tatsunori Hashimoto（待跟踪（只建档）· #1630 第 6 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tatsunori Hashimoto（`语言=日本語(判据=日文姓名族属 + Stanford University；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Contrastive Decoding: Open-ended Text Generation as Optimization（**#1630** 共 8 位；arXiv:2210.15097v2，ACL 2023） |
+| 邮箱 | `thashim@stanford.edu`（PDF v2 首页明文）（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Contrastive Decoding（expert−amateur 对数概率差 + α=0.1 自适应合理性约束；零训练；MAUVE/COH 最优；人工偏好 2.6×/6.4×；ACL 2023） → serves posttrain / SLM / harness / zhulong / data；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4715. Dhruv Mahajan（待跟踪（只建档）· #1631 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dhruv Mahajan（`语言=英文(判据=印度姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploring the Limits of Weakly Supervised Pretraining（**#1631** 共 8 位；arXiv:1805.00932v1，ECCV 2018） |
+| 邮箱 | PDF v1 未列邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：弱监督预训练（35 亿 Instagram 图 + 1.7 万 hashtag；ResNeXt-101 32×48d 829M；ImageNet 85.4% / COCO 45.2 AP；hashtag engineering；10%/25% 噪声 <1%/~2% 损失；ECCV 2018） → serves vision / data / pretrain / SLM / harness / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4716. Vignesh Ramanathan（待跟踪（只建档）· #1631 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vignesh Ramanathan（`语言=英文(判据=印度姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploring the Limits of Weakly Supervised Pretraining（**#1631** 共 8 位；arXiv:1805.00932v1，ECCV 2018） |
+| 邮箱 | PDF v1 未列邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：弱监督预训练（35 亿 Instagram 图 + 1.7 万 hashtag；ResNeXt-101 32×48d 829M；ImageNet 85.4% / COCO 45.2 AP；hashtag engineering；10%/25% 噪声 <1%/~2% 损失；ECCV 2018） → serves vision / data / pretrain / SLM / harness / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4717. Yixuan Li（待跟踪（只建档）· #1631 第 6 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yixuan Li（`语言=中文(判据=华人拼音姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploring the Limits of Weakly Supervised Pretraining（**#1631** 共 8 位；arXiv:1805.00932v1，ECCV 2018） |
+| 邮箱 | PDF v1 未列邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：弱监督预训练（35 亿 Instagram 图 + 1.7 万 hashtag；ResNeXt-101 32×48d 829M；ImageNet 85.4% / COCO 45.2 AP；hashtag engineering；10%/25% 噪声 <1%/~2% 损失；ECCV 2018） → serves vision / data / pretrain / SLM / harness / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4718. Ashwin Bharambe（待跟踪（只建档）· #1631 第 7 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ashwin Bharambe（`语言=英文(判据=印度姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploring the Limits of Weakly Supervised Pretraining（**#1631** 共 8 位；arXiv:1805.00932v1，ECCV 2018） |
+| 邮箱 | PDF v1 未列邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：弱监督预训练（35 亿 Instagram 图 + 1.7 万 hashtag；ResNeXt-101 32×48d 829M；ImageNet 85.4% / COCO 45.2 AP；hashtag engineering；10%/25% 噪声 <1%/~2% 损失；ECCV 2018） → serves vision / data / pretrain / SLM / harness / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4719. Laurens van der Maaten（待跟踪（只建档）· #1631 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Laurens van der Maaten（`语言=荷兰语称谓问候+英文正文(判据=荷兰姓名族属 + Facebook 机构；未发信)`） |
+| 机构 | 论文时 Facebook〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Exploring the Limits of Weakly Supervised Pretraining（**#1631** 共 8 位；arXiv:1805.00932v1，ECCV 2018） |
+| 邮箱 | PDF v1 未列邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：弱监督预训练（35 亿 Instagram 图 + 1.7 万 hashtag；ResNeXt-101 32×48d 829M；ImageNet 85.4% / COCO 45.2 AP；hashtag engineering；10%/25% 噪声 <1%/~2% 损失；ECCV 2018） → serves vision / data / pretrain / SLM / harness / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+

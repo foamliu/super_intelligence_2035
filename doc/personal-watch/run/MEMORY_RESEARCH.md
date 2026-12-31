@@ -16,15 +16,15 @@ WAITING: 1
 
 ```
 PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网 + 回信跟踪 + 每日中文译介上先论 + 每日 1 条论文视频上头条）；loop 按 0–23 每小时唤醒（2026-12-19 用户令；每日发信上限 36）
-已完成:      r687（2026-12-31 12:0x · 12:00 时窗）: A 今日 5/5 已满（r674）⇒ 0 新收；B 轨 **+3 → 1628**（#1626 Data Shapley〔ICML 2019〕/ #1627 Influence Functions〔ICML 2017〕/ #1628 PaliGemma〔arXiv 2024〕；条目级查重 0；OpenAlex 3/3 `200`〔1,597 / 3,656 / 1,276，`--noproxy '*'` 直连〕；Crossref 3/3 `404`；S2 3/3 `429`；arXiv API 3/3 `200` + atom；abs 3/3 `200`；PDF 3/3 取得〔#1626 23 页 / 9,918 词 / 4,304,665 B；#1627 12 页 / 8,721 词 / 4,864,708 B；#1628 59 页 / 21,465 词 / 3,452,867 B〕）；作者网 **+25 → 4697**（X 252；新增 #4673–#4697；既有 #450/#62/#524/#94/#398/#3811/#4518/#210/#278/#549/#343/#384/#2942/#342/#2935/#2076/#118/#279 增补代表作）；发信 413（今日 0/36；三篇均无 xianlun 中文版）；IMAP **117**（无增，已复核）；归档 #1623–#1625 全文；PAPERS **5,154,121 B** < 5 MiB（余 88,759 B）；AUTHORS **4,938,901 B**。
+已完成:      r688（2026-12-31 13:0x · 13:00 时窗）: A 今日 5/5 已满（r674）⇒ 0 新收；B 轨 **+3 → 1631**（#1629 MedPrompt〔arXiv 2023〕/ #1630 Contrastive Decoding〔ACL 2023〕/ #1631 Weakly Supervised Pretraining〔ECCV 2018〕；条目级查重 0；OpenAlex 3/3 `200`〔810 / 1,022 / 1,694，`--noproxy '*'` 直连〕；Crossref 2/3 `200`〔#1630 134 / #1631 680；#1629 404〕；S2 3/3 `429`；arXiv API 3/3 `200` + atom；abs 3/3 `200`；PDF 3/3 取得〔#1629 21 页 / 8,525 词 / 1,103,969 B；#1630 25 页 / 15,947 词 / 1,564,656 B；#1631 23 页 / 10,531 词 / 1,009,041 B〕）；作者网 **+22 → 4719**（X 252；新增 #4698–#4719；既有 #3723/#3724/#3725/#2696/#62/#524/#4302/#1777/#228/#231/#271/#24/#3057 增补代表作）；发信 413（今日 0/36；三篇均无 xianlun 中文版）；IMAP **117**（无增，已复核）；归档 #1626–#1628 全文；PAPERS **5,153,685 B** < 5 MiB（余 89,195 B）；AUTHORS **4,963,871 B**。
+  上轮（r687 · 12:00 时窗）: B +3 → 1628（Data Shapley / Influence Functions / PaliGemma）；作者网 +25 → 4697；IMAP 117；PAPERS 5,154,121 B；AUTHORS 4,938,901 B。
   上轮（r686 · 11:00 时窗）: B +3 → 1625（HaluEval / DS-1000 / Seq2SQL）；作者网 +9 → 4672；IMAP 117；PAPERS 5,146,839 B；AUTHORS 4,911,676 B。
   上轮（r685 · 10:00 时窗）: B +3 → 1622（A Watermark / process- and outcome-based feedback / Distilling Step-by-Step!）；作者网 +15 → 4663；IMAP 117；PAPERS 5,155,182 B；AUTHORS 4,900,304 B。
   上轮（r684 · 09:00 时窗）: B +3 → 1619（DeepSpeed-MoE / ANCE / MuSiQue）；作者网 +8 → 4648；IMAP 117；PAPERS 5,163,988 B；AUTHORS 4,883,356 B。
-  上轮（r683 · 08:00 时窗）: B +3 → 1616（RepVGG / SPLADE / IRCoT）；作者网 +6 → 4640；IMAP 117；PAPERS 5,171,881 B；AUTHORS 4,873,456 B。
-  下一步:        （下一时窗 13:00 · 2026-12-31 第十四轮）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 余 88,759 B，足够；仍可先归档更稳）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
-  本轮新增:     r687（B +3 → 1628；作者网 +25 → 4697；发信 413；IMAP 117；PAPERS 5,154,121 B；AUTHORS 4,938,901 B；归档 #1623–#1625）
-  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,154,121 B < 5 MiB（余 88,759 B）；AUTHORS.md 4,938,901 B < 5 MiB；⑨ OpenAlex 经代理 429 配额耗尽，本轮 `--noproxy '*'` 直连 200（后续可用直连）；S2 间歇 429。
-  ERROR_COUNT:  199（r687：无新事故）
+  下一步:        （下一时窗 14:00 · 2026-12-31 第十五轮）：① A 今日 5/5 已满 ⇒ 0 新收；② B +3（PAPERS 余 89,195 B，足够；可先归档更稳）；③ 作者网随 B 补档；④ 发信 ≤3（今日 0/36；先核 xianlun + DO_NOT_EMAIL）；⑤ IMAP 复核；⑥ 每日译介 0/2 待办（0807.3917v1 BLOCKED 缺 pstricks.tex）；⑦ 每日视频 0/1 待办；⑧ 仅提交本线文件（隔离 worktree）。
+  本轮新增:     r688（B +3 → 1631；作者网 +22 → 4719；发信 413；IMAP 117；PAPERS 5,153,685 B；AUTHORS 4,963,871 B；归档 #1626–#1628）
+  阻塞:         ① SMTP 只发不收 ⇒ 每轮 IMAP 只读；② WATCH_RESEARCH_TASK.md 超 40KB 红线且只读 ⇒ 需运维瘦身授权；③ 退信累计 27（不重发不猜）；④ 回信率 27/413 ≈6.54%（实质；含婉拒+自动 31/413 ≈7.51%）；⑤ 发件显示名仍 recruit 默认（H2）；⑥ 0807.3917v1 仍 BLOCKED 缺 pstricks.tex；⑦ 共享工作区曾被并发 pull --rebase abort 回退至旧态（隔离 worktree 为准）；⑧ PAPERS.md 5,153,685 B < 5 MiB（余 89,195 B）；AUTHORS.md 4,963,871 B < 5 MiB；⑨ OpenAlex 经代理 429 配额耗尽，本轮 `--noproxy '*'` 直连 200（后续可用直连）；S2 间歇 429。
+  ERROR_COUNT:  200（r688：无新事故）
 ```
 ---
 
@@ -60,7 +60,7 @@ PHASE:        双轨（A 最新论文 50% / B 经典论文 50% + 作者关系网
 - **更早采集窗口（r349 及以前）**：已归档，见 §2 流水与 `daily-memories-research/2026-12-05.md` / `2026-12-04.md`（不再逐条展开，节省上下文）。
 - **TOP-K 窗口（第 2 批专用，第 3 批沿用）**：`2026-09-03 ~ 2026-10-01`（**≤30d / 720h**，`window_mode=override`；候选池 **1118** 篇 → TOP-20）
 - **累计收录**：`papers.jsonl` 现 **582 条**（A 轨结构化台账；`SEEN.md` 为唯一防重台账；本日（2026-12-31）A 轨 5/5 已于 r674 一次收满）
-- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1628 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**4697 人**关系网，X 已核验 **252** + 发信/回信记录；旧计数快照已归档 `research/classic/AUTHORS_SNAPSHOTS_ARCHIVE.md`）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 32 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 117；与 r686 一致；msg117 阿里云续费通知；msg115 张晋源回 #305 / msg111 Renjie Zhao 回 #377 已落盘）** ⇒ 实质 **27 封/26 人 ≈6.54%** + 婉拒 4 + 自动 1 = **31 封/30 人 ≈7.51%**（31/413），退信 27、无应答(>14d) 31、未到期 323（27+4+1+27+31+323=413 ✔）。
+- **B 轨（经典论文 · 2026-11-11 新增）**：`research/classic/PAPERS.md`（滚动清单，**1631 篇**，8 字段 + OpenAlex/Crossref/S2 被引 + DOI/arXiv 口径 + 首次收录日；**累计，必读清单 37/37 全覆盖**；历史「本轮快照」已归档 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`）· `research/classic/AUTHORS.md`（**4719 人**关系网，X 已核验 **252** + 发信/回信记录；旧计数快照已归档 `research/classic/AUTHORS_SNAPSHOTS_ARCHIVE.md`）；**B 轨不占 5 篇额度、不进 `SEEN.md`**。作者信草稿 `research/mail/drafts/<arXiv_ID>.md`；正文一律落 `research/mail/bodies/`。**回信摘录 `research/mail/replies/<arXiv_ID>.md`（2026-11-26 起真实落盘；现含 32 份）**。发信 **413**（今日 0/36；#415 Jiaqi Wang 2026-12-25 01:15）；回信 **0 新（IMAP INBOX 117；与 r687 一致；msg117 阿里云续费通知；msg115 张晋源回 #305 / msg111 Renjie Zhao 回 #377 已落盘）** ⇒ 实质 **27 封/26 人 ≈6.54%** + 婉拒 4 + 自动 1 = **31 封/30 人 ≈7.51%**（31/413），退信 27、无应答(>14d) 31、未到期 323（27+4+1+27+31+323=413 ✔）。
 
 ---
 

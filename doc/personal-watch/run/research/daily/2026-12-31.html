@@ -847,8 +847,61 @@
 </table>
 
 
+
+<h3 class="sec">r688 增量经典论文（B 轨 +3 → 1631 · #1629–#1631）</h3>
+
+<div class="card">
+  <h4>#1629 Can Generalist Foundation Models Outcompete Special-Purpose Tuning? Case Study in Medicine <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Harsha Nori · Yin Tat Lee · Sheng Zhang 等 18 位（Microsoft；1 位在 OpenAI）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2023（OpenAlex preprint W4389156617；Crossref 404，arXiv DOI 无记录）；arXiv:2311.16452v1（2023-11-28，cs.CL，21 pages / 7 figures）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>810</b>（W4389156617）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Medprompt</b>：kNN 动态 few-shot（text-embedding-ada-002）+ GPT-4 自生成 CoT（按答案校验）+ choice-shuffling 集成。GPT-4+Medprompt 在 MultiMedQA 9/9 SOTA；MedQA 90.2%（k=5/5x；k=20/11x 90.6%），对照 5-shot 81.4 / Med-PaLM 2 86.5，错误率降 27%；消融 81.7→83.9→87.3→88.4→90.2；跨 6 个 MMLU 学科 + 2 个 NCLEX 平均 +7.3%。局限：作者自报、未复现；GPT-4 闭源；主要多选题。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain（主）prompt-only vs SFT/LoRA 对照，held-out 评估集 · harness（主）选项重排一致性/位置偏置、k/ensemble/提示搜索记录 · data（主）可检索示例库 + 自生成 CoT 校验与隔离 · designflow（次）EDA 领域题库三档基线 · zhulong（次）调用次数-精度曲线与成本分列 · pretrain/vision/SLM：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1630 Contrastive Decoding: Open-ended Text Generation as Optimization <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Xiang Lisa Li · Ari Holtzman · Daniel Fried 等 8 位（Stanford / UW / CMU / JHU / FAIR）</td></tr>
+    <tr><th>出处</th><td>ACL 2023，pp.12286–12312，DOI <code>10.18653/v1/2023.acl-long.687</code>（OpenAlex conference-paper W4385571645；Crossref 134）；arXiv:2210.15097v2（2022-10-27 / v2 2023-07-10，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,022</b>（W4385571645）· Crossref <b>134</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Contrastive Decoding</b>：在 expert 自适应合理性约束（<code>p_EXP(x_i) ≥ α·max_w p_EXP(w)</code>，α=0.1）下最大化 <code>log p_EXP − log p_AMA</code>（amateur τ=0.5）。零训练；OPT-13B / GPT2-XL 在 Wikinews/Wikitext/story 的 MAUVE 与 coherence 均超 nucleus/top-k/typical/CS（如 OPT-13B story COH 0.62 vs 0.48/0.46）；人工评测连贯性偏好 2.6× nucleus、6.4× typical，流畅性 1.4×/3.5×。局限：作者自报、未复现；主要英文；需额外小模型前向。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain（主）生成类任务加 greedy/nucleus/CD 三档对照 · SLM（主）expert-amateur 规模差与跨族/同族组合 · harness（主）生成评测卡登记解码参数+人工评测提示 · zhulong（次）amateur 额外前向成本单列 · data（次）若用 CD 扩增语料须登记解码配置与去重 · pretrain/vision/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1631 Exploring the Limits of Weakly Supervised Pretraining <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Dhruv Mahajan · Ross Girshick · Vignesh Ramanathan 等 8 位（Facebook）</td></tr>
+    <tr><th>出处</th><td>ECCV 2018，LNCS pp.185–201，DOI <code>10.1007/978-3-030-01216-8_12</code>（OpenAlex conference-paper W2799269579；Crossref 680）；arXiv:1805.00932v1（2018-05-02，cs.CV，Technical report）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,694</b>（W2799269579）· Crossref <b>680</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>用最多 <b>35 亿</b> Instagram 图片 + ~1.5k/8.5k/17k hashtag 弱标签预训练 ResNeXt-101 32×Cd（32×48d 829M；32×16d/3.5B 约 22 天）。ImageNet-1k 单 crop top-1 <b>85.4%</b>（top-5 97.6%）、COCO box AP <b>45.2</b>，vs ImageNet-1k 预训练 79.8% / 43.7%；固定特征线性头 83.3%/83.6%，rectified top-1 90.4% vs 87.5%；hashtag engineering（>100M 后 17k 更优，IN-9k 差 ~7%）；10%/25% 标签噪声损失 <1%/~2%；square-root 采样。局限：作者自报、未复现；社交媒体分布偏差/许可；成本高。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）视觉塔预训练数据规模/标签集对齐对照，分报 linear probe 与微调 · data（主）弱标签合并/去重/采样/noise 鲁棒性入 manifest · pretrain（次）数据规模独立轴与饱和点 · SLM（次）冻结特征线性头 vs 全微调 · harness（次）rectified accuracy 与标注阈值记录 · zhulong（次）组数 C/参数量/图片数/天数分列 · posttrain/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r688 增量建议（B 轨 #1629–#1631）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r688 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 视觉/多模态预训练数据规模按 3.5M→3.5B 记录，分开模型参数与数据规模两轴并报告饱和点（#1631）；② 弱标签同义合并/采样分布（square-root/natural/uniform）入 manifest，做 10%/25% 噪声注入小规模鲁棒性测试（#1631）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 视觉编码器做「小标签集 vs 大标签集」「与目标域对齐度」对照，在 100M 级前后分别报线性探针与全微调（#1631）；② 报告 ImageNet-1k top-1/top-5 时标注是否人工 rectified（5 标注者 ≥4 同意）（#1631）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 选择题评测增加「选项重排一致性」与位置偏置审计，记录 k / ensemble 次数 / held-out 隔离方式（#1629）；② 生成评测卡同时登记解码参数（α/τ/top-k/p/temperature）与人工评测提示，固定自动指标实现版本（#1630）；③ 视觉迁移评测区分 linear probe vs fine-tune（#1631）。</td></tr>
+  <tr><td><b>data</b></td><td>① 建立领域可检索示例库（embedding 模型/切分/去重入 manifest），自生成 CoT 按答案校验过滤，库与评测集严格隔离（#1629）；② 弱标签数据记录标签来源/同义合并/去重率/采样分布并做噪声注入曲线（#1631）；③ 用 CD 扩增语料时登记解码配置与去重，不把解码风格偏差算作数据收益（#1630）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列「调用 tokens × 次数」「prompt 检索/构造」「精度-调用数曲线」（#1629）；② 解码额外 amateur 前向单列，报告延迟/吞吐增幅 vs 指标增益（#1630）；③ 预训练成本按组数 C/参数量/图片数/天数/硬件分列，区分线性探针与全微调（#1631）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 为 EDA/设计流程题先建小规模「题型族 + 选项/结构化输出」题库，固定 held-out，记录 zero-shot / 5-shot / MedPrompt 三档（#1629）；② 其余两篇无直接建议（显式写「无」）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r688 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r688 增量</td><td>B 轨 +3 → 1631（#1629 MedPrompt / #1630 Contrastive Decoding / #1631 Weakly Supervised Pretraining）；OpenAlex 3/3 <code>200</code>（810 / 1,022 / 1,694，直连 <code>--noproxy '*'</code>）；Crossref 1/3 <code>200</code>（#1630 134 / #1631 680；#1629 arXiv DOI 404）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 取得（#1629 21 页 / 8,525 词 / 1,103,969 B；#1630 25 页 / 15,947 词 / 1,564,656 B；#1631 23 页 / 10,531 词 / 1,009,041 B；均 <code>&lt;5MB</code> 仅 /tmp）；归档 #1626–#1628 全文 → <code>PAPERS_SNAPSHOTS_ARCHIVE.md</code>（1,739,127 → 1,761,993 B）；作者网 +22 → 4719（X 252；新增 #4698–#4719）；<code>PAPERS.md</code> <b>5,153,685 B</b> &lt; 5 MiB（余 89,195 B）；<code>AUTHORS.md</code> <b>4,963,871 B</b>；xianlun 无中文版（#1629/#1630/#1631 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 12:0x CST（r674–r687 · 00:00–12:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 13:0x CST（r674–r688 · 00:00–13:00 时窗）
 </footer>
 </div>
 </body>
