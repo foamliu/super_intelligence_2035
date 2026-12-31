@@ -21,6 +21,19 @@
 >
 > **WAITING: 0（立即执行；先出 ETA，再继续推进 4×4×4）**。
 >
+> **✅ 回答（2026-12-31 08:3x 已交付）**：ETA 已落盘 3 处（`MEMORY_HARNESS.md` 快照代码块 `ETA:` 行 = 主、本令区、`daily-memories-harness/2026-12-31.md`「08:3x ETA」节）。核心结论：
+>
+> | 线 | 已完成 | 已用 | 实测吞吐 | ETA |
+> |:--|:--|:--|:--|:--|
+> | TB2.1（16 组×89 题） | 28–46/89 | ~18h | 活期 ~4 题/h | ⚠️ **harbor 进程已死（0/16）→ 重启续跑后 ~12-31 晚 ~ Jan-1 早** |
+> | DeepSWE（16 组×113 题，-n2） | 18–111/113 | ~13.5h | ds-pro ~6–8/h、opencode ~1.5/h | ds-pro cline/pi **~09:00** · qiming-dspro ~12:30 · kimi/glm ~18:30–Jan-1 · **opencode ~Jan-2~3** |
+> | TB4.0（12 臂×63 CPU 题，8h，串行） | 19–41/63 | ~9h | ds-pro ~4/h、kimi ~2.2/h | ds-pro **13:30–16:00** · glm **16–19:30** · kimi **19:30–Jan-1 04:00**；3 GPU 题需 H100（阻塞至 ~Jan-2） |
+> | ADB（50 题×4 臂，≤4h/题） | canary5 ✅4/4 | — | 31–64 min/题 | 全量未起：**~Jan-2 ~ Jan-9**（1–2h/题≈2–4 天；4h/题≈8 天） |
+> | 4×4 报告（4 HTML+JSON） | 0 | — | — | TB2.1 ~Jan-1 · DeepSWE ~Jan-3 · TB4.0 ~Jan-2 · ADB ~Jan-3~9 |
+>
+> **flash 429 两版**：① 今日恢复 → DeepSWE flash 重跑 76–87 题 + TB4.0 flash 4 臂 ≈ **Jan-1~2 收口**；② 持续到明天 → flash 线整体 **+24h**。
+> **滑点原因**：TB2.1 = harbor 进程异常退出（非 429/非能力）；DeepSWE opencode 慢 = 工具循环长；TB4.0 3 GPU 题 = H100 被 pretrain 占；flash = 上游额度。
+>
 > ---
 
 > ## 🔴 用户令 · 2026-12-30 — **新一轮评测：4 harness × 4 model × 4 benchmark = 64 组**
