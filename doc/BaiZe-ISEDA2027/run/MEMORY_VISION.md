@@ -1,10 +1,10 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 05:05 · **心跳·双 pipeline 正常训练中·SigLIP2 Stage2 step ~48K/150K（32%·4.3 s/s·ETA ~12:00 Jan 1·auto eval×2 后·ckpt-48000 最新）+ augmented v2 step ~62K/70074（88.5%·1.7 s/s·ETA ~06:15 Jan 1·watcher PID 3628365 存活·auto eval 后·ckpt-62000 最新·3 次非致命 OOM 22:29/00:33/02:40 已恢复）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。
-> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·98% util·23.3GB·Stage1+1.5 已完成·step ~48K/150K 32%·576 num_patches·4.3 samples/s·pipeline 脚本 PID 3368862 自带 13-bench eval×2 后·ckpt-48000 最新 @05:02·save_steps=2000·~8min/ckpt）：
-> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·100% util·25.7GB·step ~62K/70074 88.5%·1601 num_patches·LR 1.37e-7（cosine 尾段）·3 次非致命 OOM（22:29/00:33/02:40·已恢复）·**watcher PID 3628365 存活**：训练退出后自动跑 13-bench eval on GPU7·ckpt-62000 最新 @04:45·save_steps=2000·~19min/ckpt）：
+> 🚀 opencode session 2027-01-01 05:15 · **心跳·双 pipeline 正常训练中·SigLIP2 Stage2 step ~50.5K/150K（33.6%·4.3 s/s·ETA ~11:30 Jan 1·auto eval×2 后·ckpt-50000 最新 @05:10）+ augmented v2 step ~64.8K/70074（92.5%·1.7 s/s·ETA ~06:00 Jan 1·watcher PID 3628365 存活·auto eval 后·ckpt-64000 最新 @05:04·LR 6.96e-8 cosine 尾段·即将完成）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。
+> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·98% util·13GB·Stage1+1.5 已完成·step ~50.5K/150K 33.6%·576 num_patches·4.3 samples/s·pipeline 脚本 PID 3368862 自带 13-bench eval×2 后·ckpt-50000 最新 @05:10·save_steps=2000·~8min/ckpt）：
+> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·100% util·28GB·step ~64.8K/70074 92.5%·1601 num_patches·LR 6.96e-8（cosine 尾段·即将完成）·3 次非致命 OOM（22:29/00:33/02:40·已恢复）·**watcher PID 3628365 存活**：训练退出后自动跑 13-bench eval on GPU7·ckpt-64000 最新 @05:04·save_steps=2000·~19min/ckpt）：
 > ③ **inbox 无 vision 新令**（RUN_ID 373/374 均 .29 harness 线·无 vision 专项）
-> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(23.3GB·98%) · 7=augmented v2(25.7GB·100%)
+> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(13GB·79%) · 7=augmented v2(28GB·95%)
 > ⑤ **磁盘**：/nas_data 14TB avail（90% used）·本地盘 294GB free
 > ⑥ **650k ckpt 已确认落盘** `/nas_data/app.e0031982/models/baize2b/hf_iter_650000`（650k+RiCEViT pipeline 已于 12-31 完成 ✅）
 
@@ -109,7 +109,7 @@
 | PHASE | **自主优化实验：SigLIP2 Stage2 训练中 🔄（GPU6·PID 3551306·step ~48K/150K 32%·4.3 s/s·ETA ~12:00 Jan 1）+ augmented v2 训练中 🔄（GPU7·step ~62K/70074 88.5%·1.7 s/s·ETA ~06:15 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 Stage1+1.5 完成 ✅（avg loss=1.7215）** · **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | SigLIP2 Stage 2 训练中（GPU6·PID 3551306·98% util·23.3GB·step ~48K/150K 32%·576 num_patches·4.3 samples/s·ckpt-48000 最新 @05:02·auto 13-bench eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·100% util·25.7GB·step ~62K/70074 88.5%·1601 num_patches·LR 1.37e-7 cosine 尾段·3 次非致命 OOM（22:29/00:33/02:40·已恢复）·watcher PID 3628365 存活·auto 13-bench eval 后·ckpt-62000 最新 @04:45）。 |
-| 下一步 | augmented v2 ETA ~06:15 → auto 13-bench eval → 检查是否解决 InfoVQA 遗忘。SigLIP2 Stage2 ETA ~12:00 → auto eval×2 → 对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 当前动作 | SigLIP2 Stage 2 训练中（GPU6·PID 3551306·79% util·13GB·step ~50.5K/150K 33.6%·576 num_patches·4.3 samples/s·ckpt-50000 最新 @05:10·auto 13-bench eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·95% util·28GB·step ~64.8K/70074 92.5%·1601 num_patches·LR 6.96e-8 cosine 尾段·即将完成·watcher PID 3628365 存活·auto 13-bench eval 后·ckpt-64000 最新 @05:04）。 |
+| 下一步 | augmented v2 ETA ~06:00 → auto 13-bench eval → 检查是否解决 InfoVQA 遗忘。SigLIP2 Stage2 ETA ~11:30 → auto eval×2 → 对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 05:05**：SigLIP2 Stage2 step ~48K/150K 32%·4.3 s/s·ETA ~12:00 Jan 1·ckpt-48000 @05:02。augmented v2 step ~62K/70074 88.5%·1.7 s/s·LR 1.37e-7·ETA ~06:15 Jan 1·ckpt-62000 @04:45·3 次非致命 OOM 已恢复。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。磁盘 14TB free。 |
+| 更新 | **2027-01-01 05:15**：SigLIP2 Stage2 step ~50.5K/150K 33.6%·4.3 s/s·ETA ~11:30 Jan 1·ckpt-50000 @05:10。augmented v2 step ~64.8K/70074 92.5%·1.7 s/s·LR 6.96e-8·ETA ~06:00 Jan 1·ckpt-64000 @05:04·即将完成。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。磁盘 14TB free。 |
