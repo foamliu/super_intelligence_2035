@@ -1,12 +1,12 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-31 23:57 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 31950/70074 46%·1.7 s/s·ETA ~06:10 Jan 1·loss 0.02–3.3 正常）+ SigLIP2 Stage1.5（GPU6·step 32300/59000 55%·4.1 s/s·loss~1.2–2.3·Stage1.5 ETA ~01:45 Jan 1→auto Stage2→eval×2）**。inbox 无 vision 新令（RUN 374 .29 harness 线·只读诊断）。磁盘 14TB free。
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·parent=run_stage2_augmented_v2.sh PID 3324096·~1.7 s/s·70074 total·ETA ~06:10 Jan 1·auto eval 后）：
+> 🚀 opencode session 2027-01-01 00:04 · **心跳·双实验并行健康推进：augmented v2（GPU7·ckpt-32000/70074 46%·~1.7 s/s·ETA ~06:00 Jan 1·进程存活）+ SigLIP2 Stage1.5（GPU6·ckpt-34000/59000 58%·~4.1 s/s·Stage1.5 ETA ~01:40 Jan 1→auto Stage2→eval×2）**。inbox 无 vision 新令。磁盘 14TB free。
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·parent=run_stage2_augmented_v2.sh PID 3324096·~1.7 s/s·70074 total·ETA ~06:00 Jan 1·auto eval 后）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
 > - 脚本内置 13-bench eval，训练完成后自动出分
-> - ⚠️ 22:29 有 CUDACachingAllocator OOM warning（free 90MB·alloc 1.18GB）但非致命：进程存活、checkpoint-28000@23:17 正常落盘（OOM 后 48min）；log stdout 块缓冲未刷新
-> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·parent=run_pipeline_600k_siglip2.sh PID 3368862·step 32300/59000 55%·4.1 s/s·loss~1.2–2.3·Stage1.5 ETA ~01:45 Jan 1→自动接 Stage2→13 bench eval×2）：
+> - ⚠️ 22:29 有 CUDACachingAllocator OOM warning 但非致命：进程存活、checkpoint-32000@23:57 正常落盘（OOM 后 88min）；log stdout 块缓冲未刷新
+> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·parent=run_pipeline_600k_siglip2.sh PID 3368862·ckpt-34000/59000 58%·~4.1 s/s·loss~1.2–2.3·Stage1.5 ETA ~01:40 Jan 1→自动接 Stage2→13 bench eval×2）：
 > - SigLIP2-so400m-patch16-384（576 patches·hidden=1152）·全 pipeline：Stage1✅→1.5(59000 max)→2→13 bench eval×2
 > - 对比目标：600k+RiCEViT avg=21.72%·调研报告 P1 方向：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786）
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
