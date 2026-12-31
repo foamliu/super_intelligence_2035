@@ -1,14 +1,14 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 01:45 · **心跳·SigLIP2 Stage1.5 完成✅→Stage2 已启动🔄（GPU6·PID 3551306·加载中）+ augmented v2 训练中🔄（GPU7·step 43150/70074 61%·ETA ~06:00 Jan 1·auto eval 后）**。inbox 无 vision 新令。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
-> ① **SigLIP2 Stage 1.5 完成 ✅ → Stage 2 启动** 🔄（GPU6·PID 3551306·Stage1.5 avg loss=1.7215·耗时 13991.5s·ckpt-59000 已存 stage1.5_final/·Stage2 加载模型/数据中·150K samples·ETA ~11:30 Jan 1→auto 13-bench eval×2）：
-> ② **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 43150/70074 61%·~1.7 samples/s·ETA ~06:00 Jan 1·auto 13-bench eval 后·loss 波动正常·run_stage2_augmented_v2.sh 含 auto-eval）：
-> ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断 harness loop）
-> ④ **GPU**：0-3=sglang(94%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage2 启动中 · 7=augmented v2(100%)
+> 🚀 opencode session 2027-01-01 02:00 · **心跳·双 pipeline 正常推进·SigLIP2 Stage2 仍在加载模型（NFS 读取中·GPU6=0MiB·D state）+ augmented v2 step 43800/70074 62.5%（1.7 s/s·ETA ~06:00 Jan 1·auto eval 后）**。inbox 无 vision 新令。
+> ① **SigLIP2 Stage 2 加载中** 🔄（GPU6·PID 3551306·D state·VmRSS 928MB·128 threads·log=0 bytes·01:44 启动·NFS 读模型权重中·Stage1.5 avg loss=1.7215·ckpt-59000·150K samples·ETA ~11:30 Jan 1→auto 13-bench eval×2）：
+> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 43800/70074 62.5%·1.7 s/s·loss 0.17-3.47 波动正常·ETA ~06:00 Jan 1·auto 13-bench eval 后）：
+> ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断）
+> ④ **GPU**：0-3=sglang(99%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage2 加载中(0MiB) · 7=augmented v2(100%, 28.5GB)
 > ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 295GB free
-> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/Design2Code 视觉-代码对齐/MobileViT 轻量编码器/多视图一致性）为通用参考，当前 MLLM 训练阶段无直接可执行项
+> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/Design2Code/MobileViT/多视图一致性）为通用参考，当前 MLLM 训练阶段无直接可执行项
 
-> 📦 01:26 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同上轮·无变化）。
+> 📦 01:45 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同上轮·无变化）。
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
