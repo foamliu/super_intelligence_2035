@@ -252,8 +252,62 @@
   <tr><td>r700 增量</td><td>A 轨 0 新收（今日 5/5 已满，r699）；B 轨 +3 → 1664（#1662 Efficient Transformers: A Survey / #1663 Multi-Agent Debate / #1664 ANN-Benchmarks）；OpenAlex 3/3 <code>200</code>（2,418 / 2,081 / 664）；Crossref：arXiv DOI 3/3 <code>404</code>，题名补查 3/3 命中（#1662 984 / #1663 379 / #1664 309；SISAP 会议版 106 另计）；Semantic Scholar 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（42,045 / 43,822 / 43,541 B）；PDF 3/3 <code>200</code>（39 / 16 / 20 页；16,827 / 8,859 / 10,358 词；均 &lt;5MiB）；归档 #1649–#1652 后 PAPERS <b>5,200,853 B</b> &lt; 5 MiB（余 42,027 B）；AUTHORS <b>5,238,628 B</b> &lt; 5 MiB（余 4,252 B）；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +11 → 4941；发信 413；IMAP 122（与 r699 一致；0 实质回信）。</td></tr>
 </table>
 
+
+<h3 class="sec">r701 增量经典论文（B 轨 +3 → 1667 · #1665–#1667）</h3>
+
+<div class="card">
+  <h4>#1665 Soft Actor-Critic Algorithms and Applications <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Tuomas Haarnoja*†‡ · Aurick Zhou*† · Kristian Hartikainen*† 等 11 位（UC Berkeley / Google Brain）</td></tr>
+    <tr><th>出处</th><td>arXiv 技术报告（preprint，2018；与 ICML 2018 的 SAC 正式论文 arXiv:1801.01290 高度重叠，post 无 DOI）；arXiv:1812.05905v2（2018-12-13 / v2 2019-01-29，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>4,789</b>（W2904246096）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>最大熵 off-policy actor-critic（SAC）扩展：actor 同时最大化期望回报与熵，加入加速训练/提升超参鲁棒性的修改，核心为约束形式<b>自动调节温度 α</b>；在基准任务与实机四足 locomotion、灵巧手操作上作者自报样本效率/渐近性能优于先前 on/off-policy 方法，且跨随机种子稳定。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain（主）off-policy RL 训练稳定性与自动温度 · harness（主）多 seed 稳定性报告 · zhulong（主）样本效率与调参成本 · pretrain（辅）熵/温度正则作为单独开关 · SLM/vision（辅）端侧/视觉运动控制实验 · data（辅）replay 数据复用与陈旧度 · designflow 无直接建议</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1666 An overview of gradient descent optimization algorithms <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Sebastian Ruder（论文时 Insight Centre for Data Analytics, NUI Galway / Aylien Ltd., Dublin）</td></tr>
+    <tr><th>出处</th><td>arXiv 综述（preprint，2016，原为博客文章；无 DOI）；arXiv:1609.04747v2（2016-09-15 / v2 2017-06-15，cs.LG，comment Added derivations of AdaMax and Nadam）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>11,774</b>（W2523246573）· Crossref <code>404</code>（题名查询无精确记录）· Semantic Scholar <code>429</code>（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>梯度下降优化算法综述：三种梯度下降变体与训练挑战，系统介绍 Momentum / Nesterov / Adagrad / Adadelta / RMSprop / Adam / AdaMax / Nadam 更新式，讨论并行/分布式训练架构（Hogwild! / Downpour SGD / Delay-tolerant / TensorFlow / Elastic Averaging SGD）与 shuffling、批归一化、早停、梯度噪声等策略。</td></tr>
+    <tr><th>与我们工作的关系</th><td>pretrain（主）optimizer/学习率/schedule 记录与对照 · posttrain（主）微调优化器与 β/学习率重设 · zhulong（主）收敛步数、通信拓扑与 wall-clock 成本口径 · harness（主）复现配置卡与失败曲线 · SLM（辅）optimizer 状态内存与吞吐 · vision（辅）BN/augmentation/optimizer · data（辅）shuffle seed 与课程顺序 · designflow 无直接建议</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1667 word2vec Parameter Learning Explained <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Xin Rong（论文时 University of Michigan（推断：PDF 首页仅明文邮箱 ronxin@umich.edu））</td></tr>
+    <tr><th>出处</th><td>arXiv 技术笔记（preprint，2014；无 DOI）；arXiv:1411.2738v4（2014-11-11 / v4 2016-06-05，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,406</b>（W295894637）· Crossref <code>404</code>（题名查询无精确记录）· Semantic Scholar <code>429</code>（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>word2vec 参数学习详解：统一记号下给出 CBOW / Skip-gram 的参数更新方程逐项推导与直观解释，覆盖 hierarchical softmax 与 negative sampling，附录复习神经网络与反向传播，并提供交互 demo wevi。</td></tr>
+    <tr><th>与我们工作的关系</th><td>pretrain（主）嵌入训练目标/负采样 vs 层次 softmax 消融 · data（主）词表/最小词频/OOV/负采样分布/窗口 c · zhulong（主）V/N/c/k 与每 token 更新成本 · harness（主）梯度公式数值 vs 解析核对 · SLM（辅）小维度嵌入体积/内存 · posttrain（辅）嵌入初始化对照 · vision 无直接建议 · designflow 无直接建议</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r701 增量建议（B 轨 #1665–#1667）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r701 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 优化器替换做等 token/等算力对照，记录 optimizer/β/ε/weight decay/schedule/warmup/batch/梯度裁剪（#1666）；② 小规模嵌入消融固定 V/N/窗口 c/负样本 k，比较负采样 vs 层次 softmax（#1667）；③ 熵/温度正则作单独开关（#1665，次）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 图像训练记录 BN、augmentation 顺序与 optimizer（#1666）；② 视觉-动作策略实验至少 3 seeds，报 mean±std 与最差 seed（#1665）；③ 无其它直接建议。</td></tr>
+  <tr><td><b>harness</b></td><td>① 评测配置卡强制 optimizer/schedule/seed/硬件/精度，RL/agent 至少 3 seeds 且禁单 seed 报 SOTA（#1665/#1666）；② 梯度公式单元测试纳入实现核对清单（#1667）；③ 记录失败曲线与发散样本。</td></tr>
+  <tr><td><b>data</b></td><td>① 词表/最小词频/OOV、负采样分布、窗口 c 与子采样记录（#1667）；② 数据加载器记录 shuffle seed、课程顺序与去重（#1666）；③ replay 容量/采样比例/陈旧度记录（#1665，次）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列 optimizer 状态内存、batch、硬件数/通信拓扑、到目标 loss 的步数与 wall-clock（#1666）；② 词嵌入成本记录 V/N/c/k、每 token 更新次数、墙钟与内存（#1667）；③ RL 成本表记录环境步/梯度步、replay 大小、调参重试成本（#1665）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（本轮三篇为通用 RL 技术报告 / 梯度下降优化器综述 / word2vec 参数推导，未涉及 EDA 设计流；显式写「无」）。</td></tr>
+  <tr><td><b>posttrain / SLM（附）</b></td><td>posttrain 记录微调/RLHF 是否换 optimizer、学习率/β 重设、冻结层解冻与 entropy 温度配置（#1665/#1666）；SLM 记录 optimizer 状态/嵌入体积、内存预算、吞吐与收敛步数（#1666/#1667）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r701 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r701 增量</td><td>A 轨 0 新收（今日 5/5 已满，r699）；B 轨 +3 → 1667（#1665 Soft Actor-Critic Algorithms and Applications / #1666 An overview of gradient descent optimization algorithms / #1667 word2vec Parameter Learning Explained）；OpenAlex 3/3 <code>200</code>（4,789 / 11,774 / 1,406）；Crossref arXiv DOI 3/3 <code>404</code>（题名查询无精确记录）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 取得（17 / 14 / 21 页，9,583 / 6,158 / 6,967 词；#1665 6.75MB &gt;5MiB 仅 /tmp）；作者网 +10 → <b>4951</b>（X 252；新 #4942–#4951；既有 #37/#97/#234 增补代表作）；发信 +0 → 413（今日 0/36；xianlun `/abs`、`v1`–`v4` 3/3 全 404；DO_NOT_EMAIL 0 命中）；IMAP 122 无增（0 新实质回信；实质 27/413 ≈6.54% + 婉拒 4 + 自动 1 = 31/413 ≈7.51%）；体积 PAPERS <b>5,217,960 B</b> &lt; 5 MiB · AUTHORS <b>5,205,358 B</b> &lt; 5 MiB（归档 38 条旧计数快照）</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2027-01-01.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2027-01-01 00:5x CST（r699–r700 · 00:00 时窗 + 补轮）
+  research 线 · <code>research/daily/2027-01-01.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2027-01-01 01:xx CST（r699–r701 · 00:00 时窗 + 补轮 + 01:00 时窗）
 </footer>
 </div>
 </body>
