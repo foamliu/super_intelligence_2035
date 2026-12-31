@@ -1118,8 +1118,62 @@
   <tr><td>r693 增量</td><td>B 轨 +3 → 1643（#1641 Attention Routing / #1642 ML4CO Tour / #1643 S2V-DQN）；OpenAlex 3/3 <code>200</code>（2,384 / 2,795 / 1,589，直连 <code>--noproxy '*'</code>）；Crossref 1/3 <code>200</code>（#1642 1,414 / 10.1016/j.ejor.2020.07.063；#1641/#1643 arXiv DOI <code>404</code>、会议无 DOI）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（40,416 / 42,687 / 43,241 B）；PDF 3/3 取得（#1641 1,554,354 B / 25 页 / 14,493 词；#1642 445,457 B / 47 页 / 17,877 词；#1643 3,052,888 B / 24 页 / 13,258 词）；作者网 +9 → 4757（X 252；新增 #4749–#4757；既有 #110/#396 增补代表作）；归档 #1629–#1631 全文 → <code>PAPERS_SNAPSHOTS_ARCHIVE.md</code>；<code>PAPERS.md</code> <b>5,213,673 B</b> &lt; 5 MiB（余 29,207 B）；<code>AUTHORS.md</code> <b>5,007,302 B</b> &lt; 5 MiB；xianlun 无中文版（#1641/#1642/#1643 的 /abs 与 v1–v4 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 118 无增；发信 +0 → 413。</td></tr>
 </table>
 
+<h3 class="sec">r694 增量经典论文（B 轨 +3 → 1646 · #1644–#1646）</h3>
+
+<div class="card">
+  <h4>#1644 CodeSearchNet Challenge: Evaluating the State of Semantic Code Search <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Hamel Husain · Ho-Hsiang Wu · Tiferet Gazit 等 5 位（GitHub / Microsoft Research）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本（无会议/期刊 DOI；OpenAlex preprint W4394638297；Crossref 404）；arXiv:1909.09436v3（2019-09-20 / v3 2020-06-08，cs.LG）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,799</b>（W4394638297）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>发布 <b>CodeSearchNet Corpus</b>：6 语言（Go/Java/JavaScript/PHP/Python/Ruby）约 <b>600 万函数</b>、约 <b>200 万函数-文档对</b>（Table 1：有文档 <b>2,326,976</b> / 全部 <b>6,452,446</b>；固定 80/10/10 split）；定义 <b>CodeSearchNet Challenge</b>：<b>99 条自然语言查询</b> + 约 <b>4k 专家相关性标注</b>；指标 <b>NDCG@Within / NDCG@All</b>；NBoW / 1D-CNN / biRNN / self-attention + ElasticSearch 基线；局限为文档≠query、抓取噪声、仅英文查询。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）双口径 NDCG、query/标注/distractor 入评测卡 · data（主）许可证过滤/TreeSitter/阈值/去重/固定 split · pretrain（主）有文档/无文档分区审计 · posttrain（次）负采样与索引口径 · SLM（次）NBoW/ElasticSearch 下界 · zhulong（次）索引/标注/查询成本 · designflow/vision：无</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1645 CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Shuai Lu* · Daya Guo* · Shuo Ren* 等 22 位（Peking University / Sun Yat-sen University / Beihang University / Microsoft / Microsoft Research Asia）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本（无会议/期刊 DOI；OpenAlex preprint W3126675481；Crossref 404）；arXiv:2102.04664v2（2021-02-09 / v2 2021-03-16，cs.SE）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,085</b>（W3126675481）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td><b>10 任务 × 14 数据集</b>的代码理解与生成统一基准 + 评测平台 + <b>3 类基线</b>（BERT-style <b>CodeBERT</b> / GPT-style <b>CodeGPT</b> / Encoder-Decoder）；含 8 个既有数据集（BigCloneBench / POJ-104 / Devign / PY150 / GitHub Java Corpus / Bugs2Fix / CONCODE / CodeSearchNet）与新造 cloze、行级补全、Java–C# 翻译、web-query 搜索、5 语言文档翻译。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）统一任务/split/指标（含 CodeBLEU）与三基线 · data（主）任务-语言-规模 manifest 与泄漏检查 · pretrain（主）CodeBERT/CodeGPT 基线与语料版本 · posttrain（次）任务头/可训练参数登记 · SLM（次）小基线矩阵 · zhulong（次）分任务 GPU 时 · designflow/vision：无</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1646 MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Federico Cassano · John Gouwar · Daniel Nguyen 等 13 位（PDF v4 未列机构；OpenAlex 机构：Northeastern / Wellesley / Oberlin / Stevens / Microsoft Research 等）</td></tr>
+    <tr><th>出处</th><td>IEEE TSE 2023，49(7):3675–3691，DOI <code>10.1109/TSE.2023.3267446</code>（OpenAlex article W4366204357；Crossref 142）；arXiv:2208.08227v4（2022-08-17 / v4 2022-12-19，cs.LG；⚠️ arXiv 标题 Scalable and Extensible，TSE 版 Scalable and Polyglot）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>696</b>（W4366204357）· Crossref <b>142</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>把单测驱动的 <b>HumanEval</b>（164 题）与 <b>MBPP</b> 翻译到 <b>18 个额外语言</b>（共 19 语言）：18 个约 <b>200 LOC</b> 小编译器只翻译函数签名/单测/注释/类型标注 + 规则式注释术语替换 + 容器化沙盒（每语言评测脚本约 20 LOC）；评测 <b>Codex / CodeGen / InCoder</b>：Codex 在多语言（尤其 JavaScript）追平/超过 Python，性能与语言频率相关但对 prompt 设计敏感；Codex Python HumanEval pass@1 <b>45.9%</b>（此前 28.8%）；pass@1 温度 0.2，pass@10/100 温度 0.8。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）多语言 prompt 模板/类型标注/超时/错误分类 + pass@1/10/100 · data（主）源→目标语言平行 manifest 与可编译可执行检查 · pretrain（次）按语言频率与 tokenizer 覆盖做 held-out · posttrain（次）prompt/温度/语言分报 · SLM（次）轻量模型多语言基线 · zhulong（次）沙盒编译执行与 pass@k 采样成本 · designflow/vision：无</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r694 增量建议（B 轨 #1644–#1646）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r694 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 代码语料按「语言 × 有文档/无文档」建数据卡与采样配比（#1644）；② 多语言代码预训练按语言频率与 tokenizer 覆盖做 held-out，分语言报分（#1646）；③ 代码预训练实验固定 CodeBERT/CodeGPT/Encoder-Decoder 三基线配置与 tokenizer/语料版本（#1645）。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 代码检索同时报 NDCG@Within 与 NDCG@All，记录 query 数、标注协议、distractor 数、索引树数（#1644）；② 代码理解/生成统一 10 任务×14 数据集、指标/CodeBLEU 实现版本与三基线对照（#1645）；③ 多语言代码生成固定 prompt 模板/类型标注/超时/错误分类，并同时报 pass@1 与 pass@k（#1646）。</td></tr>
+  <tr><td><b>data</b></td><td>① 代码语料 manifest 记录许可证过滤、TreeSitter 版本、过滤阈值、去重方法、80/10/10 固定 split，并查跨 split 泄漏（#1644）；② 按任务-语言-规模建 CodeXGLUE manifest 并标注新造数据与生成方式（#1645）；③ 多语言平行题集 manifest 记录翻译规则、类型标注、单测覆盖，并用自动检查保证可编译可执行（#1646）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列索引构建/查询与人工标注人时（#1644）；② 分任务 GPU 时并按语言/任务拆账（#1645）；③ 多语言沙盒编译/执行/容器启动与 pass@k 采样成本（#1646）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 代码检索微调记录负采样数、999 distractor 与近似索引树数，避免索引参数变化误判模型收益（#1644）；② 每条 SFT 实验登记预训练基座、任务头、可训练参数与语言分桶（#1645）；③ 代码指令微调登记 prompt 模板、few-shot 示例语言、温度（pass@1 0.2 / pass@k 0.8）并按语言分报（#1646）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 代码检索保留 ElasticSearch / NBoW 下界并按语言分报（#1644）；② 用 CodeXGLUE 小基线建轻量代码模型矩阵，报参数量/延迟/显存与按语言退化（#1645）；③ 在 MultiPL-E 18 语言上建轻量模型基线，报每语言通过率/参数量/延迟/显存（#1646）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r694 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r694 增量</td><td>B 轨 +3 → 1646（#1644 CodeSearchNet / #1645 CodeXGLUE / #1646 MultiPL-E）；OpenAlex 3/3 <code>200</code>（1,799 / 2,085 / 696，直连 <code>--noproxy '*'</code>）；Crossref 1/3 <code>200</code>（#1646 142 / TSE DOI 10.1109/TSE.2023.3267446；#1644/#1645 arXiv DOI 404）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（45,017 / 44,161 / 44,462 B）；PDF 3/3 取得（6 页 / 4,570 词 / 799,687 B；14 页 / 11,021 词 / 1,282,683 B；37 页 / 20,348 词 / 443,169 B）；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +20 → 4777；发信 413；IMAP 118；PAPERS 5,233,882 B / AUTHORS 5,030,981 B。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 19:4x CST（r674–r693 · 00:00–19:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 20:0x CST（r674–r694 · 00:00–20:00 时窗）
 </footer>
 </div>
 </body>

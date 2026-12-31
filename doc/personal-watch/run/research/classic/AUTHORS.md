@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 20:0x · r694 · 20:00 时窗）**：作者 **4777** 人（编号最大 **4777**，本轮 **+20**）：`#1644 CodeSearchNet Challenge` → 新 **#4758 Hamel Husain / #4759 Ho-Hsiang Wu / #4760 Tiferet Gazit**（3；既有 **#1480 Miltiadis Allamanis / #1481 Marc Brockschmidt** 增补 #1644 代表作）；`#1645 CodeXGLUE` → 新 **#4761 Junjie Huang / #4762 Ambrosio Blanco / #4763 Ge Li / #4764 Lidong Zhou**（4；既有 **#1889 Shuai Lu / #240 Daya Guo / #1888 Shuo Ren / #1894 Alexey Svyatkovskiy / #1898 Colin Clement / #1899 Dawn Drain / #1902 Daxin Jiang / #1891 Duyu Tang / #2034 Linjun Shou / #163 Long Zhou / #1896 Michele Tufano / #2033 Ming Gong / #1903 Ming Zhou / #1893 Nan Duan / #1900 Neel Sundaresan / #1897 Shao Kun Deng / #1895 Shengyu Fu / #1892 Shujie Liu** 增补 #1645 代表作）；`#1646 MultiPL-E` → 新 **#4765–#4777**（13：Federico Cassano / John Gouwar / Daniel Nguyen / Sydney Nguyen / Luna Phipps-Costin / Donald Pinckney / Ming-Ho Yee / Yangtian Zi / Carolyn Jane Anderson / Molly Q Feldman / Arjun Guha / Michael Greenberg / Abhinav Jangda）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 11:0x · r686 · 11:00 时窗）**：作者 **4672** 人（编号最大 **4672**，本轮 **+9**）：`#1623 HaluEval` → 新 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**（3；既有 #575 Wayne Xin Zhao / #4203 Jian-Yun Nie 增补代表作）；`#1624 DS-1000` → 新 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**（5；既有 #1782/#228/#1777/#1780/#1874 增补代表作）；`#1625 Seq2SQL` → 新 **#4672 Victor Zhong**（1；既有 #312 Caiming Xiong / #1028 Richard Socher 增补代表作）；均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 12:0x · r687 · 12:00 时窗）**：作者 **4697** 人（编号最大 **4697**，本轮 **+25**）：`#1626 Data Shapley` → 新 **#4673 Amirata Ghorbani**（1；既有 #450 James Zou 增补代表作）；`#1627 Influence Functions` → 新 **#4674 Pang Wei Koh**（1；既有 #62/#524 Percy Liang 增补代表作）；`#1628 PaliGemma` → 新 **#4675–#4697**（23；Google DeepMind；⚠️ #4677 Xiao Wang 与 #3160 同名不同人、#4690 Xi Chen 与 #2117 同名不同人，均未合并）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 17:0x · r691 · 17:00 时窗）**：作者 **4728** 人（编号最大 **4728**，本轮 **+2**）：`#1635 SimCLRv2` → 0 新（**#269 Ting Chen / #595 Simon Kornblith / #1721 Kevin Swersky / #425 Mohammad Norouzi / #91 Geoffrey Hinton** 均既有，增补 #1635 代表作）；`#1636 ConvMixer` → 新 **#4727 Asher Trockman**（既有 **#505 J. Zico Kolter** 增补 #1636 代表作）；`#1637 BEiT v2` → 新 **#4728 Qixiang Ye**（既有 **#2801 Zhiliang Peng / #485 Li Dong / #3088 Hangbo Bao / #139 Furu Wei** 增补 #1637 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
@@ -2665,7 +2666,7 @@
 |:--|:--|
 | 姓名 | Long Zhou（拼音姓名，按中文处理） |
 | 机构 | **Microsoft Research Asia（MSRA）**（本人主页自述 `Microsoft` / `MSRA` / `Research Asia`；SpeechT5 署名单位） |
-| 代表论文 | SpeechT5（arXiv `2110.07205`，**共同一作**，B 轨 #172）· GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 七作；ICLR 2021，arXiv:2009.08366v4）· 语音翻译 / 语音理解系列 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 五作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十二作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
+| 代表论文 | SpeechT5（arXiv `2110.07205`，**共同一作**，B 轨 #172）· GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 七作；ICLR 2021，arXiv:2009.08366v4）· 语音翻译 / 语音理解系列 | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 五作；IEEE TASLP 2025 33:705–718，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十二作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十四作；arXiv:2102.04664v2）
 | 邮箱 | **`wszlong@gmail.com`**（本人主页 <https://long-zhou.github.io/> 明文；2026-11-16 实测 `200` / 18,505 B） |
 | 主页 | <https://long-zhou.github.io/> |
 | X 账号 | **未找到 X**（主页无 X 链接；`x.com/longzhou` 的 `og:title` = `Long Jiu Zhou Kaskus` ⇒ 他人账号，🚫 不登记） |
@@ -3670,7 +3671,7 @@
 |:--|:--|
 | 姓名 | Daya Guo / 郭达雅（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **DeepSeek**（DeepSeek-Coder 一作；本人主页自述 `AI Researcher in DeepSeek` 2023-07 至 2026-04，此前中山大学博士 + MSRA 联合培养） |
-| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 16 位共作〔共 86 位〕；arXiv:2401.02954v1）** |
+| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 16 位共作〔共 86 位〕；arXiv:2401.02954v1）** | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 共同一作（*）；arXiv:2102.04664v2）
 | 邮箱 | **guody5@mail2.sysu.edu.cn** / **A**（本人主页 `https://guoday.github.io/` 页内 `mailto:` 明文，2026-11-19 实测 `200` / 74,157 B） |
 | 主页 | <https://guoday.github.io/>（`200` / 74,157 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接） |
@@ -19749,7 +19750,7 @@
 |:--|:--|
 | 姓名 | Miltiadis Allamanis（`语言=英文(判据=希腊姓名族属 + 英国/美国机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research, Cambridge, UK；现 Apple（主页 2026-06 起）〔论文 PDF 首页 / 个人主页〕 |
-| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，一作） |
+| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，一作） | · CodeSearchNet Challenge: Evaluating the State of Semantic Code Search（**#1644** 四作；arXiv:1909.09436v3）
 | 邮箱 | `miltos@allamanis.com`（**A 级**：主页 `https://miltos.allamanis.com/contact.html` `200` 明文 `miltos [at] allamanis [dot] com` 还原） |
 | 主页 | <https://miltos.allamanis.com/>（`200` / 6,615 B） |
 | X 账号 | 未找到 X（站点外链 Bluesky `miltosa.bsky.social` / Mastodon `sigmoid.social/@miltos`，不猜 X） |
@@ -19762,7 +19763,7 @@
 |:--|:--|
 | 姓名 | Marc Brockschmidt（`语言=德语称谓问候+英文正文(判据=德语姓名族属 + 微软研究院；未发信)`） |
 | 机构 | Microsoft Research, Cambridge, UK（论文时）〔论文 PDF 首页〕 |
-| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，二作） |
+| 代表论文 | Learning to Represent Programs with Graphs（**#1008**，arXiv:1711.00740v3，ICLR 2018，二作） | · CodeSearchNet Challenge: Evaluating the State of Semantic Code Search（**#1644** 末位；arXiv:1909.09436v3）
 | 邮箱 | 未找到 A 级明文现行页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25155,7 +25156,7 @@
 |:--|:--|
 | 姓名 | Shuo Ren（`语言=中文(判据=拼音姓名族属 + 论文时 Beihang University / Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Beihang University / Microsoft Research Asia（实习生）〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 二作；ICLR 2021，arXiv:2009.08366v4） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十三作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 二作；ICLR 2021，arXiv:2009.08366v4） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 十三作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 共同一作（*）；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25168,7 +25169,7 @@
 |:--|:--|
 | 姓名 | Shuai Lu（`语言=中文(判据=拼音姓名族属 + 论文时 Peking University / Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Peking University / Microsoft Research Asia（实习生）〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 三作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 三作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 共同一作（*）；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25194,7 +25195,7 @@
 |:--|:--|
 | 姓名 | Duyu Tang（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 五作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 三作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 五作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 三作；Findings of EMNLP 2020，arXiv:2002.08155v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25207,7 +25208,7 @@
 |:--|:--|
 | 姓名 | Shujie Liu（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 六作；ICLR 2021，arXiv:2009.08366v4） | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 六作；IEEE TASLP 2025，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 五作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 六作；ICLR 2021，arXiv:2009.08366v4） | · Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers（**#1306** 六作；IEEE TASLP 2025，arXiv:2301.02111v1） · **WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing（#1469 五作；IEEE JSTSP 2022 16(6):1505–1518，arXiv:2110.13900v5）** | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 廿二作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25220,7 +25221,7 @@
 |:--|:--|
 | 姓名 | Nan Duan（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 八作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 四作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 八作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 四作；Findings of EMNLP 2020，arXiv:2002.08155v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十八作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25233,7 +25234,7 @@
 |:--|:--|
 | 姓名 | Alexey Svyatkovskiy（`语言=俄文称谓问候+英文正文(判据=俄语姓名族属 + 美国 Microsoft DevDiv 机构；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 九作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 九作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 五作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25246,7 +25247,7 @@
 |:--|:--|
 | 姓名 | Shengyu Fu（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft DevDiv 机构；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 廿一作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25259,7 +25260,7 @@
 |:--|:--|
 | 姓名 | Michele Tufano（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属 + 美国 Microsoft DevDiv 机构；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十一作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十一作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十五作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25272,7 +25273,7 @@
 |:--|:--|
 | 姓名 | Shao Kun Deng（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft DevDiv 机构；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十二作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十二作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 二十作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25285,7 +25286,7 @@
 |:--|:--|
 | 姓名 | Colin Clement（`语言=英文(判据=英文姓名族属 + 美国 Microsoft DevDiv 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十三作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十三作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 七作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25298,7 +25299,7 @@
 |:--|:--|
 | 姓名 | Dawn Drain（`语言=英文(判据=英文姓名族属 + 美国 Microsoft DevDiv 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十四作；ICLR 2021，arXiv:2009.08366v4）· **In-context Learning and Induction Heads**（**#1211** 十二作；arXiv:2209.11895v1；论文时 Anthropic） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十四作；ICLR 2021，arXiv:2009.08366v4）· **In-context Learning and Induction Heads**（**#1211** 十二作；arXiv:2209.11895v1；论文时 Anthropic） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 八作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25311,7 +25312,7 @@
 |:--|:--|
 | 姓名 | Neel Sundaresan（`语言=英文(判据=印度姓名族属 + 美国 Microsoft DevDiv 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Microsoft DevDiv〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十五作；ICLR 2021，arXiv:2009.08366v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十五作；ICLR 2021，arXiv:2009.08366v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十九作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25337,7 +25338,7 @@
 |:--|:--|
 | 姓名 | Daxin Jiang（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft STCA 机构；未发信)`） |
 | 机构 | 论文时 Microsoft STCA〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十七作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 十作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 第 6 作者；arXiv preprint 2022，arXiv:2212.03533v2） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 十七作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 十作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **Text Embeddings by Weakly-Supervised Contrastive Pre-training**（**#1477** 第 6 作者；arXiv preprint 2022，arXiv:2212.03533v2） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 九作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25350,7 +25351,7 @@
 |:--|:--|
 | 姓名 | Ming Zhou（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia / Microsoft Research 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Research Asia / Microsoft Research〔PDF 首页〕；现况未核 |
-| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 末位；ICLR 2021，arXiv:2009.08366v4）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 八作；NeurIPS 2019，arXiv:1905.03197v3）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 末位/十一作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | GraphCodeBERT: Pre-training Code Representations with Data Flow（**#1137** 末位；ICLR 2021，arXiv:2009.08366v4）· Unified Language Model Pre-training for Natural Language Understanding and Generation（**#1138** 八作；NeurIPS 2019，arXiv:1905.03197v3）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 末位/十一作；Findings of EMNLP 2020，arXiv:2002.08155v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十七作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页明文 2019 旧邮箱 `mingzhou@microsoft.com`（UniLM 作者块组邮箱 `{xiaodl,yuwan,jfgao,mingzhou,hon}@microsoft.com`；仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27040,7 +27041,7 @@
 |:--|:--|
 | 姓名 | Ming Gong（`语言=中文(判据=拼音姓名族属 + 中国 Microsoft Search Technology Center Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Search Technology Center Asia, Beijing〔PDF 首页〕；现况未核 |
-| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 六作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 六作；Findings of EMNLP 2020，arXiv:2002.08155v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十六作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `migon@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27053,7 +27054,7 @@
 |:--|:--|
 | 姓名 | Linjun Shou（`语言=中文(判据=拼音姓名族属 + 中国 Microsoft Search Technology Center Asia 机构；未发信)`） |
 | 机构 | 论文时 Microsoft Search Technology Center Asia, Beijing〔PDF 首页〕；现况未核 |
-| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 七作；Findings of EMNLP 2020，arXiv:2002.08155v4） |
+| 代表论文 | CodeBERT: A Pre-Trained Model for Programming and Natural Languages（**#1174** 七作；Findings of EMNLP 2020，arXiv:2002.08155v4） | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十三作；arXiv:2102.04664v2）
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `lisho@microsoft.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -63443,3 +63444,262 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：S2V-DQN 图嵌入 + Q-learning 元算法 → serves designflow / harness / zhulong / data / pretrain / posttrain / SLM；未发信：xianlun 无中文版 + 仅论文时邮箱 ⇒ 只建档。 |
 
+### 4758. Hamel Husain（待跟踪（只建档）· CodeSearchNet Challenge: Evaluating the State of Semantic Code Search）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hamel Husain（`语言=英文(判据=姓名族属 + 美国 GitHub 机构；兜底英文；未发信)`） |
+| 机构 | 论文时 GitHub〔PDF v3 首页〕；现况未核 |
+| 代表论文 | CodeSearchNet Challenge: Evaluating the State of Semantic Code Search（**#1644** 一作；arXiv:1909.09436v3） |
+| 邮箱 | PDF 明文 `hamelsmu@github.com`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeSearchNet 语料/挑战赛与代码检索评测 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4759. Ho-Hsiang Wu（待跟踪（只建档）· CodeSearchNet Challenge: Evaluating the State of Semantic Code Search）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ho-Hsiang Wu（`语言=中文(判据=拼音姓名族属 Ho-Hsiang Wu + GitHub 机构；不因海外判英文；未发信)`） |
+| 机构 | 论文时 GitHub〔PDF v3 首页〕；现况未核 |
+| 代表论文 | CodeSearchNet Challenge: Evaluating the State of Semantic Code Search（**#1644** 二作；arXiv:1909.09436v3） |
+| 邮箱 | PDF 明文 `hohsiangwu@github.com`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeSearchNet 语料/挑战赛 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4760. Tiferet Gazit（待跟踪（只建档）· CodeSearchNet Challenge: Evaluating the State of Semantic Code Search）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tiferet Gazit（`语言=英文(判据=希伯来姓名族属未列母语清单 + 美国 GitHub 机构；兜底英文；未发信)`） |
+| 机构 | 论文时 GitHub〔PDF v3 首页〕；现况未核 |
+| 代表论文 | CodeSearchNet Challenge: Evaluating the State of Semantic Code Search（**#1644** 三作；arXiv:1909.09436v3） |
+| 邮箱 | PDF 明文 `tiferet@github.com`（论文时；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeSearchNet 语料/挑战赛 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4761. Junjie Huang（待跟踪（只建档）· CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junjie Huang（`语言=中文(判据=拼音姓名族属 + 论文时 Beihang University 机构；未发信)`） |
+| 机构 | 论文时 Beihang University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 共同一作（*）；arXiv:2102.04664v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅项目邮箱 `codexglue@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeXGLUE 10 任务×14 数据集与三基线 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4762. Ambrosio Blanco（待跟踪（只建档）· CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ambrosio Blanco（`语言=西班牙语称谓问候+英文正文(判据=西班牙语姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF v2 首页〕；现况未核 |
+| 代表论文 | CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 六作；arXiv:2102.04664v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅项目邮箱 `codexglue@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeXGLUE 统一代码基准 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4763. Ge Li（待跟踪（只建档）· CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ge Li（`语言=中文(判据=拼音姓名族属 + 论文时 Peking University 机构；未发信)`） |
+| 机构 | 论文时 Peking University〔PDF v2 首页〕；现况未核 |
+| 代表论文 | CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十一作；arXiv:2102.04664v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅项目邮箱 `codexglue@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeXGLUE 统一代码基准 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4764. Lidong Zhou（待跟踪（只建档）· CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lidong Zhou（`语言=中文(判据=拼音姓名族属 + 论文时 Microsoft Research Asia 机构；未发信)`） |
+| 机构 | 论文时 Microsoft Research Asia〔PDF v2 首页〕；现况未核 |
+| 代表论文 | CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 十二作；arXiv:2102.04664v2） |
+| 邮箱 | PDF 首页未见个人邮箱明文（仅项目邮箱 `codexglue@microsoft.com`；不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：CodeXGLUE 统一代码基准 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4765. Federico Cassano（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Federico Cassano（`语言=意大利语称谓问候+英文正文(判据=意大利语姓名族属 + OpenAlex 机构 Northeastern University；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4766. John Gouwar（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Gouwar（`语言=英文(判据=姓名族属存疑 + OpenAlex 机构 Northeastern University；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4767. Daniel Nguyen（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Nguyen（`语言=英文(判据=越南姓名族属未列母语清单 + OpenAlex 机构 Hanover High School；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Hanover High School（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4768. Sydney Nguyen（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sydney Nguyen（`语言=英文(判据=越南姓名族属未列母语清单 + OpenAlex 机构 Wellesley College；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Wellesley College（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4769. Luna Phipps-Costin（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Luna Phipps-Costin（`语言=英文(判据=姓名族属 + OpenAlex 机构 Northeastern University；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4770. Donald Pinckney（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Donald Pinckney（`语言=英文(判据=姓名族属 + OpenAlex 机构 Northeastern University；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4771. Ming-Ho Yee（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ming-Ho Yee（`语言=中文(判据=拼音/粤语姓名族属 Ming-Ho Yee + OpenAlex 机构 Northeastern University；不因海外判英文；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4772. Yangtian Zi（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yangtian Zi（`语言=中文(判据=拼音姓名族属 + OpenAlex 机构 Northeastern University；不因海外判英文；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4773. Carolyn Jane Anderson（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Carolyn Jane Anderson（`语言=英文(判据=姓名族属 + OpenAlex 机构 Wellesley College；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Wellesley College（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4774. Molly Q Feldman（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Molly Q Feldman（`语言=英文(判据=姓名族属 + OpenAlex 机构 Oberlin College；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Oberlin College（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4775. Arjun Guha（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Arjun Guha（`语言=英文(判据=南亚姓名族属未列母语清单 + OpenAlex 机构 Northeastern University；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Northeastern University（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4776. Michael Greenberg（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Michael Greenberg（`语言=英文(判据=姓名族属 + OpenAlex 机构 Stevens Institute of Technology；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Stevens Institute of Technology（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+### 4777. Abhinav Jangda（待跟踪（只建档）· MultiPL-E #1646）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Abhinav Jangda（`语言=英文(判据=南亚姓名族属未列母语清单 + OpenAlex 机构 Microsoft Research；兜底英文；未发信)`） |
+| 机构 | OpenAlex 机构：Microsoft Research（PDF v4 首页未列机构） |
+| 代表论文 | MultiPL-E: A Scalable and Extensible Approach to Benchmarking Neural Code Generation（**#1646**；IEEE TSE 2023，arXiv:2208.08227v4） |
+| 邮箱 | PDF v4 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
