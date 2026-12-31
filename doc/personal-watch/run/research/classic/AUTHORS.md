@@ -7,6 +7,7 @@
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
 > **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
+> **当前计数（2026-12-31 10:0x · r685 · 10:00 时窗）**：作者 **4663** 人（编号最大 **4663**，本轮 **+15**）：`#1620 A Watermark for Large Language Models` → 新 **#4649 John Kirchenbauer / #4650 Jonas Geiping / #4651 Yuxin Wen / #4652 Jonathan Katz / #4653 Ian Miers**（5；University of Maryland；只建档；既有 **#3862 Tom Goldstein** 增补 #1620 代表作）；`#1621 Solving math word problems with process- and outcome-based feedback` → 新 **#4654 Nate Kushman / #4655 Ramana Kumar / #4656 Noah Siegel / #4657 Lisa Wang / #4658 Antonia Creswell**（5；DeepMind；只建档；既有 **#4244 Jonathan Uesato / #2711 Francis Song / #484 Geoffrey Irving / #586 Irina Higgins** 增补 #1621 代表作）；`#1622 Distilling Step-by-Step!` → 新 **#4659 Cheng-Yu Hsieh / #4660 Chih-Kuan Yeh / #4661 Hootan Nakhost / #4662 Yasuhisa Fujii / #4663 Alexander Ratner**（5；University of Washington / Google Cloud AI Research / Google Research；只建档；既有 **#1919 Chun-Liang Li / #1826 Ranjay Krishna / #3820 Chen-Yu Lee / #3687 Tomas Pfister** 增补 #1622 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 09:0x · r684 · 09:00 时窗）**：作者 **4648** 人（编号最大 **4648**，本轮 **+8**）：`#1617 DeepSpeed-MoE` → **0 新**（既有 **#1734 Samyam Rajbhandari / #2252 Conglong Li / #2250 Zhewei Yao / #1738 Minjia Zhang / #1735 Reza Yazdani Aminabadi / #4123 Ammar Ahmad Awan / #2547 Jeff Rasley / #1740 Yuxiong He** 增补 #1617 代表作）；`#1618 ANCE` → 新 **#4641 Lee Xiong / #4642 Chenyan Xiong / #4643 Ye Li / #4644 Kwok-Fung Tang / #4645 Jialin Liu / #4646 Paul Bennett / #4647 Junaid Ahmed / #4648 Arnold Overwijk**（8；Microsoft；只建档）；`#1619 MuSiQue` → **0 新**（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1619 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 07:0x · r682 · 07:00 时窗）**：作者 **4634** 人（编号最大 **4634**，本轮 **+12**）：`#1611 GhostNet: More Features from Cheap Operations` → 新 **#4623 Kai Han / #4624 Yunhe Wang / #4625 Qi Tian / #4626 Jianyuan Guo / #4627 Chunjing Xu / #4628 Chang Xu**（6；Huawei Noah's Ark Lab / Peking University / University of Sydney；只建档）；`#1612 Deep Learning with Limited Numerical Precision` → 新 **#4629 Suyog Gupta / #4630 Ankur Agrawal / #4631 Kailash Gopalakrishnan / #4632 Pritish Narayanan**（4；IBM Research - T.J. Watson / IBM Research - Almaden；只建档）；`#1613 ARC: A Self-Tuning, Low Overhead Replacement Cache` → 新 **#4633 Nimrod Megiddo / #4634 Dharmendra S. Modha**（2；IBM Almaden Research Center；只建档）；X 已核验 **252** 不变（新 12 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 06:0x · r681 · 06:00 时窗）**：作者 **4622** 人（编号最大 **4622**，本轮 **+3**）：`#1608 Improved Regularization of Convolutional Neural Networks with Cutout` → 新 **#4620 Terrance DeVries / #4621 Graham W. Taylor**（2；University of Guelph / CIFAR & Vector Institute；只建档）；`#1609 The Case for Energy-Proportional Computing` → 新 **#4622 Urs Hölzle**（1；Google；只建档；既有 **#927 Luiz André Barroso** 增补 #1609 代表作）；`#1610 Dominant Resource Fairness` → 0 新（既有 **#1186 Ali Ghodsi / #346 Matei Zaharia / #1184 Benjamin Hindman / #1185 Andy Konwinski / #1042 Scott Shenker / #1003 Ion Stoica** 增补 #1610 代表作）；X 已核验 **252** 不变（新 3 人均未找到 X，不猜）。
@@ -6794,7 +6795,7 @@
 |:--|:--|
 | 姓名 | Geoffrey Irving |
 | 机构 | **DeepMind（论文时）→ 现 Resolution / 前 AISI、OpenAI、Google Brain**（X bio 自述 + Sparrow PDF 首页邮箱域 `deepmind.com`；Sparrow 资深作者） |
-| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **AI safety via debate（#1250 一作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** · Red Teaming Language Models with Language Models（**#1315** 末位 / 九作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 代表论文 | **Improving alignment of dialogue agents via targeted human judgements（Sparrow）**（2022 预印本，B 轨 **#517**，arXiv `2209.14375`，资深合著）；对齐 / RLHF · **TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems（#1236，十四作；arXiv:1603.04467v2；2016 白皮书；论文时 Google Research）** · **AI safety via debate（#1250 一作；arXiv:1805.00899v2；2018 预印本；论文时 OpenAI）** · Red Teaming Language Models with Language Models（**#1315** 末位 / 九作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） · **Solving math word problems with process- and outcome-based feedback（#1621，第 8 作；arXiv:2211.14275v1）** |
 | 邮箱 | **B 级** `geoffreyi@deepmind.com`（Sparrow PDF 首页通讯邮箱行逐字；单源、2022 旧域名、其已离开 DeepMind ⇒ 时效存疑，不发信） |
 | 主页 | **未定位**（`geoffreyirving.com` `HTTP 000`；🚫 不臆造） |
 | X 账号 | **`@geoffreyirving`**（`x.com/geoffreyirving` `HTTP 200` / 173,676 B，`og:title`=`Geoffrey Irving (@geoffreyirving) on X` + `og:description`=`Cofounder and Chief Scientist at Resolution. Alignment will be solved ... Previously AISI, DeepMind, OpenAI, Google Brain` ⇒ **双源已核**，bio 明确 DeepMind 经历与 Sparrow 作者身份一致） |
@@ -8121,7 +8122,7 @@
 |:--|:--|
 | 姓名 | Irina Higgins（`语言=英文(判据=拉丁/斯拉夫姓名族属 + 英国 DeepMind)`） |
 | 机构 | **DeepMind**（β-VAE 论文时） |
-| 代表论文 | Understanding disentangling in β-VAE（arXiv `1804.03599`，B 轨 **#623**，**第二作者**，NIPS 2017 Workshop） |
+| 代表论文 | Understanding disentangling in β-VAE（arXiv `1804.03599`，B 轨 **#623**，**第二作者**，NIPS 2017 Workshop） · **Solving math word problems with process- and outcome-based feedback（#1621，第 9 作；arXiv:2211.14275v1）** |
 | 邮箱 | **未找到**（PDF 无公开个人邮箱；不猜） |
 | 主页 | **未核到可访问主页**（`irinahiggins.com` 返回 `000`、`irinahiggins.github.io` 返回 `404`；不猜） |
 | X 账号 | **待核，不认定**（`x.com/irinahiggins` 返回 `200`、`og:title`=`Irina Higgins (@IrinaHiggins) on X`，但 bio 无 DeepMind/机构字样、仅 115 followers ⇒ 无强绑定，不作已核验） |
@@ -24352,7 +24353,7 @@
 |:--|:--|
 | 姓名 | Ranjay Krishna（`语言=英文(判据=印度姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 一作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 一作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · **Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（#1622，第 7 作；Findings of ACL 2023，arXiv:2305.02301v2）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `ranjaykrishna@cs.stanford.edu`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25561,7 +25562,7 @@
 |:--|:--|
 | 姓名 | Chun-Liang Li（`语言=中文(判据=拼音/华人姓名族属 + 美国 Google Research 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 三作；NeurIPS 2020，arXiv:2001.07685v2） |
+| 代表论文 | FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence（**#1140** 三作；NeurIPS 2020，arXiv:2001.07685v2） · **Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（#1622，第 2 作；Findings of ACL 2023，arXiv:2305.02301v2）** |
 | 邮箱 | PDF 首页明文 2020 旧邮箱 `chunliang@google.com`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -35995,7 +35996,7 @@
 |:--|:--|
 | 姓名 | Francis Song（`语言=英文(判据=英文名 Francis + 姓氏 Song 族属不确定〔华/韩可能〕+ 英国 DeepMind 机构；暂按英文兜底；未发信)`） |
 | 机构 | 论文时 DeepMind〔PDF 首页；OpenAlex 标 NYU 与 PDF 不符，以 PDF 为准〕；现况未核 |
-| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 三作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） |
+| 代表论文 | Red Teaming Language Models with Language Models（**#1315** 三作；EMNLP 2022，DOI 10.18653/v1/2022.emnlp-main.225，arXiv:2202.03286v1） · **Solving math word problems with process- and outcome-based feedback（#1621，第 4 作；arXiv:2211.14275v1）** |
 | 邮箱 | PDF 首页未见明文本人邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -48683,7 +48684,7 @@
 |:--|:--|
 | 姓名 | Tomas Pfister（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
 | 机构 | 论文时 Google Cloud AI, USA〔PDF v3 首页 / OpenAlex authorships〕；现况未核 |
-| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3）· **Learning to Prompt for Continual Learning**（**#1489** 末位作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 十一作/末位；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
+| 代表论文 | Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting（**#1467** 第 4 作者；International Journal of Forecasting 37(4):1748–1764（2021-10），arXiv:1912.09363v3）· **Learning to Prompt for Continual Learning**（**#1489** 末位作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 十一作/末位；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） · **Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（#1622，第 9 作；Findings of ACL 2023，arXiv:2305.02301v2）** |
 | 邮箱 | PDF v3 首页明文 `tpfister@google.com`（通讯；仅记录，未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50431,7 +50432,7 @@
 |:--|:--|
 | 姓名 | Chen-Yu Lee（`语言=中文(判据=华人拼音姓名族属 + 美国 Google Cloud AI 机构；具体汉字未逐字核，不臆造；未发信)`） |
 | 机构 | 论文时 Google Cloud AI〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 3 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 六作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） |
+| 代表论文 | Learning to Prompt for Continual Learning（**#1489** 第 3 作者；CVPR 2022 pp.139–149，arXiv:2112.08654v2） · **DualPrompt: Complementary Prompting for Rehearsal-free Continual Learning**（**#1539** 六作；ECCV 2022 pp.631–648，DOI `10.1007/978-3-031-19809-0_36`，arXiv:2204.04799v2） · **Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（#1622，第 8 作；Findings of ACL 2023，arXiv:2305.02301v2）** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50977,7 +50978,7 @@
 |:--|:--|
 | 姓名 | Tom Goldstein（`语言=英文兜底(判据=英语姓名族属 + 美国 UMD 机构)；未发信`） |
 | 机构 | 论文时 University of Maryland〔PDF 首页〕；现况未核 |
-| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 16 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） |
+| 代表论文 | LiveBench: A Challenging, Contamination-Limited LLM Benchmark（**#1493** 第 16 作者；arXiv:2406.19314v2 / ICLR 2025 Spotlight） · **A Watermark for Large Language Models（#1620，第 6 作；ICML 2023，arXiv:2301.10226v4）** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56582,7 +56583,7 @@
 |:--|:--|
 | 姓名 | Jonathan Uesato（`语言=英文兜底(判据=姓名族属存疑 + 美国 Anthropic 机构)；未发信`） |
 | 机构 | 论文时 Anthropic / Redwood Research / NYU / Mila / Independent〔PDF v2 首页〕〔PDF 首页〕；现况未核 |
-| 代表论文 | Alignment faking in large language models（**#1547** 十六作；arXiv:2412.14093v2） |
+| 代表论文 | Alignment faking in large language models（**#1547** 十六作；arXiv:2412.14093v2） · **Solving math word problems with process- and outcome-based feedback（#1621，第 1 作；arXiv:2211.14275v1）** |
 | 邮箱 | 未找到个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62029,3 +62030,197 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：ANCE 全库 ANN 难负例对比学习（稠密检索）→ serves harness / data / zhulong / pretrain / SLM；语言按姓名族属+机构登记（荷兰语称谓问候+英文正文）；未发信：xianlun 无中文版（`/abs/2007.00808`、`v1`、`v2` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+### 4649. John Kirchenbauer（待跟踪（只建档）· **#1620** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Kirchenbauer（`语言=英文(判据=英语姓名族属 + 美国 University of Maryland 机构；未发信)`） |
+| 机构 | University of Maryland（论文时；PDF v4 首页 / OpenAlex） |
+| 代表论文 | A Watermark for Large Language Models（**#1620** 一作；ICML 2023，arXiv:2301.10226v4） |
+| 邮箱 | `jkirchen@umd.edu`（PDF v4 首页通讯邮箱明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 输出绿名单水印（#1620）→ serves data / harness / pretrain / zhulong / SLM；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2301.10226`、`v1`、`v2`、`v4` 404 已核）+ 有公开通讯邮箱仅记录 ⇒ 只建档。 | |
+
+### 4650. Jonas Geiping（待跟踪（只建档）· **#1620** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonas Geiping（`语言=德文称谓问候+英文正文(判据=德语姓名族属 + 美国 University of Maryland 机构；未发信)`） |
+| 机构 | University of Maryland（论文时；PDF v4 首页 / OpenAlex） |
+| 代表论文 | A Watermark for Large Language Models（**#1620** 二作；ICML 2023，arXiv:2301.10226v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 输出绿名单水印（#1620）→ serves data / harness / pretrain / zhulong / SLM；语言按姓名族属+机构登记（德文称谓问候+英文正文）；未发信：xianlun 无中文版（`/abs/2301.10226`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4651. Yuxin Wen（待跟踪（只建档）· **#1620** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxin Wen（`语言=中文(判据=拼音姓名族属 + 美国 University of Maryland 机构；未发信)`） |
+| 机构 | University of Maryland（论文时；PDF v4 首页 / OpenAlex） |
+| 代表论文 | A Watermark for Large Language Models（**#1620** 三作；ICML 2023，arXiv:2301.10226v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 输出绿名单水印（#1620）→ serves data / harness / pretrain / zhulong / SLM；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2301.10226`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4652. Jonathan Katz（OpenAlex 记 Jonathan I. Katz；待跟踪（只建档）· **#1620** 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Katz（OpenAlex 记 Jonathan I. Katz；`语言=英文(判据=英语姓名族属 + 美国 University of Maryland 机构；未发信)`） |
+| 机构 | University of Maryland（论文时；PDF v4 首页 / OpenAlex） |
+| 代表论文 | A Watermark for Large Language Models（**#1620** 四作；ICML 2023，arXiv:2301.10226v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 输出绿名单水印（#1620）→ serves data / harness / pretrain / zhulong / SLM；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2301.10226`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4653. Ian Miers（待跟踪（只建档）· **#1620** 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ian Miers（`语言=英文(判据=英语姓名族属 + 美国 University of Maryland 机构；未发信)`） |
+| 机构 | University of Maryland（论文时；PDF v4 首页 / OpenAlex） |
+| 代表论文 | A Watermark for Large Language Models（**#1620** 五作；ICML 2023，arXiv:2301.10226v4） |
+| 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM 输出绿名单水印（#1620）→ serves data / harness / pretrain / zhulong / SLM；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2301.10226`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4654. Nate Kushman（待跟踪（只建档）· **#1621** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Nate Kushman（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind（论文时；PDF v1 首页） |
+| 代表论文 | Solving math word problems with process- and outcome-based feedback（**#1621** 二作；arXiv:2211.14275v1） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：过程 vs 结果监督（#1621）→ serves posttrain / harness / data / zhulong / designflow；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2211.14275`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4655. Ramana Kumar（待跟踪（只建档）· **#1621** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ramana Kumar（`语言=英文(判据=南亚姓名族属 + 英国 DeepMind 机构；英文兜底；未发信)`） |
+| 机构 | DeepMind（论文时；PDF v1 首页） |
+| 代表论文 | Solving math word problems with process- and outcome-based feedback（**#1621** 三作；arXiv:2211.14275v1） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：过程 vs 结果监督（#1621）→ serves posttrain / harness / data / zhulong / designflow；语言按姓名族属+机构登记（英文兜底）；未发信：xianlun 无中文版（`/abs/2211.14275`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4656. Noah Siegel（OpenAlex 记 Noah Y. Siegel；待跟踪（只建档）· **#1621** 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Noah Siegel（OpenAlex 记 Noah Y. Siegel；`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind（论文时；PDF v1 首页） |
+| 代表论文 | Solving math word problems with process- and outcome-based feedback（**#1621** 五作；arXiv:2211.14275v1） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：过程 vs 结果监督（#1621）→ serves posttrain / harness / data / zhulong / designflow；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2211.14275`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4657. Lisa Wang（待跟踪（只建档）· **#1621** 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lisa Wang（`语言=中文(判据=Wang 姓氏华人族属 + 英国 DeepMind 机构；名字 Lisa 西式；未发信)`） |
+| 机构 | DeepMind（论文时；PDF v1 首页） |
+| 代表论文 | Solving math word problems with process- and outcome-based feedback（**#1621** 六作；arXiv:2211.14275v1） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：过程 vs 结果监督（#1621）→ serves posttrain / harness / data / zhulong / designflow；语言按姓名族属+机构登记（中文；不因英国机构判英文）；未发信：xianlun 无中文版（`/abs/2211.14275`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4658. Antonia Creswell（待跟踪（只建档）· **#1621** 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Antonia Creswell（`语言=英文(判据=英语姓名族属 + 英国 DeepMind 机构；未发信)`） |
+| 机构 | DeepMind（论文时；PDF v1 首页） |
+| 代表论文 | Solving math word problems with process- and outcome-based feedback（**#1621** 七作；arXiv:2211.14275v1） |
+| 邮箱 | PDF v1 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：过程 vs 结果监督（#1621）→ serves posttrain / harness / data / zhulong / designflow；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2211.14275`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4659. Cheng-Yu Hsieh（待跟踪（只建档）· **#1622** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Cheng-Yu Hsieh（`语言=中文(判据=华人拼音姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | University of Washington（论文时；PDF v2 首页） |
+| 代表论文 | Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（**#1622** 一作；Findings of ACL 2023，arXiv:2305.02301v2） |
+| 邮箱 | `cydhsieh@cs.washington.edu`（PDF v2 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Distilling step-by-step（#1622）→ serves data / posttrain / SLM / harness / pretrain / zhulong；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4660. Chih-Kuan Yeh（待跟踪（只建档）· **#1622** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chih-Kuan Yeh（`语言=中文(判据=华人拼音姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | Google Research（论文时；PDF v2 首页） |
+| 代表论文 | Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（**#1622** 三作；Findings of ACL 2023，arXiv:2305.02301v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Distilling step-by-step（#1622）→ serves data / posttrain / SLM / harness / pretrain / zhulong；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4661. Hootan Nakhost（待跟踪（只建档）· **#1622** 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hootan Nakhost（`语言=英文兜底(判据=伊朗姓名族属 + 美国 Google Cloud AI 机构；未发信)`） |
+| 机构 | Google Cloud AI Research（论文时；PDF v2 首页） |
+| 代表论文 | Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（**#1622** 四作；Findings of ACL 2023，arXiv:2305.02301v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Distilling step-by-step（#1622）→ serves data / posttrain / SLM / harness / pretrain / zhulong；语言按姓名族属+机构登记（英文兜底）；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4662. Yasuhisa Fujii（待跟踪（只建档）· **#1622** 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yasuhisa Fujii（`语言=日本語(判据=日文姓名族属 + 美国 Google Research 机构；未发信)`） |
+| 机构 | Google Research（论文时；PDF v2 首页） |
+| 代表论文 | Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（**#1622** 五作；Findings of ACL 2023，arXiv:2305.02301v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Distilling step-by-step（#1622）→ serves data / posttrain / SLM / harness / pretrain / zhulong；语言按姓名族属+机构登记（日本語；不因美国机构判英文）；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
+
+### 4663. Alexander Ratner（待跟踪（只建档）· **#1622** 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Ratner（`语言=英文(判据=英语姓名族属 + 美国 University of Washington 机构；未发信)`） |
+| 机构 | University of Washington（论文时；PDF v2 首页） |
+| 代表论文 | Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（**#1622** 六作；Findings of ACL 2023，arXiv:2305.02301v2） |
+| 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Distilling step-by-step（#1622）→ serves data / posttrain / SLM / harness / pretrain / zhulong；语言按姓名族属+机构登记（英文）；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）⇒ 只建档。 | |
