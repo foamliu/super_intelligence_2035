@@ -5,6 +5,7 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
+> **当前计数（2027-01-01 02:xx · r702 · 02:00 时窗）**：作者 **4964** 人（编号最大 **4964**，本轮 **+13**）：`#1668 A Survey of Transformers` → 新 **#4952 Tianyang Lin / #4953 Yuxin Wang**（2；既有 #3166 Xiangyang Liu / #289 Xipeng Qiu 增补 #1668 代表作）；`#1669 Knowledge distillation: A good teacher is patient and consistent` → 新 **#4954 Amélie Royer / #4955 Larisa Markeeva**（2；既有 #94/#398 Lucas Beyer / #118/#279 Xiaohua Zhai / #2083 Rohan Anil / #3811 Alexander Kolesnikov 增补 #1669 代表作）；`#1670 BloombergGPT: A Large Language Model for Finance` → 新 **#4956–#4964**（9：Shijie Wu / Ozan İrsoy / Steven Lu / Vadim Dabravolski / Mark Dredze / Sebastian Gehrmann / Prabhanjan Kambadur / David Rosenberg / Gideon Mann）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2027-01-01 01:xx · r701 · 01:00 时窗）**：作者 **4951** 人（编号最大 **4951**，本轮 **+10**）：`#1665 Soft Actor-Critic Algorithms and Applications` → 新 **#4942–#4950**（9：Tuomas Haarnoja / Aurick Zhou / Kristian Hartikainen / George Tucker / Sehoon Ha / Jie Tan / Vikash Kumar / Henry Zhu / Abhishek Gupta；既有 #97 Pieter Abbeel / #37 Sergey Levine 增补 #1665 代表作）；`#1666 An overview of gradient descent optimization algorithms` → 0 新（既有 #234 Sebastian Ruder 增补 #1666 代表作）；`#1667 word2vec Parameter Learning Explained` → 新 **#4951 Xin Rong**（1）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2027-01-01 01:0x · r700 · 01:00 时窗）**：作者 **4941** 人（编号最大 **4941**，本轮 **+11**）：`#1662 Efficient Transformers: A Survey` → 0 新（既有 **#1818 Yi Tay / #338 Mostafa Dehghani / #1821 Dara Bahri / #1825 Donald Metzler** 增补 #1662 代表作）；`#1663 Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate` → 新 **#4931–#4938**（8：Tian Liang / Zhiwei He / Wenxiang Jiao / Xing Wang / Yan Wang（⚠️ 与既有 #3281 Yan Wang〔Zhipu AI / CogAgent〕同名不同机构未合并）/ Rui Wang / Shuming Shi / Zhaopeng Tu；既有 #503 Yujiu Yang 增补 #1663 代表作）；`#1664 ANN-Benchmarks` → 新 **#4939–#4941**（3：Martin Aumüller / Erik Bernhardsson / Alexander Faithfull）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
@@ -1443,7 +1444,7 @@
 |:--|:--|
 | 姓名 | Lucas Beyer（比利时人 ⇒ 按英文写；X 昵称 `bl16`） |
 | 机构 | **Meta**（现；X bio 自述 `Researcher (now: Meta. ex: OpenAI, DeepMind, Brain, RWTH Aachen)`；论文发表时为 Google Research / Brain） |
-| 代表论文 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT，arXiv `2010.11929`，ICLR 2021，B 轨 #88，**二作**） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共一/共 35 位；arXiv:2407.07726v2，2024）** |
+| 代表论文 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT，arXiv `2010.11929`，ICLR 2021，B 轨 #88，**二作**） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共一/共 35 位；arXiv:2407.07726v2，2024）** · **Knowledge distillation: A good teacher is patient and consistent**（**#1669**；CVPR 2022，arXiv:2106.05237v2） |
 | 邮箱 | **未找到**（`giffmana.github.io` `404` / `lucasbeyer.net` `000` / `github.com/lucasbeyer` `404`，均实测 ⇒ 不猜、不发信） |
 | 主页 | 未核到（同上；X bio 只给匿名反馈表单，未给邮箱） |
 | X 账号 | **@giffmana**（核验：`x.com/giffmana` `HTTP 200` / 180,056 B，`og:title` = `Lucas Beyer (bl16) (@giffmana) on X`；bio 含 `now: Meta` + `ex: OpenAI, DeepMind` ⇒ **姓名/履历/领域三重一致**） |
@@ -1779,7 +1780,7 @@
 |:--|:--|
 | 姓名 | Xiaohua Zhai（主页自署 **Xiaohua Zhai (翟晓华)** ⇒ 信按**中文**写，判据 = 姓名族属 + 北京大学博士） |
 | 机构 | **Meta**（Zurich；主页 bio 自述「previously at OpenAI Zürich, Google DeepMind」—— 2026-11-14 实测） |
-| 代表论文 | Sigmoid Loss for Language Image Pre-Training（`2303.15343`，**一作**，B 轨 #118）· SigLIP 2（其本人推文提及，本线**未核一手论文** ⇒ 不单独收） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
+| 代表论文 | Sigmoid Loss for Language Image Pre-Training（`2303.15343`，**一作**，B 轨 #118）· SigLIP 2（其本人推文提及，本线**未核一手论文** ⇒ 不单独收） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** · **Knowledge distillation: A good teacher is patient and consistent**（**#1669**；CVPR 2022，arXiv:2106.05237v2） |
 | 邮箱 | **xiaohuazhai@gmail.com**（来源：本人主页 `https://sites.google.com/view/xzhai` 的 Contact 区块，HTML 把地址拆成多个 `<span>` 写作 `xiaohuazhai[at]gmail.com`，2026-11-14 21:5x 实测 `HTTP 200` / 218,511 B；按 `[at]` 规则还原） |
 | 主页 | <https://sites.google.com/view/xzhai>（`HTTP 200`） |
 | X 账号 | **@XiaohuaZhai**（核验：主页 `href` 指向 `twitter.com/xiaohuazhai`；`https://x.com/xiaohuazhai` `HTTP 200` / 165,794 B，`og:title` = `Xiaohua Zhai (@XiaohuaZhai) on X`） |
@@ -4092,7 +4093,7 @@
 |:--|:--|
 | 姓名 | Xiaohua Zhai（拼音姓名族属 ⇒ 中文；汉字写法本轮未核，不猜） |
 | 机构 | **Google DeepMind**（SigLIP 2 论文署名单位；本轮未逐页核） |
-| 代表论文 | **SigLIP 2**（`2502.14786`，B 轨 #299，末位）· SigLIP · ViT-22B · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
+| 代表论文 | **SigLIP 2**（`2502.14786`，B 轨 #299，末位）· SigLIP · ViT-22B · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** · **Knowledge distillation: A good teacher is patient and consistent**（**#1669**；CVPR 2022，arXiv:2106.05237v2） |
 | 邮箱 | **未找到**（`xiaohuazhai.com` 本轮实测 `000`；🚫 不猜） |
 | 主页 | **未找到**（候选不可达） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -4222,7 +4223,7 @@
 |:--|:--|
 | 姓名 | Xipeng Qiu（中文名邱锡鹏；拼音族属判定，汉字写法未在页内逐字核） |
 | 机构 | **复旦大学**（Fudan University；主页域 `xpqiu.github.io`，页内写明 Fudan） |
-| 代表论文 | **Scaling Laws of RoPE-based Extrapolation**（`2310.05209`，B 轨 #311，5 作 / 通讯方向）· 另有 MOSS / 中文 LLM 系列 · The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400**，27 作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 代表论文 | **Scaling Laws of RoPE-based Extrapolation**（`2310.05209`，B 轨 #311，5 作 / 通讯方向）· 另有 MOSS / 中文 LLM 系列 · The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400**，27 作；Science China Information Sciences 2025，arXiv:2309.07864v3） · **A Survey of Transformers**（**#1668**；AI Open 2022，arXiv:2106.04554v2） |
 | 邮箱 | `xpqiu@fudan.edu.cn`（**A 级**：本人主页 `https://xpqiu.github.io/` 页内 `mailto:` 明文，2026-11-21 09:0x 实测 `HTTP 200` / 33,632 B） |
 | 主页 | <https://xpqiu.github.io/> |
 | X 账号 | **未找到**（主页未见 X 链接；🚫 不猜） |
@@ -5647,7 +5648,7 @@
 |:--|:--|
 | 姓名 | Lucas Beyer（德文姓名；`语言=德语称谓+英文正文(判据=德文姓名族属 Beyer；当前无邮箱不发)`） |
 | 机构 | **Google DeepMind**（ViT 共同作者；主页 2026-11-26 在线，具体职级未核） |
-| 代表论文 | **An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale**（`2010.11929`，B 轨 #431，二作） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共一/共 35 位；arXiv:2407.07726v2，2024）** |
+| 代表论文 | **An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale**（`2010.11929`，B 轨 #431，二作） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共一/共 35 位；arXiv:2407.07726v2，2024）** · **Knowledge distillation: A good teacher is patient and consistent**（**#1669**；CVPR 2022，arXiv:2106.05237v2） |
 | 邮箱 | **未找到**（本人主页 <https://lucasb.eyer.be/> `HTTP 200` / **100,956 B** 页内无可解析邮箱；不猜、不发信） |
 | 主页 | <https://lucasb.eyer.be/>（`200` / 100,956 B） |
 | X 账号 | **`@giffmana`**（本人主页外链 `twitter.com/giffmana` + 代理抓 `x.com/giffmana` `200` / **186,636 B**，`og:title` = `Lucas Beyer (bl16) (@giffmana) on X` ⇒ 双源；本轮 X +1） |
@@ -27661,7 +27662,7 @@
 |:--|:--|
 | 姓名 | Rohan Anil（`语言=英文(判据=印度姓名族属 Rohan Anil + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十一作；DLRS 2016，arXiv:1606.07792v1） |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 十一作；DLRS 2016，arXiv:1606.07792v1） · **Knowledge distillation: A good teacher is patient and consistent**（**#1669**；CVPR 2022，arXiv:2106.05237v2） |
 | 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41879,7 +41880,7 @@
 |:--|:--|
 | 姓名 | Xiangyang Liu（`语言=中文(判据=拼音姓名族属 + 复旦大学 Fudan NLP Group 机构；未发信)`） |
 | 机构 | 论文时 Fudan NLP Group, Fudan University〔PDF 封面〕；现况未核 |
-| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十九作；Science China Information Sciences 2025，arXiv:2309.07864v3） |
+| 代表论文 | The Rise and Potential of Large Language Model Based Agents: A Survey（**#1400** 十九作；Science China Information Sciences 2025，arXiv:2309.07864v3） · **A Survey of Transformers**（**#1668**；AI Open 2022，arXiv:2106.04554v2） |
 | 邮箱 | PDF 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50282,7 +50283,7 @@
 |:--|:--|
 | 姓名 | Alexander Kolesnikov（`语言=俄文称谓问候+英文正文(判据=俄文姓名族属 + 奥地利 IST Austria 机构)；未发信`） |
 | 机构 | 论文时 IST Austria〔PDF v2 首页〕；现况未核 |
-| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 2 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
+| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 2 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** · **Knowledge distillation: A good teacher is patient and consistent**（**#1669**；CVPR 2022，arXiv:2106.05237v2） |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -66248,5 +66249,200 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：word2vec 参数学习详解（CBOW/Skip-gram 梯度推导；hierarchical softmax 与 negative sampling；统一记号 V/N/c/k；OpenAlex 1,406）→ serves pretrain / data / zhulong / harness / SLM / posttrain；未发信：xianlun 无中文版（`/abs/1411.2738`、`v1`–`v4` 404 已核）+ 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4952. Tianyang Lin（待跟踪（只建档）· A Survey of Transformers #1668 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianyang Lin（`语言=中文(判据=拼音姓名族属 Lin + 复旦大学；不因英文论文判英文)；未发信`） |
+| 机构 | 复旦大学计算机科学技术学院 / 上海市智能信息处理重点实验室（PDF v2 首页）；现况未核 |
+| 代表论文 | **A Survey of Transformers**（**#1668** 一作；AI Open 2022，arXiv:2106.04554v2） |
+| 邮箱 | PDF v2 首页明文 `tylin20@fudan.edu.cn`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1668；未发信：xianlun 无中文版（`/abs/2106.04554`、`v1`–`v4` 404 已核）+ 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4953. Yuxin Wang（待跟踪（只建档）· A Survey of Transformers #1668 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuxin Wang（`语言=中文(判据=拼音姓名族属 Wang + 复旦大学；不因英文论文判英文)；未发信`） |
+| 机构 | 复旦大学计算机科学技术学院 / 上海市智能信息处理重点实验室（PDF v2 首页）；现况未核 |
+| 代表论文 | **A Survey of Transformers**（**#1668** 二作；AI Open 2022，arXiv:2106.04554v2） |
+| 邮箱 | PDF 未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1668；未发信：xianlun 无中文版 + PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4954. Amélie Royer（待跟踪（只建档）· Knowledge distillation: A good teacher is patient and consistent #1669 共一）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amélie Royer（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Royer + 论文时 Google Research / IST Austria 博士生；不因美国机构判英文)；未发信`） |
+| 机构 | 论文时 Google Research, Brain Team / IST Austria（博士生，work done at Google；PDF v2 首页）；现况未核 |
+| 代表论文 | **Knowledge distillation: A good teacher is patient and consistent**（**#1669** 共一；CVPR 2022，arXiv:2106.05237v2） |
+| 邮箱 | 论文 PDF 仅列 `{lbeyer,xzhai,akolesnikov}@google.com`（通讯组邮箱；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1669；未发信：xianlun 无中文版（`/abs/2106.05237`、`v1`–`v4` 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4955. Larisa Markeeva（待跟踪（只建档）· Knowledge distillation: A good teacher is patient and consistent #1669 共一）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Larisa Markeeva（`语言=俄文称谓问候+英文正文(判据=俄文姓名族属 Markeeva + 论文时 Google Research / Skoltech 博士生；不因美国机构判英文)；未发信`） |
+| 机构 | 论文时 Google Research, Brain Team / Skoltech（博士生，work done at Google；PDF v2 首页）；现况未核 |
+| 代表论文 | **Knowledge distillation: A good teacher is patient and consistent**（**#1669** 共一；CVPR 2022，arXiv:2106.05237v2） |
+| 邮箱 | 论文 PDF 仅列 `{lbeyer,xzhai,akolesnikov}@google.com`（通讯组邮箱；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1669；未发信：xianlun 无中文版 + 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4956. Shijie Wu（待跟踪（只建档）· BloombergGPT #1670 共一）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shijie Wu（`语言=中文(判据=拼音姓名族属 Wu + Bloomberg；不因美国机构判英文)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 共一；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版（`/abs/2303.17564`、`v1`–`v4` 404 已核）+ 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4957. Ozan İrsoy（待跟踪（只建档）· BloombergGPT #1670 共一）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ozan İrsoy（`语言=英文兜底(判据=土耳其姓名族属 İrsoy + Bloomberg；非令列语种)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 共一；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4958. Steven Lu（待跟踪（只建档）· BloombergGPT #1670 共一）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Steven Lu（`语言=英文兜底(判据=名 Steven 英文 + 姓 Lu 歧义 + Bloomberg；判据冲突)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 共一；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4959. Vadim Dabravolski（待跟踪（只建档）· BloombergGPT #1670 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vadim Dabravolski（`语言=俄文称谓问候+英文正文(判据=俄文/东欧姓名族属 Vadim + Bloomberg；不因美国机构判英文)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 四作；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4960. Mark Dredze（待跟踪（只建档）· BloombergGPT #1670 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mark Dredze（`语言=英文(判据=英语姓名族属 + Bloomberg / Johns Hopkins University)；未发信`） |
+| 机构 | Bloomberg, New York / Computer Science, Johns Hopkins University（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 五作；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4961. Sebastian Gehrmann（待跟踪（只建档）· BloombergGPT #1670 六作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sebastian Gehrmann（`语言=德文称谓问候+英文正文(判据=德文姓名族属 Gehrmann + Bloomberg；不因美国机构判英文)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 六作；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4962. Prabhanjan Kambadur（待跟踪（只建档）· BloombergGPT #1670 七作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Prabhanjan Kambadur（`语言=英文兜底(判据=印度姓名族属 + Bloomberg；非中日韩)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 七作；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4963. David Rosenberg（待跟踪（只建档）· BloombergGPT #1670 八作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | David Rosenberg（`语言=英文(判据=英语姓名族属 + Bloomberg Toronto)；未发信`） |
+| 机构 | Bloomberg, Toronto（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 八作；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4964. Gideon Mann（待跟踪（只建档）· BloombergGPT #1670 九作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gideon Mann（`语言=英文(判据=英语姓名族属 + Bloomberg)；未发信`） |
+| 机构 | Bloomberg, New York（PDF v3 首页）；现况未核 |
+| 代表论文 | **BloombergGPT: A Large Language Model for Finance**（**#1670** 九作；arXiv:2303.17564v3，2023） |
+| 邮箱 | 论文 PDF 仅列通讯 `airesearch@bloomberg.net`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1670；未发信：xianlun 无中文版 + 仅通讯邮箱 ⇒ 只建档。 |
 
 ---
