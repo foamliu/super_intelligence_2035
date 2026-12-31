@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文观察日报 · 2027-01-01 · research 线</title>
+<style>
+  :root { --primary:#0b3d6e; --accent:#1f6feb; --bg:#f6f8fa; --card:#fff; --border:#d0d7de; --text:#1f2328; --muted:#59636e; --ok:#1a7f37; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+         color:var(--text); background:var(--bg); line-height:1.72; font-size:15px; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 20px 80px; }
+  header.hero { background:linear-gradient(135deg,#0b3d6e 0%,#1f6feb 100%); color:#fff; border-radius:14px;
+                padding:26px 30px; margin-bottom:20px; box-shadow:0 8px 24px rgba(11,61,110,.18); }
+  header.hero h1 { margin:0 0 7px; font-size:24px; }
+  header.hero .sub { font-size:14px; opacity:.95; }
+  header.hero .meta { margin-top:10px; font-size:13px; opacity:.92; }
+  .note { background:#fff8ef; border:1px solid #f0d9b5; border-left:4px solid #9a6700; border-radius:8px;
+          padding:10px 16px; font-size:13px; color:#6a4a00; margin-bottom:18px; }
+  h3.sec { color:var(--primary); border-bottom:2px solid #d8e3ef; padding-bottom:6px; margin:30px 0 16px; font-size:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:14px 0;
+          box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { font-size:16.5px; margin:0 0 10px; color:var(--primary); line-height:1.5; }
+  .card h4 { margin:0 0 10px; color:var(--primary); }
+  table.kv { border-collapse:collapse; width:100%; font-size:14px; }
+  table.kv th, table.kv td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.kv th { width:112px; background:#eef3f8; color:var(--primary); font-weight:600; white-space:nowrap; }
+  table.lines { border-collapse:collapse; width:100%; font-size:14px; }
+  table.lines th, table.lines td { border:1px solid var(--border); padding:8px 11px; text-align:left; vertical-align:top; }
+  table.lines th { background:#eef3f8; color:var(--primary); font-weight:600; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12.5px; background:#e8f0fe; color:#1a4d8f; }
+  .tag.sci { background:#eef7ee; color:#1a7f37; }
+  .tag.b { background:#f3eefc; color:#6f42c1; }
+  ul { margin:8px 0 4px 20px; padding:0; }
+  li { margin:4px 0; }
+  .small { font-size:13.5px; color:var(--muted); }
+  code { background:#f0f3f6; padding:1px 5px; border-radius:4px; font-size:13px; }
+  details { border:1px dashed var(--border); border-radius:10px; padding:8px 14px; margin:12px 0; background:#fbfcfe; }
+  details summary { cursor:pointer; font-weight:600; color:var(--primary); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>论文观察日报 · 2027-01-01</h1>
+  <div class="sub">research 线 · 双轨（A 最新论文 50% / B 经典论文 50%）· <b>r699（00:00 时窗 · 新日第一轮）</b> · A 轨 5/5 · B 轨 +3 → 1661（#1659–#1661）；作者网 4930（X 252）；发信 413（今日 0/36）· 回信 0 新（IMAP 122；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31 封/30 人 ≈7.51%）· 每日译介 0 新（今日 0/2 待办）· 每日视频今日 0/1 待办</div>
+  <div class="meta">今日进度：A 轨 <b>5 / 5</b> ｜ B 轨 <b>+3 → 1661</b> ｜ 作者网 <b>4930</b>（X 252；r699 +59）｜ 发信 <b>413</b>（今日 0/36）｜ 回信 <b>0 新</b>（IMAP 122；实质 27 封/26 人 ≈6.54% + 婉拒 4 + 自动 1 = 31/30 ≈7.51%）｜ 每日译介 <b>0 / 2</b> ｜ 每日视频 <b>0 / 1</b></div>
+</header>
+
+<div class="note">⚠️ 推荐 = 待读线索，非结论；<b>所有数字为作者自报，本线未复现</b>。每条推荐均实测 arXiv abs 页 HTTP 200 + XML + 真实 published，PDF 下载 v1 核对摘要/表格。引用图/数字请标注原论文出处；本页仅做研究线索整理，不构成技术结论。</div>
+
+<h3 class="sec">A 轨 · 今日 5 篇推荐（r699 一次收满 5/5）</h3>
+
+<div class="card">
+  <h2>1. Continual Self-Improvement for Personal Agents</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>提出数据无关的 agentic RSI 框架：同一共享策略同时当 proposer 与 solver，在隔离可执行环境造题；用 knowledge tree 课程初始化 + 本地嵌入种子采样 + 用户上下文防止主题塌缩，并有可选参数记忆模块 Memory Pendant（token 级路由）。任务构造走 artifact-first（沙箱造 artifact → API 模型写 Python verifier → mutation testing 后写题面）；重置工作区 rollout 通过率驱动 shifted-Gaussian 难度奖励峰值约 <b>25%</b>（8 次中 2 次）+ 组内新颖度；proposer/solver 轨迹用 GRPO 联合优化。自演化 Qwen3 instruct <b>4B/8B/14B</b> 在 10 个基准平均提升 <b>+1.73 / +0.94 / +0.75</b> 个百分点（4B 十项全升）；PersonalWAB 四选一共享 adapter +；100 用户各自历史微调平均配对增益 <b>+3.33</b> 个百分点。局限：技术报告；API 模型参与 verifier/题面草拟；作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Junming Liu · Zhicheng Zhang · Gongsheng Li 等 5 位（+ Yuze Zhao · Yingda Chen；ModelScope；PDF v1 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；21 页 / 12,383 词；PDF 0.78MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.AI</code> · <span class="tag">借鉴</span> · personal agent / recursive self-improvement / RLVR / proposer–solver / GRPO / Memory Pendant</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.46397">arxiv.org/abs/2612.46397v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / posttrain / zhulong / data</b>（并可为 designflow 借鉴 artifact-first 验证闭环）：对应 V7 §09「经验先验证再入长期知识」——mutation testing 判 verifier、held-out 验证、失败案例记录（pr-world-smoke-3）可抄成实验协议；作者自报、未复现。</td></tr>
+  </table></div>
+
+<div class="card">
+  <h2>2. Patches Hide Tests to Write: Deriving Trainable Test-Generation Tasks from Existing SWE Environments</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>把已有 issue-resolution 实例的「补丁」与「测试」互换角色，零标注成本得到测试生成任务（SWE-Flip）；针对只验 fail-to-pass 可被空壳测试骗过，提出更严判据：提交测试须在坏快照与<b>损坏补丁快照</b>上失败、在修复快照与<b>语义等价改写快照</b>上通过。三个来源共转换 <b>30,605</b> 条、<b>23,520</b> 条通过 verifier 审计（Scale-SWE 6,956 / SWE-smith-py 13,250 / R2E-Gym 3,314；覆盖 888/107/13 个仓库）。约 <b>480</b> 条任务、<b>40</b> 步联合 RL 把 Qwen3.5-9B 的 SWE-bench Verified 从 <b>48.2%→54.1%</b>、SWE-bench Pro 25.0%→26.8%、TDD-Bench Verified <b>38.2%→43.7%</b>（联合优于单任务；test-only 51.0/39.7、resolution-only 48.5/24.0；丢弃无 reward variance 的组会删 53% resolution 组与 39% test-generation 组）。局限：仅 Python 仓库；作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Dian Xie · Weibin Li · Shikun Feng 等 4 位（+ Hanchao Yu；The Hong Kong University of Science and Technology (Guangzhou) / Baidu；PDF v1 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；17 页 / 10,742 词；PDF 0.56MB；ICLR 2027）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · SWE agent / test generation / fail-to-pass / 可执行反馈 / RL</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.46058">arxiv.org/abs/2612.46058v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>harness / designflow / data / posttrain</b>：① 给 coding/harness 线「测试质量」具体判分协议（损坏补丁 + 等价改写 双检查）；② 为 designflow 造题提供零标注任务翻转模板（问题↔测试）；③ 约 480 任务即得 +5.9pp 的 RL 数据效率口径；作者自报、未复现。</td></tr>
+  </table></div>
+
+<div class="card">
+  <h2>3. Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>研究 MoE 语言模型 expert 内通道剪枝中「容量该分给谁」。提出 <b>HARP</b>，把容量分配与通道选择解耦：无校准的分层容量分配器 <b>HCA</b> 仅由预训练权重集中度推导层/专家优先级，在精确全局预算下分配 3 个硬件对齐宽度档（64 通道对齐，Δ=128；支持 Channel-SP/WandaStd/ENP）。Qwen3 / Qwen3.6 / DeepSeek-V2-Lite 上 50% 剪枝：HCA 相对均匀分配在 3 个 scorer 上提升平均保留性能 MRP <b>9.2–15.9</b> 个百分点；Routing-Freq 的 held-out 文本 KL 更低但数学+代码落后 HARP <b>26.1 / 33.9</b> 点；可选 SP rank anchoring 在 48 个校准设置中 46 个改善 MRP；单张 NVIDIA H20 省 <b>27–30 GiB</b>，prefill <b>1.13–1.26×</b>、端到端 <b>1.02–1.21×</b>（batch 1–16）。局限：仅 8 个英文基准，未覆盖多语言/长上下文；一次性剪枝不做训练；作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Xinpei Gao（University of Science and Technology of China (USTC)；PDF v1 首页）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-29（v1；17 页 / 10,040 词；PDF 0.57MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> · MoE / intra-expert channel pruning / 容量分配 / HARP / HCA / 硬件对齐</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.46404">arxiv.org/abs/2612.46404v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>SLM / zhulong / pretrain / harness</b>：① 给 MoE 剪枝/压缩实验一个「分配 vs 选择解耦」预注册设计；② 提供 MRP/KL 不一致反例（别用 KL 当唯一定量）；③ H20 显存/吞吐数字可作成本对照；作者自报、未复现。</td></tr>
+  </table></div>
+
+<div class="card">
+  <h2>4. YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>在有限算力（64× A800 + 16–32 Ascend NPU）下把 2.42B dense YuLan-Mini 渐进转换成 <b>34B 总参 / 2B 激活</b>的 MoE（56 层，192 routed experts top-4 + 1 shared；hidden 2,048；vocab 99,000）；三阶段：linear attention conversion（GDN）→ MoE upcycling（含 100B tokens KL 蒸馏）→ long-context CPT（32K→512K，约 981B tokens，外加 agent CPT 11.4B）；最后把剩余 7 层 GQA 转 QSA（约 5.3B tokens），最终 <b>49 GDN + 7 QSA</b>、支持 <b>512K</b>；总约 <b>1T</b> 额外训练 tokens。数学/代码有竞争力、agentic 基准较强：SWE-bench Verified 38.75 / GAIA 60.00 / BFCL v4 54.29 / τ²-Bench 56.00（Terminal-Bench 2.1 仅 8.99）；512K 时端到端吞吐较 full-GQA <b>4.21×</b>、较 Qwen3-30B-A3B <b>6.57×</b>，KV-cache 并发 27.25 vs 3.89。局限：团队技术报告、部分基准为子集（SWE 80 / GAIA 50）；作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>YuLan Hybrid Team（PDF 列 Project Leads / Core Contributors / Supervisors；通讯 Yiwen Hu / Wayne Xin Zhao；项目仓库 RUCAIBox/YuLan-Hybrid）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-27（v1；49 页 / 26,635 词；PDF 1.37MB）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.CL</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · MoE / 混合线性+稀疏注意力 / GDN / QSA / 512K 上下文 / 渐进式架构转换</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.43935">arxiv.org/abs/2612.43935v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / zhulong</b>（并涉 data/posttrain/harness/SLM）：渐进式架构转换 + 长上下文课程 + 稀疏注意力转换的预算/数据配比可供预注册；512K 吞吐与 KV 并发指标可做 zhulong 成本口径；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：大学团队用 64 张 A800 训出 34B 模型，能读 51 万字上下文</li>
+      <li><b>一句话事实</b>：YuLan 团队把 2.4B 小模型逐步改造成 34B 总参/2B 激活的 MoE 混合注意力模型，支持 512K token 上下文，作者自报吞吐比同尺寸模型快 4.21×。</li>
+      <li><b>可用数字</b>：34B 总参 / 2B 激活 / 56 层 / 49 GDN + 7 QSA → 摘要与 §2；约 1T 额外训练 tokens → 摘要；64× A800 + 16–32 Ascend NPU → Figure 1 与 §1；512K 上下文 → 摘要；端到端吞吐 4.21× full-GQA / 6.57× Qwen3-30B-A3B → §4/Figure 1b；SWE-bench Verified 38.75 / GAIA 60.00 / BFCL v4 54.29 / τ²-Bench 56.00 → 总结表格（PDF 第 31 页）。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1（PDF 第 2 页，模型概览与 512K 吞吐曲线）；引用请标注：YuLan Hybrid Team, YuLan-Hybrid, arXiv 2612.43935。</li>
+      <li><b>一手信源</b>：YuLan Hybrid Team（RUCAIBox/YuLan-Hybrid）· 通讯 Yiwen Hu / Wayne Xin Zhao · <a href="https://arxiv.org/abs/2612.43935">arXiv abs</a></li>
+      <li><b>话题点</b>：算力不多也能把开源模型做到 512K 长上下文，而且把训练/推理成本账本写得很细——对「算力受限团队怎么追长上下文」是可借鉴样本。</li>
+      <li><b>不适合发的理由</b>：预印本技术报告、作者自报未复现；团队论文非个人代表；部分评测用子集（SWE 80 / GAIA 50）；Terminal-Bench 2.1 仅 8.99 不均衡。</li>
+    </ul>
+  </details></div>
+
+<div class="card">
+  <h2>5. When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing</h2>
+  <table class="kv">
+    <tr><th>中文一句话</th><td>证明 Switch top-1 MoE 常用的辅助负载均衡损失 <code>L_sw = N Σ_i f_i P_i</code> 并非在均匀路由时取最小值 1；对 N≥3 的精确下确界为 <b>N/⌊(N+1)²/4⌋ = (4+o(1))/N</b>（N=64 时 64/1056≈0.0606），由「约一半专家闲置、其余均分 token，且 soft 质量分给已选+闲置专家」达到；刻画全部极值硬负载。在 Switch Transformer / Qwen / DeepSeek / LLM-jp / Trinity / Marco 多个公开 MoE 层实测到 L&lt;1 且存在零分配但 soft mass 高于均匀的死专家（如 Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 零分配、mean soft mass 0.016759 &gt; 1/64=0.015625、Pearson r=-0.401；DeepSeek-V3 layer 3 L8=0.97665 r=-0.158）；受控训练实验同样出现 L&lt;1 与负 hard-soft 相关。所有定理 Lean 4 形式化。局限：主要是诊断性理论结果，不直接给出新正则；作者自报未复现。</td></tr>
+    <tr><th>作者/机构</th><td>Kehan Liu · Zhaoyun Chen · Jingxi Wu 等 5 位（+ Xinqi Chen · Xianquan Yan；National University of Singapore；PDF v1 首页；通讯明文邮箱 yanx@u.nus.edu〔仅记录，未发信〕）</td></tr>
+    <tr><th>提交/更新</th><td>2026-12-30（v1；24 页 / 13,272 词；PDF 1.20MB；ICLR 2027）</td></tr>
+    <tr><th>分类 + 标签</th><td><code>cs.LG</code> · <span class="tag">借鉴</span> <span class="tag sci">科普</span> · MoE / Switch 路由 / 负载均衡辅助损失 / 死专家 / 形式化验证 / Lean 4</td></tr>
+    <tr><th>arXiv abs</th><td><a href="https://arxiv.org/abs/2612.49105">arxiv.org/abs/2612.49105v1</a></td></tr>
+    <tr><th>推荐理由</th><td>直接服务 <b>pretrain / zhulong</b>：MoE 训练监控须从「L_sw 接近 1」换成死专家计数/硬负载熵 + soft mass 分离诊断；可作为 load-balancing 实验反例基线；作者自报、未复现。</td></tr>
+  </table>
+  <details class="news-ready">
+    <summary>📰 news_ready · 可发头条</summary>
+    <ul>
+      <li><b>大众标题</b>：AI 训模型的「均衡奖励」有漏洞：分数越低，死掉的专家越多</li>
+      <li><b>一句话事实</b>：研究者证明 MoE 常用负载均衡损失的最小值不是 1 而是约 4/N，并在 Qwen、DeepSeek 等 6 类开源模型中发现损失低于 1 时存在完全没分到任务的「死专家」。</li>
+      <li><b>可用数字</b>：N≥3 时下确界 N/⌊(N+1)²/4⌋=(4+o(1))/N → 摘要/Theorem 4.1；N=64 时 64/1056≈0.0606 → §4；Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 在 1,048,576 tokens 中零分配、mean soft mass 0.016759 &gt; 0.015625、r=-0.401 → §6/Figure 2；DeepSeek-V3 layer 3 L8=0.97665、r=-0.158 → Table 1；6 类公开模型均见 L&lt;1 → 摘要/Table 1。作者自报，未复现。</li>
+      <li><b>配图</b>：Figure 1（PDF 第 3 页，N=8 的极值构造与损失几何）；引用请标注：Kehan Liu et al., When a Load-Balancing Loss Rewards Dead Experts, arXiv 2612.49105。</li>
+      <li><b>一手信源</b>：National University of Singapore · Kehan Liu / Zhaoyun Chen / Jingxi Wu 等 · <a href="https://arxiv.org/abs/2612.49105">arXiv abs</a></li>
+      <li><b>话题点</b>：训练大模型时常用的「专家负载均衡」指标可能反着奖励摆烂——损失更漂亮，反而有专家彻底没活干。</li>
+      <li><b>不适合发的理由</b>：理论论文、作者自报未复现；观测在部分选定层；不直接提供修复正则的方法。</li>
+    </ul>
+  </details></div>
+
+<h3 class="sec">B 轨 · 今日经典（+3 → 1661 · #1659–#1661）</h3>
+
+<div class="card">
+  <h4>#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Shailja Thakur · Baleegh Ahmad · Zhenxing Fan 等 8 位（+ Hammond Pearce · Benjamin Tan · Ramesh Karri · Brendan Dolan-Gavitt · Siddharth Garg；New York University / University of Calgary）</td></tr>
+    <tr><th>出处</th><td>DATE 2023；DOI 10.23919/DATE56975.2023.10137086；arXiv:2212.11140v1（2022-12-13，cs.PL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>355</b> · Crossref <b>185</b>（DOI 10.23919/DATE56975.2023.10137086） · Semantic Scholar 429（查询日 2027-01-01，禁跨源比较）— 按「本领域权威 / LLM-for-EDA 基准」收</td></tr>
+    <tr><th>一句话贡献</th><td>从 GitHub 开源仓库 + <b>70</b> 本 Verilog 教材构造约 <b>400 MB</b> Verilog 训练语料，微调 5 个 LLM（MegatronLM-355M / CodeGen-2B/6B/16B / code-davinci-002）；设计 <b>17</b> 道 Verilog 题（basic/intermediate/advanced × 描述级别 L/M/H）+ 功能测试台 + Icarus Verilog v11.0 编译流水线；微调后整体语法正确 <b>25.9%</b>、功能正确 <b>6.5%</b>，CodeGen-16B 功能上胜 Codex。PDF 7 页 / 6,662 词。</td></tr>
+    <tr><th>与我们工作的关系</th><td>designflow（主）HDL 造题与评测 · harness（主）编译+功能测试判分 · data（主）Verilog 语料 · posttrain（主）领域微调 · zhulong（辅）采样/温度成本 · pretrain（辅）领域语料 · SLM（次）2B/355M 基线；vision：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Wenlong Huang · Fei Xia · Ted Xiao 等 17 位（+ Harris Chan · Jacky Liang · Pete Florence · Andy Zeng · Jonathan Tompson · Igor Mordatch · Yevgen Chebotar · Pierre Sermanet · Noah Brown · Tomas Jackson · Linda Luu · Sergey Levine · Karol Hausman · Brian Ichter；Robotics at Google）</td></tr>
+    <tr><th>出处</th><td>CoRL 2022（OpenAlex pp.1769–1782）；arXiv:2207.05608v1（2022-07-12，cs.RO）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,210</b> · Crossref 404（arXiv DOI 无记录；PMLR 无 DOI） · Semantic Scholar 429（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>冻结 LLM 规划器 + 闭环语言反馈（成功检测 / 场景描述 / 物体识别 / 人类反馈）形成 inner monologue，无需额外训练即可重试/重规划；Ravens 8 任务（pick-and-place Object+Scene 94%）、真实 UR5e 拾放 Object+Success 总成功率 <b>90%</b> vs 纯 LLM <b>20%</b>、真实移动操作 120 试含扰动 30.8%→<b>60.4%</b>。PDF 25 页 / 15,520 词（10.8MB >5MiB 仅 /tmp）。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）闭环反馈/重规划 · vision（主）感知反馈接口 · zhulong（主）长程恢复与成本 · posttrain（辅）反馈条件化 vs 微调 · data（辅）轨迹+反馈 schema · pretrain（次）冻结 LLM 边界 · SLM（次）小模型规划 · designflow（辅）验证闭环类比。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1661 Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Yu-Hsin Chen · Tien-Ju Yang · Joel Emer · Vivienne Sze（论文时 MIT / NVIDIA）</td></tr>
+    <tr><th>出处</th><td>IEEE JETCAS 2019，vol.9 no.2 pp.292–308；DOI 10.1109/JETCAS.2019.2910232；arXiv:1807.07928v2（2018-07-10 / v2 2019-05-20，cs.DC）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,472</b> · Crossref <b>1,067</b>（DOI 10.1109/JETCAS.2019.2910232） · Semantic Scholar 429（查询日 2027-01-01，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>面向紧致/稀疏移动端 DNN 的分层 mesh NoC + Row-Stationary 数据流 + 压缩域稀疏执行；65nm CMOS 稀疏 MobileNet <b>1,470.6 inferences/s</b>、<b>2,560.3 inferences/J</b>，较原 Eyeriss 12.6× 更快 / 2.5× 更省能；稀疏 AlexNet 42.5× / 11.3×。PDF 21 页 / 19,229 词。</td></tr>
+    <tr><th>与我们工作的关系</th><td>zhulong（主）架构/数据流/能耗口径 · designflow（主）数据流与映射设计空间 · SLM（主）移动端小模型加速基线 · vision（辅）稀疏 CNN 推理 · harness（辅）硬件指标口径 · pretrain（辅）稀疏训练；data：无直接建议。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">作者网 / 发信 / 回信 / 译介 / 视频（r699）</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>作者网</td><td><b>+59 → 4930</b>（X 252 不变）：A 轨新 50 位（#4872–#4921：Continual Self-Improvement 5 / SWE-Flip 3〔既有 #2045 Shikun Feng 增补〕/ HARP 1 / YuLan-Hybrid 36（含 3 位 Project Lead；⚠️ 同名未合并 #4887 Xi Chen、#4892 Jie Chen；既有 #575 Wayne Xin Zhao / #4666 Ji-Rong Wen 增补）/ Switch loss 5）；B 轨新 9 位（#1659 → Baleegh Ahmad / Zhenxing Fan；#1660 → Ted Xiao / Jonathan Tompson / Yevgen Chebotar / Pierre Sermanet / Noah Brown / Tomas Jackson / Linda Luu；#1661 → 0 新）；既有 #192/#191/#203/#436/#1810/#497/#3083/#3084/#3124/#3082/#47/#3087/#2410/#3086/#37/#528/#1521/#4375/#1522/#1523/#575/#4666 增补代表作；均只建档，X 未找到（不猜）。</td></tr>
+  <tr><td>发信</td><td><b>+0 → 413</b>（今日 0/36）：守 §4.5——本轮新 A 五篇 + B 三篇的 xianlun `/abs` 与 `v1`–`v4` 均 <code>404</code> ⇒ 无中文版 ⇒ 不发信；DO_NOT_EMAIL 0 命中。</td></tr>
+  <tr><td>回信</td><td>0 新：IMAP 只读复核（<code>imap.yeah.net:993</code> + <code>~/.hr_smtp</code>〔未打印凭据〕+ <code>select readonly</code> + <code>BODY.PEEK</code>）INBOX <b>122</b>（较 r698 的 126 少 4 = 服务端清理/重编号；msg113–122 阿里云/阿里招聘/Ultralytics/PyPI 通知，非回信；msg115 张晋源回 #305 / ARG 2612.11646 已落盘；msg111 Renjie Zhao 回 #377 / PCBUnit 2612.27211 已落盘）⇒ 实质 <b>27 封/26 人 ≈6.54%</b> + 婉拒 4 + 自动 1 = <b>31 封/30 人 ≈7.51%</b>（31/413）。</td></tr>
+  <tr><td>每日译介</td><td>0 新（今日 0/2 待办；<code>0807.3917v1</code> 仍 BLOCKED 缺 <code>pstricks.tex</code>）。</td></tr>
+  <tr><td>每日视频</td><td>今日 0/1 待办（12-26 已完成 <code>2612.41332</code>，待发布）。</td></tr>
+</table>
+
+<h3 class="sec">对各线的可执行建议（6 线 · r699 增量）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议</th></tr>
+  <tr><td><b>pretrain</b></td><td>① MoE 路由监控把「L_sw≈1」换成死专家计数/硬负载熵 + soft mass 分离，并在 Switch/Qwen/DeepSeek 同配置抽查，记录硬-soft Pearson r（#2612.49105）；② 34B-A2B 渐进式转换（dense→GDN→MoE upcycling→QSA，~1T CPT tokens，32K→512K 课程）做预注册对照，记录每阶段 token 预算与 KL 蒸馏（100B）（#2612.43935）；③ MoE 剪枝实验登记 weight-concentration HCA 与 3 档硬件对齐宽度（64 对齐/Δ=128）及 MRP 指标（#2612.46404，次）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 为感知反馈定义统一 schema（可见对象/消失对象/子目标进度 + 时间戳/置信度），按「开环 vs Object/Scene/Success 反馈」做消融，报告下游任务成功率（#1660）；② 视觉塔稀疏/压缩实验记录稀疏率与硬件前提，分列吞吐 infer/s 与能效 infer/J（#1661，次）；③ EDA 感知结果落成 Engineering State 时可复用 #1660 的文本反馈字段设计（推断，需本地验证）。</td></tr>
+  <tr><td><b>harness</b></td><td>① coding agent 评测增加「测试质量」子项：提交测试须在坏快照+损坏补丁快照失败、修复快照+语义等价改写快照通过（#2612.46058 / #1659）；② agent 闭环实验固定四类反馈开关（成功/场景/对象/人类）与分母（重试次数、步数），做开环 vs 闭环对照（#1660）；③ MoE 剪枝评测卡固定 8 任务 MRP + per-task 分数 + 校准语料，报告 MRP 而非只用文本 KL（#2612.46404）。</td></tr>
+  <tr><td><b>data</b></td><td>① Verilog 数据卡登记 GitHub 语料 ~50K 文件 + 70 本教材 400MB 的来源/抽取/去重/许可，做仅 GitHub vs +教材对照（#1659）；② 测试生成数据卡记录源实例（Scale-SWE/SWE-smith-py/R2E-Gym）、转换/审计通过率（30,605→23,520）与仓库覆盖（888/107/13）（#2612.46058）；③ 自演化任务数据记录 mutation testing 判 verifier、难度奖励目标 25% 与用户上下文来源（#2612.46397，次）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 长上下文成本口径分列 49 GDN + 7 QSA、512K、512K KV 并发 27.25 vs 3.89、E2E 吞吐 4.21×/6.57× 与硬件（64× A800 / Ascend NPU）（#2612.43935）；② 稀疏加速对照登记 65nm、batch=1、稀疏率、infer/s 与 infer/J，禁止跨工艺横比（#1661）；③ 剪枝成本表分列 HCA 3 档宽度、H20 省 27–30 GiB、prefill 1.13–1.26× 与 E2E 1.02–1.21×，并单列校准开销（#2612.46404）。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 造题卡固定 17 题×3 难度×3 描述级别 + testbench + 编译工具版本（Icarus Verilog v11.0），同时报编译/功能通过率（#1659）；② 复用 issue↔测试角色互换做零标注 HDL 测试生成，采用「损坏补丁+等价改写」双检查（#2612.46058）；③ 把编译/仿真结果以结构化语言反馈回注 agent 循环，记录重试次数与无效仿真减少（#1660，次）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① agent RSI 方案预注册 mutation-tested verifier + shifted-Gaussian 难度奖励（峰值 25%）+ GRPO 联合 proposer/solver，记录失败案例（#2612.46397）；② 领域微调基线登记模型规模（355M–16B）、温度/n 网格与语法+功能双指标（#1659）；③ 联合 RL 时分别报告 resolution-only / test-gen-only / joint 三臂（#2612.46058）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 端侧 DNN 加速对照固定 batch=1、65nm 或目标工艺、稀疏率，报 infer/s、infer/J 与精度（#1661）；② 2B/355M 级 Verilog 微调纳入轻量基线（#1659）；③ 剪枝对照纳入 Qwen3-A3B / DeepSeek-V2-Lite 50% 档，报告 MRP + 显存 + TTFT（#2612.46404）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r699 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r699 增量</td><td>A 轨：15/15 查询 <code>HTTP 200</code> + <code>application/atom+xml</code>；kept 274 / dropped 302；5 篇与 SEEN / papers.jsonl / TOP_K / 近 7 天 daily 查重 0；abs 5/5 <code>200</code>（42,105 / 43,298 / 42,082 / 41,119 / 43,183 B）；PDF 5/5 <code>200</code>（21 / 17 / 17 / 49 / 24 页；12,383 / 10,742 / 10,040 / 26,635 / 13,272 词）；SEEN 5906 → 5911，papers 582 → 587。B 轨 +3 → 1661（#1659 Verilog RTL benchmark / #1660 Inner Monologue / #1661 Eyeriss v2）；OpenAlex 3/3 <code>200</code>（355 / 2,210 / 1,472）；Crossref：arXiv DOI 3/3 <code>404</code>，按题名补查命中 2/3（#1659 DOI 10.23919/DATE56975.2023.10137086 = 185；#1661 DOI 10.1109/JETCAS.2019.2910232 = 1,067；#1660 CoRL/PMLR 无 DOI）；Semantic Scholar 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（42,279 / 45,103 / 45,441 B）；PDF 3/3 <code>200</code>（7 / 25 / 21 页；6,662 / 15,520 / 19,229 词；#1660 10,805,774 B &gt;5MiB 仅 /tmp）；归档 #1645–#1648 后 PAPERS <b>5,202,532 B</b> &lt; 5 MiB（余 40,348 B）；AUTHORS <b>5,222,076 B</b> &lt; 5 MiB（余 20,804 B）；xianlun 八篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +59 → 4930；发信 413；IMAP 122（较 r698 少 4=重编号；0 实质回信）。</td></tr>
+</table>
+
+<footer>
+  research 线 · <code>research/daily/2027-01-01.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜ 生成：2027-01-01 00:2x CST（r699 · 00:00 时窗）
+</footer>
+</div>
+</body>
+</html>

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 > **当前计数（2026-12-31 23:0x · r698 · 23:00 时窗）**：作者 **4871** 人（编号最大 **4871**，本轮 **+29**）：`#1656 Waymo Open Dataset` → 新 **#4843–#4863**（21：Pei Sun / Henrik Kretzschmar / Xerxes Dotiwalla / Aurélien Chouard / Vijaysai Patnaik / Paul Tsui / James Guo / Yin Zhou（⚠️ 与既有 #4543 Yin Zhou〔Apple/VoxelNet〕同名不同机构未合并）/ Yuning Chai / Benjamin Caine / Jiquan Ngiam / Hang Zhao / Aleksei Timofeev / Scott Ettinger / Maxim Krivokon / Amy Gao / Aditya Joshi / Sheng Zhao（⚠️ 与既有 #2679 Sheng Zhao〔Microsoft〕同名不同机构未合并）/ Shuyang Cheng / Yu Zhang（⚠️ 与既有 #2001 Yu Zhang〔Google/Conformer〕同名不同机构未合并）/ Dragomir Anguelov；既有 #1167 Vijay Vasudevan / #2002 Wei Han / #605 Jonathon Shlens / #1157 Zhifeng Chen 增补 #1656 代表作）；`#1657 Video Swin Transformer` → 新 **#4864 Stephen Lin**（1；既有 #161 Ze Liu / #2999 Jia Ning / #2916 Yue Cao / #2998 Yixuan Wei / #2915 Zheng Zhang / #2093 Han Hu 增补 #1657 代表作）；`#1658 OmniQuant` → 新 **#4865–#4871**（7：Wenqi Shao / Mengzhao Chen / Zhaoyang Zhang / Peng Xu（⚠️ 与既有 #3085 Peng Xu〔Robotics at Google / Code as Policies〕同名不同机构未合并）/ Lirui Zhao / Zhiqian Li / Kaipeng Zhang；既有 #2271 Peng Gao / #2276 Yu Qiao / #534 Ping Luo 增补 #1658 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> **当前计数（2027-01-01 00:1x · r699 · 00:00 时窗）**：作者 **4930** 人（编号最大 **4930**，本轮 **+59**）：A 轨 5 篇 → 新 50 位（`#4872–#4921`：Continual Self-Improvement for Personal Agents `2612.46397` → 新 **#4872–#4876**（5：Junming Liu / Zhicheng Zhang / Gongsheng Li / Yuze Zhao / Yingda Chen）；Patches Hide Tests to Write `2612.46058` → 新 **#4877–#4879**（3：Dian Xie / Weibin Li / Hanchao Yu；既有 #2045 Shikun Feng 增补）；Where Should Capacity Go? `2612.46404` → 新 **#4880 Xinpei Gao**（1）；YuLan-Hybrid `2612.43935` → 新 **#4881–#4916**（36 位贡献者；⚠️ 同名未合并 #4887 Xi Chen〔既有 #2117/#4690〕、#4892 Jie Chen〔既有 #4232〕；既有 #575 Wayne Xin Zhao / #4666 Ji-Rong Wen 增补）；When a Load-Balancing Loss Rewards Dead Experts `2612.49105` → 新 **#4917–#4921**（5：Kehan Liu / Zhaoyun Chen / Jingxi Wu / Xinqi Chen / Xianquan Yan；通讯明文邮箱仅记录））；B 轨 3 篇 → 新 9 位（`#1659` Verilog RTL benchmark `2212.11140` → 新 **#4922 Baleegh Ahmad / #4923 Zhenxing Fan**（2）；`#1660` Inner Monologue `2207.05608` → 新 **#4924–#4930**（7：Ted Xiao / Jonathan Tompson / Yevgen Chebotar / Pierre Sermanet / Noah Brown / Tomas Jackson / Linda Luu）；`#1661` Eyeriss v2 `1807.07928` → 0 新）；既有 **#192/#191/#203/#436/#1810/#497/#3083/#3084/#3124/#3082/#47/#3087/#2410/#3086/#37/#528/#1521/#4375/#1522/#1523/#575/#4666/#2045** 等增补代表作；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > **当前计数（2026-12-31 22:0x · r697 · 22:00 时窗）**：作者 **4842** 人（编号最大 **4842**，本轮 **+20**）：`#1653 SemDeDup` → 新 **#4823–#4825**（3：Amro Abbas / Kushal Tirumala / Dániel Simig；既有 #3815 Surya Ganguli / #1913 Ari S. Morcos 增补 #1653 代表作）；`#1654 DeepSeek-Coder-V2` → 新 **#4826–#4833**（8：Runxin Xu / Wangding Zeng / Zihui Gu / Zhibin Gou / Aixin Liu / Xuan Lu / Qinyu Chen / Yukun Li（DeepSeek-AI；⚠️ 与既有 #2044 Yukun Li（ERNIE）同名不同机构未合并）；既有 #82/#2884/#240/#2849/#2868/#241/#2860/#2812/#2839/#2802/#2865/#2806/#2809/#2875/#2842/#2862/#2914/#2819/#2855/#2850/#2803/#2861/#2816/#2869/#2810/#2814/#2857/#2807/#2825/#2880/#2847/#2838/#2828 增补 #1654 代表作）；`#1655 Qwen2-Audio` → 新 **#4834–#4842**（9：Yunfei Chu / Jin Xu / Qian Yang / Haojie Wei / Xipin Wei / Zhifang Guo / Yichong Leng / Yuanjun Lv / Jinzheng He；既有 #135 Junyang Lin / #2967 Chang Zhou / #3097 Jingren Zhou 增补 #1655 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
@@ -717,7 +718,7 @@
 |:--|:--|
 | 姓名 | Sergey Levine |
 | 机构 | **UC Berkeley**（EECS 副教授）· **Physical Intelligence** 联合创始人 |
-| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 16 位，arXiv API 18 人全量核对）· RT 系列 / 机器人学习 · **Offline Reinforcement Learning as One Big Sequence Modeling Problem（#1348 末位；NeurIPS 2021 spotlight，arXiv:2106.02039v4）** · **Offline Reinforcement Learning with Implicit Q-Learning（#1350 末位；ICLR 2022，arXiv:2110.06169v1）** |
+| 代表论文 | OpenVLA（arXiv `2406.09246`，作者列表第 16 位，arXiv API 18 人全量核对）· RT 系列 / 机器人学习 · **Offline Reinforcement Learning as One Big Sequence Modeling Problem（#1348 末位；NeurIPS 2021 spotlight，arXiv:2106.02039v4）** · **Offline Reinforcement Learning with Implicit Q-Learning（#1350 末位；ICLR 2022，arXiv:2110.06169v1）** · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 15 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | **未找到**（个人页 `people.eecs.berkeley.edu/~svlevine/` 实测 `200` / 12,481 B，`Email:` 后是 `toggle_vis('email')` 的**招生说明**，无实际地址；页面不公开邮箱） |
 | 主页 | <https://people.eecs.berkeley.edu/~svlevine/>（实测 `200`） |
 | X 账号 | **@svlevine**（`200`；bio = `Associate Professor at UC Berkeley / Co-founder, Physical Intelligence`，与身份一致） |
@@ -849,7 +850,7 @@
 |:--|:--|
 | 姓名 | Pete Florence（美国人 ⇒ 信按英文写） |
 | 机构 | **Generalist AI**（联合创始人 & CEO）；前 Google DeepMind（Senior Research Scientist）；MIT CS PhD（导师 Russ Tedrake） |
-| 代表论文 | RT-2（arXiv `2307.15818`，54 位作者中第 13 位，核心作者之一）· RT-1 系列 · kPAM · **Code as Policies: Language Model Programs for Embodied Control（#1386 七作；ICRA 2023，arXiv:2209.07753v4）** |
+| 代表论文 | RT-2（arXiv `2307.15818`，54 位作者中第 13 位，核心作者之一）· RT-1 系列 · kPAM · **Code as Policies: Language Model Programs for Embodied Control（#1386 七作；ICRA 2023，arXiv:2209.07753v4）** · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 6 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | **pete.florence@gmail.com**（来源：本人主页 `Email: <code>pete dot florence at gmail dot com</code>` 的防爬写法还原；`HTTP 200` / 47,238 B 实测） |
 | 主页 | <https://www.peteflorence.com>（`200` / 47,238 B） |
 | X 账号 | **@peteflorence**（核验：主页 `href="https://x.com/peteflorence"`；<https://x.com/peteflorence> `200`，`<title>` = `Pete Florence (@peteflorence) / X`，bio = `Co-Founder &amp; CEO @GeneralistAI`） |
@@ -1910,9 +1911,6 @@
 | X 账号 | **@infwinston**（本人主页 `href="https://twitter.com/infwinston"`；**未做 `og:title` 二次核验 ⇒ 不计入已核验 106**） |
 | 状态 | **待跟踪**（无可用邮箱；同论文合作者 Lianmin Zheng 已于 2026-11-15 收第 52 封 ⇒ 本文不再发） |
 | 备注 | `语言=中文(判据=中文姓名族属 Wei-Lin Chiang；机构在美国不作英文判据)`。价值点：成对比较的样本量与置信区间、人工票与自动 judge 的一致性，可直接回填 harness 的「人评预算」；待其公开邮箱后再触达。 |
-
-
-
 
 ## 二、🟢 X 能力探测（只读 · 2026-11-11 **第四轮 12:4x 起已恢复可达**）
 
@@ -3039,7 +3037,7 @@
 |:--|:--|
 | 姓名 | Hammond Pearce（英语姓名族属 ⇒ 英文信） |
 | 机构 | **UNSW Sydney**（School of Computer Science and Engineering；机构现行主页 `unsw.edu.au/staff/hammond-pearce` `HTTP 200` / 232,605 B）。⚠️ 其 X bio 仍写 `Research Assistant Professor @ NYU Center for Cybersecurity`（历史身份）⇒ **以机构主页为准** |
-| 代表论文 | **VeriGen**（arXiv `2308.00708`，三作；B 轨 #210）· LLM 硬件安全 / 漏洞修复方向（其 X 时间线自述，未逐篇核） |
+| 代表论文 | **VeriGen**（arXiv `2308.00708`，三作；B 轨 #210）· LLM 硬件安全 / 漏洞修复方向（其 X 时间线自述，未逐篇核） · **#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation**（第 4 作者；DATE 2023，arXiv:2212.11140v1） |
 | 邮箱 | **`hammond.pearce@unsw.edu.au`**（UNSW 人员页明文，2026-11-18 实测；🚫 不用 PDF 首页旧地址 `hp2265@nyu.edu`） |
 | 主页 | <https://www.cyberhammond.com/>（`200` / 216,706 B；页内无明文邮箱） |
 | X 账号 | **@kiwihammond**（双源：`x.com/kiwihammond` 的 `og:title` = `Hammond Pearce (@kiwihammond) on X` + `og:description` 与其身份一致；`x_fetch.py` 只读抓取 `200`，5 条推文） |
@@ -3052,7 +3050,7 @@
 |:--|:--|
 | 姓名 | Shailja Thakur（印度语族姓名 ⇒ 英文信） |
 | 机构 | **IBM Research**（本人主页 `shailja-thakur.github.io` `200` / 6,422 B；IBM 人员页 `research.ibm.com/people/shailja-thakur` `200` / 45,829 B） |
-| 代表论文 | **VeriGen**（arXiv `2308.00708`，一作；B 轨 #210） |
+| 代表论文 | **VeriGen**（arXiv `2308.00708`，一作；B 轨 #210） · **#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation**（一作；DATE 2023，arXiv:2212.11140v1） |
 | 邮箱 | **未找到**（本人主页与 IBM 人员页均无明文/`mailto:`/`[at]` 混淆串，`grep` 0 命中）⇒ **按纪律不发信**，只建档 |
 | 主页 | <https://shailja-thakur.github.io/>（`200`；正文自述现研究「small LMs in agentic settings：harness search、按角色的 adapter 分解、跨长流程的记忆、agentic 调试」） |
 | X 账号 | **未找到**（未在主页 / IBM 页 / 搜索结果中核到 handle；🚫 不猜） |
@@ -3194,7 +3192,7 @@
 |:--|:--|
 | 姓名 | Benjamin Tan（华人姓名族属 `Peng Seng … Tan` ⇒ **中文信**；按令「名字族属优先于机构所在地」） |
 | 机构 | **University of Calgary**（Electrical and Software Engineering 副教授，CalgaryISH 负责人；AutoChip 五作，B 轨 #222） |
-| 代表论文 | **AutoChip: Automating HDL Generation Using LLM Feedback**（`2311.04887`）· VeriGen（`2308.00708`）· 硬件安全 / LLM-for-EDA |
+| 代表论文 | **AutoChip: Automating HDL Generation Using LLM Feedback**（`2311.04887`）· VeriGen（`2308.00708`）· 硬件安全 / LLM-for-EDA · **#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation**（第 5 作者；DATE 2023，arXiv:2212.11140v1） |
 | 邮箱 | **`benjamin.tan1@ucalgary.ca`**（UCalgary 官方人员页 <https://profiles.ucalgary.ca/peng-seng-benjamin-tan> `200` / 77,425 B，页内明文） |
 | 主页 | <https://profiles.ucalgary.ca/peng-seng-benjamin-tan>（`200`）；课题组 <https://calgaryish.com/PI/>（未逐页核） |
 | X 账号 | **未找到**（人员页只链校方 `twitter.com/ucalgary`，非本人 ⇒ 🚫 不登记为本人 handle） |
@@ -6179,7 +6177,7 @@
 |:--|:--|
 | 姓名 | Ramesh Karri（印度姓名族属 ⇒ 英文信） |
 | 机构 | **New York University**（Tandon School of Engineering, Electrical and Computer Engineering；教授） |
-| 代表论文 | **Chip-Chat**（MLCAD 2023，资深作者，B 轨 **#470**）· 硬件安全 / 可信 IC 方向（本轮未逐条核具体论文，故不写 arXiv ID） |
+| 代表论文 | **Chip-Chat**（MLCAD 2023，资深作者，B 轨 **#470**）· 硬件安全 / 可信 IC 方向（本轮未逐条核具体论文，故不写 arXiv ID） · **#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation**（第 6 作者；DATE 2023，arXiv:2212.11140v1） |
 | 邮箱 | **A 级** `rkarri@nyu.edu`（NYU Tandon 官方人员页 <https://engineering.nyu.edu/faculty/ramesh-karri> 实测 `HTTP 200` / 147,330 B，页内明文） |
 | 主页 | <https://engineering.nyu.edu/faculty/ramesh-karri>（`200` / 147,330 B） |
 | X 账号 | **未找到 X**（该页无本人 x/twitter 外链；不猜） |
@@ -6974,7 +6972,7 @@
 |:--|:--|
 | 姓名 | Siddharth Garg（印度姓名族属 ⇒ 英文信） |
 | 机构 | **New York University**（Tandon School of Engineering, Electrical and Computer Engineering，副教授；Hardware Eval `2405.02326` 二作） |
-| 代表论文 | Evaluating LLMs for Hardware Design and Test（arXiv `2405.02326`，B 轨 **#530**，**二作**）· BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118**，末位，arXiv `1708.06733v2`，2017；论文时 NYU）· 研究方向 = ML / 硬件安全 / 计算机硬件 |
+| 代表论文 | Evaluating LLMs for Hardware Design and Test（arXiv `2405.02326`，B 轨 **#530**，**二作**）· BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118**，末位，arXiv `1708.06733v2`，2017；论文时 NYU）· 研究方向 = ML / 硬件安全 / 计算机硬件 · **#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation**（第 8 作者；DATE 2023，arXiv:2212.11140v1） |
 | 邮箱 | **A 级** `sg175@nyu.edu`（NYU 官方人员页 <https://engineering.nyu.edu/faculty/siddharth-garg> `HTTP 200` / 145,852 B，页内明文；2026-12-01 06:0x 复核） |
 | 主页 | <https://engineering.nyu.edu/faculty/siddharth-garg>（`HTTP 200`） |
 | X 账号 | **`@sg1753`**（NYU 页外链 `twitter.com/sg1753` + 代理抓 `x.com/sg1753` `200` / `og:title`=`Siddharth Garg 🌈 (@sg1753) on X`、`og:description`=`@NYU assoc. professor; #ML, #cybersecurity, and computer hardware researcher…` 双源核验） |
@@ -7377,7 +7375,7 @@
 |:--|:--|
 | 姓名 | Brian Ichter（`语言=英文(判据=德语族姓「Ichter」+ 美国机构 Google / Physical Intelligence ⇒ 英语国家/判据冲突，英文兜底)`） |
 | 机构 | **Google DeepMind / Robotics at Google**（SayCan `2204.01691` 通讯作者之一）；据本人主页 **现 Physical Intelligence**（`brianichter.com` 明文 `brian@physicalintelligence.company`） |
-| 代表论文 | Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，arXiv `2204.01691`，B 轨 **#562**，**通讯作者之一**，2022 预印本；共 45 位） · **Code as Policies: Language Model Programs for Embodied Control（#1386 六作；ICRA 2023，arXiv:2209.07753v4）** |
+| 代表论文 | Do As I Can, Not As I Say: Grounding Language in Robotic Affordances（SayCan，arXiv `2204.01691`，B 轨 **#562**，**通讯作者之一**，2022 预印本；共 45 位） · **Code as Policies: Language Model Programs for Embodied Control（#1386 六作；ICRA 2023，arXiv:2209.07753v4）** · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（末位；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | **A 级** `ichter@google.com`（arXiv `2204.01691` PDF 首页 `Corresponding emails: {ichter,xiafei,karolhausman}@google.com`；2026-12-02 16:5x 复核 PDF `200` / 12,827,088 B >5MB 仅 `/tmp` / `%PDF-` / `pdftotext`）。**现用邮箱** `brian@physicalintelligence.company`（本人主页 `brianichter.com` `200` 明文，2026-12-02） |
 | 主页 | <https://brianichter.com/>（`200`；明文现用邮箱；未核到 X 外链二次源） |
 | X 账号 | **`@brian_ichter`**（**X 单源**：<https://x.com/brian_ichter> 只读 `<title>Brian Ichter (@brian_ichter) / X</title>`，姓名精确匹配，2026-12-02） |
@@ -7989,7 +7987,7 @@
 |:--|:--|
 | 姓名 | Wayne Xin Zhao（赵鑫；拼音姓名可还原中文名，具体汉字未逐字核，不臆造） |
 | 机构 | **Renmin University of China（School of Information）**（survey PDF 首页机构块） |
-| 代表论文 | A Survey of Large Language Models（arXiv `2303.18223`，B 轨 **#612**，一作/通讯，Frontiers of Computer Science 2026） · **HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 三作/通讯；EMNLP 2023，arXiv:2305.11747v3）** |
+| 代表论文 | A Survey of Large Language Models（arXiv `2303.18223`，B 轨 **#612**，一作/通讯，Frontiers of Computer Science 2026） · **HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 三作/通讯；EMNLP 2023，arXiv:2305.11747v3）** · **#A43935 YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention**（Contributors 通讯/导师；arXiv:2612.43935v1，2026-12-27） |
 | 邮箱 | **`batmanfly@gmail.com`**（survey PDF 首页 `Contact e-mail: batmanfly@gmail.com` 明文，A 级） |
 | 主页 | **未验证**（不臆造） |
 | X 账号 | **未找到 X**（`x.com/WayneXinZhao` 实测 **404**；不猜新 handle） |
@@ -20290,7 +20288,7 @@
 |:--|:--|
 | 姓名 | Yu-Hsin Chen（`语言=中文(判据=华人姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | 论文时 MIT EECS（PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，二作） · **Timeloop（#1650 四作；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，一作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，二作） · **Timeloop（#1650 四作；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** · **#1661 Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices**（一作；IEEE JETCAS 2019，arXiv:1807.07928v2） |
 | 邮箱 | 未找到 A 级明文现行页（2016 PDF 首页旧地址不采用）⇒ 只建档 |
 | 主页 | `https://people.csail.mit.edu/yhchen/` 本轮 `200` / 668 B 仅跳转/无明文邮箱 ⇒ 未找到可核现行页 |
 | X 账号 | 未找到 X（不猜） |
@@ -20303,7 +20301,7 @@
 |:--|:--|
 | 姓名 | Joel Emer（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | MIT CSAIL（现）· NVIDIA Research（论文时，PDF 首页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作）· There's plenty of room at the Top（**#1573**，三作；Science 368(6495):eaam9744, 2020） · **Timeloop（#1650 末位；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，二作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，四作）· There's plenty of room at the Top（**#1573**，三作；Science 368(6495):eaam9744, 2020） · **Timeloop（#1650 末位；ISPASS 2019，DOI 10.1109/ISPASS.2019.00042）** · **#1661 Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices**（第 3 作者；IEEE JETCAS 2019，arXiv:1807.07928v2） |
 | 邮箱 | `emer@csail.mit.edu`（**A 级**：MIT CSAIL 官方人物页 `https://www.csail.mit.edu/person/joel-emer` `200` / 75,186 B 明文） |
 | 主页 | <https://people.csail.mit.edu/emer/>（`200` / 10,392 B，邮箱页内混淆） |
 | X 账号 | 未找到 X（不猜；CSAIL 页外链 `twitter.com/Joel_Emer` 单源未核验、不计数） |
@@ -20316,7 +20314,7 @@
 |:--|:--|
 | 姓名 | Vivienne Sze（`语言=英文(判据=英文姓名族属 + 美国 MIT；未发信)`） |
 | 机构 | MIT EECS（现，Professor；官方页） |
-| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，三作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，一作） |
+| 代表论文 | Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks（**#1020**，ISCA 2016，三作）；Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 2017，一作） · **#1661 Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices**（末位；IEEE JETCAS 2019，arXiv:1807.07928v2） |
 | 邮箱 | `sze@mit.edu`（**A 级**：MIT EECS 官方教师页 `https://www.eecs.mit.edu/people/vivienne-sze/` `200` / 83,901 B 明文 + `mailto:`） |
 | 主页 | <https://www.eecs.mit.edu/people/vivienne-sze/>（`200`） |
 | X 账号 | 未找到 X（不猜） |
@@ -24150,7 +24148,7 @@
 |:--|:--|
 | 姓名 | Brendan Dolan-Gavitt（`语言=英文(判据=英文姓名族属 + 美国 NYU 机构；未发信)`） |
 | 机构 | 论文时 New York University, Brooklyn〔PDF 首页〕；现况未核 |
-| 代表论文 | BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118** 二作；arXiv:1708.06733v2 / 2017） |
+| 代表论文 | BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain（**#1118** 二作；arXiv:1708.06733v2 / 2017） · **#1659 Benchmarking Large Language Models for Automated Verilog RTL Code Generation**（第 7 作者；DATE 2023，arXiv:2212.11140v1） |
 | 邮箱 | PDF 首页 2017 旧邮箱 `brendandg@nyu.edu`（不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -27204,7 +27202,7 @@
 |:--|:--|
 | 姓名 | Shikun Feng（`语言=中文(判据=拼音姓名族属 + 中国 Baidu 机构；未发信)`） |
 | 机构 | 论文时 Baidu Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 四作；arXiv:1904.09223v1，2019-04-19） |
+| 代表论文 | ERNIE: Enhanced Representation through Knowledge Integration（**#1176** 四作；arXiv:1904.09223v1，2019-04-19） · **#A46058 Patches Hide Tests to Write: Deriving Trainable Test-Generation Tasks from Existing SWE Environments**（第 3 作者；ICLR 2027，arXiv:2612.46058v1） |
 | 邮箱 | PDF 首页明文 2019 旧组邮箱 `fengshikun01@baidu.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32084,7 +32082,7 @@
 |:--|:--|
 | 姓名 | Igor Mordatch（`语言=俄语称谓问候+英文正文(判据=俄语姓名族属 Igor Mordatch + 美国 Google Brain 机构)；未发信`） |
 | 机构 | 论文时 论文时 OpenAI（work performed while at OpenAI）与 Google Brain〔PDF 首页〕；现况未核 |
-| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（末位 · 研究指导）；arXiv:1909.07528v2 / ICLR 2020）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 末位；arXiv:1706.02275v4 / NeurIPS 2017） |
+| 代表论文 | Emergent Tool Use From Multi-Agent Autocurricula（**#1251** 共同一作（末位 · 研究指导）；arXiv:1909.07528v2 / ICLR 2020）· Multi-Agent Actor-Critic for Mixed Cooperative-Competitive Environments（**#1267** 末位；arXiv:1706.02275v4 / NeurIPS 2017） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 9 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页明文 `imordatch@google.com`（2019/2020 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40822,7 +40820,7 @@
 |:--|:--|
 | 姓名 | Jacky Liang（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
 | 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 一作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 一作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 5 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40835,7 +40833,7 @@
 |:--|:--|
 | 姓名 | Wenlong Huang（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
 | 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 二作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 二作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（共同一作；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40848,7 +40846,7 @@
 |:--|:--|
 | 姓名 | Fei Xia（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
 | 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 三作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 三作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（共同一作；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40874,7 +40872,7 @@
 |:--|:--|
 | 姓名 | Karol Hausman（`语言=英文(判据=波兰姓名族属不在母语表 + 美国 Robotics at Google 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 五作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 五作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 16 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -40887,7 +40885,7 @@
 |:--|:--|
 | 姓名 | Andy Zeng（`语言=中文(判据=拼音姓名族属 + 美国 Robotics at Google 机构；未发信)`） |
 | 机构 | 论文时 Robotics at Google〔PDF 首页〕；现况未核 |
-| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 末作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） |
+| 代表论文 | Code as Policies: Language Model Programs for Embodied Control（**#1386** 末作；ICRA 2023 pp.9493–9500，arXiv:2209.07753v4） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 7 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页未列个人邮箱；未核实现行 A 级邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41370,7 +41368,7 @@
 |:--|:--|
 | 姓名 | Harris Chan（`语言=中文(判据=华人姓名族属 Chan + 加拿大 University of Toronto / Vector Institute 机构；未发信)`） |
 | 机构 | 论文时 University of Toronto / Vector Institute〔PDF 首页〕；现况未核 |
-| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 六作；ICLR 2023，arXiv:2211.01910v2） |
+| 代表论文 | Large Language Models Are Human-Level Prompt Engineers（**#1396** 六作；ICLR 2023，arXiv:2211.01910v2） · **#1660 Inner Monologue: Embodied Reasoning through Planning with Language Models**（第 4 作者；CoRL 2022，arXiv:2207.05608v1） |
 | 邮箱 | PDF 首页明文 `hchan@cs.toronto.edu`（2023 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -58375,7 +58373,7 @@
 |:--|:--|
 | 姓名 | Tien-Ju Yang（`语言=中文(判据=华人性名族属 + 美国 MIT 机构；未发信)`） |
 | 机构 | 论文时 Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge, MA〔PDF 首页脚注〕；现况未核 |
-| 代表论文 | Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 105(12):2295–2329，2017，三作；DOI 10.1109/JPROC.2017.2761740） |
+| 代表论文 | Efficient Processing of Deep Neural Networks: A Tutorial and Survey（**#1567**，Proc. IEEE 105(12):2295–2329，2017，三作；DOI 10.1109/JPROC.2017.2761740） · **#1661 Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices**（第 2 作者；IEEE JETCAS 2019，arXiv:1807.07928v2） |
 | 邮箱 | PDF 首页脚注明文 `tjy@mit.edu`（2017 地址，未核现行；仅记录、不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62260,7 +62258,7 @@
 |:--|:--|
 | 姓名 | Ji-Rong Wen（`语言=中文(判据=华人拼音姓名族属 + 中国人民大学机构；未发信)`） |
 | 机构 | 论文时 Renmin University of China（School of Information / Gaoling School of Artificial Intelligence）〔PDF v3 首页〕；现况未核 |
-| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 末位；EMNLP 2023，arXiv:2305.11747v3） · **A Survey on the Memory Mechanism of Large Language Model based Agents（#1648 末位；ACM TOIS 2025，arXiv:2404.13501v1）** |
+| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 末位；EMNLP 2023，arXiv:2305.11747v3） · **A Survey on the Memory Mechanism of Large Language Model based Agents（#1648 末位；ACM TOIS 2025，arXiv:2404.13501v1）** · **#A43935 YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention**（Contributors 导师；arXiv:2612.43935v1，2026-12-27） |
 | 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -65103,5 +65101,890 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：OmniQuant（LWC+LET 可学习 PTQ；W4A4/W6A6/W4A16/W3A16/W2A16；LLaMA-2 7–70B 单卡 A100-40G 1–16h/128 样本；ICLR 2024）→ serves SLM / zhulong / harness / pretrain / posttrain / data；未发信：xianlun 无中文版（`/abs/2308.13137`、`v1`–`v4` 404 已核）+ PDF 仅通讯邮箱 ⇒ 只建档。 |
+
+---
+
+### 4872. Junming Liu（待跟踪（只建档）· Continual Self-Improvement for Personal Agents A 轨 2612.46397 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Junming Liu（`语言=中文(判据=拼音姓名族属 + 中国 ModelScope 机构)；未发信`） |
+| 机构 | ModelScope（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Continual Self-Improvement for Personal Agents（A 轨 `2612.46397` 第 1 作者；arXiv:2612.46397v1，2026-12-29，cs.AI） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Continual Self-Improvement for Personal Agents（data-free agentic RSI；proposer–solver 共享策略；knowledge tree 课程初始化；Memory Pendant 参数记忆；shifted-Gaussian 难度奖励峰值 25%；GRPO；Qwen3-4B +1.73 pp / 8B +0.94 / 14B +0.75；个人化 +3.33 pp/100 用户）→ serves **harness / posttrain / zhulong / data / designflow**；未发信：xianlun 无中文版（`/abs/2612.46397`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4873. Zhicheng Zhang（待跟踪（只建档）· Continual Self-Improvement for Personal Agents A 轨 2612.46397 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhicheng Zhang（`语言=中文(判据=拼音姓名族属 + 中国 ModelScope 机构)；未发信`） |
+| 机构 | ModelScope（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Continual Self-Improvement for Personal Agents（A 轨 `2612.46397` 第 2 作者；arXiv:2612.46397v1，2026-12-29，cs.AI） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Continual Self-Improvement for Personal Agents（data-free agentic RSI；proposer–solver 共享策略；knowledge tree 课程初始化；Memory Pendant 参数记忆；shifted-Gaussian 难度奖励峰值 25%；GRPO；Qwen3-4B +1.73 pp / 8B +0.94 / 14B +0.75；个人化 +3.33 pp/100 用户）→ serves **harness / posttrain / zhulong / data / designflow**；未发信：xianlun 无中文版（`/abs/2612.46397`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4874. Gongsheng Li（待跟踪（只建档）· Continual Self-Improvement for Personal Agents A 轨 2612.46397 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Gongsheng Li（`语言=中文(判据=拼音姓名族属 + 中国 ModelScope 机构)；未发信`） |
+| 机构 | ModelScope（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Continual Self-Improvement for Personal Agents（A 轨 `2612.46397` 第 3 作者；arXiv:2612.46397v1，2026-12-29，cs.AI） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Continual Self-Improvement for Personal Agents（data-free agentic RSI；proposer–solver 共享策略；knowledge tree 课程初始化；Memory Pendant 参数记忆；shifted-Gaussian 难度奖励峰值 25%；GRPO；Qwen3-4B +1.73 pp / 8B +0.94 / 14B +0.75；个人化 +3.33 pp/100 用户）→ serves **harness / posttrain / zhulong / data / designflow**；未发信：xianlun 无中文版（`/abs/2612.46397`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4875. Yuze Zhao（待跟踪（只建档）· Continual Self-Improvement for Personal Agents A 轨 2612.46397 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuze Zhao（`语言=中文(判据=拼音姓名族属 + 中国 ModelScope 机构)；未发信`） |
+| 机构 | ModelScope（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Continual Self-Improvement for Personal Agents（A 轨 `2612.46397` 第 4 作者；arXiv:2612.46397v1，2026-12-29，cs.AI） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Continual Self-Improvement for Personal Agents（data-free agentic RSI；proposer–solver 共享策略；knowledge tree 课程初始化；Memory Pendant 参数记忆；shifted-Gaussian 难度奖励峰值 25%；GRPO；Qwen3-4B +1.73 pp / 8B +0.94 / 14B +0.75；个人化 +3.33 pp/100 用户）→ serves **harness / posttrain / zhulong / data / designflow**；未发信：xianlun 无中文版（`/abs/2612.46397`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4876. Yingda Chen（待跟踪（只建档）· Continual Self-Improvement for Personal Agents A 轨 2612.46397 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yingda Chen（`语言=中文(判据=拼音姓名族属 + 中国 ModelScope 机构)；未发信`） |
+| 机构 | ModelScope（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Continual Self-Improvement for Personal Agents（A 轨 `2612.46397` 第 5 作者；arXiv:2612.46397v1，2026-12-29，cs.AI） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Continual Self-Improvement for Personal Agents（data-free agentic RSI；proposer–solver 共享策略；knowledge tree 课程初始化；Memory Pendant 参数记忆；shifted-Gaussian 难度奖励峰值 25%；GRPO；Qwen3-4B +1.73 pp / 8B +0.94 / 14B +0.75；个人化 +3.33 pp/100 用户）→ serves **harness / posttrain / zhulong / data / designflow**；未发信：xianlun 无中文版（`/abs/2612.46397`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4877. Dian Xie（待跟踪（只建档）· Patches Hide Tests to Write #46058 A 轨 2612.46058 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dian Xie（`语言=中文(判据=拼音姓名族属 + 中国 HKUST(GZ)/Baidu 机构)；未发信`） |
+| 机构 | the Hong Kong University of Science and Technology (Guangzhou) / Baidu（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Patches Hide Tests to Write: Deriving Trainable Test-Generation Tasks from Existing SWE Environments（A 轨 `2612.46058` 第 1 作者；ICLR 2027，arXiv:2612.46058v1，2026-12-29，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Patches Hide Tests to Write / SWE-Flip（交换 issue 修复与测试生成角色；30,605 转换任务 / 23,520 审计通过；严格测试判据：坏快照+损坏补丁须失败、修复快照+语义等价改写须通过；Qwen3.5-9B 联合 40 步 RL：SWE-bench Verified 48.2→54.1、TDD-Bench Verified 38.2→43.7）→ serves **harness / designflow / data / posttrain / zhulong / SLM**；未发信：xianlun 无中文版（`/abs/2612.46058`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4878. Weibin Li（待跟踪（只建档）· Patches Hide Tests to Write #46058 A 轨 2612.46058 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Weibin Li（`语言=中文(判据=拼音姓名族属 + 中国 HKUST(GZ)/Baidu 机构)；未发信`） |
+| 机构 | Baidu（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Patches Hide Tests to Write: Deriving Trainable Test-Generation Tasks from Existing SWE Environments（A 轨 `2612.46058` 第 2 作者；ICLR 2027，arXiv:2612.46058v1，2026-12-29，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Patches Hide Tests to Write / SWE-Flip（交换 issue 修复与测试生成角色；30,605 转换任务 / 23,520 审计通过；严格测试判据：坏快照+损坏补丁须失败、修复快照+语义等价改写须通过；Qwen3.5-9B 联合 40 步 RL：SWE-bench Verified 48.2→54.1、TDD-Bench Verified 38.2→43.7）→ serves **harness / designflow / data / posttrain / zhulong / SLM**；未发信：xianlun 无中文版（`/abs/2612.46058`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4879. Hanchao Yu（待跟踪（只建档）· Patches Hide Tests to Write #46058 A 轨 2612.46058 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hanchao Yu（`语言=中文(判据=拼音姓名族属 + 中国 HKUST(GZ)/Baidu 机构)；未发信`） |
+| 机构 | Baidu（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Patches Hide Tests to Write: Deriving Trainable Test-Generation Tasks from Existing SWE Environments（A 轨 `2612.46058` 第 4 作者；ICLR 2027，arXiv:2612.46058v1，2026-12-29，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：Patches Hide Tests to Write / SWE-Flip（交换 issue 修复与测试生成角色；30,605 转换任务 / 23,520 审计通过；严格测试判据：坏快照+损坏补丁须失败、修复快照+语义等价改写须通过；Qwen3.5-9B 联合 40 步 RL：SWE-bench Verified 48.2→54.1、TDD-Bench Verified 38.2→43.7）→ serves **harness / designflow / data / posttrain / zhulong / SLM**；未发信：xianlun 无中文版（`/abs/2612.46058`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4880. Xinpei Gao（待跟踪（只建档）· Where Should Capacity Go? (HARP) A 轨 2612.46404 唯一作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinpei Gao（`语言=中文(判据=拼音姓名族属 + 中国 USTC 机构)；未发信`） |
+| 机构 | University of Science and Technology of China (USTC)（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models（A 轨 `2612.46404` 唯一作者；arXiv:2612.46404v1，2026-12-29，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：HARP（MoE intra-expert channel pruning；HCA 无校准分层容量分配 + 3 个硬件对齐宽度档；Qwen3/Qwen3.6 50% 剪枝 MRP +9.2–15.9 pp；Routing-Freq 数学/代码低 26.1/33.9 pp；SP rank anchoring 46/48 设置改善；H20 省 27–30 GiB，prefill 1.13–1.26× / E2E 1.02–1.21×）→ serves **SLM / zhulong / pretrain / harness / posttrain / data**；未发信：xianlun 无中文版（`/abs/2612.46404`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4881. Yiwen Hu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 Project Lead）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yiwen Hu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` Project Lead；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4882. Yanzipeng Gao（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 Project Lead）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yanzipeng Gao（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` Project Lead；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4883. Zhihao Lv（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 Project Lead）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhihao Lv（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` Project Lead；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4884. Jiapeng Wang（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiapeng Wang（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4885. Zian Liu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zian Liu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4886. Zican Dong（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zican Dong（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4887. Xi Chen（⚠️ 与既有 #2117 Xi Chen〔UC Berkeley/OpenAI〕、#4690 Xi Chen〔Google DeepMind〕同名不同机构，未合并）（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xi Chen（⚠️ 与既有 #2117 Xi Chen〔UC Berkeley/OpenAI〕、#4690 Xi Chen〔Google DeepMind〕同名不同机构，未合并）（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4888. Wenyang Luo（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenyang Luo（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4889. Shuang Sun（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuang Sun（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4890. Jie Chen（⚠️ 与既有 #4232 Jie Chen〔RT-DETR〕同名不同机构，未合并）（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Chen（⚠️ 与既有 #4232 Jie Chen〔RT-DETR〕同名不同机构，未合并）（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4891. Peiyu Liu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Peiyu Liu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4892. Chunxuan Xia（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chunxuan Xia（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4893. Fei Bai（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fei Bai（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4894. Tianhao Cheng（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tianhao Cheng（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4895. Congda Xiao（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Congda Xiao（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4896. Chenhao Wu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chenhao Wu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4897. Xufang Luo（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xufang Luo（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4898. Xingguang Wei（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xingguang Wei（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4899. Yongxiang Ma（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yongxiang Ma（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4900. Zitao Su（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zitao Su（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4901. Jiahui Xu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jiahui Xu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4902. Yujie Zhen（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yujie Zhen（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4903. Lishen Huang（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Lishen Huang（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4904. Shiyi Xu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shiyi Xu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4905. Fanzhe Meng（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fanzhe Meng（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4906. Zhipeng Chen（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhipeng Chen（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4907. Jingyuan Zou（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingyuan Zou（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4908. Pengfei Li（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pengfei Li（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4909. Yuhan Liu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhan Liu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4910. Chuansai Zhou（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chuansai Zhou（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4911. Zhiyuan Huang（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyuan Huang（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4912. Shuo Wang（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuo Wang（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4913. Yang Wang（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yang Wang（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4914. Hongyu Lu（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongyu Lu（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4915. Baochuan Yang（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baochuan Yang（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4916. Ben Feng（待跟踪（只建档）· YuLan-Hybrid Team #? A 轨 2612.43935 贡献者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ben Feng（`语言=中文(判据=拼音姓名族属 + 中国高校/项目机构)；未发信`） |
+| 机构 | 论文时 YuLan-Hybrid Team（PDF v1 Contributors；项目仓库 RUCAIBox/YuLan-Hybrid；具体院系未列）〔现况未核〕 |
+| 代表论文 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention（A 轨 `2612.43935` 贡献者；arXiv:2612.43935v1，2026-12-27，cs.CL） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文贡献者（YuLan-Hybrid Team；PDF v1 Contributors 名单）；价值点：YuLan-Hybrid（34B-A2B MoE、56 层、49 GDN + 7 QSA、512K 上下文；从 2.42B dense YuLan-Mini 三阶段渐进转换 + ~1T CPT tokens；64× A800 + 16–32 Ascend NPU）→ serves **pretrain / zhulong / posttrain / data / harness / SLM / designflow**；未发信：xianlun 无中文版（`/abs/2612.43935`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4917. Kehan Liu（待跟踪（只建档）· When a Load-Balancing Loss Rewards Dead Experts A 轨 2612.49105 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kehan Liu（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构)；未发信`） |
+| 机构 | National University of Singapore（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing（A 轨 `2612.49105` 第 1 作者；ICLR 2027，arXiv:2612.49105v1，2026-12-30，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：When a Load-Balancing Loss Rewards Dead Experts（Switch 辅助损失 Lsw=NΣf_iP_i 的真实下界 N/⌊(N+1)²/4⌋=(4+o(1))/N；均匀路由最小值为 1 的说法被证伪；极小值由「约一半专家闲置」达到；Switch/Qwen/DeepSeek/LLM-jp/Trinity/Marco 实测 L<1 与死专家；Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 零分配而 soft mass 0.016759>1/64；Pearson r=-0.401；Lean 4 形式化）→ serves **pretrain / zhulong / harness / data / posttrain / SLM**；未发信：xianlun 无中文版（`/abs/2612.49105`、`v1`–`v4` 404 已核）+ 仅通讯明文邮箱 `yanx@u.nus.edu`〔仅记录〕⇒ 只建档。 |
+
+---
+
+### 4918. Zhaoyun Chen（待跟踪（只建档）· When a Load-Balancing Loss Rewards Dead Experts A 轨 2612.49105 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaoyun Chen（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构)；未发信`） |
+| 机构 | National University of Singapore（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing（A 轨 `2612.49105` 第 2 作者；ICLR 2027，arXiv:2612.49105v1，2026-12-30，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：When a Load-Balancing Loss Rewards Dead Experts（Switch 辅助损失 Lsw=NΣf_iP_i 的真实下界 N/⌊(N+1)²/4⌋=(4+o(1))/N；均匀路由最小值为 1 的说法被证伪；极小值由「约一半专家闲置」达到；Switch/Qwen/DeepSeek/LLM-jp/Trinity/Marco 实测 L<1 与死专家；Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 零分配而 soft mass 0.016759>1/64；Pearson r=-0.401；Lean 4 形式化）→ serves **pretrain / zhulong / harness / data / posttrain / SLM**；未发信：xianlun 无中文版（`/abs/2612.49105`、`v1`–`v4` 404 已核）+ 仅通讯明文邮箱 `yanx@u.nus.edu`〔仅记录〕⇒ 只建档。 |
+
+---
+
+### 4919. Jingxi Wu（待跟踪（只建档）· When a Load-Balancing Loss Rewards Dead Experts A 轨 2612.49105 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jingxi Wu（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构)；未发信`） |
+| 机构 | National University of Singapore（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing（A 轨 `2612.49105` 第 3 作者；ICLR 2027，arXiv:2612.49105v1，2026-12-30，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：When a Load-Balancing Loss Rewards Dead Experts（Switch 辅助损失 Lsw=NΣf_iP_i 的真实下界 N/⌊(N+1)²/4⌋=(4+o(1))/N；均匀路由最小值为 1 的说法被证伪；极小值由「约一半专家闲置」达到；Switch/Qwen/DeepSeek/LLM-jp/Trinity/Marco 实测 L<1 与死专家；Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 零分配而 soft mass 0.016759>1/64；Pearson r=-0.401；Lean 4 形式化）→ serves **pretrain / zhulong / harness / data / posttrain / SLM**；未发信：xianlun 无中文版（`/abs/2612.49105`、`v1`–`v4` 404 已核）+ 仅通讯明文邮箱 `yanx@u.nus.edu`〔仅记录〕⇒ 只建档。 |
+
+---
+
+### 4920. Xinqi Chen（待跟踪（只建档）· When a Load-Balancing Loss Rewards Dead Experts A 轨 2612.49105 第 4 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinqi Chen（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构)；未发信`） |
+| 机构 | National University of Singapore（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing（A 轨 `2612.49105` 第 4 作者；ICLR 2027，arXiv:2612.49105v1，2026-12-30，cs.LG） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：When a Load-Balancing Loss Rewards Dead Experts（Switch 辅助损失 Lsw=NΣf_iP_i 的真实下界 N/⌊(N+1)²/4⌋=(4+o(1))/N；均匀路由最小值为 1 的说法被证伪；极小值由「约一半专家闲置」达到；Switch/Qwen/DeepSeek/LLM-jp/Trinity/Marco 实测 L<1 与死专家；Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 零分配而 soft mass 0.016759>1/64；Pearson r=-0.401；Lean 4 形式化）→ serves **pretrain / zhulong / harness / data / posttrain / SLM**；未发信：xianlun 无中文版（`/abs/2612.49105`、`v1`–`v4` 404 已核）+ 仅通讯明文邮箱 `yanx@u.nus.edu`〔仅记录〕⇒ 只建档。 |
+
+---
+
+### 4921. Xianquan Yan（待跟踪（只建档）· When a Load-Balancing Loss Rewards Dead Experts A 轨 2612.49105 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xianquan Yan（`语言=中文(判据=拼音姓名族属 + 新加坡 NUS 机构)；未发信`） |
+| 机构 | National University of Singapore（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing（A 轨 `2612.49105` 第 5 作者；ICLR 2027，arXiv:2612.49105v1，2026-12-30，cs.LG） |
+| 邮箱 | PDF v1 明文通讯邮箱 `yanx@u.nus.edu`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 A 轨论文作者；价值点：When a Load-Balancing Loss Rewards Dead Experts（Switch 辅助损失 Lsw=NΣf_iP_i 的真实下界 N/⌊(N+1)²/4⌋=(4+o(1))/N；均匀路由最小值为 1 的说法被证伪；极小值由「约一半专家闲置」达到；Switch/Qwen/DeepSeek/LLM-jp/Trinity/Marco 实测 L<1 与死专家；Qwen2-57B-A14B layer 11 L8=0.99302、expert 49 零分配而 soft mass 0.016759>1/64；Pearson r=-0.401；Lean 4 形式化）→ serves **pretrain / zhulong / harness / data / posttrain / SLM**；未发信：xianlun 无中文版（`/abs/2612.49105`、`v1`–`v4` 404 已核）+ 仅通讯明文邮箱 `yanx@u.nus.edu`〔仅记录〕⇒ 只建档。 |
+
+---
+
+### 4922. Baleegh Ahmad（待跟踪（只建档）· Benchmarking LLMs for Automated Verilog RTL Code Generation #1659 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Baleegh Ahmad（`语言=英文(判据=非中文/日韩姓名族属 + 美国 NYU 机构)；未发信`） |
+| 机构 | New York University（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Benchmarking Large Language Models for Automated Verilog RTL Code Generation（**#1659** 第 2 作者；DATE 2023，arXiv:2212.11140v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM Verilog RTL 生成评测经典（GitHub+70 教材 400MB 语料；17 题×3 难度×3 描述级别；编译 25.9% / 功能 6.5%）→ serves designflow / harness / data / posttrain / zhulong / pretrain / SLM；未发信：xianlun 无中文版（`/abs/2212.11140`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4923. Zhenxing Fan（待跟踪（只建档）· Benchmarking LLMs for Automated Verilog RTL Code Generation #1659 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenxing Fan（`语言=中文(判据=拼音姓名族属 + 美国 NYU 机构)；未发信`） |
+| 机构 | New York University（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Benchmarking Large Language Models for Automated Verilog RTL Code Generation（**#1659** 第 3 作者；DATE 2023，arXiv:2212.11140v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM Verilog RTL 生成评测经典（GitHub+70 教材 400MB 语料；17 题×3 难度×3 描述级别；编译 25.9% / 功能 6.5%）→ serves designflow / harness / data / posttrain / zhulong / pretrain / SLM；未发信：xianlun 无中文版（`/abs/2212.11140`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4924. Ted Xiao（待跟踪（只建档）· Inner Monologue #1660 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ted Xiao（`语言=中文(判据=华人姓氏 Xiao + 美国 Robotics at Google 机构)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 3 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4925. Jonathan Tompson（待跟踪（只建档）· Inner Monologue #1660 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jonathan Tompson（`语言=英文(判据=非中文/日韩姓名族属 + 美国机构)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 8 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4926. Yevgen Chebotar（待跟踪（只建档）· Inner Monologue #1660 第 10 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yevgen Chebotar（`语言=英文(判据=姓名族属+美国机构判据冲突⇒英文兜底)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 10 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4927. Pierre Sermanet（待跟踪（只建档）· Inner Monologue #1660 第 11 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pierre Sermanet（`语言=英文(判据=姓名族属+美国机构判据冲突⇒英文兜底)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 11 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4928. Noah Brown（待跟踪（只建档）· Inner Monologue #1660 第 12 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Noah Brown（`语言=英文(判据=英语姓名族属 + 美国机构)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 12 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4929. Tomas Jackson（待跟踪（只建档）· Inner Monologue #1660 第 13 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tomas Jackson（`语言=英文(判据=英语姓名族属 + 美国机构)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 13 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4930. Linda Luu（待跟踪（只建档）· Inner Monologue #1660 第 14 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Linda Luu（`语言=英文(判据=英语/越南裔姓名族属 + 美国机构)；未发信`） |
+| 机构 | 论文时 Robotics at Google（PDF v1 首页）〔现况未核〕 |
+| 代表论文 | Inner Monologue: Embodied Reasoning through Planning with Language Models（**#1660** 第 14 作者；CoRL 2022，arXiv:2207.05608v1） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
 
 ---

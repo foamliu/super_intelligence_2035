@@ -5904,3 +5904,8 @@
 | 2026-12-31 | 2612.47105 | EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots | cs.CL | 收录 |
 | 2026-12-31 | 2612.46686 | Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls | cs.SE | 收录 |
 | 2026-12-31 | 2612.46990 | Hidden in the Picture: Can Agents Secretly Communicate Through Images? | cs.AI | 收录 |
+| 2027-01-01 | 2612.46397 | Continual Self-Improvement for Personal Agents | cs.AI | 收录 |
+| 2027-01-01 | 2612.46058 | Patches Hide Tests to Write: Deriving Trainable Test-Generation Tasks from Existing SWE Environments | cs.LG | 收录 |
+| 2027-01-01 | 2612.46404 | Where Should Capacity Go? Rethinking Channel Pruning in Mixture-of-Experts Language Models | cs.LG | 收录 |
+| 2027-01-01 | 2612.43935 | YuLan-Hybrid: A MoE Language Model with Hybrid Linear and Sparse Attention | cs.CL | 收录 |
+| 2027-01-01 | 2612.49105 | When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing | cs.LG | 收录 |
