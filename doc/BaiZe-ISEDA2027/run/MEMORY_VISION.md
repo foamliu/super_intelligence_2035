@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 09:35 · **心跳·650k pipeline Stage2 训练中（Step 93150/150K·62.1%·2.2 samples/s·loss 波动正常·PID 2657697 健康·GPU7 99% util·pipeline PID 2188752 + monitor PID 2784672 均 alive·eval_rice.py 三处 bug 修复已确认在位·generate_650k_report.py 已验证引用 600k rescored 基线(avg=21.72%)·pipeline 完成后自动生成 650k vs 600k HTML 报告·600k eval 耗时参考=36min·Stage2 ETA~16:45·总ETA~17:21·inbox 无 vision 新令·GPU6 idle·research daily 12-31 已读·磁盘 15TB free 无压力）**：
+> 🚀 opencode session 2026-12-31 09:39 · **心跳·650k pipeline Stage2 训练中（Step 93700/150K·62.5%·2.2 samples/s·loss 0.27–2.52 波动正常·PID 2657697 健康·GPU7 100% util·pipeline PID 2188752 + monitor PID 2784672 均 alive·eval_rice.py 三处 bug 修复已确认在位·generate_650k_report.py 已验证引用 600k rescored 基线(avg=21.72%)·pipeline 完成后自动生成 650k vs 600k HTML 报告·600k eval 耗时参考=36min·Stage2 ETA~16:45·总ETA~17:21·inbox 无 vision 新令·GPU6 idle·research daily 12-31 已读·磁盘 15TB free 无压力·OOM 警告非致命 PyTorch 自动恢复）**：
 > ① **L2 base_650k 6/6 ALL DONE ✅**（n=100·logit_lens_5shot）：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。落盘 `l2_eval_20261216/results/base_650k_{task}/results.json`。
 > ② **650k+RiCEViT pipeline**（GPU7·650k 作 LLM base）：Stage1 ✅(13:35) → Stage1.5 ✅(21:48·59000 steps·avg loss 1.7900) → **Stage2 训练中**(21:48 启动·PID 2657697·Step 93150/150K·62.1%·2.2 samples/s·ETA~12-31 16:45) → 13 bench eval → Stage1.5 eval → 对比打印。总 ETA ≈ **12-31 17:21**。
 > ③ **pipeline 自动完成全流程**：Stage1→1.5→2→13bench eval→Stage1.5 eval→对比打印。eval_rice.py 已含**三个** bug 修复（CountBench `number` 字段 0%→14% + OCRBench list `[0]` 0%→1% + InfoVQA `vqa_match answer_stripped` 0%→16%），650k 用同修复版出分可直接对比 600k 基线。
@@ -54,10 +54,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k pipeline Stage2 训练中✅（Step 93150/150K·62.1%·2.2 samples/s·ETA~12-31 16:45）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
+| PHASE | **12-30 用户令·650k pipeline Stage2 训练中✅（Step 93700/150K·62.5%·2.2 samples/s·ETA~12-31 16:45）·L2 base_650k 6/6 ALL DONE（l2_avg=20.3%<600k 22.2%）** |
 | WAITING | 0 |
 | 已完成 | **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
 | 当前动作 | 650k+RiCEViT Stage2 训练中（PID 2657697·Step 93150/150K·2.2 samples/s·ETA~12-31 16:45）。pipeline 脚本（PID 2188752）自动推进 Stage2→13bench eval→Stage1.5 eval→对比打印。monitor_and_report.sh（PID 2784672）监控 pipeline 完成后自动调用 generate_650k_report.py 生成 650k vs 600k HTML 报告（引用 rescored 基线 avg=21.72%）。 |
 | 下一步 | pipeline 自动推进 Stage2→13 benchmark eval。总 ETA ≈ 12-31 17:21。600k rescored 基线（avg=21.72%）已就绪待对比。 |
 | 阻塞 | 无。pipeline 自动推进。watcher 已 kill（任务完成）。OOM 警告非致命，PyTorch 自动恢复。 |
-| 更新 | **2026-12-31 09:35**：Stage2 Step 93150/150K·62.1%·2.2 eff steps/s·ETA~12-31 16:45。pipeline PID 2188752 + train PID 2657697 + monitor PID 2784672 均 alive。GPU7 99% util。GPU6 idle。inbox 无 vision 新令。generate_650k_report.py 已验证引用 600k rescored 基线。磁盘 15TB free。 |
+| 更新 | **2026-12-31 09:39**：Stage2 Step 93700/150K·62.5%·2.2 eff steps/s·ETA~12-31 16:45。pipeline PID 2188752 + train PID 2657697 + monitor PID 2784672 均 alive。GPU7 100% util。GPU6 idle。inbox 无 vision 新令。generate_650k_report.py 已验证引用 600k rescored 基线。磁盘 15TB free。 |
