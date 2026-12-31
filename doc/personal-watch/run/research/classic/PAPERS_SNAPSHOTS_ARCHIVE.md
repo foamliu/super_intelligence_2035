@@ -4354,3 +4354,66 @@
 | 备注 | 价值点：Distilling step-by-step（LLM rationale 多任务蒸馏；L_label+λL_rationale；[label]/[rationale] 前缀；220M T5 用 12.5% e-SNLI 超 100% 标注 finetuning；参数最多小 500×+；770M 用 80% ANLI 超 540B PaLM；多任务优于拼接；Findings ACL 2023；OA 1,614 / CR 351）→ serves **data / posttrain / SLM / harness / pretrain / zhulong**；语言（判据=姓名族属+机构）：Cheng-Yu Hsieh / Chih-Kuan Yeh / Chun-Liang Li / Chen-Yu Lee 中文（拼音/华人姓名族属 + 美/Google 机构）；Yasuhisa Fujii 日本語（日文姓名族属 + 美国 Google Research 机构）；Hootan Nakhost 英文兜底（伊朗姓名族属 + 美国 Google Cloud AI）；Alexander Ratner / Ranjay Krishna / Tomas Pfister〔既有 #3687，沿用德文称谓问候+英文正文〕；未发信：xianlun 无中文版（`/abs/2305.02301`、`v1`、`v2`、`v4` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 |
 
 ---
+
+
+---
+## r687 · 体积滚动全文归档（2026-12-31 12:00 时窗 · #1623–#1625 从 PAPERS.md 移入，原文不改）
+
+## 1623. HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（LLM 幻觉识别评测 · 35K 样本 = 5K 人工标注 + 30K 任务特定合成 · EMNLP 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models |
+| 作者（前 3） | Junyi Li* · Xiaoxue Cheng* · Wayne Xin Zhao†（共 **5** 位：+ Jian-Yun Nie · Ji-Rong Wen；论文时 **Renmin University of China（Gaoling School of Artificial Intelligence / School of Information）· Université de Montréal（DIRO）· Beijing Key Laboratory of Big Data Management and Analysis Methods**〔PDF v3 首页〕；PDF 明文邮箱 `lijunyi@ruc.edu.cn` / `chengxiaoxue3@gmail.com` / `batmanfly@gmail.com`〔仅记录；未发信〕；新增 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**；既有 **#575 Wayne Xin Zhao / #4203 Jian-Yun Nie** 增补 #1623 代表作） |
+| 年份 | **2023**（arXiv:2305.11747v3，published **2023-05-19**T15:36:27Z / v3 updated **2023-10-23**T01:49:32Z，primary cs.CL；comment `Accepted to EMNLP 2023 Main Conference (Long Paper)`） |
+| 会议 / 期刊 | **EMNLP 2023 Main**（Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing，pp.**6449–6464**；DOI `10.18653/v1/2023.emnlp-main.397`；OpenAlex `conference-paper`（W4389518784；2023；查询日 **2026-12-31**）；Crossref `proceedings-article`（379；2023；查询日 2026-12-31）） |
+| 被引数 | OpenAlex **1,626**（W4389518784；conference-paper；2023；查询日 **2026-12-31**）/ Crossref **379**（DOI `10.18653/v1/2023.emnlp-main.397`；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/2305.11747v3>（`200`；PDF v3 `200`，775,092 B / **16 页** / **9,009 词**；`%PDF-` + `pdftotext` 核）｜ DOI `10.18653/v1/2023.emnlp-main.397` ｜ arXiv DOI `10.48550/arXiv.2305.11747` ｜ 代码/数据 <https://github.com/RUCAIBox/HaluEval> |
+| 一句话贡献 | 据摘要/PDF（§2–§3、Table 1–8 已核）：提出 **HaluEval** —— 共 **35,000** 条幻觉/正常样本的 LLM 幻觉识别评测基准：① **5,000** 条通用用户查询的 ChatGPT 回答由 30 名标注者人工标注（977 条含幻觉 = **19.5%**，Fleiss κ = **0.811**）；② **30,000** 条任务特定样本（QA / 知识对话 / 摘要各 10,000）用「采样-过滤」两阶段由 ChatGPT 自动生成并筛选，覆盖多种幻觉模式。评测显示现有 LLM 难以识别文本幻觉（ChatGPT QA 识别准确率 **62.59%**、摘要 **58.53%**；GPT-3 约随机 50%）；提供外部知识可显著提升（ChatGPT QA 62.59→**76.83%**），加 CoT 对摘要 58.53→**61.21%**。 |
+| 与我们工作的关系 | **harness（主 · 幻觉评测口径）**：幻觉识别≠通用 QA，需按任务切片报准确率与标注一致性 ⇒ <b>动作</b>：harness 线评测卡对幻觉/事实性评测记录标注者数、κ、任务切片（QA/对话/摘要/通用）与提示模板，禁止只报单一总分，并保留人工标注子集作锚点。<br>**data（主 · 合成评测样本账）**：采样-过滤生成可造大规模评测集，但生成器与过滤提示影响样本分布 ⇒ <b>动作</b>：data 线为合成评测样本 manifest 记录生成模型版本、采样数、过滤指令、人工校验比例与 κ，分开报告人工标注子集与自动生成子集。<br>**posttrain（次 · 幻觉缓解验证）**：外部知识/CoT 是缓解手段而非评测本身 ⇒ <b>动作</b>：posttrain 线做对齐/RLHF 时把幻觉识别率作为独立指标，并记录是否接外部知识检索与推理步骤，避免把检索收益算成模型能力。<br>**designflow（次 · 多任务幻觉切片）**：按通用查询 + 结构化任务建题、保留错误跨度（span）标注 ⇒ <b>动作</b>：designflow 线 EDA/文档任务按「事实冲突/不可验证/无关」三类幻觉建检查项，记录错误位置 span 以便定位。<br>**zhulong（次 · 评测成本口径）**：人工标注 + 30K 次 LLM 生成/过滤 + 多次推理调用成本高 ⇒ <b>动作</b>：zhulong 成本表把人工标注、生成采样、过滤与评测调用分列，报每千样本成本与标注者一致性。 |
+| 首次收录 | **2026-12-31**（r686） |
+| 核验状态 | 条目级查重 0（`2305.11747` / `HaluEval: A Large-Scale Hallucination Evaluation Benchmark` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2023-05-19T15:36:27Z / updated 2023-10-23T01:49:32Z / cs.CL / 5 作者 / comment EMNLP 2023）；abs `200`（42,475 B）；OpenAlex `200`（1,626 / W4389518784 / conference-paper / 2023 / pp.6449–6464 / 5 作者 / 摘要已核）；Crossref `200`（379 / DOI 10.18653/v1/2023.emnlp-main.397，proceedings-article / 2023）；S2 `429`；PDF v3 `200` + `%PDF-` + `pdftotext`（775,092 B / 16 页 / 9,009 词）；xianlun `/abs/2305.11747`、`v1`、`v2`、`v3` 均 404（未发信） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：HaluEval（35K 幻觉评测；5K ChatGPT 回答人工标注 19.5% 含幻觉 / κ=0.811 / 30 标注者；30K 任务特定样本=QA/对话/摘要各 10K；ChatGPT 识别率 QA 62.59 / 摘要 58.53；外部知识 QA→76.83、CoT 摘要→61.21；EMNLP 2023；OA 1,626 / CR 379）→ serves **harness / data / posttrain / designflow / zhulong**；语言（判据=姓名族属+机构）：Junyi Li / Xiaoxue Cheng / Wayne Xin Zhao / Jian-Yun Nie / Ji-Rong Wen 中文 |
+
+---
+
+---
+## 1624. DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation（数据科学代码生成基准 · 7 个 Python 库 × 1000 题 · 执行+表层约束多指标 · 扰动防记忆 · ICML 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DS-1000: A Natural and Reliable Benchmark for Data Science Code Generation |
+| 作者（前 3） | Yuhang Lai* · Chengxi Li* · Yiming Wang*（共 **10** 位：+ Tianyi Zhang · Ruiqi Zhong · Luke Zettlemoyer · Scott Wen-tau Yih · Daniel Fried · Sida Wang · Tao Yu；论文时 **The University of Hong Kong / Peking University / Stanford University / UC Berkeley / University of Washington / Meta AI / Carnegie Mellon University**〔PDF v1 首页〕；PDF 明文通讯 `tyu@cs.hku.hk`〔仅记录；未发信〕；新增 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**；既有 **#1782 Ruiqi Zhong / #228 Luke Zettlemoyer / #1777 Daniel Fried / #1780 Sida Wang / #1874 Tao Yu** 增补 #1624 代表作） |
+| 年份 | **2023**（arXiv:2211.11501v1，published **2022-11-18**T17:20:27Z / v1 only，primary cs.SE；comment 无） |
+| 会议 / 期刊 | **ICML 2023**（Proceedings of the 40th International Conference on Machine Learning，PMLR **202**，pp.**18319–18345**；OpenAlex `conference-paper`（W4309804142；2023；landing proceedings.mlr.press/v202/lai23b.html；查询日 **2026-12-31**）；Crossref `404`（arXiv DOI 无记录；PMLR 无 DOI；查询日 2026-12-31）；会议 DOI 未取得） |
+| 被引数 | OpenAlex **675**（W4309804142；conference-paper；2023；查询日 **2026-12-31**）/ Crossref `404`（arXiv DOI 无记录；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/2211.11501v1>（`200`；PDF v1 `200`，4,961,241 B / **26 页** / **13,281 词**；`%PDF-` + `pdftotext` 核）｜ arXiv DOI `10.48550/arXiv.2211.11501` ｜ 无会议 DOI ｜ 代码/数据 <https://ds1000-code-gen.github.io> |
+| 一句话贡献 | 据摘要/PDF（§2–§4、Table 1–6 已核）：提出 **DS-1000** —— **1,000** 道数据科学代码生成题，覆盖 **NumPy / Pandas / TensorFlow / PyTorch / SciPy / Scikit-learn / Matplotlib** 七个 Python 库（Table 3 分别为 220 / 291 / 45 / 68 / 106 / 115 / 155 题），源自 **451** 个 StackOverflow 问题；三大特性：自然真实上下文（平均 140 词/题、参考解 3.6 行）、**可靠的多指标自动评测**（执行测试用例 + 表层约束限制 API/关键词；Codex-002 被接受解中仅 **1.8%** 错误）、**主动防记忆扰动**（表层/语义/加难改写；Codex-002 在 numpy-100 72.5%→扰动后 40.6%；DS-1000 上 surface −3.4 / semantic −9.0 / difficult −25.8 个点）。最佳 Codex-002 Insertion pass@1 **43.3%**，其余模型 7.4%–43.3%。 |
+| 与我们工作的关系 | **harness（主 · 执行式多指标评测）**：只测执行通过率会放过 API/形式错误，只测字符串匹配会误杀等价解 ⇒ <b>动作</b>：harness 线代码/EDA 脚本评测固定库版本与 Python 环境，执行测试 + 表层约束（允许/禁用 API、关键词）双轨判分，按库/任务分层报 pass@1。<br>**data（主 · 防记忆与污染）**：扰动后的题目才暴露模型是否背过原题 ⇒ <b>动作</b>：data 线造题/选评测集记录原始来源、扰动类型与幅度、参考解，跑「原题 vs 扰动」成对对比并登记库版本与依赖。<br>**designflow（主 · 题面与判分可验证性）**：自然题面 + 插入式补全 + 执行测试 + 表层约束可直接迁移到 EDA 脚本题 ⇒ <b>动作</b>：designflow 线 L1–L5 题为每道题配可执行测试、允许 API 白名单与失败反例，保留 Insertion/Completion 两种提示格式并记录差异。<br>**SLM（次 · 小模型短板）**：小代码模型在部分库低于 5% ⇒ <b>动作</b>：SLM 线按库分层报告小模型能力，不只看平均分，先补 prompt/微调再谈规模。<br>**zhulong（次 · 评测与造题成本）**：评测无需 GPU，但人工改写/扰动与库环境维护耗人力 ⇒ <b>动作</b>：zhulong 成本表分列评测 GPU 成本 vs 人工造题/扰动成本，并记录 Python/库版本锁定。<br>**pretrain（次 · 数据污染审计）**：StackOverflow 原题易进预训练语料 ⇒ <b>动作</b>：pretrain 线对代码评测做原题/扰动题记忆化对照，把「扰动后掉点」纳入数据去污染检查。 |
+| 首次收录 | **2026-12-31**（r686） |
+| 核验状态 | 条目级查重 0（`2211.11501` / `DS-1000: A Natural and Reliable Benchmark` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2022-11-18T17:20:27Z / v1 only / cs.SE / 10 作者）；abs `200`（41,760 B）；OpenAlex `200`（675 / W4309804142 / conference-paper / 2023 / pp.18319–18345 / 10 作者 / 摘要已核）；Crossref `404`（arXiv DOI 无记录；PMLR 无 DOI）；S2 `429`；PDF v1 `200` + `%PDF-` + `pdftotext`（4,961,241 B / 26 页 / 13,281 词）；xianlun `/abs/2211.11501`、`v1` 均 404（未发信） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DS-1000（7 库 × 1000 题；451 StackOverflow 原题；执行+表层约束多指标；1.8% 假阳性；扰动防记忆；Codex-002 43.3% pass@1；numpy-100 72.5→40.6；ICML 2023；OA 675）→ serves **harness / data / designflow / SLM / zhulong / pretrain**；语言（判据=姓名族属+机构）：Yuhang Lai / Chengxi Li / Yiming Wang / Tianyi Zhang / Ruiqi Zhong / Scott Wen-tau Yih / Sida Wang / Tao Yu 中文，Luke Zettlemoyer / Daniel Fried 英文 |
+
+---
+
+---
+## 1625. Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning（Text-to-SQL · 按 SQL 结构剪枝 + 执行结果作 RL 奖励 · 发布 WikiSQL · arXiv 2017）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Seq2SQL: Generating Structured Queries from Natural Language using Reinforcement Learning |
+| 作者（前 3） | Victor Zhong · Caiming Xiong · Richard Socher（共 **3** 位；论文时 **Salesforce Research, Palo Alto, CA**〔PDF v7 首页〕；PDF 明文邮箱 `{vzhong,cxiong,rsocher}@salesforce.com`〔仅记录；未发信〕；新增 **#4672 Victor Zhong**；既有 **#312 Caiming Xiong / #1028 Richard Socher** 增补 #1625 代表作） |
+| 年份 | **2017**（arXiv:1709.00103v7，published **2017-08-31**T23:12:15Z / v7 updated **2017-11-09**T23:06:14Z，primary cs.CL；comment `12 pages, 5 figures`） |
+| 会议 / 期刊 | **arXiv 预印本 2017**（Salesforce Research 技术报告；OpenAlex `preprint`（W2751448157；2017；source=arXiv；查询日 **2026-12-31**）；Crossref `404`（arXiv DOI 无记录；无会议/期刊 DOI；查询日 2026-12-31）；未见正式会议 DOI） |
+| 被引数 | OpenAlex **2,016**（W2751448157；preprint；2017；查询日 **2026-12-31**）/ Crossref `404`（arXiv DOI 无记录；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/1709.00103v7>（`200`；PDF v7 `200`，454,000 B / **12 页** / **6,937 词**；`%PDF-` + `pdftotext` 核）｜ arXiv DOI `10.48550/arXiv.1709.00103` ｜ 无会议 DOI ｜ 代码/数据 <https://github.com/salesforce/WikiSQL> |
+| 一句话贡献 | 据摘要/PDF（§2–§4、Fig. 2–3、Table 1–3 已核）：提出 **Seq2SQL**，把自然语言问题翻译为 SQL：利用 SQL 结构把生成拆成三部分 —— **聚合操作分类**（COUNT/MIN/MAX/NULL，交叉熵）、**SELECT 列指针**（从表头指针选择，交叉熵）、**WHERE 子句**（无序条件不适合交叉熵 ⇒ 用**库内执行结果作奖励的策略梯度 RL**，混合目标训练）；同时发布 **WikiSQL**：**80,654** 条人工标注问题+SQL 对、**24,241** 张 Wikipedia 表。Test 执行准确率 **35.9%→59.4%**、逻辑形式准确率 **23.4%→48.3%**（Aug Ptr Network 53.3% execution；Seq2SQL no-RL 57.1%，RL 再加 2.3 个点）；无效 SQL 由 **7.9%→4.8%**；COUNT 算子 F1 **65.4%→69.2%**。 |
+| 与我们工作的关系 | **posttrain（主 · 执行反馈 RL）**：无序条件/结构化输出用交叉熵难优化，可用环境执行结果做奖励 ⇒ <b>动作</b>：posttrain 线对可执行输出（SQL/脚本/约束）实验「交叉熵预热 + 执行奖励 RL」两段式训练，同报最终答案指标与结构（逻辑形式）指标，记录 RL 前后增益。<br>**data（主 · 结构化数据集与切分）**：WikiSQL 按表切分避免 schema 泄漏 ⇒ <b>动作</b>：data 线结构化数据集 manifest 记录表/模式级切分、标注协议（AMT 复述+双人校验）、执行引擎版本与 SQL 覆盖，禁止同一表跨 train/test。<br>**harness（主 · 双指标评测）**：执行准确率与逻辑形式准确率可能背离 ⇒ <b>动作</b>：harness 线结构化输出评测同时报 execution accuracy 与 logical-form/canonical-form exact match，并报无效输出率。<br>**designflow（次 · 结构化 EDA 输出）**：先按文法剪枝输出空间，再判分执行结果 ⇒ <b>动作</b>：designflow 线让模型输出受 schema 约束的结构化脚本/约束，先格式校验后执行校验，区分「执行对但形式错」。<br>**zhulong（次 · 执行奖励成本）**：每步 RL 奖励需执行数据库/工具 ⇒ <b>动作</b>：zhulong 成本表分列执行引擎调用次数/延迟、RL rollout 数与人工标注成本，不把执行奖励当零成本。<br>**pretrain（次 · 结构化预训练语料）**：WikiSQL 规模与表多样性可作为结构化文本预训练对照 ⇒ <b>动作</b>：pretrain 线若收表格/结构化语料，记录表数与 schema 多样性并做去重/泄漏检查。 |
+| 首次收录 | **2026-12-31**（r686） |
+| 核验状态 | 条目级查重 0（`1709.00103` / `Seq2SQL: Generating Structured Queries` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-08-31T23:12:15Z / updated 2017-11-09T23:06:14Z / cs.CL / 3 作者 / comment 12 pages）；abs `200`（43,343 B）；OpenAlex `200`（2,016 / W2751448157 / preprint / 2017 / 3 作者 / 摘要已核）；Crossref `404`（arXiv DOI 无记录）；S2 `429`；PDF v7 `200` + `%PDF-` + `pdftotext`（454,000 B / 12 页 / 6,937 词）；xianlun `/abs/1709.00103`、`v1`、`v2`、`v3`、`v7` 均 404（未发信） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：Seq2SQL + WikiSQL（80,654 问题-SQL 对 / 24,241 表；聚合分类 + SELECT 指针 + WHERE 策略梯度 RL（执行奖励）；test 执行 35.9→59.4 / 逻辑形式 23.4→48.3；无效 SQL 7.9→4.8；COUNT F1 65.4→69.2；arXiv 2017；OA 2,016）→ serves **posttrain / data / harness / designflow / zhulong / pretrain**；语言（判据=姓名族属+机构）：Victor Zhong / Caiming Xiong 中文，Richard Socher 英文 |
+
+---

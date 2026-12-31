@@ -7,6 +7,7 @@
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
 > **当前计数（2026-12-31 11:0x · r686 · 11:00 时窗）**：作者 **4672** 人（编号最大 **4672**，本轮 **+9**）：`#1623 HaluEval` → 新 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**（3；既有 #575 Wayne Xin Zhao / #4203 Jian-Yun Nie 增补代表作）；`#1624 DS-1000` → 新 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**（5；既有 #1782/#228/#1777/#1780/#1874 增补代表作）；`#1625 Seq2SQL` → 新 **#4672 Victor Zhong**（1；既有 #312 Caiming Xiong / #1028 Richard Socher 增补代表作）；均只建档，X 未找到（不猜）。
+> **当前计数（2026-12-31 12:0x · r687 · 12:00 时窗）**：作者 **4697** 人（编号最大 **4697**，本轮 **+25**）：`#1626 Data Shapley` → 新 **#4673 Amirata Ghorbani**（1；既有 #450 James Zou 增补代表作）；`#1627 Influence Functions` → 新 **#4674 Pang Wei Koh**（1；既有 #62/#524 Percy Liang 增补代表作）；`#1628 PaliGemma` → 新 **#4675–#4697**（23；Google DeepMind；⚠️ #4677 Xiao Wang 与 #3160 同名不同人、#4690 Xi Chen 与 #2117 同名不同人，均未合并）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 10:0x · r685 · 10:00 时窗）**：作者 **4663** 人（编号最大 **4663**，本轮 **+15**）：`#1620 A Watermark for Large Language Models` → 新 **#4649 John Kirchenbauer / #4650 Jonas Geiping / #4651 Yuxin Wen / #4652 Jonathan Katz / #4653 Ian Miers**（5；University of Maryland；只建档；既有 **#3862 Tom Goldstein** 增补 #1620 代表作）；`#1621 Solving math word problems with process- and outcome-based feedback` → 新 **#4654 Nate Kushman / #4655 Ramana Kumar / #4656 Noah Siegel / #4657 Lisa Wang / #4658 Antonia Creswell**（5；DeepMind；只建档；既有 **#4244 Jonathan Uesato / #2711 Francis Song / #484 Geoffrey Irving / #586 Irina Higgins** 增补 #1621 代表作）；`#1622 Distilling Step-by-Step!` → 新 **#4659 Cheng-Yu Hsieh / #4660 Chih-Kuan Yeh / #4661 Hootan Nakhost / #4662 Yasuhisa Fujii / #4663 Alexander Ratner**（5；University of Washington / Google Cloud AI Research / Google Research；只建档；既有 **#1919 Chun-Liang Li / #1826 Ranjay Krishna / #3820 Chen-Yu Lee / #3687 Tomas Pfister** 增补 #1622 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
 > **当前计数（2026-12-31 09:0x · r684 · 09:00 时窗）**：作者 **4648** 人（编号最大 **4648**，本轮 **+8**）：`#1617 DeepSpeed-MoE` → **0 新**（既有 **#1734 Samyam Rajbhandari / #2252 Conglong Li / #2250 Zhewei Yao / #1738 Minjia Zhang / #1735 Reza Yazdani Aminabadi / #4123 Ammar Ahmad Awan / #2547 Jeff Rasley / #1740 Yuxiong He** 增补 #1617 代表作）；`#1618 ANCE` → 新 **#4641 Lee Xiong / #4642 Chenyan Xiong / #4643 Ye Li / #4644 Kwok-Fung Tang / #4645 Jialin Liu / #4646 Paul Bennett / #4647 Junaid Ahmed / #4648 Arnold Overwijk**（8；Microsoft；只建档）；`#1619 MuSiQue` → **0 新**（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1619 代表作）；X 已核验 **252**（不变）；新作者均只建档，X 未找到（不猜）。
@@ -1037,7 +1038,7 @@
 |:--|:--|
 | 姓名 | Percy Liang |
 | 机构 | **Stanford University**（Computer Science 教授；Stanford NLP / CRFM；X bio 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute, ...`） |
-| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** |
+| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** |
 | 邮箱 | **未找到**（本人主页 <https://cs.stanford.edu/~pliang/> 实测 `HTTP 200` / 4,395 B，页内**无可读邮箱**；`profiles.stanford.edu/percy-liang` 实测 `200` / 17,851 B，仅见**他人**信箱（页面维护者）⇒ 按令**不猜**） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（实测 `HTTP 200` / 4,395 B，2026-11-12 21:0x） |
 | X 账号 | **@percyliang**（核验：`x_fetch.py` 实测 `200`，`og:description` 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute`） |
@@ -1466,7 +1467,7 @@
 |:--|:--|
 | 姓名 | Lucas Beyer（比利时人 ⇒ 按英文写；X 昵称 `bl16`） |
 | 机构 | **Meta**（现；X bio 自述 `Researcher (now: Meta. ex: OpenAI, DeepMind, Brain, RWTH Aachen)`；论文发表时为 Google Research / Brain） |
-| 代表论文 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT，arXiv `2010.11929`，ICLR 2021，B 轨 #88，**二作**） |
+| 代表论文 | An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale（ViT，arXiv `2010.11929`，ICLR 2021，B 轨 #88，**二作**） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共一/共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **未找到**（`giffmana.github.io` `404` / `lucasbeyer.net` `000` / `github.com/lucasbeyer` `404`，均实测 ⇒ 不猜、不发信） |
 | 主页 | 未核到（同上；X bio 只给匿名反馈表单，未给邮箱） |
 | X 账号 | **@giffmana**（核验：`x.com/giffmana` `HTTP 200` / 180,056 B，`og:title` = `Lucas Beyer (bl16) (@giffmana) on X`；bio 含 `now: Meta` + `ex: OpenAI, DeepMind` ⇒ **姓名/履历/领域三重一致**） |
@@ -1802,7 +1803,7 @@
 |:--|:--|
 | 姓名 | Xiaohua Zhai（主页自署 **Xiaohua Zhai (翟晓华)** ⇒ 信按**中文**写，判据 = 姓名族属 + 北京大学博士） |
 | 机构 | **Meta**（Zurich；主页 bio 自述「previously at OpenAI Zürich, Google DeepMind」—— 2026-11-14 实测） |
-| 代表论文 | Sigmoid Loss for Language Image Pre-Training（`2303.15343`，**一作**，B 轨 #118）· SigLIP 2（其本人推文提及，本线**未核一手论文** ⇒ 不单独收） |
+| 代表论文 | Sigmoid Loss for Language Image Pre-Training（`2303.15343`，**一作**，B 轨 #118）· SigLIP 2（其本人推文提及，本线**未核一手论文** ⇒ 不单独收） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **xiaohuazhai@gmail.com**（来源：本人主页 `https://sites.google.com/view/xzhai` 的 Contact 区块，HTML 把地址拆成多个 `<span>` 写作 `xiaohuazhai[at]gmail.com`，2026-11-14 21:5x 实测 `HTTP 200` / 218,511 B；按 `[at]` 规则还原） |
 | 主页 | <https://sites.google.com/view/xzhai>（`HTTP 200`） |
 | X 账号 | **@XiaohuaZhai**（核验：主页 `href` 指向 `twitter.com/xiaohuazhai`；`https://x.com/xiaohuazhai` `HTTP 200` / 165,794 B，`og:title` = `Xiaohua Zhai (@XiaohuaZhai) on X`） |
@@ -3276,7 +3277,7 @@
 |:--|:--|
 | 姓名 | Michael Tschannen（德语姓名族属 + 瑞士机构 ⇒ **德文称谓问候 + 英文正文**；正文的英文 ≤200 词） |
 | 机构 | **Google DeepMind（苏黎世）**（SigLIP / SigLIP 2 项目 lead；B 轨 #230 通讯作者） |
-| 代表论文 | **Sigmoid Loss for Language Image Pre-Training（SigLIP）**（`2303.15343`，ICCV 2023，B 轨 #118）· **SigLIP 2**（`2502.14786`，B 轨 #230） |
+| 代表论文 | **Sigmoid Loss for Language Image Pre-Training（SigLIP）**（`2303.15343`，ICCV 2023，B 轨 #118）· **SigLIP 2**（`2502.14786`，B 轨 #230） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **`tschannen@google.com`**（来源：**SigLIP 2 PDF 首页明文**，2025 年论文；⚠️ 按令**发信前仍须先核现行主页**，🚫 不用更早论文的旧地址） |
 | 主页 | **未找到**（`tschannen.github.io` 本轮 `404`；DeepMind 个人页未取到） |
 | X 账号 | **@mtschannen**（双源：`x.com/mtschannen` `200`，bio = `Research Scientist @GoogleDeepMind. Representation learning for multimodal understanding and generation.`；单推页 `og:title` = `Michael Tschannen (@mtschannen) on X`） |
@@ -4105,7 +4106,7 @@
 |:--|:--|
 | 姓名 | Michael Tschannen（德/瑞士姓名族属；若发信 ⇒ 德语称谓问候 + 英文正文） |
 | 机构 | **Google DeepMind**（SigLIP 2 论文署名单位；本轮未逐页核 ⇒ 只写论文期） |
-| 代表论文 | **SigLIP 2**（`2502.14786`，B 轨 #299，一作）· SigLIP |
+| 代表论文 | **SigLIP 2**（`2502.14786`，B 轨 #299，一作）· SigLIP · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **未找到**（`tschannen.github.io` 实测 `404`；🚫 不猜） |
 | 主页 | **未找到** |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -4118,7 +4119,7 @@
 |:--|:--|
 | 姓名 | Xiaohua Zhai（拼音姓名族属 ⇒ 中文；汉字写法本轮未核，不猜） |
 | 机构 | **Google DeepMind**（SigLIP 2 论文署名单位；本轮未逐页核） |
-| 代表论文 | **SigLIP 2**（`2502.14786`，B 轨 #299，末位）· SigLIP · ViT-22B |
+| 代表论文 | **SigLIP 2**（`2502.14786`，B 轨 #299，末位）· SigLIP · ViT-22B · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **未找到**（`xiaohuazhai.com` 本轮实测 `000`；🚫 不猜） |
 | 主页 | **未找到**（候选不可达） |
 | X 账号 | **未找到**（🚫 不猜） |
@@ -4942,7 +4943,7 @@
 |:--|:--|
 | 姓名 | Matthias Minderer（`语言=Deutsch 称谓问候+英文正文(判据=德文姓名族属 + ETH Zürich 学历；机构瑞士)`） |
 | 机构 | **Microsoft AI Zürich**（主页 2026-11-24 自述；论文署名时为 Google Brain / Google DeepMind） |
-| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，一作） |
+| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，一作） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | `mjlm@google.com`（ar5iv `2205.06230` `200` / 422,625 B 首页明文 **2** 处；⚠️ **旧机构地址**：主页已写明现职 Microsoft AI ⇒ **仅建档，不用该地址发信**） |
 | 主页 | <https://mjlm.github.io/>（`HTTP 200` / 14,425 B；页内**无 mailto / 明文邮箱**） |
 | X 账号 | **未找到**（主页与论文全文均无 x.com / twitter.com 外链；不猜 handle） |
@@ -4955,7 +4956,7 @@
 |:--|:--|
 | 姓名 | Alexey Gritsenko（`语言=英文(判据=斯拉夫姓名族属，不在中/日/韩；机构美国/英国 ⇒ 英文兜底)`） |
 | 机构 | **Google DeepMind**（论文署名时；本轮**未独立核验当前人员页**） |
-| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，二作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 六作；2022 预印本，arXiv:2210.02303v1） · **Video Diffusion Models（#1389 三作；NeurIPS 2022，arXiv:2204.03458v2）** |
+| 代表论文 | **Simple Open-Vocabulary Object Detection with Vision Transformers**（`2205.06230`，B 轨 #376，二作） | · **Imagen Video: High Definition Video Generation with Diffusion Models**（**#1303** 六作；2022 预印本，arXiv:2210.02303v1） · **Video Diffusion Models（#1389 三作；NeurIPS 2022，arXiv:2204.03458v2）** · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | `agritsenko@google.com`（同上 ar5iv 首页明文 **2** 处；**单源旧地址 ⇒ 发信前须再核**） |
 | 主页 | **未找到**（本轮未检索到可核验个人主页） |
 | X 账号 | **未找到**（无可访问主页可核；不猜 handle） |
@@ -5491,7 +5492,7 @@
 |:--|:--|
 | 姓名 | Neil Houlsby（`语言=英文(判据=英语姓名族属 + 现任 Anthropic Zurich)`） |
 | 机构 | **Anthropic**（Member of Technical Staff，Zurich site lead；主页自述 2025-02 起）· Adapter 发表时为 Google Brain / DeepMind |
-| 代表论文 | **Parameter-Efficient Transfer Learning for NLP**（`1902.00751`，B 轨 #417，一作）· ViT `2010.11929`（共同作者） |
+| 代表论文 | **Parameter-Efficient Transfer Learning for NLP**（`1902.00751`，B 轨 #417，一作）· ViT `2010.11929`（共同作者） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **`neil@anthropic.com`**（本人主页 <https://neilhoulsby.github.io/> `HTTP 200` / 115,917 B 明文，2026-11-26 复核） |
 | 主页 | <https://neilhoulsby.github.io/>（`200` / 115,917 B；页面标题 `Neil Houlsby`） |
 | X 账号 | **`@neilhoulsby`**（主页外链 `twitter.com/neilhoulsby` + 代理抓 `x.com/neilhoulsby` `200` / 187,162 B，`og:title` = `Neil Houlsby (@neilhoulsby) on X` ⇒ 双源） |
@@ -5673,7 +5674,7 @@
 |:--|:--|
 | 姓名 | Lucas Beyer（德文姓名；`语言=德语称谓+英文正文(判据=德文姓名族属 Beyer；当前无邮箱不发)`） |
 | 机构 | **Google DeepMind**（ViT 共同作者；主页 2026-11-26 在线，具体职级未核） |
-| 代表论文 | **An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale**（`2010.11929`，B 轨 #431，二作） |
+| 代表论文 | **An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale**（`2010.11929`，B 轨 #431，二作） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共一/共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **未找到**（本人主页 <https://lucasb.eyer.be/> `HTTP 200` / **100,956 B** 页内无可解析邮箱；不猜、不发信） |
 | 主页 | <https://lucasb.eyer.be/>（`200` / 100,956 B） |
 | X 账号 | **`@giffmana`**（本人主页外链 `twitter.com/giffmana` + 代理抓 `x.com/giffmana` `200` / **186,636 B**，`og:title` = `Lucas Beyer (bl16) (@giffmana) on X` ⇒ 双源；本轮 X +1） |
@@ -6351,7 +6352,7 @@
 |:--|:--|
 | 姓名 | James Zou（中文姓氏「Zou / 邹」；机构美国 Stanford ⇒ **姓名族属优先 ⇒ 中文通信**） |
 | 机构 | **Stanford University**（Biomedical Data Science / Computer Science；Zou Group 负责人） |
-| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`）· Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 末作；ICLR 2025，arXiv:2406.04692v1）· **FrugalGPT**（**#1458**，arXiv:2305.05176，末作） |
+| 代表论文 | **TextGrad: Automatic "Differentiation" via Text**（2024，B 轨 **#485**，arXiv `2406.07496`，资深作者）· AI for science / health 方向（X bio 自述：`@Stanford professor… AI for science + health`）· Mixture-of-Agents Enhances Large Language Model Capabilities（**#1451** 末作；ICLR 2025，arXiv:2406.04692v1）· **FrugalGPT**（**#1458**，arXiv:2305.05176，末作） · **Data Shapley: Equitable Valuation of Data for Machine Learning（#1626 末位/共 2 位；ICML 2019 pp.2242–2251，arXiv:1904.02868v2）** |
 | 邮箱 | **A 级** `jamesyzou@gmail.com`（Zou Group 官方联系页 <https://zou-group.github.io/contact/> `HTTP 200` / 7,083 B，页内明文 `Email: jamesyzou at gmail dot com`，2026-11-29 09:0x 当场复核） |
 | 主页 | <https://zou-group.github.io/>（`200` / 8,460 B）· 个人档案 <https://profiles.stanford.edu/james-zou>（`200` / 153,025 B） |
 | X 账号 | **`@james_y_zou`**（个人档案页外链 + 代理抓 `x.com/james_y_zou` `200` / 200,831 B，`og:title` = `James Zou (@james_y_zou) on X` ⇒ **双源已核验**） |
@@ -7314,7 +7315,7 @@
 |:--|:--|
 | 姓名 | Percy Liang（`语言=英文(判据=given name Percy 非拼音、无中文主页信号 + 机构 Stanford 美国；英文兜底)`） |
 | 机构 | **Stanford University**（Sophia `2305.14342` 第 4 作者；ICLR 2024） |
-| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** |
+| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** |
 | 邮箱 | **A 级** `pliang@cs.stanford.edu`（arXiv `2305.14342` PDF 首页明文 `{hliu99, zhiyuanli, dlwh, pliang, tengyuma}@cs.stanford.edu`；2026-12-02 09:0x 复核 PDF `200` / 3,204,564 B / `%PDF-` / `pdftotext`） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（`200`，本人页；未见本人 X 外链） |
 | X 账号 | **`@percyliang`**（**X 单源**：<https://x.com/percyliang> 只读 `<title>Percy Liang (@percyliang) / X</title>`，姓名精确匹配，2026-12-02；本人主页无 X 外链 ⇒ 未双源） |
@@ -7640,7 +7641,7 @@
 |:--|:--|
 | 姓名 | Fangyu Liu 刘方宇（`语言=中文(判据=本人主页标题「fangyu liu 刘方宇」明文中文名 + 华裔族属)`） |
 | 机构 | **Meta TBD Lab**（X bio 自述现职；论文时 **Google DeepMind** + University of Cambridge PhD） |
-| 代表论文 | MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering（arXiv `2212.09662`，B 轨 **#583**，**一作**，ACL 2023；共 9 位）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
+| 代表论文 | MatCha: Enhancing Visual Language Pretraining with Math Reasoning and Chart Derendering（arXiv `2212.09662`，B 轨 **#583**，**一作**，ACL 2023；共 9 位）· Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** 共作；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | **B 级** `fl399@cam.ac.uk`（arXiv `2212.09662` PDF 首页明文 `For questions paper please contact fl399@cam.ac.uk`；⚠️ 2023 年 Cambridge 地址，本人现转 Meta，**现行邮箱未公开** ⇒ 本窗不发信） |
 | 主页 | <https://fangyuliu.me/>（`HTTP 200` / 2,413 B；`<title>`=`fangyu liu 刘方宇`；`about.html` `200` 自述 `staff research scientist at Google DeepMind … Gemini pretraining`，现 X bio 已转 Meta） |
 | X 账号 | **`@hardy_qr`**（双源：本人主页外链 `twitter.com/hardy_qr` + 代理抓 `x.com/hardy_qr` `200`，`og:title`=`Fangyu Liu (@hardy_qr) on X`、bio=`@meta tbd lab. prev @googledeepmind gemini pretrain. From 成都`） |
@@ -27596,7 +27597,7 @@
 |:--|:--|
 | 姓名 | Jeremiah Harmsen（`语言=英文(判据=英语姓名族属 Jeremiah Harmsen + 美国 Google 机构；未发信)`） |
 | 机构 | 论文时 Google Inc.〔PDF 首页〕；现况未核 |
-| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 三作；DLRS 2016，arXiv:1606.07792v1） |
+| 代表论文 | Wide & Deep Learning for Recommender Systems（**#1186** 三作；DLRS 2016，arXiv:1606.07792v1） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | PDF 首页仅通讯作者明文 `hengtze@google.com`（2016 旧邮箱，仅记录，不用于联系）；本人无个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38900,7 +38901,7 @@
 |:--|:--|
 | 姓名 | Radu Soricut（`语言=英文(判据=罗马尼亚姓名族属；非表内语言→英文兜底 + 美国 Google AI 机构)；未发信`） |
 | 机构 | 论文时 Google AI, Venice, CA〔PDF 首页〕；现况未核 |
-| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **末位**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） · Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（**#1498** 末位/共 4 位；CVPR 2021，DOI 10.1109/CVPR46437.2021.00356，arXiv:2102.08981v2） |
+| 代表论文 | Conceptual Captions: A Cleaned, Hypernymed, Image Alt-text Dataset For Automatic Image Captioning（**#1338** **末位**（共 4 位）；ACL 2018 pp.2556–2565，DOI 10.18653/v1/P18-1238；无 arXiv） · Conceptual 12M: Pushing Web-Scale Image-Text Pre-Training To Recognize Long-Tail Visual Concepts（**#1498** 末位/共 4 位；CVPR 2021，DOI 10.1109/CVPR46437.2021.00356，arXiv:2102.08981v2） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | PDF 首页明文 `rsoricut@google.com`（旧邮箱，仅记录，不用于联系）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38991,7 +38992,7 @@
 |:--|:--|
 | 姓名 | Julian Eisenschlos（`语言=英文(判据=德裔姓名族属 + 美国 Google Research 机构；判据冲突→英文兜底)；未发信`） |
 | 机构 | 论文时 Google Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** **五作**（共 10 位）；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） |
+| 代表论文 | Pix2Struct: Screenshot Parsing as Pretraining for Visual Language Understanding（**#1341** **五作**（共 10 位）；ICML 2023 pp.18893–18912，arXiv:2210.03347v2） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | 论文仅列通讯邮箱（Kenton Lee / Mandar Joshi），未找到本人 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50308,7 +50309,7 @@
 |:--|:--|
 | 姓名 | Alexander Kolesnikov（`语言=俄文称谓问候+英文正文(判据=俄文姓名族属 + 奥地利 IST Austria 机构)；未发信`） |
 | 机构 | 论文时 IST Austria〔PDF v2 首页〕；现况未核 |
-| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 2 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） |
+| 代表论文 | iCaRL: Incremental Classifier and Representation Learning（**#1485** 第 2 作者/共 4 位；CVPR 2017 pp.5533–5542，DOI `10.1109/cvpr.2017.587`，arXiv:1611.07725v2） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | PDF v2 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -60323,7 +60324,7 @@
 |:--|:--|
 | 姓名 | Maxim Neumann（`语言=德语称谓问候+英文正文(判据=德语姓名族属+机构；未发信)`） |
 | 机构 | Google AI（论文时；PDF v3 首页） |
-| 代表论文 | Progressive Neural Architecture Search（**#1590** 第3作；ECCV 2018，arXiv:1712.00559v3） |
+| 代表论文 | Progressive Neural Architecture Search（**#1590** 第3作；ECCV 2018，arXiv:1712.00559v3） · **PaliGemma: A versatile 3B VLM for transfer（#1628 共 35 位；arXiv:2407.07726v2，2024）** |
 | 邮箱 | 未找到（PDF 未列个人邮箱；不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62333,3 +62334,328 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：Seq2SQL + WikiSQL（#1625）→ serves posttrain / data / harness / designflow / zhulong / pretrain；语言按姓名族属+机构登记（中文）；未发信：xianlun 无中文版（`/abs/1709.00103`、`v1`、`v2`、`v3`、`v7` 均 404 已核）。 |
+
+### 4673. Amirata Ghorbani（待跟踪（只建档）· **#1626** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amirata Ghorbani（`语言=英文兜底(判据=伊朗姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University（Dept. Electrical Engineering）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Data Shapley: Equitable Valuation of Data for Machine Learning（**#1626** 一作；ICML 2019 pp.2242–2251，arXiv:1904.02868v2） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `jamesz@stanford.edu`（通讯作者 James Zou；不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Data Shapley 训练数据估值（#1626）→ serves data / pretrain / designflow / harness / zhulong；未发信：xianlun 无中文版（`/abs/1904.02868`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4674. Pang Wei Koh（待跟踪（只建档）· **#1627** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pang Wei Koh（`语言=中文(判据=华人拼音姓名族属 + 美国 Stanford University 机构；未发信)`） |
+| 机构 | 论文时 Stanford University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Understanding Black-box Predictions via Influence Functions（**#1627** 一作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3） |
+| 邮箱 | `pangwei@cs.stanford.edu`（PDF v3 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：影响函数追踪训练样本（#1627）→ serves data / harness / pretrain / designflow / zhulong；未发信：xianlun 无中文版（`/abs/1703.04730`、`v1`、`v2` 404 已核）+ 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4675. Andreas Steiner（待跟踪（只建档）· **#1628** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Andreas Steiner（`语言=德语称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共同一作；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4676. André Susano Pinto（待跟踪（只建档）· **#1628** 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | André Susano Pinto（`语言=英文兜底(判据=葡语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共同一作；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4677. Xiao Wang（Google DeepMind；待跟踪（只建档）· **#1628** 共 35 位；⚠️ 与 #3160 Xiao Wang〔Fudan〕同名不同人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiao Wang（`语言=中文(判据=华人拼音姓名族属 + Google DeepMind 机构；⚠️ 与 #3160 Xiao Wang〔Fudan〕同名不同人，未合并；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4678. Daniel Salz（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Salz（`语言=德语称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4679. Ibrahim Alabdulmohsin（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ibrahim Alabdulmohsin（`语言=英文兜底(判据=阿拉伯姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4680. Emanuele Bugliarello（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Emanuele Bugliarello（`语言=意大利语称谓问候+英文正文(判据=意大利姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4681. Thomas Unterthiner（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thomas Unterthiner（`语言=德语称谓问候+英文正文(判据=德/奥姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4682. Daniel Keysers（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Keysers（`语言=德语称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4683. Skanda Koppula（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Skanda Koppula（`语言=英文兜底(判据=南亚姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4684. Adam Grycner（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Grycner（`语言=英文兜底(判据=波兰姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4685. Manoj Kumar（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Manoj Kumar（`语言=英文兜底(判据=南亚姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4686. Keran Rong（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Keran Rong（`语言=中文(判据=华人拼音姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4687. Rishabh Kabra（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rishabh Kabra（`语言=英文兜底(判据=南亚姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4688. Matthias Bauer（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matthias Bauer（`语言=德语称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4689. Matko Bošnjak（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Matko Bošnjak（`语言=英文兜底(判据=克罗地亚/斯洛文尼亚姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4690. Xi Chen（Google DeepMind；待跟踪（只建档）· **#1628** 共 35 位；⚠️ 与 #2117 Xi Chen〔UC Berkeley/OpenAI〕同名不同人）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xi Chen（`语言=中文(判据=华人拼音姓名族属 + Google DeepMind 机构；⚠️ 与 #2117 Xi Chen〔UC Berkeley/OpenAI〕同名不同人，未合并；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4691. Paul Voigtlaender（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Paul Voigtlaender（`语言=德语称谓问候+英文正文(判据=德文姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4692. Ioana Bica（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ioana Bica（`语言=英文兜底(判据=罗马尼亚姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4693. Ivana Balazevic（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ivana Balazevic（`语言=英文兜底(判据=塞尔维亚/克罗地亚姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4694. Joan Puigcerver（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joan Puigcerver（`语言=西班牙语称谓问候+英文正文(判据=加泰罗尼亚/西语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4695. Pinelopi Papalampidi（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pinelopi Papalampidi（`语言=英文兜底(判据=希腊姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4696. Olivier Henaff（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Olivier Henaff（`语言=法语称谓问候+英文正文(判据=法语姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |
+
+### 4697. Xi Xiong（待跟踪（只建档）· **#1628** 共 35 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xi Xiong（`语言=中文(判据=华人拼音姓名族属 + Google DeepMind 机构；未发信)`） |
+| 机构 | 论文时 Google DeepMind〔PDF v2 版权页 / 作者页〕；现况未核 |
+| 代表论文 | PaliGemma: A versatile 3B VLM for transfer（**#1628** 共 35 位；arXiv:2407.07726v2，2024） |
+| 邮箱 | PDF v2 仅列通讯邮箱 `lbeyer@google.com` / `xzhai@google.com`（不猜本人邮箱） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PaliGemma 3B VLM（#1628）→ serves vision / SLM / pretrain / data / harness / zhulong / posttrain / designflow；未发信：xianlun 无中文版（`/abs/2407.07726`、`v1`、`v2` 404 已核）+ 无本人明文邮箱 ⇒ 只建档。 |

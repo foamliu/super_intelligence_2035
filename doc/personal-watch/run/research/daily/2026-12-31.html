@@ -793,8 +793,62 @@
 </table>
 
 
+
+<h3 class="sec">r687 增量经典论文（B 轨 +3 → 1628 · #1626–#1628）</h3>
+
+<div class="card">
+  <h4>#1626 Data Shapley: Equitable Valuation of Data for Machine Learning <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Amirata Ghorbani · James Zou（Stanford University / Chan–Zuckerberg Biohub）</td></tr>
+    <tr><th>出处</th><td>ICML 2019，PMLR 97:2242–2251（OpenAlex 记 conference-paper；Crossref 404，PMLR 无 DOI）；arXiv:1904.02868v2（2019-04-05 / v2 2019-06-10，stat.ML）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,597</b>（W2939984132）· Crossref <code>404</code>（arXiv DOI 无记录）· Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>Data Shapley</b>：用 Shapley 值给每个训练数据点/数据源估值，满足无效数据零值、对称性、可加性三条公平公理（Eq. 1）；给出 <b>Truncated Monte Carlo Shapley</b>（Alg. 1，随机排列+截断）与 <b>G-Shapley</b>（Alg. 2，梯度近似）两种实用估计。低 Shapley 值能抓出误标/离群/噪声数据（噪声水平 0.1→0.5 时噪声样本平均价值下降）；删除低值反而提升性能；按高价值相似度新增患者优于随机/LOO；领域自适应 5 任务均提升（Google→HAM1000 29.6→37.8、CSU→PP 87.5→90.1、LFW+→PPB 84.1→91.5、MNIST→UPS 30.8→39.1、Email→SMS 68.4→86.4）。PDF v2 23 页 / 9,918 词已核。</td></tr>
+    <tr><th>与我们工作的关系</th><td>data（主）小规模代理模型跑数据估值，记录模型/指标/种子/排列数/截断，低价值条目送复核 · pretrain（主）去污染与数据筛选先小规模估值再放大规则 · designflow（次）以 pass rate 为 V 排查错标/泄漏/不可解题 · harness（次）估值口径依赖指标 V 与测试切分，不可跨指标比较 · zhulong（次）分列重训成本 vs 梯度近似成本与人工复核节省；vision / posttrain / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1627 Understanding Black-box Predictions via Influence Functions <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Pang Wei Koh · Percy Liang（Stanford University）</td></tr>
+    <tr><th>出处</th><td>ICML 2017，PMLR 70:1885–1894（OpenAlex 记 conference-paper；Crossref 404，PMLR 无 DOI）；arXiv:1703.04730v3（2017-03-14 / v3 2020-12-29，stat.ML）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>3,656</b>（W2597603852）· Crossref <code>404</code>（arXiv DOI 无记录）· Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>用稳健统计的 <b>影响函数</b> 把预测追溯回训练数据：<code>I_up,params(z) = −H_θ̂<sup>−1</sup>∇_θL(z,θ̂)</code>（Eq. 1）与 <code>I_up,loss(z,z_test) = −∇L(z_test)<sup>T</sup>H<sup>−1</sup>∇L(z)</code>（Eq. 2）；移除点 ≈ ε=−1/n；只需梯度与 Hessian-向量积（O(p)，共轭梯度/随机估计）。实验：线性模型/Inception CNN 上与留一法重训一致（SmoothHinge t=0.001 时 Pearson R=0.95）；用途含行为理解、域偏移调试（20K 糖尿病患者，4 例影响为其余 30–40×）、误标检测、训练集投毒（591/600 正确中，改 1/2/10 张训练图翻转 57%/77%/590/591；单图视觉不可辨扰动可同时翻转 16/30 测试图）。PDF v3 12 页 / 8,721 词已核。</td></tr>
+    <tr><th>与我们工作的关系</th><td>data（主）用自影响 I_up,loss(z,z) 排序，把人工复核预算集中到极少数高影响样本 · harness（主）对争议样本做删/改后指标变化核验，报告 HVP 近似/阻尼 λ/损失定义，影响分析只作错误分析 · pretrain（次）评估语料投毒风险与高影响样本占比 · designflow（次）EDA 题集错标定位 · zhulong（次）分列 HVP 次数×成本 / 重训对照成本 / 人工复核节省；vision / posttrain / SLM：无直接建议。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1628 PaliGemma: A versatile 3B VLM for transfer <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Lucas Beyer · Andreas Steiner · André Susano Pinto 等 35 位（Google DeepMind）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2024（OpenAlex preprint W4400601172；Crossref 404，无正式会议 DOI）；arXiv:2407.07726v2（2024-07-10 / v2 2024-10-10，cs.CV）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,276</b>（W4400601172）· Crossref <code>404</code>（arXiv DOI 无记录）· Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>开源 <b>&lt;3B</b> VLM：<b>SigLIP-So400m</b>（400M ViT）+ <b>Gemma-2B</b>，零初始化线性投影、Prefix-LM 掩码、仅在 suffix 文本 token 计损。四阶段：Stage0 复用单模态权重；Stage1 多模态预训练 224px（N_img=256/N_txt=128）<b>10 亿样本 ~350B tokens</b>（不冻结 ViT，慢 warmup）；Stage2 448px（+50M 样本）与 896px（+10M 样本），N_txt=512，合计 <b>~90B tokens</b>；Stage3 全参迁移微调（224/448/896，epoch 1–100，lr 3e-5/1e-5/3e-6 等）。TPUv5e-256：Stage1 &lt;3 天、每个 Stage2 15h，MFU 55%、5,189 tok/s/device；迁移 20min–10h（TPUv3-32）。近 40 任务：VQAv2 83.2→85.6、GQA 65.6→67.0、ScienceQA 95.4→95.9、ChartQA human 40.0→54.2、TextVQA 55.5→73.2→76.5、DocVQA 43.7→78.0→84.8、InfoVQA 28.5→40.5→47.8、ST-VQA 63.3→81.8→84.4、RefCOCO testA 75.7→77.9→78.7。PDF v2 59 页 / 21,465 词已核。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）视觉编码器与 224→448→896 分辨率课程，图像 token 256/1024/4096，OCR/Chart/Doc 类 EDA 截图分档评测 · SLM（主）400M+2B 组合与冻结/解冻 ViT、连接器对照 · pretrain（主）阶段化 token 预算/分辨率/序列长度/可训练模块/warmup 记入 manifest · data（主）多模态混合权重、输出格式与评测集图像去污记录 · harness（主）记录分辨率/token 预算/迁移超参/5-run 方差，区分 zero-shot 与 fine-tuned · zhulong（次）按阶段分列 chip 数/时长/tokens/分辨率/MFU/迁移成本 · posttrain（次）base 无指令微调，记录 Stage3 超参与收益 · designflow（次）坐标/掩码 token 化与输出可解析率。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r687 增量建议（B 轨 #1626–#1628）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r687 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 多模态/长文预训练登记阶段化 token 预算（Stage1 ~350B + Stage2 ~90B）与分辨率/序列长度、可训练模块/warmup（#1628）；② 数据筛选/去污染先在小代理模型跑 TMC-Shapley/自影响排序定位高影响与低价值样本，再放大规则，并记录模型/指标/种子（#1626/#1627）；③ 模型或指标不一致时不得跨设置比较数据价值（#1626）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 视觉编码器选型与分辨率课程按 224/448/896、图像 token 256/1024/4096、N_txt 128/512 三轴做对照，OCR/Chart/Doc 类 EDA 截图单独报三档（#1628）；② 记录视觉塔参数与语言模型参数（400M+2B）、是否冻结 ViT 与慢 warmup（#1628）；#1626/#1627 无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① VLM 评测卡记录分辨率/token 预算、迁移超参、5-run 方差，区分 zero-shot 与 fine-tuned（#1628）；② 数据估值/归因评测卡写明指标 V、测试切分、排列数/截断阈值/种子与 HVP 近似配置，影响分析只作错误分析（#1626/#1627）；③ 争议样本做删/改后指标变化核验，避免把 Shapley/影响分当标签（#1627）。</td></tr>
+  <tr><td><b>data</b></td><td>① 多模态预训练混合登记任务/数据集权重、分辨率、输出格式，并把评测集图像/文档排除记录入 manifest（#1628）；② 小规模数据估值记录模型/指标/种子/排列数与截断，低价值条目送复核（#1626）；③ 高影响/高价值样本建复核队列，记录误标/投毒/分布偏移与修改前后指标（#1627）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表按阶段分列 chip 数/时长/tokens/分辨率/MFU 与迁移成本，不只用总 GPU 小时（#1628）；② 分列重训次数×训练成本 vs 梯度/HVP 近似成本与人工复核节省（#1626/#1627）；③ 报训练 token 数（Stage1 ~350B + Stage2 ~90B）并注明是否含迁移。</td></tr>
+  <tr><td><b>designflow</b></td><td>① 把坐标/掩码 token 化（<code>&lt;loc0000&gt;–&lt;loc1023&gt;</code> / <code>&lt;seg000&gt;–&lt;seg127&gt;</code>）用于版图/图表标注，记录新增 token 数与初始化方式、输出可解析率（#1628）；② EDA 题/示例用 Shapley/影响分排查错标/泄漏/不可解题，记录小样本重训预算与人工复核（#1626/#1627）；③ 多模态 EDA 任务按分辨率分档评测（#1628）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r687 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r687 增量</td><td>B 轨 +3 → 1628（#1626 Data Shapley / #1627 Influence Functions / #1628 PaliGemma）；OpenAlex 3/3 <code>200</code>（1,597 / 3,656 / 1,276，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>404</code>（arXiv DOI 无记录；PMLR 无 DOI）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 取得（#1626 23 页 / 9,918 词 / 4,304,665 B；#1627 12 页 / 8,721 词 / 4,864,708 B；#1628 59 页 / 21,465 词 / 3,452,867 B；均 <code>&lt;5MB</code> 仅 /tmp）；归档 #1623–#1625 全文 → <code>PAPERS_SNAPSHOTS_ARCHIVE.md</code>（1,722,340 → 1,739,127 B）；作者网 +25 → 4697（X 252；新增 #4673–#4697；既有 #450/#62/#524/#94/#398/#3811/#4518/#210/#278/#549/#343/#384/#2942/#342/#2935/#2076/#118/#279 增补代表作）；<code>PAPERS.md</code> <b>5,154,121 B</b> &lt; 5 MiB（余 88,759 B）；<code>AUTHORS.md</code> <b>4,938,901 B</b>；xianlun 无中文版（#1626/#1627/#1628 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
+</table>
+
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 11:1x CST（r674–r686 · 00:00–11:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 12:0x CST（r674–r687 · 00:00–12:00 时窗）
 </footer>
 </div>
 </body>
