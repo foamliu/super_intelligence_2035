@@ -1,11 +1,15 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 19:10 · **心跳·augmented v2 训练健康（step 900/70K·1.7 s/s·GPU7 99%·ETA ~06:00 Jan 1）·650k pipeline 已交付·GPU6 idle**：
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 900/70074·1.7 samples/s·loss 0.76–1.52 normal）：
+> 🚀 opencode session 2026-12-31 19:2x · **心跳·augmented v2 训练健康（step 2150/70K·1.8 s/s·GPU7 100%·ETA ~05:00 Jan 1）·SigLIP2 下载中·GPU6 idle**：
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 2150/70074·1.8 samples/s·loss 0.17–3.82 normal·checkpoint-2000 已存）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
 > - 脚本内置 13-bench eval，训练完成后自动出分
-> - ETA ~06:00 Jan 1（~11.4h）
+> - ETA ~05:00 Jan 1（~10h）
+> ② **SigLIP2 下载中** 🔄（PID 3342473·`google/siglip2-so400m-patch16-384`·4.58GB·→ `/nas_data/app.e0031982/models/vision_encoders/`）：
+> - 调研报告 P1 方向预备：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786·NaFlex 支持动态分辨率）
+> - 下载完成后可用于替换 RiCEViT 做对照实验（需改 train.py vision_encoder_type=siglip2）
+> ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
@@ -30,7 +34,7 @@
 > ⑥ **调研报告(12-29)已交付**：P0 优先级 = 训练数据扩充 + 动态分辨率训练(anyres)。当前 v2 测试数据混合防遗忘；anyres 需改 model+data 代码（后续）。
 > **WAITING: 0**（augmented v2 训练中·下轮唤醒检查进度）。
 
-> 📦 12-30 04:3x~12-31 18:10 心跳已归档至 `daily-memories-vision/2026-12-31.md`。
+> 📦 12-30 04:3x~12-31 19:10 心跳已归档至 `daily-memories-vision/2026-12-31.md`。
 
 > 🚀 opencode session 2026-12-31 18:10 · **心跳·650k+RiCEViT pipeline 全部完成 ✅·avg=20.27% vs 600k 21.72%（↓1.45pp·负结果照写）·Stage1.5 eval avg=17.24%·报告 bug 已修·GPU6+7 idle·待用户决定下一步优化方向**：
 > ① **650k+RiCEViT pipeline 全部完成 ✅**（Stage1→1.5→2→Stage2 eval→Stage1.5 eval→报告生成·17:59 完成·进程已退出·GPU7 idle）：
@@ -105,10 +109,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v2 训练中 🔄（step 900/70K·1.7 s/s·混合数据+lr 5e-6·GPU7 99%·ETA ~06:00 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：augmented v2 训练中 🔄（step 2150/70K·1.8 s/s·混合数据+lr 5e-6·GPU7 100%·ETA ~05:00 Jan 1）·SigLIP2 下载中 🔄·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·step 900/70K·1.7 samples/s·混合数据 70K·lr=5e-6·防遗忘·ETA ~06:00 Jan 1）。脚本内置 13-bench eval，训练完成后自动出分。 |
-| 下一步 | augmented v2 完成后检查 13-bench 结果，对比 v1（是否解决 InfoVQA 遗忘）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 当前动作 | augmented v2 训练中（GPU7·step 2150/70K·1.8 samples/s·混合数据 70K·lr=5e-6·防遗忘·ETA ~05:00 Jan 1）。SigLIP2 下载中（PID 3342473·4.58GB·预备下一轮 encoder 对照实验）。 |
+| 下一步 | augmented v2 完成后检查 13-bench 结果，对比 v1（是否解决 InfoVQA 遗忘）。SigLIP2 下载完成后可跑 600k+SigLIP2 对照实验（GPU6 idle）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-31 19:10**：augmented v2 训练健康（step 900/70K·1.7 s/s·GPU7 99%·ETA ~06:00 Jan 1）。v1 评测已完成（+1.95pp·InfoVQA 遗忘）。磁盘 15TB free。 |
+| 更新 | **2026-12-31 19:2x**：augmented v2 训练健康（step 2150/70K·1.8 s/s·GPU7 100%·ETA ~05:00 Jan 1）。SigLIP2 下载启动（PID 3342473·4.58GB）。磁盘 14TB free。 |
