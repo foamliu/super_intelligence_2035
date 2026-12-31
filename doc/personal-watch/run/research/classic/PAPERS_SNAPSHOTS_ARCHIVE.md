@@ -5366,3 +5366,64 @@
 
 ---
 
+---
+
+## r707 体积滚动全文归档（2027-01-01）
+
+## 1677. RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models（LLM 自动修 Verilog 语法错 · RAG 人工经验库 + ReAct 迭代 · Quartus 修复率 79.9%→98.5% · VerilogEval pass@1 0.267→0.368 / 0.053→0.120 · DAC 2024）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models |
+| 作者（前 3） | **YunDa Tsai**∗ · **Mingjie Liu**∗ · **Haoxing Ren**（共 **3** 位，∗ equal contribution；论文时 **NVIDIA**〔PDF v3 首页〕；PDF v3 明文 `yundat@nvidia.com` / `mingjiel@nvidia.com` / `haoxingr@nvidia.com`〔仅记录；未发信〕；新增 **#5003 Yun-Da Tsai**；既有 **#12/#153/#331 Mingjie Liu / #11/#332 Haoxing Ren** 增补 #1677 代表作） |
+| 年份 | **2023**（arXiv:2311.16543v3，published **2023-11-28**T06:18:54Z / v3 updated **2024-05-20**T19:50:06Z〔abs 页 submission history〕，primary cs.AR；comment 空；PDF v3 **7 页**） |
+| 会议 / 期刊 | **DAC 2024**（61st ACM/IEEE Design Automation Conference，June 23–27, 2024, San Francisco；DOI `10.1145/3649329.3657353`，pp.1–6；OpenAlex `conference-paper` W4404134046 / Crossref `proceedings-article` 200；查询日 **2027-01-01**） |
+| 被引数 | OpenAlex **324**（W4404134046；2024；查询日 **2027-01-01**） / Crossref **130**（DOI `10.1145/3649329.3657353`；crossref 200；查询日 2027-01-01；禁跨源比较） / Semantic Scholar `429`（限速未取得；查询日 2027-01-01；禁跨源比较）— **<500，按「本领域权威（LLM-for-EDA 语法修复 · DAC 2024）」收**（如实记 324） |
+| arXiv / DOI | <https://arxiv.org/abs/2311.16543v3>（`200`，40,080 B；PDF v3 `200`，**833,043 B / 7 页 / 5,421 词**〔<5 MiB〕；`%PDF-` + `pdftotext` 核）｜ DOI <https://doi.org/10.1145/3649329.3657353>（Crossref `200`）｜ arXiv DOI `10.48550/arXiv.2311.16543`（Crossref `404`） |
+| 一句话贡献 | 据摘要/PDF（§3–§4、Table 1–2、Fig. 1–3 已核）：**RTLFixer** 用 **RAG + ReAct** 让 LLM 作为 agent 迭代修 Verilog 语法错误——ReAct 以 Thought-Action-Observation 循环（Action=Compiler 编译或 RAG 检索），最多 **10 轮**，任一生成代码通过编译即判成功；RAG 库为人工整理的「编译器日志 → 人类专家指导」条目（iverilog **7 类 / 30 条**、Quartus **11 类 / 45 条**），按 error tag 精确匹配。分析称 GPT-3.5 生成 Verilog 约 **55%** 错误为语法相关；构建 **VerilogEval-syntax**（从 VerilogEval 采样、One-shot/ReAct 由 gpt-3.5-turbo 生成并过滤、DBSCAN+Jaccard 聚类）共 **212** 个错误实现。实验主 LLM=**gpt-3.5-turbo-16k-0613**、temperature 0.4、每实验重复 10 次、pass@k 用 n=20。Quartus 修复率：One-shot **58.7%→89.9%**（RAG +31.2）、ReAct **79.9%→98.5%**（RAG +18.6%）；VerilogEval pass@1：Machine **0.267→0.368**（摘要 +32.3%）、Human **0.053→0.120**（+10.1%）；Table 2 分难度：Machine easy 0.521→0.799 / hard 0.467→0.833；Human easy 0.568→0.833 / hard 0.367→0.771。局限：作者自报、本线未复现；只修语法错，不覆盖功能/时序/综合/PPA；主实验限于 GPT-3.5 设置（消融含 GPT-4 与反馈质量）；RAG 库规模小且人工维护成本高；未测 EDA 全流程。 |
+| 与我们工作的关系 | **designflow（主 · 编译反馈闭环与造题判分）**：把「编译日志→错误分类→修复」做成可判定回路；造题/判分记录编译器（iverilog/Quartus）版本、错误类别标签与修复前后 pass@k，语法修复不计入功能通过。<br>**harness（主 · 编译/仿真双阶段评测）**：评测卡分列 compile fix rate 与 simulation pass@k（n=20、重复 10 次），必须做「One-shot vs ReAct / w/ vs w/o RAG / 反馈质量」消融，禁止只报最终的修复后分数。<br>**posttrain（主 · Verilog 领域 agent 后训练）**：ReAct 轨迹（Thought-Action-Observation）与 RAG 检索经验可做 agent SFT/监督数据；SFT 时保留失败轨迹作为负样本，记录轮数上限 10 与 temperature 0.4。<br>**zhulong（主 · 成本与消融口径）**：成本表分列 ReAct 轮数、编译调用次数、RAG 检索次数、token/单题与成功率；预注册「加 RAG 是否值得」判据（同预算固定比对）。<br>**data（主 · 错误库标注与去重）**：错误实现库按采样/过滤/DBSCAN-Jaccard 聚类流程记录，保留 212 条来源与类别分布；人工指导库单列类别数/条目数与更新责任人。<br>**SLM（辅 · 小模型语法修复）**：小模型（<7B）先以 RAG+ReAct 作为免训练兜底，报编译修复率与 token 成本，再决定是否微调。<br>**pretrain（辅 · 领域语料）**：VerilogEval-syntax 的错误/修复配对可作领域继续预训练或去噪训练语料，注意与评测集隔离防污染。<br>**vision**：无直接建议（显式写「无」；纯文本 Verilog 代码修复，未涉及视觉）。 |
+| 首次收录 | **2027-01-01**（r705） |
+| 核验状态 | 条目级查重 0（`2311.16543` / `RTLFixer` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2023-11-28T06:18:54Z / v3 updated 2024-05-20T19:50:06Z / cs.AR / 3 作者）；abs `200`（40,080 B）；OpenAlex `200`（324 / W4404134046 / conference-paper / 2024 / DAC / DOI 10.1145/3649329.3657353）；Crossref DOI `200`（130）、arXiv DOI `404`；Semantic Scholar `429`；PDF v3 `200`（833,043 B / 7 页 / 5,421 词；`%PDF-` + `pdftotext` 核 55% / 212 / 98.5% / 32.3% / 10.1% / Table 1–2 / 10 iterations）；xianlun `/abs/2311.16543`、`v1`–`v4` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RTLFixer（RAG+ReAct 自动修 Verilog 语法错；VerilogEval-syntax 212 条；Quartus 修复率 98.5%；VerilogEval pass@1 0.267→0.368 / 0.053→0.120；DAC 2024；OA 324 / CR 130）→ serves **designflow / harness / posttrain / zhulong / data / SLM / pretrain**；语言（判据=姓名族属+机构）：Yun-Da Tsai / Mingjie Liu / Haoxing Ren 均中文（拼音姓名族属 + NVIDIA Taipei/US；不因论文英文与美国公司判英文）；未发信：xianlun 无中文版（`/abs/2311.16543`、`v1`–`v4` 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+## 1678. DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model（Verilog 理解+生成统一表示 · CodeT5+ + 三层描述 61,755 模块 · 首个理解 benchmark 100 题 · ICLR 2025 Spotlight）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model |
+| 作者（前 3） | **Yi Liu** · **Changran Xu** · **Yunhao Zhou** · **Zeju Li** · **Qiang Xu**（共 **5** 位；论文时 **Department of Computer Science and Engineering, The Chinese University of Hong Kong**〔PDF v1 首页〕；PDF v1 明文 `{yliu22,zjli24,qxu}@cse.cuhk.edu.hk` / `{xxuchangran,yunhaoz.cs}@gmail.com`〔仅记录；未发信〕；新增 **#5004 Yi Liu（CUHK，⚠️ 与 #3678/#4231 同名不同人，未合并）/ #5005 Changran Xu / #5006 Yunhao Zhou / #5007 Zeju Li**；既有 **#438 Qiang Xu** 增补 #1678 代表作） |
+| 年份 | **2025**（arXiv:2502.15832v1，published **2025-02-20**T11:07:55Z，primary cs.AR；comment `ICLR 2025 Spotlight`；PDF v1 **23 页**） |
+| 会议 / 期刊 | **ICLR 2025**（International Conference on Learning Representations；OpenAlex `conference-paper` W4416042263；无会议 DOI；查询日 **2027-01-01**） |
+| 被引数 | OpenAlex **46**（W4416042263；2025；查询日 **2027-01-01**） / Crossref arXiv DOI `404`（题名查询无精确记录；查询日 2027-01-01） / Semantic Scholar `429`（限速未取得；查询日 2027-01-01；禁跨源比较）— **<500，按「本领域权威（LLM-for-EDA 统一 Verilog 理解/生成 · ICLR 2025 Spotlight）」收**（如实记 46） |
+| arXiv / DOI | <https://arxiv.org/abs/2502.15832v1>（`200`，42,048 B；PDF v1 `200`，**1,499,310 B / 23 页 / 13,475 词**〔<5 MiB〕；`%PDF-` + `pdftotext` 核）｜ 无会议 DOI ｜ arXiv DOI `10.48550/arXiv.2502.15832`（Crossref `404`） |
+| 一句话贡献 | 据摘要/PDF（§3–§5、Table 1–3、Fig. 1 已核）：**DeepRTL** 基于 **CodeT5+** 的统一表示模型，同时做 Verilog **理解**（代码→自然语言功能描述）与**生成**（NL→Verilog）。数据：开源 **61,755** 个去重 Verilog 模块（MinHash+Jaccard 去重、剔除纯注释/不完整模块）+ 购买 **213** 个工业 IP 模块；超 **2048** token 模块由 GPT-4 切块、仍超则丢弃；用 GPT-4 + CoT 标注 **line / block / module** 三层描述（Table 1：line 级 434,697 条；module high-level 59,448、detailed spec 59,503；block 级 892/1,306/894）；200 模块人工抽检：high-level 91%、detailed 88%、line 98%，直接标注仅 **67%**。首创 Verilog 理解 benchmark：**100** 个模块、4 名工程师标注 + 3 名交叉复核；指标除 BLEU/ROUGE 外引入 **embedding similarity** 与 **GPT Score**。课程学习按 line→block→module 由细到粗。结果（Table 2）：DeepRTL-220m 达 BLEU-4 **18.66** / ROUGE-1 **47.69** / ROUGE-2 **29.49** / ROUGE-L **44.02** / Emb. Sim. **0.837** / GPT Score **0.705**，全面优于 GPT-4（5.36 / 34.31 / 11.31 / 30.66 / 0.824 / 0.683）；人工评测准确率 DeepRTL-220m **78%** vs GPT-4 72% vs o1-preview 67%；生成任务部分指标与 o1-preview 相当、语法正确率与 Pass@1 显著优于 GPT-4。局限：作者自报、本线未复现；含私有 IP 且理解 benchmark「later released」；标注依赖 GPT-4 质量（~90%）；未测跨复杂度外推与许可证影响。 |
+| 与我们工作的关系 | **designflow（主 · Verilog 理解/生成双向任务）**：把「代码→规格描述」与「规格→RTL」纳入同一题库与统一评测；造题按 line/block/module 粒度分层，参考解需可编译可仿真，保留 100 题 benchmark 的三重标注协议。<br>**data（主 · 领域语料构建）**：数据卡记录 61,755 开源模块 + 213 私有 IP 来源与许可、MinHash+Jaccard 去重阈值、2048 token 截断/切块规则、三层描述条数与人工抽检准确率；禁止用测试 benchmark 回流训练。<br>**harness（主 · 语义理解评测协议）**：理解任务除 BLEU/ROUGE 外强制报 embedding similarity + GPT Score + 人工准确率（78/72/67%），记录评测 prompt、温度 0.8 与 GPT 评审版本。<br>**pretrain（主 · 代码模型预训练/继续预训练）**：CodeT5+ 220m vs 16b 差异提示预训练对齐质量比参数规模更关键；继续预训练时登记 base 规格（编码器/解码器层数、token 上限 2048）。<br>**posttrain（主 · 课程式领域 SFT）**：课程学习顺序 line→block→module 与详细→高层描述做消融；报告各阶段步数、tokens、温度与最终双任务表现。<br>**SLM（主 · 220m 小模型）**：DeepRTL-220m 优于 16b 版本与 GPT-4，说明领域对齐数据可让小模型胜出；端侧/小模型对照报参数量、延迟与双任务指标。<br>**zhulong（主 · 消融与标注成本）**：预注册「有/无课程学习、直接 vs CoT 标注、层粒度组合、多级描述混训比例」消融；登记 GPT-4 标注调用成本与 2048 截断损失。<br>**vision**：无直接建议（显式写「无」；纯文本 Verilog 代码理解/生成，未涉及视觉）。 |
+| 首次收录 | **2027-01-01**（r705） |
+| 核验状态 | 条目级查重 0（`2502.15832` / `DeepRTL` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2025-02-20T11:07:55Z / cs.AR / 5 作者 / comment ICLR 2025 Spotlight）；abs `200`（42,048 B）；OpenAlex `200`（46 / W4416042263 / conference-paper / 2025 / ICLR）；Crossref arXiv DOI `404`；Semantic Scholar `429`；PDF v1 `200`（1,499,310 B / 23 页 / 13,475 词；`%PDF-` + `pdftotext` 核 61,755 / 213 / 434,697 / 59,448 / 59,503 / 2048 / 0.837 / 0.705 / 78% / Table 1–2）；xianlun `/abs/2502.15832`、`v1`–`v4` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：DeepRTL（CodeT5+ 统一 Verilog 理解+生成；61,755+213 模块；line/block/module 三层 CoT 描述；首个 100 题理解 benchmark；Emb. Sim. 0.837 / GPT Score 0.705 超 GPT-4；人工 78%；ICLR 2025 Spotlight；OA 46）→ serves **designflow / data / harness / pretrain / posttrain / SLM / zhulong**；语言（判据=姓名族属+机构）：Yi Liu / Changran Xu / Yunhao Zhou / Zeju Li / Qiang Xu 均中文（拼音姓名族属 + 香港中文大学；不因英文论文判英文）；未发信：xianlun 无中文版（`/abs/2502.15832`、`v1`–`v4` 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+## 1679. MegaBlocks: Efficient Sparse Training with Mixture-of-Experts（块稀疏 MoE 训练系统 · dropless-MoE 不丢 token · 端到端最高 +40% vs Tutel / 2.4× vs Megatron-LM · A100 8 卡 · 2022）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | MegaBlocks: Efficient Sparse Training with Mixture-of-Experts |
+| 作者（前 3） | **Trevor Gale**¹ · **Deepak Narayanan**² · **Cliff Young**³ · **Matei Zaharia**¹（共 **4** 位；¹ Stanford University · ² Microsoft Research · ³ Google Research；PDF v1 首页；PDF 明文通讯 `tgale@cs.stanford.edu`〔仅记录；未发信〕；新增 **#5008 Trevor Gale**；既有 **#281 Deepak Narayanan / #1268 Cliff Young / #346 Matei Zaharia** 增补 #1679 代表作） |
+| 年份 | **2022**（arXiv:2211.15841v1，published **2022-11-29**T00:27:08Z，primary cs.LG；comment 空；PDF v1 **13 页**） |
+| 会议 / 期刊 | **MLSys 2022**（S2 venue=Conference on Machine Learning and Systems，year 2022；OpenAlex 记 `preprint`；无会议 DOI；查询日 **2027-01-01**） |
+| 被引数 | OpenAlex **282**（W4281922990；preprint；2022；查询日 **2027-01-01**） / Crossref arXiv DOI `404`（题名查询无精确记录；查询日 2027-01-01） / Semantic Scholar **358**（`200`；venue MLSys；2022；查询日 2027-01-01；禁跨源比较）— **<500，按「方法论常青 / 本领域权威（MoE 稀疏训练系统）」收**（如实记 282/358） |
+| arXiv / DOI | <https://arxiv.org/abs/2211.15841v1>（`200`，41,766 B；PDF v1 `200`，**566,067 B / 13 页 / 9,568 词**〔<5 MiB〕；`%PDF-` + `pdftotext` 核）｜ 无会议 DOI ｜ arXiv DOI `10.48550/arXiv.2211.15841`（Crossref `404`） |
+| 一句话贡献 | 据摘要/PDF（§2–§6、Table 1–3、Fig. 1–9 已核）：**MegaBlocks** 把 MoE 层计算改写为**块稀疏矩阵乘**，用自定义 CUDA 块稀疏 kernel（自定义 metadata kernel，block 对齐 128 倍数）同时避免「丢 token」与「padding 浪费」，实现 **dropless-MoE（dMoE）**；构建在 Megatron-LM 上。实验：A100 SXM4 80GB **8 卡**、CUDA 11.5 / CUTLASS 2.5、混合精度；The Pile、10B tokens、seq 1024、GPT-2 tokenizer、Adam；MoE 配置 XS/Small/Medium（64 experts, top-1；weights 839M/3,693M/13,041M；GFLOPs 316/879/2,487）。结果：摘要报端到端相对 Tutel MoE 最高 **+40%**、相对 Megatron-LM DNN 最高 **2.4×**；§6.1 dMoE vs Tutel 同等验证损失下训练时间缩短 **1.38× / 1.37× / 1.18×**（XS/Small/Medium），vs Megatron-LM Transformer **1.8×–2.4×**；token 丢弃代价（Fig. 2）：capacity factor=1 仅降 val loss **0.15**，不丢 token 降 **0.26**（1.73×，超过 Transformer-Medium）；块稀疏 kernel 吞吐达 cuBLAS 的 **98.6%**（std 4%；max 104%、min 91%）。局限：作者自报、本线未复现；A100 限定；块对齐 128 对小 batch 有浪费（Medium 报效率损失）；未测更大规模/分布式多机；MoE 权重显存限制 micro-batch。 |
+| 与我们工作的关系 | **pretrain（主 · MoE 训练实现）**：若预训练试验 MoE，先登记 router（top-k）、expert count、capacity factor 与是否丢 token；优先采用 dropless 方案并报同验证损失所需训练时间（非仅 tokens/s）。<br>**zhulong（主 · 消融与成本口径）**：把 capacity factor（1/1.5/2）作为主消融轴；成本表分列 micro-batch、GPU 数、权重显存、吞吐与到目标 val loss 的时间；报 token drop 率。<br>**harness（主 · 训练效率-质量评测）**：模型对比必须采用「同等验证损失下的训练时间 / 同等算力下的 val loss」Pareto 口径；记录 A100 型号、CUDA/CUTLASS 版本、混合精度与 batch 配置。<br>**SLM（辅 · 小规模 MoE）**：小规模 MoE-XS（839M / 316 GFLOPs）可作为端侧稀疏实验基线，对比 dense 小模型同参数量/延迟。<br>**data（辅 · 语料与序列口径）**：The Pile 10B tokens / seq 1024 / GPT-2 分词口径登记在案，便于与 dense 试验对齐。<br>**vision**：无直接建议（显式写「无」；纯文本 LM MoE 训练系统，未涉及视觉）。<br>**designflow**：无直接建议（显式写「无」；不涉及 EDA 设计流）。<br>**posttrain**：无直接建议（显式写「无」；MoE 训练基础设施，未涉及偏好对齐/后训练算法）。 |
+| 首次收录 | **2027-01-01**（r705） |
+| 核验状态 | 条目级查重 0（`2211.15841` / `MegaBlocks` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2022-11-29T00:27:08Z / cs.LG / 4 作者）；abs `200`（41,766 B）；OpenAlex `200`（282 / W4281922990 / preprint / 2022 / arXiv）；Crossref arXiv DOI `404`；Semantic Scholar `200`（358 / MLSys / 2022）；PDF v1 `200`（566,067 B / 13 页 / 9,568 词；`%PDF-` + `pdftotext` 核 40% / 2.4× / 1.38× / 1.37× / 1.18× / 98.6% / Table 1–3）；xianlun `/abs/2211.15841`、`v1`–`v4` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：MegaBlocks（块稀疏 MoE；dropless-MoE 不丢 token；端到端最高 +40% vs Tutel、2.4× vs Megatron-LM；1.38×/1.37×/1.18× 同等损失加速；block-sparse kernel 98.6% cuBLAS；The Pile 10B tokens / A100×8；MLSys 2022；OA 282 / S2 358）→ serves **pretrain / zhulong / harness / SLM / data**；语言（判据=姓名族属+机构）：Trevor Gale / Deepak Narayanan / Cliff Young 英文（英语/印度姓名族属 + 美机构）、Matei Zaharia 英文兜底（罗马尼亚姓名族属 + UC Berkeley）；未发信：xianlun 无中文版（`/abs/2211.15841`、`v1`–`v4` 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+

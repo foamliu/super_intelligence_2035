@@ -174,9 +174,10 @@
 
 > 📦 早期计数快照（1 条，r704）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r706 体积滚动归档（2027-01-01）」；原文不改。
 
-> **当前计数（2027-01-01 05:xx · r705 · 05:00 时窗）**：作者 **5008** 人（编号最大 **5008**，本轮 **+6**）：`#1677 RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Models` → 新 **#5003 Yun-Da Tsai**（1；既有 #12/#153/#331 Mingjie Liu、#11/#332 Haoxing Ren 增补 #1677 代表作）；`#1678 DeepRTL: Bridging Verilog Understanding and Generation with a Unified Representation Model` → 新 **#5004 Yi Liu（CUHK，⚠️ 与 #3678/#4231 同名不同人，未合并）/ #5005 Changran Xu / #5006 Yunhao Zhou / #5007 Zeju Li**（4；既有 #438 Qiang Xu 增补 #1678 代表作）；`#1679 MegaBlocks: Efficient Sparse Training with Mixture-of-Experts` → 新 **#5008 Trevor Gale**（1；既有 #281 Deepak Narayanan / #1268 Cliff Young / #346 Matei Zaharia 增补 #1679 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> 📦 早期计数快照（2 条，r705/r706）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r707 体积滚动归档（2027-01-01）」；原文不改。
 
-> **当前计数（2027-01-01 06:xx · r706 · 06:00 时窗）**：作者 **5020** 人（编号最大 **5020**，本轮 **+12**）：`#1680 Matryoshka Representation Learning` → 新 **#5009 Aditya Kusupati / #5010 Gantavya Bhatt / #5011 Aniket Rege / #5012 Matthew Wallingford / #5013 Aditya Sinha / #5014 Vivek Ramanujan / #5015 William Howard-Snyder / #5016 Kaifeng Chen / #5017 Sham Kakade / #5018 Prateek Jain**（10；既有 #205 Ali Farhadi 增补 #1680 代表作）；`#1681 Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates` → 0 新（既有 #359 Taku Kudo 增补 #1681 代表作）；`#1682 CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge` → 新 **#5019 Alon Talmor / #5020 Nicholas Lourie**（2；既有 #2439 Jonathan Herzig / #2459 Jonathan Berant 增补 #1682 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> **当前计数（2027-01-01 07:xx · r707 · 07:00 时窗）**：作者 **5028** 人（编号最大 **5028**，本轮 **+8**）：`#1683 Gated Linear Attention Transformers with Hardware-Efficient Training` → 新 **#5021 Bailin Wang / #5022 Rameswar Panda**（2；既有 #3930 Songlin Yang / #1820 Yikang Shen / #1935 Yoon Kim 增补 #1683 代表作）；`#1684 LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory` → 新 **#5023 Di Wu / #5024 Hongwei Wang / #5025 Yuwei Zhang**（3；既有 #2415 Wenhao Yu / #4174 Kai-Wei Chang / #3276 Dong Yu 增补 #1684 代表作）；`#1685 EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees` → 新 **#5026 Yuhui Li / #5027 Fangyun Wei / #5028 Chao Zhang**（3；既有 #294 Hongyang Zhang 增补 #1685 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
 
 > 📦 早期各轮计数快照（5 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r704 体积滚动归档（2027-01-01）」；原文不改。
 
@@ -4265,7 +4266,7 @@
 |:--|:--|
 | 姓名 | Hongyang Zhang（拼音姓名族属 ⇒ 中文全文发信） |
 | 机构 | **University of Waterloo**（Cheriton School of Computer Science 助理教授，DC 2641）· **Vector Institute**（SafeAI Lab 负责人；官方人员页实测 2026-11-21） |
-| 代表论文 | **EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty**（`2401.15077`，B 轨 #317，末位 / 通讯方向）· EAGLE-2 / EAGLE-3 系列 |
+| 代表论文 | **EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty**（`2401.15077`，B 轨 #317，末位 / 通讯方向）· **EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees（#1685 末位/通讯；EMNLP 2024，arXiv:2406.16858v2）** · EAGLE-3 系列 |
 | 邮箱 | **A 级** `hongyang.zhang@uwaterloo.ca`（滑铁卢官方人员页 `https://uwaterloo.ca/computer-science/about/people/h935zhan` 实测 `HTTP 200` / 95,418 B，页内 `mailto:` 明文） |
 | 主页 | <https://hongyanz.github.io/>（`200` / 27,193 B；页内无明文邮箱 ⇒ 地址取官方人员页） |
 | X 账号 | **@hongyangzh**（双源核验 2026-11-21 15:0x：GitHub `github.com/hongyanz` `200` / 175,788 B 页内链接 `twitter.com/hongyangzh`；X 页 `og:title` = `Hongyang Zhang (@hongyangzh) on X`，`x.com/hongyangzh` `200` / 197,556 B 经代理） |
@@ -24220,8 +24221,8 @@
 | 字段 | 内容 |
 |:--|:--|
 | 姓名 | Yikang Shen（`语言=中文(判据=拼音姓名族属 + Google Research / Université de Montréal 机构；未发信)`） |
-| 机构 | 论文时 Google Research / Université de Montréal〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 四作；ICLR 2021，arXiv:2011.04006v1） |
+| 机构 | 论文时 Google Research / Université de Montréal〔#1124 PDF 首页 / OpenAlex〕；#1683 论文时 MIT-IBM Watson AI Lab〔PDF v6 首页；同名同一人疑似未核〕；现况未核 |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 四作；ICLR 2021，arXiv:2011.04006v1）· **Gated Linear Attention Transformers with Hardware-Efficient Training（#1683 三作；ICML 2024，arXiv:2312.06635v6）** |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25715,7 +25716,7 @@
 |:--|:--|
 | 姓名 | Yoon Kim（`语言=한국어(判据=韩文姓名族属 Kim + 美国 Harvard/NYU 机构；具体韩文名未核；未发信)`） |
 | 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；#1381 论文时 New York University〔PDF 首页〕；现况未核 |
-| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`）· **Convolutional Neural Networks for Sentence Classification（TextCNN；#1381 独著；EMNLP 2014 pp.1746–1751，DOI `10.3115/v1/D14-1181`，arXiv:1408.5882v2；论文时 New York University）** · **DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（#1520 四作；ICLR 2024，arXiv:2309.03883v2）** |
+| 代表论文 | **Gated Linear Attention Transformers with Hardware-Efficient Training（#1683 末位；ICML 2024，arXiv:2312.06635v6）** · Sequence-Level Knowledge Distillation（**#1145** 一作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`）· **Convolutional Neural Networks for Sentence Classification（TextCNN；#1381 独著；EMNLP 2014 pp.1746–1751，DOI `10.3115/v1/D14-1181`，arXiv:1408.5882v2；论文时 New York University）** · **DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models（#1520 四作；ICLR 2024，arXiv:2309.03883v2）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `yoonkim@seas.harvard.edu`〔仅记录，不用于联系〕；#1381 PDF 首页明文 2014 旧邮箱 `yhk255@nyu.edu`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -32090,7 +32091,7 @@
 |:--|:--|
 | 姓名 | Wenhao Yu（`语言=中文(判据=拼音姓名族属 Wenhao Yu + 中国腾讯 AI Lab 机构)；未发信`） |
 | 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 五作；arXiv:2406.15877v5 / ICLR 2025） · **WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（#1411 四作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2）** |
+| 代表论文 | BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions（**#1252** 五作；arXiv:2406.15877v5 / ICLR 2025） · **WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（#1411 四作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2）** · **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory（#1684 三作；ICLR 2025，arXiv:2410.10813v2）** |
 | 邮箱 | PDF 未见个人明文邮箱（通讯 `{terry.zhuo,xiaoning.du}@monash.edu` / `contact@bigcode-project.org`，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43286,7 +43287,7 @@
 |:--|:--|
 | 姓名 | Dong Yu（`语言=中文(判据=拼音姓名族属 + 浙江大学/Tencent AI Lab/西湖大学机构)；未发信`） |
 | 机构 | 论文时 Tencent AI Lab〔PDF 首页〕；现况未核 |
-| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 八作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） |
+| 代表论文 | WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models（**#1411** 八作；ACL 2024 pp.6864–6890，DOI `10.18653/v1/2024.acl-long.371`，arXiv:2401.13919v2） · **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory（#1684 末位；ICLR 2025，arXiv:2410.10813v2）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -51808,7 +51809,7 @@
 |:--|:--|
 | 姓名 | Songlin Yang（`语言=中文(判据=拼音姓名族属 + 美国 MIT CSAIL 机构；姓名族属优先；未发信)`） |
 | 机构 | 论文时 MIT CSAIL〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Gated Delta Networks: Improving Mamba2 with Delta Rule（**#1509** 一作；ICLR 2025；arXiv:2412.06464v3）· 另著 DeltaNet 并行化 / GLA 等线性注意力工作 |
+| 代表论文 | Gated Delta Networks: Improving Mamba2 with Delta Rule（**#1509** 一作；ICLR 2025；arXiv:2412.06464v3）· **Gated Linear Attention Transformers with Hardware-Efficient Training（#1683 共同一作；ICML 2024，arXiv:2312.06635v6）** · 另著 DeltaNet 并行化等线性注意力工作 |
 | 邮箱 | PDF v3 首页明示 `yangsl66@mit.edu`（仅记录、不据此发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55472,8 +55473,8 @@
 |:--|:--|
 | 姓名 | Kai-Wei Chang（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；姓名族属优先；未发信)`） |
 | 机构 | 论文时 University of California, Los Angeles〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 五作；NeurIPS 2022，arXiv:2209.09513v2） · Grounded Language-Image Pre-training（**#1535** 十一作；CVPR 2022，arXiv:2112.03857v2） |
-| 邮箱 | PDF v2 首页明文 `kwchang.cs@gmail.com`（2022 旧邮箱，未核现行、不用于联系） |
+| 代表论文 | Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering（**#1530** 五作；NeurIPS 2022，arXiv:2209.09513v2） · Grounded Language-Image Pre-training（**#1535** 十一作；CVPR 2022，arXiv:2112.03857v2） · **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory（#1684 五作；ICLR 2025，arXiv:2410.10813v2）** |
+| 邮箱 | PDF v2 首页明文 `kwchang.cs@gmail.com`（2022 旧邮箱，未核现行、不用于联系）；#1684 PDF v2 首页明文 `{diwu,kwchang}@cs.ucla.edu`（仅记录） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
@@ -67261,5 +67262,125 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点同 #1682；未发信：xianlun 无中文版（`/abs/1811.00937` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5021. Bailin Wang（待跟踪（只建档）· Gated Linear Attention Transformers with Hardware-Efficient Training #1683 共同一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bailin Wang（`语言=中文(判据=拼音姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | Massachusetts Institute of Technology（PDF v6 首页）；现况未核 |
+| 代表论文 | **Gated Linear Attention Transformers with Hardware-Efficient Training**（**#1683** 共同一作；ICML 2024，arXiv:2312.06635v6） |
+| 邮箱 | PDF v6 首页明文 `bailinw@mit.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1683；未发信：xianlun 无中文版（`/abs/2312.06635` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5022. Rameswar Panda（待跟踪（只建档）· Gated Linear Attention Transformers with Hardware-Efficient Training #1683 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rameswar Panda（`语言=英文(判据=印度姓名族属 + MIT-IBM Watson AI Lab；英文兜底；未发信)`） |
+| 机构 | MIT-IBM Watson AI Lab（PDF v6 首页）；现况未核 |
+| 代表论文 | **Gated Linear Attention Transformers with Hardware-Efficient Training**（**#1683** 四作；ICML 2024，arXiv:2312.06635v6） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1683；未发信：xianlun 无中文版（`/abs/2312.06635` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5023. Di Wu（待跟踪（只建档）· LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory #1684 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Di Wu（`语言=中文(判据=拼音姓名族属 + 美国 UCLA 机构；未发信)`） |
+| 机构 | University of California, Los Angeles（PDF v2 首页；∗ 实习期间于 Tencent AI Lab 完成）；现况未核 |
+| 代表论文 | **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory**（**#1684** 一作；ICLR 2025，arXiv:2410.10813v2） |
+| 邮箱 | PDF v2 首页明文 `{diwu,kwchang}@cs.ucla.edu`（即 `diwu@cs.ucla.edu`）〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1684；未发信：xianlun 无中文版（`/abs/2410.10813` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5024. Hongwei Wang（待跟踪（只建档）· LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory #1684 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongwei Wang（`语言=中文(判据=拼音姓名族属 + Tencent AI Lab Seattle；未发信)`） |
+| 机构 | Tencent AI Lab Seattle（PDF v2 首页）；现况未核 |
+| 代表论文 | **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory**（**#1684** 二作；ICLR 2025，arXiv:2410.10813v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1684；未发信：xianlun 无中文版（`/abs/2410.10813` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5025. Yuwei Zhang（待跟踪（只建档）· LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory #1684 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuwei Zhang（`语言=中文(判据=拼音姓名族属 + 美国 UC San Diego 机构；未发信)`） |
+| 机构 | University of California, San Diego（PDF v2 首页；∗ 实习期间于 Tencent AI Lab 完成）；现况未核 |
+| 代表论文 | **LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory**（**#1684** 四作；ICLR 2025，arXiv:2410.10813v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1684；未发信：xianlun 无中文版（`/abs/2410.10813` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5026. Yuhui Li（待跟踪（只建档）· EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees #1685 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuhui Li（`语言=中文(判据=拼音姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | Peking University（PDF v2 首页）；现况未核 |
+| 代表论文 | **EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees**（**#1685** 一作；EMNLP 2024，arXiv:2406.16858v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1685；未发信：xianlun 无中文版（`/abs/2406.16858` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5027. Fangyun Wei（待跟踪（只建档）· EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees #1685 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Fangyun Wei（`语言=中文(判据=拼音姓名族属 + Microsoft Research；未发信)`） |
+| 机构 | Microsoft Research（PDF v2 首页）；现况未核 |
+| 代表论文 | **EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees**（**#1685** 二作；EMNLP 2024，arXiv:2406.16858v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1685；未发信：xianlun 无中文版（`/abs/2406.16858` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5028. Chao Zhang（待跟踪（只建档）· EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees #1685 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chao Zhang（`语言=中文(判据=拼音姓名族属 + 北京大学机构；未发信)`） |
+| 机构 | Peking University（PDF v2 首页）；现况未核 |
+| 代表论文 | **EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees**（**#1685** 三作；EMNLP 2024，arXiv:2406.16858v2） |
+| 邮箱 | 未找到个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1685；未发信：xianlun 无中文版（`/abs/2406.16858` 等 404 已核）+ 无个人明文邮箱 ⇒ 只建档；⚠️ 仅按 #1685 建档，不与任何同名合并（未检到既有同名）。 |
 
 ---
