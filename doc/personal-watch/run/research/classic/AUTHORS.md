@@ -1255,7 +1255,7 @@
 |:--|:--|
 | 姓名 | Thomas Wolf（非中文姓名 ⇒ 信按英文写） |
 | 机构 | **Hugging Face**（联合创始人 & Chief Science Officer；主页自述 `co-founder and Chief Science Officer (CSO) of Hugging Face`） |
-| 代表论文 | GAIA: a benchmark for General AI Assistants（arXiv `2311.12983`，共 6 位作者中的第 4 位，B 轨 #74）· 开源模型 / 数据 / 评测生态长期推动者（Transformers / Datasets / Diffusers 等库） |
+| 代表论文 | GAIA: a benchmark for General AI Assistants（arXiv `2311.12983`，共 6 位作者中的第 4 位，B 轨 #74）· 开源模型 / 数据 / 评测生态长期推动者（Transformers / Datasets / Diffusers 等库） · **Transformers: State-of-the-Art Natural Language Processing（#1639 一作；EMNLP 2020 Demo，DOI 10.18653/v1/2020.emnlp-demos.6，arXiv:1910.03771v5）** |
 | 邮箱 | **thomaswolfcontact@gmail.com**（来源：本人主页 `https://thomwolf.io` 实测 `HTTP 200` / 27,239 B，页面以**去混淆**形式明写 `thomaswolfcontact [at] gmail [dot] com`；🚫 非论文 PDF 推断） |
 | 主页 | <https://thomwolf.io>（实测 `HTTP 200` / 27,239 B） |
 | X 账号 | **@Thom_Wolf**（核验：`x_fetch.py` 实测 `200`，bio = `co-founder @HuggingFace - moonshots…`；另有单条推文页 `og:title` = `Thomas Wolf (@Thom_Wolf) on X` 二次核对，见 V19） |
@@ -1701,7 +1701,7 @@
 |:--|:--|
 | 姓名 | Yoshua Bengio |
 | 机构 | Université de Montréal · Mila（科学总监）· LawZero（据本人 X bio） |
-| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· **Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（#1556 一作；arXiv:1308.3432v1，2013；STE 出处）** · A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 末作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · 注意力 / 神经概率语言模型系列 |
+| 代表论文 | Deep Learning（Nature 2015，B 轨 #110，二作）· **Estimating or Propagating Gradients Through Stochastic Neurons for Conditional Computation（#1556 一作；arXiv:1308.3432v1，2013；STE 出处）** · A Neural Probabilistic Language Model（**#882**，JMLR 2003，一作）· **Stacked Denoising Autoencoders（#1346 四作；JMLR 11(110):3371–3408，2010）**· Understanding the Difficulty of Training Deep Feedforward Neural Networks（**#985**，AISTATS 2010，二作；Xavier 归一化初始化）· Algorithms for Hyper-Parameter Optimization（**#1054**，NIPS 2011，三作；TPE/GP）· Curriculum Learning（**#1143**，ICML 2009 pp.41–48，一作）· FitNets: Hints for Thin Deep Nets（**#1148** 末位；ICLR 2015，arXiv:1412.6550v4）· **BinaryConnect: Training Deep Neural Networks with binary weights during propagations（#1218 二作；NIPS 2015，arXiv:1511.00363v3）** · **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 末作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · **On the Properties of Neural Machine Translation: Encoder–Decoder Approaches（#1640 末位；SSST-8 2014，arXiv:1409.1259v2）** · 注意力 / 神经概率语言模型系列 |
 | 邮箱 | **未找到**（`iro.umontreal.ca/~bengioy/` 返回 **反爬挑战页**（Anubis，`HTTP 200` 但正文是 challenge）；`mila.quebec/en/directory/yoshua-bengio` `200` / 209,040 B 只有**媒体联系人** `medias@mila.quebec`，**非本人邮箱**）⇒ **不猜、不发信** |
 | 主页 | <https://yoshuabengio.org/>（`200` / 48,108 B）· Mila 目录页（`200`） |
 | X 账号 | **@Yoshua_Bengio**（核验：Mila 目录页 `href="https://x.com/yoshua_bengio?lang=en"` + `x.com/Yoshua_Bengio` 页面 `og:title` = `Yoshua Bengio (@Yoshua_Bengio) on X`、bio 自述 `Turing Award recipient ... @UMontreal, @LawZero_ & @Mila_Quebec`） |
@@ -2745,7 +2745,7 @@
 |:--|:--|
 | 姓名 | Thomas Wolf（法语姓名 ⇒ 按 SPEC §2「母语称谓问候 + 英文正文」处理，下一封若发用法语称谓） |
 | 机构 | **Hugging Face（联合创始人 / Chief Science Officer）**（HF 个人页 <https://huggingface.co/thomwolf> 2026-11-17 实测 `200` / 页面内 `href` 指向 `twitter.com/Thom_wolf`；BLOOM 末位作者，B 轨 #184） |
-| 代表论文 | **BLOOM: A 176B-Parameter Open-Access Multilingual LM**（arXiv `2211.05100`，394 位作者，末位）· Transformers 生态作者 |
+| 代表论文 | **BLOOM: A 176B-Parameter Open-Access Multilingual LM**（arXiv `2211.05100`，394 位作者，末位）· Transformers 生态作者 · **Transformers: State-of-the-Art Natural Language Processing（#1639 一作；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | **未找到公开邮箱**（HF 个人页无 `mailto:`；🚫 不用猜测地址、🚫 不用 GitHub 提交邮箱） |
 | 主页 | <https://huggingface.co/thomwolf> |
 | X 账号 | **`@Thom_Wolf`**（核验：HF 个人页 `href` → `twitter.com/Thom_wolf`；`x.com/Thom_wolf` `200` / 197,536 B，`og:title` = `Thomas Wolf (@Thom_Wolf) on X` ⇒ 双源一致） |
@@ -4525,7 +4525,7 @@
 |:--|:--|
 | 姓名 | Dzmitry Bahdanau（白俄罗斯 / 东欧姓名族属 ⇒ 英文发信；德法西等对照表不含白俄/俄语族，按「判据冲突 ⇒ 英文」兜底） |
 | 机构 | **Mila / Université de Montréal**（论文署名）；本人 Mila 目录页与 X bio 自述现为 **Periodic Labs**、McGill 兼职教授 |
-| 代表论文 | **Neural Machine Translation by Jointly Learning to Align and Translate**（`1409.0473`，B 轨 #339，一作） |
+| 代表论文 | **Neural Machine Translation by Jointly Learning to Align and Translate**（`1409.0473`，B 轨 #339，一作） · **On the Properties of Neural Machine Translation: Encoder–Decoder Approaches（#1640 三作；SSST-8 2014，arXiv:1409.1259v2）** |
 | 邮箱 | **未找到**（Mila 目录页 `200` / 125,911 B 无个人明文邮箱；个人站点 `bahdanau.github.io` / `www.bahdanau.com` 本轮 `404` / `000`；🚫 不用 RocketReach 等第三方猜测地址） |
 | 主页 | **未找到**（`bahdanau.github.io` `404`；以 Mila 目录页为公开身份页） |
 | X 账号 | **@DBahdanau**（`x.com/DBahdanau` 经代理 `200` / 199,403 B；`og:title` = `🇺🇦 Dzmitry Bahdanau (@DBahdanau) on X`；`og:description` = `Team member at @periodiclabs.` ⇒ 双源核验） |
@@ -4880,7 +4880,7 @@
 |:--|:--|
 | 姓名 | Victor Sanh（`语言=英文(判据=姓名族属越南/法国不确定 + 现机构 Beaker 美国；判据冲突 ⇒ 英文兜底)`） |
 | 机构 | **Beaker**（X 主页自述 `Beaker (@withbeaker) - continuous improvement for production agents | Prev. early crew @huggingface`）；论文署名时为 **Hugging Face** |
-| 代表论文 | **Multitask Prompted Training Enables Zero-Shot Task Generalization**（`2110.08207`，B 轨 #370，一作） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 十二作/末位；共同一作 * + 资深 †；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
+| 代表论文 | **Multitask Prompted Training Enables Zero-Shot Task Generalization**（`2110.08207`，B 轨 #370，一作） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 十二作/末位；共同一作 * + 资深 †；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** · **Transformers: State-of-the-Art Natural Language Processing（#1639 三作；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | **victor@huggingface.co**（来源：ar5iv 全文 `2110.08207` `200` / 309,166 B 首页明文；⚠️ 该地址是 **2021 年论文期**地址，X 自述已离开 Hugging Face ⇒ 记为**旧机构地址，未独立核验当前可用，不用于发信**） |
 | 主页 | **未找到**（`victorsanh.com` 实测 `000` / 无响应 ⇒ 不采用） |
 | X 账号 | **@VictorSanh**（核验：`x.com/VictorSanh` 经代理 `200` / 163,390 B，`og:title` = `Victor Sanh (@VictorSanh) on X`，`og:description` = `Beaker ... Prev. early crew @huggingface | AI x NYC` ⇒ 身份可对上） |
@@ -5194,7 +5194,7 @@
 |:--|:--|
 | 姓名 | Kyunghyun Cho 조경현（`语言=한국어(判据=韩文姓名族属 + 韩国教育背景 KAIST/Aalto；🚫 不因机构 NYU、论文英文改判英文)`） |
 | 机构 | **New York University**（Professor, Computer Science & Center for Data Science；本人主页与 X bio 同述）· **Ortet AI**（CEO，X bio 自述） |
-| 代表论文 | **Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation**（`1406.1078`，B 轨 #394，一作；GRU）· **Neural Machine Translation by Jointly Learning to Align and Translate**（`1409.0473`，B 轨表内，二作）· **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 三作；NIPS 2014 Workshop，arXiv:1412.3555v1）** |
+| 代表论文 | **Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation**（`1406.1078`，B 轨 #394，一作；GRU）· **Neural Machine Translation by Jointly Learning to Align and Translate**（`1409.0473`，B 轨表内，二作）· **Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling（#1367 三作；NIPS 2014 Workshop，arXiv:1412.3555v1）** · **On the Properties of Neural Machine Translation: Encoder–Decoder Approaches（#1640 一作；SSST-8 2014，DOI 10.3115/v1/W14-4012，arXiv:1409.1259v2）** |
 | 邮箱 | **`kyunghyun.cho@nyu.edu`**（来源：本人主页 `https://kyunghyuncho.me/contact/` `HTTP 200` / **33,507 B**，页内防爬写法 `kyunghyun.cho _at_ nyu.edu`，按页面规则还原；2026-11-25 00:0x 复核；未用 2014 论文旧地址） |
 | 主页 | <https://kyunghyuncho.me/>（`HTTP 200` / 37,026 B；含 `/research-group/`、`/posts/`、`/contact/`） |
 | X 账号 | **@kchonyc**（主页外链 `twitter.com/kchonyc` + 代理抓 `x.com/kchonyc` `200` / 163,832 B，`og:title` = `Kyunghyun Cho (@kchonyc) on X`、`og:description` = `a mediocre combination of a mediocre professor at @nyuniversity and a mediocre CEO at @OrtetAI` ⇒ 双源核验） |
@@ -5207,7 +5207,7 @@
 |:--|:--|
 | 姓名 | Lysandre Debut（`语言=法文姓名(判据=法文姓名族属 + 法国教育背景 Hugging Face 巴黎系；若可发用一句法语称谓问候 + 英文正文)`） |
 | 机构 | **Hugging Face**（Chief Open-Source Officer / COSO；X bio 自述） |
-| 代表论文 | **DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter**（`1910.01108`，B 轨 #395，二作） |
+| 代表论文 | **DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter**（`1910.01108`，B 轨 #395，二作） · **Transformers: State-of-the-Art Natural Language Processing（#1639 二作；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | **未找到明文**（HF 个人页 `huggingface.co/lysandre` 经代理 `200` / 338,187 B 仅见 `git@hf.co` 与 git 地址；GitHub 个人页无 `mailto:` ⇒ 不发信、不猜） |
 | 主页 | <https://huggingface.co/lysandre>（经代理 `HTTP 200` / 338,187 B）· GitHub <https://github.com/Lysandre>（`200` / 147,114 B） |
 | X 账号 | **@LysandreJik**（HF 个人页外链 `twitter.com/LysandreJik` + 代理抓 `x.com/LysandreJik` `200` / 181,803 B，`og:title` = `Lysandre (@LysandreJik) on X`、`og:description` = `Chief Open-Source Officer (COSO) at Hugging Face` ⇒ 双源核验） |
@@ -5728,7 +5728,7 @@
 |:--|:--|
 | 姓名 | Phillip Isola（英语姓名族属 ⇒ `语言=英文`；MIT 主页题名 `Phillip Isola`） |
 | 机构 | **MIT**（EECS 副教授、CSAIL 成员；主页自述 `associate professor in EECS at MIT … member of CSAIL`） |
-| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，一作） |
+| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，一作） · **The Unreasonable Effectiveness of Deep Features as a Perceptual Metric（LPIPS，#1638 二作；CVPR 2018，arXiv:1801.03924v2）** |
 | 邮箱 | **`philipi@mit.edu`**（本人当前主页 <https://web.mit.edu/phillipi/> `HTTP 200` / **31,386 B**，页内**空格混淆** `p h i l i p i @ m i t . e d u` 还原；**A 级**） |
 | 主页 | <https://web.mit.edu/phillipi/>（`200` / 31,386 B；`www.phillipisola.com` 直连 `000` ⇒ 不用） |
 | X 账号 | **未找到 X**（主页 `Social media` 链接指向 **Bluesky** `phillipisola.bsky.social`，无 X 外链；不猜） |
@@ -5754,7 +5754,7 @@
 |:--|:--|
 | 姓名 | Alexei A. Efros（主页自述 `Alexei (Alyosha) Efros`；俄裔姓名 + 美国机构 ⇒ 判据冲突落 `语言=英文`） |
 | 机构 | **UC Berkeley**（EECS，Howard Friesen Professor；BAIR 成员；主页自述） |
-| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **InstructPix2Pix: Learning to Follow Image Editing Instructions**（**#1532** 末位/共 3 位；CVPR 2023，arXiv:2211.09800v2）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** · **Dataset Distillation（#1238，四作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** |
+| 代表论文 | **Image-to-Image Translation with Conditional Adversarial Networks**（pix2pix，`1611.07004`，B 轨 #437，四作）· **InstructPix2Pix: Learning to Follow Image Editing Instructions**（**#1532** 末位/共 3 位；CVPR 2023，arXiv:2211.09800v2）· **Test-Time Training with Self-Supervision for Generalization under Distribution Shifts**（`1909.13231`，B 轨 **#1172**，五作；ICML 2020；论文时 UC Berkeley） · **Curiosity-driven Exploration by Self-supervised Prediction（#1235，三作；arXiv:1705.05363v1；ICML 2017；论文时 UC Berkeley）** · **Dataset Distillation（#1238，四作；arXiv:1811.10959v3；2018 预印本；论文时 Facebook AI Research / MIT CSAIL / UC Berkeley）** · **The Unreasonable Effectiveness of Deep Features as a Perceptual Metric（LPIPS，#1638 三作；CVPR 2018，arXiv:1801.03924v2）** |
 | 邮箱 | **`efros@eecs.berkeley.edu`**（本人当前主页 <https://people.eecs.berkeley.edu/~efros/> `HTTP 200` / **132,466 B**，页内明文 `Email: efros -at- eecs.berkeley.edu` 还原；**A 级**） |
 | 主页 | <https://people.eecs.berkeley.edu/~efros/>（`200` / 132,466 B；title = `Alexei A. Efros homepage`） |
 | X 账号 | **未找到 X**（主页仅一个 twitter **搜索**链接 `twitter.com/search?...pix2pix`，无本人 handle；`x.com/aefros` 实测 `og:title` = `Alex Efros@hotma (@aefros) on X`、8 followers ⇒ **他人**，不采用；不猜） |
@@ -23702,7 +23702,7 @@
 |:--|:--|
 | 姓名 | Sam Shleifer（`语言=英文(判据=英文姓名族属 + 美国机构；未发信)`） |
 | 机构 | 论文时 Facebook AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | 8-bit Optimizers via Block-wise Quantization（**#1110** 三作；arXiv:2110.02861v2 / ICLR 2022 spotlight） |
+| 代表论文 | 8-bit Optimizers via Block-wise Quantization（**#1110** 三作；arXiv:2110.02861v2 / ICLR 2022 spotlight） · **Transformers: State-of-the-Art Natural Language Processing（#1639 第 12 位；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | PDF 2021 旧邮箱 `sshleifer@fb.com`（未核现行、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -25779,7 +25779,7 @@
 |:--|:--|
 | 姓名 | Alexander M. Rush（`语言=英文(判据=英语姓名族属 + 美国 Harvard 机构；未发信)`） |
 | 机构 | 论文时 School of Engineering and Applied Sciences, Harvard University〔PDF 首页〕；现况未核 |
-| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 二作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 九作/资深 †；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** |
+| 代表论文 | Sequence-Level Knowledge Distillation（**#1145** 二作；EMNLP 2016 pp.1317–1327，DOI `10.18653/v1/D16-1139`） · **OBELICS: An Open Web-Scale Filtered Dataset of Interleaved Image-Text Documents（#1352 九作/资深 †；NeurIPS 2023，DOI 10.52202/075280-3138，arXiv:2306.16527v2）** · **Transformers: State-of-the-Art Natural Language Processing（#1639 第 22 位/末位；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `srush@seas.harvard.edu`〔仅记录，不用于联系〕 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -43012,7 +43012,7 @@
 |:--|:--|
 | 姓名 | Thomas Wolf（`语言=英文(判据=姓名族属不确定〔德/法〕+ Hugging Face 机构；英文兜底)`） |
 | 机构 | 论文时 Hugging Face〔PDF 首页〕〔PDF 首页〕；现况未核 |
-| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 22 作者 作者；arXiv:2502.02737v1 / COLM 2025） |
+| 代表论文 | SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model（**#1408** 第 第 22 作者 作者；arXiv:2502.02737v1 / COLM 2025） · **Transformers: State-of-the-Art Natural Language Processing（#1639 一作；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | PDF 首页明文 `thomas@hf.co`（按 PDF 原样记录，仅对应作者） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55598,7 +55598,7 @@
 |:--|:--|
 | 姓名 | Rémi Louf（`语言=法文称谓问候+英文正文(判据=法语姓名族属 Rémi + 美国 Normal Computing 机构；未发信)`） |
 | 机构 | 论文时 Normal Computing〔PDF v4 首页〕；现况未核 |
-| 代表论文 | Efficient Guided Generation for Large Language Models（**#1531** 二作；arXiv:2307.09702v4） |
+| 代表论文 | Efficient Guided Generation for Large Language Models（**#1531** 二作；arXiv:2307.09702v4） · **Transformers: State-of-the-Art Natural Language Processing（#1639 第 9 位；EMNLP 2020 Demo，arXiv:1910.03771v5）** |
 | 邮箱 | PDF v4 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -63065,4 +63065,264 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：BEiT v2（VQ-KD 语义 tokenizer，码本 K=8192/D=32；40% block-wise mask；patch aggregation；ViT-B 85.5% / ViT-L 87.3% fine-tune） → serves vision / pretrain / data / harness / SLM / zhulong / posttrain；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
+
+### 4729. Richard Zhang（待跟踪（只建档）· LPIPS #1638 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Richard Zhang（`语言=中文(判据=华裔姓氏 Zhang + 美国 UC Berkeley 机构；未发信)`） |
+| 机构 | 论文时 UC Berkeley〔PDF 首页〕；现况未核 |
+| 代表论文 | The Unreasonable Effectiveness of Deep Features as a Perceptual Metric（LPIPS）（**#1638** 一作；CVPR 2018，DOI `10.1109/CVPR.2018.00068`，arXiv:1801.03924v2） |
+| 邮箱 | PDF 首页明文 `rich.zhang@eecs.berkeley.edu`（按论文原样记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LPIPS（深度特征 + 逐层 1×1 线性权重；BAPPS 484k 人类判断；跨 SqueezeNet/AlexNet/VGG；校准后 11/12 任务提升；CVPR 2018） → serves vision / harness / data / SLM / zhulong；未发信：xianlun 无中文版 + 邮箱仅记录 ⇒ 只建档。 |
+
+### 4730. Eli Shechtman（待跟踪（只建档）· LPIPS #1638 第 4 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Eli Shechtman（`语言=英文(判据=英文/希伯来姓名族属 + 美国 Adobe Research 机构；未发信)`） |
+| 机构 | 论文时 Adobe Research〔PDF 首页〕；现况未核 |
+| 代表论文 | The Unreasonable Effectiveness of Deep Features as a Perceptual Metric（LPIPS）（**#1638** 第 4 位；CVPR 2018，arXiv:1801.03924v2） |
+| 邮箱 | PDF 首页明文 `elishe@adobe.com`（按论文原样记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LPIPS（BAPPS 人类感知判断 + 深度特征线性校准；CVPR 2018） → serves vision / harness / data / SLM / zhulong；未发信：xianlun 无中文版 + 邮箱仅记录 ⇒ 只建档。 |
+
+### 4731. Oliver Wang（待跟踪（只建档）· LPIPS #1638 第 5 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Oliver Wang（`语言=英文(判据=英文姓名族属 + 美国 Adobe Research 机构；未发信)`） |
+| 机构 | 论文时 Adobe Research〔PDF 首页〕；现况未核 |
+| 代表论文 | The Unreasonable Effectiveness of Deep Features as a Perceptual Metric（LPIPS）（**#1638** 第 5 位；CVPR 2018，arXiv:1801.03924v2） |
+| 邮箱 | PDF 首页明文 `owang@adobe.com`（按论文原样记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LPIPS（BAPPS 人类感知判断 + 深度特征线性校准；CVPR 2018） → serves vision / harness / data / SLM / zhulong；未发信：xianlun 无中文版 + 邮箱仅记录 ⇒ 只建档。 |
+
+### 4732. Julien Chaumond（待跟踪（只建档）· Transformers #1639 第 4 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julien Chaumond（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Julien + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 4 位；EMNLP 2020 Demo，DOI `10.18653/v1/2020.emnlp-demos.6`，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（tokenizer+transformer+head；AutoTokenizer/AutoModel；PyTorch↔TensorFlow；Rust tokenizer；Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4733. Clément Delangue（待跟踪（只建档）· Transformers #1639 第 5 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Clément Delangue（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Clément + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 5 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；Apache 2.0；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4734. Anthony Moi（待跟踪（只建档）· Transformers #1639 第 6 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Anthony Moi（`语言=英文(判据=姓名族属不确定〔法/英〕+ Hugging Face 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 6 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4735. Pierric Cistac（待跟踪（只建档）· Transformers #1639 第 7 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pierric Cistac（`语言=英文(判据=姓名族属不确定〔法〕+ Hugging Face 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 7 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4736. Tim Rault（待跟踪（只建档）· Transformers #1639 第 8 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tim Rault（`语言=英文(判据=姓名族属不确定〔法/英〕+ Hugging Face 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 8 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4737. Morgan Funtowicz（待跟踪（只建档）· Transformers #1639 第 10 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Morgan Funtowicz（`语言=英文(判据=姓名族属不确定〔法/英〕+ Hugging Face 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 10 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4738. Joe Davison（待跟踪（只建档）· Transformers #1639 第 11 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Joe Davison（`语言=英文(判据=英文姓名族属 + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 11 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4739. Patrick von Platen（待跟踪（只建档）· Transformers #1639 第 13 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Patrick von Platen（`语言=德文称谓问候+英文正文(判据=德文姓名族属 von Platen + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 13 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4740. Clara Ma（待跟踪（只建档）· Transformers #1639 第 14 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Clara Ma（`语言=中文(判据=华裔姓氏 Ma + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 14 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4741. Yacine Jernite（待跟踪（只建档）· Transformers #1639 第 15 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yacine Jernite（`语言=英文(判据=姓名族属不确定〔法/阿尔及利亚〕+ Hugging Face 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 15 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4742. Julien Plu（待跟踪（只建档）· Transformers #1639 第 16 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Julien Plu（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Julien + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 16 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4743. Canwen Xu（待跟踪（只建档）· Transformers #1639 第 17 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Canwen Xu（`语言=中文(判据=拼音姓名族属 Xu + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 17 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4744. Teven Le Scao（待跟踪（只建档）· Transformers #1639 第 18 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Teven Le Scao（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Le Scao + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 18 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4745. Sylvain Gugger（待跟踪（只建档）· Transformers #1639 第 19 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Sylvain Gugger（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Sylvain + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 19 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4746. Mariama Drame（待跟踪（只建档）· Transformers #1639 第 20 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Mariama Drame（`语言=英文(判据=姓名族属不确定〔西非/法〕+ Hugging Face 机构；英文兜底；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 20 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4747. Quentin Lhoest（待跟踪（只建档）· Transformers #1639 第 21 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quentin Lhoest（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Quentin + Hugging Face 机构；未发信)`） |
+| 机构 | 论文时 Hugging Face〔PDF 首页〕；现况未核 |
+| 代表论文 | Transformers: State-of-the-Art Natural Language Processing（**#1639** 第 21 位；EMNLP 2020 Demo，arXiv:1910.03771v5） |
+| 邮箱 | PDF 首页仅给模板 `{first-name}@huggingface.co`（未逐一核验；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Transformers 库（统一模型接口 + Model Hub；EMNLP 2020 Demo） → serves harness / pretrain / posttrain / data / SLM / zhulong；未发信：xianlun 无中文版 + 仅模板邮箱 ⇒ 只建档。 |
+
+### 4748. Bart van Merriënboer（待跟踪（只建档）· GRU/Encoder–Decoder #1640 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bart van Merriënboer（`语言=荷兰文称谓问候+英文正文(判据=荷文姓名族属 van + 加拿大 Université de Montréal 机构；未发信)`） |
+| 机构 | 论文时 Université de Montréal〔PDF 首页〕；现况未核 |
+| 代表论文 | On the Properties of Neural Machine Translation: Encoder–Decoder Approaches（**#1640** 二作；SSST-8 2014，DOI `10.3115/v1/W14-4012`，arXiv:1409.1259v2） |
+| 邮箱 | PDF 首页未列个人邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：GRU（reset/update 门控 RNN）+ RNN Encoder–Decoder；英法 BLEU 分长度/UNK 桶分析；SSST-8 2014 → serves pretrain / posttrain / harness / data / SLM / zhulong；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
 

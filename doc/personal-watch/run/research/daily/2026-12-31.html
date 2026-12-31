@@ -1009,8 +1009,62 @@
   <tr><td>r691 增量</td><td>B 轨 +3 → 1637（#1635 SimCLRv2 / #1636 ConvMixer / #1637 BEiT v2）；OpenAlex 3/3 <code>200</code>（2,765 / 730 / 561，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>404</code>（arXiv DOI 无记录）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（45,796 / 42,249 / 42,601 B）；PDF 3/3 取得（#1635 18 页 / 9,017 词 / 823,706 B；#1636 16 页 / 7,427 词 / 2,031,055 B；#1637 15 页 / 6,766 词 / 10,317,634 B <code>&gt;5MB</code> 仅 /tmp）；作者网 +2 → 4728（X 252；新增 #4727–#4728；既有 #269/#595/#1721/#425/#91/#505/#2801/#485/#3088/#139 增补代表作）；<code>PAPERS.md</code> <b>5,192,065 B</b> &lt; 5 MiB（余 50,815 B）；<code>AUTHORS.md</code> <b>4,975,831 B</b>；xianlun 无中文版（#1635/#1636/#1637 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
 </table>
 
+<h3 class="sec">r692 增量经典论文（B 轨 +3 → 1640 · #1638–#1640）</h3>
+
+<div class="card">
+  <h4>#1638 The Unreasonable Effectiveness of Deep Features as a Perceptual Metric <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Richard Zhang · Phillip Isola · Alexei A. Efros 等 5 位（UC Berkeley / OpenAI / Adobe Research）</td></tr>
+    <tr><th>出处</th><td>CVPR 2018，pp.586–595，DOI <code>10.1109/CVPR.2018.00068</code>（OpenAlex conference-paper W2962785568；Crossref 15,474）；arXiv:1801.03924v2（2018-01-11 / v2 2018-04-10，cs.CV）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>27,208</b>（W2962785568）· Crossref <b>15,474</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>LPIPS</b>（深度特征 + 逐层可学习线性权重 <code>w_l</code>，1×1 卷积实现；<code>w_l=1</code> 等价余弦距离）并发布 <b>BAPPS</b> 人类判断数据集（<b>484k</b> 判断；2AFC–Distort 160.8k + Real alg 26.9k + JND 9.6k；64×64 patch、425 标注者）。跨 SqueezeNet/AlexNet/VGG 与监督/自监督/无监督特征均优于 L2/SSIM/FSIM；真实算法 4 任务 <b>11/12</b> 分数经校准提升。局限：作者自报、未复现；AMT patch 级判断有偏；线性校准需人类数据。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）感知评估/损失与 L2/SSIM/FSIM 同图对照 · harness（主）2AFC 三子集与标注协议入评测卡 · data（主）BAPPS manifest（425 标注者/64×64/子集拆分/校准与测试隔离） · SLM（次）轻量 backbone 感知度量 · zhulong（次）人类标注与 LPIPS 评测成本分列 · pretrain/posttrain/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1639 Transformers: State-of-the-Art Natural Language Processing <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Thomas Wolf · Lysandre Debut · Victor Sanh 等 22 位（Hugging Face, Brooklyn, USA）</td></tr>
+    <tr><th>出处</th><td>EMNLP 2020 System Demonstrations，pp.38–45，DOI <code>10.18653/v1/2020.emnlp-demos.6</code>（OpenAlex conference-paper W2979826702；Crossref 5,731）；arXiv:1910.03771v5（2019-10-09 / v5 2020-07-14，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>18,969</b>（W2979826702）· Crossref <b>5,731</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>开源 <b>Transformers</b> 库：把模型统一为 <b>tokenizer → transformer → head</b> 三段式，提供 <code>AutoTokenizer/AutoModel/from_pretrained</code>；PyTorch 与 TensorFlow 双框架权重互转、TorchScript/ONNX/CoreML 等导出路径、Rust tokenizer 加速、Model Hub 版本化共享；Apache 2.0。做的工作是统一接口与生态，不是新模型/新方法，未做库本身收益的对照实验。</td></tr>
+    <tr><th>与我们工作的关系</th><td>harness（主）统一 repo id+revision 加载与评测卡版本锁定 · pretrain（主）tokenizer/transformer/head 三段式做架构消融 · posttrain（主）head 替换与基座版本登记 · data（主）tokenizer 版本/hash 与去重 manifest · SLM（主）统一接口+导出路径做端侧基线 · zhulong（次）框架/转换/缓存成本分列 · vision/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1640 On the Properties of Neural Machine Translation: Encoder–Decoder Approaches <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Kyunghyun Cho · Bart van Merriënboer · Dzmitry Bahdanau · Yoshua Bengio（Université de Montréal / Jacobs University）</td></tr>
+    <tr><th>出处</th><td>SSST-8 2014，pp.103–111，DOI <code>10.3115/v1/W14-4012</code>（OpenAlex conference-paper W2964199361；Crossref 4,570）；arXiv:1409.1259v2（2014-09-03 / v2 2014-10-07，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>10,201</b>（W2964199361）· Crossref <b>4,570</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>比较两种纯神经 Encoder–Decoder 英法翻译模型：门控 RNN（<b>reset/update 门 = GRU</b>；RNNenc 1000 hidden）与 gated recursive conv net（grConv 2000 hidden）；词嵌入 620 维、词表 30,000、≤30 词句对、约 110 小时训练（296,144 vs 846,322 updates）。RNNenc 全句 BLEU dev/test <b>13.15/13.92</b>、10–20 词无 UNK <b>24.73/27.03</b>（Moses 30.64/33.30）；分析显示性能随句长迅速下降、词表影响显著。局限：作者自报、未复现；无注意力/定长瓶颈；早期小规模英法、仅 BLEU。</td></tr>
+    <tr><th>与我们工作的关系</th><td>pretrain（主）GRU/门控循环与定长向量基线 · harness（主）按句长桶（全部/10–20 词）与 UNK 分桶报 BLEU、记录 beam · data（主）≤30 词过滤、30k 词表、UNK 率入 manifest · SLM（次）1000 hidden 轻量 seq2seq 基线 · zhulong（次）110h/更新步数与 beam 成本分列 · posttrain（次）有监督 seq2seq 作无预训练对照 · vision/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r692 增量建议（B 轨 #1638–#1640）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r692 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① tokenizer/transformer/head 三段式固定接口与 tokenizer 版本做架构消融（#1639）；② 保留 1000 hidden GRU Encoder–Decoder 小基线与 Transformer 等 token/等步数对照（#1640）；③ 感知损失/指标如用于视觉预训练，需记录 LPIPS backbone/层数/是否校准（#1638，次）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 视觉生成/重建评测卡同时报 LPIPS（写明 backbone/层数/resize/是否校准）与 L2/SSIM/FSIM，禁止只报单一感知分（#1638）；② 人类偏好/相似度评测借 BAPPS 三子集与 2AFC 协议，登记每对样本数与标注者数（#1638）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 所有基线加载统一 <code>from_pretrained(repo, revision=...)</code> 并记录 revision/框架版本/dtype（#1639）；② 翻译/生成评测按句长桶与 UNK 分桶报分、记录 beam 与 BLEU 实现（#1640）；③ 感知类指标登记 BAPPS 版本、子集、标注者一致性与是否在测试集校准（#1638）。</td></tr>
+  <tr><td><b>data</b></td><td>① tokenizer 版本/hash、Python/Rust 实现与截断口径入 manifest，训练/评测不得混版本（#1639）；② 语料 manifest 记录句长过滤阈值、词表大小/OOV 率、含 UNK/无 UNK 分桶（#1640）；③ BAPPS 类人类判断数据登记来源、64×64 patch、425 标注者、三子集拆分且校准集与测试集隔离（#1638）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列人类判断采集条数、LPIPS 评测 GPU 时、线性校准样本量，区分 w=1 免校准与校准后（#1638）；② 记录框架/版本锁定、权重转换导出耗时与失败率、Hub 下载/缓存成本（#1639）；③ 记录架构×参数量、更新步数/训练小时与 beam 搜索开销（#1640）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 微调实验登记预训练基座 repo id+revision、head 结构、可训练参数（#1639）；② seq2seq/翻译类任务记录监督数据规模、更新数、beam 宽度与句长分布（#1640）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 小模型统一 repo/revision 基线并对比 TorchScript/CoreML 等导出路径延迟/体积/精度损失（#1639）；② 以 1000 hidden GRU Encoder–Decoder 为轻量 seq2seq 基线，报参数量/延迟/长度退化（#1640）；③ 轻量 backbone + 线性 w 作为端侧感知度量候选，报参数/延迟/校准数据量（#1638，次）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r692 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r692 增量</td><td>B 轨 +3 → 1640（#1638 LPIPS / #1639 Transformers / #1640 GRU Encoder–Decoder）；OpenAlex 3/3 <code>200</code>（27,208 / 18,969 / 10,201，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>200</code>（15,474 / 5,731 / 4,570）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（43,496 / 45,861 / 42,281 B）；PDF 3/3 取得（#1638 CVPR 官方 PDF 1,712,552 B / 10 页 / 7,344 词〔arXiv v2 5.54MB 下载受限未取全〕；#1639 512,815 B / 8 页 / 4,669 词；#1640 364,541 B / 9 页 / 5,588 词）；作者网 +20 → 4748（X 252；新增 #4729–#4748；既有 #78/#169/#3251/#337/#362/#4179/#1776/#1936/#361/#310/#110/#402/#404 增补代表作）；<code>PAPERS.md</code> <b>5,212,314 B</b> &lt; 5 MiB（余 30,566 B）；<code>AUTHORS.md</code> <b>4,996,965 B</b> &lt; 5 MiB；xianlun 无中文版（#1638/#1639/#1640 的 /abs 与 v1/v2/v3 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 118 无新实质回信（new msg118 阿里巴巴招聘营销）；发信 +0 → 413。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 17:1x CST（r674–r691 · 00:00–17:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 18:1x CST（r674–r692 · 00:00–18:00 时窗）
 </footer>
 </div>
 </body>
