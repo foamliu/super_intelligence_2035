@@ -1281,8 +1281,63 @@
   <tr><td>r696 增量</td><td>B 轨 +3 → 1652（#1650 Timeloop / #1651 MAESTRO / #1652 SCALE-Sim）；OpenAlex 3/3 <code>200</code>（898 / 408 / 491，直连 <code>--noproxy '*'</code>）；Crossref 2/3 <code>200</code>（#1650 578 / #1651 303；#1652 arXiv DOI 404）；Semantic Scholar 3/3 <code>200</code>（778 / 386 / 132）；arXiv API 2/2 <code>200</code> + atom（#1651 1805.02566v6 / #1652 1811.02883v2）；abs 2/2 <code>200</code>（43,768 / 41,458 B）；PDF 2/3 取得（#1651 15 页 / 14,313 词 / 2,046,135 B；#1652 11 页 / 9,367 词 / 696,044 B；#1650 PDF 未取得—IEEE 付费墙，如实标注）；xianlun #1651/#1652 <code>/abs</code>、<code>v1</code>–<code>v4</code>（含 v6）全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +14 → 4822；发信 413；IMAP 119；归档 #1580–#1583 后 PAPERS 5,220,379 B / AUTHORS 5,079,607 B。</td></tr>
 </table>
 
+
+<h3 class="sec">r697 增量经典论文（B 轨 +3 → 1655 · #1653–#1655）</h3>
+
+<div class="card">
+  <h4>#1653 SemDeDup: Data-efficient learning at web-scale through semantic deduplication <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Amro Abbas · Kushal Tirumala · Dániel Simig 等 5 位（Meta AI (FAIR) / Stanford University）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2023，arXiv:2303.09540v3（2023-03-16 / v3 2023-03-22，cs.LG）；OpenAlex preprint W4327811112；Crossref <code>404</code></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>491</b>（W4327811112）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— 接近 500 + 领域权威/方法论常青 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>用预训练嵌入（CLIP 图像 / OPT 文本）+ k-means（k=50,000 / 11,000）+ 簇内余弦阈值识别并移除<b>语义重复</b>；LAION-440M 去 37% 无损、去 50% 掉点 <b>&lt;0.5%</b> 且训练时间减半、OOD 更好；C4（125M/1.3B OPT）多 epoch 省 <b>10–15%</b> 算力。</td></tr>
+    <tr><th>与我们工作的关系</th><td>data（主）语料语义去重流水线与阈值/k 登记 · vision（主）图文对去冗余/OOD · pretrain（次）token/步数预算 · harness（次）去重与污染检查 · zhulong（次）去重净成本 · SLM（次）小模型数据效率；posttrain/designflow 无</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1654 DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>DeepSeek-AI · Qihao Zhu* · Daya Guo* 等（共 40 个署名 = 1 机构 + 39 人；DeepSeek-AI）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2024，arXiv:2406.11931v1（2024-06-17，cs.SE）；OpenAlex preprint W4399836663；Crossref <code>404</code></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>739</b>（W4399836663）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>从 DeepSeek-V2 中间检查点继续预训练 <b>6T tokens</b> → 16B/236B MoE（激活 <b>2.4B/21B</b>）；代码 <b>821B tokens / 338 语言</b>、数学 221B；上下文 16K→<b>128K</b>；作者自报 HumanEval <b>90.2%</b> / MBPP+ <b>76.2%</b> / LiveCodeBench <b>43.4%</b> / SWE-bench <b>12.7%</b>（首个 &gt;10% 开源）/ Aider 73.7% / MATH 75.7%。</td></tr>
+    <tr><th>与我们工作的关系</th><td>pretrain（主）MoE 继续预训练配比与上下文扩展 · posttrain（主）SFT+GRPO 编译/测试奖励 · data（主）代码/数学语料 manifest · harness（主）多代码基准口径/版本 · zhulong（次）激活参/续训/长上下文成本 · SLM（次）16B/2.4B 档对照；vision/designflow 无</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1655 Qwen2-Audio Technical Report <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Yunfei Chu* · Jin Xu* · Qian Yang* 等 12 位（Qwen Team, Alibaba Group）</td></tr>
+    <tr><th>出处</th><td>arXiv 预印本 2024，arXiv:2407.10759v1（2024-07-15，eess.AS）；OpenAlex preprint W4400717319；Crossref <code>404</code></td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,564</b>（W4400717319）· Crossref <code>404</code> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>约 <b>8.2B</b> 音频-语言模型：Qwen-7B + Whisper-large-v3 音频编码器初始化（16kHz / 128-mel / 25ms 窗 / 10ms 跳 / pooling stride 2 ⇒ 每帧≈40ms）；自然语言 prompt 预训练 + SFT + <b>DPO</b>；Voice Chat 与 Audio Analysis 两模式；LibriSpeech WER <b>1.6/3.6</b>；AIR-Bench Chat（GPT-4 评分）Speech/Sound/Music/Mixed <b>7.18/6.99/6.79/6.77</b> vs Gemini-1.5-pro 6.97/5.49/5.06/5.27。</td></tr>
+    <tr><th>与我们工作的关系</th><td>vision（主）多模态编码器初始化/采样与对齐 · data（主）自然语言 prompt 化与数据分布 · harness（主）语音交互四子集评测 · posttrain（主）SFT→DPO · zhulong（次）音频帧→token 成本 · SLM（次）8.2B 参数构成 · pretrain（次）prompt 化预训练；designflow 无</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r697 增量建议（B 轨 #1653–#1655）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r697 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>① 语料构建增加语义去重阶段并登记嵌入模型/版本、k、阈值 ε、保留率，做随机剪枝 vs 语义去重对照（#1653）；② 代码/数学继续预训练预注册 60/10/30 配比、激活参数比、16K→128K 两阶段续训步数与 batch（#1654）；③ 多模态继续预训练设「层级标签 vs 自然语言 prompt」对照并固定数据量（#1655，次）。</td></tr>
+  <tr><td><b>vision</b></td><td>① 图文对语义去重对照（0/25/37/50% 保留率），报 6 个 OOD 任务与训练步数-精度曲线（#1653）；② 多模态模型登记编码器初始化来源（如 Whisper-large-v3）、采样率/通道/窗跳/pooling 与每帧时长，音频作第二模态对照（#1655）；③ 数据卡记录语义去重阈值与图文对保留率（#1653，次）。</td></tr>
+  <tr><td><b>harness</b></td><td>① 代码评测卡固定基准版本（HumanEval / MBPP+ / LCB 1201–0601 / SWE-bench / Aider / Defects4J）、提示模板、greedy/采样与 maj@k，按语言分桶（#1654）；② 语音/音频评测分 Speech/Sound/Music/Mixed，记录是否零样本、是否 system prompt、是否混合指令音频，注明 Gemini 样本缩减（#1655）；③ 评测前做训练-评测嵌入相似度抽检并报阈值与命中率，与 exact/near dedup 分列（#1653）。</td></tr>
+  <tr><td><b>data</b></td><td>① 增加「语义去重」阶段并记录嵌入模型/版本、k、阈值 ε、保留率与簇内抽样（#1653）；② 代码/数学语料数据卡登记 338 语言、821B 代码 tokens / 221B 数学 tokens、过滤与近去重、web 召回来源（#1654）；③ 多模态数据卡登记自然语言 prompt 模板、音频时长分布与来源域，做标签式 vs prompt 式对照（#1655）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列语义去重预处理算力与训练节省，报告净成本（#1653）；② 分列总参/激活参（16B/2.4B、236B/21B）、6T 续训 tokens、128K 续训步数与推理成本（#1654）；③ 记录音频时长→帧数/token 换算（每帧≈40ms）、编码器+LLM 参数与延迟显存（#1655）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（显式写「无」）；仅可参考 #1654 的编译/单测反馈 RL 用于 HDL 生成闭环，但原文未测 Verilog/RTL。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 代码对齐实验把可执行反馈（编译器/单测）入 RL 奖励列为消融因子，单列 16B FIM 对补全任务影响（#1654）；② 多模态对齐预注册 SFT→DPO 阶段、偏好对来源与 β，设无 DPO 对照（#1655）；③ 数据质量筛选/去重作为对齐数据前置并记录阈值（#1653，次）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 相近激活参数下对照代码/数学基准，登记是否 FIM 与对齐阶段（#1654 16B/2.4B 档）；② 8B 级多模态对照登记参数构成（7B LLM + 音频塔 = 8.2B）、初始化与训练阶段（#1655）；③ 固定 token 预算下对照去重/不去重 PPL 与下游（#1653）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r697 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r697 增量</td><td>B 轨 +3 → 1655（#1653 SemDeDup / #1654 DeepSeek-Coder-V2 / #1655 Qwen2-Audio）；OpenAlex 3/3 <code>200</code>（491 / 739 / 1,564，直连 <code>--noproxy '*'</code>；DOI 查询；搜索接口 429 daily_budget）；Crossref 3/3 <code>404</code>（arXiv DOI 无记录）；Semantic Scholar 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>（42,338 / 46,775 / 44,655 B）；PDF 3/3 <code>200</code>（#1653 34 页 / 14,205 词 / 18,814,320 B〔&gt;5 MiB 仅 /tmp〕；#1654 19 页 / 8,114 词 / 396,316 B；#1655 16 页 / 5,437 词 / 1,644,312 B）；xianlun 三篇 <code>/abs</code> 与 <code>v1</code>–<code>v4</code> 全 <code>404</code>；DO_NOT_EMAIL 0 命中；作者网 +20 → 4842；发信 413；IMAP 119；归档 #1637–#1640 后 PAPERS 5,215,012 B / AUTHORS 5,107,288 B。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 22:0x CST（r674–r696 · 00:00–22:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 22:0x CST（r674–r697 · 00:00–22:00 时窗）
 </footer>
 </div>
 </body>

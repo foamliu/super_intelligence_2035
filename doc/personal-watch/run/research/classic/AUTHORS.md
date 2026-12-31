@@ -5,6 +5,8 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
+> **当前计数（2026-12-31 22:0x · r697 · 22:00 时窗）**：作者 **4842** 人（编号最大 **4842**，本轮 **+20**）：`#1653 SemDeDup` → 新 **#4823–#4825**（3：Amro Abbas / Kushal Tirumala / Dániel Simig；既有 #3815 Surya Ganguli / #1913 Ari S. Morcos 增补 #1653 代表作）；`#1654 DeepSeek-Coder-V2` → 新 **#4826–#4833**（8：Runxin Xu / Wangding Zeng / Zihui Gu / Zhibin Gou / Aixin Liu / Xuan Lu / Qinyu Chen / Yukun Li（DeepSeek-AI；⚠️ 与既有 #2044 Yukun Li（ERNIE）同名不同机构未合并）；既有 #82/#2884/#240/#2849/#2868/#241/#2860/#2812/#2839/#2802/#2865/#2806/#2809/#2875/#2842/#2862/#2914/#2819/#2855/#2850/#2803/#2861/#2816/#2869/#2810/#2814/#2857/#2807/#2825/#2880/#2847/#2838/#2828 增补 #1654 代表作）；`#1655 Qwen2-Audio` → 新 **#4834–#4842**（9：Yunfei Chu / Jin Xu / Qian Yang / Haojie Wei / Xipin Wei / Zhifang Guo / Yichong Leng / Yuanjun Lv / Jinzheng He；既有 #135 Junyang Lin / #2967 Chang Zhou / #3097 Jingren Zhou 增补 #1655 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
 > **当前计数（2026-12-31 22:0x · r696 · 22:00 时窗）**：作者 **4822** 人（编号最大 **4822**，本轮 **+14**）：`#1650 Timeloop` → 新 **#4809–#4814**（6：Angshuman Parashar / Priyanka Raina / Victor A. Ying / Anurag Mukkara / Rangharajan Venkatesan / Stephen William Keckler；既有 **#4235 Yakun Sophia Shao / #1521 Yu-Hsin Chen / #449 Brucek Khailany / #1522 Joel Emer** 增补 #1650 代表作）；`#1651 MAESTRO` → 新 **#4815–#4818**（4：Hyoukjun Kwon / Prasanth Chatarasi / Michael Pellauer / Vivek Sarkar；#4809 同轮建；既有 **#1592 Tushar Krishna** 增补 #1651 代表作）；`#1652 SCALE-Sim` → 新 **#4819–#4822**（4：Ananda Samajdar / Yuhao Zhu / Paul Whatmough / Matthew Mattina；既有 **#1592 Tushar Krishna** 增补 #1652 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > **当前计数（2026-12-31 21:0x · r695 · 21:00 时窗）**：作者 **4808** 人（编号最大 **4808**，本轮 **+31**）：`#1647 Gemmini` → 新 **#4778–#4792**（15：Hasan Genc / Seah Kim / Alon Amid / Ameer Haj-Ali / Vighnesh Iyer / Pranav Prakash / Jerry Zhao / Daniel Grubb / Harrison Liew / Howard Mao / Albert Ou / Colin Schmidt / Samuel Steffl / John Wright / Borivoje Nikolic；既有 #1003 Ion Stoica / #1133 Jonathan Ragan-Kelley / #1505 Krste Asanović / #4235 Yakun Sophia Shao 增补 #1647 代表作）；`#1648 Memory Survey` → 新 **#4793–#4800**（8：Zeyu Zhang / Xiaohe Bo / Chen Ma / Rui Li（Renmin，⚠️ 与 #4419 Rui Li（PKU）同名不同机构未合并） / Xu Chen / Quanyu Dai / Jieming Zhu / Zhenhua Dong；既有 #4666 Ji-Rong Wen 增补 #1648 代表作）；`#1649 BLINK` → 新 **#4801–#4808**（8：Xingyu Fu / Yushi Hu / Bangzheng Li / Yu Feng / Haoyu Wang / Xudong Lin / Dan Roth / Wei-Chiu Ma；既有 #3228 Noah A. Smith / #1826 Ranjay Krishna 增补 #1649 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
@@ -1311,7 +1313,7 @@
 |:--|:--|
 | 姓名 | DeepSeek-AI（**机构作者**，非个人） |
 | 机构 | 深度求索（DeepSeek） |
-| 代表论文 | DeepSeek-V3 Technical Report（arXiv `2412.19437`，B 轨 #73）· DeepSeekMoE / MLA / DeepSeek-R1 系列（本轮未逐条核） |
+| 代表论文 | DeepSeek-V3 Technical Report（arXiv `2412.19437`，B 轨 #73）· DeepSeekMoE / MLA / DeepSeek-R1 系列（本轮未逐条核） · **DeepSeek-Coder-V2（#1654 机构署名（发文署名第 1 项）（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | **未找到**（机构无公开个人邮箱；🚫 不猜） |
 | 主页 | <https://github.com/deepseek-ai>（代码 / 权重发布主渠道） |
 | X 账号 | **@deepseek_ai**（核验：`x_fetch.py` 实测 `200`，bio = `Unravel the mystery of AGI with curiosity…` ⇒ 官方机构账号） |
@@ -2299,7 +2301,7 @@
 |:--|:--|
 | 姓名 | Junyang Lin（林俊旸；中文拼音姓名族属 ⇒ 若发信应用**中文**） |
 | 机构 | 原 **Alibaba Group / Qwen Team**（Qwen 技术报告作者之一，通义千问方向）· 现 X bio 自述 `building p7k @pragmatik_labs` |
-| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** · **OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（#1390 四作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2）** · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 10 作者（通讯）；arXiv:2409.12122v1）** |
+| 代表论文 | Qwen Technical Report（arXiv `2309.16609`，作者之一，B 轨 #134） · **CogView: Mastering Text-to-Image Generation via Transformers（#1347 七作；NeurIPS 2021，arXiv:2105.13290v3）** · **OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（#1390 四作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2）** · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 10 作者（通讯）；arXiv:2409.12122v1）** · **Qwen2-Audio Technical Report（#1655 第 10 作者（通讯）；arXiv:2407.10759v1，2024）** |
 | 邮箱 | **未找到**（`junyanglin.github.io` `404`；`jasonlin.tech` 返回 GitHub Pages `Site not found` ⇒ **不猜地址，本轮不发信**） |
 | 主页 | 未找到（以 Qwen 技术报告与 X 为准） |
 | X 账号 | **@JustinLin610**（`x.com/JustinLin610` `200` / 157,251 B，`og:title` = `Junyang Lin (@JustinLin610) on X`，`og:description` = `building p7k @pragmatik_labs …`） |
@@ -3674,7 +3676,7 @@
 |:--|:--|
 | 姓名 | Daya Guo / 郭达雅（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **DeepSeek**（DeepSeek-Coder 一作；本人主页自述 `AI Researcher in DeepSeek` 2023-07 至 2026-04，此前中山大学博士 + MSRA 联合培养） |
-| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 16 位共作〔共 86 位〕；arXiv:2401.02954v1）** | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 共同一作（*）；arXiv:2102.04664v2）
+| 代表论文 | **DeepSeek-Coder**（`2401.14196`，B 轨 #258 一作）· DeepSeek-R1（`2501.12948`，已收 B 轨）· GraphCodeBERT（**#1137** 一作；ICLR 2021，arXiv:2009.08366v4）· **CodeBERT: A Pre-Trained Model for Programming and Natural Languages**（**#1174** 共同一作/二作；Findings of EMNLP 2020，arXiv:2002.08155v4） · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 16 位共作〔共 86 位〕；arXiv:2401.02954v1）** | · CodeXGLUE: A Machine Learning Benchmark Dataset for Code Understanding and Generation（**#1645** 共同一作（*）；arXiv:2102.04664v2） · **DeepSeek-Coder-V2（#1654 共同一作（第 3 位）（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）**
 | 邮箱 | **guody5@mail2.sysu.edu.cn** / **A**（本人主页 `https://guoday.github.io/` 页内 `mailto:` 明文，2026-11-19 实测 `200` / 74,157 B） |
 | 主页 | <https://guoday.github.io/>（`200` / 74,157 B） |
 | X 账号 | **未找到**（页内无 `x.com` / `twitter.com` 链接） |
@@ -3687,7 +3689,7 @@
 |:--|:--|
 | 姓名 | Peiyi Wang / 王培懿（中文姓名族属 ⇒ 若发信应用**中文全文**） |
 | 机构 | **北京大学**计算机学院（博士 2020–2025，OpenReview 档案）；论文署名单位含「多媒体信息处理国家重点实验室」与 DeepSeek-AI |
-| 代表论文 | **Math-Shepherd**（`2312.08935`，B 轨 #259 一作）· Math-Minos 等 · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 56 位共作〔共 86 位〕；arXiv:2401.02954v1）** |
+| 代表论文 | **Math-Shepherd**（`2312.08935`，B 轨 #259 一作）· Math-Minos 等 · **DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（#1328 第 56 位共作〔共 86 位〕；arXiv:2401.02954v1）** · **DeepSeek-Coder-V2（#1654 第 6 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | **未找到可核现行地址**（`api.github.com/users/Wangpeiyi9979` 的 `email` = `null`；Google Scholar 仅显示 `stu.pku.edu.cn` 域名，**非完整地址**）⇒ 🚫 不猜 |
 | 主页 | **未找到**（`wangpeiyi9979.github.io` / `peiyiwang.github.io` 均 `404`） |
 | X 账号 | **未找到** |
@@ -25484,7 +25486,7 @@
 |:--|:--|
 | 姓名 | Ari S. Morcos（`语言=英文(判据=姓名族属不明确 + 美国 Meta AI Research 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Meta AI Research〔PDF 首页〕；现况未核 |
-| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第九作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Neural scene representation and rendering（#1599 第5作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** |
+| 代表论文 | Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time（**#1139** 六作；ICML 2022 / PMLR 162:23965–23998，arXiv:2203.05482v3） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 末位/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6；论文时 Meta AI (FAIR)） · **Human-level performance in 3D multiplayer games with population-based reinforcement learning（#1578 第九作；Science 364(6443):859–865，2019，DOI 10.1126/science.aau6249；arXiv:1807.01281v1）** · **Neural scene representation and rendering（#1599 第5作；Science 360(6394):1204–1210，2018，DOI 10.1126/science.aar6170）** · **SemDeDup: Data-efficient learning at web-scale through semantic deduplication（#1653 第 5 作者（通讯）；arXiv:2303.09540v3，2023）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37178,7 +37180,7 @@
 |:--|:--|
 | 姓名 | Xiao Bi（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 1 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 1 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 13 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37191,7 +37193,7 @@
 |:--|:--|
 | 姓名 | Deli Chen（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 2 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 2 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 25 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37230,7 +37232,7 @@
 |:--|:--|
 | 姓名 | Damai Dai（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 5 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **A Survey on In-context Learning（#1580 第三作；EMNLP 2024 pp.1107–1128，DOI 10.18653/v1/2024.emnlp-main.64，arXiv:2301.00234v6；论文时 Peking University）** |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 5 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **A Survey on In-context Learning（#1580 第三作；EMNLP 2024 pp.1107–1128，DOI 10.18653/v1/2024.emnlp-main.64，arXiv:2301.00234v6；论文时 Peking University）** · **DeepSeek-Coder-V2（#1654 第 16 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37243,7 +37245,7 @@
 |:--|:--|
 | 姓名 | Chengqi Deng（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 6 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 6 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 35 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37269,7 +37271,7 @@
 |:--|:--|
 | 姓名 | Kai Dong（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 8 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 8 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 17 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37282,7 +37284,7 @@
 |:--|:--|
 | 姓名 | Qiushi Du（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 9 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 9 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 30 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37308,7 +37310,7 @@
 |:--|:--|
 | 姓名 | Huazuo Gao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 11 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 11 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 10 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37334,7 +37336,7 @@
 |:--|:--|
 | 姓名 | Wenjun Gao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 13 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 13 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 31 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37360,7 +37362,7 @@
 |:--|:--|
 | 姓名 | Kang Guan（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 15 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 15 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 27 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37399,7 +37401,7 @@
 |:--|:--|
 | 姓名 | Zhewen Hao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 19 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 19 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 22 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37477,7 +37479,7 @@
 |:--|:--|
 | 姓名 | Jiashi Li（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 25 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 25 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 36 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37516,7 +37518,7 @@
 |:--|:--|
 | 姓名 | Wenfeng Liang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 28 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 28 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 40 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37646,7 +37648,7 @@
 |:--|:--|
 | 姓名 | Fuli Luo（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 38 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 38 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 39 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37659,7 +37661,7 @@
 |:--|:--|
 | 姓名 | Shirong Ma（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 39 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 39 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 11 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37698,7 +37700,7 @@
 |:--|:--|
 | 姓名 | Yishi Piao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 42 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 42 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 19 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37763,7 +37765,7 @@
 |:--|:--|
 | 姓名 | Chong Ruan（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 47 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 47 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 38 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37789,7 +37791,7 @@
 |:--|:--|
 | 姓名 | Zhihong Shao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 49 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 49 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 共同一作（第 4 位）（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37802,7 +37804,7 @@
 |:--|:--|
 | 姓名 | Junxiao Song（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 50 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 50 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 24 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37867,7 +37869,7 @@
 |:--|:--|
 | 姓名 | Bingxuan Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 55 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 55 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 23 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37893,7 +37895,7 @@
 |:--|:--|
 | 姓名 | Yaohui Wang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 58 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 5 作者；ICLR 2024，arXiv:2307.04725v2） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 58 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **AnimateDiff: Animate Your Personalized Text-to-Image Diffusion Models without Specific Tuning**（**#1476** 第 5 作者；ICLR 2024，arXiv:2307.04725v2） · **DeepSeek-Coder-V2（#1654 第 34 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37932,7 +37934,7 @@
 |:--|:--|
 | 姓名 | Y. Wu（`语言=中文(判据=DeepSeek-AI 中国团队 + 缩写姓名)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 61 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 61 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 8 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37945,7 +37947,7 @@
 |:--|:--|
 | 姓名 | Xin Xie（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 62 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 62 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 26 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37958,7 +37960,7 @@
 |:--|:--|
 | 姓名 | Zhenda Xie（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 63 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 63 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 21 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -37997,7 +37999,7 @@
 |:--|:--|
 | 姓名 | Hanwei Xu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 66 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 66 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 15 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38036,7 +38038,7 @@
 |:--|:--|
 | 姓名 | Dejian Yang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 69 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 69 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 共同一作（第 5 位）（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38049,7 +38051,7 @@
 |:--|:--|
 | 姓名 | Yuxiang You（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 70 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 70 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 28 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38127,7 +38129,7 @@
 |:--|:--|
 | 姓名 | Liyue Zhang（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 76 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 76 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 18 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38192,7 +38194,7 @@
 |:--|:--|
 | 姓名 | Chenggang Zhao（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 81 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 81 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 第 37 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38244,7 +38246,7 @@
 |:--|:--|
 | 姓名 | Qihao Zhu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队)；未发信`） |
 | 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页无个人单位〕；现况未核 |
-| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 85 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） |
+| 代表论文 | DeepSeek LLM: Scaling Open-Source Language Models with Longtermism（**#1328** 第 85 位共作（共 86 位）；arXiv 预印本 2024，arXiv:2401.02954v1） · **DeepSeek-Coder-V2（#1654 共同一作（第 2 位）（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | PDF 首页无明文邮箱；无 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -38634,7 +38636,7 @@
 |:--|:--|
 | 姓名 | Zhenda Xie（`语言=中文(判据=拼音姓名族属 + 中国清华/美国 MSRA 机构)；未发信`） |
 | 机构 | 论文时 Tsinghua University / Microsoft Research Asia〔PDF 首页〕；现况未核 |
-| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 1 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 五作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** |
+| 代表论文 | SimMIM: A Simple Framework for Masked Image Modeling（**#1335** 第 1 位共作（共同一作 ∗）（共 8 位）；CVPR 2022，arXiv:2111.09886v2） · **Swin Transformer V2: Scaling Up Capacity and Resolution（#1355 五作；CVPR 2022 pp.11999–12009，arXiv:2111.09883v2）** · **DeepSeek-Coder-V2（#1654 第 21 位（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024）** |
 | 邮箱 | `t-zhxie@microsoft.com` / B（PDF 首页明文 2021 旧邮箱，仅记录；未找到 A 级现行明文邮箱） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -39323,7 +39325,7 @@
 |:--|:--|
 | 姓名 | Chang Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO/清华机构)；未发信`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 五作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **OFA（#1390 八作/通讯；ICML 2022，arXiv:2202.03052v2）** |
+| 代表论文 | CogView: Mastering Text-to-Image Generation via Transformers（**#1347** 五作（共 11 位）；NeurIPS 2021，arXiv:2105.13290v3） · **OFA（#1390 八作/通讯；ICML 2022，arXiv:2202.03052v2）** · **Qwen2-Audio Technical Report（#1655 第 11 作者；arXiv:2407.10759v1，2024）** |
 | 邮箱 | OFA PDF 首页明文 2022 旧邮箱 `ericzhou.zc@alibaba-inc.com`（通讯作者；仅记录、不据此发信）；未找到 A 级现行明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -41014,7 +41016,7 @@
 |:--|:--|
 | 姓名 | Jingren Zhou（`语言=中文(判据=拼音姓名族属 + 阿里 DAMO 机构；未发信)`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF 首页〕；现况未核 |
-| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 9 作者；arXiv:2409.12122v1）** · **mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（#1475 末位；arXiv:2304.14178v3）** |
+| 代表论文 | OFA: Unifying Architectures, Tasks, and Modalities Through a Simple Sequence-to-Sequence Learning Framework（**#1390** 九作；ICML 2022 PMLR 162 pp.23318–23340，arXiv:2202.03052v2） · **Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement（#1471 第 9 作者；arXiv:2409.12122v1）** · **mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（#1475 末位；arXiv:2304.14178v3）** · **Qwen2-Audio Technical Report（#1655 第 12 作者；arXiv:2407.10759v1，2024）** |
 | 邮箱 | PDF 首页明文 `jingren.zhou@alibaba-inc.com`（2022 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -50367,7 +50369,7 @@
 |:--|:--|
 | 姓名 | Surya Ganguli（`语言=英文兜底(判据=印度姓名族属 + 美国 Stanford University 机构)；未发信`） |
 | 机构 | 论文时 Stanford University〔PDF v3 首页〕；现况未核 |
-| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） · Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 末位/共 4 位；ICML 2015，arXiv:1503.03585v8） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 四作/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6） |
+| 代表论文 | Continual Learning Through Synaptic Intelligence（**#1486** 第 3 作者/共 3 位；ICML 2017 PMLR 70，arXiv:1703.04200v3） · Deep Unsupervised Learning using Nonequilibrium Thermodynamics（**#1497** 末位/共 4 位；ICML 2015，arXiv:1503.03585v8） · Beyond Neural Scaling Laws: Beating Power Law Scaling via Data Pruning（**#1508** 四作/共 5 位；NeurIPS 2022 Outstanding Paper，arXiv:2206.14486v6） · **SemDeDup: Data-efficient learning at web-scale through semantic deduplication（#1653 第 4 作者；arXiv:2303.09540v3，2023）** |
 | 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -64395,3 +64397,302 @@
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：SCALE-Sim（systolic array 模拟与架构设计权衡）→ serves designflow / zhulong / harness；未发信：xianlun 无中文版 + 无个人明文邮箱 ⇒ 只建档。 |
 
+---
+
+### 4823. Amro Abbas（待跟踪（只建档）· SemDeDup: Data-efficient learning at web-scale through semantic deduplication）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Amro Abbas（`语言=英文兜底(判据=阿拉伯姓名族属 + 美国 Meta AI (FAIR)；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR)〔PDF v3 首页〕；现况未核 |
+| 代表论文 | SemDeDup: Data-efficient learning at web-scale through semantic deduplication（**#1653** 第 1 作者（共同一作）；arXiv:2303.09540v3，2023） |
+| 邮箱 | **amroabbas@meta.com**（PDF v3 明文通讯地址；仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SemDeDup（预训练嵌入 + k-means 聚类 + 簇内余弦阈值去语义重复；LAION-440M 去 50% 掉点 <0.5%）→ serves data / vision / pretrain / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2303.09540`、`v1`–`v4` 404 已核）+ 有通讯邮箱但仅记录 ⇒ 只建档。 |
+
+---
+
+### 4824. Kushal Tirumala（待跟踪（只建档）· SemDeDup: Data-efficient learning at web-scale through semantic deduplication）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kushal Tirumala（`语言=英文兜底(判据=印度姓名族属 + 美国 Meta AI (FAIR)；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR)〔PDF v3 首页〕；现况未核 |
+| 代表论文 | SemDeDup: Data-efficient learning at web-scale through semantic deduplication（**#1653** 第 2 作者（共同一作）；arXiv:2303.09540v3，2023） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SemDeDup（预训练嵌入 + k-means 聚类 + 簇内余弦阈值去语义重复；LAION-440M 去 50% 掉点 <0.5%）→ serves data / vision / pretrain / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2303.09540`、`v1`–`v4` 404 已核）+ 无个人主页/明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4825. Dániel Simig（待跟踪（只建档）· SemDeDup: Data-efficient learning at web-scale through semantic deduplication）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dániel Simig（`语言=英文兜底(判据=匈牙利姓名族属 + 美国 Meta AI (FAIR)；不在令列母语清单 ⇒ 英文兜底；未发信)`） |
+| 机构 | 论文时 Meta AI (FAIR)〔PDF v3 首页〕；现况未核 |
+| 代表论文 | SemDeDup: Data-efficient learning at web-scale through semantic deduplication（**#1653** 第 3 作者（共同一作）；arXiv:2303.09540v3，2023） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SemDeDup（预训练嵌入 + k-means 聚类 + 簇内余弦阈值去语义重复；LAION-440M 去 50% 掉点 <0.5%）→ serves data / vision / pretrain / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2303.09540`、`v1`–`v4` 404 已核）+ 无个人主页/明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4826. Runxin Xu（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Runxin Xu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 7 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4827. Wangding Zeng（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wangding Zeng（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 12 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4828. Zihui Gu（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zihui Gu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 14 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4829. Zhibin Gou（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhibin Gou（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 20 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4830. Aixin Liu（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Aixin Liu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 29 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4831. Xuan Lu（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xuan Lu（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 32 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4832. Qinyu Chen（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qinyu Chen（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 33 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：DeepSeek-Coder-V2（MoE 代码 LM；DeepSeek-V2 中间检查点续训 6T tokens；16B/236B 总参 2.4B/21B 激活；338 语言、128K 上下文）→ serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4833. Yukun Li（待跟踪（只建档）· DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yukun Li（`语言=中文(判据=中文姓名族属 + DeepSeek-AI 中国团队；未发信)`） |
+| 机构 | 论文时 DeepSeek-AI〔arXiv 署名机构；PDF 首页仅机构署名〕；现况未核 |
+| 代表论文 | DeepSeek-Coder-V2: Breaking the Barrier of Closed-Source Models in Code Intelligence（**#1654** 第 9 作者（共 40 个署名 = 1 机构 + 39 人）；arXiv:2406.11931v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；⚠️ 与既有 **#2044 Yukun Li**（ERNIE #1176 三作）同名不同机构，未合并；价值点：DeepSeek-Coder-V2 → serves pretrain / posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2406.11931`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4834. Yunfei Chu（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yunfei Chu（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 1 作者（共同一作）；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4835. Jin Xu（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jin Xu（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 2 作者（共同一作）；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4836. Qian Yang（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Qian Yang（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 3 作者（共同一作）；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4837. Haojie Wei（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haojie Wei（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 4 作者；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4838. Xipin Wei（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xipin Wei（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 5 作者；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4839. Zhifang Guo（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhifang Guo（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 6 作者；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4840. Yichong Leng（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yichong Leng（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 7 作者；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4841. Yuanjun Lv（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yuanjun Lv（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 8 作者；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4842. Jinzheng He（待跟踪（只建档）· Qwen2-Audio Technical Report）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jinzheng He（`语言=中文(判据=中文姓名族属 + Alibaba Qwen Team；未发信)`） |
+| 机构 | 论文时 Qwen Team, Alibaba Group〔PDF v1 首页〕；现况未核 |
+| 代表论文 | Qwen2-Audio Technical Report（**#1655** 第 9 作者；arXiv:2407.10759v1，2024） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Qwen2-Audio（8.2B 音频-语言模型；Whisper-large-v3 编码器 + Qwen-7B；自然语言 prompt 预训练 + SFT + DPO；Voice Chat/Audio Analysis 两模式）→ serves vision / data / harness / posttrain / zhulong / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2407.10759`、`v1`–`v4` 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
