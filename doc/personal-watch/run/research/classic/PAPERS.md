@@ -9,7 +9,7 @@
 > ⚠️ 首轮（11:3x）`api.semanticscholar.org` 连续返回 `HTTP 429 Too Many Requests`（两次实测）⇒ **S2 未查**，不写估算值；第二轮**未再请求 S2**（仍记为「未查」）。Google Scholar 本机不可达。**不同来源被引数口径不同，禁止跨源比较**。
 >
 > **元数据核验**：标题 / 首次提交日 均取自 arXiv 官方 API（`export.arxiv.org/api/query?id_list=...`，2026-11-11 两轮实测 `HTTP 200` + `application/atom+xml; charset=utf-8`，首轮 4/4、第二轮 4/4 = 累计 8/8）。
-> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；r667 归档 #1522–#1526 全文与 r666 快照留指针；r668 归档 #1527–#1531 全文与 r667 快照留指针；r669 归档 #1532–#1536 全文与 r668 快照留指针；r670 归档 #1537–#1541 全文与 r669 快照留指针；r671 归档 #1542–#1546 全文与 r670 快照留指针；r672 归档 r670 快照（补记 r671 快照）；r673 归档 #1547–#1556 全文与 r671 快照留指针；r677 归档 #1557–#1561 全文与 r672/r673 快照留指针；r679 归档 #1584–#1588 全文留指针；r680 归档 #1589–#1593 全文留指针；r681 归档 #1594–#1598 全文留指针；条目 #1–#1610 全保留/指针）。
+> 📦 更早快照/轮次说明见 `research/classic/PAPERS_SNAPSHOTS_ARCHIVE.md`（快照 338 条 + 早期说明 + r633/r635/r636/r640 归档；r646/r647/r648/r649 归档 #1390/#1398、#284/#306/#598/#277/#278/#279/#280/#631、#1385/#1352/#1400/#1387 与 #1384/#1475/#1466 全文留指针；r650 归档 #1469/#1313 全文留指针；r651 归档 r650 快照留指针；r652 归档 #1470/#1471/#1472 全文与 r651 快照留指针；r653 归档 #1476–#1480 全文与 r652 快照留指针；r654 归档 #1481–#1486 全文与 r653 快照留指针；r655 归档 r654 快照留指针；r656 归档 #1487–#1492 全文与 r655 快照留指针；r657 归档 #1493–#1495 全文与 r656 快照留指针；r658 归档 #1496–#1498 全文与 r657 快照留指针；r659 归档 #1499–#1501 全文与 r658 快照留指针；r660 归档 #1502–#1504 全文与 r659 快照留指针；r661 归档 #1505–#1507 全文与 r660 快照留指针；r663 归档 #1508–#1511 全文与 r661 快照留指针；r664 归档 #1512–#1515 全文与 r663 快照留指针；r665 归档 #1516–#1519 全文与 r664 快照留指针；r666 归档 #1520–#1521 全文与 r665 快照留指针；r667 归档 #1522–#1526 全文与 r666 快照留指针；r668 归档 #1527–#1531 全文与 r667 快照留指针；r669 归档 #1532–#1536 全文与 r668 快照留指针；r670 归档 #1537–#1541 全文与 r669 快照留指针；r671 归档 #1542–#1546 全文与 r670 快照留指针；r672 归档 r670 快照（补记 r671 快照）；r673 归档 #1547–#1556 全文与 r671 快照留指针；r677 归档 #1557–#1561 全文与 r672/r673 快照留指针；r679 归档 #1584–#1588 全文留指针；r680 归档 #1589–#1593 全文留指针；r681 归档 #1594–#1598 全文留指针；r682 归档 #1599–#1603 全文留指针；r683 归档 #1604–#1608 全文留指针；条目 #1–#1616 全保留/指针）。
 
 
 
@@ -24034,95 +24034,31 @@
 
 ## 1604. Splitwise: Efficient Generative LLM Inference Using Phase Splitting（LLM 推理阶段拆分 · prompt/token 分机部署 · ISCA 2024）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Splitwise: Efficient Generative LLM Inference Using Phase Splitting |
-| 作者（前 3） | Pratyush Patel · Esha Choukse · Chaojie Zhang（共 **7** 位：+ Aashaka Shah · Íñigo Goiri · Saeed Maleki · Ricardo Bianchini；论文时 **University of Washington / Microsoft**〔PDF 首页 / OpenAlex〕；无公开个人邮箱；新增 **#4602–#4608** 共 7 人） |
-| 年份 | **2024**（arXiv:2311.18677v2，published **2023-11-30** / v2 updated **2024-05-20**，primary cs.AR；ISCA 2024，2024-06〔Crossref〕） |
-| 会议 / 期刊 | **ISCA 2024**（2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture，pp.**118–132**；DOI `10.1109/ISCA59077.2024.00019`；Crossref `proceedings-article`；扩展版 IEEE Micro 45(4):54–59 (2025) DOI `10.1109/MM.2025.3575361` 单列不合计；查询日 **2026-12-31**） |
-| 被引数 | OpenAlex **1,456**（W4401211704；conference-paper；2024；查询日 **2026-12-31**）/ Crossref **436**（DOI `10.1109/ISCA59077.2024.00019`；查询日 2026-12-31；IEEE Micro 版 3 单列）/ Semantic Scholar 未查（`429`）— ≥500 ✔（OpenAlex） |
-| arXiv / DOI | <https://arxiv.org/abs/2311.18677v2>（`200`；PDF v2 `200`，2,154,278 B / 15 页 / 11,944 词；`%PDF-` + `pdftotext` 核）｜ DOI <https://doi.org/10.1109/ISCA59077.2024.00019>（解析 `302` → ieeexplore.ieee.org/document/10609649/） |
-| 一句话贡献 | 据摘要/PDF：LLM 推理请求含两个特性迥异的阶段——**compute-intensive prompt computation** 与 **memory-intensive token generation**；即便有 batching/scheduling，token 生成仍浪费算力，可用更低功耗/成本硬件。Splitwise 把两阶段**拆到不同机器**、按阶段配硬件并独立配容，用优化网络库在 GPU 集群高速背板互连上转移请求状态（KV/context），设计同构与异构推理集群，优化吞吐/成本/功耗三项。作者报：相对现有设计，**同成本下吞吐最高 1.4× 且成本降 20%**；或**同成本同功耗下吞吐 2.35×**。评估含 A100/H100 对比、用生产 trace（coding 中位 prompt 1500 token / 生成 13；conversation 1020 / 129）、在 vLLM 上跑 BLOOM-176B 与 Llama2-70B（8×H100）。局限：作者自报、未复现；trace/硬件为当时口径。 |
-| 与我们工作的关系 | **zhulong（主 · 推理成本分阶段口径）**：prompt 计算密集 vs token 生成访存密集，硬件/功耗/成本应分阶段配 ⇒ <b>动作</b>：zhulong 成本表把 prefill 与 decode 分列（算力、HBM 带宽/容量、功耗、机器 $/hr），并登记 GPU 型号与功耗上限；禁只报端到端总成本。<br>**harness（主 · 服务指标固定四联）**：E2E / TTFT / TBT / throughput 四个指标 + SLO 才算完整 ⇒ <b>动作</b>：harness 线 LLM 服务评测卡固定四联与 SLO 阈值，分阶段报，并注明 batching 机制（request-level / continuous / mixed）。<br>**posttrain（辅 · RL rollout 成本）**：生成阶段访存受限 ⇒ <b>动作</b>：posttrain 线 rollout 成本按 prefill/decode 分列记录，别把采样成本当训练算力。<br>**data（辅 · 请求分布建模）**：生产 coding/conversation trace 的 prompt/output 长度差异 ⇒ <b>动作</b>：data 线为评测/训练请求集登记 prompt 与 output 长度分布（中位数/p90）及来源。<br>**SLM（辅 · 低成本硬件分档）**：token 生成可用更老/更低功耗 GPU ⇒ <b>动作</b>：SLM 线端侧/线上推理分档登记硬件代际与每 token 成本。<br>**designflow（辅 · 工具调用两阶段资源）**：agent 长上下文 prefill 与短输出 decode 也可分资源规划 ⇒ <b>动作</b>：designflow 线多步工具调用评测记录每步 prompt 长度与输出长度。<br>**pretrain / vision**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r679） |
-| 核验状态 | 条目级查重 0（`Splitwise` / `2311.18677` / `ISCA59077.2024.00019` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2023-11-30T16:24:42Z / updated 2024-05-20T15:37:36Z / cs.AR / 7 作者）；abs `200`；OpenAlex `200`（1,456 / W4401211704 / conference-paper / 2024 / pp.118–132 / 7 作者 / 摘要逐字）；Crossref `200`（436 / DOI / proceedings-article / pp.118–132 / 2024-06；IEEE Micro 版 3）；Semantic Scholar `429` 未查；DOI 解析 `302` → ieeexplore.ieee.org；PDF v2 `200`（15 页 / 11,944 词 / 2,154,278 B）；xianlun `/abs/2311.18677`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Splitwise（prompt/token 两阶段拆分部署；背板互连状态转移；同/异构集群；同成本吞吐 1.4× 且成本 ↓20%，或同成本同功耗吞吐 2.35×；A100/H100 + BLOOM-176B/Llama2-70B + vLLM；ISCA 2024；OA 1,456 / CR 436）→ serves **zhulong / harness / posttrain / data / SLM / designflow**；语言（判据=姓名族属+机构）：Pratyush Patel 英文兜底（印度姓名族属 + 美国 University of Washington）、Esha Choukse 英文兜底（印度姓名族属 + 美国 Microsoft）、Chaojie Zhang 中文（华人姓名族属 + 美国 Microsoft；🚫 不因美国机构判英文）、Aashaka Shah 英文兜底（印度姓名族属 + 美国 Microsoft）、Íñigo Goiri 西班牙语称谓问候+英文正文（西班牙/巴斯克姓名族属 + 美国 Microsoft）、Saeed Maleki 英文兜底（伊朗姓名族属 + 美国 Microsoft）、Ricardo Bianchini 英文兜底（葡语姓名族属 + 美国 Microsoft，葡萄牙语不在母语问候清单 ⇒ 英文兜底）；未发信：xianlun 无中文版（`/abs/2311.18677`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r683 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
+
 ## 1605. Clipper: A Low-Latency Online Prediction Serving System（低延迟在线预测服务 · 缓存 + 自适应批处理 + 模型选择 · NSDI 2017）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Clipper: A Low-Latency Online Prediction Serving System |
-| 作者（前 3） | Daniel Crankshaw · Xin Wang · Giulio Zhou（共 **6** 位：+ Michael J. Franklin · Joseph E. Gonzalez · Ion Stoica；论文时 **University of California, Berkeley / University of Chicago**〔PDF 首页〕；PDF 未列个人邮箱；既有 **#1041 Michael J. Franklin / #1408 Joseph E. Gonzalez / #1003 Ion Stoica** 增补 #1605 代表作；新增 **#4609–#4611** 共 3 人〔⚠️ #4610 Xin Wang（UC Berkeley）与 #3733 Xin Wang（Microsoft Research / Phi-4）同名不同人，未合并〕） |
-| 年份 | **2017**（NSDI '17；arXiv:1612.03079v2，published **2016-12-09** / v2 updated **2017-02-28**，primary cs.DC） |
-| 会议 / 期刊 | **USENIX NSDI '17**（14th USENIX Symposium on Networked Systems Design and Implementation，pp.**613–627**，Boston, MA，2017-03-27–29；无 DOI；OpenAlex `preprint`（W2964108773；2016；biblio 613–627；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **801**（W2964108773；preprint；2016；查询日 **2026-12-31**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-31）/ Semantic Scholar **966**（2016；NSDI；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | <https://arxiv.org/abs/1612.03079v2>（`200`；PDF v2 `200`，6,135,798 B / 15 页 / 11,581 词；`%PDF-` + `pdftotext` 核）｜ arXiv DOI `10.48550/arXiv.1612.03079`（Crossref 404）｜ 无会议 DOI |
-| 一句话贡献 | 据摘要/PDF：在应用与 ML 框架之间插入通用低延迟预测服务系统 Clipper，分**模型抽象层**与**模型选择层**：前者用**按模型缓存预测**、在延迟 SLO 内做**自适应批处理**以及副本/straggler 缓解来降延迟提吞吐，后者用多臂老虎机（Exp4）/集成/上下文策略在线选模型或组合预测以提准确率与鲁棒性，无需改底层框架。作者报：自适应批处理在 20ms SLO 下吞吐最高 **26×**（p6）、预测缓存使反馈处理吞吐 **1.6×**（约 6K→11K obs/s，p5）、4 节点 GPU 集群副本使吞吐 **3.95×**（19,500→77,000 qps，p8）、线性集成在 ImageNet 上相对错误率降 **5.2%**（p9）；与 TensorFlow Serving 比吞吐/延迟相当。局限：作者自报、未复现；2017 年系统与负载口径。 |
-| 与我们工作的关系 | **zhulong（主 · 服务成本口径）**：缓存命中率、批处理策略、延迟 SLO、副本数是四个可独立记账的成本轴 ⇒ <b>动作</b>：zhulong 成本表把「cache 命中率 / batch 大小与等待窗口 / p99 SLO / 副本数」分列，按单请求与单 token 报 $ 与 GPU-秒。<br>**harness（主 · 服务评测卡）**：只报平均延迟会掩盖尾延迟与 SLO 违约 ⇒ <b>动作</b>：harness 线服务评测卡固定「负载 trace 与到达率 + 延迟 SLO + p50/p99 延迟 + 吞吐 + 准确率」五项，并注明是否开缓存/批处理。<br>**SLM（主 · 小模型多副本）**：缓存与批处理让小模型可按成本横向扩副本 ⇒ <b>动作</b>：SLM 线对比单大模型 vs 多小模型副本时，报同 SLO 下每查询成本与副本数。<br>**designflow（辅 · 工具/模型服务编排）**：EDA 工具与模型服务混跑时同样可在 SLO 内批处理/缓存 ⇒ <b>动作</b>：designflow 线记录每类调用的 SLO 与批处理收益，禁止把缓存命中算成模型能力。<br>**posttrain（辅 · 在线选模与 A/B）**：Exp4/集成用反馈在线选模型 ⇒ <b>动作</b>：posttrain 线 A/B 记录反馈口径、选模策略与准确率/错误率变化，并单列「组合收益」与「单模型收益」。<br>**vision（辅 · 集成基线）**：ImageNet 线性集成 5.2% 相对错误率降可作多模型集成基线 ⇒ <b>动作</b>：vision 线多编码器/多模型集成实验须报相对错误率与单模型对照。<br>**pretrain / data**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r680） |
-| 核验状态 | 条目级查重 0（`Clipper` / `1612.03079` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2016-12-09T16:29:16Z / updated 2017-02-28T17:21:33Z / cs.DC / 6 作者）；abs `200`；OpenAlex `200`（801 / W2964108773 / preprint / 2016 / biblio 613–627 / 6 作者 / 摘要逐字）；Crossref 无精确记录（arXiv DOI 404）；Semantic Scholar `200`（966 / 2016 / NSDI）；USENIX 会议页 `200`（NSDI '17，Boston，2017-03-27–29）；PDF v2 `200`（15 页 / 11,581 词 / 6,135,798 B；>5MB 仅 /tmp）；xianlun `/abs/1612.03079`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Clipper（模型抽象 + 模型选择两层；按模型缓存 + SLO 内自适应批处理 + 副本；Exp4/集成在线选模；20ms SLO 下吞吐最高 26×、缓存 1.6×、4 节点副本 3.95×、线性集成相对错误率 −5.2%；NSDI 2017；OA 801 / S2 966）→ serves **zhulong / harness / SLM / designflow / posttrain / vision**；语言（判据=姓名族属+机构）：Daniel Crankshaw 英文；Xin Wang 中文（华人姓名族属 + 美国 UC Berkeley）；Giulio Zhou 中文（Zhou 华人姓氏族属 + 美国 UC Berkeley；🚫 不因美国机构判英文）；Michael J. Franklin 英文；Joseph E. Gonzalez 英文；Ion Stoica 英文（罗马尼亚姓名族属，不在母语问候清单 ⇒ 英文兜底）；未发信：xianlun 无中文版（`/abs/1612.03079`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r683 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
 ## 1606. Serving DNNs like Clockwork: Performance Predictability from the Bottom Up（可预测 DNN 推理服务 · 确定性执行 → 集中调度 · OSDI 2020）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Serving DNNs like Clockwork: Performance Predictability from the Bottom Up |
-| 作者（前 3） | Arpan Gujarati · Reza Karimi · Safya Alzayat（共 **7** 位：+ Wei Hao · Antoine Kaufmann · Ymir Vigfusson · Jonathan Mace；论文时 **Max Planck Institute for Software Systems (MPI-SWS) / Emory University**〔PDF 首页〕；PDF 未列个人邮箱；新增 **#4612–#4618** 共 7 人） |
-| 年份 | **2020**（arXiv:2006.02464v2，published **2020-06-03** / v2 updated **2020-10-26**，primary cs.DC；comment `In Proceedings of the 14th USENIX Symposium on Operating Systems Design and Implementation (OSDI '20)`） |
-| 会议 / 期刊 | **USENIX OSDI '20**（14th USENIX Symposium on Operating Systems Design and Implementation，pp.**443–462**，2020-11-04–06，virtual；无 DOI；OpenAlex `preprint`（W3033527233；2020；biblio 443–462；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **535**（W3033527233；preprint；2020；查询日 **2026-12-31**）/ Crossref 无精确记录（arXiv DOI 404；查询日 2026-12-31）/ Semantic Scholar **540**（2020；OSDI；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | <https://arxiv.org/abs/2006.02464v2>（`200`；PDF v2 `200`，680,815 B / 20 页 / 14,825 词；`%PDF-` + `pdftotext` 核）｜ arXiv DOI `10.48550/arXiv.2006.02464`（Crossref 404）｜ 无会议 DOI |
-| 一句话贡献 | 据摘要/PDF：作者观察到 DNN 在 GPU 上的推理是确定性执行、时长可预测（V100 上 ResNet50v2 隔离执行 1,100 万次推论，p3），而既有服务系统假设组件延迟不可预测、用反应式手段缓解尾延迟。Clockwork 自底向上构建可预测服务系统：**集中控制器统一排程**（显式决定何时把模型载入 GPU 显存、何时执行、是否批处理），worker 严格按预测执行、若外部因素导致无法按排程执行则立即中止请求；从而在不可预测/突发负载下仍保尾延迟与请求级隔离。生产 trace 评测：支持**数千个模型**同时在 100ms 目标下满足 **99.9999%** 请求延迟；还可实现紧请求级 SLO 与性能隔离。局限：作者自报、未复现；依赖受控/隔离执行，外部干扰时靠中止兜底；trace 为当时生产负载。 |
-| 与我们工作的关系 | **harness（主 · 尾延迟评测与 infra 记账）**：尾延迟与 SLO 违约靠反应式手段压不住，且排队/调度失败不是模型能力 ⇒ <b>动作</b>：harness 线服务评测卡固定报 p50/p99/p99.9/p99.9999 与 SLO 达成率，把排队、模型加载、抢占/中止重跑记入 infra 账，不计模型失败。<br>**zhulong（主 · 可预测服务成本）**：可预测执行时长使容量规划可按 SLO 反推 batch 与副本 ⇒ <b>动作</b>：zhulong 成本表新增「模型加载时间 / 显存占用 / batch 大小 / 预测 vs 实际延迟 / 中止率」，并注明写回/驱逐模型的成本。<br>**pretrain（辅 · 确定性 kernel 检查）**：确定性是系统级性质，kernel/驱动变化会破坏它 ⇒ <b>动作</b>：pretrain 线在扩规模前测目标 GPU 上 step-time 的方差与确定性（固定驱动/cuDNN 版本、记录变异系数），不达标先排查再扩。<br>**SLM（辅 · 千模型共卡）**：数千模型/GPU 意味着频繁换载与批处理 ⇒ <b>动作</b>：SLM 线多 LoRA/多小模型服务记录模型切换/加载开销与常驻缓存策略。<br>**posttrain（辅 · 在线实验隔离）**：请求级性能隔离防止 A/B 实验互相污染 ⇒ <b>动作</b>：posttrain 线在线评测记录隔离档位与并发实验对延迟的影响。<br>**data（辅 · trace 驱动评测）**：结论依赖生产 trace 的突发性 ⇒ <b>动作</b>：data 线评测集登记到达 trace 来源、时间段与突发度指标。<br>**designflow（辅 · 工具调用 SLO）**：EDA 工具调用也有截止时间与重试 ⇒ <b>动作</b>：designflow 线为工具/模型调用设 SLO，把超时中止与重试记入 infra 成本。<br>**vision**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r680） |
-| 核验状态 | 条目级查重 0（`Serving DNNs like Clockwork` / `2006.02464` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2020-06-03T18:18:45Z / updated 2020-10-26T15:52:20Z / cs.DC / 7 作者 / comment OSDI '20）；abs `200`；OpenAlex `200`（535 / W3033527233 / preprint / 2020 / biblio 443–462 / 7 作者 / 摘要逐字）；Crossref 无精确记录（arXiv DOI 404）；Semantic Scholar `200`（540 / 2020 / OSDI）；USENIX 会议页 `200`（OSDI '20，virtual，2020-11-04–06）；PDF v2 `200`（20 页 / 14,825 词 / 680,815 B；<5MB 仅 /tmp）；xianlun `/abs/2006.02464`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Clockwork（DNN 推理确定性可预测 → 集中控制器显式排程 LOAD/INFER/batch、worker 按表执行否则中止；生产 trace 数千模型 + 100ms 下 99.9999% 达标；请求级 SLO 与隔离；OSDI 2020；OA 535 / S2 540）→ serves **harness / zhulong / pretrain / SLM / posttrain / data / designflow**；语言（判据=姓名族属+机构）：Arpan Gujarati 英文兜底（印度姓名族属 + 德国 MPI-SWS / 美国 Emory）；Reza Karimi 英文兜底（伊朗姓名族属 + 美国 Emory）；Safya Alzayat 英文兜底（阿拉伯姓名族属 + 德国 MPI-SWS）；Wei Hao 中文（华人拼音姓名族属 + 德国 MPI-SWS，🚫 不因德国机构判英文）；Antoine Kaufmann 德文称谓问候+英文正文（德语姓名族属 + 德国 MPI-SWS）；Ymir Vigfusson 北欧语称谓问候+英文正文（冰岛姓名族属 + 美国 Emory）；Jonathan Mace 英文；未发信：xianlun 无中文版（`/abs/2006.02464`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r683 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
 ## 1607. Efficient implementation of a BDD package（ROBDD 高效实现 · ITE + 强规范形哈希 + 混合数据结构 + 自动内存回收 · DAC 1990）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Efficient implementation of a BDD package |
-| 作者（前 3） | Karl S. Brace · Richard L. Rudell · Randal E. Bryant（共 **3** 位；论文时 **Carnegie Mellon University / Synopsys**〔OpenAlex authorships〕；无公开个人邮箱；既有 **#4590 Richard L. Rudell / #662、#812 Randal E. Bryant** 增补 #1607 代表作；新增 **#4619** 1 人） |
-| 年份 | **1990**（DAC '90，1990-06-24–27，Orlando, FL；无 arXiv 条目） |
-| 会议 / 期刊 | **DAC '90**（27th ACM/IEEE Design Automation Conference，pp.**40–45**；DOI `10.1145/123186.123222`；Crossref `proceedings-article`；OpenAlex `conference-paper`（W2135453964；1990；查询日 **2026-12-31**）） |
-| 被引数 | OpenAlex **1,338**（W2135453964；conference-paper；1990；查询日 **2026-12-31**）/ Crossref **1,232**（DOI `10.1145/123186.123222`；1990；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar 未取得（DOI 查询 `404`；标题查询 `429`）— ≥500 ✔ |
-| arXiv / DOI | **无 arXiv** ｜ DOI <https://doi.org/10.1145/123186.123222>（解析 `302` → portal.acm.org → dl.acm.org；ACM `403`；**PDF 未取**；摘要据 OpenAlex/Crossref 已核） |
-| 一句话贡献 | 据 OpenAlex 摘要（摘要已核）：系统给出基于 **ROBDD**（reduced ordered BDD）的布尔函数操作包，核心是 **if-then-else（ITE）算子**的高效实现：用哈希表维护 ROBDD 的**强规范形（strong canonical form）**；把哈希表与 ROBDD 合并成**混合数据结构**以省内存；递归 ITE 的记忆化（memoization）用哈希缓存并对「等价函数重复计算」加检测规则；再加**自动、低开销的内存回收**。作者报告该包比文献中其他 ROBDD 实现**明显更快、更省内存**（摘要未给具体数值）。局限：摘要无量化数字；PDF 未取；结论依赖当年基准。 |
-| 与我们工作的关系 | **designflow（主 · 等价性检查/表示层）**：ROBDD 规范形 + ITE 是组合/时序等价与可满足性工具的核心表示 ⇒ <b>动作</b>：designflow 线形式等价任务固定并披露变量序口径，报 BDD 节点数、峰值内存、运行时间；不同变量序的节点数禁止直接横向比较，节点爆炸单列为资源失败而非功能失败。<br>**harness（主 · 形式化判分）**：等价性是硬门槛，资源消耗是次级指标 ⇒ <b>动作</b>：harness 线形式验证类评测先判功能等价（对/错），再分报时间、内存、节点数三列，并记录变量序与 ITE 缓存配置。<br>**zhulong（主 · 形式工具成本口径）**：ITE 调用、缓存命中与内存回收直接影响成本 ⇒ <b>动作</b>：zhulong 成本表为 formal 工具登记「BDD 节点数 / ITE 调用次数 / memo 缓存命中率 / 峰值内存」，并单列内存回收策略。<br>**data（辅 · 变量序与电路分布）**：结果对变量序高度敏感，造题需可控分层 ⇒ <b>动作</b>：data 线为形式验证题登记变量序生成策略、电路来源与规模分布，分层抽样高变量序敏感电路。<br>**pretrain / vision**：无直接建议（显式写「无」）。<br>**posttrain / SLM**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r680） |
-| 核验状态 | 条目级查重 0（`Efficient implementation of a BDD package` / `123186.123222` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（1,338 / W2135453964 / conference-paper / 1990 / pp.40–45 / 3 作者 / 摘要逐字）；Crossref `200`（1,232 / DOI / proceedings-article / pp.40–45 / 1990；event Orlando，1990-06-24–27）；Semantic Scholar DOI `404` / 标题 `429` 未取得；DOI 解析 `302` → portal.acm.org → dl.acm.org；ACM `403`；PDF 未取；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：BDD package（ROBDD + ITE + 强规范形哈希 + 哈希/ROBDD 混合结构 + 递归 memo 缓存 + 等价函数检测 + 自动内存回收；DAC 1990；OA 1,338 / CR 1,232）→ serves **designflow / harness / zhulong / data**；语言（判据=姓名族属+机构）：Karl S. Brace 英文（英语姓名族属 + 美国 CMU）；Richard L. Rudell 英文；Randal E. Bryant 英文；未发信：无 arXiv（无 xianlun 中文版）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r683 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 
 ## 1608. Improved Regularization of Convolutional Neural Networks with Cutout（Cutout · 随机方形遮挡正则 · 与现有增广/正则互补 · arXiv 2017）
 
-| 字段 | 内容 |
-|:--|:--|
-| 标题 | Improved Regularization of Convolutional Neural Networks with Cutout |
-| 作者（前 3） | Terrance DeVries · Graham W. Taylor（共 **2** 位；论文时 **University of Guelph / Canadian Institute for Advanced Research & Vector Institute**〔PDF v2 首页〕；PDF 未列个人邮箱；新增 **#4620 Terrance DeVries / #4621 Graham W. Taylor**） |
-| 年份 | **2017**（arXiv:1708.04552v2，published **2017-08-15**T15:21:53Z / v2 updated **2017-11-29**T14:51:40Z，primary cs.CV） |
-| 会议 / 期刊 | **arXiv preprint**（cs.CV；OpenAlex `type=preprint`（W2746314669；2017；source=arXiv；查询日 **2026-12-31**）；无正式会议 DOI；arXiv DOI `10.48550/arXiv.1708.04552`） |
-| 被引数 | OpenAlex **5,317**（W2746314669；preprint；2017；查询日 **2026-12-31**）/ Crossref 无记录（arXiv DOI 404；查询日 2026-12-31）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
-| arXiv / DOI | <https://arxiv.org/abs/1708.04552v2>（`200`；PDF v2 `200`，741,919 B / **8 页** / **5,683 词**；`%PDF-` + `pdftotext` 核）｜ arXiv DOI `10.48550/arXiv.1708.04552` ｜ 无会议 DOI |
-| 一句话贡献 | 据摘要/PDF：提出 **Cutout** —— 训练时随机把输入图像中一块**方形区域置零（遮挡）**，是一种极简正则化；作者实验显示它可与现有数据增广及其他正则器（BatchNorm / dropout 等）**叠加使用**并进一步提升表现。在 CIFAR-10 / CIFAR-100 / SVHN 上把 Cutout 加到 ResNet18、WideResNet、shake-shake 等当时 SOTA 架构，作者报告新 SOTA 测试误差 **2.56%**（CIFAR-10）/ **15.20%**（CIFAR-100）/ **1.30%**（SVHN，Table 1）；STL-10 上 WideResNet + cutout 测试误差 **12.74%**（+标准增广）/ **20.77%**（无增广）vs 基线 14.21% / 23.48%（Table 2）；CIFAR 网格搜索最优遮挡边长为 8–12 px 量级、CIFAR-100 取 8×8、STL-10 无增广 24×24 / 有增广 32×32，并允许遮挡块越出图像边界；激活分析显示浅层激活整体增强、深层尾部激活增多，作者解释为迫使网络利用更广特征。局限：作者自报、未复现；2017 年 CNN 视觉基准；正文 Table 1 为 5 次运行均值±std（shake-shake 3 次）。 |
-| 与我们工作的关系 | **vision（主 · 遮挡增广基线）**：Cutout 把「输入空间遮挡」作为零成本正则 ⇒ <b>动作</b>：vision 线任何 patch 遮挡/掩码增广实验固定遮挡边长、中心采样分布、是否允许越界、数据归一化到 [0,1] 口径，并与无增广/有增广两列基线在 5 个种子上报均值±std。<br>**data（主 · 增广策略入数据版本）**：遮挡比例与位置分布是数据增强策略的一部分 ⇒ <b>动作</b>：data 线把增广参数（边长/比例、概率、越界规则）写进数据集版本与配置，按数据集做小网格，记录 train-val gap 与域内/域外分数；对 OCR/文档务必检查遮挡不破坏标签（label-preserving 检查）。<br>**pretrain（辅 · 过拟合时的结构化遮挡）**：Cutout 只在训练期生效、推理零开销 ⇒ <b>动作</b>：pretrain 线视觉塔若后期记忆化，可用结构化遮挡作对照臂，报同 FLOPs 与同 epoch 下的线性探针/下游分数，不把 CNN 结论直接外推文本。<br>**harness（辅 · 评测协议固定）**：增益会随增广/归一化/种子口径变化 ⇒ <b>动作</b>：harness 线视觉评测卡固定种子、增广开关、归一化与输入分辨率，单列「仅 Cutout / 与既有增广叠加」两行，禁止只报最佳单次。<br>**zhulong（辅 · 训练成本口径）**：Cutout 不增参数/推理，但多 seed 训练有成本 ⇒ <b>动作</b>：zhulong 成本表把「训练期增广（推理 0 开销）」单列，并记 5-seed 总 GPU-小时。<br>**posttrain / SLM / designflow**：无直接建议（显式写「无」）。 |
-| 首次收录 | **2026-12-31**（r681） |
-| 核验状态 | 条目级查重 0（`1708.04552` / `Improved Regularization of Convolutional Neural Networks with Cutout` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2017-08-15T15:21:53Z / updated 2017-11-29T14:51:40Z / cs.CV / 2 作者）；abs `200`（41,138 B）；OpenAlex `200`（5,317 / W2746314669 / preprint / 2017 / 2 作者 / 摘要逐字）；Crossref `404`（arXiv DOI 无记录）；Semantic Scholar `429`（限速未取得）；PDF v2 `200`（741,919 B / 8 页 / 5,683 词；`%PDF-` + `pdftotext` 核 CIFAR-10 2.56 / CIFAR-100 15.20 / SVHN 1.30 / STL-10 12.74 vs 14.21 / Table 1–2 / 8×8 / 24×24 / 32×32）；xianlun `/abs/1708.04552`、`v1`、`v2` 均 `404`；DO_NOT_EMAIL 0 命中。 |
-| 状态 | **待跟踪（只建档）** |
-| 备注 | 价值点：Cutout（随机方形遮挡；与增广/正则互补；CIFAR-10 2.56 / CIFAR-100 15.20 / SVHN 1.30 / STL-10 12.74；arXiv 2017；OA 5,317）→ serves **vision / data / pretrain / harness / zhulong**；语言（判据=姓名族属+机构）：Terrance DeVries 英文（英语姓名族属 + 加拿大 University of Guelph）；Graham W. Taylor 英文；未发信：xianlun 无中文版（`/abs/1708.04552`、`v1`、`v2` 404 已核）+ 无公开个人邮箱 ⇒ 只建档。 |
+> ⚠️ 全文按体积滚动归档 → `PAPERS_SNAPSHOTS_ARCHIVE.md`「r683 体积滚动全文归档（2026-12-31）」；编号保留，条目计数不变。
 
 ---
 ## 1609. The Case for Energy-Proportional Computing（能源比例计算 · 服务器功耗随利用率线性变化 · Computer 2007）
@@ -24214,5 +24150,61 @@
 | 核验状态 | 条目级查重 0（`ARC: a self-tuning` / `Megiddo` / `W1860107648` 在 PAPERS.md、ARCHIVE 均 0 命中）；无 arXiv；OpenAlex `200`（1,115 / W1860107648 / article / 2003 / pp.115–130 / 2 作者 / 摘要逐字）；Crossref 无精确记录（无 DOI；题名/作者检索无原条目；查询日 2026-12-31）；Semantic Scholar `429`（限速未取得）；PDF USENIX `200`（374,697 B / 17 页 / 12,768 词；`%PDF-` + `pdftotext`；Table IV/V 数字经页面图像核对）；xianlun 无 arXiv ⇒ 无 `/abs/` 版本；DO_NOT_EMAIL 0 命中。 |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 价值点：ARC（T1/T2 + B1/B2 ghost 列表 + 自适应参数 p 学习规则；常数复杂度、scan-resistant、无需调参；23 条真实 trace；SPC1-like 4GB LRU 9.19% vs ARC 20%；OLTP c=15000 64.63→65.40；P8 c=32768 17.18→27.51；P12 c=524288 60.91→63.56；FAST 2003；OA 1,115）→ serves **zhulong / harness / pretrain / data / SLM**；语言（判据=姓名族属+机构）：Nimrod Megiddo 英文兜底（以色列姓名族属 + 美国 IBM Almaden）；Dharmendra S. Modha 英文兜底（印度姓名族属 + 美国 IBM Almaden）；未发信：无 arXiv（无 xianlun 中文版）+ 有公开邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+---
+## 1614. RepVGG: Making VGG-style ConvNets Great Again（结构重参数化 · 训练多分支→推理单路 3×3 · ImageNet 80%+ · CVPR 2021）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | RepVGG: Making VGG-style ConvNets Great Again |
+| 作者（前 3） | Xiaohan Ding · Xiangyu Zhang · Ningning Ma（共 **6** 位：+ Jungong Han · Guiguang Ding · Jian Sun；论文时 **清华大学 / BNRist · MEGVII Technology · 香港科技大学 · 英国 Aberystwyth University**〔PDF v3 首页〕；PDF 明文 `dxh17@mails.tsinghua.edu.cn · zhangxiangyu@megvii.com · nmaac@cse.ust.hk · jungonghan77@gmail.com · dinggg@tsinghua.edu.cn · sunjian@megvii.com`〔仅记录；未发信〕；新增 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作） |
+| 年份 | **2021**（arXiv:2101.03697v3，published **2021-01-11**T04:46:11Z / v3 updated **2021-03-29**T13:02:36Z，primary cs.CV；comment `CVPR 2021`） |
+| 会议 / 期刊 | **CVPR 2021**（2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition，pp.**13728–13737**；DOI `10.1109/CVPR46437.2021.01352`；OpenAlex `conference-paper`（W3167976421；2021；查询日 **2026-12-31**）；Crossref `proceedings-article`） |
+| 被引数 | OpenAlex **3,936**（W3167976421；conference-paper；2021；查询日 **2026-12-31**）/ Crossref **2,704**（DOI `10.1109/CVPR46437.2021.01352`；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/2101.03697v3>（`200`；PDF v3 `200`，672,837 B / **10 页** / **8,091 词**；`%PDF-` + `pdftotext` 核）｜ DOI `10.1109/CVPR46437.2021.01352` ｜ 代码 <https://github.com/megvii-model/RepVGG> |
+| 一句话贡献 | 据摘要/PDF（§2–§4、Table 4–6 已核）：提出 **RepVGG** 与**结构重参数化（structural re-parameterization）**——训练期用多分支拓扑（3×3 conv + 1×1 conv + identity 分支，含 BN），训练结束后把各分支参数等价融合成**单个 3×3 conv**，推理模型就是仅含 3×3 conv + ReLU 的普通 VGG 式单路网络（无需自动搜索/复杂设计）。ImageNet top-1：作者称 RepVGG 首次让 plain 模型**超过 80%**（摘要）；Table 5（200 epoch）**RepVGG-B3 80.52%** vs RegNetX-12GF 80.55%，Table 4（120 epoch）RepVGG-A0 **72.41%** vs ResNet-18 71.16%、RepVGG-A2 **76.48%** vs ResNet-50 76.31%、RepVGG-B2 **78.78%** vs ResNet-101 77.21%；消融（RepVGG-B0 120 epoch，Table 6）：普通 plain 模型 72.39% → 加 1×1 分支 73.15% → 加 identity 74.79% → 全结构 **75.14%**（+2.75 点）；1080Ti 上比 ResNet-50 快 **83%**、比 ResNet-101 快 **101%** 且精度更高（摘要；Table 4 另给 batch=128/fp32 实测速度）。局限：作者自报、未复现；2021 年 ImageNet / 1080Ti 口径；结构重参数化要求分支可等价合并（分支内 ReLU 等非线性会破坏可转换性），GPU 实际延迟仍受实现与批次影响。 |
+| 与我们工作的关系 | **vision（主 · 推理期单路视觉效果骨干）**：训练多分支、部署单路 3×3 的「结构重参数化」是可即插即用的视觉塔压缩/加速路线 ⇒ <b>动作</b>：vision 线把 RepVGG 式训练分支 × 部署融合做成独立对照臂，固定数据/epoch/分辨率，报同精度下的参数、FLOPs 与实测延迟三项；部署模型必须实际执行融合并测延迟，不能只报训练图。<br>**zhulong（主 · 成本口径防 FLOPs 误判）**：论文明确指出 theoretical FLOPs 与 Wino MULs 不等价于真实速度（Table 4 讨论）⇒ <b>动作</b>：zhulong 成本表把 FLOPs、Wino MULs 与实测 GPU 时间分列，注明 GPU 型号、batch size、精度（fp32）；禁止用 FLOPs 比例推算实际成本。<br>**harness（辅 · 延迟评测协议）**：速度数字依赖设备与批次 ⇒ <b>动作</b>：harness 线视觉评测卡固定 GPU、batch、输入分辨率与 fp32/AMP，至少报 batch=1 与 batch=128 两档延迟，并注明是否已融合分支。<br>**SLM（辅 · 端侧视觉塔）**：plain 3×3 结构利于编译器/移动端优化 ⇒ <b>动作</b>：SLM 线端侧视觉编码器对照 RepVGG 与同预算轻量骨干时，同时报峰值内存与延迟，不只比 top-1。<br>**pretrain（辅 · 训练期过参数化）**：多分支只在训练期提供更平滑优化路径 ⇒ <b>动作</b>：pretrain 线若借鉴，把「训练期多分支 + 部署期融合」当作优化技巧单列消融，不把视觉 CNN 结论外推文本 Transformer。<br>**data / posttrain / designflow**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r683） |
+| 核验状态 | 条目级查重 0（`2101.03697` / `RepVGG: Making VGG-style ConvNets Great Again` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2021-01-11T04:46:11Z / updated 2021-03-29T13:02:36Z / cs.CV / 6 作者 / comment `CVPR 2021`）；abs `200`（42,578 B）；OpenAlex `200`（3,936 / W3167976421 / conference-paper / 2021 / pp.13728–13737 / 6 作者 / 摘要已核）；Crossref `200`（2,704 / DOI / proceedings-article / CVPR 2021 / pp.13728–13737）；Semantic Scholar `429`（限速未取得）；PDF v3 `200`（672,837 B / 10 页 / 8,091 词；`%PDF-` + `pdftotext` 核 80.52 / 80% / 83% / 101% / 72.39→75.14 / 72.41 / 76.48 / 78.78）；xianlun `/abs/2101.03697`、`v1` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：RepVGG（训练多分支→推理单路 3×3 结构重参数化；ImageNet 80%+〔RepVGG-B3 80.52%〕；1080Ti 比 ResNet-50 快 83% / 比 ResNet-101 快 101%；消融 72.39→75.14；CVPR 2021；OA 3,936 / CR 2,704）→ serves **vision / zhulong / harness / SLM / pretrain**；语言（判据=姓名族属+机构）：Xiaohan Ding / Xiangyu Zhang / Ningning Ma / Guiguang Ding / Jian Sun 均中文（中文姓名族属 + 中国机构，机构含港澳）；Jungong Han 中文（华人姓名族属 + 英国 Aberystwyth University，🚫 不因英国机构判英文）；未发信：xianlun 无中文版（`/abs/2101.03697`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 |
+
+---
+## 1615. SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking（稀疏词法+扩展检索 · log 饱和 + 显式稀疏正则 · MS MARCO · SIGIR 2021）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking |
+| 作者（前 3） | Thibault Formal · Benjamin Piwowarski · Stéphane Clinchant（共 **3** 位；论文时 **Naver Labs Europe / Sorbonne Université, CNRS, LIP6**〔PDF 首页 / OpenAlex〕；PDF 明文 `thibault.formal@naverlabs.com · benjamin.piwowarski@lip6.fr · stephane.clinchant@naverlabs.com`〔仅记录；未发信〕；新增 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**） |
+| 年份 | **2021**（arXiv:2107.05720v1，published **2021-07-12**T20:17:44Z，primary cs.IR；comment `5 pages, SIGIR'21 short paper`） |
+| 会议 / 期刊 | **SIGIR '21**（Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval，pp.**2288–2292**，2021-07-11；DOI `10.1145/3404835.3463098`；OpenAlex `conference-paper`（W3154280800；2021；查询日 **2026-12-31**）；Crossref `proceedings-article`） |
+| 被引数 | OpenAlex **1,063**（W3154280800；conference-paper；2021；查询日 **2026-12-31**）/ Crossref **427**（DOI `10.1145/3404835.3463098`；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/2107.05720v1>（`200`；PDF v1 `200`，658,461 B / **5 页** / **4,593 词**；`%PDF-` + `pdftotext` 核）｜ DOI `10.1145/3404835.3463098` ｜ 代码 <https://github.com/naver/splade> |
+| 一句话贡献 | 据摘要/PDF（§3–§4、Table 1–2、Fig. 1 已核）：提出 **SPLADE** —— 第一级稀疏检索模型：在 BERT MLM 头上用 **log-saturation 激活**（`log(1+ReLU)` 式权重变换，压住高频项主导）并联合优化排序损失与**显式稀疏正则**（\( \ell_1 \) / \( \ell_{\text{FLOPS}} \)），端到端单阶段训练，同时学到词项重加权与**文档/查询扩展**（稀疏向量可直接建倒排索引、支持精确匹配）。MS MARCO passage dev（Table 1）：**SPLADE-\( \ell_1 \) MRR@10 0.322** / R@1000 0.954 / TREC DL 2019 NDCG@10 0.667 / R@1000 0.792 / FLOPS 0.88；**SPLADE-\( \ell_{\text{FLOPS}} \)** 0.322 / 0.955 / 0.665 / 0.813 / FLOPS 0.73；对比 BM25 0.184 / 0.853 / 0.506 / 0.745 / 0.13，doc2query-T5 0.277 / 0.947 / 0.642 / 0.827 / 0.81；正则越强越稀疏（FLOPS=0.05 时 MRR@10 0.296）；高稀疏设置下文档/查询平均仅约 **18 / 6 个非零项**，索引 **<1.4 GB**（约 20 个词被丢弃 + 约 32 个扩展词加入；最稀疏模型平均丢 34 词只加 5 词）。局限：作者自报、未复现；SIGIR 短文；MS MARCO / TREC DL 2019 口径；FLOPS 由约 10 万 dev queries 估计；BN 与训练细节需读原文/代码。 |
+| 与我们工作的关系 | **harness（主 · 检索层评测口径）**：第一级检索要同时报效果与成本且分列 ⇒ <b>动作</b>：harness 线 RAG/工具文档检索评测固定「Recall@k / MRR@10 / NDCG@10」与「FLOPS / 平均非零项 / 索引体积」两组指标，分别报 BM25 与稀疏学习基线，禁止只报端到端 QA。<br>**data（主 · 索引体积与词项稀疏度）**：稀疏表征的存储代价由非零项决定 ⇒ <b>动作</b>：data 线为检索语料登记平均文档/查询非零项数、索引 GB 与词项扩展数，单列 sparsity 正则系数与对应 FLOPS 曲线。<br>**zhulong（主 · 检索成本入账）**：检索是 RAG/agent 每轮固定开销 ⇒ <b>动作</b>：zhulong 成本表把「每查询 FLOPS、平均检索延迟、索引磁盘占用」与 LLM token 成本分列，并标注是否倒排索引/近似最近邻。<br>**SLM（辅 · 端侧低内存检索）**：稀疏倒排索引可在小内存/端侧服务 ⇒ <b>动作</b>：SLM 线端侧 RAG 对比稀疏 vs 稠密检索时，同时报内存占用与检索延迟。<br>**pretrain / vision / posttrain / designflow**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r683） |
+| 核验状态 | 条目级查重 0（`2107.05720` / `SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2021-07-12T20:17:44Z / cs.IR / 3 作者 / comment `5 pages, SIGIR'21 short paper`）；abs `200`（41,384 B）；OpenAlex `200`（1,063 / W3154280800 / conference-paper / 2021 / pp.2288–2292 / 3 作者 / 摘要已核）；Crossref `200`（427 / DOI / proceedings-article / SIGIR '21 / pp.2288–2292）；Semantic Scholar `429`（限速未取得）；PDF v1 `200`（658,461 B / 5 页 / 4,593 词；`%PDF-` + `pdftotext` 核 0.322 / 0.954 / 0.667 / 0.792 / 0.813 / 0.184 / 0.277 / 18 / 6 / 1.4 GB）；xianlun `/abs/2107.05720`、`v1` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：SPLADE（log 饱和 + 显式稀疏正则的第一级稀疏检索；文档扩展；MS MARCO MRR@10 0.322 / TREC DL 2019 NDCG@10 0.667；FLOPS 0.73；平均 18/6 非零项、索引 <1.4 GB；SIGIR 2021；OA 1,063）→ serves **harness / data / zhulong / SLM**；语言（判据=姓名族属+机构）：Thibault Formal / Stéphane Clinchant 法文称谓问候+英文正文（法语姓名族属 + 法国机构）；Benjamin Piwowarski 法文称谓问候+英文正文（机构法国 Sorbonne/CNRS 为主；波兰语姓名族属不在母语清单）；未发信：xianlun 无中文版（`/abs/2107.05720`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 |
+
+---
+## 1616. Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT · 检索与思维链交替引导 · 多跳 QA · ACL 2023）
+
+| 字段 | 内容 |
+|:--|:--|
+| 标题 | Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions |
+| 作者（前 3） | Harsh Trivedi · Niranjan Balasubramanian · Tushar Khot（共 **4** 位：+ Ashish Sabharwal；论文时 **Stony Brook University / Allen Institute for AI**〔PDF v2 首页〕；PDF 明文 `{hjtrivedi,niranjan}@cs.stonybrook.edu · {tushark,ashishs}@allenai.org`〔仅记录；未发信〕；**0 新作者**：既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作） |
+| 年份 | **2023**（arXiv:2212.10509v2，published **2022-12-20**T18:26:34Z / v2 updated **2023-06-23**T00:59:13Z，primary cs.CL；comment `ACL'23 Camera Ready`） |
+| 会议 / 期刊 | **ACL 2023**（Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)，pp.**10014–10037**；DOI `10.18653/v1/2023.acl-long.557`；OpenAlex `conference-paper`（W4385571271；2023；查询日 **2026-12-31**）；Crossref `proceedings-article`） |
+| 被引数 | OpenAlex **1,962**（W4385571271；conference-paper；2023；查询日 **2026-12-31**）/ Crossref **396**（DOI `10.18653/v1/2023.acl-long.557`；查询日 2026-12-31；禁跨源比较）/ Semantic Scholar `429`（限速未取得；查询日 2026-12-31；禁跨源比较）— ≥500 ✔ |
+| arXiv / DOI | <https://arxiv.org/abs/2212.10509v2>（`200`；PDF v2 `200`，6,155,558 B / **22 页** / **13,618 词**；`%PDF-` + `pdftotext` 核；**>5 MiB 仅 /tmp，不入 git**）｜ DOI `10.18653/v1/2023.acl-long.557` ｜ 代码 <https://github.com/stonybrooknlp/ircot> |
+| 一句话贡献 | 据摘要/PDF（§3–§4、Fig. 1/3、Table 4 已核）：指出多跳问答里「一次检索再读」不够——**该检索什么取决于已经推出来的内容**；提出 **IRCoT**：把 **检索步骤与思维链（CoT）句子交替进行**，用当前 CoT 句作为下一轮检索查询、再把检索到的段落回填以改进后续 CoT。实验：GPT-3 + IRCoT 在 HotpotQA / 2WikiMultihopQA / MuSiQue / IIRC 四个数据集上检索最高 **+21 点**、下游 QA 最高 **+15 点**（摘要）；Flan-T5-XXL 的检索召回提升 HotpotQA **7.9** / 2Wiki **14.3** / MuSiQue **3.5** / IIRC **10.2**，QA F1 提升 **9.4 / 15.3 / 5.0 / 2.5**；GPT-3 QA 提升 **7.1 / ...**（IIRC 检索 +21 但 QA 未提升，作者归因于 IIRC 任务结构）；事实错误相对 OneR 减少 **50%**（HotpotQA）/ **40%**（2Wiki）；小模型 Flan-T5-large 无需额外训练也有收益，Flan-T5-XL(3B) + IRCoT 可超过更大模型 OneR/NoR。检索语料规模：HotpotQA 5,233,329 / 2Wiki 430,225 / MuSiQue 139,416 / IIRC 1,882,415 段（附录）。局限：作者自报、未复现；GPT-3 175B 与 Flan-T5 口径；取决于底层检索器与 CoT 生成质量；IIRC 上 QA 未必获益。 |
+| 与我们工作的关系 | **harness（主 · 多步检索-推理循环）**：agent 多步任务常需「检索→推理→再检索」⇒ <b>动作</b>：harness 线为检索增强型 agent 评测预注册「每步检索查询由谁生成（固定问题 vs 当前推理句）」「最大步数/最大检索次数」与两步指标（检索召回、下游通过率）分报，禁止只报端到端成功率。<br>**data（主 · 语料切分与召回金标）**：多跳任务需段落级 gold 与大规模语料 ⇒ <b>动作</b>：data 线为知识密集评测登记段落切分规则、gold 段落数、语料规模与索引版本，并单独记录 recall@k 的可复算脚本。<br>**zhulong（主 · 检索调用成本口径）**：交替检索把调用次数放大为步数的函数 ⇒ <b>动作</b>：zhulong 成本表把「平均检索轮数、每轮检索 token/延迟、总上下文长度」与 LLM 生成成本分列，报单题总成本并设置步数上限。<br>**SLM（辅 · 小模型 + 检索）**：Flan-T5-large（0.7B）/ XL（3B）无需训练即可受益 ⇒ <b>动作</b>：SLM 线把「小模型 + 多步检索」作为放大能力的对照臂，固定检索器对比有无 IRCoT 的 QA 与召回。<br>**designflow（辅 · 工具文档/日志多步检索）**：可把「推理句驱动下一轮检索」用于规格/日志/历史 issue 的交替检索 ⇒ <b>动作</b>：designflow 线多步 EDA 题登记每步检索目标与证据引用，判分时区分「检索到正确文档」与「最终答案正确」两档。<br>**pretrain（辅 · 外部知识 vs 参数知识）**：论文表明参数知识不足时需外置检索 ⇒ <b>动作</b>：pretrain 线对时效性强的工具/工艺文档默认走检索，不把其写入预训练语料。<br>**posttrain / vision**：无直接建议（显式写「无」）。 |
+| 首次收录 | **2026-12-31**（r683） |
+| 核验状态 | 条目级查重 0（`2212.10509` / `Interleaving Retrieval with Chain-of-Thought Reasoning` 在 PAPERS.md、ARCHIVE 均 0 命中）；arXiv API `200` + atom（published 2022-12-20T18:26:34Z / updated 2023-06-23T00:59:13Z / cs.CL / 4 作者 / comment `ACL'23 Camera Ready`）；abs `200`（42,874 B）；OpenAlex `200`（1,962 / W4385571271 / conference-paper / 2023 / pp.10014–10037 / 4 作者 / 摘要已核）；Crossref `200`（396 / DOI / proceedings-article / ACL 2023 / pp.10014–10037）；Semantic Scholar `429`（限速未取得）；PDF v2 `200`（6,155,558 B / 22 页 / 13,618 词；`%PDF-` + `pdftotext` 核 21 / 15 / 7.9 / 14.3 / 3.5 / 10.2 / 9.4 / 15.3 / 5.0 / 2.5 / 50% / 40% / 5,233,329）；xianlun `/abs/2212.10509`、`v1` 均 `404`；DO_NOT_EMAIL 0 命中。 |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 价值点：IRCoT（检索与 CoT 交替；GPT-3 检索 +21 / QA +15；Flan-T5-XXL QA F1 +9.4/+15.3/+5.0/+2.5；事实错误 −50%/−40%；四个多跳 QA 数据集；ACL 2023；OA 1,962）→ serves **harness / data / zhulong / SLM / designflow / pretrain**；语言（判据=姓名族属+机构）：Harsh Trivedi / Niranjan Balasubramanian / Tushar Khot / Ashish Sabharwal 均英文（南亚姓名族属 + 美国 Stony Brook / Allen Institute for AI，沿用既有登记）；未发信：xianlun 无中文版（`/abs/2212.10509`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 |
 
 ---

@@ -6,6 +6,7 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 
+> **当前计数（2026-12-31 08:0x · r683 · 08:00 时窗）**：作者 **4640** 人（编号最大 **4640**，本轮 **+6**）：`#1614 RepVGG: Making VGG-style ConvNets Great Again` → 新 **#4635 Xiaohan Ding / #4636 Jungong Han / #4637 Guiguang Ding**（3；Tsinghua/BNRist / Aberystwyth University / Tsinghua；只建档；既有 **#1634 Xiangyu Zhang / #2511 Ningning Ma / #1635 Jian Sun** 增补 #1614 代表作）；`#1615 SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking` → 新 **#4638 Thibault Formal / #4639 Benjamin Piwowarski / #4640 Stéphane Clinchant**（3；Naver Labs Europe / Sorbonne Université CNRS LIP6；只建档）；`#1616 Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions` → 0 新（既有 **#3327 Harsh Trivedi / #3335 Niranjan Balasubramanian / #3328 Tushar Khot / #3334 Ashish Sabharwal** 增补 #1616 代表作）；X 已核验 **252** 不变（新 6 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 07:0x · r682 · 07:00 时窗）**：作者 **4634** 人（编号最大 **4634**，本轮 **+12**）：`#1611 GhostNet: More Features from Cheap Operations` → 新 **#4623 Kai Han / #4624 Yunhe Wang / #4625 Qi Tian / #4626 Jianyuan Guo / #4627 Chunjing Xu / #4628 Chang Xu**（6；Huawei Noah's Ark Lab / Peking University / University of Sydney；只建档）；`#1612 Deep Learning with Limited Numerical Precision` → 新 **#4629 Suyog Gupta / #4630 Ankur Agrawal / #4631 Kailash Gopalakrishnan / #4632 Pritish Narayanan**（4；IBM Research - T.J. Watson / IBM Research - Almaden；只建档）；`#1613 ARC: A Self-Tuning, Low Overhead Replacement Cache` → 新 **#4633 Nimrod Megiddo / #4634 Dharmendra S. Modha**（2；IBM Almaden Research Center；只建档）；X 已核验 **252** 不变（新 12 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 06:0x · r681 · 06:00 时窗）**：作者 **4622** 人（编号最大 **4622**，本轮 **+3**）：`#1608 Improved Regularization of Convolutional Neural Networks with Cutout` → 新 **#4620 Terrance DeVries / #4621 Graham W. Taylor**（2；University of Guelph / CIFAR & Vector Institute；只建档）；`#1609 The Case for Energy-Proportional Computing` → 新 **#4622 Urs Hölzle**（1；Google；只建档；既有 **#927 Luiz André Barroso** 增补 #1609 代表作）；`#1610 Dominant Resource Fairness` → 0 新（既有 **#1186 Ali Ghodsi / #346 Matei Zaharia / #1184 Benjamin Hindman / #1185 Andy Konwinski / #1042 Scott Shenker / #1003 Ion Stoica** 增补 #1610 代表作）；X 已核验 **252** 不变（新 3 人均未找到 X，不猜）。
 > **当前计数（2026-12-31 04:0x · r679 · 04:00 时窗）**：作者 **4608** 人（编号最大 **4608**，本轮 **+17**）：`#1602 Scalable high performance main memory system using phase-change memory technology` → 新 **#4592 Moinuddin K. Qureshi / #4593 Vijayalakshmi Srinivasan / #4594 Jude A. Rivers**（3；IBM Research；只建档）；`#1603 Tiresias: A GPU Cluster Manager for Distributed Deep Learning` → 新 **#4595 Juncheng Gu / #4596 Kang G. Shin / #4597 Yibo Zhu / #4598 Myeongjae Jeon / #4599 Junjie Qian / #4600 Hongqiang Liu / #4601 Chuanxiong Guo**（7；University of Michigan / Microsoft / Bytedance / UNIST / Alibaba；只建档；既有 **#1036 Mosharaf Chowdhury** 增补 #1603 代表作）；`#1604 Splitwise: Efficient Generative LLM Inference Using Phase Splitting` → 新 **#4602 Pratyush Patel / #4603 Esha Choukse / #4604 Chaojie Zhang / #4605 Aashaka Shah / #4606 Íñigo Goiri / #4607 Saeed Maleki / #4608 Ricardo Bianchini**（7；University of Washington / Microsoft；只建档）；X 已核验 **252** 不变（新 17 人均未找到 X，不猜）。
@@ -21779,7 +21780,7 @@
 |:--|:--|
 | 姓名 | Xiangyu Zhang（`语言=中文(判据=拼音姓名可还原中文名 + 中国 Xi'an Jiaotong University〔辅〕；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页）；OpenAlex 另记 Xi'an Jiaotong University（合作/双重机构，如实标） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 二作（共同一作）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 二作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 二作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 一作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 二作（共同一作）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 二作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **RepVGG: Making VGG-style ConvNets Great Again**（**#1614** 二作；CVPR 2021 / arXiv:2101.03697v3；论文时 Megvii） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -21793,7 +21794,7 @@
 |:--|:--|
 | 姓名 | Jian Sun（`语言=中文(判据=拼音姓名华人姓名信号〔主〕 + 论文时 Microsoft Research；未发信)`） |
 | 机构 | Microsoft Research（论文时；PDF 首页） |
-| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） · **YOLOX: Exceeding YOLO Series in 2021**（**#1280** 五作（末位）；arXiv:2107.08430v1 / 2021 预印本；论文时 Megvii Technology） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 四作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** |
+| 代表论文 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification（**#1052** 四作，ICCV 2015 / arXiv:1502.01852v1）；**ShuffleNet: An Extremely Efficient Convolutional Neural Network for Mobile Devices**（**#1204** 四作，CVPR 2018 / arXiv:1707.01083v2；同名同人〔MSRA→Megvii，如实标〕） · **ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design**（#1270 四作（末位）；arXiv:1807.11164v1 / ECCV 2018；论文时 Megvii） · **R-FCN: Object Detection via Region-based Fully Convolutional Networks**（#1275 四作（末位）；arXiv:1605.06409v3 / NIPS 2016；论文时 Microsoft Research） · **YOLOX: Exceeding YOLO Series in 2021**（**#1280** 五作（末位）；arXiv:2107.08430v1 / 2021 预印本；论文时 Megvii Technology） · **Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition（SPP-net；#1323 四作；arXiv:1406.4729v4 / ECCV 2014 + IEEE TPAMI 2015；论文时 Microsoft Research）** · **RepVGG: Making VGG-style ConvNets Great Again**（**#1614** 六作；CVPR 2021 / arXiv:2101.03697v3；论文时 Megvii） |
 | 邮箱 | 未找到 A 级现行明文页 ⇒ 只建档 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -33390,7 +33391,7 @@
 |:--|:--|
 | 姓名 | Ningning Ma（`语言=中文(判据=拼音姓名族属 + 中国 Megvii/Tsinghua 机构；未发信)`） |
 | 机构 | 论文时 Megvii Inc (Face++) / Tsinghua University〔PDF 首页〕；现况未核 |
-| 代表论文 | ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design（**#1270** 一作（共同一作）；arXiv:1807.11164v1 / ECCV 2018） |
+| 代表论文 | ShuffleNet V2: Practical Guidelines for Efficient CNN Architecture Design（**#1270** 一作（共同一作）；arXiv:1807.11164v1 / ECCV 2018） · **RepVGG: Making VGG-style ConvNets Great Again**（**#1614** 三作；CVPR 2021 / arXiv:2101.03697v3；论文时 Hong Kong University of Science and Technology） |
 | 邮箱 | PDF 首页明文 `maningning@megvii.com`（2018 论文邮箱，未核现行 ⇒ 仅记录不用于发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44001,7 +44002,7 @@
 |:--|:--|
 | 姓名 | Harsh Trivedi（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第一作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第一作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 一作；ACL 2023 / arXiv:2212.10509v2）** |
 | 邮箱 | PDF 首页明文 `hjtrivedi@cs.stonybrook.edu`（2024 旧邮箱，按 PDF 原样记录、不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44014,7 +44015,7 @@
 |:--|:--|
 | 姓名 | Tushar Khot（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第二作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第二作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 三作；ACL 2023 / arXiv:2212.10509v2）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44092,7 +44093,7 @@
 |:--|:--|
 | 姓名 | Ashish Sabharwal（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Allen Institute for AI〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第八作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第八作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 四作；ACL 2023 / arXiv:2212.10509v2）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -44105,7 +44106,7 @@
 |:--|:--|
 | 姓名 | Niranjan Balasubramanian（`语言=英文(判据=非中文姓名族属 + Stony Brook / Allen Institute for AI / Saarland University 机构；未发信)`） |
 | 机构 | 论文时 Stony Brook University〔PDF 首页〕；现况未核 |
-| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第九作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） |
+| 代表论文 | AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents（**#1415** 第九作（共 9 位）；ACL 2024 pp.16022–16076，DOI `10.18653/v1/2024.acl-long.850`，arXiv:2407.18901v1） · **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions（IRCoT；#1616 二作；ACL 2023 / arXiv:2212.10509v2）** |
 | 邮箱 | PDF 首页未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -61845,3 +61846,81 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；未发信：无 arXiv（无 xianlun 中文版）⇒ 只建档。 | |
+
+### 4635. Xiaohan Ding（待跟踪（只建档）· **#1614** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaohan Ding（`语言=中文(判据=中文姓名族属 + 中国 Tsinghua University/BNRist 机构；未发信)`） |
+| 机构 | 清华大学 / Beijing National Research Center for Information Science and Technology (BNRist)（论文时；PDF v3 首页） |
+| 代表论文 | RepVGG: Making VGG-style ConvNets Great Again（**#1614** 一作；CVPR 2021，arXiv:2101.03697v3） |
+| 邮箱 | dxh17@mails.tsinghua.edu.cn（PDF v3 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RepVGG 结构重参数化（训练多分支→推理单路 3×3）→ serves vision / zhulong / harness / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2101.03697`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4636. Jungong Han（待跟踪（只建档）· **#1614** 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jungong Han（`语言=中文(判据=华人姓名族属 + 英国 Aberystwyth University 机构，名字族属优先；未发信)`） |
+| 机构 | Aberystwyth University, UK（论文时；PDF v3 首页） |
+| 代表论文 | RepVGG: Making VGG-style ConvNets Great Again（**#1614** 四作；CVPR 2021，arXiv:2101.03697v3） |
+| 邮箱 | jungonghan77@gmail.com（PDF v3 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RepVGG 结构重参数化 → serves vision / zhulong / harness / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2101.03697`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4637. Guiguang Ding（待跟踪（只建档）· **#1614** 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Guiguang Ding（`语言=中文(判据=中文姓名族属 + 中国 Tsinghua University 机构；未发信)`） |
+| 机构 | 清华大学（论文时；PDF v3 首页） |
+| 代表论文 | RepVGG: Making VGG-style ConvNets Great Again（**#1614** 五作；CVPR 2021，arXiv:2101.03697v3） |
+| 邮箱 | dinggg@tsinghua.edu.cn（PDF v3 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RepVGG 结构重参数化 → serves vision / zhulong / harness / SLM / pretrain；未发信：xianlun 无中文版（`/abs/2101.03697`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4638. Thibault Formal（待跟踪（只建档）· **#1615** 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Thibault Formal（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 法国 Naver Labs Europe / Sorbonne Université 机构；未发信)`） |
+| 机构 | Naver Labs Europe / Sorbonne Université, LIP6（论文时；PDF v1 首页） |
+| 代表论文 | SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking（**#1615** 一作；SIGIR 2021，arXiv:2107.05720v1） |
+| 邮箱 | thibault.formal@naverlabs.com（PDF v1 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SPLADE 稀疏词法+扩展第一级检索 → serves harness / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2107.05720`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4639. Benjamin Piwowarski（待跟踪（只建档）· **#1615** 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Benjamin Piwowarski（`语言=法文称谓问候+英文正文(判据=法国 Sorbonne Université/CNRS 机构为主 + 波兰语姓名族属不在母语清单；未发信)`） |
+| 机构 | Sorbonne Université, CNRS, LIP6（论文时；PDF v1 首页） |
+| 代表论文 | SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking（**#1615** 二作；SIGIR 2021，arXiv:2107.05720v1） |
+| 邮箱 | benjamin.piwowarski@lip6.fr（PDF v1 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SPLADE 稀疏词法+扩展第一级检索 → serves harness / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2107.05720`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
+
+### 4640. Stéphane Clinchant（待跟踪（只建档）· **#1615** 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Stéphane Clinchant（`语言=法文称谓问候+英文正文(判据=法语姓名族属 + 法国 Naver Labs Europe 机构；未发信)`） |
+| 机构 | Naver Labs Europe（论文时；PDF v1 首页） |
+| 代表论文 | SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking（**#1615** 三作；SIGIR 2021，arXiv:2107.05720v1） |
+| 邮箱 | stephane.clinchant@naverlabs.com（PDF v1 首页明文；仅记录，未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：SPLADE 稀疏词法+扩展第一级检索 → serves harness / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2107.05720`、`v1` 404 已核）+ 有公开邮箱仅记录 ⇒ 只建档。 | |
