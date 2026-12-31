@@ -5,6 +5,7 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
+> **当前计数（2026-12-31 21:0x · r695 · 21:00 时窗）**：作者 **4808** 人（编号最大 **4808**，本轮 **+31**）：`#1647 Gemmini` → 新 **#4778–#4792**（15：Hasan Genc / Seah Kim / Alon Amid / Ameer Haj-Ali / Vighnesh Iyer / Pranav Prakash / Jerry Zhao / Daniel Grubb / Harrison Liew / Howard Mao / Albert Ou / Colin Schmidt / Samuel Steffl / John Wright / Borivoje Nikolic；既有 #1003 Ion Stoica / #1133 Jonathan Ragan-Kelley / #1505 Krste Asanović / #4235 Yakun Sophia Shao 增补 #1647 代表作）；`#1648 Memory Survey` → 新 **#4793–#4800**（8：Zeyu Zhang / Xiaohe Bo / Chen Ma / Rui Li（Renmin，⚠️ 与 #4419 Rui Li（PKU）同名不同机构未合并） / Xu Chen / Quanyu Dai / Jieming Zhu / Zhenhua Dong；既有 #4666 Ji-Rong Wen 增补 #1648 代表作）；`#1649 BLINK` → 新 **#4801–#4808**（8：Xingyu Fu / Yushi Hu / Bangzheng Li / Yu Feng / Haoyu Wang / Xudong Lin / Dan Roth / Wei-Chiu Ma；既有 #3228 Noah A. Smith / #1826 Ranjay Krishna 增补 #1649 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > **当前计数（2026-12-31 20:0x · r694 · 20:00 时窗）**：作者 **4777** 人（编号最大 **4777**，本轮 **+20**）：`#1644 CodeSearchNet Challenge` → 新 **#4758 Hamel Husain / #4759 Ho-Hsiang Wu / #4760 Tiferet Gazit**（3；既有 **#1480 Miltiadis Allamanis / #1481 Marc Brockschmidt** 增补 #1644 代表作）；`#1645 CodeXGLUE` → 新 **#4761 Junjie Huang / #4762 Ambrosio Blanco / #4763 Ge Li / #4764 Lidong Zhou**（4；既有 **#1889 Shuai Lu / #240 Daya Guo / #1888 Shuo Ren / #1894 Alexey Svyatkovskiy / #1898 Colin Clement / #1899 Dawn Drain / #1902 Daxin Jiang / #1891 Duyu Tang / #2034 Linjun Shou / #163 Long Zhou / #1896 Michele Tufano / #2033 Ming Gong / #1903 Ming Zhou / #1893 Nan Duan / #1900 Neel Sundaresan / #1897 Shao Kun Deng / #1895 Shengyu Fu / #1892 Shujie Liu** 增补 #1645 代表作）；`#1646 MultiPL-E` → 新 **#4765–#4777**（13：Federico Cassano / John Gouwar / Daniel Nguyen / Sydney Nguyen / Luna Phipps-Costin / Donald Pinckney / Ming-Ho Yee / Yangtian Zi / Carolyn Jane Anderson / Molly Q Feldman / Arjun Guha / Michael Greenberg / Abhinav Jangda）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 > **当前计数（2026-12-31 11:0x · r686 · 11:00 时窗）**：作者 **4672** 人（编号最大 **4672**，本轮 **+9**）：`#1623 HaluEval` → 新 **#4664 Junyi Li / #4665 Xiaoxue Cheng / #4666 Ji-Rong Wen**（3；既有 #575 Wayne Xin Zhao / #4203 Jian-Yun Nie 增补代表作）；`#1624 DS-1000` → 新 **#4667 Yuhang Lai / #4668 Chengxi Li / #4669 Yiming Wang / #4670 Tianyi Zhang / #4671 Scott Wen-tau Yih**（5；既有 #1782/#228/#1777/#1780/#1874 增补代表作）；`#1625 Seq2SQL` → 新 **#4672 Victor Zhong**（1；既有 #312 Caiming Xiong / #1028 Richard Socher 增补代表作）；均只建档，X 未找到（不猜）。
@@ -13549,7 +13550,7 @@
 |:--|:--|
 | 姓名 | Ion Stoica（`语言=英文(判据=罗马尼亚裔姓名 + 美国 UC Berkeley 机构；正式书信按英文兜底)`） |
 | 机构 | **UC Berkeley EECS**（论文时 UC Berkeley；Chord #864 一作） |
-| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582**  · **Clipper（#1605 末位；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** · **Dominant Resource Fairness（#1610 末位；NSDI '11 pp. 323–336，2011）** |
+| 代表论文 | Chord: A Scalable Peer-to-peer Lookup Service for Internet Applications（**#864**，SIGCOMM 2001，一作）· **RDD / Spark**（**#878**，USENIX NSDI '12 pp. 15–28，2012，末位作者）· **Mesos**（**#929**，NSDI '11 pp. 295–308，2011，末位作者）· **Ray**（**#940**，OSDI 2018，末位作者） · **Alpa（#1220 末位；OSDI 2022，arXiv:2201.12023v3）** · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十三作；ICML 2023，arXiv:2303.06865v2）** · **#1582**  · **Clipper（#1605 末位；NSDI 2017 pp.613–627，arXiv:1612.03079v2）** · **Dominant Resource Fairness（#1610 末位；NSDI '11 pp. 323–336，2011）** · **Gemmini（#1647 第 15 作者；DAC 2021，arXiv:1911.09925v3）** |
 | 邮箱 | 未找到 A 级明文现行邮箱（个人主页 `https://people.eecs.berkeley.edu/~istoica/` `HTTP 200` / 196,712 B，但页内未检到明文邮箱；不猜） |
 | 主页 | <https://people.eecs.berkeley.edu/~istoica/>（`HTTP 200`，2026-12-14） |
 | X 账号 | 未找到 X（不猜） |
@@ -15237,7 +15238,7 @@
 |:--|:--|
 | 姓名 | Jonathan Ragan-Kelley（`语言=英文(判据=英语姓名族属 + 美国机构 UC Berkeley/MIT；已发信 #365)`） |
 | 机构 | MIT CSAIL / UC Berkeley（个人页 `https://people.csail.mit.edu/jrk/` `200` / 58,061 B，2026-12-17 核验；论文时 MIT〔Crossref 署名〕） |
-| 代表论文 | Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines（**#917**，PLDI 2013 pp. 519–530，2013，一作，共 6 作者） |
+| 代表论文 | Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines（**#917**，PLDI 2013 pp. 519–530，2013，一作，共 6 作者） · **Gemmini（#1647 第 16 作者；DAC 2021，arXiv:1911.09925v3）** |
 | 邮箱 | **`jrk@berkeley.edu`** / **A 级（已退信）**（个人页页内明文 `200` / 58,061 B，2026-12-17 核验；同页亦列 `jrk@mit.edu`；**已发信 #365**，`SENT OK 00:10:25`，但 `[113]` 2026-12-17 00:10:30 系统退信：550-5.1.1 地址不存在 ⇒ 不再发同址；同页 `jrk@mit.edu` 仅记录、因同作者/同论文 ≤1 不自动重发） |
 | 主页 | **<https://people.csail.mit.edu/jrk/>**（`200` / 58,061 B，2026-12-17） |
 | X 账号 | 未找到 X（页面未见本人外链，不猜） |
@@ -19984,7 +19985,7 @@
 |:--|:--|
 | 姓名 | Jonathan Bachrach（`语言=英文(判据=英语姓名族属；未发信)`） |
 | 机构 | University of California, Berkeley, EECS（论文时，PDF 首页） |
-| 代表论文 | Chisel: Constructing Hardware in a Scala Embedded Language（**#1014**，DAC 2012） |
+| 代表论文 | Chisel: Constructing Hardware in a Scala Embedded Language（**#1014**，DAC 2012） · **Gemmini（#1647 第 17 作者；DAC 2021，arXiv:1911.09925v3）** |
 | 邮箱 | `jrb@eecs.berkeley.edu`（**A 级**：PDF 首页分组明文 `{jrb|...}@eecs.berkeley.edu`；2012 论文，现行有效性未核） |
 | 主页 | 未核（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24351,7 +24352,7 @@
 |:--|:--|
 | 姓名 | Ranjay Krishna（`语言=英文(判据=印度姓名族属 + 美国 Stanford 机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF 首页〕；现况未核 |
-| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 一作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · **Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（#1622，第 7 作；Findings of ACL 2023，arXiv:2305.02301v2）** |
+| 代表论文 | Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations（**#1125** 一作；IJCV 123(1):32–73，2017，arXiv:1602.07332v1） · **Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes（#1622，第 7 作；Findings of ACL 2023，arXiv:2305.02301v2）** · **BLINK: Multimodal Large Language Models Can See but Not Perceive（#1649 末位；ECCV 2024，arXiv:2404.12390v4）** |
 | 邮箱 | PDF 首页明文 2016 旧邮箱 `ranjaykrishna@cs.stanford.edu`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -42714,7 +42715,7 @@
 |:--|:--|
 | 姓名 | Noah A. Smith（`语言=英文(判据=英语姓名族属 + AllenAI/UW 机构)`） |
 | 机构 | 论文时 Allen Institute for AI / University of Washington / Berkman Klein Center, Harvard Law〔PDF 首页机构列表〕〔PDF 首页〕；现况未核 |
-| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 11 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） |
+| 代表论文 | RewardBench: Evaluating Reward Models for Language Modeling（**#1407** 第 第 11 作者 作者；arXiv:2403.13787v2 / Findings of NAACL 2025） · **BLINK: Multimodal Large Language Models Can See but Not Perceive（#1649 第 8 作者；ECCV 2024，arXiv:2404.12390v4）** |
 | 邮箱 | PDF 首页未见个人邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -56444,7 +56445,7 @@
 |:--|:--|
 | 姓名 | Yakun Sophia Shao（`语言=中文(判据=华人姓名族属 + 美国 UC Berkeley 机构)；未发信`） |
 | 机构 | 论文时 University of California, Berkeley / ICSI / LBNL〔PDF 首页〕；现况未核 |
-| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 五作；NeurIPS 2024，arXiv:2401.18079v6） |
+| 代表论文 | KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization（**#1546** 五作；NeurIPS 2024，arXiv:2401.18079v6） · **Gemmini（#1647 末位；DAC 2021，arXiv:1911.09925v3）** |
 | 邮箱 | PDF 明文 `ysshao@berkeley.edu`（论文期；未核现行页 ⇒ 仅建档） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62253,7 +62254,7 @@
 |:--|:--|
 | 姓名 | Ji-Rong Wen（`语言=中文(判据=华人拼音姓名族属 + 中国人民大学机构；未发信)`） |
 | 机构 | 论文时 Renmin University of China（School of Information / Gaoling School of Artificial Intelligence）〔PDF v3 首页〕；现况未核 |
-| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 末位；EMNLP 2023，arXiv:2305.11747v3） |
+| 代表论文 | HaluEval: A Large-Scale Hallucination Evaluation Benchmark for Large Language Models（**#1623** 末位；EMNLP 2023，arXiv:2305.11747v3） · **A Survey on the Memory Mechanism of Large Language Model based Agents（#1648 末位；ACM TOIS 2025，arXiv:2404.13501v1）** |
 | 邮箱 | PDF v3 未列个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -63703,3 +63704,468 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：MultiPL-E 18 语言并行代码生成基准 / HumanEval+MBPP 翻译 / 提示与语言频率分析 → serves harness / data / pretrain / posttrain / SLM / zhulong；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4778. Hasan Genc（待跟踪（只建档）· #1647 第 1 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hasan Genc（`语言=英文兜底(判据=土耳其姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 1 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 明文 `hngenc@berkeley.edu`（仅通讯作者；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4779. Seah Kim（待跟踪（只建档）· #1647 第 2 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Seah Kim（`语言=韩语(判据=韩语姓名族属 + 美国 UC Berkeley；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 2 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4780. Alon Amid（待跟踪（只建档）· #1647 第 3 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alon Amid（`语言=英文兜底(判据=希伯来姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 3 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4781. Ameer Haj-Ali（待跟踪（只建档）· #1647 第 4 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Ameer Haj-Ali（`语言=英文兜底(判据=阿拉伯/中东姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 4 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4782. Vighnesh Iyer（待跟踪（只建档）· #1647 第 5 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Vighnesh Iyer（`语言=英文兜底(判据=南亚姓名族属未列母语清单 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 5 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4783. Pranav Prakash（待跟踪（只建档）· #1647 第 6 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Pranav Prakash（`语言=英文兜底(判据=南亚姓名族属未列母语清单 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 6 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4784. Jerry Zhao（待跟踪（只建档）· #1647 第 7 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jerry Zhao（`语言=中文(判据=中文姓名族属 + 美国 UC Berkeley；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 7 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4785. Daniel Grubb（待跟踪（只建档）· #1647 第 8 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Daniel Grubb（`语言=英文兜底(判据=英语姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 8 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4786. Harrison Liew（待跟踪（只建档）· #1647 第 9 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Harrison Liew（`语言=英文兜底(判据=姓名族属存疑 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 9 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4787. Howard Mao（待跟踪（只建档）· #1647 第 10 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Howard Mao（`语言=中文(判据=中文姓名族属 + 美国 UC Berkeley；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 10 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4788. Albert Ou（待跟踪（只建档）· #1647 第 11 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Albert Ou（`语言=英文兜底(判据=姓名族属存疑 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 11 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4789. Colin Schmidt（待跟踪（只建档）· #1647 第 12 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Colin Schmidt（`语言=英文兜底(判据=英语/德语姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 12 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4790. Samuel Steffl（待跟踪（只建档）· #1647 第 13 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Samuel Steffl（`语言=英文兜底(判据=英语姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 13 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4791. John Wright（待跟踪（只建档）· #1647 第 14 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | John Wright（`语言=英文兜底(判据=英语姓名族属 + 美国 UC Berkeley；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 14 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4792. Borivoje Nikolic（待跟踪（只建档）· #1647 第 18 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Borivoje Nikolic（`语言=英文兜底(判据=塞尔维亚姓名族属 + 美国 UC Berkeley；未列母语清单；未发信)`） |
+| 机构 | 论文时 University of California, Berkeley〔PDF v3 首页〕；现况未核 |
+| 代表论文 | Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration（**#1647** 第 18 作；DAC 2021，arXiv:1911.09925v3） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：Gemmini 开源全栈 DNN 加速器生成器（vector/systolic 阵列 + scratchpad/L2/DMA/TLB/im2col + RISC-V SoC；FireSim + 22nm 流片；ResNet50 2,670×、BERT 144×；DAC 2021）→ serves designflow / zhulong / harness / pretrain / vision / SLM；未发信：xianlun 无中文版 + 仅通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4793. Zeyu Zhang（待跟踪（只建档）· #1648 第 1 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zeyu Zhang（`语言=中文(判据=中文拼音姓名族属 + 中国人民大学；不因英文论文判英文；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 1 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 明文 `zeyuzhang@ruc.edu.cn`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4794. Xiaohe Bo（待跟踪（只建档）· #1648 第 2 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xiaohe Bo（`语言=中文(判据=中文拼音姓名族属 + 中国人民大学；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 2 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4795. Chen Ma（待跟踪（只建档）· #1648 第 3 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chen Ma（`语言=中文(判据=中文拼音姓名族属 + 中国人民大学；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 3 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4796. Rui Li（待跟踪（只建档）· #1648 第 4 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Li（`语言=中文(判据=中文拼音姓名族属 + 中国人民大学；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 4 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | ⚠️ 与既有 **#4419 Rui Li（Peking University，In-context Learning 综述）** 同名不同机构，**未合并**。新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4797. Xu Chen（待跟踪（只建档）· #1648 第 5 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xu Chen（`语言=中文(判据=中文拼音姓名族属 + 中国人民大学；未发信)`） |
+| 机构 | 论文时 Renmin University of China（Gaoling School of Artificial Intelligence）〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 5 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 明文 `xu.chen@ruc.edu.cn`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4798. Quanyu Dai（待跟踪（只建档）· #1648 第 6 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Quanyu Dai（`语言=中文(判据=中文拼音姓名族属 + 华为诺亚方舟实验室；未发信)`） |
+| 机构 | 论文时 Huawei Noah's Ark Lab〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 6 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4799. Jieming Zhu（待跟踪（只建档）· #1648 第 7 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jieming Zhu（`语言=中文(判据=中文拼音姓名族属 + 华为诺亚方舟实验室；未发信)`） |
+| 机构 | 论文时 Huawei Noah's Ark Lab〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 7 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4800. Zhenhua Dong（待跟踪（只建档）· #1648 第 8 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhenhua Dong（`语言=中文(判据=中文拼音姓名族属 + 华为诺亚方舟实验室；未发信)`） |
+| 机构 | 论文时 Huawei Noah's Ark Lab〔PDF v1 首页〕；现况未核 |
+| 代表论文 | A Survey on the Memory Mechanism of Large Language Model based Agents（**#1648** 第 8 作；ACM TOIS 2025，arXiv:2404.13501v1） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LLM agent 记忆综述（sources/forms/operations + direct/indirect 评测框架；TOIS 2025）→ serves harness / zhulong / posttrain / data / pretrain / SLM；未发信：xianlun 无中文版 + PDF 无个人邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4801. Xingyu Fu（待跟踪（只建档）· #1649 第 1 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xingyu Fu（`语言=中文(判据=中文拼音姓名族属 + University of Pennsylvania；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 1 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 明文 `xingyuf2@seas.upenn.edu`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4802. Yushi Hu（待跟踪（只建档）· #1649 第 2 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yushi Hu（`语言=中文(判据=中文拼音姓名族属 + University of Washington / Allen Institute for AI；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of Washington / Allen Institute for AI〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 2 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 明文 `yushihu@uw.edu`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4803. Bangzheng Li（待跟踪（只建档）· #1649 第 3 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bangzheng Li（`语言=中文(判据=中文拼音姓名族属 + University of California, Davis；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of California, Davis〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 3 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4804. Yu Feng（待跟踪（只建档）· #1649 第 4 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yu Feng（`语言=中文(判据=中文拼音姓名族属 + University of Pennsylvania；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 4 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4805. Haoyu Wang（待跟踪（只建档）· #1649 第 5 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Haoyu Wang（`语言=中文(判据=中文拼音姓名族属 + University of Pennsylvania；不因海外判英文；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 5 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4806. Xudong Lin（待跟踪（只建档）· #1649 第 6 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xudong Lin（`语言=中文(判据=中文拼音姓名族属 + Columbia University；不因海外判英文；未发信)`） |
+| 机构 | 论文时 Columbia University〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 6 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4807. Dan Roth（待跟踪（只建档）· #1649 第 7 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Dan Roth（`语言=英文兜底(判据=英语/以色列姓名族属 + University of Pennsylvania；未发信)`） |
+| 机构 | 论文时 University of Pennsylvania〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 7 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
+
+---
+
+### 4808. Wei-Chiu Ma（待跟踪（只建档）· #1649 第 9 作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei-Chiu Ma（`语言=中文(判据=中文拼音姓名族属 + Allen Institute for AI；不因海外判英文；未发信)`） |
+| 机构 | 论文时 Allen Institute for AI〔PDF v4 首页〕；现况未核 |
+| 代表论文 | BLINK: Multimodal Large Language Models Can See but Not Perceive（**#1649** 第 9 作；ECCV 2024，arXiv:2404.12390v4） |
+| 邮箱 | PDF 未列个人邮箱明文（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：BLINK 多模态视觉感知基准（14 类经典 CV 任务 → 3,807 道多选题 / 7.3K 图像；人类 95.70% vs GPT-4V 51.26%；ECCV 2024；OA 1,123）→ serves harness / vision / designflow / data / pretrain / zhulong / posttrain / SLM；未发信：xianlun 无中文版 + 仅两通讯邮箱明文 ⇒ 只建档。 |
