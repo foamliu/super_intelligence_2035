@@ -1,15 +1,16 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-31 22:12 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 20950/70074 30%·1.7 s/s·ETA ~06:12 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 5700/59000 9.7%·3.7 s/s·Stage1.5 ETA ~02:12 Jan 1→auto Stage2→eval）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。research daily 12-31 无当前 pipeline 可执行建议。
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 3h28m·checkpoint-20000@22:00·~103 steps/min·70074 total·ETA ~06:17 Jan 1）：
+> 🚀 opencode session 2026-12-31 22:25 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 22250/70074 32%·1.7 s/s·ETA ~06:10 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 8950/59000 15%·3.9 s/s·Stage1.5 ETA ~02:05 Jan 1→auto Stage2→eval）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。research daily 12-31 无当前 pipeline 可执行建议。
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 3h47m·checkpoint-22000@22:25·1.7 s/s·70074 total·ETA ~06:10 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
 > - 脚本内置 13-bench eval，训练完成后自动出分
-> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·etime 44m·checkpoint-4000@22:05·~182 steps/min·59000 max_steps·Stage1.5 ETA ~02:44 Jan 1→自动接 Stage2→13 bench eval）：
+> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·etime 1h04m·checkpoint-8000@22:25·3.9 s/s·59000 max_steps·Stage1.5 ETA ~02:05 Jan 1→自动接 Stage2→13 bench eval）：
 > - SigLIP2-so400m-patch16-384（576 patches·hidden=1152）·全 pipeline：Stage1✅→1.5(59000 max)→2→13 bench eval×2
 > - 对比目标：600k+RiCEViT avg=21.72%·调研报告 P1 方向：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786）
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
-> ④ **GPU**：0-3=sglang · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1.5(启动中) · 7=augmented v2(100%)
+> ④ **GPU**：0-3=sglang · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1.5(90%) · 7=augmented v2(100%)
+> ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 289GB free
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
