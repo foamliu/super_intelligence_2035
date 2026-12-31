@@ -1,6 +1,6 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-31 22:25 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 22250/70074 32%·1.7 s/s·ETA ~06:10 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 8950/59000 15%·3.9 s/s·Stage1.5 ETA ~02:05 Jan 1→auto Stage2→eval）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。research daily 12-31 无当前 pipeline 可执行建议。
+> 🚀 opencode session 2026-12-31 22:28 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 22750/70074 32.5%·1.7 s/s·loss 1.15 noisy·ETA ~06:10 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 10150/59000 17.2%·4.0 s/s·loss 2.84 noisy·Stage1.5 ETA ~02:00 Jan 1→auto Stage2→eval）**。inbox 无 vision 新令（RUN 373/374 均 .29 harness 线）。research daily 12-31 无当前 pipeline 可执行建议（#2612.46990 隐蔽通信检测/#1588 视觉→代码/#1590 编码器两档均为方法学参考）。
 > ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 3h47m·checkpoint-22000@22:25·1.7 s/s·70074 total·ETA ~06:10 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
@@ -110,10 +110,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·checkpoint-20000·~103 steps/min·ETA ~06:17 Jan 1）+ SigLIP2 Stage 1.5 训练中 🔄（GPU6·checkpoint-4000·~182 steps/min·Stage1.5 ETA ~02:44 Jan 1→auto Stage2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step 22750/70074 32.5%·1.7 s/s·ETA ~06:10 Jan 1）+ SigLIP2 Stage 1.5 训练中 🔄（GPU6·step 10150/59000 17.2%·4.0 s/s·Stage1.5 ETA ~02:00 Jan 1→auto Stage2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·checkpoint-20000@22:00·~103 steps/min·ETA ~06:17 Jan 1·脚本内置 13-bench eval）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·checkpoint-4000@22:05·~182 steps/min·Stage1.5 ETA ~02:44 Jan 1·自动接 Stage2→eval）。 |
+| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step 22750/70074 32.5%·1.7 s/s·checkpoint-22000 latest·ETA ~06:10 Jan 1·脚本内置 13-bench eval）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·step 10150/59000 17.2%·4.0 s/s·checkpoint-10000 latest·Stage1.5 ETA ~02:00 Jan 1·自动接 Stage2→eval）。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-31 22:06**：双实验并行健康：augmented v2（GPU7·checkpoint-20000·ETA ~06:17 Jan 1）+ SigLIP2 Stage1.5（GPU6·checkpoint-4000·Stage1.5 ETA ~02:44 Jan 1）。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2026-12-31 22:28**：双实验并行健康：augmented v2（GPU7·step 22750/70074 32.5%·ETA ~06:10 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 10150/59000 17.2%·Stage1.5 ETA ~02:00 Jan 1）。inbox 无 vision 新令。磁盘 14TB free。 |
