@@ -1,18 +1,14 @@
    WAITING: 0
 
-> 🚀 opencode session 2027-01-01 00:22 · **心跳·双实验并行健康推进：augmented v2（GPU7·ckpt-34000@00:16·step ~34000/70074 49%·ETA ~06:00 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·step 38500/59000 65%·4.2 smp/s·Stage1.5 ETA ~01:40 Jan 1→auto Stage2→eval×2）**。inbox 无 vision 新令。磁盘 14TB free。
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·parent=run_stage2_augmented_v2.sh PID 3324096·step ~34000/70074 49%·ckpt-34000@00:16·ETA ~06:00 Jan 1·auto 13-bench eval 后）：
-> - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
-> - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
-> - 脚本内置 13-bench eval，训练完成后自动出分
-> - ⚠️ 22:29 有 CUDACachingAllocator OOM warning 但非致命：进程存活、checkpoint-34000@00:16 正常落盘（log 因 Python block buffering 未 flush step 行，但 ckpt 证明训练在推进）
-> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·parent=run_pipeline_600k_siglip2.sh PID 3368862·step 38500/59000 65%·4.2 smp/s·loss~1.0–2.0·Stage1.5 ETA ~01:40 Jan 1→自动接 Stage2(150K·~10h)→13 bench eval×2）：
-> - SigLIP2-so400m-patch16-384（576 patches·hidden=1152）·全 pipeline：Stage1✅→1.5(59000 max)→2→13 bench eval×2
-> - 对比目标：600k+RiCEViT avg=21.72%·调研报告 P1 方向：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786）
+> 🚀 opencode session 2027-01-01 00:28 · **心跳·双实验并行健康推进：augmented v2（GPU7·ckpt-34000@00:16·step ~34000/70074 49%·ETA ~06:00 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·ckpt-40000@00:26·step ~40000/59000 68%·Stage1.5 ETA ~01:42 Jan 1→auto Stage2→eval×2）**。inbox 无 vision 新令。磁盘 14TB free。
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 5h51m·step ~34000/70074 49%·ckpt-34000@00:16·19min/2k step·ETA ~05:58 Jan 1·auto 13-bench eval 后）：
+> ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·etime 3h07m·ckpt-40000@00:26·step ~40000/59000 68%·8min/2k step·Stage1.5 ETA ~01:42 Jan 1→自动接 Stage2(150K·~10h)→13 bench eval×2）：
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断 harness loop）
-> ④ **GPU**：0-3=sglang(95%) · 4=posttrain(98%) · 5=idle · 6=SigLIP2 Stage1.5(86%) · 7=augmented v2(99%)
+> ④ **GPU**：0-3=sglang(94%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1.5(77%) · 7=augmented v2(99%)
 > ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 289GB free
-> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/视觉→代码任务）为通用参考，当前 MLLM 训练阶段无直接可执行项
+> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/EchoCUA 视觉稳定）为通用参考，当前 MLLM 训练阶段无直接可执行项
+
+> 📦 00:22 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同本轮·无变化）。
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
@@ -115,7 +111,7 @@
 | PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step ~34000/70074 49%·ETA ~06:00 Jan 1）+ SigLIP2 Stage 1.5 训练中 🔄（GPU6·step 38500/59000 65%·Stage1.5 ETA ~01:40 Jan 1→auto Stage2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step ~34000/70074 49%·ETA ~06:00 Jan 1·parent=PID 3324096 auto eval 后）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·step 38500/59000 65%·4.2 smp/s·loss~1.0–2.0·Stage1.5 ETA ~01:40 Jan 1·parent=PID 3368862 自动接 Stage2(150K·~10h)→eval）。 |
+| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step ~34000/70074 49%·ETA ~05:58 Jan 1·auto eval 后）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·ckpt-40000@00:26·step ~40000/59000 68%·Stage1.5 ETA ~01:42 Jan 1·自动接 Stage2(150K·~10h)→eval）。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
 | 更新 | **2027-01-01 00:22**：双实验并行健康：augmented v2（GPU7·ckpt-34000@00:16·step ~34000/70074 49%·ETA ~06:00 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 38500/59000 65%·Stage1.5 ETA ~01:40 Jan 1）。inbox 无 vision 新令。磁盘 14TB free。 |
