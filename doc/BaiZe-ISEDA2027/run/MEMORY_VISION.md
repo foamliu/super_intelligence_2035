@@ -1,35 +1,36 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 16:50 · **心跳·650k+RiCEViT Stage2 13-benchmark eval DONE ✅·avg=20.27% vs 600k 21.72%（↓1.45pp·负结果照写）·Stage1.5 eval 运行中（16:49 启动·ETA~17:50）·pipeline（PID 2188752）+ monitor（PID 2784672）alive·pipeline 完成后 monitor 自动调 generate_650k_report.py 生成 650k vs 600k HTML 报告**：
-> ① **650k+RiCEViT Stage2 13-benchmark eval ALL DONE ✅**（n=100/bench·ckpt-142187·bug-fixed eval_rice.py·GPU7）：
+> 🚀 opencode session 2026-12-31 18:10 · **心跳·650k+RiCEViT pipeline 全部完成 ✅·avg=20.27% vs 600k 21.72%（↓1.45pp·负结果照写）·Stage1.5 eval avg=17.24%·报告 bug 已修·GPU6+7 idle·待用户决定下一步优化方向**：
+> ① **650k+RiCEViT pipeline 全部完成 ✅**（Stage1→1.5→2→Stage2 eval→Stage1.5 eval→报告生成·17:59 完成·进程已退出·GPU7 idle）：
 
-> | Benchmark | 650k+RiCEViT | 600k+RiCEViT(rescored) | Δ |
-> |:--|:--|:--|:--|
-> | AI2D | 28.00% | 33.00% | ↓5.00 |
-> | BLINK | 49.00% | 48.00% | ↑1.00 |
-> | ChartQA | 13.00% | 8.00% | ↑5.00 |
-> | CountBench | 12.00% | 14.00% | ↓2.00 |
-> | DocVQA | 3.00% | 4.00% | ↓1.00 |
-> | InfoVQA | 13.00% | 16.00% | ↓3.00 |
-> | MMMU | 10.00% | 14.00% | ↓4.00 |
-> | MMMU-Pro | 7.00% | 10.00% | ↓3.00 |
-> | MME | 51.00% | 58.00% | ↓7.00 |
-> | MMStar | 37.00% | 37.00% | =0.00 |
-> | OCRBench | 0.00% | 1.00% | ↓1.00 |
-> | RealWorldQA | 23.00% | 21.00% | ↑2.00 |
-> | WaveView | 17.50% | 18.33% | ↓0.83 |
-> | **13 avg** | **20.27%** | **21.72%** | **↓1.45** |
+> | Benchmark | 650k Stage2 | 600k(rescored) | Δ | 650k Stage1.5 |
+> |:--|:--|:--|:--|:--|
+> | AI2D | 28.00% | 33.00% | ↓5.00 | 25.00% |
+> | BLINK | 49.00% | 48.00% | ↑1.00 | 40.00% |
+> | ChartQA | 13.00% | 8.00% | ↑5.00 | 12.00% |
+> | CountBench | 12.00% | 14.00% | ↓2.00 | 12.00% |
+> | DocVQA | 3.00% | 4.00% | ↓1.00 | 3.00% |
+> | InfoVQA | 13.00% | 16.00% | ↓3.00 | 6.00% |
+> | MMMU | 10.00% | 14.00% | ↓4.00 | 11.00% |
+> | MMMU-Pro | 7.00% | 10.00% | ↓3.00 | 11.00% |
+> | MME | 51.00% | 58.00% | ↓7.00 | 41.00% |
+> | MMStar | 37.00% | 37.00% | =0.00 | 39.00% |
+> | OCRBench | 0.00% | 1.00% | ↓1.00 | 0.00% |
+> | RealWorldQA | 23.00% | 21.00% | ↑2.00 | 20.00% |
+> | WaveView | 17.50% | 18.33% | ↓0.83 | 4.17% |
+> | **13 avg** | **20.27%** | **21.72%** | **↓1.45** | **17.24%** |
 
-> - **负结果**：650k 预训练步数更多但 MLLM 13-bench avg ↓1.45pp。与 L2 eval 一致（650k l2_avg=20.3% < 600k 22.2%）。亮点：ChartQA ↑5pp（13% vs 8%）、RealWorldQA ↑2pp、BLINK ↑1pp。短板：MME ↓7pp、AI2D ↓5pp、MMMU ↓4pp。
-> - 落盘：`baize2b_mllm_630k/eval_results_stage2/{eval_rice_stage2_rice.json, summary_rice_stage2_rice.json}`
-> ② **650k+RiCEViT pipeline**：Stage1 ✅ → Stage1.5 ✅(59000 steps·avg loss 1.7900) → Stage2 ✅(142187 steps·15:42 完成) → Stage2 13bench eval ✅(16:49 完成) → **Stage1.5 eval 运行中**(16:49 启动·PID 2188752) → 对比打印 → monitor 生成报告。ETA ≈ **12-31 17:50**。
-> ③ **600k rescored 基线 = avg 21.72%**（`baize2b_mllm_600k_rice/eval_13bench_fixed/summary_rice_600k_rice_stage2_13bench_rescored.json`）。
-> ④ **L2 base_650k 6/6 ALL DONE ✅**：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。
-> ⑤ **GPU**：0-3=sglang · 4-5=posttrain(100% util) · 6=idle · 7=vision eval(13GB)。
-> ⑥ **inbox 无 vision 新令**。watcher 已 kill。research daily 12-31 无新动作。
-> **WAITING: 0**（Stage1.5 eval 运行中 · pipeline 完成后 monitor 自动生成报告）。
+> - **负结果**：650k 预训练步数更多但 MLLM 13-bench avg ↓1.45pp。与 L2 eval 一致（650k l2_avg=20.3% < 600k 22.2%）。亮点：ChartQA ↑5pp、RealWorldQA ↑2pp、BLINK ↑1pp。短板：MME ↓7pp、AI2D ↓5pp、MMMU ↓4pp。
+> - Stage2(avg=20.27%) > Stage1.5(avg=17.24%)：instruction tuning 有 +3.03pp 增益。
+> - 报告 bug 已修：auto-gen 脚本误将 600k OCRBench=1% 显示为 100% → 手动修正。
+> - 落盘：`baize2b_mllm_630k/eval_results_stage2/` + `eval_results_stage1.5/` + `reports/report_baize2b_mllm_650k_vs_600k_rice_zh.html`
+> ② **600k rescored 基线 = avg 21.72%**（`baize2b_mllm_600k_rice/eval_13bench_fixed/summary_rice_600k_rice_stage2_13bench_rescored.json`）。
+> ③ **L2 base_650k 6/6 ALL DONE ✅**：l2_avg=**20.3%** vs 600k 22.2%（↓1.9pp·负结果照写）。
+> ④ **GPU**：0-3=sglang · 4=posttrain(100% util) · 5=idle · 6=idle · 7=idle。
+> ⑤ **inbox 无 vision 新令**。watcher 已 kill。优化调研报告(12-29)已交付，含 SigLIP2 替换/OCR 数据增强/高分辨率训练等可行方向。
+> **WAITING: 0**（650k 令已交付·待用户决定下一步优化方向）。
 
-> 📦 12-30 04:3x~12-31 15:40 心跳已归档至 `daily-memories-vision/2026-12-31.md`。
+> 📦 12-30 04:3x~12-31 16:50 心跳已归档至 `daily-memories-vision/2026-12-31.md`。
 
 > 🚀 opencode session 2026-12-29 23:0x · **心跳·评测bug修复验证完成✅**：
 > - **CountBench**: 0%→**14%**（arrow cache 字段 `number` 正确加载）
@@ -72,10 +73,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **12-30 用户令·650k+RiCEViT Stage2 13-bench eval DONE ✅（avg=20.27% vs 600k 21.72%·↓1.45pp·负结果）·Stage1.5 eval 运行中·monitor 待生成报告** |
+| PHASE | **12-30 用户令·650k+RiCEViT pipeline 全部完成 ✅（avg=20.27% vs 600k 21.72%·↓1.45pp·负结果）·Stage1.5 eval avg=17.24%·报告 bug 已修·GPU6+7 idle·待下一步** |
 | WAITING | 0 |
-| 已完成 | **650k+RiCEViT Stage2 13-bench eval ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Stage1.5 eval 运行中（PID 2188752·16:49 启动·ETA~17:50）。pipeline 完成后 monitor（PID 2784672）自动调 generate_650k_report.py 生成 650k vs 600k HTML 报告。 |
-| 下一步 | pipeline 完成后出报告。650k vs 600k 数据已就绪（负结果：avg ↓1.45pp）。 |
-| 阻塞 | 无。pipeline 自动推进。 |
-| 更新 | **2026-12-31 16:50**：650k Stage2 13-bench eval ALL DONE（avg=20.27% vs 600k 21.72%·↓1.45pp·负结果照写）。Stage1.5 eval 运行中（ETA~17:50）。pipeline+monitor alive。GPU6 idle·GPU7 eval(13GB)。磁盘 15TB free。 |
+| 已完成 | **650k+RiCEViT pipeline 全部完成 ✅（Stage1→1.5→2+Stage2/1.5 13bench eval+报告）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | 650k 令已交付。GPU6+7 idle。待用户决定下一步优化方向（调研报告含 SigLIP2 替换/OCR 数据增强/高分辨率训练等）。 |
+| 下一步 | 无活跃令。可按调研报告建议实施优化实验（需用户确认优先级）。 |
+| 阻塞 | 无。 |
+| 更新 | **2026-12-31 18:10**：650k pipeline 全部完成（Stage2 avg=20.27% vs 600k 21.72%·↓1.45pp·负结果）。Stage1.5 avg=17.24%。报告 bug 已修（OCRBench 600k 100%→1%）。GPU6+7 idle。磁盘 15TB free。 |

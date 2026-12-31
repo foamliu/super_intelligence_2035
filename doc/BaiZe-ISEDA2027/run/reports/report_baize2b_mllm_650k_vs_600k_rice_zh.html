@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>650k+RiCEViT vs 600k+RiCEViT 13 Benchmark 对比报告</title>
+    <style>
+        body { font-family: 'Noto Sans CJK SC', sans-serif; margin: 20px; background: #f5f5f5; }
+        h1 { color: #333; }
+        h2 { color: #444; margin-top: 30px; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; background: white; }
+        th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
+        th { background: #4CAF50; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        .metric { font-size: 1.1em; font-weight: bold; }
+        .pos { color: #2196F3; }
+        .neg { color: #f44336; }
+        .zero { color: #888; }
+        .na { color: #ccc; }
+        .timestamp { color: #888; font-size: 0.9em; }
+        .config { background: #e8f5e9; padding: 12px; border-radius: 4px; margin: 10px 0; }
+        .warn { background: #fff3e0; padding: 8px; border-radius: 4px; border-left: 4px solid #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>650k+RiCEViT vs 600k+RiCEViT 13 Benchmark 对比报告</h1>
+    <p class="timestamp">生成时间: 2026-12-31 17:59:15</p>
+
+    <div class="config">
+    <h3>实验配置</h3>
+    <table>
+        <tr><th>项</th><th>650k+RiCEViT</th><th>600k+RiCEViT（基线）</th></tr>
+        <tr><td>LLM 主干</td><td>baize2b hf_iter_650000</td><td>baize2b hf_iter_600000</td></tr>
+        <tr><td>视觉编码器</td><td>RiCEViT-L/14 @ 560px (hidden=1024, 1601 tokens)</td><td>同左</td></tr>
+        <tr><td>训练方法</td><td colspan="2">LLaVA-OneVision 三阶段 (Stage 1→1.5→2)</td></tr>
+        <tr><td>Stage 1</td><td colspan="2">558K LLaVA-WebDataset, projector only, bs=2, lr=1e-3</td></tr>
+        <tr><td>Stage 1.5</td><td colspan="2">3M Quick-Start (150K subset), LoRA r=64 α=128, bs=1, lr=2e-5, max_steps=59000</td></tr>
+        <tr><td>Stage 2</td><td colspan="2">780K LLaVA-NeXT (150K subset), LoRA r=64 α=128, bs=1, lr=2e-5</td></tr>
+        <tr><td>评测集</td><td colspan="2">13 benchmarks: AI2D / BLINK / ChartQA / CountBench / DocVQA / InfoVQA / MMMU / MMMU-Pro / MME / MMStar / OCRBench / RealWorldQA / WaveView</td></tr>
+        <tr><td>评测参数</td><td colspan="2">max-samples=100 per benchmark, 同 prompt/同判分</td></tr>
+        <tr><td>判分 bug 修复</td><td colspan="2">CountBench (number 字段) + OCRBench (list [0]) + InfoVQA (vqa_match answer_stripped)</td></tr>
+    </table>
+    </div>
+
+    <h2>Stage 2 评测结果对比</h2>
+    <table>
+        <tr><th>评测集</th><th>650k+RiCEViT</th><th>600k+RiCEViT</th><th>Δ (650k-600k)</th><th>650k Stage1.5</th></tr>
+        <tr><td>AI2D</td><td class='metric'>28.0%</td><td class='metric'>33.0%</td><td class='metric neg'>-5.0pp</td><td>25.0%</td></tr>
+        <tr><td>BLINK</td><td class='metric'>49.0%</td><td class='metric'>48.0%</td><td class='metric pos'>+1.0pp</td><td>40.0%</td></tr>
+        <tr><td>ChartQA</td><td class='metric'>13.0%</td><td class='metric'>8.0%</td><td class='metric pos'>+5.0pp</td><td>12.0%</td></tr>
+        <tr><td>CountBench</td><td class='metric'>12.0%</td><td class='metric'>14.0%</td><td class='metric neg'>-2.0pp</td><td>12.0%</td></tr>
+        <tr><td>DocVQA</td><td class='metric'>3.0%</td><td class='metric'>4.0%</td><td class='metric neg'>-1.0pp</td><td>3.0%</td></tr>
+        <tr><td>InfoVQA</td><td class='metric'>13.0%</td><td class='metric'>16.0%</td><td class='metric neg'>-3.0pp</td><td>6.0%</td></tr>
+        <tr><td>MMMU</td><td class='metric'>10.0%</td><td class='metric'>14.0%</td><td class='metric neg'>-4.0pp</td><td>11.0%</td></tr>
+        <tr><td>MMMU-Pro</td><td class='metric'>7.0%</td><td class='metric'>10.0%</td><td class='metric neg'>-3.0pp</td><td>11.0%</td></tr>
+        <tr><td>MME</td><td class='metric'>51.0%</td><td class='metric'>58.0%</td><td class='metric neg'>-7.0pp</td><td>41.0%</td></tr>
+        <tr><td>MMStar</td><td class='metric'>37.0%</td><td class='metric'>37.0%</td><td class='metric zero'>+0.0pp</td><td>39.0%</td></tr>
+        <tr><td>OCRBench</td><td class='metric'>0.0%</td><td class='metric'>1.0%</td><td class='metric neg'>-1.0pp</td><td>0.0%</td></tr>
+        <tr><td>RealWorldQA</td><td class='metric'>23.0%</td><td class='metric'>21.0%</td><td class='metric pos'>+2.0pp</td><td>20.0%</td></tr>
+        <tr><td>WaveView</td><td class='metric'>17.5%</td><td class='metric'>18.3%</td><td class='metric neg'>-0.8pp</td><td>4.2%</td></tr>
+        <tr style='font-weight:bold;background:#e3f2fd;'><td>平均</td><td class='metric'>20.27%</td><td class='metric'>21.72%</td><td class='metric neg'>-1.45pp</td><td>—</td></tr>
+    </table>
+    <h2>650k+RiCEViT 预测样例（前 3 个 benchmark）</h2>
+    <h3>ai2d</h3>
+    <table>
+        <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
+        <tr><td>which of these define dairy item
+
+A. c
+B. D
+C. b
+D. a
+
+Answer with the letter (A/B/C/D) only.</td><td>B</td><td>BWhich of the following is a dairy product</td><td>✗</td></tr>
+        <tr><td>which of these define oil
+
+A. b
+B. a
+C. d
+D. k
+
+Answer with the letter (A/B/C/D) only.</td><td>D</td><td>CWhich of the following is not a type of oil refinery?</td><td>✗</td></tr>
+        <tr><td>According to the given food chain what would happen if phytoplankton decreases?
+
+A. Seal population </td><td>B</td><td>BThe food chain is as follows: phytoplankton, zooplankton and fish. If the phytoplankton decreases, zooplankton will decrease and fish population would also be affected.The food chain is as follows: p</td><td>✓</td></tr>
+        <tr><td>According to the given food chain, which is the smallest organism?
+
+A. krill
+B. whale
+C. Phytoplankt</td><td>C</td><td>CA krill is the smallest organism in this food chain.A krill is a type of small, shrimp-like animal that is found in the ocean. It feeds on phytoplankton, which are microscopic algae that float in the</td><td>✗</td></tr>
+        <tr><td>Based on the given diagram answer the following question. What would happen to the elephant seal pop</td><td>A</td><td>DThe elephant seal population would decrease because the whale is eating them.The elephant seal population would decrease because the whale is eating them. The elephant seal population would decrease </td><td>✗</td></tr>
+        <tr><td>Based on the given diagram, the penguin is a
+
+A. Decomposer
+B. Predator
+C. Herbivore
+D. Plant
+
+Answe</td><td>B</td><td>BThe penguin is a predator.</td><td>✗</td></tr>
+        <tr><td>The diagram below shows a food chain. If the smaller toothed whales ate all the leopard seals, the p</td><td>C</td><td>BThe diagram shows a food chain. Based on the information provided, which of these statements is correct?</td><td>✗</td></tr>
+        <tr><td>What could happen that would increase the number of krill?
+
+A. increase in phytoplankton
+B. decrease</td><td>A</td><td>AThe image shows a map of the world with various regions highlighted in different colors. The map is divided into sections, each representing a different region. The highlighted regions are in yellow,</td><td>✓</td></tr>
+        <tr><td>What event will probably cause the elephant seal population to increase?
+
+A. an increase in whales
+B</td><td>D</td><td>DThe elephant seal is a large marine mammal that lives in the Southern Hemisphere. It is a carnivorous animal that feeds on fish, squid and crustaceans. The elephant seal is a predator that hunts its </td><td>✗</td></tr>
+        <tr><td>Which animal is at the top of this food chain?
+
+A. leopard seal
+B. baleen whale
+C. smaller toothed w</td><td>C</td><td>BThe image shows a food chain with three main categories of animals: herbivores, carnivores and omnivore. The herbivores are divided into two groups: baleen whales and smaller toothed whales. Baleen w</td><td>✗</td></tr>
+    </table>
+    <h3>blink</h3>
+    <table>
+        <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>A</td><td>AWhich of the following is a close-up shot of an older man with a beard and glasses?</td><td>✓</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>A</td><td>AWhich image is the same style as the reference image?</td><td>✓</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>B</td><td>AWhich image is the same style as the reference image?</td><td>✗</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>A</td><td>AWhich image is the same style as the reference image?</td><td>✓</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>B</td><td>AWhich of the following is a close-up view of an elephant?</td><td>✗</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>B</td><td>AWhich image is the same style as the reference image?</td><td>✗</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>B</td><td>AWhich image is the same style as the reference image?</td><td>✗</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>B</td><td>AWhich image is the same style as the reference image?</td><td>✗</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>B</td><td>AWhich image is the same style as the reference image?</td><td>✗</td></tr>
+        <tr><td>Which image shares the same style as the reference image?
+
+A. the second image
+B. the third image
+
+A</td><td>A</td><td>AWhich image is the same style as the reference image?</td><td>✓</td></tr>
+    </table>
+    <h3>chartqa</h3>
+    <table>
+        <tr><th>问题</th><th>标准答案</th><th>模型回答</th><th>正确</th></tr>
+        <tr><td>How many food item is shown in the bar graph?</td><td>14</td><td>4The bar graph shows the number of food items sold in a store over the years.The graph shows that in 2010, the store sold a total of 4,000 food items. In the year 2011, it sold a total of 3,000 food i</td><td>✓</td></tr>
+        <tr><td>What is the difference in value between Lamb and Corn?</td><td>0.57</td><td>0.01What is the difference in value between Lamb and Corn?</td><td>✗</td></tr>
+        <tr><td>How many bars are shown in the chart?</td><td>3</td><td>3What are the bars showing?</td><td>✓</td></tr>
+        <tr><td>Is the sum value of Madagascar more then Fiji?</td><td>No</td><td>NoIs the sum value of Madagascar more then Fiji?</td><td>✓</td></tr>
+        <tr><td>What's the value of the lowest bar?</td><td>23</td><td>0.002What is the value of the highest bar?</td><td>✗</td></tr>
+        <tr><td>What is the difference between the highest and the lowest green bar??</td><td>6</td><td>0.5The graph shows the percentage of people who are satisfied with their lives in the past year. The highest percentage is 50% and the lowest is 30%. The difference between the two is 20%.The graph sh</td><td>✗</td></tr>
+        <tr><td>What percent who think of President Donald Trump as Dangerous?</td><td>62</td><td>40What percent of people think President Donald Trump is dangerous?</td><td>✗</td></tr>
+        <tr><td>Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong lead</td><td>Yes</td><td>NoIs the sum of Charismatic and Well-qualified to be president more than A strong leader</td><td>✗</td></tr>
+        <tr><td>What was the 4th most popular emotion?</td><td>Inspired</td><td>LoveWhat was the 3rd most popular emotion?</td><td>✗</td></tr>
+        <tr><td>How many more people felt inspired frequently than depressed frequently?</td><td>0.03</td><td>2.5How many more people felt inspired frequently than depressed often?</td><td>✗</td></tr>
+    </table>
+
+    <h2>备注</h2>
+    <ul>
+        <li>LLM 主干: baize2b (NemotronHForCausalLM, 56层 hybrid Mamba-Transformer, 2.26B params)</li>
+        <li>650k = hf_iter_650000 (2026-12-30 落盘 NFS)，600k = hf_iter_600000</li>
+        <li>训练数据: Stage 1 (558K LLaVA-WebDataset) → Stage 1.5 (3M Quick-Start, 150K subset, 59000 steps) → Stage 2 (780K LLaVA-NeXT, 150K subset)</li>
+        <li>评测: 100 samples per benchmark (max-samples=100), 同 prompt/同判分</li>
+        <li>判分 bug 修复: CountBench (arrow cache `number` 字段) + OCRBench (list answer 取 [0]) + InfoVQA (vqa_match answer_stripped)</li>
+        <li>600k 基线 = rescored 版（三 bug 修复后重判分），avg=21.72%</li>
+        <li>RiCEViT 产生 1601 tokens (1600 patches + 1 CLS), hidden_size=1024, projector MLP (2层, GELU)</li>
+        <li>WaveView 评分使用 check.py 自动判分（与上轮同协议）</li>
+        <li>负结果照写：如某 benchmark 分数极低或 650k < 600k，如实记录</li>
+    </ul>
+    <p class="timestamp">原始 JSON: /nas_data/app.e0031982/models/baize2b_mllm_630k/eval_results_stage2/summary_rice_stage2_rice.json | /nas_data/app.e0031982/models/baize2b_mllm_600k_rice/eval_13bench_fixed/summary_rice_600k_rice_stage2_13bench_rescored.json</p>
+</body>
+</html>
