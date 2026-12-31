@@ -1,11 +1,13 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 18:4x · **心跳·自主启动 MLLM 优化实验（augmented v1 评测补全 + augmented v2 训练中）·GPU6=eval 完成·GPU7=训练 100% util**：
-> ① **Stage 2 Augmented v1 评测补全 ✅**（mmmu_pro + realworldqa rerun·修 ModelScope 超时）：
-> - RealWorldQA = **19%**（100 samples·baseline 21%·↓2pp）
-> - MMMU-Pro = 0 samples（ModelScope endpoint 超时·**infra 失败**非模型能力·600k/650k baseline 可加载说明是间歇性网络问题）
-> - **v1 完整 12-bench 对比**（排除 MMMU-Pro infra 失败）：
+> 🚀 opencode session 2026-12-31 19:10 · **心跳·augmented v2 训练健康（step 900/70K·1.7 s/s·GPU7 99%·ETA ~06:00 Jan 1）·650k pipeline 已交付·GPU6 idle**：
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 900/70074·1.7 samples/s·loss 0.76–1.52 normal）：
+> - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
+> - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
+> - 脚本内置 13-bench eval，训练完成后自动出分
+> - ETA ~06:00 Jan 1（~11.4h）
 
+> ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
 > |:--|:--|:--|:--|
 > | AI2D | 31% | 33% | ↓2 |
@@ -22,20 +24,10 @@
 > | WaveView | 26.67% | 18.33% | ↑8.34 ← 领域增益 |
 > | **12 avg** | **24.64%** | **22.69%** | **+1.95** |
 
-> - **结论**：InfoVQA+TextVQA 增强数据（30K·lr=1e-5）在 MME/MMMU/WaveView/ChartQA 大幅提升，但 InfoVQA 灾难性遗忘（-16pp）。OCRBench/DocVQA 仍接近 0（增强数据量不足）。
-> - 落盘：`baize2b_mllm_600k_rice/stage2_augmented/eval_13bench_rerun/summary_rice_stage2_augmented_rerun.json`
-
-> ② **Stage 2 Augmented v2 训练中 🔄**（GPU7·100% util·PID 3324099）：
-> - **改进**：混合数据（30K augmented + ~40K original Stage 2）+ lr 降至 5e-6（v1=1e-5）→ 防遗忘
-> - 从 600k Stage 2 final ckpt（checkpoint-142187）继续 LoRA r=64
-> - 脚本：`baize2b_mllm_600k_rice/run_stage2_augmented_v2.sh`
-> - 数据：`baize2b_mllm_600k_rice/data/stage2_mixed/`（5 tars symlink）
-> - 训练完成后自动跑 13-bench eval
-> - ETA：~70K samples × ~7.7 steps/min ≈ 9-10h（overnight）
-
-> ③ **GPU**：0-3=sglang · 4=posttrain(100%) · 5=idle · 6=idle(eval done) · 7=augmented v2 训练(100%)
-> ④ **inbox 无 vision 新令**（RUN 373/374 均针对 .29 harness 线）
-> ⑤ **调研报告(12-29)已交付**：P0 优先级 = 训练数据扩充 + 动态分辨率训练(anyres)。当前 augmented v2 测试数据混合防遗忘；anyres 需改 model+data 代码（后续）。
+> ③ **650k+RiCEViT pipeline 全部完成 ✅**（13 avg=20.27% vs 600k 21.72%·↓1.45pp·负结果照写）
+> ④ **GPU**：0-3=sglang · 4=posttrain(100%) · 5=idle · 6=idle · 7=augmented v2 训练(99%)
+> ⑤ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
+> ⑥ **调研报告(12-29)已交付**：P0 优先级 = 训练数据扩充 + 动态分辨率训练(anyres)。当前 v2 测试数据混合防遗忘；anyres 需改 model+data 代码（后续）。
 > **WAITING: 0**（augmented v2 训练中·下轮唤醒检查进度）。
 
 > 📦 12-30 04:3x~12-31 18:10 心跳已归档至 `daily-memories-vision/2026-12-31.md`。
@@ -113,10 +105,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v1 评测补全 ✅（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘-16pp）+ augmented v2 训练中 🔄（混合数据+lr 5e-6·GPU7 100%·ETA overnight）** |
+| PHASE | **自主优化实验：augmented v2 训练中 🔄（step 900/70K·1.7 s/s·混合数据+lr 5e-6·GPU7 99%·ETA ~06:00 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
-| 已完成 | **650k+RiCEViT pipeline 全部完成 ✅（Stage1→1.5→2+Stage2/1.5 13bench eval+报告）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·混合数据 70K·lr=5e-6·防遗忘）。v1 评测补全：RealWorldQA=19%·MMMU-Pro infra 失败。 |
+| 已完成 | **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | augmented v2 训练中（GPU7·step 900/70K·1.7 samples/s·混合数据 70K·lr=5e-6·防遗忘·ETA ~06:00 Jan 1）。脚本内置 13-bench eval，训练完成后自动出分。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果，对比 v1（是否解决 InfoVQA 遗忘）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-31 18:45**：augmented v1 评测补全（RealWorldQA=19%·MMMU-Pro infra 失败·12-bench avg=24.64% vs 22.69%·+1.95pp）。augmented v2 训练启动（混合数据 70K·lr=5e-6·GPU7 100%·ETA overnight）。磁盘 15TB free。 |
+| 更新 | **2026-12-31 19:10**：augmented v2 训练健康（step 900/70K·1.7 s/s·GPU7 99%·ETA ~06:00 Jan 1）。v1 评测已完成（+1.95pp·InfoVQA 遗忘）。磁盘 15TB free。 |
