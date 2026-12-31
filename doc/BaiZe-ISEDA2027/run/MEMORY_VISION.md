@@ -1,6 +1,6 @@
    WAITING: 0
 
-> 🚀 opencode session 2026-12-31 23:26 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 28700/70074 41%·1.7 s/s·ETA ~06:00 Jan 1·ckpt-28000@23:17 正常）+ SigLIP2 Stage1.5（GPU6·step 24600/59000 42%·4.2 s/s·loss~1.5-2.5·Stage1.5 ETA ~01:30 Jan 1→auto Stage2→eval·ckpt-24000 正常）**。inbox 无 vision 新令（RUN 374 .29 harness 线·只读诊断）。磁盘 14TB free。
+> 🚀 opencode session 2026-12-31 23:30 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 29200/70074 42%·1.7 s/s·ETA ~05:30 Jan 1·ckpt-28000@23:17 正常）+ SigLIP2 Stage1.5（GPU6·step 25850/59000 44%·4.2 s/s·loss~1.4-2.8·Stage1.5 ETA ~01:40 Jan 1→auto Stage2→eval·ckpt-24000@23:22 正常）**。inbox 无 vision 新令（RUN 374 .29 harness 线·只读诊断）。磁盘 14TB free。
 > ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 4h33m·state Rl·~1.7 s/s·70074 total·ETA ~06:00 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
@@ -117,4 +117,4 @@
 | 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step 28700/70074 41%·1.7 s/s·ETA ~06:00 Jan 1·ckpt-28000@23:17 正常）。SigLIP2 Stage 1.5 训练中（GPU6·PID 3408065·step 24600/59000 42%·4.2 s/s·loss~1.5-2.5·Stage1.5 ETA ~01:30 Jan 1·ckpt-24000 正常·自动接 Stage2→eval）。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2026-12-31 23:20**：双实验并行健康：augmented v2（GPU7·step ~29000/70074 41%·ETA ~05:30 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 23550/59000 40%·Stage1.5 ETA ~01:30 Jan 1）。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2026-12-31 23:30**：双实验并行健康：augmented v2（GPU7·step 29200/70074 42%·ETA ~05:30 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 25850/59000 44%·Stage1.5 ETA ~01:40 Jan 1）。inbox 无 vision 新令。磁盘 14TB free。 |
