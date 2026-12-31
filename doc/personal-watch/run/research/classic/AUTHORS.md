@@ -5,12 +5,7 @@
 >
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
-> **当前计数（2027-01-01 03:xx · r703 · 03:00 时窗）**：作者 **4992** 人（编号最大 **4992**，本轮 **+28**）：`#1671 ReZero is All You Need: Fast Convergence at Large Depth` → 新 **#4965–#4968**（4：Thomas Bachlechner / Bodhisattwa Prasad Majumder / Huanru Henry Mao / Garrison W. Cottrell；既有 #571 Julian McAuley 增补 #1671 代表作）；`#1672 Sparse Autoencoders Find Highly Interpretable Features in Language Models` → 新 **#4969–#4973**（5：Hoagy Cunningham / Aidan Ewart / Logan Riggs / Robert Huben / Lee Sharkey）；`#1673 Text and Code Embeddings by Contrastive Pre-Training` → 新 **#4974–#4992**（19：Arvind Neelakantan / Tao Xu / Raul Puri / Jesse Michael Han / Qiming Yuan / Chris Hallacy / Johannes Heidecke / Pranav Shyam / Boris Power / Tyna Eloundou Nekoul / Girish Sastry / Gretchen Krueger / David Schnurr / Felipe Petroski Such / Kenny Hsu / Madeleine Thompson / Tabarak Khan / Toki Sherbakov / Joanne Jang；既有 #33 Alec Radford / #2905 Jerry Tworek / #2903 Nikolas Tezak / #137 Jong Wook Kim / #3345 Peter Welinder / #3346 Lilian Weng 增补 #1673 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
-> **当前计数（2027-01-01 02:xx · r702 · 02:00 时窗）**：作者 **4964** 人（编号最大 **4964**，本轮 **+13**）：`#1668 A Survey of Transformers` → 新 **#4952 Tianyang Lin / #4953 Yuxin Wang**（2；既有 #3166 Xiangyang Liu / #289 Xipeng Qiu 增补 #1668 代表作）；`#1669 Knowledge distillation: A good teacher is patient and consistent` → 新 **#4954 Amélie Royer / #4955 Larisa Markeeva**（2；既有 #94/#398 Lucas Beyer / #118/#279 Xiaohua Zhai / #2083 Rohan Anil / #3811 Alexander Kolesnikov 增补 #1669 代表作）；`#1670 BloombergGPT: A Large Language Model for Finance` → 新 **#4956–#4964**（9：Shijie Wu / Ozan İrsoy / Steven Lu / Vadim Dabravolski / Mark Dredze / Sebastian Gehrmann / Prabhanjan Kambadur / David Rosenberg / Gideon Mann）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
-> **当前计数（2027-01-01 01:xx · r701 · 01:00 时窗）**：作者 **4951** 人（编号最大 **4951**，本轮 **+10**）：`#1665 Soft Actor-Critic Algorithms and Applications` → 新 **#4942–#4950**（9：Tuomas Haarnoja / Aurick Zhou / Kristian Hartikainen / George Tucker / Sehoon Ha / Jie Tan / Vikash Kumar / Henry Zhu / Abhishek Gupta；既有 #97 Pieter Abbeel / #37 Sergey Levine 增补 #1665 代表作）；`#1666 An overview of gradient descent optimization algorithms` → 0 新（既有 #234 Sebastian Ruder 增补 #1666 代表作）；`#1667 word2vec Parameter Learning Explained` → 新 **#4951 Xin Rong**（1）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
-> **当前计数（2027-01-01 01:0x · r700 · 01:00 时窗）**：作者 **4941** 人（编号最大 **4941**，本轮 **+11**）：`#1662 Efficient Transformers: A Survey` → 0 新（既有 **#1818 Yi Tay / #338 Mostafa Dehghani / #1821 Dara Bahri / #1825 Donald Metzler** 增补 #1662 代表作）；`#1663 Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate` → 新 **#4931–#4938**（8：Tian Liang / Zhiwei He / Wenxiang Jiao / Xing Wang / Yan Wang（⚠️ 与既有 #3281 Yan Wang〔Zhipu AI / CogAgent〕同名不同机构未合并）/ Rui Wang / Shuming Shi / Zhaopeng Tu；既有 #503 Yujiu Yang 增补 #1663 代表作）；`#1664 ANN-Benchmarks` → 新 **#4939–#4941**（3：Martin Aumüller / Erik Bernhardsson / Alexander Faithfull）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
-> **当前计数（2027-01-01 00:1x · r699 · 00:00 时窗）**：作者 **4930** 人（编号最大 **4930**，本轮 **+59**）：A 轨 5 篇 → 新 50 位（`#4872–#4921`：Continual Self-Improvement for Personal Agents `2612.46397` → 新 **#4872–#4876**（5：Junming Liu / Zhicheng Zhang / Gongsheng Li / Yuze Zhao / Yingda Chen）；Patches Hide Tests to Write `2612.46058` → 新 **#4877–#4879**（3：Dian Xie / Weibin Li / Hanchao Yu；既有 #2045 Shikun Feng 增补）；Where Should Capacity Go? `2612.46404` → 新 **#4880 Xinpei Gao**（1）；YuLan-Hybrid `2612.43935` → 新 **#4881–#4916**（36 位贡献者；⚠️ 同名未合并 #4887 Xi Chen〔既有 #2117/#4690〕、#4892 Jie Chen〔既有 #4232〕；既有 #575 Wayne Xin Zhao / #4666 Ji-Rong Wen 增补）；When a Load-Balancing Loss Rewards Dead Experts `2612.49105` → 新 **#4917–#4921**（5：Kehan Liu / Zhaoyun Chen / Jingxi Wu / Xinqi Chen / Xianquan Yan；通讯明文邮箱仅记录））；B 轨 3 篇 → 新 9 位（`#1659` Verilog RTL benchmark `2212.11140` → 新 **#4922 Baleegh Ahmad / #4923 Zhenxing Fan**（2）；`#1660` Inner Monologue `2207.05608` → 新 **#4924–#4930**（7：Ted Xiao / Jonathan Tompson / Yevgen Chebotar / Pierre Sermanet / Noah Brown / Tomas Jackson / Linda Luu）；`#1661` Eyeriss v2 `1807.07928` → 0 新）；既有 **#192/#191/#203/#436/#1810/#497/#3083/#3084/#3124/#3082/#47/#3087/#2410/#3086/#37/#528/#1521/#4375/#1522/#1523/#575/#4666/#2045** 等增补代表作；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 
 
@@ -176,6 +171,11 @@
 
 
 > 📦 早期各轮增量/计数快照（31 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r703 体积滚动归档（2027-01-01）」；原文不改。
+
+> **当前计数（2027-01-01 04:xx · r704 · 04:00 时窗）**：作者 **5002** 人（编号最大 **5002**，本轮 **+10**）：`#1674 Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators` → 新 **#4993 Yann Dubois / #4994 Balázs Galambosi**（2；既有 #62/#524 Percy Liang / #4714 Tatsunori Hashimoto 增补 #1674 代表作）；`#1675 Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs` → 新 **#4995 Miao Xiong / #4996 Zhiyuan Hu / #4997 Xinyang Lu / #4998 Yifei Li / #4999 Jie Fu / #5000 Bryan Hooi**（6；既有 #610 Junxian He 增补 #1675 代表作）；`#1676 M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation` → 新 **#5001 Jianlv Chen / #5002 Kun Luo**（2；既有 #4199 Shitao Xiao / #4201 Peitian Zhang / #4202 Defu Lian / #4200 Zheng Liu 增补 #1676 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
+> 📦 早期各轮计数快照（5 条）已按 §5 体积滚动原样归档 → `AUTHORS_SNAPSHOTS_ARCHIVE.md`「r704 体积滚动归档（2027-01-01）」；原文不改。
+
 
 ## 一、关系网主表
 
@@ -988,7 +988,7 @@
 |:--|:--|
 | 姓名 | Percy Liang |
 | 机构 | **Stanford University**（Computer Science 教授；Stanford NLP / CRFM；X bio 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute, ...`） |
-| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 四作；arXiv:2210.15097v2，ACL 2023）** |
+| 代表论文 | Lost in the Middle（`2307.03172`，**末位作者**）· Marin 开源模型系列（X 自述，未收录为论文条目）· On the Opportunities and Risks of Foundation Models（**#1102** 末位 / 通讯〔共同贡献 *〕；Stanford CRFM/HAI，arXiv:2108.07258v3，214 页） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 四作；arXiv:2210.15097v2，ACL 2023）** · **Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators**（**#1674** 四作；COLM 2024，arXiv:2404.04475v2） |
 | 邮箱 | **未找到**（本人主页 <https://cs.stanford.edu/~pliang/> 实测 `HTTP 200` / 4,395 B，页内**无可读邮箱**；`profiles.stanford.edu/percy-liang` 实测 `200` / 17,851 B，仅见**他人**信箱（页面维护者）⇒ 按令**不猜**） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（实测 `HTTP 200` / 4,395 B，2026-11-12 21:0x） |
 | X 账号 | **@percyliang**（核验：`x_fetch.py` 实测 `200`，`og:description` 自述 `professor of computer science @Stanford @stanfordnlp, co-founder of @togethercompute`） |
@@ -7262,7 +7262,7 @@
 |:--|:--|
 | 姓名 | Percy Liang（`语言=英文(判据=given name Percy 非拼音、无中文主页信号 + 机构 Stanford 美国；英文兜底)`） |
 | 机构 | **Stanford University**（Sophia `2305.14342` 第 4 作者；ICLR 2024） |
-| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 四作；arXiv:2210.15097v2，ACL 2023）** |
+| 代表论文 | Sophia: A Scalable Stochastic Second-order Optimizer for LM Pre-training（arXiv `2305.14342`，B 轨 **#558**，第 4 作者，ICML/ICLR 2024；共 5 位，一作 Hong Liu）· 另有 CRAFT / HELM 等基础模型评测工作（未逐一核） · **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU（#1438 十一作；ICML 2023，arXiv:2303.06865v2）** · **Understanding Black-box Predictions via Influence Functions（#1627 二作；ICML 2017 pp.1885–1894，arXiv:1703.04730v3）** · **Contrastive Decoding: Open-ended Text Generation as Optimization（#1630 四作；arXiv:2210.15097v2，ACL 2023）** · **Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators**（**#1674** 四作；COLM 2024，arXiv:2404.04475v2） |
 | 邮箱 | **A 级** `pliang@cs.stanford.edu`（arXiv `2305.14342` PDF 首页明文 `{hliu99, zhiyuanli, dlwh, pliang, tengyuma}@cs.stanford.edu`；2026-12-02 09:0x 复核 PDF `200` / 3,204,564 B / `%PDF-` / `pdftotext`） |
 | 主页 | <https://cs.stanford.edu/~pliang/>（`200`，本人页；未见本人 X 外链） |
 | X 账号 | **`@percyliang`**（**X 单源**：<https://x.com/percyliang> 只读 `<title>Percy Liang (@percyliang) / X</title>`，姓名精确匹配，2026-12-02；本人主页无 X 外链 ⇒ 未双源） |
@@ -8381,7 +8381,7 @@
 |:--|:--|
 | 姓名 | Junxian He（中文名何俊贤；拼音姓名族属 ⇒ 中文写信） |
 | 机构 | **香港科技大学 HKUST**（本人主页 `jxhe.github.io`；邮箱域 `cse.ust.hk`） |
-| 代表论文 | **AgentBoard**（`2401.13178`，B 轨 **#647**，末位资深作者 / 通讯方向，NeurIPS 2024 Oral）；另见其 LLM reasoning / agent 方向工作 |
+| 代表论文 | **AgentBoard**（`2401.13178`，B 轨 **#647**，末位资深作者 / 通讯方向，NeurIPS 2024 Oral）；另见其 LLM reasoning / agent 方向工作 · **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 六作/†；ICLR 2024，arXiv:2306.13063v2） |
 | 邮箱 | **junxianh@cse.ust.hk**（A 级：本人主页 <https://jxhe.github.io/> `mailto:` 明文，2026-12-06 实测 `HTTP 200`） |
 | 主页 | <https://jxhe.github.io/>（2026-12-06 实测 `200`） |
 | X 账号 | **@junxian_he**（`x.com/junxian_he` 经代理 `200`，`og:title` = `Junxian He (@junxian_he) on X` ⇒ 姓名一致） |
@@ -55845,7 +55845,7 @@
 |:--|:--|
 | 姓名 | Shitao Xiao（`语言=中文(判据=拼音姓名族属 + 中国 Beijing Academy of AI (BAAI) 机构；未发信)`） |
 | 机构 | 论文时 Beijing Academy of AI (BAAI)〔PDF v5 首页〕；现况未核 |
-| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 共同一作；SIGIR 2024，DOI `10.1145/3626772.3657878`，arXiv:2309.07597v5） |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 共同一作；SIGIR 2024，DOI `10.1145/3626772.3657878`，arXiv:2309.07597v5） · **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**（**#1676** 二作；Findings of ACL 2024，arXiv:2402.03216v5） |
 | 邮箱 | PDF v5 首页明文 `stxiao@baai.ac.cn`（2024 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55860,7 +55860,7 @@
 |:--|:--|
 | 姓名 | Zheng Liu（`语言=中文(判据=拼音姓名族属 + 中国 Beijing Academy of AI (BAAI) 机构；⚠️ 常见同名，本条仅对应 C-Pack #1537；未发信)`） |
 | 机构 | 论文时 Beijing Academy of AI (BAAI)〔PDF v5 首页〕；现况未核 |
-| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 共同一作；SIGIR 2024，arXiv:2309.07597v5） |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 共同一作；SIGIR 2024，arXiv:2309.07597v5） · **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**（**#1676** 六作；Findings of ACL 2024，arXiv:2402.03216v5） |
 | 邮箱 | PDF v5 首页明文 `zhengliu1026@gmail.com`（2024 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55875,7 +55875,7 @@
 |:--|:--|
 | 姓名 | Peitian Zhang（`语言=中文(判据=拼音姓名族属 + 中国 Renmin University of China / BAAI 机构；未发信)`） |
 | 机构 | 论文时 Renmin University of China / Beijing Academy of AI (BAAI)〔PDF v5 首页〕；现况未核 |
-| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 三作；SIGIR 2024，arXiv:2309.07597v5） |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 三作；SIGIR 2024，arXiv:2309.07597v5） · **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**（**#1676** 三作；Findings of ACL 2024，arXiv:2402.03216v5） |
 | 邮箱 | PDF v5 首页明文 `namespace.pt@gmail.com`（2024 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -55890,7 +55890,7 @@
 |:--|:--|
 | 姓名 | Defu Lian（`语言=中文(判据=拼音姓名族属 + 中国 USTC 机构；未发信)`） |
 | 机构 | 论文时 USTC〔PDF v5 首页〕；现况未核 |
-| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 五作；SIGIR 2024，arXiv:2309.07597v5） |
+| 代表论文 | C-Pack: Packed Resources For General Chinese Embeddings（**#1537** 五作；SIGIR 2024，arXiv:2309.07597v5） · **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**（**#1676** 五作；Findings of ACL 2024，arXiv:2402.03216v5） |
 | 邮箱 | PDF v5 首页明文 `liandefu@ustc.edu.cn`（2024 旧邮箱，仅记录不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62821,7 +62821,7 @@
 |:--|:--|
 | 姓名 | Tatsunori Hashimoto（`语言=日本語(判据=日文姓名族属 + Stanford University；未发信)`） |
 | 机构 | 论文时 Stanford University〔PDF v2 首页〕；现况未核 |
-| 代表论文 | Contrastive Decoding: Open-ended Text Generation as Optimization（**#1630** 共 8 位；arXiv:2210.15097v2，ACL 2023） |
+| 代表论文 | Contrastive Decoding: Open-ended Text Generation as Optimization（**#1630** 共 8 位；arXiv:2210.15097v2，ACL 2023） · **Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators**（**#1674** 末位作者；COLM 2024，arXiv:2404.04475v2） |
 | 邮箱 | `thashim@stanford.edu`（PDF v2 首页明文）（仅记录；未发信） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -66837,5 +66837,155 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点同 #1673；未发信：xianlun 无中文版（`/abs/2201.10005` 等 404 已核）+ PDF 仅通讯明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4993. Yann Dubois（待跟踪（只建档）· Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators #1674 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yann Dubois（`语言=法文称谓问候+英文正文(判据=法文姓名族属 Dubois + Stanford；不因美国机构判英文)；未发信`） |
+| 机构 | Stanford University（PDF v2 首页）；现况未核 |
+| 代表论文 | **Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators**（**#1674** 一作；COLM 2024，arXiv:2404.04475v2） |
+| 邮箱 | PDF v2 无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1674；未发信：xianlun 无中文版（`/abs/2404.04475` 等 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4994. Balázs Galambosi（待跟踪（只建档）· Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators #1674 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Balázs Galambosi（`语言=英文兜底(判据=匈牙利姓名族属 + Independent Researcher；非表列语种)；未发信`） |
+| 机构 | Independent Researcher（PDF v2 首页）；现况未核 |
+| 代表论文 | **Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators**（**#1674** 二作；COLM 2024，arXiv:2404.04475v2） |
+| 邮箱 | PDF v2 无个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1674；未发信：xianlun 无中文版（`/abs/2404.04475` 等 404 已核）+ PDF 无个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4995. Miao Xiong（待跟踪（只建档）· Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs #1675 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Miao Xiong（`语言=中文(判据=拼音姓名族属 + NUS；不因新加坡/英文论文判英文)；未发信`） |
+| 机构 | National University of Singapore（PDF v2 首页）；现况未核 |
+| 代表论文 | **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 一作；ICLR 2024，arXiv:2306.13063v2） |
+| 邮箱 | PDF v2 首页明文 `miao.xiong@u.nus.edu`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1675；未发信：xianlun 无中文版（`/abs/2306.13063` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 4996. Zhiyuan Hu（待跟踪（只建档）· Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs #1675 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiyuan Hu（`语言=中文(判据=拼音姓名族属 + NUS；不因新加坡/英文论文判英文)；未发信`） |
+| 机构 | National University of Singapore（PDF v2 首页）；现况未核 |
+| 代表论文 | **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 二作；ICLR 2024，arXiv:2306.13063v2） |
+| 邮箱 | PDF v2 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1675；未发信：xianlun 无中文版（`/abs/2306.13063` 等 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4997. Xinyang Lu（待跟踪（只建档）· Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs #1675 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xinyang Lu（`语言=中文(判据=拼音姓名族属 + NUS；不因新加坡/英文论文判英文)；未发信`） |
+| 机构 | National University of Singapore（PDF v2 首页）；现况未核 |
+| 代表论文 | **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 三作；ICLR 2024，arXiv:2306.13063v2） |
+| 邮箱 | PDF v2 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1675；未发信：xianlun 无中文版（`/abs/2306.13063` 等 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4998. Yifei Li（待跟踪（只建档）· Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs #1675 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yifei Li（`语言=中文(判据=拼音姓名族属 + EPFL；不因瑞士机构判英文)；未发信`） |
+| 机构 | École Polytechnique Fédérale de Lausanne, Switzerland（PDF v2 首页）；现况未核 |
+| 代表论文 | **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 四作；ICLR 2024，arXiv:2306.13063v2） |
+| 邮箱 | PDF v2 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1675；未发信：xianlun 无中文版（`/abs/2306.13063` 等 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 4999. Jie Fu（待跟踪（只建档）· Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs #1675 五作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jie Fu（`语言=中文(判据=拼音姓名族属 + HKUST；不因香港/英文论文判英文)；未发信`） |
+| 机构 | The Hong Kong University of Science and Technology（PDF v2 首页）；现况未核 |
+| 代表论文 | **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 五作；ICLR 2024，arXiv:2306.13063v2） |
+| 邮箱 | PDF v2 首页未列个人明文邮箱（不猜） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1675；未发信：xianlun 无中文版（`/abs/2306.13063` 等 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+
+### 5000. Bryan Hooi（待跟踪（只建档）· Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs #1675 七作/†（共同指导））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Bryan Hooi（`语言=英文兜底(判据=名 Bryan 英文 + 姓 Hooi 中文方言拼音歧义 + NUS；判据冲突)；未发信`） |
+| 机构 | National University of Singapore（PDF v2 首页）；现况未核 |
+| 代表论文 | **Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in LLMs**（**#1675** 七作/†（共同指导）；ICLR 2024，arXiv:2306.13063v2） |
+| 邮箱 | PDF v2 首页明文 `bhooi@comp.nus.edu.sg`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1675；未发信：xianlun 无中文版（`/abs/2306.13063` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5001. Jianlv Chen（待跟踪（只建档）· M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation #1676 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Jianlv Chen（`语言=中文(判据=拼音姓名族属 + USTC；不因英文论文判英文)；未发信`） |
+| 机构 | University of Science and Technology of China（PDF v5 首页）；现况未核 |
+| 代表论文 | **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**（**#1676** 一作；Findings of ACL 2024，arXiv:2402.03216v5） |
+| 邮箱 | PDF v5 首页明文 `chenjianlv@mail.ustc.edu.cn`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1676；未发信：xianlun 无中文版（`/abs/2402.03216` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
+
+---
+
+### 5002. Kun Luo（待跟踪（只建档）· M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation #1676 四作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Kun Luo（`语言=中文(判据=拼音姓名族属 + BAAI；不因英文论文判英文)；未发信`） |
+| 机构 | Beijing Academy of Artificial Intelligence (BAAI)（PDF v5 首页）；现况未核 |
+| 代表论文 | **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**（**#1676** 四作；Findings of ACL 2024，arXiv:2402.03216v5） |
+| 邮箱 | PDF v5 首页明文 `luokun695@gmail.com`〔仅记录；未发信〕 |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点同 #1676；未发信：xianlun 无中文版（`/abs/2402.03216` 等 404 已核）+ PDF 明文邮箱仅记录 ⇒ 只建档。 |
 
 ---
