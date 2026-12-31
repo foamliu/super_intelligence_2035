@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 01:21 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 40000/70074 57%·ckpt-40000@01:12·ETA ~06:00 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·step 54000/59000 92%·ckpt-54000@01:19·Stage1.5 ETA ~01:37 Jan 1→auto Stage2(150K·~10h)→eval×2）**。inbox 无 vision 新令。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
+> 🚀 opencode session 2027-01-01 01:26 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 40000/70074 57%·ckpt-40000@01:12·ETA ~06:00 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·step 55650/59000 94%·~4.2 samples/s·ETA ~01:39 Jan 1→auto Stage2(150K·~10h)→eval×2）**。inbox 无 vision 新令（RUN 374 目标 .29 harness·非本线）。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
 > ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 40000/70074 57%·~1.75 steps/s·ckpt-40000@01:12·ETA ~06:00 Jan 1·auto 13-bench eval 后·loss ~1.5 波动正常·GPU7 100% util 29GB）：
 > ② **SigLIP2 Stage 1.5 训练中** 🔄（GPU6·PID 3408065·step 54000/59000 92%·~4.76 steps/s·ckpt-54000@01:19·Stage1.5 ETA ~01:37 Jan 1→自动接 Stage2(150K·~10h)→13 bench eval×2）：
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断 harness loop）
