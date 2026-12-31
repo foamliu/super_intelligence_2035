@@ -1,16 +1,16 @@
   WAITING: 0
 
-> 🚀 opencode session 2026-12-31 20:30 · **心跳·双实验并行健康推进：augmented v2 训练（GPU7·step 10000/70K·14.3%·100%·ETA ~07:20 Jan 1）+ SigLIP2 Stage 1 训练（GPU6·step 1500/11994·12.5%·100%·Stage1 ETA ~22:06）**：
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·etime 1h54m·step 10000/70074·~1.54 steps/s·checkpoint-10000 @20:24·GPU7 24.8GB/100%·ETA ~07:20 Jan 1）：
+> 🚀 opencode session 2026-12-31 20:38 · **心跳·双实验并行健康推进：augmented v2 训练（GPU7·step 11250/70K·16.1%·100%·1.7 samples/s·ETA ~06:15 Jan 1）+ SigLIP2 Stage 1 训练（GPU6·step 3130/11994·26.1%·100%·5.8 samples/s·Stage1 ETA ~21:03）**：
+> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 11250/70074·1.7 samples/s·loss 0.9–3.4 noisy normal·LR 4.69e-06·GPU7 28.3GB/99%·ETA ~06:15 Jan 1）：
 > - 混合数据（30K augmented + ~40K original Stage2）+ lr=5e-6（v1=1e-5）→ 防 InfoVQA 遗忘
 > - 从 600k Stage2 final ckpt（checkpoint-142187）继续 LoRA r=64
 > - 脚本内置 13-bench eval，训练完成后自动出分
-> ② **SigLIP2 Stage 1 训练健康** 🔄（GPU6·PID 3368886·etime 23min·step 1500/11994·~88 steps/min·GPU6 18.5GB/100%）：
+> ② **SigLIP2 Stage 1 训练健康** 🔄（GPU6·PID 3368886·step 3130/11994·5.8 samples/s·loss 2.4–5.0 projector align 正常·LR 8.41e-04·GPU6 13.8GB/97%·Stage1 ETA ~21:03）：
 > - SigLIP2-so400m-patch16-384（576 patches·hidden=1152）·全 pipeline：Stage1→1.5(59000 max)→2→13 bench eval×2
 > - 对比目标：600k+RiCEViT avg=21.72%·调研报告 P1 方向：SigLIP2 有 OCR/文档 dense feature 改进（arXiv:2502.14786）
 > - 已加 siglip2 代码支持：train.py/model.py/eval_rice.py 新增 `siglip2` type
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线）
-> ④ **GPU**：0-3=sglang · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1(100%) · 7=augmented v2(100%)
+> ④ **GPU**：0-3=sglang · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1(97%) · 7=augmented v2(99%)
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
