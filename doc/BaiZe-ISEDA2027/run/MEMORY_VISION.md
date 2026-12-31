@@ -1,14 +1,14 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 02:00 · **心跳·双 pipeline 正常推进·SigLIP2 Stage2 仍在加载模型（NFS 读取中·GPU6=0MiB·D state）+ augmented v2 step 43800/70074 62.5%（1.7 s/s·ETA ~06:00 Jan 1·auto eval 后）**。inbox 无 vision 新令。
-> ① **SigLIP2 Stage 2 加载中** 🔄（GPU6·PID 3551306·D state·VmRSS 928MB·128 threads·log=0 bytes·01:44 启动·NFS 读模型权重中·Stage1.5 avg loss=1.7215·ckpt-59000·150K samples·ETA ~11:30 Jan 1→auto 13-bench eval×2）：
-> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 43800/70074 62.5%·1.7 s/s·loss 0.17-3.47 波动正常·ETA ~06:00 Jan 1·auto 13-bench eval 后）：
-> ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断）
-> ④ **GPU**：0-3=sglang(99%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage2 加载中(0MiB) · 7=augmented v2(100%, 28.5GB)
+> 🚀 opencode session 2027-01-01 02:30 · **心跳·双 pipeline 正常推进·SigLIP2 Stage2 模型已加载、正在读 203GB 数据集（R state·4.4GB read·GPU6=5.6GB）+ augmented v2 step 44250/70074 63.1%（1.7 s/s·ETA ~06:12 Jan 1·auto eval 后）**。inbox 无 vision 新令。
+> ① **SigLIP2 Stage 2 数据加载中** 🔄（GPU6·PID 3551306·R state·VmRSS 14.4GB·195 threads·模型+projector 已加载·正在读 stage2 数据 203GB/160 files·rchar=33.7GB·01:44 启动·Stage1.5 avg loss=1.7215·ckpt-59000·150K samples·训练步数尚未出现·auto 13-bench eval×2 后）：
+> ② **Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 44250/70074 63.1%·1.7 s/s·loss 0.33-6.4 波动正常·ETA ~06:12 Jan 1·auto 13-bench eval 后·ckpt-44000 已存）：
+> ③ **inbox 无 vision 新令**（RUN 374 = .29 harness 线只读诊断）
+> ④ **GPU**：0-3=sglang(99%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage2 数据加载(5.6GB·0% util) · 7=augmented v2(99%, 31GB)
 > ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 295GB free
-> ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/Design2Code/MobileViT/多视图一致性）为通用参考，当前 MLLM 训练阶段无直接可执行项
+> ⑥ **research daily 12-31 已扫**：vision 相关建议（VLM 隐写检测/Design2Code 视觉-代码对齐）为通用参考，当前 MLLM 训练阶段无直接可执行项
 
-> 📦 01:45 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同上轮·无变化）。
+> 📦 02:00 心跳已归档至 `daily-memories-vision/2026-12-31.md`（内容同上轮·无变化）。
 
 > ② **Augmented v1 评测补全 ✅**（12-bench avg=24.64% vs baseline 22.69%·+1.95pp·InfoVQA 遗忘 -16pp·MME +24pp·WaveView +8.34pp）：
 > | Benchmark | aug v1 | 600k baseline | Δ |
@@ -108,10 +108,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：SigLIP2 Stage2 训练中 🔄（GPU6·PID 3551306·加载中·ETA ~11:30 Jan 1）+ augmented v2 训练中 🔄（GPU7·step 43150/70074 61%·ETA ~06:00 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：SigLIP2 Stage2 数据加载中 🔄（GPU6·PID 3551306·R state·模型已加载·读 203GB 数据集）+ augmented v2 训练中 🔄（GPU7·step 44250/70074 63.1%·ETA ~06:12 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
 | 已完成 | **SigLIP2 Stage1.5 完成 ✅（avg loss=1.7215）** · **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | SigLIP2 Stage 2 训练启动中（GPU6·PID 3551306·150K samples·ETA ~11:30 Jan 1·auto eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·step 43150/70074 61%·~1.7 samples/s·ETA ~06:00 Jan 1·auto eval 后）。 |
-| 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 当前动作 | SigLIP2 Stage 2 数据加载中（GPU6·PID 3551306·模型+projector 已加载·读 203GB stage2 数据·R state·auto eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·step 44250/70074 63.1%·1.7 s/s·ETA ~06:12 Jan 1·auto eval 后·ckpt-44000 已存）。 |
+| 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 Stage2 数据加载完成后开始训练（150K samples→auto 13-bench eval×2）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 01:45**：SigLIP2 Stage1.5 完成✅（avg loss=1.7215·13991.5s）→Stage2 已启动（PID 3551306·加载中）。augmented v2 step 43150/70074 61%·ETA ~06:00 Jan 1。双 pipeline auto-eval 已确认。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2027-01-01 02:30**：SigLIP2 Stage2 模型+projector 已加载（R state·14.4GB RSS·正在读 203GB 数据集·rchar=33.7GB）。augmented v2 step 44250/70074 63.1%·ETA ~06:12 Jan 1。inbox 无 vision 新令（RUN 374 = .29 harness 只读）。磁盘 14TB free。 |
