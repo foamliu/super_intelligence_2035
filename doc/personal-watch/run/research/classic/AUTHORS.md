@@ -987,7 +987,7 @@
 |:--|:--|
 | 姓名 | Danqi Chen（陈丹琦） |
 | 机构 | **Princeton University**（Princeton Language and Intelligence / CS；X bio 自证 `Associate professor @princetonPLI @PrincetonCS`） |
-| 代表论文 | SimPO（`2405.14734`，**三作 / 通讯**）· 另：SimCSE / REALM 等（本线未逐条核验，不引用）· **Fine-Tuning Language Models with Just Forward Passes（MeZO）**（**#1131** 六作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 代表论文 | SimPO（`2405.14734`，**三作 / 通讯**）· 另：SimCSE / REALM 等（本线未逐条核验，不引用）· **Fine-Tuning Language Models with Just Forward Passes（MeZO）**（**#1131** 六作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） · **Making Pre-trained Language Models Better Few-shot Learners（LM-BFF）**（**#1632** 通讯；ACL 2021，arXiv:2012.15723v2） |
 | 邮箱 | **danqic@cs.princeton.edu**（来源：本人主页 <https://www.cs.princeton.edu/~danqic/> 明文，2026-11-12 18:0x 实测 `HTTP 200` / 4,734 B；**非论文 PDF 旧地址**） |
 | 主页 | <https://www.cs.princeton.edu/~danqic/>（实测 `HTTP 200` / 4,734 B，主页外链即 `twitter.com/danqi_chen`） |
 | X 账号 | **@danqi_chen**（核验：`x_fetch.py` 实测 `200`，`og:description` = `Associate professor @princetonPLI @PrincetonCS` ⇒ 身份可证） |
@@ -1412,7 +1412,7 @@
 |:--|:--|
 | 姓名 | Timo Schick（按英文写） |
 | 机构 | Meta AI（FAIR，Toolformer 发表时；个人页未写当前机构 ⇒ **不代填**） |
-| 代表论文 | Toolformer（arXiv `2302.04761`，B 轨 #83，一作） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 六作；arXiv:2208.03299v3，2022，Meta AI） |
+| 代表论文 | Toolformer（arXiv `2302.04761`，B 轨 #83，一作） · **Atlas: Few-shot Learning with Retrieval Augmented Language Models**（**#1294** 六作；arXiv:2208.03299v3，2022，Meta AI） · **It's Not Just Size That Matters: Small Language Models Are Also Few-Shot Learners（PET/iPET）**（**#1633** 一作；NAACL 2021，arXiv:2009.07118v2） |
 | 邮箱 | **未找到**（个人主页 `timoschick.com` 实测 `HTTP 200` / 7,311 B，**无 `mailto:` / 无邮箱文本** ⇒ 不猜） |
 | 主页 | <https://timoschick.com>（实测 `HTTP 200` / 7,311 B） |
 | X 账号 | **@timo_schick**（双重核验：本人主页 `href="https://twitter.com/timo_schick"` + X 页存在且 bio 为 `NLP Researcher`；⚠️ bio 泛化，故同时记录主页链接作为身份证据） |
@@ -24648,7 +24648,7 @@
 |:--|:--|
 | 姓名 | Tianyu Gao（`语言=中文(判据=拼音姓名族属 + 美国 Princeton 机构；未发信)`） |
 | 机构 | 论文时 Princeton University〔PDF 首页〕；现况未核 |
-| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 二作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） |
+| 代表论文 | Fine-Tuning Language Models with Just Forward Passes（MeZO）（**#1131** 二作；NeurIPS 36:53038–53075，2023，arXiv:2305.17333v3） · **Making Pre-trained Language Models Better Few-shot Learners（LM-BFF）**（**#1632** 一作；ACL 2021，arXiv:2012.15723v2） |
 | 邮箱 | PDF 首页明文 2024 旧邮箱 `tianyug@princeton.edu`（仅记录，不用于联系） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -49733,7 +49733,7 @@
 |:--|:--|
 | 姓名 | Fei Huang（`语言=中文(判据=拼音姓名族属 + 中国 DAMO Academy, Alibaba Group 机构)；未发信`） |
 | 机构 | 论文时 DAMO Academy, Alibaba Group〔PDF v3 首页〕；现况未核 |
-| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 17 作者；arXiv:2304.14178v3） |
+| 代表论文 | mPLUG-Owl: Modularization Empowers Large Language Models with Multimodality（**#1475** 第 17 作者；arXiv:2304.14178v3） · **RRHF: Rank Responses to Align Language Models with Human Feedback**（**#1634** 末位；NeurIPS 2023，arXiv:2304.05302v3） |
 | 邮箱 | PDF v3 首页未见个人明文邮箱（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -62946,4 +62946,96 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：弱监督预训练（35 亿 Instagram 图 + 1.7 万 hashtag；ResNeXt-101 32×48d 829M；ImageNet 85.4% / COCO 45.2 AP；hashtag engineering；10%/25% 噪声 <1%/~2% 损失；ECCV 2018） → serves vision / data / pretrain / SLM / harness / zhulong；未发信：xianlun 无中文版 + 通讯/明文邮箱仅记录 ⇒ 只建档。 |
+
+
+### 4720. Adam Fisch（待跟踪（只建档）· LM-BFF #1632 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Adam Fisch（`语言=英文(判据=英文姓名族属 + 美国 MIT 机构；未发信)`） |
+| 机构 | 论文时 Massachusetts Institute of Technology（CSAIL）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | Making Pre-trained Language Models Better Few-shot Learners（LM-BFF）（**#1632** 二作；ACL 2021，pp.3816–3830，DOI `10.18653/v1/2021.acl-long.295`，arXiv:2012.15723v2） |
+| 邮箱 | PDF v2 首页明文 `fisch@csail.mit.edu`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：LM-BFF（prompt-based 微调 + 自动模板 + 动态示例；K=16/32；最高 +30% / 平均 +11%；ACL 2021） → serves posttrain / SLM / data / harness / zhulong；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4721. Hinrich Schütze（待跟踪（只建档）· PET #1633 末位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hinrich Schütze（`语言=德语称谓问候+英文正文(判据=德国姓名族属 + 德国 LMU Munich 机构；未发信)`） |
+| 机构 | 论文时 LMU Munich（Center for Information and Language Processing）〔PDF v2 首页〕；现况未核 |
+| 代表论文 | It's Not Just Size That Matters: Small Language Models Are Also Few-Shot Learners（PET/iPET）（**#1633** 末位；NAACL 2021，pp.2339–2352，DOI `10.18653/v1/2021.naacl-main.185`，arXiv:2009.07118v2） |
+| 邮箱 | PDF v2 首页未列个人邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：PET/iPET（cloze pattern 微调 + 迭代自训练；ALBERT 223M；SuperGLUE 32 例 avg 74.0/75.4 超 GPT-3 71.8；NAACL 2021） → serves SLM / posttrain / data / harness / zhulong；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
+
+### 4722. Zheng Yuan（待跟踪（只建档）· RRHF #1634 一作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zheng Yuan（`语言=中文(判据=拼音姓名族属 + 中国 Alibaba DAMO Academy 机构；未发信)`） |
+| 机构 | 论文时 Alibaba DAMO Academy〔PDF v3 首页〕；现况未核 |
+| 代表论文 | RRHF: Rank Responses to Align Language Models with Human Feedback（**#1634** 一作；NeurIPS 2023，pp.10935–10950，DOI `10.52202/075280-0482`，arXiv:2304.05302v3） |
+| 邮箱 | PDF v3 首页明文 `yuanzheng.yuanzhen@alibaba-inc.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RRHF（ranking loss 替代 PPO；1–2 模型 vs 4 模型；HH 数据集 Alpaca-RRHF_DP −1.03 / _SP −0.96；人工 59/30/11 vs 数据集、27/48/25 vs PPO；best-of-n 学习；NeurIPS 2023） → serves posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4723. Hongyi Yuan（待跟踪（只建档）· RRHF #1634 二作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Hongyi Yuan（`语言=中文(判据=拼音姓名族属 + 中国 Alibaba DAMO / 清华机构；未发信)`） |
+| 机构 | 论文时 Alibaba DAMO Academy / Tsinghua University〔PDF v3 首页〕；现况未核 |
+| 代表论文 | RRHF: Rank Responses to Align Language Models with Human Feedback（**#1634** 二作；NeurIPS 2023，pp.10935–10950，DOI `10.52202/075280-0482`，arXiv:2304.05302v3） |
+| 邮箱 | PDF v3 首页明文 `yuanhy20@mails.tsinghua.edu.cn`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RRHF（ranking loss 替代 PPO；1–2 模型 vs 4 模型；HH 数据集 Alpaca-RRHF_DP −1.03 / _SP −0.96；best-of-n 学习；NeurIPS 2023） → serves posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4724. Chuanqi Tan（待跟踪（只建档）· RRHF #1634 三作）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Chuanqi Tan（`语言=中文(判据=拼音姓名族属 + 中国 Alibaba DAMO Academy 机构；未发信)`） |
+| 机构 | 论文时 Alibaba DAMO Academy〔PDF v3 首页〕；现况未核 |
+| 代表论文 | RRHF: Rank Responses to Align Language Models with Human Feedback（**#1634** 三作；NeurIPS 2023，pp.10935–10950，DOI `10.52202/075280-0482`，arXiv:2304.05302v3） |
+| 邮箱 | PDF v3 首页明文 `chuanqi.tcq@alibaba-inc.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RRHF（ranking loss 替代 PPO；1–2 模型 vs 4 模型；HH 数据集；best-of-n 学习；NeurIPS 2023） → serves posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版 + 明文邮箱仅记录 ⇒ 只建档。 |
+
+### 4725. Wei Wang（待跟踪（只建档）· RRHF #1634 第 4 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wei Wang（`语言=中文(判据=拼音姓名族属 + 中国 Alibaba DAMO Academy 机构；未发信)`） |
+| 机构 | 论文时 Alibaba DAMO Academy〔PDF v3 首页〕；现况未核 |
+| 代表论文 | RRHF: Rank Responses to Align Language Models with Human Feedback（**#1634** 第 4 位；NeurIPS 2023，pp.10935–10950，DOI `10.52202/075280-0482`，arXiv:2304.05302v3） |
+| 邮箱 | PDF v3 首页未列个人邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RRHF（ranking loss 替代 PPO；1–2 模型 vs 4 模型；HH 数据集；best-of-n 学习；NeurIPS 2023） → serves posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。（⚠️ 常见姓名，未与 AUTHORS.md 其他同名条目合并。） |
+
+### 4726. Songfang Huang（待跟踪（只建档）· RRHF #1634 第 5 位）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Songfang Huang（`语言=中文(判据=拼音姓名族属 + 中国 Alibaba DAMO Academy 机构；未发信)`） |
+| 机构 | 论文时 Alibaba DAMO Academy〔PDF v3 首页〕；现况未核 |
+| 代表论文 | RRHF: Rank Responses to Align Language Models with Human Feedback（**#1634** 第 5 位；NeurIPS 2023，pp.10935–10950，DOI `10.52202/075280-0482`，arXiv:2304.05302v3） |
+| 邮箱 | PDF v3 首页未列个人邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：RRHF（ranking loss 替代 PPO；1–2 模型 vs 4 模型；HH 数据集；best-of-n 学习；NeurIPS 2023） → serves posttrain / data / harness / zhulong / SLM；未发信：xianlun 无中文版 + 无邮箱 ⇒ 只建档。 |
 

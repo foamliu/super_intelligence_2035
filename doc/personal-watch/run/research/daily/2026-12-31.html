@@ -900,8 +900,63 @@
   <tr><td>r688 增量</td><td>B 轨 +3 → 1631（#1629 MedPrompt / #1630 Contrastive Decoding / #1631 Weakly Supervised Pretraining）；OpenAlex 3/3 <code>200</code>（810 / 1,022 / 1,694，直连 <code>--noproxy '*'</code>）；Crossref 1/3 <code>200</code>（#1630 134 / #1631 680；#1629 arXiv DOI 404）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 取得（#1629 21 页 / 8,525 词 / 1,103,969 B；#1630 25 页 / 15,947 词 / 1,564,656 B；#1631 23 页 / 10,531 词 / 1,009,041 B；均 <code>&lt;5MB</code> 仅 /tmp）；归档 #1626–#1628 全文 → <code>PAPERS_SNAPSHOTS_ARCHIVE.md</code>（1,739,127 → 1,761,993 B）；作者网 +22 → 4719（X 252；新增 #4698–#4719）；<code>PAPERS.md</code> <b>5,153,685 B</b> &lt; 5 MiB（余 89,195 B）；<code>AUTHORS.md</code> <b>4,963,871 B</b>；xianlun 无中文版（#1629/#1630/#1631 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
 </table>
 
+
+<h3 class="sec">r690 增量经典论文（B 轨 +3 → 1634 · #1632–#1634）</h3>
+
+<div class="card">
+  <h4>#1632 Making Pre-trained Language Models Better Few-shot Learners <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Tianyu Gao · Adam Fisch · Danqi Chen（Princeton University / MIT）</td></tr>
+    <tr><th>出处</th><td>ACL-IJCNLP 2021，pp.3816–3830，DOI <code>10.18653/v1/2021.acl-long.295</code>（OpenAlex conference-paper W3173777717；Crossref 704）；arXiv:2012.15723v2（2020-12-31 / v2 2021-06-02，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>2,718</b>（W3173777717）· Crossref <b>704</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>LM-BFF</b>：prompt-based 微调 + 自动模板搜索（T5 生成候选模板并过滤）+ 动态/选择性示例选择（按相似度挑 demos 而非随机 32 例），用 RoBERTa-large / BERT-large 等小模型在 K=16/32 例下做 few-shot。相对标准微调最高 <b>30%</b> 绝对提升、平均 <b>11%</b>；RoBERTa-large 仅 32 例在多数二分类句任务约 <b>90%</b>。局限：作者自报、未复现；主要英文分类/回归；模板与示例有额外开销。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain（主）低资源下游三档对照（标准微调 / prompt / prompt+动态示例） · SLM（主）小模型 few-shot 与蒸馏并列 · data（主）模板库与示例索引、防测试集泄漏 · harness（主）登记 K/模板/verbalizer/示例选取/种子方差 · zhulong（次）训练与模板搜索成本分列 · pretrain/vision/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1633 It's Not Just Size That Matters: Small Language Models Are Also Few-Shot Learners <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Timo Schick · Hinrich Schütze（LMU Munich / Sulzer GmbH）</td></tr>
+    <tr><th>出处</th><td>NAACL-HLT 2021，pp.2339–2352，DOI <code>10.18653/v1/2021.naacl-main.185</code>（OpenAlex conference-paper W3085177480；Crossref 311）；arXiv:2009.07118v2（2020-09-15 / v2 2021-04-12，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>1,330</b>（W3085177480）· Crossref <b>311</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>PET / iPET</b>：把任务改写为含任务描述的 <b>cloze 题</b>（多 pattern/verbalizer），用 MLM 掩码位置预测标签词并梯度微调；iPET 用模型软标签在未标注数据上多轮自训练。SuperGLUE 仅 <b>32</b> 例：<b>ALBERT-xxlarge-v2（223M）</b> avg PET <b>74.0</b> / iPET <b>75.4</b>，超 175B GPT-3（<b>71.8</b>），参数量少约 <b>785×</b>；相对同量级 GPT-3 Med 平均 +18；与全量 SOTA 89.3 仍有差距。局限：作者自报、未复现；依赖手工 pattern；主要英文分类。</td></tr>
+    <tr><th>与我们工作的关系</th><td>SLM（主）小模型 + cloze 微调 vs GPT 式 in-context 对照 · posttrain（主）32 标注 vs +iPET 自训练对照 · data（主）32 例采样种子、未标注池、软标签阈值与过滤 · harness（主）固定 32 例种子与 pattern 集合、多次方差、区分训练/调用预算 · zhulong（次）223M vs 175B 成本分列 · pretrain/vision/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h4>#1634 RRHF: Rank Responses to Align Language Models with Human Feedback without tears <span class="tag b">经典</span></h4>
+  <table class="kv">
+    <tr><th>作者/机构</th><td>Zheng Yuan · Hongyi Yuan · Chuanqi Tan 等 6 位（Alibaba DAMO Academy / Tsinghua University）</td></tr>
+    <tr><th>出处</th><td>NeurIPS 2023，pp.10935–10950，DOI <code>10.52202/075280-0482</code>（OpenAlex conference-paper W7133240289；Crossref 34）；arXiv:2304.05302v3（2023-04-11 / v3 2023-10-07，cs.CL）</td></tr>
+    <tr><th>被引</th><td>OpenAlex <b>749</b>（W7133240289）· Crossref <b>34</b> · Semantic Scholar <code>429</code>（查询日 2026-12-31，禁跨源比较）— ≥500 ✔（按 OpenAlex）</td></tr>
+    <tr><th>一句话贡献</th><td>提出 <b>RRHF</b>：对同 query 的多响应用长度归一化对数概率打分，与人工/奖励模型排序做 <b>ranking loss</b>（外加最高奖励响应的 SFT 交叉熵）。替代 PPO：不需 critic/value、不需 KL 参考模型、离线采样，训练只需 <b>1–2 个模型</b>（PPO 需 4 个）。HH 数据集 Alpaca-7B/LLaMA：Alpaca-RRHF_DP 平均 reward <b>−1.03</b>（3 次 −1.01/−1.02/−1.05）、_SP <b>−0.96</b>；人工评测 vs 数据集好响应 <b>59/30/11</b>（win/tie/lose）、vs PPO <b>27/48/25</b>；迭代 RRHF_IP-2 对 RRHF_DP 0/90/10；本质 <b>best-of-n learner</b>；模型可当 reward model（对照 gptj-rm-static 68.49%）。局限：作者自报、未复现；依赖采样质量；主要英文 HH 对话。</td></tr>
+    <tr><th>与我们工作的关系</th><td>posttrain（主）SFT vs PPO vs RRHF（DP/SP）×迭代 1–2 轮对照 · data（主）偏好样本来源（self/other-LLM/human）、采样温度/top-p/n、长度归一化与去重 · harness（主）对齐评测卡登记代理奖励、PPL、人工 win/tie/lose 协议与基线 · zhulong（主）驻留模型数×显存、在线生成 vs 离线采样成本 · SLM（次）7B 级小规模复现与 reward hacking 风险 · pretrain/vision/designflow：无直接建议（显式「无」）。</td></tr>
+  </table>
+</div>
+
+<h3 class="sec">r690 增量建议（B 轨 #1632–#1634）</h3>
+<table class="lines">
+  <tr><th>线</th><th>可执行建议（r690 增量）</th></tr>
+  <tr><td><b>pretrain</b></td><td>无直接建议（显式写「无」；三篇均为小样本微调/自训练/偏好对齐，不涉及预训练语料或优化器）。</td></tr>
+  <tr><td><b>vision</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>harness</b></td><td>① few-shot 评测卡登记 K（16/32）、prompt 模板/verbalizer、示例选取方式（随机 vs 相似度检索）、随机种子与多次重复均值/方差（#1632/#1633）；② 对齐评测卡同时登记代理奖励模型名称/版本、perplexity、人工 win/tie/lose 协议与基线（#1634）；③ 区分「训练预算」与「API 调用预算」，避免跨预算比较（#1633/#1634）。</td></tr>
+  <tr><td><b>data</b></td><td>① 建任务模板库与示例索引（向量模型/切分/k/去重入 manifest），示例库与测试集严格隔离（#1632）；② 低资源自训练记录未标注池来源/去重、软标签置信阈值与每轮新增样本（#1633）；③ 偏好数据登记每条来源（self/other-LLM/human）、采样温度/top-p/n、长度归一化与去重（#1634）。</td></tr>
+  <tr><td><b>zhulong</b></td><td>① 成本表分列「模型参数量×训练步数/显存」「prompt/模板搜索」「API 调用 tokens×次数」，报告精度-成本曲线（#1632/#1633）；② 对齐训练分列驻留模型数×显存、在线生成 tokens vs 离线采样提前成本（#1634）。</td></tr>
+  <tr><td><b>designflow</b></td><td>无直接建议（显式写「无」）。</td></tr>
+  <tr><td><b>posttrain</b></td><td>① 低资源下游建立标准微调 vs prompt 微调 vs prompt+动态示例三档对照（#1632）；② 低资源任务做「仅 32 标注」vs「+iPET 自训练」对照，固定迭代轮数/置信阈值/每轮样本数（#1633）；③ 对齐做 SFT vs PPO vs RRHF（DP/SP 采样）×迭代 1–2 轮对照，固定采样策略与长度归一化（#1634）。</td></tr>
+  <tr><td><b>SLM</b></td><td>① 小模型（RoBERTa/BERT 量级）+ prompt 模板作为基线与蒸馏并列，记录可训练参数量/显存/延迟（#1632）；② 223M ALBERT cloze 微调 vs GPT 式 in-context few-shot 同题对照（#1633）；③ 7B 级小模型小规模复现 RRHF 对照，记录奖励模型来源与 reward hacking 风险（#1634）。</td></tr>
+</table>
+
+<h3 class="sec">附 · r690 增量核验</h3>
+<table class="lines">
+  <tr><th>项目</th><th>结果</th></tr>
+  <tr><td>r690 增量</td><td>B 轨 +3 → 1634（#1632 LM-BFF / #1633 PET / #1634 RRHF）；OpenAlex 3/3 <code>200</code>（2,718 / 1,330 / 749，直连 <code>--noproxy '*'</code>）；Crossref 3/3 <code>200</code>（#1632 704 / #1633 311 / #1634 34）；S2 3/3 <code>429</code>；arXiv API 3/3 <code>200</code> + atom；abs 3/3 <code>200</code>；PDF 3/3 取得（#1632 15 页 / 9,673 词 / 1,441,484 B；#1633 14 页 / 9,956 词 / 468,372 B；#1634 16 页 / 8,803 词 / 676,973 B；均 <code>&lt;5MB</code> 仅 /tmp）；作者网 +7 → 4726（X 252；新增 #4720–#4726；既有 #1849/#58/#90/#3768 增补代表作）；<code>PAPERS.md</code> <b>5,172,222 B</b> &lt; 5 MiB（余 70,658 B）；<code>AUTHORS.md</code> <b>4,971,799 B</b>；xianlun 无中文版（#1632/#1633/#1634 的 /abs 与 v1/v2 均 404）⇒ 不发信；DO_NOT_EMAIL 0 命中；IMAP 117 无增；发信 +0 → 413。</td></tr>
+</table>
+
 <footer>
-  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 13:0x CST（r674–r688 · 00:00–13:00 时窗）
+  research 线 · <code>research/daily/2026-12-31.html</code> ｜ ⚠️ 推荐 = 待读线索，非结论；数字为作者自报、本线未复现 ｜   生成：2026-12-31 15:1x CST（r674–r690 · 00:00–15:00 时窗）
 </footer>
 </div>
 </body>
