@@ -1,10 +1,10 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 01:35 · **心跳·双实验并行健康推进：augmented v2（GPU7·step 42000/70074 60%·ckpt-42000@~01:20·ETA ~05:30 Jan 1·auto eval 后）+ SigLIP2 Stage1.5（GPU6·step 57800/59000 98%·~4.2 samples/s·ETA ~01:50 Jan 1→auto Stage2(150K·~10h)→eval×2）**。inbox 无 vision 新令（RUN 374 目标 .29 harness·非本线）。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
-> ① **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 42000/70074 60%·~1.75 steps/s·ckpt-42000@~01:20·ETA ~05:30 Jan 1·auto 13-bench eval 后·loss ~1.5 波动正常·GPU7 99% util 22GB·有 OOM warning 但非致命·进程存活）：
-> ② **SigLIP2 Stage 1.5 即将完成** 🔄（GPU6·PID 3408065·step 57800/59000 98%·~4.2 samples/s·Stage1.5 ETA ~01:50 Jan 1→自动接 Stage2(150K·~10h)→13 bench eval×2）：
+> 🚀 opencode session 2027-01-01 01:45 · **心跳·SigLIP2 Stage1.5 完成✅→Stage2 已启动🔄（GPU6·PID 3551306·加载中）+ augmented v2 训练中🔄（GPU7·step 43150/70074 61%·ETA ~06:00 Jan 1·auto eval 后）**。inbox 无 vision 新令。磁盘 14TB free。双 pipeline auto-eval 配置已确认。
+> ① **SigLIP2 Stage 1.5 完成 ✅ → Stage 2 启动** 🔄（GPU6·PID 3551306·Stage1.5 avg loss=1.7215·耗时 13991.5s·ckpt-59000 已存 stage1.5_final/·Stage2 加载模型/数据中·150K samples·ETA ~11:30 Jan 1→auto 13-bench eval×2）：
+> ② **Stage 2 Augmented v2 训练中** 🔄（GPU7·PID 3324099·step 43150/70074 61%·~1.7 samples/s·ETA ~06:00 Jan 1·auto 13-bench eval 后·loss 波动正常·run_stage2_augmented_v2.sh 含 auto-eval）：
 > ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线·只读诊断 harness loop）
-> ④ **GPU**：0-3=sglang(94%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage1.5(86%) · 7=augmented v2(99%)
+> ④ **GPU**：0-3=sglang(94%) · 4=posttrain(100%) · 5=idle · 6=SigLIP2 Stage2 启动中 · 7=augmented v2(100%)
 > ⑤ **磁盘**：/nas_data 14TB avail（89% used）·本地盘 295GB free
 > ⑥ **research daily 12-31 已扫**：vision 相关建议（隐写检测/Design2Code 视觉-代码对齐/MobileViT 轻量编码器/多视图一致性）为通用参考，当前 MLLM 训练阶段无直接可执行项
 
@@ -108,10 +108,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：augmented v2 训练中 🔄（GPU7·step 42000/70074 60%·ETA ~05:30 Jan 1）+ SigLIP2 Stage 1.5 即将完成 🔄（GPU6·step 57800/59000 98%·ETA ~01:50 Jan 1→auto Stage2→eval）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **自主优化实验：SigLIP2 Stage2 训练中 🔄（GPU6·PID 3551306·加载中·ETA ~11:30 Jan 1）+ augmented v2 训练中 🔄（GPU7·step 43150/70074 61%·ETA ~06:00 Jan 1）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
 | WAITING | 0 |
-| 已完成 | **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | augmented v2 训练中（GPU7·PID 3324099·step 42000/70074 60%·~1.75 steps/s·ETA ~05:30 Jan 1·auto eval 后）。SigLIP2 Stage 1.5 即将完成（GPU6·PID 3408065·step 57800/59000 98%·~4.2 samples/s·ETA ~01:50 Jan 1·自动接 Stage2(150K·~10h)→eval）。 |
+| 已完成 | **SigLIP2 Stage1.5 完成 ✅（avg loss=1.7215）** · **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | SigLIP2 Stage 2 训练启动中（GPU6·PID 3551306·150K samples·ETA ~11:30 Jan 1·auto eval×2 后）。augmented v2 训练中（GPU7·PID 3324099·step 43150/70074 61%·~1.7 samples/s·ETA ~06:00 Jan 1·auto eval 后）。 |
 | 下一步 | augmented v2 完成后检查 13-bench 结果（是否解决 InfoVQA 遗忘）。SigLIP2 pipeline 三阶段完成后 13-bench 评测出分（对比 600k+RiCEViT avg=21.72%）。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 01:35**：双实验并行健康：augmented v2（GPU7·step 42000/70074 60%·ETA ~05:30 Jan 1）+ SigLIP2 Stage1.5（GPU6·step 57800/59000 98%·ETA ~01:50 Jan 1）。双 pipeline auto-eval 配置已确认。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2027-01-01 01:45**：SigLIP2 Stage1.5 完成✅（avg loss=1.7215·13991.5s）→Stage2 已启动（PID 3551306·加载中）。augmented v2 step 43150/70074 61%·ETA ~06:00 Jan 1。双 pipeline auto-eval 已确认。inbox 无 vision 新令。磁盘 14TB free。 |
