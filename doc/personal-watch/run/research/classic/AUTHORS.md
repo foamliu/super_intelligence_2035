@@ -6,6 +6,8 @@
 > 🔴 **找 X 的铁律（不猜）**：只登记**能从可访问页面读到**的 handle（作者本人主页 `href`，并用 X 页 `og:description` 二次核对身份）；**读不到 = 写「未找到 X」**。
 > 🚫 不许猜 handle（猜错会 follow 到无关账号，比不 follow 更糟）。X.com 自 **2026-11-11 12:4x** 起经本机 Mihomo 代理**只读可达**；**follow 仍需登录态 ⇒ 未自动执行**（0 follow，未假装）。
 > **当前计数（2026-12-31 23:0x · r698 · 23:00 时窗）**：作者 **4871** 人（编号最大 **4871**，本轮 **+29**）：`#1656 Waymo Open Dataset` → 新 **#4843–#4863**（21：Pei Sun / Henrik Kretzschmar / Xerxes Dotiwalla / Aurélien Chouard / Vijaysai Patnaik / Paul Tsui / James Guo / Yin Zhou（⚠️ 与既有 #4543 Yin Zhou〔Apple/VoxelNet〕同名不同机构未合并）/ Yuning Chai / Benjamin Caine / Jiquan Ngiam / Hang Zhao / Aleksei Timofeev / Scott Ettinger / Maxim Krivokon / Amy Gao / Aditya Joshi / Sheng Zhao（⚠️ 与既有 #2679 Sheng Zhao〔Microsoft〕同名不同机构未合并）/ Shuyang Cheng / Yu Zhang（⚠️ 与既有 #2001 Yu Zhang〔Google/Conformer〕同名不同机构未合并）/ Dragomir Anguelov；既有 #1167 Vijay Vasudevan / #2002 Wei Han / #605 Jonathon Shlens / #1157 Zhifeng Chen 增补 #1656 代表作）；`#1657 Video Swin Transformer` → 新 **#4864 Stephen Lin**（1；既有 #161 Ze Liu / #2999 Jia Ning / #2916 Yue Cao / #2998 Yixuan Wei / #2915 Zheng Zhang / #2093 Han Hu 增补 #1657 代表作）；`#1658 OmniQuant` → 新 **#4865–#4871**（7：Wenqi Shao / Mengzhao Chen / Zhaoyang Zhang / Peng Xu（⚠️ 与既有 #3085 Peng Xu〔Robotics at Google / Code as Policies〕同名不同机构未合并）/ Lirui Zhao / Zhiqian Li / Kaipeng Zhang；既有 #2271 Peng Gao / #2276 Yu Qiao / #534 Ping Luo 增补 #1658 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+> **当前计数（2027-01-01 01:0x · r700 · 01:00 时窗）**：作者 **4941** 人（编号最大 **4941**，本轮 **+11**）：`#1662 Efficient Transformers: A Survey` → 0 新（既有 **#1818 Yi Tay / #338 Mostafa Dehghani / #1821 Dara Bahri / #1825 Donald Metzler** 增补 #1662 代表作）；`#1663 Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate` → 新 **#4931–#4938**（8：Tian Liang / Zhiwei He / Wenxiang Jiao / Xing Wang / Yan Wang（⚠️ 与既有 #3281 Yan Wang〔Zhipu AI / CogAgent〕同名不同机构未合并）/ Rui Wang / Shuming Shi / Zhaopeng Tu；既有 #503 Yujiu Yang 增补 #1663 代表作）；`#1664 ANN-Benchmarks` → 新 **#4939–#4941**（3：Martin Aumüller / Erik Bernhardsson / Alexander Faithfull）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
+
 > **当前计数（2027-01-01 00:1x · r699 · 00:00 时窗）**：作者 **4930** 人（编号最大 **4930**，本轮 **+59**）：A 轨 5 篇 → 新 50 位（`#4872–#4921`：Continual Self-Improvement for Personal Agents `2612.46397` → 新 **#4872–#4876**（5：Junming Liu / Zhicheng Zhang / Gongsheng Li / Yuze Zhao / Yingda Chen）；Patches Hide Tests to Write `2612.46058` → 新 **#4877–#4879**（3：Dian Xie / Weibin Li / Hanchao Yu；既有 #2045 Shikun Feng 增补）；Where Should Capacity Go? `2612.46404` → 新 **#4880 Xinpei Gao**（1）；YuLan-Hybrid `2612.43935` → 新 **#4881–#4916**（36 位贡献者；⚠️ 同名未合并 #4887 Xi Chen〔既有 #2117/#4690〕、#4892 Jie Chen〔既有 #4232〕；既有 #575 Wayne Xin Zhao / #4666 Ji-Rong Wen 增补）；When a Load-Balancing Loss Rewards Dead Experts `2612.49105` → 新 **#4917–#4921**（5：Kehan Liu / Zhaoyun Chen / Jingxi Wu / Xinqi Chen / Xianquan Yan；通讯明文邮箱仅记录））；B 轨 3 篇 → 新 9 位（`#1659` Verilog RTL benchmark `2212.11140` → 新 **#4922 Baleegh Ahmad / #4923 Zhenxing Fan**（2）；`#1660` Inner Monologue `2207.05608` → 新 **#4924–#4930**（7：Ted Xiao / Jonathan Tompson / Yevgen Chebotar / Pierre Sermanet / Noah Brown / Tomas Jackson / Linda Luu）；`#1661` Eyeriss v2 `1807.07928` → 0 新）；既有 **#192/#191/#203/#436/#1810/#497/#3083/#3084/#3124/#3082/#47/#3087/#2410/#3086/#37/#528/#1521/#4375/#1522/#1523/#575/#4666/#2045** 等增补代表作；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
 
 > **当前计数（2026-12-31 22:0x · r697 · 22:00 时窗）**：作者 **4842** 人（编号最大 **4842**，本轮 **+20**）：`#1653 SemDeDup` → 新 **#4823–#4825**（3：Amro Abbas / Kushal Tirumala / Dániel Simig；既有 #3815 Surya Ganguli / #1913 Ari S. Morcos 增补 #1653 代表作）；`#1654 DeepSeek-Coder-V2` → 新 **#4826–#4833**（8：Runxin Xu / Wangding Zeng / Zihui Gu / Zhibin Gou / Aixin Liu / Xuan Lu / Qinyu Chen / Yukun Li（DeepSeek-AI；⚠️ 与既有 #2044 Yukun Li（ERNIE）同名不同机构未合并）；既有 #82/#2884/#240/#2849/#2868/#241/#2860/#2812/#2839/#2802/#2865/#2806/#2809/#2875/#2842/#2862/#2914/#2819/#2855/#2850/#2803/#2861/#2816/#2869/#2810/#2814/#2857/#2807/#2825/#2880/#2847/#2838/#2828 增补 #1654 代表作）；`#1655 Qwen2-Audio` → 新 **#4834–#4842**（9：Yunfei Chu / Jin Xu / Qian Yang / Haojie Wei / Xipin Wei / Zhifang Guo / Yichong Leng / Yuanjun Lv / Jinzheng He；既有 #135 Junyang Lin / #2967 Chang Zhou / #3097 Jingren Zhou 增补 #1655 代表作）；均只建档，X 未找到（不猜）；X 已核验 **252** 不变。
@@ -4899,7 +4901,7 @@
 |:--|:--|
 | 姓名 | Mostafa Dehghani（`语言=英文(判据=姓名族属波斯/伊朗，不属中/日/韩；机构 Google DeepMind ⇒ 英文)`） |
 | 机构 | **Google DeepMind**（论文署名时为 Google Research / Brain；本轮**未独立核验当前人员页**） |
-| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`）· **Long Range Arena: A Benchmark for Efficient Transformers**（**#1124** 二作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） · **Universal Transformers（#1363，一作〔共同一作 *〕；ICLR 2019，arXiv:1807.03819v3）** |
+| 代表论文 | **UL2: Unifying Language Learning Paradigms**（`2205.05131`，B 轨 #371，共同一作 / 第二作者）；ViViT: A Video Vision Transformer（**#1101** 二作〔共同一作 *〕；ICCV 2021 pp.6816–6826，arXiv:2103.15691v2，DOI `10.1109/ICCV48922.2021.00676`）· **Long Range Arena: A Benchmark for Efficient Transformers**（**#1124** 二作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） · **Universal Transformers（#1363，一作〔共同一作 *〕；ICLR 2019，arXiv:1807.03819v3）** · **Efficient Transformers: A Survey（#1662，第 2 作者；ACM Computing Surveys 2022，vol.55 no.6 pp.1–28，DOI 10.1145/3530811，arXiv:2009.06732v3）** |
 | 邮箱 | **dehghani@google.com**（来源：ar5iv 全文 `2205.05131` `200` / 633,921 B 首页明文，出现 **6** 次；⚠️ **单源、2022 年论文页地址**，未找到独立主页二次核实 ⇒ 发信前须再核） |
 | 主页 | **未找到**（`mostafadehghani.com` 实测 `200` 但为**同名商业站**（`/business/`、`/contact/`），非研究者本人 ⇒ 不采用、不引用其 `contact@` 地址） |
 | X 账号 | **未找到**（`x.com/m_dehghani` 经代理 `200` 但 `og:description` = `1 followers · 3 following` ⇒ 判为他人账号；不记、不猜） |
@@ -7050,7 +7052,7 @@
 |:--|:--|
 | 姓名 | Yujiu Yang（杨余久；`语言=中文(判据=拼音姓名可还原中文名 + 清华大学深圳机构)`） |
 | 机构 | **Tsinghua University, Shenzhen International Graduate School**（CRITIC `2305.11738` 通讯作者 / 第 5 作者；ICLR 2024；一作 = Zhibin Gou） |
-| 代表论文 | CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing（arXiv `2305.11738`，B 轨 **#536**，**通讯作者**；共 7 位） |
+| 代表论文 | CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing（arXiv `2305.11738`，B 轨 **#536**，**通讯作者**；共 7 位） · **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate（#1663，第 7 作者 / 通讯†；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4）** |
 | 邮箱 | **PDF 首页单源** `yang.yujiu@sz.tsinghua.edu.cn`（arXiv PDF `2305.11738v4` 首页明文；2026-12-01 12:0x 复核，PDF `200` / 1,581,312 B / `%PDF-`；未用猜测地址） |
 | 主页 | **未核到可核个人主页**（不猜域名） |
 | X 账号 | **未找到 X**（不猜 handle） |
@@ -24252,7 +24254,7 @@
 |:--|:--|
 | 姓名 | Yi Tay（`语言=中文(判据=华人姓名族属〔Tay 为闽南语姓氏罗马化 + Yi〕 + Google Research 美国机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 一作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 一作〔共同一作 *〕；ICLR 2021，arXiv:2011.04006v1） · **Efficient Transformers: A Survey（#1662，一作；ACM Computing Surveys 2022，vol.55 no.6 pp.1–28，DOI 10.1145/3530811，arXiv:2009.06732v3）** |
 | 邮箱 | PDF 首页 2020 旧邮箱 `yitay@google.com`（仅记录，不用于联系）；未找到 A 级现行明文邮箱 |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24291,7 +24293,7 @@
 |:--|:--|
 | 姓名 | Dara Bahri（`语言=英文(判据=非中/日/韩姓名族属 + Google Research 美国机构；英文兜底；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 五作；ICLR 2021，arXiv:2011.04006v1） |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 五作；ICLR 2021，arXiv:2011.04006v1） · **Efficient Transformers: A Survey（#1662，第 3 作者；ACM Computing Surveys 2022，vol.55 no.6 pp.1–28，DOI 10.1145/3530811，arXiv:2009.06732v3）** |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -24343,7 +24345,7 @@
 |:--|:--|
 | 姓名 | Donald Metzler（`语言=英文(判据=英语姓名族属 + Google Research 美国机构；未发信)`） |
 | 机构 | 论文时 Google Research〔PDF 首页 / OpenAlex〕；现况未核 |
-| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 末位；ICLR 2021，arXiv:2011.04006v1） |
+| 代表论文 | Long Range Arena: A Benchmark for Efficient Transformers（**#1124** 末位；ICLR 2021，arXiv:2011.04006v1） · **Efficient Transformers: A Survey（#1662，末位；ACM Computing Surveys 2022，vol.55 no.6 pp.1–28，DOI 10.1145/3530811，arXiv:2009.06732v3）** |
 | 邮箱 | PDF 首页未见邮箱明文（不猜） |
 | 主页 | 未找到可访问现行个人页（不猜） |
 | X 账号 | 未找到 X（不猜） |
@@ -65986,5 +65988,160 @@
 | X 账号 | 未找到 X（不猜） |
 | 状态 | **待跟踪（只建档）** |
 | 备注 | 新收 B 论文作者；价值点：Inner Monologue（闭环语言反馈：success detection/scene description/object recognition/human feedback；冻结 LLM 无需训练；Ravens + UR5e + 移动操作 120 evals；Object+Success 真实拾放 20%→90%；有扰动移动操作 30.8%→60.4%）→ serves harness / vision / zhulong / posttrain / data / pretrain / SLM / designflow；未发信：xianlun 无中文版（`/abs/2207.05608`、`v1`–`v4` 404 已核）+ 无 A 级现行邮箱 ⇒ 只建档。 |
+
+---
+
+### 4931. Tian Liang（待跟踪（只建档）· Multi-Agent Debate #1663 第 1 作者（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Tian Liang（`语言=中文(判据=中文姓名族属 + Tsinghua University / Tencent AI Lab)；未发信`） |
+| 机构 | 论文时 Tsinghua University / Tencent AI Lab（PDF v4 首页及脚注：实习期间完成）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 1 作者（共同一作 *）；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | PDF v4 首页明文 `liangt21@mails.tsinghua.edu.cn`（组合记法，仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+### 4932. Zhiwei He（待跟踪（只建档）· Multi-Agent Debate #1663 第 2 作者（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhiwei He（`语言=中文(判据=中文姓名族属 + Shanghai Jiao Tong University)；未发信`） |
+| 机构 | 论文时 Shanghai Jiao Tong University（PDF v4 首页及脚注：实习期间完成）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 2 作者（共同一作 *）；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | PDF v4 首页明文 `zwhe.cs@sjtu.edu.cn`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+### 4933. Wenxiang Jiao（待跟踪（只建档）· Multi-Agent Debate #1663 第 3 作者（共同一作 *））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Wenxiang Jiao（`语言=中文(判据=中文姓名族属 + Tencent AI Lab)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab（PDF v4 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 3 作者（共同一作 *）；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | PDF v4 首页明文 `joelwxjiao@tencent.com`（组合记法，仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+### 4934. Xing Wang（待跟踪（只建档）· Multi-Agent Debate #1663 第 4 作者（通讯 †））
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Xing Wang（`语言=中文(判据=中文姓名族属 + Tencent AI Lab)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab（PDF v4 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 4 作者 / 通讯†；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | PDF v4 首页明文 `brightxwang@tencent.com`（组合记法，仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+### 4935. Yan Wang（待跟踪（只建档）· Multi-Agent Debate #1663 第 5 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Yan Wang（`语言=中文(判据=中文姓名族属 + Tencent AI Lab)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab（PDF v4 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 5 作者；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 仅列组合邮箱（不含个人） ⇒ 只建档。 ⚠️ 与既有 #3281 Yan Wang（Zhipu AI / CogAgent）同名不同机构，未合并。 |
+
+---
+### 4936. Rui Wang（待跟踪（只建档）· Multi-Agent Debate #1663 第 6 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Rui Wang（`语言=中文(判据=中文姓名族属 + Shanghai Jiao Tong University)；未发信`） |
+| 机构 | 论文时 Shanghai Jiao Tong University（PDF v4 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 6 作者；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 |
+
+---
+### 4937. Shuming Shi（待跟踪（只建档）· Multi-Agent Debate #1663 第 8 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Shuming Shi（`语言=中文(判据=中文姓名族属 + Tencent AI Lab)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab（PDF v4 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 8 作者；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | 未找到个人明文邮箱（不猜；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 未列个人明文邮箱 ⇒ 只建档。 ⚠️ 与既有 #140 Shuming Ma 不是同一人。 |
+
+---
+### 4938. Zhaopeng Tu（待跟踪（只建档）· Multi-Agent Debate #1663 第 9 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Zhaopeng Tu（`语言=中文(判据=中文姓名族属 + Tencent AI Lab)；未发信`） |
+| 机构 | 论文时 Tencent AI Lab（PDF v4 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **Encouraging Divergent Thinking in Large Language Models through Multi-Agent Debate**（**#1663** 第 9 作者；EMNLP 2024 pp.17889–17904，DOI 10.18653/v1/2024.emnlp-main.992，arXiv:2305.19118v4） |
+| 邮箱 | PDF v4 首页明文 `zptu@tencent.com`（组合记法，仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：MAD（DoT 问题定义；双辩手 tit-for-tat + judge/adaptive break；Common MT 与 Counter-Intuitive AR；GPT-3.5+MAD Lexical 82.0/70.9/3.78 超 GPT-4 82.0/70.1/3.41；反直觉 AR 26.0→37.0；同源 judge 偏置；EMNLP 2024） → serves harness / posttrain / pretrain / data / zhulong / SLM；未发信：xianlun 无中文版（`/abs/2305.19118`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 |
+
+---
+### 4939. Martin Aumüller（待跟踪（只建档）· ANN-Benchmarks #1664 第 1 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Martin Aumüller（`语言=英文(判据=德文姓名族属 + 丹麦 IT University of Copenhagen，判据冲突 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 IT University of Copenhagen, Denmark（PDF v2 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms**（**#1664** 第 1 作者；SISAP 2017 / Information Systems 2020 vol.87 101374，DOI 10.1016/j.is.2019.02.006，arXiv:1807.05614v2） |
+| 邮箱 | PDF v2 首页明文 `maau@itu.dk`（组合记法，仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANN-Benchmarks（内存 ANN 标准基准；7 数据集 SIFT/GIST/GLOVE/NYTimes/Rand-Euclidean/SIFT-Hamming/Word2Bits；14 实现；recall 与 (1+ε)-recall + QPS/索引大小/建索引时间；YAML 参数网格 + Docker 隔离；HNSW 在 GLOVE 最快、Rand-Euclidean 失效 0.86；SISAP 2017 / Information Systems 2020） → serves data / harness / zhulong / pretrain / SLM / vision / posttrain；未发信：xianlun 无中文版（`/abs/1807.05614`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 若发信按令加母语称谓（德文姓名族属，机构丹麦，判据冲突）。 |
+
+---
+### 4940. Erik Bernhardsson（待跟踪（只建档）· ANN-Benchmarks #1664 第 2 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Erik Bernhardsson（`语言=英文(判据=北欧/瑞典姓名族属 + 美国 Better Inc.，判据冲突 ⇒ 英文兜底)；未发信`） |
+| 机构 | 论文时 Better Inc.（PDF v2 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms**（**#1664** 第 2 作者；SISAP 2017 / Information Systems 2020 vol.87 101374，DOI 10.1016/j.is.2019.02.006，arXiv:1807.05614v2） |
+| 邮箱 | PDF v2 首页明文 `mail@erikbern.com`（仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANN-Benchmarks（内存 ANN 标准基准；7 数据集 SIFT/GIST/GLOVE/NYTimes/Rand-Euclidean/SIFT-Hamming/Word2Bits；14 实现；recall 与 (1+ε)-recall + QPS/索引大小/建索引时间；YAML 参数网格 + Docker 隔离；HNSW 在 GLOVE 最快、Rand-Euclidean 失效 0.86；SISAP 2017 / Information Systems 2020） → serves data / harness / zhulong / pretrain / SLM / vision / posttrain；未发信：xianlun 无中文版（`/abs/1807.05614`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 若发信按令加母语称谓（北欧姓名族属，判据冲突）。 |
+
+---
+### 4941. Alexander Faithfull（待跟踪（只建档）· ANN-Benchmarks #1664 第 3 作者）
+
+| 字段 | 内容 |
+|:--|:--|
+| 姓名 | Alexander Faithfull（`语言=英文(判据=英语姓名族属 + 丹麦 IT University of Copenhagen)；未发信`） |
+| 机构 | 论文时 IT University of Copenhagen, Denmark（PDF v2 首页）〔PDF 首页〕；现况未核 |
+| 代表论文 | **ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms**（**#1664** 第 3 作者；SISAP 2017 / Information Systems 2020 vol.87 101374，DOI 10.1016/j.is.2019.02.006，arXiv:1807.05614v2） |
+| 邮箱 | PDF v2 首页明文 `alef@itu.dk`（组合记法，仅记录；未发信） |
+| 主页 | 未找到可访问现行个人页（不猜） |
+| X 账号 | 未找到 X（不猜） |
+| 状态 | **待跟踪（只建档）** |
+| 备注 | 新收 B 论文作者；价值点：ANN-Benchmarks（内存 ANN 标准基准；7 数据集 SIFT/GIST/GLOVE/NYTimes/Rand-Euclidean/SIFT-Hamming/Word2Bits；14 实现；recall 与 (1+ε)-recall + QPS/索引大小/建索引时间；YAML 参数网格 + Docker 隔离；HNSW 在 GLOVE 最快、Rand-Euclidean 失效 0.86；SISAP 2017 / Information Systems 2020） → serves data / harness / zhulong / pretrain / SLM / vision / posttrain；未发信：xianlun 无中文版（`/abs/1807.05614`、`v1`–`v4` 404 已核）+ PDF 仅论文首页明文邮箱 ⇒ 只建档。 |
 
 ---
