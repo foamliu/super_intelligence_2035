@@ -1,4 +1,5 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
+> 🎯 **12-31 08:4x · 里程碑：TB2.1 16 组 harbor 重启续跑（16/16 活）+ ADB 全量 50×4 已起 3/4 模型（12 harbor 活）**。**TB2.1**：harbor master 曾全死（~12-30 23:08 起停摆 ~9.5h，根因=任务容器被 SIGKILL(137) + harbor `docker compose down` "did not receive exit event" → **infra 非 429 非能力**，pretrain loadavg 83-89 + ~85 并发 docker 容器挤压）→ 写 `launch_tb21_resume_harbor.sh`（**只重启 harbor、不动 gw_proxy 9200-9215、不 truncate usage jsonl**）→ 16/16 harbor 活、08:46 新 result.json=断点续跑生效。**ADB 全量**：canary5 实测 **2/4 臂 reward=1.0**（opencode✅ pi✅ / qiming 0.0 / cline 0.0，qiming/cline 真求解 ~1h 无异常无 timeout=真实能力，非 harness 缺陷；**纠正前记「canary5 4/4 reward=1.0」不实**）→ 已起 3/4 模型全量（ds-pro 9280 / kimi 9290 / glm 9294，各 4 臂×50 题，12 harbor 活，preflight PASS）。**flash 429 仍持续**：API probe 报「额度用完 1h48m50s 后重试」→ ~10:35 恢复。DeepSWE 16 / TB4.0 12 臂 / TB2.1 16 均健康。ERROR=0。
 > 🔴 **12-31 08:3x · 补 ETA（12-31 用户令）已落盘**：4×4×4 各评测线收口预估见下方快照代码块 `ETA:` 行 + `daily-memories-harness/2026-12-31.md`「08:3x ETA」节。**关键发现：TB2.1 16 组 harbor master 0/16（12-30 23:08 起停摆 ~9.5h，非 429 非能力，需重启续跑）**——前记「TB2.1 20 组健康」不实，已纠。
 > 🎯 **12-31 05:2x · 里程碑：ADB canary5 arm2(opencode) 全解收口 ✅ reward=1.0 → 3/4 臂已确认（opencode+pi 双 reward=1.0）**。**arm2(opencode)** 05:18 收口：`reward=1.0`、`score_100=100`、`tests_passed=10/10`、electrical/pa/power/area 全 1.0、`area_efficiency_ratio=1.67`、`pa_efficiency_ratio=1.29`、0 error（82 API calls，model=deepseek-v4-pro-cloud✅）。**canary5 已确认 2/4 臂 reward=1.0**（arm2 opencode + arm3 pi 05:05）；**arm0(qiming) 46 calls / arm1(cline) 113 calls 仍真实求解中**（`n_running_trials=1`，04:36 起 ~46min，model=deepseek-v4-pro-cloud✅，末次 API 05:16-05:17 仍流动）。**flash 429 自 02:04 持续 ~3h14m**（4 DeepSWE flash 组 gw log 末次 success 02:04:46，此后全 `429 retry`）→ DeepSWE flash 4 组 + TB4.0 flash 4 臂（9264-9267 未起）stuck（上游额度，外部阻塞）。**DeepSWE 16/TB2.1 20/TB4.0 12 臂全健康在跑**（pytest 1482673=DeepSWE eval 正常解题）。relay 4104252+loop 2004951 ppid=1；opencode 1.19.6✅；0 孤儿 find/pytest；loadavg 99 全 pretrain（勿碰）。ERROR=0。
 > 🎯 **12-31 05:1x · 里程碑：ADB canary5 arm3(pi) 全解收口 ✅ reward=1.0（14400s 超时修复生效）**。**arm3(pi)** 05:05 收口：`reward=1.0`、`score_100=100`、`tests_passed=10/10`、electrical/pa/power/area 全 1.0、`area_efficiency_ratio=1.97`、`pa_efficiency_ratio=1.40`、0 error（gw usage 87 calls，model=deepseek-v4-pro-cloud✅）⇒ **pi 在 TB_AGENT_TIMEOUT=14400 下 rlc-broadband 全解**（recanny4 时 1800s 被杀只有 30 calls，现 87 证明超时修复完全生效）。**arm0(qiming)/arm1(cline)/arm2(opencode) 仍求解中**（`n_running_trials=1`，04:36 起 ~34min，gw usage 38/86/56 calls，model=deepseek-v4-pro-cloud✅，rlc-broadband ~31min 预计 ~05:15 收口）。**flash 429 自 02:04 持续 ~3h**（4 DeepSWE flash 组 gw log 05:1x 仍 `429 retry`）→ DeepSWE flash 4 组 + TB4.0 flash 4 臂（9264-9267 未起）stuck（上游额度，外部阻塞）。**DeepSWE 16/TB2.1 20/TB4.0 12 臂全健康在跑**。relay 4104252+loop 2004951 ppid=1；opencode 1.19.6✅；0 孤儿 find/pytest；loadavg 83 全 pretrain（勿碰）。ERROR=0。
@@ -57,17 +58,17 @@
 WAITING: 0
 ETA: 🔴 4×4×4 各评测线收口预估（12-31 令）—— 主表见下方快照代码块 `ETA:` 行（数据源=各 result.json n_completed/n_errored + ps harbor/pier 活进程，08:35 采样）；逐条口径与证据见 `daily-memories-harness/2026-12-31.md`「08:3x ETA」节。
 ```
-PHASE:        Phase 10 ✅5/5 + 语言消融✅ + arm6✅6/6 + 10-way扩3臂✅4/4 + 🔴 新一轮 4×4×4=64组（12-30 令）· TB2.1 ⚠️harbor 死 / DeepSWE 16 跑中 / TB4.0 12 臂跑中 / ADB canary5✅4/4 待铺全量
-    当前动作:   12-31 08:3x · 补 ETA（12-31 令）；实测 TB2.1 16 组 harbor master 0/16（12-30 23:08 起停摆 ~9.5h，非 429 非能力）
-    下一步:   ① 重启 TB2.1 16 组 harbor（断点续跑）。② ADB canary5 已 4/4 收口 → 铺 50 题×4 臂全量。③ flash 恢复 → 补 TB4.0 flash 4 臂（9264-9267）+ DeepSWE flash 重跑。④ DeepSWE/TB4.0 收口 → eval+token/API/空patch/wall/gw usage+trace 归档 NFS。⑤ 每 benchmark 出 4×4 报告。
-    阻塞:        ① TB2.1 harbor 进程已死（需重启续跑）。② flash 上游 429（02:04 起 ~6.5h）。③ TB4.0 3 GPU 题需 H100（.29 8×H100 被 pretrain 占至 ~Jan-2）。④ ADB 单题≤4h/verifier 1h → wall 大。⑤ opencode DeepSWE 慢。
+PHASE:        Phase 10 ✅5/5 + 语言消融✅ + arm6✅6/6 + 10-way扩3臂✅4/4 + 🔴 新一轮 4×4×4=64组（12-30 令）· TB2.1 ✅重启续跑16/16 / DeepSWE 16 跑中 / TB4.0 12 臂跑中 / ADB ✅3/4 全量起(12 harbor)
+    当前动作:   12-31 08:4x · TB2.1 16 组 harbor 重启续跑（16/16 活，08:46 新 result.json）+ ADB 50×4 全量起 3/4 模型（ds-pro/kimi/glm，12 harbor 活）
+    下一步:   ① flash 恢复(~10:35) → 补 TB4.0 flash 4 臂（9264-9267）+ DeepSWE flash 重跑 + ADB flash 全量。② DeepSWE/TB4.0/TB2.1 收口 → eval+token/API/空patch/wall/gw usage+trace 归档 NFS。③ 每 benchmark 出 4×4 报告。④ TB2.1 续跑期间盯 harbor 别再死（SIGKILL 137 infra 风险）。
+    阻塞:        ① flash 上游 429（~10:35 恢复，额度 1h48m50s 后重试）。② TB4.0 3 GPU 题需 H100（.29 8×H100 被 pretrain 占至 ~Jan-2）。③ ADB 单题≤4h/verifier 1h → wall 大（Jan-2~9）。④ opencode DeepSWE 慢。⑤ 资源挤压：pretrain loadavg 83-89 + ~85 docker 容器（TB2.1 死因，续跑期间需盯）。
     ERROR_COUNT:  0
     ETA:        🔴 逐线（绝对时刻，口径见 daily 2026-12-31）
-      · TB2.1(16组·89题): 28-46/89 后 harbor 死 ~9.5h；活期 ~4题/h。重启续跑→剩余 ~45-60题@3-4/h≈12-20h ⇒ ~12-31 晚 ~ Jan-1 早。
+      · TB2.1(16组·89题): 28-46/89 后 harbor 死 ~9.5h（infra）。**已重启续跑 16/16（08:46 生效）**→剩余 ~45-60题@3-4/h≈12-20h ⇒ ~12-31 晚 ~ Jan-1 早。
       · DeepSWE(16组·113题·-n2): ds-pro cline/pi 111/113≈收口(~09:00)、qiming-dspro 88(~12:30)、cline-kimi/pi-glm 65(~18:30)、cline-glm 55(~22:30)、qiming-glm 41(~Jan-1 早)、opencode* 18-25 慢~1.5题/h ⇒ Jan-2~3。flash 4 组=429(errored 41-87 需重跑)。
       · TB4.0(12臂·63 CPU题·8h·串行): ds-pro 35-41/63(~4/h ⇒ 13:30-16:00)、glm 27-35(~3/h ⇒ 16-19:30)、kimi 19-29(~2.2/h ⇒ 19:30-Jan-1 04:00)。3 GPU 题需 H100(阻塞至 Jan-2)。flash 4 臂未起(429)。
-      · ADB(50题×4臂·≤4h/题·串行): canary5✅4/4 收口。全量未起。实测 rlc-broadband 31-64min/题→按 1-2h/题≈2-4天、按 4h/题≈8天 ⇒ ~Jan-2 ~ Jan-9。
+      · ADB(50题×4臂·≤4h/题·串行): canary5 实测 2/4 reward=1.0（opencode✅pi✅；qiming/cline 0=真实能力）。**全量已起 3/4（ds-pro 9280/kimi 9290/glm 9294，08:5x）**；flash 待 ~10:35。实测 rlc-broadband 31-64min/题→按 1-2h/题≈2-4天、按 4h/题≈8天 ⇒ ~Jan-2 ~ Jan-9。
       · 4×4 报告: TB2.1 ~Jan-1、DeepSWE ~Jan-3(等 opencode)、TB4.0 ~Jan-2(等 GPU+flash)、ADB ~Jan-3~9。
-      · flash 429 两版: ①今日恢复→DeepSWE flash 重跑 76-87题@5-8/h≈10-18h + TB4.0 flash 4臂≈16-21h ⇒ flash 线 Jan-1~2 收口；②持续到明天→flash 线整体 +24h。
+      · flash 429: 08:5x API probe 仍 429（额度用完，1h48m50s 后重试）→ **~10:35 恢复**。恢复后：DeepSWE flash 重跑 76-87题@5-8/h≈10-18h + TB4.0 flash 4臂≈16-21h + ADB flash 全量 ⇒ flash 线 Jan-1~2 收口。
 ```
 > 📦 wake1483~wake1596 心跳原文（~110 条空闲巡检）+ 已闭合历史段（trace 核验 6 臂 / ETA / 6 臂重启 / run_tag 日期前缀）→ ARCHIVE_OPERATOR_HARNESS.md + daily-memories-harness/*.md
