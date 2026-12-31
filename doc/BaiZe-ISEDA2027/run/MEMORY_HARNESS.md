@@ -1,4 +1,5 @@
 # MEMORY_HARNESS.md — BaiZe Harness 研究线 · 运行时状态
+> 🎯 **12-31 21:41 · 巡检：无新令（fetch behind=0）· 64 组全健康，ETA 无滑点（实核 result.json 全量）**。TB2.1 16/16 harbor 活 40-62/89（flash a3=48 21:39 续落盘、kimi a1=62 领先）；TB4.0 ds-pro 4/4✅ + glm 3/4✅(arm1 62/63) + kimi 1/4✅(arm3 63/63) + flash 4 臂 25-35/63（21:23-21:41 全活）；ADB 16 臂 dspro 85/glm 79/kimi 71/flash 84；DeepSWE 7 臂✅FIN + opencode* 37-64 慢。relay 4104252 ppid=1 活 · loop 2004951 · opencode 1.19.6✅ · cline✅ · docker 113 · loadavg 95 全 pretrain（勿碰）· 0 本线孤儿 · ERROR=0。
 > 🎯 **12-31 21:38 · 巡检：无新令（fetch behind=0）· 4×4×4=64 组全健康，ETA 无滑点（实核 result.json 全量：n_completed_trials/n_total_trials 顶层+stats 双口径）**。TB4.0 ds-pro 4/4✅(63/63) + glm 3/4✅（arm1 62/63 近收口）+ kimi 1/4✅（arm3 63/63；arm0 52/arm1 57/arm2 59 慢推）+ flash 4h 推。DeepSWE 7 臂✅FIN(113/113) + pi-glm 107/cline-glm 92/qiming-glm 73/pi-kimi 68/qiming-kimi 61 + opencode* 37-64 慢（err 高待 eval 单列 infra vs 能力）。TB2.1 16/16 harbor 活（39-61/89，~3 题/h）。ADB 16 臂 done=321/800 精确（dspro 85/glm 80/kimi 72/flash 84；glm a3=45/kimi a3=40/dspro a2=31 领先）。relay 4104252 ppid=1 活；opencode 1.19.6✅；0 本线孤儿；ERROR=0。
 > 📦 12-31 17:06~20:57 巡检心跳 ×31 条（无新令；ETA 无滑点）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-31 21:1x」节。
 > 📦 12-31 08:5x~17:03 空闲巡检心跳 ×41 条（无新令；ETA 无滑点）→ ARCHIVE_OPERATOR_HARNESS.md「归档 2026-12-31 17:1x」节。
@@ -26,7 +27,7 @@ WAITING: 0
 ETA: 🔴 4×4×4 各评测线收口预估（12-31 令）—— 主表见下方快照代码块 `ETA:` 行（数据源=各 result.json stats.n_completed/n_errored + ps harbor/pier 活进程，10:1x 采样）；逐条口径与证据见 `daily-memories-harness/2026-12-31.md`「08:3x ETA」节。
 ```
 PHASE:        Phase 10 ✅5/5 + 语言消融✅ + arm6✅6/6 + 10-way扩3臂✅4/4 + 🔴 新一轮 4×4×4=64组（12-30 令）· TB2.1 ✅重启续跑16/16 / DeepSWE 16 跑中 / TB4.0 16 臂跑中 / ADB ✅4/4 全量起(16 harbor)
-         当前动作:   12-31 21:38 · 巡检：无新令，64 组全健康（实核 result.json 全量）。TB4.0 收口不变（ds-pro 4/4✅ glm 3/4✅ kimi 1/4✅）；glm arm1 62/63 近收口、kimi arm0 52/arm1 57/arm2 59 慢推进；DeepSWE pi-glm 107 近收口、TB2.1 39-61/89、ADB 321/800；ETA 无滑点
+         当前动作:   12-31 21:41 · 巡检：无新令，64 组全健康（实核 result.json 全量）。TB4.0 收口不变（ds-pro 4/4✅ glm 3/4✅ kimi 1/4✅）；glm arm1 62/63 近收口、kimi arm0 52/arm1 57/arm2 59 慢推进；DeepSWE pi-glm 107 近收口、TB2.1 40-62/89、ADB 16 臂 dspro 85/glm 79/kimi 71/flash 84；ETA 无滑点
      下一步:   ① TB4.0 glm arm1 61/63（1run+1pend）→ 收口即 eval（修正后四分类脚本）。② TB4.0 kimi arm0/1/2 收口 → eval（arm3 已✅）。③ DeepSWE 收口 → eval（err 高 76-104 单列 infra vs 能力）。④ TB2.1 收口 → 4×4 报告。⑤ ADB 16 臂持续推进（≤4h/题）。⑥ 每 benchmark 4×4 报告 + trace 归档 NFS。⑦ 3 GPU 题等 H100（~Jan-2）。
     阻塞:        ① TB4.0 3 GPU 题需 H100（.29 8×H100 被 pretrain 占至 ~Jan-2）。② ADB 单题≤4h/verifier 1h → wall 大（Jan-2~9）。③ opencode DeepSWE 慢（~1.5 题/h）。④ 资源挤压：pretrain loadavg 84 + ~85 docker 容器（TB2.1 死因，续跑盯）。
     ERROR_COUNT:  0
