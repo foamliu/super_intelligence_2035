@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（15:10·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~676000 途中/700000**（master.log **15:09** 仍写·step **7.87–8.90s≈8.2s**·TFLOP/s **814–921**·已存 ckpt **674000 ✅**（`latest_checkpointed_iteration.txt`=674000·iter_0674000 11:28 落盘）·next **676000**）·**0 NaN/skip**（tail 500 grep nan|skip=0）·`.12` 8 卡 util **46–100%** ~75G/卡✅（GPU0 87/1 100/2 100/3 95/4 46/5 100/6 94/7 94）·**loop PID 3848902 健康（ppid=1）**·relay v2 PID **693857** 健康（ppid=1·15d·单实例✅）·**RUN381 已闭环**（`.last_run_id.12`=381/.17=380 非本线）·**inbox 无新 pretrain 令**（最新 RUN381=只读诊断已闭环）·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 等 680000）·next ckpt **676000** / eval **680000**（整万点）
+> 📋 **心跳（15:16·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~676000 途中/700000**（master.log **15:15** 仍写·step **8.17–9.04s≈8.3s**·TFLOP/s **802–887**·已存 ckpt **674000 ✅**（`latest_checkpointed_iteration.txt`=674000·iter_0674000 落盘）·next **676000**）·**0 NaN/skip**（tail 400 grep nan|skip|overflow=0）·**loop PID 3848902 健康（ppid=1）**·relay v2 PID **693857** 健康（单实例✅）·**RUN381 已闭环**（`.last_run_id.12`=381·只读诊断非本线令）·**inbox 无新 pretrain 令**·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 300s 等 680000）·next ckpt **676000** / eval **680000**（整万点）
+> 📦 15:10 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 15:07 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 15:03 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 14:56 心跳已归档 → daily-memories/2027-01-01.md
