@@ -1,8 +1,6 @@
-                                                                                                                         WAITING: 0
+                                                                                                                          WAITING: 0
 
-> 📌 01-01 17:58 heartbeat（用户令·拉 ops relay）：relay-17 **从未挂**——初始 `pgrep -af ops_relay_v2.sh` 被 opencode 自身 cmdline（含任务书全文）噪音淹没导致误判；实际 PID 3856367·ppid=1·etime 6h44m·tag=17·last_run_id=380·持续健康。误启了一个副本 PID 4084068 已 kill（保留 etimes 最大者）。posttrain 活跃（PID 3884662·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=42%/5GB、GPU7 idle。inbox 无待消费 TARGET=17 RUN（381/382 均 TARGET:12）。状态与前轮一致，无操作。
-
-> 📌 01-01 17:45 heartbeat：ops relay-17 仍健康（PID 3856367·ppid=1·tag=17·last_run_id=380·outbox 16:57 更新）；posttrain 仍活跃（PID 3884662·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=42%/5GB（L2 eval）、GPU7 idle。pretrain/data 线在 .12 遇 429 额度耗尽（等待 ~2.5h，infra 非能力）。状态与前轮一致，无操作。
+> 📌 01-01 18:13 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 3856367·ppid=1·etime 6h54m·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=4MiB idle、GPU7 idle。`.last_run_id.12`=382 是 .12 机 relay 经共享 NFS 写的（非本机误生，不删）。任务已完成——relay 从未挂，posttrain 未停。
 
 > 🚀 opencode session 2027-01-01 22:10 · **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ ops relay 第十五轮复检 ✅（状态一致）**。
 > ① **SigLIP2 Stage2 训练+eval 全部完成 ✅**（step 142187·Epoch 0 done·avg loss 1.2779·9h·LoRA merged·`stage2.0_final/checkpoint-142187`）：
