@@ -10,7 +10,7 @@
 #   异常四分类（铁律 2 · 2026-12-31 修正）：
 #     · infra    = 环境/配置/资源（docker compose 失败 / harness 写文件失败 / skills-MCP 配置 /
 #                  OOM 137 / agent-setup 超时 / verifier 超时 900s）→ 可重跑，不计能力。
-#     · timeout  = agent 执行超时 1800s（跑满 wall，未产出）→ 单列，不计 pass 但非 infra。
+#     · timeout  = agent 执行超时 28800s（跑满 wall，未产出）→ 单列，不计 pass 但非 infra。
 #     · ability  = verifier reward=0.0 或 无 reward 文件（agent 产出但不正确/不完整）→ 能力失败。
 #     · pass     = reward=1.0。
 #   Pass@1 三个口径：Pass@1(66 官方) / Pass@1(63 CPU) / Pass@1(非infra = 63−infra)。
@@ -22,11 +22,15 @@ JOBS_ROOT="$HERE/terminalbench"
 RUN_TAG="${1:?用法: bash $0 <RUN_TAG> [MODEL]}"
 MODEL="${2:-}"
 
+# 🔴 2027-01-01 · timeout 归因口径读同一变量（与 launch 的 TB_AGENT_TIMEOUT=28800 对齐）。
+export TB40_AGENT_TIMEOUT="${TB40_AGENT_TIMEOUT:-28800}"
+
 python3 - "$RUN_TAG" "$MODEL" "$JOBS_ROOT" "$HERE" <<'PYEOF'
 import json, glob, os, sys
 from math import comb
 
 run_tag, model, jobs_root, here = sys.argv[1:5]
+agent_timeout = int(os.environ.get("TB40_AGENT_TIMEOUT", "28800"))
 arm_names = ["qiming", "cline-patched", "opencode", "pi"]
 arm_meta = ["qiming --lang en", "cline-patched --thinking medium", "opencode v1.19.6", "pi print-mode"]
 
@@ -39,8 +43,8 @@ def classify_exc(et, msg):
     """返回 (category, reason)，category ∈ {infra, timeout, ability}"""
     m = msg or ""
     if et == "RuntimeError":
-        if "Command timed out" in m or "timed out after 1800 seconds" in m:
-            return ("timeout", "agent 执行超时 1800s")
+        if "Command timed out" in m or f"timed out after {agent_timeout} seconds" in m:
+            return ("timeout", f"agent 执行超时 {agent_timeout}s")
         if "Docker compose command failed" in m:
             return ("infra", "docker compose 环境构建失败")
         if "failed to write" in m:
@@ -148,7 +152,7 @@ H.append(f'<h1>Terminal-Bench 4.0 · 4-harness 横评报告</h1>')
 H.append(f'<div class="card">生成时间：{run_tag} · 模型：{model or "N/A"} · 评测集：Terminal-Bench 4.0 官方 {N_OFF} 题（CPU 可评测 {len(tasks)}，GPU 题 {MISSING if MISSING else "无"} 需 H100 未跑）</div>')
 H.append(f'<div class="tldr"><h3>新一轮 4 harness（用户令 2026-12-30）：</h3><ul>'
         f'<li>Qiming（--lang en）/ Cline（--thinking medium --compaction basic）/ OpenCode（v1.19.6）/ Pi（print mode）</li>'
-        f'<li>判分：harbor verifier reward["1.0"]；异常四分类 = infra（可重跑）/ timeout（agent 1800s）/ ability（reward=0 或无 reward 文件）/ pass</li>'
+        f'<li>判分：harbor verifier reward["1.0"]；异常四分类 = infra（可重跑）/ timeout（agent {agent_timeout}s）/ ability（reward=0 或无 reward 文件）/ pass</li>'
         f'<li>GPU 题（jax-speedrun-gpu/fp8-rmsnorm-gemm/math-eval-grader，需 H100）默认 excluded，CPU 口径 63 题</li></ul></div>')
 
 H.append('<h2>一、结果总表（分母 = 63 CPU 题；非infra = 63−infra）</h2><div class="card"><table>')
@@ -207,7 +211,7 @@ summary = {
     "N_cpu": len(tasks),
     "gpu_excluded": MISSING,
     "classification": {"pass": "reward=1.0", "ability": "reward=0.0 或 无 reward 文件",
-                        "timeout": "agent 执行超时 1800s", "infra": "docker 构建/写文件/skills-MCP/OOM/setup·verifier 超时"},
+                        "timeout": f"agent 执行超时 {agent_timeout}s", "infra": "docker 构建/写文件/skills-MCP/OOM/setup·verifier 超时"},
     "arms": {},
 }
 for i, h in enumerate(arm_names):
