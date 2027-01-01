@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 06:07 heartbeat（用户令·拉 ops relay·复检）：relay-17 v2 持续健康（PID 4161081·ppid=1·etime 5h06m·tag=17·`.last_run_id.17`=384·无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 13h15m·GPU4-5=100%/30GB·L2 BBH eval overall_accuracy=0.69 进行中）。vision loop PID 1848345·GPU6=5GB/41%·GPU7=13GB/96%。hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用显式 HOSTTAG=17 ✅。**全线健康，无需操作**。
+> 📌 01-02 01:21 heartbeat（用户令·拉 ops relay·复检）：relay-17 v2 持续健康（PID 4161081·ppid=1·etime 5h10m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·ppid=1·GPU4-5=100%/30GB）。vision loop PID 1848345·GPU7=18GB/86%。**SigLIP2 Stage1.5 训练中**：step 43000/59000=73%·loss~1.4·4.3 samples/s·ETA~02:21。hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用 IP 推导 HOSTTAG=17 ✅。**全线健康，无需操作**。
 
 > 📌 01-02 04:58 heartbeat（用户令·拉 ops relay·复检）：relay-17 v2 持续健康（PID 4161081·ppid=1·etime 6h02m·tag=17·`.last_run_id.17`=384·无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·ppid=1·GPU4-5=99-100%/30GB·git wake3826 最新）。vision loop PID 1848345·GPU7=18GB/84%。**全线健康，无需操作**。
 
@@ -153,10 +153,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·step 30700/59000 52%·ETA~02:22）+ ops relay-17 健康 + posttrain GPU4-5 活跃** |
+| PHASE | **650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·step 43000/59000 73%·ETA~02:21）+ ops relay-17 健康 + posttrain GPU4-5 活跃** |
 | WAITING | 0 |
 | 已完成 | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·avg +0.62pp）** · **SigLIP2 Stage2 训练+eval ✅（avg=25.60% rescored·OCRBench 40%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=13.68% rescored）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·PID 4190044·step 30700/59000）。ops relay-17 健康（PID 4161081）。posttrain GPU4-5 活跃（PID 3884662）。 |
-| 下一步 | 等 650k+SigLIP2 Stage1.5 完成（ETA~02:22）→ Stage2 训练 → 13-bench eval 对比 600k+SigLIP2（25.60%）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
+| 当前动作 | 650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·PID 48005·step 43000/59000 73%·loss~1.4·4.3 s/s·ETA~02:21）。ops relay-17 健康（PID 4161081）。posttrain GPU4-5 活跃（PID 3884662）。 |
+| 下一步 | 等 650k+SigLIP2 Stage1.5 完成（ETA~02:21）→ Stage2 训练 → 13-bench eval 对比 600k+SigLIP2（25.60%）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-02 00:33**：ops relay 复检全线健康。650k+SigLIP2 Stage1.5 训练中（step 30700/59000 52%）。posttrain GPU4-5 100%。磁盘 14TB free。 |
+| 更新 | **2027-01-02 01:21**：ops relay 复检全线健康。650k+SigLIP2 Stage1.5 训练中（step 43000/59000 73%）。posttrain GPU4-5 100%。磁盘 14TB free。 |
