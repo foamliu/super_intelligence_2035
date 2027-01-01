@@ -1,5 +1,7 @@
                            WAITING: 0
 
+> 🚀 opencode session 2027-01-01 16:16 · **ops relay 令 · 第六轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 4h58m·state=S·wchan=do_wait·子进程 sleep 20（正常 poll）·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=100%/29387MiB·log 16:17 活跃（balanced_295k_600k_2ep_step1000 GSM8K=20.0%, 接着跑 hlr7 step1000）·last_push=1798789649(valid epoch·15:47) ✅。
+
 > 🚀 opencode session 2027-01-01 21:0x · **ops relay 令 · 第五轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 4h54m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h08m·GPU4-5=29387MiB/100% util·活跃 ✅（soft-fail 仍记不修）。vision loop PID 1848345 ✅。GPU6=5GB/41%·GPU7 idle。
 
 > 🚀 opencode session 2027-01-01 20:1x · **ops relay 令 · 第四轮复检 ✅（状态一致·清理了一个重复副本）**。relay-17 PID 3856367·ppid=1·etime 4h50m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。发现并 kill 重复副本 PID 4021053（本 session 误启·保留 etimes 最大者 3856367）。posttrain loop PID 3884662·etime 4h04m·GPU4-5=29387MiB/100% util·活跃 ✅（soft-fail 仍记不修）。vision loop PID 1848345 ✅。GPU6=5GB/41%·GPU7 idle。
