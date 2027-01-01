@@ -1,5 +1,39 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 378 | TARGET: 12 -->## RUN_ID 378 — 🔴 pretrain loop 已确认死（loop_count=0, log mtime 12-30 19:34）；请读取死因 + 重启
+
+> **RUN 377 已确认（2027-01-01 09:54 由 .12 执行）**：
+> - `loop_count=0` → **`baize_pretrain_loop.sh` 确实停了**
+> - `/tmp/baize_pretrain_loop.log` mtime **12-30 19:34**（83MB）、`/tmp/baize_pretrain_last_push` 20 字节（12-30 19:34）
+> - 训练侧（torchrun）仍在跑（harness 09:4x 已核，8 卡 100%）
+>
+> **本轮要做的**（上一条命令因带 `\r` 大量 cut 报错，没读到关键内容 → 这次用 sed/awk 不用 cut）：
+> 1. **读 loop 死因** —— 看 `/tmp/baize_pretrain_loop.log` 的最后 30 行 + 找 `unbound variable` / `line N:` 报错；
+> 2. 看 `/tmp/baize_pretrain_last_push` 的内容（数字？还是别的东西）；
+> 3. **若确认 loop 已死**（loop_count=0 且 log 停在 12-30）⇒ **重启它**：
+>    ```bash
+>    setsid bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh \
+>      > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &
+>    ```
+>    ⚠️ 备份旧 log（`cp /tmp/baize_pretrain_loop.log /tmp/baize_pretrain_loop.log.before_restart_$(date +%m%d_%H%M)`），别直接覆盖。
+>    ⚠️ **只重启 loop，别碰 torchrun/训练**。
+> 4. 重启后验证：`pgrep -af baize_pretrain_loop.sh`（应见 1 个 ppid=1）；`tail -5 /tmp/baize_pretrain_loop.log`（应见 `[loop] wake up, invoking opencode`）。
+>
+> ⚠️ 若 **`.12` 上 loop 脚本路径不是 `/nas_train/...`**（共享 NFS），先 `ls doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh` 确认，用实际路径。
+
+```bash
+echo "== now =="; hostname; date '+%F %T'
+echo "== loop proc =="; pgrep -af baize_pretrain_loop.sh | sed -n '1,3p'; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
+echo "== loop log tail =="; tail -30 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | sed -n '1,30p'
+echo "== errors =="; grep -aE 'unbound variable|line [0-9]+:' /tmp/baize_pretrain_loop.log 2>/dev/null | tail -5 | sed 's/[[:cntrl:]]//g'
+echo "== last_push =="; cat /tmp/baize_pretrain_last_push 2>/dev/null | tr -d '\r' | head -c 80; echo
+echo "== loop script exists? =="; ls -l doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh 2>/dev/null | awk '{print $5,$NF}'
+echo "== torchrun alive =="; pgrep -af torchrun | sed -n '1,2p'
+echo "== gpu0 =="; nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader 2>/dev/null | sed -n '1,4p'
+```
+
+---
+
 <!-- RUN_ID: 377 | TARGET: 12 -->## RUN_ID 377 — 🔴 用户令：诊断 .12 上 pretrain agent loop 是否停止（心跳停在 12-30 19:31）
 
 > **用户令（2027-01-01）**：依次修 — ① pretrain agent loop ② .17 的 ops 中继（后缀改 .17）③ posttrain agent loop
@@ -16,7 +50,7 @@
 >
 > **不要**：kill 任何进程、重启 loop、改脚本（读齐全后再由 harness/运维定）。
 
-```bash
+```text
 echo "== now =="; hostname; date '+%F %T'; cat /proc/loadavg
 echo "== pretrain loop proc =="; pgrep -af 'baize_pretrain_loop.sh' | cut -c1-140; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
 echo "== loop log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -20 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-180
