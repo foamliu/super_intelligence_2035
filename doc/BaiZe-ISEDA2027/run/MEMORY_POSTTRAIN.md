@@ -3,8 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:1x] **wake3826 · heartbeat · hlr7 step3000 GSM8K=34%(>2ep 31%) MATH RUNNING · step4000 ckpts exist watcher queued · 2 SFT healthy step4040/4040 · relay up · no new orders**: loop PID3884662 活(14h); relay alive(last_run_id.17=384); GPU4 100%/GPU5 100%/GPU6 42%(hlr7 step3000 math running)/GPU7 97%(vision)。**hlr7 step3000 L2 1/6**: gsm8k=**34%**(DONE 01:09, vs 2ep step3000 gsm8k=31% — hlr7 lr=7e-5 pulls ahead at step3000); math STARTED 01:09(PID child of 50572)。**2ep step3000 L2 6/6 DONE=33.3%**(gsm8k31/math23/he26/mbpp18/bbh69/mmlu33)。**step4000 ckpts BOTH exist**(2ep@01:01, hlr7@01:00); **step4000 watcher** PID156879 waiting for step3000 eval(PID50572) to finish。**2 SFT healthy**: GPU4 2ep step4040/18494(21.8%) loss=0.24 12.6s/step ETA~Jan3 04:0x; GPU5 hlr7 step4040/9247(43.7%) loss=0.24 12.6s/step ETA~Jan2 19:2x。**inbox** RUN_ID384 TARGET:12(非.17), .29 ssh timed out(net issue), 无 posttrain 新令。**下轮**: 查 hlr7 step3000 6/6 done→l2_avg; step3000 done→step4000 watcher auto-starts L2; 等 hlr7 SFT done(~Jan2 19:2x); 等 2ep SFT done(~Jan3 04:0x); 等 700k。
-> 📦 wake3825(01:0x · heartbeat · 2ep step3000 6/6 DONE=33.3% · hlr7 step3000 L2 RUNNING · 2 SFT step3970/3990 · 已归档): 2ep step3000 6/6=33.3%; hlr7 step3000 gsm8k started; step4000 ckpts not yet; relay up; no new orders。
+> [01:2x] **wake3827 · heartbeat · hlr7 step3000 GSM8K=34% MATH RUNNING · 2 SFT step4080/4080 · step4000 watcher queued · relay up · no new orders**: loop PID3884662 活(~14.4h); relay alive(last_run_id.17=384); GPU4 100%/GPU5 100%/GPU6 42%(hlr7 step3000 math running PID162756)/GPU7 84%(vision)。**hlr7 step3000 L2 1/6**: gsm8k=**34%**(DONE, vs 2ep 31% — hlr7 lr=7e-5 ahead); math RUNNING(PID162756, ~8min in, dir empty)。**2ep step3000 L2 6/6 DONE=33.3%**(gsm8k31/math23/he26/mbpp18/bbh69/mmlu33)。**step4000 ckpts BOTH exist**(2ep@01:01, hlr7@01:00); **step4000 watcher** PID156879 waiting for step3000 eval to finish。**2 SFT healthy**: GPU4 2ep step4080/18494(22.1%) loss=0.60 12.6s/step ETA~Jan4 04:0x; GPU5 hlr7 step4080/9247(44.1%) loss=0.58 12.6s/step ETA~Jan2 19:2x。**inbox** RUN_ID384 TARGET:12(非.17, .29 ssh诊断), 无 posttrain 新令。**下轮**: 查 hlr7 step3000 6/6 done→l2_avg(需 math+4集); step3000 done→step4000 watcher auto-starts L2; 等 hlr7 SFT done(~Jan2 19:2x); 等 2ep SFT done(~Jan4 04:0x); 等 700k。
+> 📦 wake3826(01:1x · heartbeat · hlr7 step3000 gsm8k=34% math running · 2 SFT step4040/4040 · 已归档): hlr7 step3000 gsm8k=34%; math RUNNING; step4000 ckpts exist; watcher queued; 2 SFT step4040; relay up; no new orders。
 > 📦 wake3824(00:50 · heartbeat · step3000 2ep 5/6 MMLU RUNNING · 2 SFT step3930/3950 · 已归档): step3000 2ep 5/6 MMLU RUNNING; 2 SFT step3930/3950; relay up; no new orders。
 > 📦 wake3818(23:25 · hlr7 step2000 6/6 DONE=29.5% · step3000 L2 eval STARTED · 2 SFT healthy step3540/3560 · 已归档): hlr7 step2000 6/6=29.5%; step3000 eval STARTED PID50572; 2 SFT step3540/3560; relay up; no new orders。
 > 📦 wake3817(23:20 · hlr7 step2000 5/6 mmlu RUNNING · 2ep step2000 6/6=30.5% · 已归档): 2 SFT healthy step3500; hlr7 5/6; step3000 watcher alive; relay up; no new orders。
@@ -127,9 +127,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step4040/18494) | ✅ busy |
-| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step4040/9247) | ✅ busy |
-| 6 | **hlr7 step3000 L2 eval**(script PID50572, gsm8k DONE=34%, math RUNNING); step4000 watcher PID156879 queued | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step4080/18494) | ✅ busy |
+| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step4080/9247) | ✅ busy |
+| 6 | **hlr7 step3000 L2 eval**(math PID162756 RUNNING, gsm8k DONE=34%); step4000 watcher PID156879 queued | ✅ busy |
 | 7 | vision (95%) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
