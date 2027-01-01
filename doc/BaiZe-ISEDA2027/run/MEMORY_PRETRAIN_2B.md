@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（15:30·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~676000 途中/700000**（master.log **15:30** 仍写·step **8.17–8.61s≈8.3s**·TFLOP/s **841–888**·已存 ckpt **674000 ✅**（`latest_checkpointed_iteration`=674000·next **676000**））·**0 NaN/skip**（tail 400=0）·**loop PID 3848902 健康（ppid=1）**·relay v2 PID **693857** 健康（ppid=1·15d·单实例✅）·**RUN381 已闭环**（`.last_run_id.12`=381·只读诊断非本线令）·**inbox 无新 pretrain 令**·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 等 680000）·next ckpt **676000** / eval **680000**（整万点）·`.12` 8 卡 util 73–100% ~75G/卡✅（torchrun rank0 PID 2003902·`--master_addr=10.239.2.12` node_rank=0·`.29` worker ssh 1995247 活）
+> 📋 **心跳（15:34·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~676000 途中/700000**（master.log **15:33** 仍写·step **8.17–8.61s≈8.3s**·TFLOP/s **841–888**·已存 ckpt **674000 ✅**（`latest_checkpointed_iteration`=674000·next **676000**））·**0 NaN/skip**（tail 300=0）·**loop 活**（本 wake 15:33·ppid=1）·relay v2 PID **693857** 健康（ppid=1·15d·单实例✅）·**RUN381 已闭环**（`.last_run_id.12`=381·只读诊断非本线令）·**inbox 无新 pretrain 令**·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 等 680000）·next ckpt **676000** / eval **680000**（整万点）·`.12` 8 卡 util 93–100% ~75G/卡✅（torchrun rank0 PID 2003902·`--master_addr=10.239.2.12` node_rank=0·blockwise FP8+flash·WSD lr=1e-3）
+> 📦 15:30 心跳已归档 → daily-memories/2027-01-01.md（无新令·训练健康·ckpt 674000✅→676000 途中·L1/L2 670000 59.75%/18.17%）
 > 📦 15:25/15:22 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 15:16 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 15:10 心跳已归档 → daily-memories/2027-01-01.md
