@@ -26,6 +26,22 @@ OUTBOX="$OPS/outbox.md"
 
 HOSTTAG="${HOSTTAG:-$(hostname | sed -n 's/.*\([0-9][0-9]\)$/\1/p')}"
 [ -n "$HOSTTAG" ] || HOSTTAG="$(hostname)"
+# 2027-01-01 fix: .17 机的 hostname 是 `s0pgpuap12`（末两位 12，不是 17）⇒ 上面那步会算出
+#   HOSTTAG=12，与真 .12（whag0pgpuap12）撞（会误读/覆盖 `.last_run_id.12`）。
+#   兜底：按本机 IP 判（10.252.32.17→17 / 10.239.2.12→12 / 10.239.2.29→29）覆盖 hostname 推导。
+#   IP 判定拿到就拿它（比 hostname 可靠：hostname 可改名、IP 是机器的身份）。
+_ip_tag() {
+  local ips
+  ips="$(hostname -I 2>/dev/null || true)"
+  case " $ips " in
+    *" 10.252.32.17 "*|*" 10.252.32.17 "*|*"10.252.32.17"*) echo 17 ;;
+    *" 10.239.2.12 "*|*"10.239.2.12"*) echo 12 ;;
+    *" 10.239.2.29 "*|*"10.239.2.29"*) echo 29 ;;
+    *) echo "" ;;
+  esac
+}
+_ipseg="$(_ip_tag)"
+[ -n "$_ipseg" ] && HOSTTAG="$_ipseg"
 STATE="$OPS/.last_run_id.$HOSTTAG"
 
 POLL=20                # 本地轮询间隔（秒）
