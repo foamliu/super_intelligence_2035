@@ -1,5 +1,7 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               WAITING: 0
 
+> 📌 01-01 23:10 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 2h58m·tag=17·`.last_run_id.17`=380·inbox max RUN_ID=369·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU7=94%/22GB。**结论：全线健康，无需操作**。
+
 > 📌 01-01 22:55 heartbeat（用户令·拉 ops relay·复检+650k pipeline 进度）：relay-17 健康（PID 4161081·ppid=1·etime 2h44m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。650k+SigLIP2 Stage1.5 训练中（step 4050·loss~1.8·4.2 samples/s·checkpoint-4000 已存·GPU7=91%/22.5GB）。GPU6=4.9GB/43%（posttrain L2 eval）。**结论：全线健康，无需操作**。
 
 > 📌 01-01 22:40 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 2h29m·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。**结论：全线健康，无需操作**。
