@@ -1,5 +1,7 @@
   WAITING: 0
 
+> 🚀 opencode session 2027-01-01 12:20 · **用户令 01-01 复检（第 5 次）：三线全健康 ✅（状态与 11:46 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 34min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·ppid=1·etime 1h41m·child=sleep 60·GPU4-5=29327MiB/99-100% util·SFT 训练中（loop log: last cline 11:51 exit 0·waiting step-500 ckpt ~12:46）✅。③ vision loop PID 1848345 ✅。④ GPU6=5493MiB/0% util（eval 间歇）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
+>
 > 🚀 opencode session 2027-01-01 11:46 · **用户令 01-01 复检（第 4 次）：三线全健康 ✅（状态与 11:40 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 29min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·ppid=1·etime 1h36m·GPU4-5=29327MiB/99-100% util·活跃训练 ✅。③ SigLIP2 Stage2 eval 进行中（GPU6=6.4GB/41% util）🔄。④ GPU7 idle。relay 当前空闲（无 RUN>380 待消费）。hostname=s0pgpuap12（非 *17），但 relay log 确认 tag=17（HOSTTAG 已显式设置）。
 >
 > 🚀 opencode session 2027-01-01 11:40 · **用户令 01-01 复检（第 3 次）：三线全健康 ✅（状态与 11:35 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 24min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·GPU4-5=29327MiB/99-100% util·活跃训练 ✅。③ vision loop PID 1848345 ✅。④ SigLIP2 Stage2 eval 进行中（GPU6=6.1GB/42% util）🔄。⑤ GPU7 idle。relay 当前空闲（无 RUN>380 待消费）。
