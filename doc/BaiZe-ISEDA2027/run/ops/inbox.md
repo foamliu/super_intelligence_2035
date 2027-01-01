@@ -43,7 +43,7 @@ echo "== opencode/cline procs =="; pgrep -af 'opencode|cline' 2>/dev/null | grep
 >
 > **不要**：kill 任何进程、改任何脚本、起重跑（这一步只核实，改脚本/重跑由 harness 线在本轮唤醒里按令执行）。
 
-```bash
+```text
 echo "== now =="; hostname; date '+%F %T'
 echo "== [1] TB4.0 task.toml [agent] timeout_sec 分布 =="
 for d in "$HOME/terminal-bench-4.0" "$HOME/terminal-bench" "$HOME/deep-swe/tasks"; do
@@ -70,7 +70,7 @@ echo "== [6] _base.py 默认值 =="
 grep -n 'TB_AGENT_TIMEOUT' doc/BaiZe-ISEDA2027/run/harness/terminalbench/agents/_base.py | head -5
 echo "== [7] eval 脚本硬编码 1800 =="
 grep -n '1800' doc/BaiZe-ISEDA2027/run/harness/eval_terminalbench_4h_tb40.sh | head -6
-```
+```text
 
 ---
 
