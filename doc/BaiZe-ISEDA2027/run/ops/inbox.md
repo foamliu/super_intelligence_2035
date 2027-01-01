@@ -1,5 +1,38 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 381 | TARGET: 12 -->## RUN_ID 381 — 🟠 只读诊断：pretrain / data 两条 agent loop 为何 01-01 11:07 之后不再提交心跳
+
+> **现象（用户 01-01 12:3x 问）**：`MEMORY_PRETRAIN_2B.md` 最后提交 `3962976deb` @ 01-01 11:07（心跳 11:04）；`MEMORY_DATA.md` 最后提交 `37efdf8a2d` @ 01-01 11:05（wake3296）。此后 ~1h25m 两条线 0 新提交，而 posttrain / vision 仍在每几分钟提交（12:23 / 12:21）。
+> 今早 10:00 已因 `LAST_PUSH 非数字` bug 重启过 pretrain loop（RUN 380）+ data loop，需确认是否**再次停摆**。
+> ⚠️ **本 RUN 只读**：不要 kill / 重启任何进程，不要改脚本，不要碰 torchrun / 训练 / GPU。
+
+> **要回答**：
+> 1. `baize_pretrain_loop.sh` / `baize_data_loop.sh` 进程在不在（`pgrep -af`；真 loop 应 ppid=1）？
+> 2. 两个 loop 日志的 mtime + 最后 10 行；有无 `unbound variable` / `syntax error` / `line N:` / `No such file` 报错？
+> 3. `/tmp/baize_pretrain_last_push`、`/tmp/baize_data_last_push` 的内容（应为 epoch 数字）与 mtime？
+> 4. `ops_relay` 还在不在（几个、ppid）？
+> 5. 共享工作树 `git log --oneline -2`；两个 loop 脚本里 `LAST_PUSH 内容非数字` 修复是否在（`grep -c`）？
+> 6. 训练侧是否仍活：`pgrep -af torchrun`（截断 120 字符）、GPU util / mem、`master.log` mtime。
+
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load="$1}' /proc/loadavg
+echo "== pretrain loop =="; pgrep -af baize_pretrain_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,3p'; echo "pretrain_loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
+echo "== data loop =="; pgrep -af baize_data_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,3p'; echo "data_loop_count=$(pgrep -fc baize_data_loop.sh 2>/dev/null || true)"
+echo "== loop log mtime =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null | awk '{print $6,$7,$5,$NF}'
+echo "== pretrain log tail =="; tail -10 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,200)}'
+echo "== data log tail =="; tail -10 /tmp/baize_data_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,200)}'
+echo "== errors =="; grep -aE 'unbound variable|syntax error|line [0-9]+:|No such file' /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null | tail -6 | awk '{print substr($0,1,200)}'
+echo "== last_push =="; for f in /tmp/baize_pretrain_last_push /tmp/baize_data_last_push; do printf '%s = ' "$f"; cat "$f" 2>/dev/null | tr -d '\r' | head -c 60; echo; ls -l --time-style=+%m-%d_%H:%M "$f" 2>/dev/null | awk '{print "  mtime="$6" "$7" size="$5}'; done
+echo "== ops_relay =="; pgrep -af ops_relay | awk '{print substr($0,1,140)}' | sed -n '1,4p'; echo "relay_count=$(pgrep -fc ops_relay 2>/dev/null || true)"
+echo "== worktree =="; git log --oneline -2; git log -1 --format='%h %ad %s' --date=format:'%m-%d %H:%M' -- doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md | awk '{print substr($0,1,160)}'
+echo "== fix present =="; grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh doc/BaiZe-ISEDA2027/run/baize_data_loop.sh 2>/dev/null
+echo "== training =="; pgrep -af torchrun | awk '{print substr($0,1,120)}' | sed -n '1,2p'; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | sed -n '1,8p'
+echo "== master.log =="; ls -lt --time-style=+%m-%d_%H:%M /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/*/master.log 2>/dev/null | awk '{print $6,$7,$NF}' | sed -n '1,3p'
+```
+
+---
+
 <!-- RUN_ID: 380 | TARGET: 12 -->## RUN_ID 380 — 🔴 **重启 pretrain loop**（LAST_PUSH 非数字 bug 已修（commit 2a68645731））
 
 > **RUN378 已确认**：`loop_count=0`；`/tmp/baize_pretrain_last_push` = **`2026-12-30 19:34:03`**（日期串，不是 epoch）→ `baize_pretrain_loop.sh: line 60: 2026-12-30 19:34:03: syntax error in expression (error token is "19:34:03")` → `set -u` 下 loop 直接死（12-30 19:34）。
@@ -16,7 +49,7 @@
 >
 > ⚠️ **只重启 loop**；`torchrun`/`pretrain_launcher` 一律不碰。
 
-```bash
+```text
 echo "== now =="; hostname; date '+%F %T'
 echo "== loop before =="; pgrep -af baize_pretrain_loop.sh | sed -n '1,2p'; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
 echo "== fix in worktree? =="; cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && git log --oneline -1; grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
