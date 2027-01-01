@@ -53,6 +53,8 @@
 >
 > **WAITING: 0（立即执行：先起 .29 relay → 再起 .12 relay → 再投递排查令）**。
 >
+> **✅ 回答（2027-01-01 09:4x~10:2x 已闭环，10:2x 复核全绿）**：① `.29` relay 拉起 ✅（PID **1372414** ppid=1，HOSTTAG=29 由 hostname `whag0pgpuap29` 正确推导）。② `.12` relay 复核 = **本就活着**（whag0pgpuap12，正确消费 RUN380 重启 pretrain loop **PID 3848902**）。③ 三线排查结论：**pretrain**=loop 死于 LAST_PUSH 非数字 bug（`/tmp/baize_pretrain_last_push`=`2026-12-30 19:34:03` 日期串 → `set -u` 崩）→ **已修 5 个 loop 的 LAST_PUSH 校验 + 重启**（训练 torchrun 从未停，勿碰）；**data**=12-27 13:30 停 → **已重启 PID 2281169**；**posttrain**=12-31 00:06 crash（`unbound variable`）→ **由 vision 在 .17 重启**（PID 3813371，10:22 已在滚 commit）。④ 顺带揪出「陈旧 v1 中继」（PID 4104252，STATE 硬编码 .17 无 TARGET 过滤）= RUN376-380 被误在 .29 执行的根因，已消失。⑤ 遗留：`baize_posttrain_loop.sh` 的 LAST_PUSH fix 被 `f55ca9a98d` 在 HEAD 回滚 → 归 vision/posttrain；`ops_relay_v2.sh` IP-HOSTTAG fix（`efa91394fe`）工作树回滚 → 归 vision。**WAITING: 0**。
+>
 > ---
 
 
