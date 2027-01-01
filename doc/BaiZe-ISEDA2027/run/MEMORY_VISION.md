@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 00:33 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 4h37m·tag=17·`.last_run_id.17`=384=inbox 最新·已全部消费）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU6=4.9GB/41%·GPU7=16GB/100%（650k+SigLIP2 Stage1.5 step 30700/59000 52%·4.3 s/s·loss~1.5·ETA~02:22）。**全线健康，无需操作**。
+> 📌 01-02 00:46 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 4h50m·tag=17·`.last_run_id.17`=384=inbox 最新·已全部消费）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB·2 SFT runs healthy·commit d65cb50b9c）。vision loop PID 1848345·GPU6=4.9GB/41%·GPU7=20GB/80%。`.29` SSH 超时（harness 线无法从 .17 诊断）。**全线健康，无需操作**。
 
 > 📦 01-01 18:13~01-02 00:30 ops relay 复检（~30 轮·均状态一致·无操作）已归档。relay-17 持续健康（PID 4161081·tag=17·hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用显式 HOSTTAG=17 ✅·`.last_run_id.17` 380→384 已消费至 inbox 最新）。posttrain loop 持续活跃（PID 3884662·GPU4-5=100%）。vision loop PID 1848345 持续在跑。
 
