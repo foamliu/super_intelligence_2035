@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<title>DeepSWE 16 臂评测（4 harness × 4 model）</title>
+<style>
+body{font-family:'Segoe UI',system-ui,sans-serif;margin:24px;color:#1a1a1a;line-height:1.5}
+h1{font-size:20px} h2{font-size:16px;margin-top:24px}
+table{border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{border:1px solid #ccc;padding:4px 8px;text-align:right}
+th{background:#f0f0f0} td:first-child,th:first-child{text-align:left}
+.mono{font-family:monospace;font-size:11px}
+.note{color:#555;font-size:12px;margin-top:4px}
+.warn{background:#fff3cd;padding:8px;border-left:4px solid #ffc107;margin:12px 0}
+</style></head><body>
+<h1>DeepSWE 16 臂评测（4 harness × 4 model）</h1>
+<div class="mono">run_tag: 1230_deepswe_full · 113 题/臂 · 16 臂 · timeout_sec=10800（pier 走 task.toml，合规不重跑）</div>
+<div class="mono">生成时间: 2027-01-02 · 数据源: terminalbench/deepswe_jobs/jobs_1230_deepswe_full_*/**/result.json + /tmp/gw_proxy_usage_1230_deepswe_full_*.jsonl</div>
+
+<div class="warn"><b>核心结论（铁律2：infra ≠ 能力）</b>：
+16 臂共 1808 试次，<b>214 次 reward=1（Pass@1 raw = 11.8%）</b>；
+但 <b>1041 次（57.6%）是 infra 失败</b>（额度 889 / 连接 26 / 超时 71 / docker 52 / verifier 3），
+非模型能力。剔除 infra 后 <b>能力口径 Pass@1 = 214/767 = 27.9%</b>。
+raw 数字不可直接当能力结论；必须先按 infra/ability 单列。</div>
+
+<h2>1. 逐臂分类明细</h2>
+<table>
+<tr><th>模型</th><th>harness</th><th>n</th><th>pass</th><th>ability_fail</th><th>infra_quota</th><th>infra_conn</th><th>infra_timeout</th><th>infra_env</th><th>infra_verifier</th><th>Pass@1 raw</th><th>Pass@1 ability-adj</th><th>total_tokens</th><th>api_calls</th></tr>
+<tr><td>ds-pro</td><td>cline</td><td>113</td><td><b>8</b></td><td>20</td><td>81</td><td>0</td><td>0</td><td>4</td><td>0</td><td>7.1%</td><td>28.6%</td><td>333,580,976</td><td>2,828</td></tr>
+<tr><td>ds-flash</td><td>cline</td><td>113</td><td><b>1</b></td><td>31</td><td>74</td><td>3</td><td>1</td><td>3</td><td>0</td><td>0.9%</td><td>3.1%</td><td>550,998,915</td><td>4,022</td></tr>
+<tr><td>kimi</td><td>cline</td><td>113</td><td><b>58</b></td><td>39</td><td>11</td><td>2</td><td>0</td><td>3</td><td>0</td><td>51.3%</td><td>59.8%</td><td>650,922,761</td><td>7,662</td></tr>
+<tr><td>glm</td><td>cline</td><td>113</td><td><b>15</b></td><td>31</td><td>58</td><td>3</td><td>3</td><td>3</td><td>0</td><td>13.3%</td><td>32.6%</td><td>730,949,720</td><td>4,534</td></tr>
+<tr><td>ds-pro</td><td>opencode</td><td>113</td><td><b>2</b></td><td>27</td><td>64</td><td>2</td><td>15</td><td>3</td><td>0</td><td>1.8%</td><td>6.9%</td><td>1,276,074,720</td><td>8,004</td></tr>
+<tr><td>ds-flash</td><td>opencode</td><td>113</td><td><b>1</b></td><td>19</td><td>74</td><td>2</td><td>14</td><td>3</td><td>0</td><td>0.9%</td><td>5.0%</td><td>293,064,179</td><td>3,152</td></tr>
+<tr><td>kimi</td><td>opencode</td><td>113</td><td><b>3</b></td><td>68</td><td>20</td><td>3</td><td>15</td><td>4</td><td>0</td><td>2.7%</td><td>4.2%</td><td>723,386,426</td><td>9,298</td></tr>
+<tr><td>glm</td><td>opencode</td><td>113</td><td><b>4</b></td><td>61</td><td>30</td><td>2</td><td>13</td><td>3</td><td>0</td><td>3.5%</td><td>6.2%</td><td>2,360,189,366</td><td>21,288</td></tr>
+<tr><td>ds-pro</td><td>pi</td><td>113</td><td><b>10</b></td><td>8</td><td>92</td><td>0</td><td>0</td><td>3</td><td>0</td><td>8.8%</td><td>55.6%</td><td>303,118,500</td><td>2,809</td></tr>
+<tr><td>ds-flash</td><td>pi</td><td>113</td><td><b>3</b></td><td>35</td><td>72</td><td>0</td><td>0</td><td>3</td><td>0</td><td>2.7%</td><td>7.9%</td><td>416,909,462</td><td>4,508</td></tr>
+<tr><td>kimi</td><td>pi</td><td>113</td><td><b>48</b></td><td>34</td><td>24</td><td>0</td><td>3</td><td>3</td><td>1</td><td>42.5%</td><td>58.5%</td><td>574,722,520</td><td>7,339</td></tr>
+<tr><td>glm</td><td>pi</td><td>113</td><td><b>13</b></td><td>43</td><td>51</td><td>0</td><td>2</td><td>3</td><td>1</td><td>11.5%</td><td>23.2%</td><td>548,845,883</td><td>7,309</td></tr>
+<tr><td>ds-pro</td><td>qiming</td><td>113</td><td><b>3</b></td><td>15</td><td>88</td><td>2</td><td>0</td><td>5</td><td>0</td><td>2.7%</td><td>16.7%</td><td>576,377,396</td><td>4,360</td></tr>
+<tr><td>ds-flash</td><td>qiming</td><td>113</td><td><b>2</b></td><td>21</td><td>84</td><td>3</td><td>0</td><td>3</td><td>0</td><td>1.8%</td><td>8.7%</td><td>333,945,627</td><td>3,170</td></tr>
+<tr><td>kimi</td><td>qiming</td><td>113</td><td><b>33</b></td><td>59</td><td>17</td><td>1</td><td>0</td><td>3</td><td>0</td><td>29.2%</td><td>35.9%</td><td>704,879,749</td><td>9,955</td></tr>
+<tr><td>glm</td><td>qiming</td><td>113</td><td><b>10</b></td><td>42</td><td>49</td><td>3</td><td>5</td><td>3</td><td>1</td><td>8.8%</td><td>19.2%</td><td>254,269,915</td><td>4,811</td></tr>
+</table>
+
+<h2>2. 能力口径 Pass@1（剔除 infra）热表</h2>
+<table><tr><th>模型\harness</th><th>cline</th><th>opencode</th><th>pi</th><th>qiming</th></tr>
+<tr><td>ds-pro</td><td style='text-align:center'>28.6%</td><td style='text-align:center'>6.9%</td><td style='text-align:center'>55.6%</td><td style='text-align:center'>16.7%</td></tr>
+<tr><td>ds-flash</td><td style='text-align:center'>3.1%</td><td style='text-align:center'>5.0%</td><td style='text-align:center'>7.9%</td><td style='text-align:center'>8.7%</td></tr>
+<tr><td>kimi</td><td style='text-align:center'>59.8%</td><td style='text-align:center'>4.2%</td><td style='text-align:center'>58.5%</td><td style='text-align:center'>35.9%</td></tr>
+<tr><td>glm</td><td style='text-align:center'>32.6%</td><td style='text-align:center'>6.2%</td><td style='text-align:center'>23.2%</td><td style='text-align:center'>19.2%</td></tr>
+</table>
+<div class="note">Pass@1 ability-adj = pass / (pass + ability_fail)，剔除 infra（额度/连接/超时/docker/verifier）后重算，才是模型真实能力口径。</div>
+
+<h2>3. 分类口径</h2>
+<table>
+<tr><th>分类</th><th>判据</th></tr>
+<tr><td>pass</td><td>无 exception 且 reward=1</td></tr>
+<tr><td>ability_fail</td><td>无 exception 且 reward=0；或 NonZeroAgentExitCodeError 但 message 无 infra 关键词（额度/连接/超时）</td></tr>
+<tr><td>infra_quota</td><td>message 含「额度/配额/rate limit/429」</td></tr>
+<tr><td>infra_conn</td><td>message 含 ECONN/Connection refused|reset|error/Socket/Network/SSL</td></tr>
+<tr><td>infra_timeout</td><td>AgentTimeoutError(10800s) 或 message 含 timed out</td></tr>
+<tr><td>infra_env</td><td>RuntimeError「Docker compose command failed」</td></tr>
+<tr><td>infra_verifier</td><td>VerifierTimeoutError(1800s)</td></tr>
+</table>
+
+<h2>4. 后续动作（待收口后决策）</h2>
+<ul>
+<li><b>infra_quota 889</b>：多为「Token额度已用完」，flash 429 已恢复（12-31 13:32），可 resume 重跑（等 TB4.0/ADB 收口后，避免抢占资源）。</li>
+<li><b>infra_timeout 71</b>：agent 10800s 超时，多为长任务；resume 需评估是否加并发或保持。</li>
+<li><b>infra_env 52</b>：docker compose 失败，需查镜像拉取/构建；resume 前先复验环境。</li>
+<li><b>infra_verifier 3</b>：verifier 1800s 超时，3 例，resume 即可。</li>
+</ul>
+</body></html>
