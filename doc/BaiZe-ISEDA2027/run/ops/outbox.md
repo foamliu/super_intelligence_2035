@@ -14269,3 +14269,90 @@ doc/BaiZe-ISEDA2027/run/baize_data_loop.sh:1
 7, 100 %, 74961 MiB
 == master.log ==
 ```
+
+---
+
+## RUN_ID 382 · 2027-01-01 16:57:22 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load="$1}' /proc/loadavg
+echo "== loops =="; pgrep -af baize_pretrain_loop.sh | awk '{print substr($0,1,120)}'; echo "pretrain_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"; pgrep -af baize_data_loop.sh | awk '{print substr($0,1,120)}'; echo "data_count=$(pgrep -fc baize_data_loop.sh 2>/dev/null || true)"
+echo "== log mtime =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null | awk '{print $6,$7,$5,$NF}'
+echo "== pretrain tail =="; tail -8 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,180)}'
+echo "== data tail =="; tail -8 /tmp/baize_data_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,180)}'
+echo "== 429 lines =="; grep -ac 'Too Many Requests' /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null; grep -a 'Too Many Requests' /tmp/baize_pretrain_loop.log 2>/dev/null | tail -2 | awk '{print substr($0,1,180)}'
+echo "== last_push =="; for f in /tmp/baize_pretrain_last_push /tmp/baize_data_last_push; do printf '%s = ' "$f"; cat "$f" 2>/dev/null | tr -d '\r' | head -c 40; echo; done
+echo "== git =="; git log --oneline -1; git log -1 --format='%h %ad %s' --date=format:'%m-%d %H:%M' -- doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md | awk '{print substr($0,1,140)}'
+echo "== master.log =="; stat -c '%y' /tmp/baize_s1_baize2b_master.log 2>/dev/null; tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | awk '{print substr($0,1,180)}'
+echo "== train =="; pgrep -af torchrun | awk '{print substr($0,1,100)}' | sed -n '1,2p'; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | sed -n '1,8p'
+```
+
+**输出**
+```
+== now ==
+whag0pgpuap12
+2027-01-01 16:57:22
+load=26.87
+== loops ==
+3848902 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+4168292 timeout -k 15 2400 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 
+4168293 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-25 · 
+pretrain_count=3
+394873 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh
+4120224 timeout -k 15 2400 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_DATA_TASK.md  > 🔴 **用户令 · 20
+4120225 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_DATA_TASK.md  > 🔴 **用户令 · 2026-12-28 — decay（D1
+4168292 timeout -k 15 2400 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 
+4168293 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-25 · 
+data_count=5
+== log mtime ==
+01-01_16:56 /tmp/baize_data_loop.log 3833042 /tmp/baize_data_loop.log
+01-01_16:57 /tmp/baize_pretrain_loop.log 3348531 /tmp/baize_pretrain_loop.log
+== pretrain tail ==
+[0m
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待2小时33分钟33秒后重试
+[loop] 2027-01-01 16:56:10 opencode returned (exit 0), checking git sync ...
+[loop] 2027-01-01 16:56:10 WAITING=0 (no blocker) → sleep 60s
+[loop] 2027-01-01 16:57:10 wake up, invoking opencode ...
+[0m
+> build · deepseek-v4-pro-cloud
+[0m
+== data tail ==
+[0m
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待2小时34分钟20秒后重试
+[loop] 2027-01-01 16:55:23 opencode returned (exit 0), checking git sync ...
+[loop] 2027-01-01 16:55:23 WAITING=0 (no blocker) → sleep 60s
+[loop] 2027-01-01 16:56:23 wake up, invoking opencode ...
+[0m
+> build · deepseek-v4-pro-cloud
+[0m
+== 429 lines ==
+/tmp/baize_pretrain_loop.log:104
+/tmp/baize_data_loop.log:117
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待2小时35分钟54秒后重试
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待2小时33分钟33秒后重试
+== last_push ==
+/tmp/baize_pretrain_last_push = 1798792945
+
+/tmp/baize_data_last_push = 1798793031
+
+== git ==
+4da8964288 vision: ops relay 12th recheck - relay-17 up (PID 3856367 ppid=1 last_run_id=380), posttrain active (GPU4-5 100%), no action needed
+446caa6a73 01-01 16:09 pretrain wake: 16:07 heartbeat, ckpt 676000 landed, training healthy, no new order
+== master.log ==
+2027-01-01 16:57:03.659463365 +0800
+Step Time : 8.03s GPU utilization: 903.3TFLOP/s/GPU
+Step Time : 8.08s GPU utilization: 897.2TFLOP/s/GPU
+== train ==
+1995247 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ul
+2003902 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/minifor
+0, 93 %, 75479 MiB
+1, 97 %, 75033 MiB
+2, 100 %, 75193 MiB
+3, 100 %, 75217 MiB
+4, 95 %, 74961 MiB
+5, 100 %, 74945 MiB
+6, 100 %, 74971 MiB
+7, 100 %, 74961 MiB
+```
