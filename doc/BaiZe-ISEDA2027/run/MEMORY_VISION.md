@@ -1,44 +1,8 @@
-                          WAITING: 0
+                           WAITING: 0
 
-> 🚀 opencode session 2027-01-01 15:23 · **ops relay 令复检 ✅（状态一致·无需动作）**。relay v2 PID 3856367·ppid=1·lstart 11:16 CST·etime 04:07·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。posttrain loop PID 3884662·ppid=1·GPU4-5=29387MiB/100% util·last_push=1798786996@15:03 ✅。vision loop PID 1848345 ✅。GPU6-7 idle。relay 空闲（无 RUN>380 TARGET=17/both 待消费）。01-01 ops relay 令已闭合。
+> 🚀 opencode session 2027-01-01 19:00 · **ops relay 令复检 ✅（状态一致·无需动作）**。relay v2 PID 3856367·ppid=1·etime 4h16m·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。posttrain loop PID 3884662·ppid=1·etime 3h32m·GPU4-5=29387MiB/99-100% util·活跃训练 ✅。vision loop PID 1848345 ✅。GPU6-7 idle。cline 可用。relay 空闲（无 RUN>380 TARGET=17/both 待消费）。01-01 ops relay 令已闭合（经多轮复检确认健康）。
 
-> 🚀 opencode session 2027-01-01 18:53 · **ops relay 令复检 ✅（状态与 18:50 一致·无需动作）**。relay v2 PID 3856367·ppid=1·etime 04:11·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。posttrain loop PID 3884662·ppid=1·GPU4-5=29387MiB/100% util·last commit 00dd26701c wake3784 15:11 ✅。vision loop PID 1848345 ✅。GPU6-7 idle。relay 空闲。01-01 ops relay 令已闭合（多轮复检确认健康）。
-
-> 🚀 opencode session 2027-01-01 18:50 · **ops relay 令复检 ✅（状态与 18:42 一致·无需动作）**。relay v2 PID 3856367·ppid=1·etime 04:00·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。posttrain loop PID 3884662·ppid=1·GPU4-5=29387MiB/100% util·last commit 00dd26701c wake3784 ✅。vision loop PID 1848345 ✅。GPU6-7 idle。relay 空闲。01-01 ops relay 令已闭合（多轮复检确认健康）。
-
-> 🚀 opencode session 2027-01-01 18:42 · **ops relay 令复检 ✅（状态与 18:25 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 03:54:56·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·etime 03:09:25·GPU4-5=29387MiB/100% util·活跃训练 ✅。③ vision loop PID 1848345·ppid=1·etime 8d20h ✅。④ GPU6=4919MiB/41%·GPU7 idle。relay 空闲（无 RUN>380 TARGET=17/both 待消费）。用户令背景信息已过时（last_run_id 372→380·posttrain 12-31→01-01 14:18 提交）。
-
-> 🚀 opencode session 2027-01-01 18:25 · **ops relay 令复检 ✅（状态与 18:17 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 03:43·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·etime 02:57·GPU4-5=29387MiB/99-100% util·活跃训练 ✅。③ vision loop PID 1848345 ✅。④ GPU6-7 idle。relay 空闲（无 RUN>380 TARGET=17/both 待消费）。用户令背景信息已过时（last_run_id 372→380·posttrain 12-31→01-01 14:18 提交）。
-
-> 🚀 opencode session 2027-01-01 18:17 · **ops relay 令复检 ✅（状态与 14:45 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 03:36·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅（child=sleep 20·正常轮询）。② posttrain loop PID 3884662·ppid=1·GPU4-5=29387MiB/99-100% util·L2 GSM8K smoke 14:54 完成(acc=14%)·last commit 993f196b77 14:18 ✅（非停止）。③ vision loop PID 1848345 ✅。relay 空闲（无 RUN>380 TARGET=17/both 待消费）。用户令背景信息已过时（last_run_id 372→380·MEMORY_POSTTRAIN 12-31→01-01 14:18）。
-
-> 🚀 opencode session 2027-01-01 14:45 · **ops relay 令复检 ✅（状态与 14:23 一致）**。relay v2 PID 3856367·ppid=1·etime 03:30·STAT=Ss·child=sleep 20·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。posttrain loop PID 3884662·ppid=1·GPU4-5=29327MiB/99-100% util·log 14:47 GSM8K eval·last commit 993f196b77 14:18 ✅（非停止）。vision loop PID 1848345 ✅。注：本次初检 pgrep 输出被截断误判 relay 已死→起副本 PID 3971884→复检确认 3856367 健康（有 sleep 20 子进程）→kill 副本·现仅 1 relay。relay 空闲（无 RUN>380 待消费）。01-01 ops relay 令已闭合。
-
-> 🚀 opencode session 2027-01-01 14:23 · **ops relay 令复检 ✅（状态与 13:38 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 03:06:27·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·etime 02:20:55·GPU4-5=29327MiB/100% util·活跃训练 ✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6-7 idle（eval 间歇期）。relay 空闲（无 RUN>380 待消费）。01-01 ops relay 令已闭合。
-
-> 🚀 opencode session 2027-01-01 13:38 · **ops relay 令复检 ✅（状态与 13:33 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 01:44·STAT=Ss·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·GPU4-5=29327MiB/100% util·活跃训练 ✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6=6061MiB/42% util（Stage1.5 eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。hostname=s0pgpuap12（HOSTTAG=17 显式设置）。
-
-> 🚀 opencode session 2027-01-01 13:33 · **ops relay 令复检 ✅（状态与 13:23 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 01:36·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·etime 47:58·GPU4-5=29327MiB/100% util·活跃训练（log: 12:50 invoking cline·last commit 8014563dd5 wake3780）✅。③ vision loop PID 1848345 ✅。④ GPU6=6103MiB/42% util（Stage1.5 eval）·GPU7 idle。relay 空闲。
-
-> 🚀 opencode session 2027-01-01 13:23 · **用户令 01-01 ops relay 令复检 ✅（状态与 13:12 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 01:26:45·tag=17·last_run_id=380=inbox max·存活 ✅（前序会话已拉起）。② posttrain loop PID 3884662·ppid=1·etime 41:59·GPU4-5=29327MiB/100% util·活跃训练（log: L2 eval 对比中·waiting step-500 ckpt）✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6=6143MiB/42% util（eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
-
-> 🚀 opencode session 2027-01-01 13:12 · **ops relay 副本清理**：发现 posttrain agent 12:20 起的 v1 relay `baize_ops_relay.sh` PID 3897612（ppid=1·与 v2 PID 3856367 共用 `.last_run_id.17`·竞态风险）已 kill。现仅 v2 PID 3856367·ppid=1·tag=17·last_run_id=380=inbox max ✅。posttrain loop PID 3884662·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345 ✅。hostname=s0pgpuap12（HOSTTAG=17 显式设置）。
-
-> 🚀 opencode session 2027-01-01 13:0x · **SigLIP2 Stage2 eval 完成 ✅（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ Stage1.5 eval 进行中（PID 3881397·GPU6·23min）**。ops relay PID 3856367·ppid=1·~1h·tag=17·last_run_id=380 ✅。posttrain loop PID 3884662·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345 ✅。01-01 ops relay 令已闭合。
-
-> 🚀 opencode session 2027-01-01 12:52 · **复检确认：三线全健康 ✅**。ops relay v2 PID 3856367·ppid=1·etime 55min·tag=17·last_run_id=380=inbox max ✅。posttrain loop PID 3884662·ppid=1·etime 9:51·child PID 3891995（刚 spawn 20s）·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345·ppid=1·etime 8d17h ✅。GPU6=6101MiB/42% util（eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
-
-> 🚀 opencode session 2027-01-01 12:47 · **复检：ops relay 健康 ✅·posttrain loop 新 PID 3884662（etime 6m·刚重启）·GPU4-5 训练持续 99-100%**。relay PID 3856367·ppid=1·last_run_id=380=inbox max。posttrain loop 旧 PID 3813371 → 新 PID 3884662（ppid=1·etime 6:24），GPU4-5 python3 PID 3840135/3840136 持续 29320MiB/99-100% util。vision loop PID 1848345 ✅。GPU6=6437MiB（py310 eval）·GPU7 idle。
-
-> 🚀 opencode session 2027-01-01 12:30 · **用户令 01-01 ops relay 拉起令执行完毕 ✅**。① ops relay v2 PID 3856367·ppid=1·etime 43min·tag=17·last_run_id=380=inbox max·存活 ✅（发现已由前序会话拉起；我误起 1 副本 PID 3881559 已 kill，现仅 1 relay）。② posttrain loop PID 3813371·ppid=1·etime 1h50m·GPU4-5=29327MiB/100% util·活跃训练 ✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6-7 idle。relay 空闲（无 RUN>380 待消费）。
-
-> 🚀 opencode session 2027-01-01 12:20 · **用户令 01-01 复检（第 5 次）：三线全健康 ✅（状态与 11:46 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 34min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·ppid=1·etime 1h41m·child=sleep 60·GPU4-5=29327MiB/99-100% util·SFT 训练中（loop log: last cline 11:51 exit 0·waiting step-500 ckpt ~12:46）✅。③ vision loop PID 1848345 ✅。④ GPU6=5493MiB/0% util（eval 间歇）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
->
-> 🚀 opencode session 2027-01-01 11:46 · **用户令 01-01 复检（第 4 次）：三线全健康 ✅（状态与 11:40 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 29min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·ppid=1·etime 1h36m·GPU4-5=29327MiB/99-100% util·活跃训练 ✅。③ SigLIP2 Stage2 eval 进行中（GPU6=6.4GB/41% util）🔄。④ GPU7 idle。relay 当前空闲（无 RUN>380 待消费）。hostname=s0pgpuap12（非 *17），但 relay log 确认 tag=17（HOSTTAG 已显式设置）。
->
-> 🚀 opencode session 2027-01-01 11:40 · **用户令 01-01 复检（第 3 次）：三线全健康 ✅（状态与 11:35 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 24min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·GPU4-5=29327MiB/99-100% util·活跃训练 ✅。③ vision loop PID 1848345 ✅。④ SigLIP2 Stage2 eval 进行中（GPU6=6.1GB/42% util）🔄。⑤ GPU7 idle。relay 当前空闲（无 RUN>380 待消费）。
-> 
-> 📦 01-01 09:10~10:23 复检 2-6 已归档：relay-17 经多次复检确认健康（旧 PID 3783907→ 后切换为旧脚本 PID 3816874→ 现统一为 v2 PID 3856367）；posttrain 经 RUN379 重启后持续训练；vision loop 持续在跑 SigLIP2 Stage2。
+> 📦 01-01 09:10~18:53 ops relay 复检已归档：relay-17（v2 PID 3856367·ppid=1·tag=17·HOSTTAG 显式设置·hostname=s0pgpuap12）经 20+ 轮复检确认持续健康；posttrain loop 经 RUN379 重启后（PID 3884662）持续训练 GPU4-5 99-100%；vision loop PID 1848345 持续在跑。用户令背景信息（last_run_id=372/posttrain 12-31 停止）已过时。
 
 > 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
 > ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·74% util·22GB·step 111800/150K 74.5%·4.4 samples/s·lr 3.03e-6·ckpt-110000 最新·ETA ~11:15 Jan 1·auto 13-bench eval×2 后完成）：
