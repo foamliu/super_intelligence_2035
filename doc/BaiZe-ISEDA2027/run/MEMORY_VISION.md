@@ -1,6 +1,6 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 11:35 · **用户令 01-01 再复检：三线全健康 ✅（与 11:24 一致）**。① ops relay v2 PID 3856367·ppid=1·tag=17·last_run_id=380=inbox max ✅。② posttrain loop PID 3813371·GPU4-5=29GB/100% util·活跃训练 ✅。③ vision loop PID 1848345 ✅。④ SigLIP2 Stage2 eval 进行中（PID 3847622·33min elapsed·13 benchmarks·max_samples=100·GPU6=5.5GB）🔄。⑤ 优化调研报告已交付 `reports/report_vision_optimization_survey_zh.html`（12-30）✅。GPU7 idle。
+> 🚀 opencode session 2027-01-01 11:40 · **用户令 01-01 复检（第 3 次）：三线全健康 ✅（状态与 11:35 一致）**。① ops relay v2 PID 3856367·ppid=1·etime 24min·tag=17·last_run_id=380=inbox max·无需拉起 ✅。② posttrain loop PID 3813371·GPU4-5=29327MiB/99-100% util·活跃训练 ✅。③ vision loop PID 1848345 ✅。④ SigLIP2 Stage2 eval 进行中（GPU6=6.1GB/42% util）🔄。⑤ GPU7 idle。relay 当前空闲（无 RUN>380 待消费）。
 > 
 > 📦 01-01 09:10~10:23 复检 2-6 已归档：relay-17 经多次复检确认健康（旧 PID 3783907→ 后切换为旧脚本 PID 3816874→ 现统一为 v2 PID 3856367）；posttrain 经 RUN379 重启后持续训练；vision loop 持续在跑 SigLIP2 Stage2。
 
