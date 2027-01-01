@@ -54,11 +54,15 @@ mkdir -p "$OPS"
 # ── 从 inbox.md 提取 RUN_ID / TARGET / 命令块 ─────────────────────────────
 inbox_run_id() {
     [ -f "$INBOX" ] || { echo 0; return; }
-    sed -n 's/.*RUN_ID:[[:space:]]*\([0-9]\+\).*/\1/p' "$INBOX" | head -1
+    # 锚定到 `<!-- ... -->` 注释块：正文/标题里可能再出现 RUN_ID:（如「RUN 383 …」），
+    # 贪婪 `.*RUN_ID:` 会抓到最后一处导致游标读错。仅从注释里取。
+    sed -n 's/<!--[^>]*RUN_ID:[[:space:]]*\([0-9]\+\).*/\1/p' "$INBOX" | head -1
 }
 inbox_target() {
     [ -f "$INBOX" ] || return 0
-    sed -n 's/.*TARGET:[[:space:]]*\([A-Za-z0-9_]*\).*/\1/p' "$INBOX" | head -1
+    # 同理锚定到注释块。标题文案里若含「TARGET:29」（如「RUN 383 TARGET:29 未被消费」），
+    # 贪婪 `.*TARGET:` 会抓到标题里的 TARGET 而非注释里的目标机 → 导致错误机器执行。
+    sed -n 's/<!--[^>]*TARGET:[[:space:]]*\([A-Za-z0-9_]*\).*/\1/p' "$INBOX" | head -1
 }
 inbox_cmd_block() {
     [ -f "$INBOX" ] || return 0
