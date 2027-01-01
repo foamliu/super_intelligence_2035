@@ -1,5 +1,7 @@
                                                                                                                           WAITING: 0
 
+> 📌 01-01 19:13 heartbeat（用户令·拉 ops relay·第三轮复检）：状态与 18:13 一致——relay-17 健康（PID 3856367·ppid=1·etime 7h56m·STAT=Ss·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·etime 7h10m·GPU4=99%/GPU5=100%·29387MiB）；vision loop PID 1848345。无需操作。
+
 > 📌 01-01 18:13 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 3856367·ppid=1·etime 6h54m·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=4MiB idle、GPU7 idle。`.last_run_id.12`=382 是 .12 机 relay 经共享 NFS 写的（非本机误生，不删）。任务已完成——relay 从未挂，posttrain 未停。
 
 > 🚀 opencode session 2027-01-01 22:10 · **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ ops relay 第十五轮复检 ✅（状态一致）**。
