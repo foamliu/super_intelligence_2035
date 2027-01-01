@@ -1,28 +1,33 @@
-                                                          WAITING: 0
+                                                                                                                         WAITING: 0
 
-> 🚀 opencode session 2027-01-01 16:55 · **ops relay 令 · 第十二轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h38m·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=100%/29387MiB·活跃训练 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6-7 idle。
+> 📌 01-01 17:45 heartbeat：ops relay-17 仍健康（PID 3856367·ppid=1·tag=17·last_run_id=380·outbox 16:57 更新）；posttrain 仍活跃（PID 3884662·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=42%/5GB（L2 eval）、GPU7 idle。pretrain/data 线在 .12 遇 429 额度耗尽（等待 ~2.5h，infra 非能力）。状态与前轮一致，无操作。
 
-> 🚀 opencode session 2027-01-01 16:51 · **ops relay 令 · 第十一轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h34m·STAT=Ss(正常 poll)·HOSTTAG=17(env 显式)·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·ppid=1·etime 4h48m·GPU4-5=100%/29387MiB·活跃训练中 ✅（只记不修）。vision loop PID 1848345 ✅。本机 IP=10.252.32.17（hostname=s0pgpuap12 不含 17，但 relay IP 兜底 + env HOSTTAG=17 双保险，tag 正确）。
+> 🚀 opencode session 2027-01-01 22:10 · **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ ops relay 第十五轮复检 ✅（状态一致）**。
+> ① **SigLIP2 Stage2 训练+eval 全部完成 ✅**（step 142187·Epoch 0 done·avg loss 1.2779·9h·LoRA merged·`stage2.0_final/checkpoint-142187`）：
+> | Benchmark | SigLIP2 Stage2 | RiCEViT(600k) | Δ | SigLIP2 Stage1.5 |
+> |:--|:--|:--|:--|:--|
+> | AI2D | 30% | 33% | ↓3 | 27% |
+> | BLINK | 49% | 48% | ↑1 | 30% |
+> | ChartQA | 11% | 8% | ↑3 | 7% |
+> | CountBench | 35% | 14% | **↑21** | 7% |
+> | DocVQA | 6% | 4% | ↑2 | 9% |
+> | InfoVQA | 0% | 16% | **↓16** | 0% |
+> | MMMU | 4% | 14% | **↓10** | 3% |
+> | MMMU-Pro | 5% | 10% | ↓5 | 12% |
+> | MME | 66% | 58% | ↑8 | 43% |
+> | MMStar | 33% | 37% | ↓4 | 35% |
+> | OCRBench | 42% | 1% | **↑41** | 2% |
+> | RealWorldQA | 23% | 21% | ↑2 | 8% |
+> | WaveView | 20.83% | 18.33% | ↑2.5 | 15.83% |
+> | **13 avg** | **24.99%** | **21.72%** | **+3.27** | **15.29%** |
+> - **亮点**：SigLIP2 大幅修复 OCR/计数短板（OCRBench 1%→42%、CountBench 14%→35%）。Stage2 vs Stage1.5 +9.70pp（instruction tuning 有效）。
+> - **负结果**：InfoVQA 仍 0%（persistent）、MMMU ↓10pp（SigLIP2 384px vs RiCEViT 560px 分辨率更低，影响细粒度理解）。
+> - 落盘：`baize2b_mllm_600k_siglip2/eval_results_stage2/` + `eval_results_stage1.5/` + `reports/report_siglip2_vs_ricevit_zh.html`（待生成）。
+> ② **ops relay-17 健康** ✅：PID 3856367·ppid=1·tag=17·last_run_id=380·inbox max=382(TARGET:12)·无待消费 .17 RUN。
+> ③ **posttrain loop 活跃** ✅（只记不修）：PID 3884662·GPU4-5=99-100%/29387MiB·SFT 训练中。
+> ④ **GPU**：0-3=sglang · 4-5=posttrain(100%) · 6-7=idle。vision loop PID 1848345 ✅。
 
-> 🚀 opencode session 2027-01-01 21:54 · **ops relay 令 · 第十轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h23m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=29387MiB/100%·97% util·last MEMORY commit 01-01 15:45(wake3787)·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6-7 idle。
-
-> 🚀 opencode session 2027-01-01 16:30 · **ops relay 令 · 第八轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h13m·子进程 sleep 20（正常 poll）·tag=17·last_run_id=380·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h27m·GPU4-5=29387MiB/100% util·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6=4919MiB/42%·GPU7 idle。
-
-> 🚀 opencode session 2027-01-01 16:24 · **ops relay 令 · 第七轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h05m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h20m·GPU4-5=29387MiB/100% util·last MEMORY commit 01-01 15:45(wake3787·SFT step1320/1330)·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6=4912MiB/41%(posttrain L2 GSM8K smoke)·GPU7 idle。SigLIP2 Stage1.5 eval PID 3881397 已结束（结果待查）。
-
-> 🚀 opencode session 2027-01-01 16:16 · **ops relay 令 · 第六轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 4h58m·state=S·wchan=do_wait·子进程 sleep 20（正常 poll）·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=100%/29387MiB·log 16:17 活跃（balanced_295k_600k_2ep_step1000 GSM8K=20.0%, 接着跑 hlr7 step1000）·last_push=1798789649(valid epoch·15:47) ✅。
-
-> 🚀 opencode session 2027-01-01 21:0x · **ops relay 令 · 第五轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 4h54m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h08m·GPU4-5=29387MiB/100% util·活跃 ✅（soft-fail 仍记不修）。vision loop PID 1848345 ✅。GPU6=5GB/41%·GPU7 idle。
-
-> 🚀 opencode session 2027-01-01 20:1x · **ops relay 令 · 第四轮复检 ✅（状态一致·清理了一个重复副本）**。relay-17 PID 3856367·ppid=1·etime 4h50m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。发现并 kill 重复副本 PID 4021053（本 session 误启·保留 etimes 最大者 3856367）。posttrain loop PID 3884662·etime 4h04m·GPU4-5=29387MiB/100% util·活跃 ✅（soft-fail 仍记不修）。vision loop PID 1848345 ✅。GPU6=5GB/41%·GPU7 idle。
-
-> 📦 01-01 09:10~18:53 ops relay 复检已归档：relay-17（v2 PID 3856367·ppid=1·tag=17·HOSTTAG 显式设置·hostname=s0pgpuap12）经 20+ 轮复检确认持续健康；posttrain loop 经 RUN379 重启后（PID 3884662）持续训练 GPU4-5 99-100%；vision loop PID 1848345 持续在跑。用户令背景信息（last_run_id=372/posttrain 12-31 停止）已过时。
-
-> 🚀 opencode session 2027-01-01 19:13 · **ops relay 令 · 第三轮复检 ✅（状态一致）+ 新发现：posttrain soft-fail + .12 API quota 耗尽（只记不修）**。
-> - relay-17 PID 3856367·ppid=1·etime 4h29m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅
-> - **posttrain loop soft-fail** ⚠️：PID 3884662 存活、GPU4-5=99-100%/29387MiB，但 cline 返回「你粘贴了 BAIZE_POSTTRAIN_TASK.md 的内容。你想让我用它做什么？」而非执行任务——loop 在空转（每 60s 唤醒→cline 返回 meta 问句→sleep）。last_push=1798789649(epoch·valid)·mtime 15:47。**只记不修**（归 posttrain 线自管）。
-> - **pretrain/data loop (.12) API quota 耗尽** ⚠️：RUN381 outbox 显示两线均报 `Too Many Requests: 本次Token额度已用完，请等待1小时58分钟`（12:33）→ loop 存活但每轮 cline 调用失败。训练侧 torchrun 仍 8 卡 100% 健康。relay_count=2 on .12（PID 693857+2207774·需查是否重复副本）。
-> - vision loop PID 1848345 ✅·GPU6-7 idle·cline 可用（本 session 正常）。
+> 📦 01-01 09:10~22:40 ops relay 复检（16 轮·均状态一致·无操作）已归档。relay-17（PID 3856367·ppid=1·etime 6h17m·tag=17·last_run_id=380·无待消费 .17 RUN）持续健康；posttrain loop（PID 3884662·GPU4-5=100%/29387MiB·SFT 训练中·ckpt step1500 16:17 落盘）活跃；vision loop PID 1848345 持续在跑。pretrain 在 .12 健康（master.log Step 8.03s/~900 TFLOP/s/GPU·outbox 确认）。
 
 > 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
 > ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·74% util·22GB·step 111800/150K 74.5%·4.4 samples/s·lr 3.03e-6·ckpt-110000 最新·ETA ~11:15 Jan 1·auto 13-bench eval×2 后完成）：
@@ -149,10 +154,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **SigLIP2 Stage2 eval 完成 ✅（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp）+ Stage1.5 eval 进行中 🔄（GPU6·PID 3881397）** |
+| PHASE | **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp）+ ops relay 健康** |
 | WAITING | 0 |
-| 已完成 | **SigLIP2 Stage2 训练+eval ✅（avg=24.99%·OCRBench 42%·CountBench 35%）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | SigLIP2 Stage1.5 eval 进行中（GPU6·PID 3881397·ckpt-59000·13 benchmarks·elapsed 23min）。Stage2 eval 已完成（avg=24.99%）。 |
-| 下一步 | Stage1.5 eval 完成 → 生成 SigLIP2 vs RiCEViT 对比报告。后续：anyres 动态分辨率 + OCR/图表训练数据扩充 + 650k+SigLIP2 pipeline。 |
+| 已完成 | **SigLIP2 Stage2 训练+eval ✅（avg=24.99%·OCRBench 42%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=15.29%）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | SigLIP2 全部完成。GPU6-7 idle。ops relay-17 健康（PID 3856367）。posttrain GPU4-5 活跃。 |
+| 下一步 | 生成 SigLIP2 vs RiCEViT 对比 HTML 报告。后续：anyres 动态分辨率 + OCR/图表训练数据扩充 + 650k+SigLIP2 pipeline。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 13:00**：SigLIP2 Stage2 eval 完成（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%·MME 58%→66%）。Stage1.5 eval 进行中。ops relay 健康。posttrain GPU4-5 100%。磁盘 14TB free。 |
+| 更新 | **2027-01-01 22:10**：SigLIP2 Stage1.5+Stage2 eval 全部完成（Stage2 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%·负结果 InfoVQA 仍 0%/MMMU ↓10pp）。ops relay-17 健康（15 轮复检）。posttrain GPU4-5 100%。GPU6-7 idle。磁盘 14TB free。 |

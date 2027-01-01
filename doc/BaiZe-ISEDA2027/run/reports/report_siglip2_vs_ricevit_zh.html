@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigLIP2 vs RiCEViT 对比报告 — BaiZe MLLM 13 Benchmark</title>
+<style>
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f8f9fa; color: #333; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #16213e; padding-bottom: 10px; }
+h2 { color: #16213e; margin-top: 30px; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: center; }
+th { background: #16213e; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f5f5f5; }
+.pos { color: #27ae60; font-weight: 700; }
+.neg { color: #e74c3c; font-weight: 700; }
+.neutral { color: #7f8c8d; }
+.highlight { background: #fff3cd; }
+.bar { display: inline-block; height: 16px; border-radius: 2px; vertical-align: middle; }
+.bar-pos { background: #27ae60; }
+.bar-neg { background: #e74c3c; }
+.summary-card { background: #fff; border-radius: 8px; padding: 20px; margin: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+.metric { font-size: 2em; font-weight: 700; }
+.metric-pos { color: #27ae60; }
+.metric-neg { color: #e74c3c; }
+.meta { color: #666; font-size: 0.9em; }
+.footer { margin-top: 40px; padding-top: 15px; border-top: 1px solid #ddd; color: #999; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>SigLIP2 vs RiCEViT 对比报告 — BaiZe MLLM 13 Benchmark</h1>
+
+<div class="meta">
+<p><strong>模型</strong>: BaiZe-2B (hf_iter_600000) · <strong>视觉编码器</strong>: SigLIP2 (google/siglip2-so400m-patch16-384) vs RiCEViT (rice-vit-large-patch14-560)<br>
+<strong>训练方法</strong>: LLaVA-OneVision 三阶段 (Stage1 projector → Stage1.5 mid → Stage2 instruction tuning, LoRA)<br>
+<strong>评测</strong>: 13 benchmark, max_samples=100/bench, GPU6-7, ckpt-142187 (Stage2) / ckpt-59000 (Stage1.5)<br>
+<strong>日期</strong>: 2027-01-01</p>
+</div>
+
+<div class="summary-card">
+<h2 style="margin-top:0">核心结论</h2>
+<div style="display:flex; gap:30px; flex-wrap:wrap;">
+<div>
+<div class="metric metric-pos">24.99%</div>
+<div class="meta">SigLIP2 Stage2 · 13 avg</div>
+</div>
+<div>
+<div class="metric">21.72%</div>
+<div class="meta">RiCEViT (600k) · 13 avg</div>
+</div>
+<div>
+<div class="metric metric-pos">+3.27pp</div>
+<div class="meta">SigLIP2 vs RiCEViT</div>
+</div>
+<div>
+<div class="metric metric-pos">42%</div>
+<div class="meta">OCRBench (vs 1%)</div>
+</div>
+</div>
+<p style="margin-top:15px">SigLIP2 在 OCR/计数/综合理解上大幅领先 RiCEViT，但在高分辨率细粒度任务 (MMMU/InfoVQA) 上退化。总体 13 avg +3.27pp，是迄今最佳结果。</p>
+</div>
+
+<h2>Stage2 对比：SigLIP2 vs RiCEViT（13 Benchmark 逐项）</h2>
+<table>
+<tr><th>Benchmark</th><th>SigLIP2 Stage2</th><th>RiCEViT (600k)</th><th>Δ</th><th>趋势</th></tr>
+<tr><td>AI2D</td><td>30%</td><td>33%</td><td class="neg">-3</td><td><div class="bar bar-neg" style="width:30px"></div></td></tr>
+<tr><td>BLINK</td><td>49%</td><td>48%</td><td class="pos">+1</td><td><div class="bar bar-pos" style="width:10px"></div></td></tr>
+<tr><td>ChartQA</td><td>11%</td><td>8%</td><td class="pos">+3</td><td><div class="bar bar-pos" style="width:30px"></div></td></tr>
+<tr class="highlight"><td>CountBench</td><td>35%</td><td>14%</td><td class="pos">+21</td><td><div class="bar bar-pos" style="width:210px"></div></td></tr>
+<tr><td>DocVQA</td><td>6%</td><td>4%</td><td class="pos">+2</td><td><div class="bar bar-pos" style="width:20px"></div></td></tr>
+<tr class="highlight"><td>InfoVQA</td><td>0%</td><td>16%</td><td class="neg">-16</td><td><div class="bar bar-neg" style="width:160px"></div></td></tr>
+<tr class="highlight"><td>MMMU</td><td>4%</td><td>14%</td><td class="neg">-10</td><td><div class="bar bar-neg" style="width:100px"></div></td></tr>
+<tr><td>MMMU-Pro</td><td>5%</td><td>10%</td><td class="neg">-5</td><td><div class="bar bar-neg" style="width:50px"></div></td></tr>
+<tr><td>MME</td><td>66%</td><td>58%</td><td class="pos">+8</td><td><div class="bar bar-pos" style="width:80px"></div></td></tr>
+<tr><td>MMStar</td><td>33%</td><td>37%</td><td class="neg">-4</td><td><div class="bar bar-neg" style="width:40px"></div></td></tr>
+<tr class="highlight"><td>OCRBench</td><td>42%</td><td>1%</td><td class="pos">+41</td><td><div class="bar bar-pos" style="width:410px"></div></td></tr>
+<tr><td>RealWorldQA</td><td>23%</td><td>21%</td><td class="pos">+2</td><td><div class="bar bar-pos" style="width:20px"></div></td></tr>
+<tr><td>WaveView</td><td>20.83%</td><td>18.33%</td><td class="pos">+2.5</td><td><div class="bar bar-pos" style="width:25px"></div></td></tr>
+<tr style="font-weight:700; background:#e8eaf6;"><td>13 avg</td><td>24.99%</td><td>21.72%</td><td class="pos">+3.27</td><td></td></tr>
+</table>
+
+<h2>Stage1.5 → Stage2 增益（SigLIP2 内部对比）</h2>
+<table>
+<tr><th>Benchmark</th><th>Stage1.5</th><th>Stage2</th><th>Δ</th></tr>
+<tr><td>AI2D</td><td>27%</td><td>30%</td><td class="pos">+3</td></tr>
+<tr><td>BLINK</td><td>30%</td><td>49%</td><td class="pos">+19</td></tr>
+<tr><td>ChartQA</td><td>7%</td><td>11%</td><td class="pos">+4</td></tr>
+<tr class="highlight"><td>CountBench</td><td>7%</td><td>35%</td><td class="pos">+28</td></tr>
+<tr><td>DocVQA</td><td>9%</td><td>6%</td><td class="neg">-3</td></tr>
+<tr><td>InfoVQA</td><td>0%</td><td>0%</td><td class="neutral">0</td></tr>
+<tr><td>MMMU</td><td>3%</td><td>4%</td><td class="pos">+1</td></tr>
+<tr><td>MMMU-Pro</td><td>12%</td><td>5%</td><td class="neg">-7</td></tr>
+<tr><td>MME</td><td>43%</td><td>66%</td><td class="pos">+23</td></tr>
+<tr><td>MMStar</td><td>35%</td><td>33%</td><td class="neg">-2</td></tr>
+<tr class="highlight"><td>OCRBench</td><td>2%</td><td>42%</td><td class="pos">+40</td></tr>
+<tr><td>RealWorldQA</td><td>8%</td><td>23%</td><td class="pos">+15</td></tr>
+<tr><td>WaveView</td><td>15.83%</td><td>20.83%</td><td class="pos">+5</td></tr>
+<tr style="font-weight:700; background:#e8eaf6;"><td>13 avg</td><td>15.29%</td><td>24.99%</td><td class="pos">+9.70</td></tr>
+</table>
+<p>Stage2 instruction tuning 带来 +9.70pp 增益，OCR/计数/综合理解类任务提升最大。</p>
+
+<h2>全模型横向对比</h2>
+<table>
+<tr><th>模型</th><th>视觉编码器</th><th>LLM</th><th>13 avg</th><th>OCRBench</th><th>CountBench</th><th>InfoVQA</th><th>MMMU</th><th>MME</th><th>WaveView</th></tr>
+<tr style="background:#d4edda; font-weight:700;"><td>SigLIP2 Stage2</td><td>SigLIP2 (384px)</td><td>600k</td><td>24.99%</td><td>42%</td><td>35%</td><td>0%</td><td>4%</td><td>66%</td><td>20.83%</td></tr>
+<tr><td>Aug v2</td><td>RiCEViT (560px)</td><td>600k</td><td>21.99%</td><td>1%</td><td>12%</td><td>0%</td><td>15%</td><td>67%</td><td>20.83%</td></tr>
+<tr><td>Aug v1</td><td>RiCEViT (560px)</td><td>600k</td><td>24.64%</td><td>1%</td><td>11%</td><td>0%</td><td>21%</td><td>82%</td><td>26.67%</td></tr>
+<tr><td>RiCEViT baseline</td><td>RiCEViT (560px)</td><td>600k</td><td>21.72%</td><td>1%</td><td>14%</td><td>16%</td><td>14%</td><td>58%</td><td>18.33%</td></tr>
+<tr><td>650k+RiCEViT</td><td>RiCEViT (560px)</td><td>650k</td><td>20.27%</td><td>0%</td><td>12%</td><td>13%</td><td>10%</td><td>51%</td><td>17.50%</td></tr>
+</table>
+
+<h2>分析</h2>
+<div class="summary-card">
+<h3 style="margin-top:0">SigLIP2 的优势</h3>
+<ul>
+<li><strong>OCRBench +41pp</strong>（1%→42%）：SigLIP2 的 patch16 架构和训练数据中丰富的文本/文档图像使其 OCR 能力远超 RiCEViT</li>
+<li><strong>CountBench +21pp</strong>（14%→35%）：SigLIP2 对物体计数能力显著更强</li>
+<li><strong>MME +8pp</strong>（58%→66%）：综合多模态理解能力提升</li>
+<li><strong>WaveView +2.5pp</strong>（18.33%→20.83%）：领域波形 VQA 也有提升</li>
+</ul>
+</div>
+
+<div class="summary-card">
+<h3 style="margin-top:0">SigLIP2 的劣势（负结果照写）</h3>
+<ul>
+<li><strong>InfoVQA -16pp</strong>（16%→0%）：SigLIP2 384px 分辨率低于 RiCEViT 560px，对文档信息提取不利。InfoVQA 需要读取文档中的细小文字，低分辨率导致信息丢失</li>
+<li><strong>MMMU -10pp</strong>（14%→4%）：MMMU 需要理解高分辨率学术图表，SigLIP2 的 384px 输入限制导致细节丢失</li>
+<li><strong>MMMU-Pro -5pp</strong>（10%→5%）：同上</li>
+</ul>
+<p><strong>根因分析</strong>：SigLIP2 的主要劣势集中在需要高分辨率细粒度理解的任务上。这指向 <strong>anyres（动态分辨率）</strong>作为下一步优化方向——用 SigLIP2 的 OCR/计数优势 + anyres 保持高分辨率任务的性能。</p>
+</div>
+
+<div class="summary-card">
+<h3 style="margin-top:0">下一步建议</h3>
+<ol>
+<li><strong>Anyres 动态分辨率</strong>：对 SigLIP2 启用动态分辨率切片（如 LLaVA-NeXT 的 tile 策略），有望恢复 MMMU/InfoVQA 性能</li>
+<li><strong>650k+SigLIP2 pipeline</strong>：用更新的 650k ckpt + SigLIP2 重跑三阶段，看预训练步数+编码器双重提升效果</li>
+<li><strong>OCR/文档专项数据增强</strong>：当前 OCRBench=42% 仍有大幅提升空间，补充 OCR 专项 SFT 数据</li>
+<li><strong>InfoVQA 修复</strong>：需确认 0% 是模型能力不足还是评测脚本问题（prompt/判分）</li>
+</ol>
+</div>
+
+<h2>训练详情</h2>
+<table>
+<tr><th>阶段</th><th>数据集</th><th>步数</th><th>Loss</th><th>耗时</th><th>策略</th></tr>
+<tr><td>Stage 1</td><td>LLaVA-558K</td><td>—</td><td>—</td><td>—</td><td>冻结 LLM+VE, 只训 projector</td></tr>
+<tr><td>Stage 1.5</td><td>LLaVA-OneVision-1.5-Mid-3M</td><td>59000</td><td>—</td><td>—</td><td>LoRA, 冻结 VE</td></tr>
+<tr><td>Stage 2</td><td>LLaVA-NeXT-780K</td><td>142187</td><td>1.2779 (avg)</td><td>32537s (~9h)</td><td>LoRA, 冻结 VE</td></tr>
+</table>
+
+<div class="footer">
+<p>落盘文件：<br>
+Stage2 eval: <code>baize2b_mllm_600k_siglip2/eval_results_stage2/{eval_rice_stage2_siglip2.json, summary_rice_stage2_siglip2.json}</code><br>
+Stage1.5 eval: <code>baize2b_mllm_600k_siglip2/eval_results_stage1.5/{eval_rice_stage1.5_siglip2.json, summary_rice_stage1.5_siglip2.json}</code><br>
+Stage2 ckpt: <code>baize2b_mllm_600k_siglip2/stage2.0_final/checkpoint-142187</code><br>
+训练日志: <code>baize2b_mllm_600k_siglip2/logs/stage2_siglip2.log</code></p>
+<p>生成时间: 2027-01-01 22:10 · vision agent</p>
+</div>
+
+</body>
+</html>
