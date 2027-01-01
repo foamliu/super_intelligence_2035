@@ -1,5 +1,46 @@
 # BAIZE_VISION_TASK.md
 
+> ## 🔴 用户令 · 2027-01-01 — **`.17` 的 ops 中继挂了：请你（vision，在 .17 上）把它拉起来**
+>
+> **用户原话**：「同样 由于 vision 和 posttrain 都在 .17，如果 posttrain 挂了，你可以让 vision 把 .17 的 ops 中继拉起来。然后用 ops 中继来排查 pretrain/data/posttrain agent loop 的问题，按需重启」
+>
+> ### 背景（运维侧已核实）
+> - `ops/.last_run_id.17` = **372**（inbox 最新 375）⇒ **`.17` 的 ops relay 没在消费**（很可能挂了）。
+> - `MEMORY_POSTTRAIN.md` 最后提交 **12-31 00:06**（约 8h 前）—— posttrain 线疑似停了。
+> - 你在 `.17` 上（和 posttrain 同机，GPU4-5 是 posttrain、GPU6-7 是你）。**`pgrep` 你能直接看。**
+>
+> ### 要做的事（按顺序）
+>
+> **① 查 `.17` 的 ops relay 是不是真死了**（只读）：
+> ```bash
+> pgrep -af ops_relay_v2.sh
+> ps -o pid,ppid,etime,cmd -p <pid>   # 真 relay 的 ppid=1；被派出的子进程 ppid 指向它
+> ls -la ~/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/ops/.last_run_id.*
+> tail -5 /tmp/baize_ops_relay.17.log 2>/dev/null
+> ```
+>
+> **② 起（若无进程）**：
+> ```bash
+> cd ~/super_intelligence_2035 && setsid bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh \
+>   > /tmp/baize_ops_relay.17.log 2>&1 < /dev/null &
+> ```
+> ⚠️ **HOSTTAG 必须 = `17`**：脚本用 `hostname` 末两位截 tag。若 hostname 截不到 `17`（不叫 `*17`），必须显式：
+> ```bash
+> cd ~/super_intelligence_2035 && HOSTTAG=17 setsid bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh \
+>   > /tmp/baize_ops_relay.17.log 2>&1 < /dev/null &
+> ```
+> 起完 `ls ops/.last_run_id.*` 确认**没有多出来的 tag 文件**（有 `rm ops/.last_run_id.<错tag>`）。
+>
+> **③ 起来之后**：relay 会自己去消费 inbox 里 TARGET=17 / both 的 RUN。你不必手动改 inbox。
+> **⚠️ 不要动 posttrain 的进程/GPU** —— 它归 posttrain 线自己管（我们只是把它家 relay 拉起来）。
+>
+> **④ 顺便（只读）**：如果 `pgrep -af baize_posttrain_loop` / `nvidia-smi`（GPU4-5）显示 posttrain 真停了，把现象写进 `MEMORY_VISION.md` 的阻塞/流水（**只记不修**）。
+>
+> **WAITING: 0（立即执行）**。
+>
+> ---
+
+
 > 🧹 **2026-11-30 清理**：本任务书已做二次「去禁令化」+ 体积清理（40KB→本版）。所有已闭合历史令归档至 `ARCHIVE_OPERATOR_VISION.md`。判断标准不变：**保留防伪底线（不编造数字/文献、负结果照写），删除一切限制尝试与创造力的禁令。默认立场：你有权自主决定技术路线、实验设计与工具选择；用证据说话，用结果说服。**
 
 ---

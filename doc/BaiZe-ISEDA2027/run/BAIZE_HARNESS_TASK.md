@@ -1,5 +1,61 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2027-01-01 — **ops 中继挂了：请你把 `.29` 和 `.12` 的 ops relay 拉起来**（然后才能排查 pretrain/data/posttrain）
+>
+> **用户原话**：「harness 在.29，如果.29的ops中继挂了，你可以让harness把.29和.12的ops中继拉起来。同样 由于 vision和posttrain都在.17 如果posttrain挂了，你可以让 vision 把.17的ops中继拉起来。然后用ops中继来排查 pretrain/data/posttrain agent loop的问题，按需重启」
+>
+> ### 背景（运维侧已核实，你复核后执行）
+>
+> 1. **三线心跳全停**（git 里）：
+>    - `MEMORY_PRETRAIN_2B.md` 最后提交 **12-30 19:33**（13h 前）
+>    - `MEMORY_DATA.md` 最后提交 **12-27 13:30**（5 天前）
+>    - `MEMORY_POSTTRAIN.md` 最后提交 **12-31 00:06**
+>    - 同期 harness(08:42)/vision(06:27)/research(07:16) 都正常 ⇒ 是**这三条线停了**，不是网络问题
+> 2. **ops 中继的消费游标停在 RUN 372**（inbox 最新 375）：
+>    - `ops/.last_run_id.12` = **372**  ⇒ **`.12` 的 relay 没在跑**
+>    - `ops/.last_run_id.17` = **372**  ⇒ **`.17` 的 relay 大概率也没在跑**
+>    - 我没法从公网 VPS 直接 ssh 到 `10.239.2.29` / `10.239.2.12`（内网不可达）
+> 3. **你（harness）在 `.29` 上** ⇒ 这台机器的 relay 状态你能直接查。
+>
+> ### 要做的事（按顺序）
+>
+> **① `.29` 的 ops relay（本机）—— 先查后起**
+> ```bash
+> # 查：是不是真死了（ppid=1 的那个才是真 relay）
+> pgrep -af ops_relay_v2.sh
+> ps -o pid,ppid,etime,cmd -p <pid>
+> # 起（若无进程）
+> cd ~/super_intelligence_2035 && setsid bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh \
+>   > /tmp/baize_ops_relay.29.log 2>&1 < /dev/null &
+> # 验证：应该有 1 个 ppid=1 的进程；日志出现 "[relay-29] ... v2 started"
+> ```
+> ⚠️ **注意 `HOSTTAG`**：`ops_relay_v2.sh` 用 `hostname` 末两位截 tag。`.29` 的 hostname 如果是 `whag0pgpuap29` 这类能截到 `29` ✅；**如果 hostname 不是这个（比如 hostname 变成别的），必须 `HOSTTAG=29 setsid bash ...` 显式指定**，否则会建出一个 `.last_run_id.<错误tag>` 并重复消费 RUN 372。起完 `ls ops/.last_run_id.*` 确认没有多出来的 tag 文件；有就删掉（`rm ops/.last_run_id.<错tag>`）。
+>
+> **② `.12` 的 ops relay —— 你从 `.29` ssh 过去起**
+> - `.12` 是 pretrain rank-0 机（`10.239.2.12`）。**你先确认能不能 ssh**（`ssh -o BatchMode=yes liuyang@10.239.2.12 'echo ok'`）。
+> - 能：`ssh liuyang@10.239.2.12 'cd ~/super_intelligence_2035 && setsid bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh > /tmp/baize_ops_relay.12.log 2>&1 < /dev/null & sleep 2; pgrep -af ops_relay_v2.sh'`
+> - 不能（无免密/无通路）：**在 `MEMORY_HARNESS.md` 的 `阻塞` 里写清「`.12` relay 起不来，原因=<ssh 报错原文>」**，并**不要**退而求其次去碰 pretrain 的进程。
+> - ⚠️ `.12` 上还有 pretrain 训练在跑（16 卡）。**只起 relay，别动训练进程**（别 pkill、别 restart、别占 GPU）。
+>
+> **③ 用 relay 来排查 pretrain / data / posttrain（不用你亲自动手改它们）**
+> - relay 起来后，**往 `run/ops/inbox.md` 投递**要查的问题（按 AGENTS.md 约定：**新命令块放最前，旧的 bash 块降级为 ```text**，relay 只执行第一个 bash 块；RUN_ID 用下一个可用号（现 375 → 376）；`TARGET: 12` 只给 .12、`TARGET: 17` 只给 .17）。
+> - 建议的排查项（每个都写成「只读诊断」的 bash 块）：
+>   1. `TARGET: 12` — pretrain：`pgrep -af 'torchrun|pretrain'`、`nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader`、`tail -20 <master.log>`（找最新 iter / step 时间 / loss / TFLOP/s）、`cat latest_checkpointed_iteration.txt`、**是否还在出 iter**（对比 `stat master.log` 的 mtime）。
+>   2. `TARGET: 12` — data：`pgrep -af baize_data_loop`、`tail /tmp/baize_data_loop.log`。
+>   3. `TARGET: 17` — posttrain：`pgrep -af baize_posttrain_loop`、`nvidia-smi`（GPU4-5）。
+> - **拿到读的结果后判断「是不是死了」，死了才按需重启**（重启命令走 relay 的 bash 块，或用你说的「让 X 把它拉起来」的路径）。
+>
+> ### 边界（重要）
+> - **🚫 不要碰 pretrain 的训练进程**（GPU0-7 满，loadavg ~90-100，重启训练要用户点头）。
+> - **🚫 不要在 `.12` 上跑重 I/O**（它是 pretrain rank-0）。
+> - 发现「`.29` relay 其实没死、是别的问题」→ 写进 MEMORY 并说明。
+> - **`.17` 的中继不归你管** —— 已另行通知 vision（它就在 .17 上）。
+>
+> **WAITING: 0（立即执行：先起 .29 relay → 再起 .12 relay → 再投递排查令）**。
+>
+> ---
+
+
 > ## 🔴 用户令 · 2027-01-01 — **超时口径错了：TB4.0 官方 8h，我们跑的是 1800s ⇒ 核实各 benchmark 官方 timeout，按需重跑**
 >
 > **用户原话**：「TB4.0 规定 agent 单题 timeout 是多少秒，现在设置 1800s 是否有依据？」→ 已核实：**无依据，是漏配**。现令核查 + 补救。
