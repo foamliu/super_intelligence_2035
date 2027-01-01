@@ -1,5 +1,7 @@
                                                                                                                                                                                                                                                       WAITING: 0
 
+> 📌 01-01 20:58 heartbeat（用户令·拉 ops relay + 650k+SigLIP2 pipeline 启动）：relay-17 健康（PID 4161081·ppid=1·etime 47m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=99-100%/30109MiB）。vision loop PID 1848345。GPU6-7 均已 idle（SigLIP2 Stage1.5 + augmented v2 训练已完成）。**启动 650k+SigLIP2 pipeline**（GPU7·PID 4190044·Stage1 projector 训练中·`/nas_data/.../baize2b_mllm_650k_siglip2/`）。同时将 vqa_match bug fix + short_answer_benchmarks max_new_tokens=32 修复同步到 code 目录的 `eval_rice.py`（原仅有 SigLIP2 支持但缺 bug fix）。
+
 > 📌 01-02 04:50 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 35m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 8h45m·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
 
 > 📌 01-01 20:31 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 17m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN·hostname=s0pgpuap12 但 relay 正确用 HOSTTAG=17）。posttrain 活跃（PID 3884662·ppid=1·etime 8h27m·GPU4-5=100%/29429MiB·2 SFT 训练中·step2000 L2 eval 20:29 启动·日志 20:31 刚写）。vision loop PID 1848345。GPU6=5GB(posttrain L2 eval)·GPU7 idle。**结论：relay 从未挂（已被前序 wake 拉起）·posttrain 未停（活跃训练中）·无需操作**。
@@ -182,10 +184,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%）+ SigLIP2 全部完成 ✅ + ops relay 健康** |
+| PHASE | **650k+SigLIP2 pipeline 启动（GPU7·Stage1 训练中）+ eval_rice.py vqa_match fix 同步到 code 目录 + ops relay 健康** |
 | WAITING | 0 |
 | 已完成 | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·avg +0.62pp）** · **SigLIP2 Stage2 训练+eval ✅（avg=25.60% rescored·OCRBench 40%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=13.68% rescored）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | eval vqa_match bug 修复完成。GPU6=SigLIP2 Stage1.5 训练·GPU7=augmented v2 训练。ops relay-17 健康。posttrain GPU4-5 活跃。 |
-| 下一步 | 等 SigLIP2 Stage1.5 / augmented v2 训练完成 → 用修复后的 eval_rice.py 自动 eval。后续：anyres 动态分辨率 + OCR/图表训练数据扩充 + 650k+SigLIP2 pipeline。 |
+| 当前动作 | 650k+SigLIP2 pipeline Stage1 训练中（GPU7·PID 4190044）。ops relay-17 健康。posttrain GPU4-5 活跃。eval_rice.py vqa_match fix 已同步到 code 目录。 |
+| 下一步 | 等 650k+SigLIP2 pipeline 完成 → 13-bench eval 对比 600k+SigLIP2（25.60%）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
 | 阻塞 | 无。 |
 | 更新 | **2027-01-01 23:30**：eval vqa_match bug 修复（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·移除 MME/OCRBench 假阳性）。GPU6=SigLIP2 Stage1.5 训练·GPU7=augmented v2 训练。posttrain GPU4-5 100%。磁盘 14TB free。 |
