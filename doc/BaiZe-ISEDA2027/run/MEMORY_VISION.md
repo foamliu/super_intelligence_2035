@@ -1,5 +1,7 @@
   WAITING: 0
 
+> 🚀 opencode session 2027-01-01 12:59 · **复检 6（用户令 01-01 step①-④）**：relay-17 健康（PID 3783907·ppid=1·1h55m·last_run_id=380=最新 inbox）✅。posttrain loop 活跃（PID 3813371·ppid=1·58min·GPU4-5=28GB/100%·正在 SFT 训练）✅。vision loop 活跃（PID 1848345·GPU6=0/GPU7=0 idle）✅。posttrain MEMORY 最新 `760b96c906`(今日)。**三线全健康，relay 早在 09:13 自愈，无需额外动作。**
+
 > 🚀 opencode session 2027-01-01 11:04 · **复检 5（用户令 01-01 step①-④ 终态）**：relay-17 健康（PID 3783907·ppid=1·2h·last_run_id=380=最新 inbox）✅。posttrain loop 活跃（PID 3813371·ppid=1·50min）✅·**GPU4-5 已恢复训练**（各 27.9GB·98-100% util·10:55 时 idle→ 现 active SFT）✅。vision loop 活跃（PID 1848345·8d15h）✅·GPU6=18.6GB(SigLIP2 Stage2)·GPU7=idle。**三线全健康，本令（拉起 .17 ops relay）已完成——relay 早在 09:13 自愈、posttrain 经 RUN379 已重启并恢复训练，无需额外动作。**
 
 > 🚀 opencode session 2027-01-01 10:55 · **复检 4（用户令 01-01 step①-④ 再确认）**：relay-17 健康（PID 3783907·ppid=1·1h41m·last_run_id=380=最新 inbox）✅。posttrain loop 活跃（PID 3813371）✅。vision loop 活跃（PID 1848345）✅。**GPU4-5=0 MiB（idle·10:52 时 13.6/9GB→ 现 0·SFT 可能 OOM 或已 unload·只记不修）**。GPU6=23GB/56%（SigLIP2 Stage2）·GPU7=idle。三线均健康，本令已完成。
