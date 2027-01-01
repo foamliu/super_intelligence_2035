@@ -4,8 +4,6 @@
 
 > 📦 01-01 09:10~18:53 ops relay 复检已归档：relay-17（v2 PID 3856367·ppid=1·tag=17·HOSTTAG 显式设置·hostname=s0pgpuap12）经 20+ 轮复检确认持续健康；posttrain loop 经 RUN379 重启后（PID 3884662）持续训练 GPU4-5 99-100%；vision loop PID 1848345 持续在跑。用户令背景信息（last_run_id=372/posttrain 12-31 停止）已过时。
 
-> 🚀 opencode session 2027-01-01 19:25 · **ops relay 令 · 第四轮复检 ✅（状态一致·relay 健康·posttrain 仍 soft-fail·只记不修）**。relay-17 PID 3856367·ppid=1·etime 4h39m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·ppid=1·etime 3h54m·GPU4-5=29387MiB/100% util·存活但可能仍 soft-fail（cline 返回 meta 问句·只记不修）✅。vision loop PID 1848345 ✅。GPU6-7 idle。01-01 ops relay 令已闭合。
-
 > 🚀 opencode session 2027-01-01 19:13 · **ops relay 令 · 第三轮复检 ✅（状态一致）+ 新发现：posttrain soft-fail + .12 API quota 耗尽（只记不修）**。
 > - relay-17 PID 3856367·ppid=1·etime 4h29m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅
 > - **posttrain loop soft-fail** ⚠️：PID 3884662 存活、GPU4-5=99-100%/29387MiB，但 cline 返回「你粘贴了 BAIZE_POSTTRAIN_TASK.md 的内容。你想让我用它做什么？」而非执行任务——loop 在空转（每 60s 唤醒→cline 返回 meta 问句→sleep）。last_push=1798789649(epoch·valid)·mtime 15:47。**只记不修**（归 posttrain 线自管）。
