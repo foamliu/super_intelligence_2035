@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:16] **wake3777 · 心跳 · 2 SFT healthy step360**: loop PID3884662 活(ppid=1)。relay v2 活(started 10:16, last_run_id.17=380, 无新 posttrain 令)。**2 SFT healthy**: GPU4 balanced_295k_600k_2ep step360/18494 loss~0.3-1.1 lr=1.95e-05 12.5s/step ETA~2.6d；GPU5 balanced_295k_600k_hlr7 step360/9247 loss~0.3-1.1 lr=5.45e-05 12.5s/step ETA~1.3d。gn=0.000=已知 logging issue。first ckpt@step500 ETA~12:43(~27min)。vision.17 活(loop PID1848345, eval_rice PID3881397 GPU6)。700k ckpt 未到(ETA~Jan2)。**下轮**: step500 ckpt 出后起 L2 eval；等 hlr7(~1.3d)或 2ep(~2.6d) done 后 full L2 6/6；等 700k final ckpt。
+> [12:20] **wake3778 · 心跳 · 2 SFT healthy step380 · relay 重启**: loop PID3884662 活(ppid=1)。relay 死(10:16 起的 v2 已退出)→重启 PID3897612(started 12:20, last_run_id.17=380, 无新 posttrain 令)。**2 SFT healthy**: GPU4 balanced_295k_600k_2ep step380/18494 loss=0.35 lr=2.06e-05 12.5s/step ETA~2.6d；GPU5 balanced_295k_600k_hlr7 step380/9247 loss=0.34 lr=5.76e-05 12.5s/step ETA~1.3d。gn=0.000=已知 logging issue。first ckpt@step500 ETA~12:43(~23min)。vision.17 活(loop PID1848345, eval_rice PID3881397 GPU6)。700k ckpt 未到(ETA~Jan2)。**下轮**: step500 ckpt 出后起 L2 eval；等 hlr7(~1.3d)或 2ep(~2.6d) done 后 full L2 6/6；等 700k final ckpt。
+> 📦 wake3777(12:16 · 心跳 step380 · 已归档): 2 SFT healthy step360, relay up, no new orders。
 > 📦 wake3776(12:08 · 心跳 step330 · 已归档): 2 SFT healthy step330, relay up, no new orders。
 > 📦 wake3775(12:05 · loop 死因查明+修复+重启 · 已归档): loop 12-31 00:06 死（LAST_PUSH 非数字→算术崩→set -u 退出）；fix commit 864e5579c4 已 push；旧 loop killed→新 loop PID3884662；relay v2 by vision；2 SFT started step300。
 > 📦 wake3768~3771(10:20~11:25 · 3 L2 闭+relay 重启+心跳 · 已归档): metamath_394k final=32.5% NEG; balanced_650k final=31.8% NEG; step8000=33.3% plateau; GPU4/5 freed→2 SFT started; relay v2 by vision.
