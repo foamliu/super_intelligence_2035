@@ -14171,3 +14171,101 @@ cleaned
 3848939 timeout -k 15 2400 opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud # BAIZE_PRETRAIN_2B_TASK.md  > ## 🔴 用户令 · 2026-12-25 · eval 迁 `.29`（已执行）+ 内存根治方案（S3/Decay 待办） > > ### A. eval 已迁 `.29`（ops 已执行，pretrain 知晓即可，不必再动） > 用户令：「.29 内存还有余量，把 eval 安排在 .29 执行。」 > 执行结果（2026-12-25 09:18）：**已停 `.12` 的 L1/L2 autoq（原 PID 1288663/2611414）；已在 `.29` 启动** L1 autoq PID **1636154**、L2 autoq PID **1636155**（日志 `/tmp/baize_l1_autoq_daemon.log` / `/tmp/baize_l2_autoqueue.log`）。 > 原因：`.12` 内存 `total−available=1885G`（93.5%）逼近 95% 告警线；`.29` available 265G 有余量。eval 峰值（llama-server 12G + HF 8G）迁走，避免与 `.12` ckpt save 叠加破线。 > ⚠️ autoq 仍轮询同一 NFS ckpt 目录、写同一结果目录，行为不变，仅进程落点 `.12`→`.29`。**巡检时 autoq PID 改为 `.29` 的 1636154/1636155**。 > > ### B. 内存根治方案（⚠️ S3/Decay 起训前执行；S2 训练期 🚫 不改，改需重启会丢训练态） > 根因（运维诊断 2026-12-25）：S2 内存 1885G = **32 个 spawn dataloader worker**（num_workers=4 × 8 GPU）导致： > 1. 每个 worker `mmap` 17TB 虚拟地址 → **页表 18–19G/worker，合计 620G** > 2. 每个 worker 独立 `np.load`（非 `mmap_mode='r'`）把 `.idx` 索引载入 anon → **48.7G × 32 ≈ 1.5TB** > > **根治方法（3 条，下次起训前改代码，逐条验证）**： > 1. `.idx` 索引改 `np.load(..., mmap_mode='r')` 或 `numpy.memmap(..., mode='r')` 共享 → 消除 1.5TB anon（Megatron 标准做法，页由 OS page cache 跨 worker 共享） > 2. mmap 范围按需收缩（只映射当前 shard，勿一次 mmap 全量 17TB）+ `MAP_SHARED` → 消除 620G 页表；必要时配 THP/大页减少页表项 > 3. `num_workers` 4→2 → 整体减半 > > **判据**：起训后 `total−available` 应 < 500G（现 1885G）、`PageTables` < 50G（现 620G）；改完跑 verify_config + 50 步冒烟，确认 step time 不劣化（<8.5s）。  > ## 🔴 用户令 · 2026-12-16 09:1x（**查自己模型 → ①修 ops 中继 push ②换 data 模型 glm-5.2→deepseek-v4-pro-cloud ③重启 data**）— 最高优先 > > **用户原话**：「安排 pretrain 做类似的事情「查自己模型 → 修 ops 中继 push → 换 data 模型 → 重启 data」」（对 posttrain 的同款令：posttrain wake1781 已确认 vision 停摆 = **glm-5.2 额度 Forbidden**，因 EDA 平台也开始用 GLM-5.2）。 > > **背景 / 已知事实（我已核对，供你直接用但要再复核）**： > - `baize_pretrain_loop.sh` 的 `OPENCODE_MODEL="agi-gateway/deepseek-v4-pro-cloud"` → **pretrain 自己已是 deepseek-v4-pro-cloud** ✅ > - `baize_data_loop.sh` 的 `OPENCODE_MODEL="agi-gateway/glm-5.2"` → **data 还是 glm-5.2** ❌（正是额度不足那个）→ 这段要换 > - data 自 **12-14 17:41** 后无任何提交（~39h）→ data loop 疑似卡在 Forbidden > > **第 0 步（必做）· 确认你自己用的模型** > ```bash > grep -n OPENCODE_MODEL doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh > # 以及看它是否真有额度：curl 探针（key 在 doc/keys.txt 的 deepseek-v4-pro-cloud 块） > ``` > → 若你自己也是 glm-5.2（或没额度）→ 在 MEMORY 回话说明，并只做 ①（修 push 不用 API）。 > > **① 修 `.12` 的 ops 中继 push**（`.17` 的 relay 已确认「进程在 PID 2919422 但 push 坏」；`.12` 的情况你上一轮查过了吗？） > - 看 `.12` 的 relay 是否在：`pgrep -af baize_ops_relay.sh`；`tail -20 /tmp/baize_ops_relay.log` > - 若 log 有 `push FAILED (will retry)` / `Killed git rebase --abort` → **疑似 git index.lock / rebase 残留**（共享副本） >   → `git -C <GIT_ROOT> status`；`ls <GIT_ROOT>/.git/*.lock`；必要时 `git rebase --abort` > - **参考 `.29` 的健康 relay（harness 线：PID 3007041，etime 11d，健康）** 的配置/做法 > - ⚠️ 不要 kill relay 进程（`sleep 20` 循环会自愈重试）；改完观察 1 轮 > - 修不了 → `TODO(BLOCKED: 原因)`，不要擅自 kill > - （注：上一轮你已被指派「data 不醒 → 由 pretrain 检查并拉起 `.12` relay」，本条是延续） > > **② 把 data 的模型从 glm-5.2 改成 deepseek-v4-pro-cloud** > - 文件：`doc/BaiZe-ISEDA2027/run/baize_data_loop.sh` 第 ~28 行 `OPENCODE_MODEL="agi-gateway/glm-5.2"` → 改 `OPENCODE_MODEL="agi-gateway/deepseek-v4-pro-cloud"` > - 别处若还有 glm-5.2 写死 → `grep -rn 'glm-5\.2' doc/BaiZe-ISEDA2027/run/baize_data_loop.sh doc/BaiZe-ISEDA2027/run/llm_rotate.sh doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md` > - ⚠️ opencode 的 provider `agi-gateway` 的 key 配置在 `~/.config/opencode/`（不在 repo）——**确认该 provider 下 deepseek-v4-pro-cloud 可用**（即 `opencode run --auto -m agi-gateway/deepseek-v4-pro-cloud` 能通） > - 改完先 curl 探针验：`OK` 才重启 > > **③ 重启 data** > - `pkill -f baize_data_loop.sh` → `setsid bash doc/BaiZe-ISEDA2027/run/baize_data_loop.sh > /tmp/baize_data_loop.log 2>&1 < /dev/null &` → `pgrep -af baize_data_loop.sh` 确认新 PID > - ⚠️ 重启后看一轮 log（`tail -20 /tmp/baize_data_loop.log`）确认**不再 Forbidden**、opencode 正常返回 > - ⚠️ **用户明确授权动 data**（用户原话「重启 data」）→ 可以动；只看 loop 进程 + 模型配置，**别动 data 的产物/数据文件** > > **记录**：`MEMORY_PRETRAIN_2B.md` 顶部加一行（`[09:1x] 我自己 OPENCODE_MODEL=xxx；① .12 relay push 修好/现状 ② data OPENCODE_MODEL glm-5.2→deepseek-v4-pro-cloud ✓ ③ data loop 重启 PID=xxx`）+ `daily-memories/2026-12-16.md`。 > > **WAITING: 0**  > ## 🔴 用户令 · 2026-12-16 08:5x（**`.12` 本机 ops 中继：data 不醒，改由 pretrain 检查并拉起**）— 最高优先 > > **用户原话**：「data 和 pretrain 在 .12，既然 data 不醒，就安排 pretrain 把 ops 中继拉起来吧。」 > > **背景**：BaiZe ops 中继（`run/baize_ops_relay.sh`）自 **12-12 01:44（RUN_ID 366）后 4 天无回执**。08:21 已把「本机 ops 中继检查+拉起」的令发给 **data（.12）、harness、posttrain**： > - **harness** 已回话：本机 relay **健康**（PID 3007041，etime 11d，无需拉起） > - **posttrain** 已回话：`.17` relay 进程在（PID 2919422）**但 git push 坏**（`Killed git rebase --abort` 残留），4 天无回执 > - **data**：**至今无任何回话/无新提交（最后 active 12-14 17:41）** → data 线疑似 loop 未醒 > > **做（pretrain，`.12` 本机）**： > 1. **看 `.12` 本机 relay 在不在**： >    ```bash >    pgrep -af baize_ops_relay.sh >    ls -l /tmp/baize_ops_relay.log 2>/dev/null && tail -5 /tmp/baize_ops_relay.log >    cat doc/BaiZe-ISEDA2027/run/ops/.last_run_id.12 2>/dev/null >    cat doc/BaiZe-ISEDA2027/run/ops/.last_run_id.17 2>/dev/null   # 脚本 STATE 写死这个（=366） >    ``` > 2. **若不在（pgrep 无输出）→ 拉起**（`.12` 本机）： >    ```bash >    cd <git root> >    setsid bash doc/BaiZe-ISEDA2027/run/baize_ops_relay.sh \ >      > /tmp/baize_ops_relay.log 2>&1 < /dev/null & >    sleep 3; pgrep -af baize_ops_relay.sh >    tail -3 /tmp/baize_ops_relay.log >    ``` >    ⚠️ **同机只留一个 relay 实例**（多个会争抢 `outbox.md` 写权）。**先 `pgrep -af relay` 看别的线是否已在 `.12` 起过**——已有 → 不要重复起，只记一行。 >    ⚠️ `baize_ops_relay.sh` 的 `STATE` 写死为 `ops/.last_run_id.17`（=366）；`.12` 历史上另有变体（commit `2259f3989a` 的 `ops-relay[12]`）—— 起之前确认用的是哪个脚本 / 状态文件（**不要覆盖 `.last_run_id.17` 的 366**，否则会把 RUN 366 再执行一遍）。 > 3. **顺带（只读）看一眼 `.12` 上 data 线的 loop 还活着没**（data 与 pretrain 同机）： >    ```bash >    pgrep -af 'data.*loop|baize_data_loop|data_loop' | head >    ls -lt /tmp/*data* 2>/dev/null | head -3 >    ``` >    → 判断 data 是 (a) loop 进程不在 (b) loop 在但没产出 (c) 其它；**只读，🚫 不 kill 不重启 data 的进程**。 > 4. **记录**：`MEMORY_PRETRAIN_2B.md` 顶部加一行（`[08:5x] ops relay(.12) 检查: 在/拉起成功/失败 + PID + 日志尾 + data loop 状态`）+ `daily-memories/2026-12-16.md`。 > > **纪律**：只动 `.12` 本机 relay，🚫 不 kill 别线进程（harness/posttrain/vision/data 的都别动）。 > > **WAITING: 0**  > ## 🔴 用户令 · 2026-12-14 · **给 HF 检查点配置 DeepSeek-V4.1-Flash 同款 chat template（与 tokenizer 一致）** > > **背景**：`nemo_experiments/baize2b/hf_iter_<iter>/tokenizer_config.json` 目前**没有 `chat_template` 字段**（已核实 hf_iter_480000），`apply_chat_template` 用不了。用户要求：给 HF 检查点装上 **DeepSeek-V4.1-Flash 同款 chat template**，且**必须与 BaiZe 自己的 tokenizer 保持一致**（模板里引用的 special token 必须是本 tokenizer 里真实存在的 id）。 > > **已探明（运维已核对 hf_iter_480000 的 `added_tokens_decoder`，供你直接用，但要你再复核一遍）**：BaiZe tokenizer 是 **DeepSeek V4 谱系**，已存在以下 special tokens（`|` 为全角 U+FF5C，`▁` 为 U+2581）： > - `<|begin▁of▁sentence|>`（id 0，BOS）、`<|end▁of▁sentence|>`（id 1，EOS）、`<|▁pad▁|>`（id 2，PAD） > - `<｜User｜>`（128803）、`<｜Assistant｜>`（128804）、`<｜System｜>`、``/`</think>`（128821/128822）、`｜DSML｜` > - **缺失**：`<|latest_reminder|>`、`<|deepseek▁image|>`（V4.1 的 reminder / 多模态边缘 token） > > **任务**： > 1. **取官方模板做蓝本**：以 DeepSeek-V4.1-Flash 官方 `chat_template.jinja`（从 `encoding/encoding.py` 移植的版本）为蓝本，**离线保存一份到 `run/pretrain/chat_template_deepseek_v41.jinja`**（附来源 URL + 取自哪个 commit）。 > 2. **按 tokenizer 适配**：模板里凡是引用 tokenizer 缺失的 token（`<|latest_reminder|>`、`<|deepseek▁image|>`）的**分支直接去掉/降级**（纯文本多轮对话不需要这两类）；只保留 tokenizer 里确实存在的 token（`<|begin▁of▁sentence|>`、`<｜System｜>`、`<｜User｜>`、`<｜Assistant｜>`、``、`</think>`、`｜DSML｜`）。**不许自造 token、不许用 ASCII `|`/`_` 代替全角 `｜`/`▁`**（会变成未训练过的普通字节）。 > 3. **写入 checkpoint**：把最终 Jinja 串写进 `hf_iter_<iter>/tokenizer_config.json` 的 `chat_template` 字段；同时改**转换脚本**（生成 hf_iter 的那个脚本），保证以后每个新 ckpt 都带这个 template（不是只改现有目录）。 > 4. **顺带核对 special-token id 错位**：`config.json` 里 `bos_token_id=1 / eos_token_id=2 / pad_token_id=0`，但 `added_tokens_decoder` 是 `0=BOS / 1=EOS / 2=PAD` —— 两者错位。请在报告里写清实际正确映射，并修正 `config.json`/`special_tokens_map.json` 使 `{{ bos_token }}/{{ eos_token }}` 在模板里渲染出正确的 `<|begin▁of▁sentence|>`/`<|end▁of▁sentence|>`（或改为模板里直接硬写这两个字面量 token，避免依赖错位的 bos/eos 字段）。 > > **验证（硬判据，全部要亮证据）**： > 1. `tok.apply_chat_template([{"role":"system","content":"..."},{"role":"user","content":"hi"}], tokenize=False, add_generation_prompt=True)` 能正常渲染、不抛异常。 > 2. 渲染串 `encode(..., add_special_tokens=False)` 后，每个 role 标记（`<｜User｜>`/`<｜Assistant｜>`/`<｜System｜>`/`<|begin▁of▁sentence|>`）都解析为**单个 id**，且 `UNK=0`、无 byte-level 拆分。 > 3. round-trip：`decode(encode(rendered))` 与 rendered 逐字符一致。 > 4. 给一个 system+user+assistant+第二轮 user 的完整样例，打印逐 token id 核对（落 `run/pretrain/chat_template_check_<iter>.log`）。 > > **交付**：① 更新后的 `tokenizer_config.json`（含 `chat_template`）+ 转换脚本改动 diff；② `run/pretrain/chat_template_deepseek_v41.jinja` + 验证 log；③ MEMORY 一行：`HF ckpt chat_template 已装（V4.1 同款，tokenizer 一致，UNK=0，round-trip OK）`。 > > **WAITING=0**：立即执行；纯 CPU 文本处理，不碰训练、不碰 GPU。  > ## 🔴 用户令 · 2026-12-11 · **报告已改版（L1+L2 精简版）+ 补 MiniCPM5-2B 参照线** > > **背景（已由运维改版，勿回滚、勿加回已删章节）**：`run/gen_llamacpp_scaling_report.py` 已重写，`run/reports/report_pretrain_llamacpp_scaling_zh.html`（由 `baize_l1_autoqueue_continuous.sh` 自动刷新）现为「L1+L2 精简报告」，只保留三块： > ① **评测配置**（去掉「检查点」列；任务集改为「L1 8 个 + L2 6 个」；参照线只留 **MiniCPM5-2B**）； > ② **L1+L2 能力 vs step 折线图**（线性轴，非 log；蓝=L1 Avg、橙=L2 Avg）； > ③ **L1+L2 能力表格**（410k–440k 四个对齐点，L1 8 集 + L2 6 集逐任务 + 各自 Avg）。 > 已删除「关键发现 / 700k 预测 / llama.cpp vs HF / 诚实条款」等章节。autoqueue 会用新代码刷新，**不要用旧脚本覆盖、不要加回已删章节**。 > > **任务**：测 **MiniCPM5-2B 参照线**并填进报告。方法 = 与 L1 同款 llama.cpp（`fix/nemotron-h-undo-permute-and-rope` build 5dc38db00，GGUF F16），每集 `limit=100`： > 1. **L1 8 集**（ARC-C / ARC-E / BoolQ / HellaSwag / OpenBookQA / PIQA / SciQ / Winogrande；harness-standard 口径 = ARC-C/E/HellaSwag/OBQA/PIQA/SciQ 取 acc_norm，BoolQ/Winogrande 取 acc）→ **L1 Avg**。 > 2. **L2 6 集**（GSM8K / MATH / HumanEval / MBPP / BBH / MMLU，llama.cpp 生成）→ **L2 Avg**。 >    ⚠️ BaiZe 自己的 L2 用 HF transformers（hybrid SSM 生成 bug），但 **MiniCPM5-2B 是 dense transformer，llama.cpp 生成正常**；若 llama.cpp 对 MiniCPM5-2B 架构无支持或结果异常，则改用 HF transformers，并在报告/JSON 里**注明后端**，不许混报。 > 3. 结果落盘：`run/pretrain/minicpm5_2b_l1_l2_reference.json`（逐任务分数 + L1/L2 Avg + 后端 + 复现命令）。 > 4. 回填报告：把 `gen_llamacpp_scaling_report.py` 顶部 `MINICPM5_2B_REF = None` 改成 `{"l1_avg": <L1 Avg>, "l2_avg": <L2 Avg>}`，重跑生成器（`BAIZE_REPORT_PATH=<…>/run/reports/report_pretrain_llamacpp_scaling_zh.html python3 gen_llamacpp_scaling_report.py`），参照线即出现在折线图与配置表。 > > **验收**：配置表「参照线」不再显示 TODO；折线图出现 MiniCPM5-2B L1/L2 两条虚线；`minicpm5_2b_l1_l2_reference.json` 含逐任务分数与复现命令；MEMORY 一行 `MiniCPM5-2B 参照 L1 Avg=x% / L2 Avg=y%（llama.cpp, limit=100）`。 > > **WAITING=0**：立即执行；评测走 CPU（`CUDA_VISIBLE_DEVICES=""` + `nice -n 19`），别影响正在跑的 S2 训练与 L1/L2 autoqueue。  > ## 🔴 用户令 · 2026-12-10（追加）· **修复 s2_training_health_check 报告：图表改内联 SVG** > > **问题**：`reports/s2_training_health_check_zh.html` 的图表显示为白板——报告依赖 CDN 的 Chart.js（`<script src="https://cdn.jsdelivr.net/...">`），在无网络环境下无法加载，`<canvas>` 空白。 > > **任务**：把报告中的 3 个图表（lossChart / gradChart / lrChart）从 `<canvas>` + Chart.js 改成**内联 SVG**，不依赖任何外部资源。 > > **要求**： > 1. 用纯 Python 生成内联 SVG（`<svg>` 标签直接嵌入 HTML），不依赖 JS 库。 > 2. 图表内容不变：loss 趋势图 / grad norm 趋势图 / LR schedule 图。 > 3. SVG 包含坐标轴、标签、数据线、标题，自包含在 HTML 文件中。 > 4. 原地覆盖 `reports/s2_training_health_check_zh.html`。 > > **WAITING=0**：立即执行。  > ## 🔴 用户令 · 2026-12-10 · **检查 S2 以来训练指标是否正常** > > **背景**：L1 连续下降（420k 59.38% → 430k 56.38% → 440k 54.75%），需确认训练本身是否健康。S2 从 iter 350k 起跑（9src/120shard + cursor offset），当前 iter ~441k。 > > **任务**：检查 S2 以来（iter 350k→441k）的训练指标，判断是否正常： > 1. **loss 趋势**：从 TensorBoard 或 worker log 提取 lm loss 的 avg20 趋势，看是否有异常上升或停滞。对比 S1 同期（iter 350k 附近）的 loss 水平。 > 2. **grad norm 趋势**：是否有 spike 或持续增大。 > 3. **NaN/skip 统计**：S2 以来累计 NaN/skip 次数。 > 4. **LR schedule**：确认 WSD schedule 执行正确（warmup 2000 步到 peak 1e-3，当前应已 stable）。 > 5. **S1 vs S2 loss 对比**：S1 在 iter 350k 的 loss 水平 vs S2 在 iter 350k 的 loss 水平——如果 S2 切换时 loss 跳变，说明数据分布变化大（S2 code/math 比例高）。 > > **交付**： > - `reports/s2_training_health_check_zh.html`（中文报告，含 loss/grad-norm 趋势图 + S1/S2 对比 + 异常判断） > - MEMORY 一行：S2 训练健康/异常 + 关键数字 > > **只读操作**：从 TB / worker log 提取数据，不影响训练。 > **WAITING=0**：立即执行。  > ## 🔴 用户令 · 2026-12-07 · **整万 ckpt 跑 L2 评测（limit=100），与 L1 同节奏** > > **背景**：S2 大幅增加了 code/math 数据（code 40% + math 20%），而 L2 六集（GSM8K/MATH/MMLU/BBH/HumanEval/MBPP）正是 code/math 能力。160k 时 L2 只有 HF 五重验证（HumanEval=15%/GSM8K=10%/MBPP=5%/BBH=3.3%/MATH=0%），此后再没跑过。现在训练已到 407k（58%），需要跟踪 L2 趋势。 > > **任务**：在整万 ckpt（410k/420k/.../700k）上跑 L2 六集评测，每集 limit=100，与 L1 同节奏、同口径。 > > **具体要求**： > 1. **复用已有脚本**：`baize_l2_eval_160k_v6.sh`（CPU HF 直跑，limit=100，CUDA_VISIBLE_DEVICES=""）或 `baize_l2_hf_*_direct.py` 系列。适配当前 ckpt 路径即可。 > 2. **六集**：GSM8K / MATH(hendrycks_math_algebra) / HumanEval / MBPP / BBH(boolean_expressions) / MMLU。每集 limit=100。 > 3. **CPU only**：`CUDA_VISIBLE_DEVICES=""` + `nice -n 19` + 串行单 ckpt，与 L1 同纪律，避免影响训练吞吐。 > 4. **节奏**：与 L1 同步，每整万 ckpt 评一次（410k/420k/.../700k）。先评 410k（即将落盘）。 > 5. **报告**：结果追加到 L1 报告 `report_pretrain_llamacpp_scaling_zh.html` 或新建 L2 报告（你定），含六集表格 + Avg 折线。 > 6. **已知坑**：llama.cpp 有 SSM 生成 bug（全 0%），**必须用 HF transformers 直跑**。160k 时 HF 直跑能出合理结果。 > > **验收**： > - 410k ckpt 落盘后跑一次 L2 六集 limit=100，报每集分数 + L2 Avg > - 前后各记一次 step time，确认 eval 未拖训练 > - MEMORY 一行：`L2=<gsm8k>/<math>/<humaneval>/<mbpp>/<bbh>/<mmlu> Avg=<x>%` > > **WAITING=0**：410k 落盘后立即执行。  > ## 🔴 用户令 · 2026-12-07 · **实测 05:10 重启后的 S2/S1 重叠率** > > **背景**：05:10 第三次起跑用了 9src/120shard + `cursor_offsets_350k_120shard.json`，canary gate PASS 证明 offset 生效了。但 canary 只验证前 200 步样本不违规，**没有人做过运行时实测重叠率**。所谓"从 53.7% 降到 4.85%"都是理论估算，不是实测。 > > **任务**：用 **#4221 同样的方法**（`pretrain/measure_s1s2_overlap.py`），实测当前 9src + cursor offset 配置下的 S2/S1 实际重叠率。 > > **具体要求**： > 1. 复用 `pretrain/measure_s1s2_overlap.py` 脚本，适配当前配置（9src/120shard + cursor offset �
 [relay] ⚠️ 输出超长，已截断到 20000 字符
 ```
+
+---
+
+## RUN_ID 381 · 2027-01-01 12:34:19 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load="$1}' /proc/loadavg
+echo "== pretrain loop =="; pgrep -af baize_pretrain_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,3p'; echo "pretrain_loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
+echo "== data loop =="; pgrep -af baize_data_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,3p'; echo "data_loop_count=$(pgrep -fc baize_data_loop.sh 2>/dev/null || true)"
+echo "== loop log mtime =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null | awk '{print $6,$7,$5,$NF}'
+echo "== pretrain log tail =="; tail -10 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,200)}'
+echo "== data log tail =="; tail -10 /tmp/baize_data_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,200)}'
+echo "== errors =="; grep -aE 'unbound variable|syntax error|line [0-9]+:|No such file' /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null | tail -6 | awk '{print substr($0,1,200)}'
+echo "== last_push =="; for f in /tmp/baize_pretrain_last_push /tmp/baize_data_last_push; do printf '%s = ' "$f"; cat "$f" 2>/dev/null | tr -d '\r' | head -c 60; echo; ls -l --time-style=+%m-%d_%H:%M "$f" 2>/dev/null | awk '{print "  mtime="$6" "$7" size="$5}'; done
+echo "== ops_relay =="; pgrep -af ops_relay | awk '{print substr($0,1,140)}' | sed -n '1,4p'; echo "relay_count=$(pgrep -fc ops_relay 2>/dev/null || true)"
+echo "== worktree =="; git log --oneline -2; git log -1 --format='%h %ad %s' --date=format:'%m-%d %H:%M' -- doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md | awk '{print substr($0,1,160)}'
+echo "== fix present =="; grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh doc/BaiZe-ISEDA2027/run/baize_data_loop.sh 2>/dev/null
+echo "== training =="; pgrep -af torchrun | awk '{print substr($0,1,120)}' | sed -n '1,2p'; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | sed -n '1,8p'
+echo "== master.log =="; ls -lt --time-style=+%m-%d_%H:%M /nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/*/master.log 2>/dev/null | awk '{print $6,$7,$NF}' | sed -n '1,3p'
+```
+
+**输出**
+```
+== now ==
+whag0pgpuap12
+2027-01-01 12:34:19
+load=26.81
+== pretrain loop ==
+3848902 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+pretrain_loop_count=1
+== data loop ==
+394873 bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_data_loop.sh
+data_loop_count=1
+== loop log mtime ==
+01-01_12:33 /tmp/baize_data_loop.log 1734318 /tmp/baize_data_loop.log
+01-01_12:33 /tmp/baize_pretrain_loop.log 1429243 /tmp/baize_pretrain_loop.log
+== pretrain log tail ==
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待1小时58分钟20秒后重试
+[loop] 2027-01-01 12:31:20 opencode returned (exit 0), checking git sync ...
+[loop] 2027-01-01 12:31:20 WAITING=0 (no blocker) → sleep 60s
+[loop] 2027-01-01 12:32:20 wake up, invoking opencode ...
+[0m
+> build · deepseek-v4-pro-cloud
+[0m
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待1小时56分钟3秒后重试
+[loop] 2027-01-01 12:33:37 opencode returned (exit 0), checking git sync ...
+[loop] 2027-01-01 12:33:37 WAITING=0 (no blocker) → sleep 60s
+== data log tail ==
+Everything up-to-date
+[push] push OK.
+[loop] 2027-01-01 12:31:15 WAITING=0 (no blocker) → sleep 60s
+[loop] 2027-01-01 12:32:15 wake up, invoking opencode ...
+[0m
+> build · deepseek-v4-pro-cloud
+[0m
+[91m[1mError: [0mToo Many Requests: 本次Token额度已用完，请等待1小时56分钟4秒后重试
+[loop] 2027-01-01 12:33:36 opencode returned (exit 0), checking git sync ...
+[loop] 2027-01-01 12:33:36 WAITING=0 (no blocker) → sleep 60s
+== errors ==
+/tmp/baize_data_loop.log:> **RUN378 已确认**：`loop_count=0`；`/tmp/baize_pretrain_last_push` = **`2026-12-30 19:34:03`**（日期串，不是 epoch）→ `baize_pretrain_loop.sh: line 60: 2026-12-30 19:34:03: syntax error 
+/tmp/baize_data_loop.log:> - `baize_posttrain_loop.sh` 崩于 **12-31 00:06:22**，报错 `baize_posttrain_loop.sh: line 74: c26af52ed8: unbound variable` — **`c26af52ed8` 是一个 commit hash** ⇒ `/tmp/baize_posttr
+/tmp/baize_data_loop.log:> - （同款 bug 也杀了 pretrain：`/tmp/baize_pretrain_last_push` = `2026-12-30 19:34:03`（日期串）→ `line 60: syntax error in expression (error token is "19:34:03")` → 12-30 19:34 死）
+/tmp/baize_data_loop.log:ls: cannot access 'doc/BaiZe-ISEDA2027/run/reports/report_baize2b_mllm_650k_vs_600k_rice_zh.html': No such file or directory
+/tmp/baize_data_loop.log:ls: cannot access '/tmp/gitidx_data_wake3296': No such file or directory
+/tmp/baize_data_loop.log:ls: cannot access '/tmp/gitpush_data_wake3296': No such file or directory
+== last_push ==
+/tmp/baize_pretrain_last_push = 1798777596
+
+  mtime=01-01_12:26 /tmp/baize_pretrain_last_push size=11
+/tmp/baize_data_last_push = 1798777875
+
+  mtime=01-01_12:31 /tmp/baize_data_last_push size=11
+== ops_relay ==
+693857 bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh
+2207774 bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh
+relay_count=2
+== worktree ==
+c96fe312bb Merge remote-tracking branch 'origin/main'
+04e0a04b45 ops[12] RUN_ID 381: read-only diagnosis of pretrain/data loops (no heartbeat commits since 11:07)
+a0956e41d2 01-01 11:07 Merge commit '37efdf8a2d' into HEAD
+== fix present ==
+doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh:1
+doc/BaiZe-ISEDA2027/run/baize_data_loop.sh:1
+== training ==
+1995247 ssh -n -o StrictHostKeyChecking=no -o ServerAliveInterval=30 -o BatchMode=yes 10.239.2.29 ulimit -n 1048576 && c
+2003902 /nas_train/app.e0031982/miniforge3/envs/py310/bin/python3.10 /nas_train/app.e0031982/miniforge3/envs/py310/bin/t
+0, 100 %, 75479 MiB
+1, 100 %, 75033 MiB
+2, 100 %, 75193 MiB
+3, 100 %, 75217 MiB
+4, 100 %, 74961 MiB
+5, 95 %, 74945 MiB
+6, 100 %, 74971 MiB
+7, 100 %, 74961 MiB
+== master.log ==
+```
