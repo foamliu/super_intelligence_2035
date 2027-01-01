@@ -23,7 +23,7 @@
 > - **mmmu_pro/realworldqa OOM 修复**：image_processor 调用移入 try/except + 前置 empty_cache；落盘 `eval_augmented_v2_mmmu_pro_rwqa/`。
 > ③ **inbox 无 vision 新令**（RUN 374/375 均 .29 harness 线只读诊断）
 > ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(22GB·74%) · 7=idle
-> ⑤ **ops relay-17 已拉起**（2027-01-01 09:13·PID 3783907·tag=17·用户令：.17 relay 挂了，vision 拉起）。**posttrain loop 已死**（12-31 00:06:22 crash·`baize_posttrain_loop.sh: line 74: c26af52ed8: unbound variable`·GPU4-5 均 idle 0 MiB·最后提交 c26af52ed8 12-31 00:06）— **只记不修**，归 posttrain 线自管。
+> ⑤ **ops relay-17 健康** ✅（PID 3783907·ppid=1·tag=17·last_run_id=380·10:01 mtime· actively consuming inbox）。**posttrain loop 已修复重启** ✅：根因 = `/tmp/baize_posttrain_last_push` 被写入 commit hash `c26af52ed8`（非 timestamp）→ `line 74: $((now - last))` 在 `set -u` 下把 hash 当变量名 → `unbound variable` crash（12-31 00:06:22）。修复 = backup+rm bad file → `setsid bash -lc` 重启 → PID 3813371·ppid=1·glm-5.2 probe=200·opencode building。GPU4-5 仍 idle（agent 尚未恢复训练）。
 > ⑤ **磁盘**：/nas_data 14TB avail（90% used）
 > ⑥ **650k ckpt 已确认落盘** `/nas_data/app.e0031982/models/baize2b/hf_iter_650000`（650k+RiCEViT pipeline 已于 12-31 完成 ✅）
 
