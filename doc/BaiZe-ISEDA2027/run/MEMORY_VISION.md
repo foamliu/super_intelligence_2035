@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 07:03 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 健康（PID 248192·ppid=1·etime 3h39m·tag=17·`.last_run_id.17`=384=inbox latest·无待消费 .17 RUN·log 仅 start 行无异常）。posttrain loop 活跃（PID 3884662·ppid=1·started Jan 1 12:02·GPU4-5=30GB/99-100%·MEMORY mtime 06:46）。vision loop 活跃（PID 1848345·GPU7=22GB/88%·GPU6 idle）。本机 IP=10.252.32.17 确认。**结论**：用户令背景假设（relay 死/posttrain 停）已过时——两者均健康，无需操作。**650k+SigLIP2 Stage2 训练中**：GPU7=22GB/88%·pipeline 将自动跑 13-bench eval（含 vqa_match 修复）。
+> 📌 01-02 07:35 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 健康（PID 248192·ppid=1·etime 4h11m·tag=17·`.last_run_id.17`=384·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·etime 19h13m·GPU4-5=30GB/100%/94%）。vision loop 活跃（PID 1848345）。**结论**：用户令背景假设（relay 死/posttrain 停）已过时——两者均健康，无需操作。**650k+SigLIP2 Stage2 训练中** 🔄：PID 217905·GPU6=25GB/42%·step 76000/150K（50.7%）·4.5 samples/s·loss 0.0072·ETA ~12:00·pipeline 将自动跑 13-bench eval（含 vqa_match 修复）。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
