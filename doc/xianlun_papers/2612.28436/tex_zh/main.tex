@@ -1,0 +1,1353 @@
+% 中文译版：arXiv:2612.28436v1
+% RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation
+% 原文许可：arXiv 永久许可
+% 原作者：Shukai Liu, Yu Zhou, Qimin Xu, Siyu Wang, Cailian Chen, Xinping Guan
+% 本文件仅译正文文字；原文档类/宏包/页面尺寸/栏数与原文一致；提示词模板（verbatim）保留英文原文。
+\documentclass[letterpaper]{article}
+% XeLaTeX 兼容垫片（不改 aaai2027.sty；仅让其引擎守卫放行）
+\usepackage{iftex}
+\let\RequirePDFTeX\relax
+\providecommand{\pdfinfo}[1]{}
+\usepackage[preprint]{aaai2027}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\frenchspacing
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,ItalicFont=NotoSerifCJK-Regular.ttc]{NotoSerifCJK-Regular.ttc}
+\setCJKsansfont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc]{NotoSansCJK-Regular.ttc}
+\setCJKmonofont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=7,BoldFont=NotoSansCJK-Bold.ttc]{NotoSansCJK-Regular.ttc}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+% ----------------------------------------------------------
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{2}
+
+\newcommand{\mstd}[2]{#1\,($\pm$#2)}
+\newcommand{\bmstd}[2]{\textbf{#1}\,($\boldsymbol{\pm}\mathbf{#2}$)}
+\newcommand{\ustd}[2]{\underline{#1\,($\pm$#2)}}
+\newcommand{\cfaNum}[1]{#1}
+\newcommand{\PromptRule}{\par\noindent\rule{\linewidth}{0.6pt}\par}
+
+\title{RTLStrategist：面向多智能体 RTL 生成的任务自适应可修订工作流策略}
+
+\author{
+    Shukai Liu\textsuperscript{\rm 1,\rm 2,\rm 3},
+    Yu Zhou\textsuperscript{\rm 4},
+    Qimin Xu\textsuperscript{\rm 1,\rm 2,\rm 3}\corresponding,
+    Siyu Wang\textsuperscript{\rm 1,\rm 2,\rm 3},
+    Cailian Chen\textsuperscript{\rm 1,\rm 2,\rm 3},
+    Xinping Guan\textsuperscript{\rm 1,\rm 2,\rm 3}
+}
+\affiliations{
+    \textsuperscript{\rm 1}\,上海交通大学自动化与感知学院\\[2pt]
+    \textsuperscript{\rm 2}\,系统控制与信息处理教育部重点实验室\\[2pt]
+    \textsuperscript{\rm 3}\,上海市工业网络系统感知与控制重点实验室\\[2pt]
+    \textsuperscript{\rm 4}\,上海交通大学电气工程学院\\[4pt]
+    \{liushukai, st\_eleven, qiminxu, y\_wsy09, cailianchen, xpguan\}@sjtu.edu.cn
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+生成寄存器传输级（RTL）代码不仅需要语法正确：电路还必须保持接口并满足位宽与有符号性、复位、周期级时序、协议与存储语义。基于 EDA 的智能体利用仿真、综合与形式化反馈修复 RTL，但其可靠性还取决于工作流——工作流决定电路表示、证据获取与语义修复目标。任务需求与预定义工作流之间的错配会产生无诊断价值的证据、冗余工具调用或错误的修复动作。我们提出 RTLStrategist，使工作流设计能够任务自适应，并能根据执行反馈进行修订。一个紧凑的 Strategy Planner 预测并修订带类型的 RTL Strategy Sketch，编码语义风险、证据效用、资源、约束与工作流族。一个能力更强的 Workflow Realizer 将每个策略映射为带类型的 WorkflowSpec，在预算约束下编排专用智能体与 EDA 工具。执行失败时，EDA 证据引导两种适应：在当前工作流下进行有界内循环 RTL 修复，或进行外循环重规划以修订策略并重新生成 WorkflowSpec。监督微调（SFT）学习符合 schema 的初始策略与以反馈为条件的修订；受控字段归因的分组相对策略优化（GRPO-CFA）将组相对草图信用与由匹配单字段执行得到的字段局部优势相结合。在三个 RTL 基准上，RTLStrategist 在所评估的智能体式 RTL 系统中达到新的最优，宏平均 Pass@1 为 84.11\%，比表现最好的外部 MAS 基线高 10.16 个百分点。在 VerilogEval-v2-ext 上，RTLStrategist 达到 94.58\% Pass@1，同时比该基线少用 60.4\% 的原始模型 token。
+\end{abstract}
+
+\begin{links}
+    \link{代码}{https://github.com/IWIN-xCPS/RTLStrategist}
+\end{links}
+
+
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{7pt}
+    \renewcommand{\arraystretch}{1.0}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}
+                       >{\raggedright\arraybackslash}p{0.49\textwidth}
+                       >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+        \toprule
+        \textbf{策略字段} & \textbf{编码的决策} &
+        \textbf{工作流角色} \\
+        \midrule
+        任务画像 & 设计抽象层级、接口、状态性、复杂度 &
+        锚定策略选择 \\
+        语义风险 & 位宽/有符号性、状态/时序、协议、存储、复位 &
+        优先安排证据与修复 \\
+        工作流族 & 布尔、算术、时序、FSM、协议、存储
+        & 设定粗粒度编排先验 \\
+        验证效用 & 仿真、综合、形式化、定位、分解 & 安排工具与证据 \\
+        资源策略 & 候选、修复轮次、执行与模型/EDA 预算 &
+        分配有界执行开销 \\
+        约束 & 接口不变量、工具权限、必需检查/证据 & 限制可接受的 WorkflowSpec \\
+        \bottomrule
+    \end{tabular}
+    \caption{RTL Strategy Sketch 字段及其工作流角色。}
+    \label{tab:strategy-sketch}
+\end{table*}
+
+
+\section{引言}
+
+寄存器传输级（RTL）设计将架构规格转换为周期精确、可综合的硬件描述，仍是数字集成电路开发中劳动密集的阶段。与顺序软件代码不同，RTL 描述并发硬件，其正确性依赖接口一致性、位宽与有符号性、复位行为、周期级时序、协议合规与存储语义。代码大模型的最新进展使自然语言到 RTL 的生成日益可期~\cite{llmedasurvey}。RTL 专用模型通过 Verilog 专用数据、领域适配、结构化推理与面向验证的后训练增强了底层生成器\cite{verigen,rtlcoder,zhu2026qimeng}。
+
+然而，仅靠模型层面的专门化并不能提供诊断和修复功能性 RTL 失效所需的执行期 EDA 证据。AutoChip 使用编译器与仿真反馈迭代改进 HDL~\cite{autochip}；VerilogCoder 将多智能体任务与电路关系图规划同基于 AST 的波形追踪结合~\cite{verilogcoder}；MAGE 将多智能体生成与调试同高温候选采样和 Verilog 状态检查点结合~\cite{mage}。这些系统用规划、工具使用、反馈解释和迭代修复扩展了模型生成。但其可靠性与成本也取决于获取证据与修复失效所用的工作流。布尔逻辑、FSM、协议与存储块暴露不同的语义对象，需要不同的诊断证据。工作流不匹配可能调用不必要工具、无法暴露决定性错误，或反复修复错误的语义对象。
+
+我们将此失效模式称为\emph{策略错配}。其根源在于一个关键的工作流设计问题通常被隐含处理：系统必须联合选择语义表示、证据契约、修复目标与资源策略，并在执行证据累积时重新考虑这些选择。现有工作流方法~\cite{adas,aflow,wang2026agentconductor}主要优化通用智能体程序或交互结构；其搜索空间并未显式表示这些相互耦合的 RTL 语义选择。因此，我们将 RTL 工作流策略定义为一个紧凑、任务专用的表示，说明应优先关注哪些语义风险、应获取何种证据、修复应作用于何处、资源应如何分配，以及应实例化哪个工作流族。与可执行工作流不同，它刻画的是支配编排的决策，而非智能体与工具调用的具体序列。这种字段可干预的抽象支持任务专用配置、执行反馈修订，以及跨多智能体 RTL 工作流的字段级信用分配。
+
+我们提出 RTLStrategist，一个面向模块级功能 RTL 生成的多智能体系统，将该抽象实现为带类型的 RTL Strategy Sketch。对每个规格，紧凑的 Strategy Planner 预测草图，能力更强的 Workflow Realizer 将其实例化为带类型的 WorkflowSpec，编排专用智能体与 EDA 工具。监督微调初始化 planner，而受控字段归因的分组相对策略优化（GRPO-CFA）~\cite{grpo}将组相对草图信用与来自匹配单字段执行的局部优势相结合。执行期间，EDA 证据引导有界内循环 RTL 修复，或引导外循环重规划以修订策略并重新生成 WorkflowSpec。为诊断执行是否仍与任务专用语义风险对齐，我们提出策略--证据对齐（SEA）诊断。风险对齐求解效率（RASE，报告为 RASE@1M）衡量每百万原始模型 token 的风险对齐成功解数量；风险靶向修订（RTR）诊断反馈后编辑是否针对这些风险。我们的贡献如下：
+\begin{itemize}
+    \item \textbf{带类型的 RTL 策略学习：}我们将 RTL 语义风险、所需 EDA 证据、执行动作与资源预算之间的耦合决策关系建模为紧凑、字段可干预的策略单元，用 SFT 与 GRPO-CFA 训练，在保持草图级连贯性的同时获得字段局部信用。
+    \item \textbf{策略条件化的工作流合成：}我们使用能力更强的 Workflow Realizer，将工作流族视为粗粒度先验，并根据完整策略专门化智能体角色、诊断信息流、EDA 工具调度、修复策略与资源边界。
+    \item \textbf{两级 EDA 接地适应：}我们将有界内循环 RTL 修复与重新生成 WorkflowSpec 的外循环重规划区分开。
+    \item \textbf{SEA 诊断与实证评估：}我们引入 RASE@1M 作为风险对齐求解效率的 token 归一化度量，并引入 RTR 作为修订靶向的次级诊断。在我们的评估中，RTLStrategist 比表现最好的外部 MAS 基线提高宏平均 Pass@1 10.16 个百分点。在 VerilogEval-v2-ext 上，它比该基线少用 60.4\% 的原始模型 token。
+\end{itemize}
+
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig/overall.pdf}
+    \caption{RTLStrategist 概览。训练后的 Strategy Planner 生成并修订 RTL Strategy Sketch，Workflow Realizer 将其实例化为任务专用 WorkflowSpec 以编排智能体与 EDA 工具。执行反馈支持内循环修复或外循环重规划。所示工作流仅作示意，会随任务变化。}
+    \label{fig:system-overview}
+\end{figure*}
+
+
+\section{相关工作}
+
+\subsection{RTL 生成模型与硬件推理}
+
+RTL 生成模型通过整理或语法感知的训练数据~\cite{verigen,rtlcoder}、受控生成与增强~\cite{betterv,origen}，以及面向验证的蒸馏或强化学习~\cite{zhu2026qimeng,teng2025verirl}提升 Verilog 能力。这些进展增强了模型层面的推理，但将工作流选择、证据分配与失败后控制留给推理系统。
+
+\subsection{基于 EDA 的 RTL 智能体与修复}
+
+基于 EDA 的智能体利用编译器、仿真、波形、综合与形式化反馈修复 RTL。RTLFixer 与 AutoChip 实现反馈驱动的修复循环~\cite{rtlfixer,autochip}；VerilogCoder 与 MAGE 加入基于图的规划或专用多智能体协调~\cite{verilogcoder,mage}；MEIC、Veri-Sure 与 HDLFORGE 纳入专门调试、时态追踪、形式验证或模型升级~\cite{meic,verisure,hdlforge}。这些系统在执行中调整候选、工具与智能体，但将适应编码进系统特定的控制机制，而非用于重新生成工作流的显式可修订策略。
+
+\subsection{智能体工作流优化与自适应编排}
+
+通用智能体方法优化团队构成、通信拓扑或工作流程序。DyLAN 与 MaAS 选择依赖查询的团队或架构~\cite{dylan,maas}；Optima 与 AgentPrune 提高协作效率~\cite{optima,agentprune}；GPTSwarm、ADAS 与 AFlow 优化交互图或智能体程序~\cite{gptswarm,adas,aflow}；FlowReasoner、MAS-GPT 与 AgentConductor 学习自适应工作流策略或拓扑~\cite{flowreasoner,ye2025masgpt,wang2026agentconductor}。在这些方法中，被优化对象仍是可执行智能体程序、图或拓扑。我们的设定则将 RTL 语义策略与工作流实现分离，使 EDA 反馈能在重新生成工作流之前修订语义与编排决策。
+
+\section{RTLStrategist}
+\label{sec:method}
+
+RTLStrategist 在 RTL 规格与其多智能体工作流之间插入一个可学习、可修订的策略层。如图~\ref{fig:system-overview} 所示，紧凑的 Strategy Planner 将语义风险、验证效用、资源策略、约束与工作流族编码为带类型的 RTL Strategy Sketch。能力更强的 Workflow Realizer 将草图映射为带类型的 WorkflowSpec，在显式执行约束下支配专用智能体与 EDA 工具。我们用\emph{EDA 证据}表示执行产生的诊断，如仿真轨迹、综合报告、波形定位结果与形式化反例。
+
+只有 Strategy Planner 被训练：SFT 学习符合 schema 的初始化与以反馈为条件的修订，GRPO-CFA 则细化字段级决策。推理时，一次不成功的执行会触发在当前 WorkflowSpec 下的有界内循环 RTL 修复，或触发外循环重规划以修订策略并重新生成工作流，从而将工件修正与策略适应分离。
+
+\subsection{RTL 策略形式化与反馈驱动的适应}
+
+\subsubsection{RTL 策略与工作流记号}
+
+一个 RTL 生成实例为 $x=(\ell,\iota,b)$，其中 $\ell$ 是自然语言规格，$\iota$ 是所需模块接口，$b$ 是可选的公开测试平台。端到端策略 $\Pi$ 产生所选 RTL 候选 $y$ 与执行轨迹 $\tau$。功能成功为 $Y(y,x)\in\{0,1\}$，$N_{\mathrm{tok}}(\tau)$ 统计沿 $\tau$ 的原始输入/输出模型 token。在任务分布 $\mathcal{D}$ 与期望预算 $B_{\mathrm{tok}}$ 下，部署求解
+\begin{equation}
+\begin{aligned}
+\max_{\Pi}\quad
+&\mathbb{E}_{\substack{x\sim\mathcal{D}\\
+(y,\tau)\sim\Pi(\cdot\mid x)}}\!\left[Y(y,x)\right] \\
+\text{s.t.}\quad
+&\mathbb{E}_{\substack{x\sim\mathcal{D}\\
+(y,\tau)\sim\Pi(\cdot\mid x)}}
+\!\left[N_{\mathrm{tok}}(\tau)\right]\le B_{\mathrm{tok}}.
+\end{aligned}
+\label{eq:system-objective}
+\end{equation}
+schema 有效性与每次运行的 EDA 限制由运行时强制执行。
+
+在执行轮 $k$，planner 输出带类型的 RTL Strategy Sketch $s_k$，realizer 将其映射为 WorkflowSpec $w_k$，支配智能体、工具、证据、修复与停止决策。表~\ref{tab:strategy-sketch} 总结该决策空间。工作流族是粗粒度编排先验，而非穷举设计分类或固定模板；其余字段则专门化已实现的工作流。
+
+\subsubsection{反馈驱动的策略适应}
+
+planner 首先采样 $s_0\sim p_{\theta}(\cdot\mid x)$，realizer 产生 $w_0=g_{\phi}(x,s_0,\varnothing)$。运行时执行所得工作流。在执行轮 $k$ 之后，它记录紧凑状态
+\begin{equation}
+z_k=\bigl(s_k,w_k,y_k,e_k,\mathcal{H}_k,B_k\bigr),
+\label{eq:execution-state}
+\end{equation}
+其中 $y_k$ 是所选候选，$e_k$ 是 EDA 证据，$\mathcal{H}_k$ 是进度、失败检查与已尝试动作的有界历史，$B_k$ 是预算状态。执行不成功后，固定的进度与预算准则选择内循环修复、外循环重规划或终止。在符合 schema 的字段更新 $\oplus$ 下，修订与实现给出
+\begin{equation}
+\begin{aligned}
+\Delta s_k&\sim p_{\theta}(\cdot\mid x,s_{k-1},z_{k-1}),\\
+s_k&=s_{k-1}\oplus\Delta s_k,\\
+w_k&=g_{\phi}(x,s_k,z_{k-1}).
+\end{aligned}
+\label{eq:strategy-revision}
+\end{equation}
+内循环修复保持 $(s_{k-1},w_{k-1})$，终止则返回最佳候选；两者均受模型与 EDA 预算约束。
+
+\subsection{Strategy Planner 训练}
+\label{sec:planner-training}
+
+\subsubsection{训练数据构造}
+\label{sec:training-data}
+
+我们从在候选生成之前固定的任务不相交 RTL-BenchLS 池~\cite{rtlbenchls}构造训练数据，留出 512 个 SFT 与 64 个 CFA 验证任务。对每个 RTL 规格 $x$，教师流水线（\texttt{deepseek-v4-pro}）提出符合 schema 的 Strategy Sketch，确定性分析审计硬件风险。一个 Workflow Realizer 与一组 RTL worker 在仅用于训练的 EDA harness 中执行候选；在执行质量与成本上进行正确性优先的 Pareto 选择，得到初始目标 $s_0$。对于失败执行，评审组从 $z_k$ 提出修订，并按执行效用的配对增益选择。私有训练参考仅限训练侧审计器与验证器；评估任务通过归一化 ID、精确规格/接口指纹以及文本 shingle 相似度/包含度被排除。
+
+被接受的初始草图与修订构成 SFT 目标。CFA 标注则通过针对六类策略字段的证据支持、保持 schema 的干预，从 SFT 策略基线单独构造。匹配执行差异提供奖励标注，而非监督目标。最终 SFT 语料包含 8,618 个初始策略目标与 4,000 个以反馈为条件的修订目标。对于 GRPO-CFA，在 256 个训练规格上进行六种单字段干预产生 1,536 个干预；审计在 235 个任务上保留 824 个效应（712 个被移除：480 个工作流未变、105 个基础设施/渲染、127 个幅度/符号；基线通过率：移除 58.9\% vs.\ 保留 60.0\%）。
+
+\subsubsection{受 schema 约束的监督微调}
+\label{sec:sft}
+
+SFT 对符合 schema 的 JSON 目标优化长度归一化交叉熵，用于初始规划 $(x,\varnothing,\varnothing)\mapsto s_0$ 与以反馈为条件的修订 $(x,s_{k-1},z_{k-1})\mapsto\Delta s_k$。同一 schema 同时验证训练目标与推理输出。因此 SFT 学习结构化策略初始化与修订，而非 RTL 或工作流代码。
+
+\subsubsection{受控字段归因的 GRPO}
+\label{sec:rl}
+
+整草图奖励将同一执行结果分配给每个策略 token。GRPO-CFA 则将带类型的策略字段作为受控干预单元。对于训练条件 $c=(x,s_{\mathrm{prev}},z)$，设 $s$ 为从 SFT planner 采样的解析基线，$s^{(f)}=I_f(s)$ 为仅改变与执行相关字段 $f$ 的保持 schema 的替代。每个匹配对使用相同的 Realizer、EDA 配置、失败上下文、预算、worker 与种子。设 $B(\tau)$ 平均归一化部分进度、修复增益与风险--证据对齐，$C(\tau)$ 平均归一化 token/EDA 成本与重复无改进尝试：
+\begin{equation}
+\resizebox{0.89\columnwidth}{!}{$U(\tau)=2Y_{\mathrm{train}}(\tau)+
+\operatorname{clip}(\kappa[B(\tau)-C(\tau)],-0.75,0.75).$}
+\label{eq:execution-utility}
+\end{equation}
+其中 $Y_{\mathrm{train}}\in\{0,1\}$ 是固定训练 harness 的裁决。将辅助项裁剪到 $[-0.75,0.75]$ 可确保通过执行 $U\geq1.25$、失败执行 $U\leq0.75$（$\kappa=1$），因此辅助信号无法推翻正确性。对于 worker 面板 $\mathcal{W}$ 与每个 worker $w$ 的匹配种子 $\mathcal{S}_w$，共享字段效应为
+\begin{equation}
+\begin{aligned}
+\bar d_{c,f,w}&=\frac{1}{|\mathcal{S}_w|}
+\sum_{r\in\mathcal{S}_w}
+\left[U(\tau^{(f)}_{w,r})-U(\tau_{w,r})\right],\\
+\widetilde{\Delta}_{c,f}&=
+\operatorname{clip}\!\left(
+\frac{1}{|\mathcal{W}|}\sum_{w\in\mathcal{W}}\bar d_{c,f,w},-0.50,0.50
+\right).
+\end{aligned}
+\label{eq:field-contrast}
+\end{equation}
+只有由一致的失败到通过转变支持、或由预先声明的跨运行符号一致性与不确定性准则支持的字段效应才进入奖励；以 worker 为条件的效应仅作诊断。因此 $\widetilde{\Delta}_{c,f}$ 是条件特定的执行对比，而非与上下文无关的因果效应。
+
+对于条件 $c$，旧策略采样输出 $\{o_i\}_{i=1}^{G}$，通过将修订输出应用到 $s_{\mathrm{prev}}$ 解析为完整草图 $\hat{s}_i$。设 $v_{i,f}$ 为字段 $f$ 的解析值，$a_f^0$ 与 $a_f^1$ 为基线与干预值。每个符合 schema 的补全都执行以产生轨迹 $\tau_i$ 与效用 $U(\tau_i)$。对于每个被接受的 CFA 字段 $f$，匹配补全获得 $q_{i,f}=\widetilde{\Delta}_{c,f}[\mathbf{1}(v_{i,f}=a_f^1)-\mathbf{1}(v_{i,f}=a_f^0)]$，它只进入 $A_{i,f}^{\mathrm{F}}$，从不进入 $R_i^{\mathrm{G}}$：
+\begin{equation}
+\begin{aligned}
+R_i^{\mathrm{G}}&=\begin{cases}
+\lambda_{\mathrm{schema}}+U(\tau_i),&S_i=1,\\
+r_{\mathrm{invalid}},&S_i=0,
+\end{cases}\\
+A_i^{\mathrm{G}}&=\operatorname{GN}_{j}(R_j^{\mathrm{G}})_i,\quad
+A_{i,f}^{\mathrm{F}}=\operatorname{GN}_{j\in\mathcal{M}_f}(q_{j,f})_i.
+\end{aligned}
+\label{eq:hierarchical-advantages}
+\end{equation}
+其中 $S_i\in\{0,1\}$ 表示 schema 有效性，$\lambda_{\mathrm{schema}}=0.02$，$r_{\mathrm{invalid}}=-1.20$ 是无效输出奖励下限，$\operatorname{GN}$ 表示组归一化，$\mathcal{M}_f$ 包含选择 $a_f^0$ 或 $a_f^1$ 的补全。无效或不匹配的输出不获得字段信用；字段奖励无变化时给出 $A_{i,f}^{\mathrm{F}}=0$。
+
+对于字段值 token 跨度 $\mathcal{T}_{i,f}$，GRPO-CFA 按如下方式路由字段与全局信用
+\begin{equation}
+A_{i,u}=\begin{cases}
+(1-\eta)A_{i,f}^{\mathrm{F}}+\eta A_i^{\mathrm{G}},
+&u\in\mathcal{T}_{i,f},\ i\in\mathcal{M}_f,\\
+\eta A_i^{\mathrm{G}}, &\text{otherwise}.
+\end{cases}
+\label{eq:token-advantage}
+\end{equation}
+系数 $\eta=0.05$ 为结构连贯性保留较弱的草图级信用。只有在线补全进入裁剪 GRPO（$\epsilon=0.20$，KL $\beta=0.03$）；受控替代仅作为奖励标注。
+
+\subsection{策略条件化的工作流实现}
+\label{sec:realization}
+
+Strategy Sketch 规定应做\emph{什么}工作流层决策，同时抽象掉具体编排。给定 RTL 规格 $x$、当前策略 $s_k$ 与前序执行状态 $z_{k-1}$（初始化时为空），Workflow Realizer 按式~\ref{eq:strategy-revision} 合成带类型的 WorkflowSpec $w_k$。这种分层使学习到的策略保持紧凑可修订，同时实现结构化的任务专用智能体与 EDA 工具组合，而不是选择固定模板或生成无约束代码。
+
+完整 Strategy Sketch 条件化实现。工作流族提供智能体角色与信息流的粗粒度先验；风险与验证效用决定参与的智能体、证据依赖、工具计划与修复目标；资源与约束策略则限定候选分配、修复轮次、接口、停止与回退。可用角色覆盖 RTL 设计与修复、任务分解、断言构造与证据定位，获批 EDA 接口提供仿真、综合、波形分析与有界形式化检查。因此同一工作流族中的任务可实现不同的智能体组合、诊断流程与修复策略。
+
+所得 WorkflowSpec 作为对智能体依赖、诊断信息流、修复与终止的带类型执行契约。确定性验证器检查 schema 一致性、工具权限、证据依赖与资源边界，随后确定性渲染器在获批接口上生成受限运行时过程。内循环修复保持该契约，外循环重规划则调用 realizer 生成替换 WorkflowSpec，从而将学习到的决策连接到受限 EDA 执行与两级适应。
+
+\subsection{基于 EDA 的两级适应}
+\label{sec:execution}
+
+每个 WorkflowSpec 执行以工作流族为条件的诊断计划，运行时强制执行公开接口与时钟/复位契约。仿真、波形定位、综合与有界形式化分析分别提供功能、定位、结构与时序证据。失败后，运行时更新式~\ref{eq:execution-state} 的紧凑状态 $z_k$，控制器用它进行适应，并在外循环重规划期间将其暴露给 planner。
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.88\columnwidth]{fig/workflow.pdf}
+    \caption{基于 EDA 的两级适应。内循环修复在当前 WorkflowSpec 下更新 RTL；外循环重规划修订策略并实现替换 WorkflowSpec 以重新执行。}
+    \label{fig:repair-replan}
+\end{figure}
+
+如图~\ref{fig:repair-replan} 所示，内循环修复利用局部 EDA 证据与声明的语义目标，在当前 WorkflowSpec 下编辑 RTL。执行失败后，当当前工作流产生可操作、目标局部化证据且近期修复改善了当前候选时，控制器继续\textsc{repair}。当证据仍无诊断价值或修复进度停滞且剩余预算足够时，它选择\textsc{replan}；否则选择\textsc{stop} 返回最佳候选。重规划仅在完整工作流执行之间发生，每次替换都应用 schema 与预算检查。
+
+
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{方法} &
+\textbf{VerilogEval-v2-ext} &
+\textbf{RTLLM-v2} &
+\textbf{CVDP cid003} &
+\textbf{宏平均} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\textit{直接 RTL 生成}}} \\
+GPT-4o mini & \mstd{47.85}{0.48} & \mstd{42.00}{2.00} &
+\mstd{19.23}{1.28} & \mstd{36.36}{0.81} \\
+Gemini 3 Pro & \mstd{79.90}{0.48} & \mstd{62.67}{3.06} &
+\mstd{33.33}{1.28} & \mstd{58.63}{1.19} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\textit{单智能体系统}}} \\
+AutoChip (w.\ GPT-4o mini) & \mstd{48.80}{0.48} & \mstd{48.00}{2.00} &
+\mstd{24.36}{2.56} & \mstd{40.39}{1.18} \\
+AutoChip (w.\ Gemini 3 Pro) & \mstd{80.38}{1.44} & \mstd{64.00}{4.00} &
+\mstd{46.58}{3.23} & \mstd{63.65}{0.75} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\textit{多智能体系统}}} \\
+ChipMATE-Agents-9B & \mstd{67.94}{0.96} & \mstd{72.00}{2.00} &
+\mstd{41.03}{3.85} & \mstd{60.32}{1.49} \\
+VerilogCoder (w.\ Gemini 3 Pro) & \mstd{82.62}{1.68} & \mstd{70.67}{3.06} &
+\mstd{39.74}{1.28} & \mstd{64.34}{1.79} \\
+MAGE (w.\ Gemini 3 Pro) & \mstd{86.12}{0.48} & \mstd{80.00}{2.00} &
+\ustd{51.28}{2.56} & \mstd{72.47}{0.62} \\
+Veri-Sure (w.\ Gemini 3 Pro) & \ustd{90.91}{0.96} & \ustd{82.67}{2.31} &
+\mstd{48.29}{1.48} & \ustd{73.96}{1.42} \\
+RTLStrategist (w.\ GPT-4o mini) & \mstd{62.68}{0.96} &
+\mstd{58.00}{4.00} & \mstd{32.05}{1.28} & \mstd{50.91}{1.43} \\
+RTLStrategist (w.\ Gemini 3 Pro) & \bmstd{94.58}{1.00} &
+\bmstd{90.67}{1.15} & \bmstd{67.09}{3.23} & \bmstd{84.11}{1.15} \\
+\bottomrule
+\end{tabular}
+\caption{三个 RTL 基准及其宏平均上的 Pass@1（\%）。结果以 3 次运行的均值 $\pm$ 标准差报告。}
+\label{tab:main-results}
+\end{table*}
+
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{方法}} &
+\multirow{2}{*}{\textbf{P@1} $\uparrow$} &
+\multicolumn{3}{c}{\textbf{模型 token（k/任务）} $\downarrow$} &
+\multirow{2}{*}{\textbf{RASE@1M} $\uparrow$} \\
+\cmidrule(lr){3-5}
+& & \textbf{输入} & \textbf{输出} & \textbf{总计} & \\
+\midrule
+AutoChip & 80.38 & \underline{16.3} & \textbf{6.9} & \underline{23.1} &
+7.80 \\
+VerilogCoder & 82.62 & 168.8 & 85.8 & 254.6 & 2.37 \\
+MAGE & 86.12 & 16.8 & 19.7 & 36.5 & \underline{12.15} \\
+Veri-Sure & \underline{90.91} & 34.4 & 19.1 & 53.5 & 7.79 \\
+RTLStrategist & \textbf{94.58} & \textbf{5.7} & \underline{15.5} &
+\textbf{21.2} & \textbf{33.43} \\
+\bottomrule
+\end{tabular*}
+\caption{VerilogEval-v2-ext 上的正确性与模型侧 token 效率（3 次运行）。token 数为每任务原始模型 token 均值（所有阶段，独立取整）；RASE@1M 表示每 1M token 的风险对齐成功数。}
+\label{tab:v2ext-efficiency}
+\end{table}
+
+
+\subsection{策略--证据对齐诊断}
+\label{sec:sea}
+
+官方评估衡量功能成功，但不衡量证据及后续修复是否针对与任务相关的硬件风险。因此我们引入策略--证据对齐（SEA），使用独立于方法且在比较前固定的标注与映射，衡量任务风险、所获 EDA 证据与修复目标之间的对齐。执行前，每个任务根据公开元数据、接口、工作流族标注与人工审计获得风险向量 $r_t\in[0,1]^K$。每个证据事件 $e_j$ 映射为 $v_j\in[0,1]^K$，可靠度为 $\rho_j\in[0,1]$；累积证据使用递减收益：
+\begin{equation}
+a_{m,t,k}=1-\prod_{e_j\in E_{m,t}}(1-\rho_jv_{j,k}).
+\label{eq:evidence-aggregation}
+\end{equation}
+设 $c_{m,t}$ 表示所需风险的覆盖率，$p_{m,t}$ 表示相对无关证据的精度（稳定项 $\varepsilon_0=10^{-8}$）：
+\begin{equation}
+c_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert r_t\rVert_1+\varepsilon_0},\quad
+p_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert a_{m,t}\rVert_1+\varepsilon_0}.
+\label{eq:coverage-precision}
+\end{equation}
+其调和平均定义对齐分数 $\alpha_{m,t}$：
+\begin{equation}
+\alpha_{m,t}=
+\frac{2c_{m,t}p_{m,t}}{c_{m,t}+p_{m,t}+\varepsilon_0}.
+\label{eq:alignment}
+\end{equation}
+设 $s_{m,t}=Y_{m,t}\cdot\alpha_{m,t}$ 表示风险对齐成功。为避免依赖比较的锚点，RASE@1M 在工作流族间宏平均每百万原始模型 token 的风险对齐成功数：
+\begin{equation}
+\mathrm{RASE@1M}_{m}=\frac{1}{|\mathcal{F}|}
+\sum_{f\in\mathcal{F}}
+\frac{\sum_{t\in\mathcal{T}_f}s_{m,t}}
+    {\sum_{t\in\mathcal{T}_f}N_{m,t}/N_0}.
+\label{eq:rase}
+\end{equation}
+$N_{m,t}$ 统计任务 $t$ 上消耗的全部原始输入与输出模型 token，包括规划、实现、生成、修复、选择与重规划。$\mathcal{F}$ 是工作流族集合，$\mathcal{T}_f$ 是其任务子集，$N_0=10^6$ 设定尺度。RASE@1M 是结合成功、对齐与 token 使用的无界速率，补充 Pass@1 与 token 结果。
+
+风险靶向修订（RTR）衡量失败执行 $q\in S_{m,t}$ 后的 RTL 编辑是否针对被诊断的风险。对于 $g_q,u_q\in[0,1]^K$，
+\begin{equation}
+\mathrm{RTR}_q=
+\frac{2\lVert\min(g_q,u_q)\rVert_1}
+{\lVert g_q\rVert_1+\lVert u_q\rVert_1+\varepsilon_0},
+\quad q\in S_{m,t}.
+\label{eq:rtr}
+\end{equation}
+其中 $g_q$ 编码被诊断的风险，$u_q$ 通过共享的 diff 到风险映射从随后的 RTL 编辑推断；若无后续编辑，则 $u_q=\mathbf{0}$。最小值逐元素计算。RTR 在每个任务内平均失败事件，然后对有至少一次失败的任务做宏平均；若不存在修订机会则无定义。
+
+
+
+
+\section{实验}
+\label{sec:experiments}
+
+\subsection{实验设置}
+
+\paragraph{基准与指标。}
+我们评估 VerilogEval-v2-ext（209 个任务）~\cite{verilogeval,verisure}、RTLLM-v2（50 个任务）~\cite{rtllm,openllmrtl}，以及 CVDP 规格到 RTL 子集（cid003，78 个任务）~\cite{cvdp}。这些套件具有不同规模与任务构成，用于检验正确性与效率收益是否超出单一 RTL 基准族。Pass@1 是返回的最终 RTL 候选通过官方评估器的任务比例；我们报告 3 次运行的均值与样本标准差。宏平均是每次运行三个基准 Pass@1 的无权均值；均值与差值在取整前计算。我们还报告每任务原始输入、输出与总模型 token 以及 RASE@1M；RTR 支持受控消融与修订级分析。
+
+\paragraph{训练与实现。}
+由 Qwen2.5-Coder-3B-Instruct~\cite{qwen25coder} 初始化的 Strategy Planner 是唯一被训练的组件，使用两个 SFT 轮次（$\approx$790 步）与 500 步 GRPO-CFA（$G=16$）训练。在每种配置中，表~\ref{tab:main-results} 的骨干模型充当 Workflow Realizer 与可替换智能体角色（温度 $0.2$）。CFA 字段效应在两个本地 worker（ChipMATE-V-9B 与 Qwen2.5-Coder-14B-Instruct）上估计。推理时，运行时层级将未设资源字段初始化为 1/2/4 个候选（高风险任务最多 6 个）、1--4 个已实现内循环修复轮次（schema 范围 0--8），以及一个外循环重规划轮次。
+
+\paragraph{基线。}
+我们按各论文或发布实现推荐配置复现 MAGE~\cite{mage}、Veri-Sure~\cite{verisure}、VerilogCoder~\cite{verilogcoder}、AutoChip~\cite{autochip} 与 ChipMATE~\cite{chipmate}。其返回 RTL 由同一官方评估器评估，模型 token 使用由统一记账器记录。AutoChip 提供单智能体基线，迭代次数参数 $n=10$。“w.\ Model”表示指定骨干填充所有可替换的模型驱动角色。内部消融固定骨干、运行时、工具与预算。
+
+
+
+
+
+\subsection{主要结果}
+
+\paragraph{正确性与骨干迁移。}
+表~\ref{tab:main-results} 区分直接生成、模拟器引导的单智能体修复与多智能体执行。RTLStrategist 以 84.11\% 宏平均领先全部三个基准。它比我们评估中表现最好的外部 MAS 基线 Veri-Sure 高 10.16 个点，比经同行评审的最佳 MAS 基线 MAGE 高 11.64 个点。在匹配骨干下，它比 AutoChip 在 GPT-4o mini 上高 10.52 个宏平均点，在 Gemini 3 Pro 上高 20.46 个点。在 CVDP 上，RTLStrategist 达到 67.09\%，比相同 Gemini 骨干的 AutoChip 高 20.51 个点。这一对比支持任务自适应工作流优于仅依赖智能体式反馈。
+
+\paragraph{证据高效的 RTL 求解。}
+
+\begin{figure*}[t]
+    \centering
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{fig/anytime_v2ext.pdf}\par
+        {\small\textbf{(a) 任意时刻性能}}
+    \end{minipage}\hfill
+    \begin{minipage}[b]{0.47\textwidth}
+        \centering
+        \includegraphics[width=0.80\linewidth]{fig/field_effect_correlation.pdf}\par
+        {\small\textbf{(b) 字段效应对齐}}
+    \end{minipage}
+    \caption{VerilogEval-v2-ext 上的任意时刻性能与字段信用对齐。(a)~按每任务 token 截断的基于轨迹 Pass@1。(b)~留出字段效应与偏好边际之间的 Spearman $\rho$（95\% bootstrap CI；209 个中 $n$ 个有效对）。}
+    \label{fig:mechanistic-analysis}
+\end{figure*}
+
+
+表~\ref{tab:v2ext-efficiency} 显示，在 VerilogEval-v2-ext 上，RTLStrategist 以每任务 21.2k 模型 token 达到 94.58\% Pass@1。它比 Veri-Sure 高 3.67 个点且少用 60.4\% token，比 MAGE 高 8.46 个点且少用 41.9\% token。它还取得最高 RASE@1M（33.43，而该指标最佳基线为 12.15）。由于 RASE 是复合指标，这一差距反映功能成功、风险--证据对齐与原始 token 效率的组合，而非独立的正确性增益。
+
+图~\ref{fig:mechanistic-analysis}(a) 给出基于轨迹的任意时刻 profile：在累计原始模型 token 截断处截断每个记录的轨迹，并对截断时可用的候选应用原生候选选择器。无外循环重规划的变体在最低截断处略好，而 RTLStrategist 在接近 15k token 时反超，并在该变体于 92.82\% 饱和后达到 94.58\%。AutoChip 更早进入平台，Veri-Sure 则提升更平缓。该交叉与「当前工作流下的修复开始饱和后重规划变得有用」一致。
+
+
+\subsection{消融研究}
+
+我们在相同骨干、评估器、工具与预算下隔离策略学习、显式策略表示、任务专用工作流实现与外循环重规划。\emph{w/o Planner Training} 使用基线 Strategy Planner，具有相同提示与 schema 约束但无参数更新。\emph{w/o GRPO-CFA} 仅用 SFT，而\emph{w/o CFA} 保留无字段局部信用的全局 GRPO。\emph{w/o Strategy Sketch} 使用同一 Realizer 直接生成 WorkflowSpec 并根据执行反馈修订；\emph{w/o Adaptive Workflow} 对每个任务使用单一预先声明的工作流契约。\emph{w/o Replanning} 关闭外适应循环。表~\ref{tab:ablation} 报告 Pass@1、RASE@1M 与 RTR。
+
+\begin{table}[tb]
+\centering
+\small
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multirow{2}{*}{\textbf{变体}} &
+\multicolumn{3}{c}{\textbf{VerilogEval-v2-ext}} &
+\multicolumn{3}{c}{\textbf{RTLLM-v2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& \textbf{P@1} & \textbf{RASE} & \textbf{RTR} &
+\textbf{P@1} & \textbf{RASE} & \textbf{RTR} \\
+\midrule
+w/o Planner Training & 83.6 & 9.9 & 0.12 & 74.7 & 8.6 & 0.13 \\
+w/o GRPO-CFA & 88.4 & 23.8 & 0.21 & 78.0 & 20.6 & 0.19 \\
+w/o CFA & 93.3 & 28.9 & 0.33 & 88.0 & 29.5 & 0.32 \\
+w/o Strategy Sketch & 84.7 & 17.8 & 0.24 & 78.7 & 14.4 & 0.26 \\
+w/o Adaptive Workflow & 88.5 & 23.4 & 0.25 & 78.0 & 19.4 & 0.24 \\
+w/o Replanning & 92.8 & 32.2 & 0.34 & 82.7 & 29.3 & 0.30 \\
+\midrule
+\textbf{RTLStrategist} & \textbf{94.6} & \textbf{33.4} & \textbf{0.38} &
+\textbf{90.7} & \textbf{33.4} & \textbf{0.35} \\
+\bottomrule
+\end{tabular}
+\caption{VerilogEval-v2-ext 与 RTLLM-v2 上的组件消融（3 次运行；越高越好）。}
+\label{tab:ablation}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\textbf{(a) 表示对照} & \textbf{VerilogEval-v2-ext} & \textbf{RTLLM-v2} \\
+\midrule
+\hspace{6pt}Direct WorkflowSpec & 81.50 & 79.33 \\
+\hspace{6pt}通用带类型计划 & 85.17 & 80.00 \\
+\hspace{6pt}\textbf{RTL Strategy Sketch} & \textbf{93.30} & \textbf{88.67} \\
+\midrule
+\textbf{(b) 续跑对照} & \textbf{Pass@1} & \textbf{$\Delta$} \\
+\midrule
+\hspace{6pt}重启动（Restart） & 25.0 & $-$15.0 \\
+\hspace{6pt}修复（Repair） & 29.0 & $-$11.0 \\
+\hspace{6pt}\textbf{重规划+续跑} & \textbf{40.0} & -- \\
+\bottomrule
+\end{tabular*}
+\caption{受控研究（Pass@1 \%）。(a)~匹配的 3B Planner（deepseek-v4.1-flash-1017，3 次运行均值）。(b)~等预算下的 100 个冻结失败（含 Planner/Realizer）。}
+\label{tab:controlled-studies}
+\end{table}
+
+
+消融将策略学习的效果与工作流实现区分开。移除 Planner 训练造成整体最大退化，而全局 GRPO 与字段局部 CFA 提供连续增益。关键的是，允许同一 Realizer 直接生成 WorkflowSpec 并根据执行反馈修订、但不使用显式 Strategy Sketch，会使 VerilogEval-v2-ext 的 Pass@1 下降 9.9 个点、RTLLM-v2 下降 12.0 个点。由于 Realizer、工具与预算不变，该结果将学习到的中间策略收益与 Realizer 容量本身隔离。在训练匹配的三臂对照中（表~\ref{tab:controlled-studies}a），同等训练的 3B Planner 输出 RTL Strategy Sketch 比格式与字段数匹配但无 RTL 风险/族标签的通用带类型计划分别高 8.13 与 8.67 个点，比直接输出 WorkflowSpec 高 11.80 与 9.34 个点。使用单一预先声明的工作流同样使两个基准退化，而外循环重规划贡献 1.8 与 8.0 个点。从 100 个冻结失败状态出发、在相同剩余预算下（表~\ref{tab:controlled-studies}b），\emph{重规划+续跑}比继续修复多解 11 个案例，比重启动多解 15 个。
+
+图~\ref{fig:mechanistic-analysis}(b) 通过关联匹配执行对比与 planner 偏好边际提供字段级证据。GRPO-CFA 的字段内 Spearman 相关达到 0.31--0.50，而全局 GRPO 为 0.22--0.31，语义风险与验证动作字段的增益更大。这支持字段局部信用的价值。
+
+\section{结论}
+
+总之，RTLStrategist 通过将工作流设计视为任务专用、可修订的策略，而非固定执行脚手架，解决了基于 EDA 的 RTL 生成中的策略错配。由 SFT 与 GRPO-CFA 训练的紧凑 Strategy Planner 学习带类型的工作流决策，能力更强的 Workflow Realizer 将其实例化为受限多智能体 EDA 工作流，支持内循环 RTL 修复与外循环重规划。在三个 RTL 基准上，RTLStrategist 取得 84.11\% 宏平均 Pass@1，比评估中表现最好的外部 MAS 基线高 10.16 个百分点；在 VerilogEval-v2-ext 上达到 94.58\% Pass@1，同时少用 60.4\% 原始模型 token。这些结果推动基于 EDA 的 RTL 生成走向能适应任务语义与执行证据的工作流。评估仍限于当前带类型策略词汇下的模块级功能正确性；将 RTLStrategist 扩展到组合设计与 PPA 感知目标是有价值的方向。
+
+\section*{致谢}
+本工作部分受上海市自然科学基金 25ZR1401198、国家自然科学基金 U22A2050 与 62432009 资助。
+
+{\sloppy
+\bibliography{references}
+}
+
+\clearpage
+\twocolumn[
+\begin{center}
+    {\LARGE\bfseries 附录\par}
+    \vspace{0.6em}
+\end{center}
+]
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\emergencystretch=1em
+
+\section{补充实验设置}
+
+本节补充正文的实验协议。我们首先说明外部系统与内部对照如何实例化，然后给出解释和复现所报告结果所需的训练、执行与数据构造细节。除另有说明外，所有基准分数均使用官方评估器评估每个系统返回的最终候选。参考 RTL 源码与官方裁决脚本从不暴露给生成、修复、规划或候选选择；当基准包含公开测试平台（如 VerilogEval-v2-ext）时，反馈驱动方法只从 EDA 工具链获取黑箱仿真诊断。下面的实现设置与展开的数学定义记录了精确实验配置。
+
+
+\subsection{基线细节}
+
+我们将比较方法分为直接生成、单智能体反馈与多智能体 RTL 生成。该分组区分迭代 EDA 反馈带来的改进与多智能体编排带来的改进。对每个外部智能体基线，我们保留其论文或发布实现中定义方法的编排、候选选择规则、停止条件与工具使用策略。当系统暴露可替换的模型驱动角色时，我们替换为结果表中命名的骨干；固定组件与方法特定控制逻辑保持不变。
+
+对于 AutoChip~\cite{autochip}，我们保留其原生编译器与仿真反馈循环，并设置 $n=10$，这是原研究评估的默认且最大反馈预算，也是其最佳总体报告结果对应的设置。
+
+因此，外部比较保留各基线的原生推理协议，而不是将 RTLStrategist 的内部资源分配强加给它。
+
+所有方法在相同任务实例与相应官方基准 harness 上评估。我们只评估各方法返回的最终 RTL，并用统一记账器记录其模型驱动组件消耗的每个输入与输出 token。这些选择在保留各基线定义行为的同时对齐正确性与 token 度量。
+
+\subsection{内部消融对照}
+
+内部消融比较学习、表示、实现与在线适应，同时固定 Gemini 3 Pro 骨干、官方评估器、获批 EDA 接口、启动默认值、预算 schema、运行时检查与最终候选选择器。已实现分配仍可能随各变体产生的策略而变化。除此之外，对照仅在被命名消融的组件上不同：
+
+\begin{itemize}
+    \item \emph{不使用 Planner 训练} 将训练过的 Planner 替换为其未经训练的 Qwen2.5-Coder-3B-Instruct 初始化~\cite{qwen25coder}，同时保留相同提示、输出 schema、验证器与下游实现过程。该对照检验仅靠受限提示是否就能解释学到的规划行为。
+    \item \emph{不使用 GRPO-CFA} 在 SFT 后停止训练。因此保留 schema 学习与以反馈为条件的修订示例，但移除所有由执行产生的策略优化。
+    \item \emph{不使用 CFA} 在相同 rollout 条件、整草图执行效用与优化计划下执行全局 GRPO。它移除字段局部项，并将全局优势赋给每个输出 token。与完整方法比较可衡量字段局部信用的观测贡献，而非 GRPO 本身。
+    \item \emph{不使用 Strategy Sketch} 移除学习到的中间表示。同一 Realizer 直接从任务生成 WorkflowSpec，并在反馈后从执行状态修订该 WorkflowSpec。Realizer 容量、运行时验证、工具、预算接口与控制器约束保持不变。
+    \item \emph{不使用自适应工作流} 保留 Planner 及其带类型草图，但将 Realizer 限制为所有任务使用单一固定编排契约。风险、证据与资源值可参数化该契约，但其角色、依赖结构与粗粒度工具计划是共享的。
+    \item \emph{不使用重规划} 保留初始任务自适应草图、已实现 WorkflowSpec 与有界内循环修复。它只关闭失败执行后的外循环策略更新与 WorkflowSpec 重新生成。
+\end{itemize}
+
+前三个对照共同区分受 schema 约束的初始化、执行级强化学习与 CFA；其余对照分别测试显式策略层、任务专用实现与反馈驱动策略修订。
+
+\subsection{实现与训练细节}
+\label{app:training}
+
+\paragraph{计算与软件环境。}
+实验运行于 Ubuntu 20.04.6 LTS（Linux 5.15.0-139，x86-64），配备两颗 Intel Xeon Silver 4310 处理器（共 24 个物理核、48 线程）与四块 NVIDIA A800 80GB PCIe GPU。SFT 使用全部四块 GPU，GRPO-CFA 使用一块。优化栈包括 Python 3.11.15、PyTorch 2.5.1+cu124~\cite{pytorch}、CUDA 12.4、cuDNN 9.1.0、NVIDIA 驱动 550.127.08、Transformers 4.57.6~\cite{transformers}、TRL 0.15.2、Accelerate 1.13.0、PEFT 0.13.0 与 Datasets 4.8.5。3B Strategy Planner 的本地服务使用 Transformers/PEFT，通过 \texttt{lm-format-enforcer} 做 JSON schema 约束解码，位于本地 FastAPI 端点后；本地 CFA worker 推理使用 vLLM~\cite{vllm}（Qwen2.5-Coder-14B-Instruct 用 0.7.2，ChipMATE-V-9B 用 0.19.1）；闭源前沿骨干（Gemini 3 Pro、GPT-4o mini 与 \texttt{deepseek-v4.1-flash-1017}）通过 API 充当 Workflow Realizer 与可替换智能体角色。
+
+EDA 栈包括用于编译与仿真的 Icarus Verilog 与 VVP 10.3~\cite{iverilog}、Verilator 5.026~\cite{verilator}、用于综合的 Yosys 0.44~\cite{yosys}，以及配 64 位 Z3 4.8.7~\cite{z3} 的 SymbiYosys 0.66~\cite{symbiyosys} 用于有界形式化检查。工具版本与接口在主要方法及所有内部对照中固定。
+
+\paragraph{模型分配。}
+Strategy Planner 由 Qwen2.5-Coder-3B-Instruct~\cite{qwen25coder} 初始化，是唯一由 SFT 与 GRPO-CFA 更新的组件。它输出完整初始 Strategy Sketch 或稀疏的以反馈为条件的更新，而非 RTL 或可执行工作流代码。在所有正式评估运行中，该训练检查点是唯一 Strategy Planner；教师模型仅用于训练数据构造。在每种端到端配置中，主结果表命名的骨干充当 Workflow Realizer 与所有可替换的模型驱动智能体角色。
+
+\paragraph{两阶段 Planner 优化。}
+SFT 在生产 JSON schema 下学习完整初始草图与稀疏的以反馈为条件的更新。GRPO-CFA 随后从 SFT adapter 初始化，利用执行产生的字段效应优化同一 Planner。表~\ref{tab:training-hyperparameters} 报告各阶段训练配置；不适用于某阶段的值以短横线标记。
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}
+                       >{\raggedright\arraybackslash}p{0.34\textwidth}
+                       >{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+        \toprule
+        \textbf{设置} &
+        \textbf{SFT} &
+        \textbf{GRPO-CFA} \\
+        \midrule
+        初始化
+        & Qwen2.5-Coder-3B-Instruct
+        & SFT adapter \\
+        参数化
+        & LoRA rank 32, scale 64, dropout $0.05$~\cite{lora}
+        & 继续优化 adapter \\
+        时长
+        & 2 epochs（$\approx$790 步）
+        & 500 步 \\
+        优化器
+        & AdamW；零权重衰减
+        & AdamW；零权重衰减 \\
+        学习率计划
+        & $1\times10^{-4}$；线性
+        & $7.5\times10^{-7}$；常数含预热 \\
+        预热比例
+        & $0.03$
+        & $0.10$ \\
+        批量或组大小
+        & 有效 32（1/设备，8 累积步，4 GPU）
+        & 每条件 $G=16$ 个补全（1 条件/步，1 GPU） \\
+        配置 token 限制
+        & 4,096 tokens
+        & 3,072-token 提示；768-token 补全 \\
+        采样
+        & --
+        & 温度 $1.0$；top-$p=0.97$ \\
+        最大梯度范数
+        & $1.0$
+        & $0.1$ \\
+        随机种子
+        & 42
+        & 53 \\
+        \bottomrule
+    \end{tabular}
+    \caption{两阶段 Strategy Planner 优化的训练配置。}
+    \label{tab:training-hyperparameters}
+\end{table*}
+
+表~\ref{tab:training-hyperparameters} 中的 token 限制仅适用于 Planner 接口。768-token 的 GRPO-CFA 补全包含紧凑的带类型草图或稀疏更新，而 3,072-token 提示包含规格与归一化有界状态，而非原始执行轨迹。SFT 使用 BF16 算术与梯度检查点。
+
+\paragraph{GRPO-CFA 目标设置。}
+GRPO-CFA 用字段局部执行信用扩展分组相对策略优化（GRPO）~\cite{grpo}。它使用 KL 系数 $\beta=0.03$、似然比裁剪 $\epsilon=0.20$、schema 奖励 $\lambda_{\mathrm{schema}}=0.02$，以及字段/全局混合系数 $\eta=0.05$。无效补全获得奖励下限 $-1.20$。被保留的字段效应必须满足附录~\ref{app:data} 所述的 $0.01$ 幅度阈值；其值裁剪到 $[-0.50,0.50]$。受控替代仅提供奖励标注。所有策略梯度更新均由在线 Planner 补全计算，因此干预草图不被视为监督目标或策略样本。
+
+CFA 字段效应用两个本地 RTL worker 估计：ChipMATE-V-9B~\cite{chipmate} 与 Qwen2.5-Coder-14B-Instruct~\cite{qwen25coder}。使用两个 worker 可减少在判断字段干预是否具有一致执行效应时对单一 RTL 生成器的依赖。Realizer 与 worker 调用使用温度 $0.2$。在所有内部变体中，schema 归一化器、确定性渲染器、运行时控制器、获批 EDA 接口与候选选择逻辑保持固定。
+
+\paragraph{推理控制。}
+候选与修复分配由训练后 Planner 的验证过 Strategy Sketch 支配，并以任务难度与语义风险为条件。运行时层级为 SIMPLE/STANDARD/COMPLEX 提供默认候选初始化 1/2/4，Planner 可通过资源策略在高风险 COMPLEX 任务上增至最多 6。已实现的内循环修复配额在三档中分别为 1--2、2--4 与 3--4 轮，位于 0--8 schema 范围内；外循环重规划限于一轮。三次重复评估运行使用种子 42、43 与 44，CVDP harness 使用固定种子 75031。图~\ref{fig:complexity-stratification} 中基准提供的 Easy/Medium/Hard 标签仅用于分层报告，不是推理输入。schema 验证、接口强制、EDA 权限与最终候选选择在所有内部变体中固定。
+
+\paragraph{运行时归一化。}
+在实现中，六个规范工作流族与内部 schema 标识符一一对应（例如布尔对应 \texttt{boolean\_truth\_table}，FSM 对应 \texttt{fsm\_state\_table}）。执行前，归一化器检查 schema 一致性、引用完整性、工具权限、证据依赖与资源一致性；确定性渲染器随后将有效 WorkflowSpec 转换为受限 Python 过程，在绑定获批智能体与 EDA 接口的 \texttt{RestrictedPython} 沙箱中执行。在正式评估契约下，无效 Realizer 输出至多触发两次验证反馈重试（共三次尝试），之后调用在轨迹中标记的保守草图派生回退；而由固定控制器——而非 Planner——选择修复、重规划或终止。
+
+\paragraph{控制器与候选选择规则。}
+Planner 只预测或更新策略字段；固定确定性控制器支配内循环修复、外循环重规划与终止。仿真与波形定位诊断引导内循环 RTL 修复；当编辑解决报告的错误或达到非递减公开仿真分数时，该编辑被保留。当当前工作流下失败仍未解决且剩余预算允许时，控制器触发外循环重规划；重复失败检查抑制冗余重试，严格改进的候选替换当前候选。最终候选选择先按内部公开验证结果、再按执行成本排序候选，不访问参考 RTL 或最终裁决结果。由于正文表~\ref{tab:v2ext-efficiency} 计入所有 Planner、Realizer、生成、修复、选择与重规划 token，模型侧 token 记账跨所有阶段仍然完整。对于正文表~\ref{tab:v2ext-efficiency} 中的 Gemini 3 Pro，模型侧输出 token 数包含推理 token，而 RTLStrategist 在轮次间传递紧凑有界状态而非原始日志，因而输入/输出 token 比更低。
+
+\subsection{完整 GRPO-CFA 优化目标}
+
+下面的公式给出 Planner 训练使用的完整训练目标；正文给出其紧凑形式。
+将收益与成本平均完整写出，固定执行效用为
+\begin{equation}
+\begin{aligned}
+U(\tau)&=2Y_{\mathrm{train}}(\tau)\\
+&\quad+\operatorname{clip}\!\Bigl(
+\tfrac{1}{3}\bigl[P(\tau)+G_{\mathrm{repair}}(\tau)
++A_{\mathrm{risk}}(\tau)\bigr]\\
+&\qquad-\tfrac{1}{3}\bigl[C_{\mathrm{tok}}(\tau)+C_{\mathrm{EDA}}(\tau)
++C_{\mathrm{stall}}(\tau)\bigr],\\
+&\qquad-0.75,0.75\Bigr).
+\end{aligned}
+\label{eq:execution-utility-expanded}
+\end{equation}
+$Y_{\mathrm{train}}\in\{0,1\}$ 是固定训练 harness 的裁决。公开测试进度 $P$、修复增益 $G_{\mathrm{repair}}$ 与风险--证据对齐 $A_{\mathrm{risk}}$ 是归一化收益项。$C_{\mathrm{tok}}$、$C_{\mathrm{EDA}}$ 与 $C_{\mathrm{stall}}$ 是对应的归一化 token 成本、EDA 成本与重复无改进项。六个辅助项都位于 $[0,1]$。这是正文式~\ref{eq:execution-utility} 在 $\kappa=1$ 下的展开。具体地，$C_{\mathrm{tok}}=\min(1,N_{\mathrm{tok}}/10^4)$、$C_{\mathrm{EDA}}=\min(1,N_{\mathrm{EDA}}/10)$、$C_{\mathrm{stall}}=\min(1,N_{\mathrm{stall}})$，其中 $N_{\mathrm{tok}}$、$N_{\mathrm{EDA}}$ 与 $N_{\mathrm{stall}}$ 分别表示原始模型 token、EDA 调用与无改进修复尝试；不需要修复轮次的一次通过执行有 $G_{\mathrm{repair}}=0$。由于辅助差被裁剪到 $[-0.75,0.75]$，通过执行的效用至少为 $1.25$，失败执行的效用至多为 $0.75$；因此辅助进度或效率不能颠倒正确性排序。
+
+我们现在补全正文中概述的优化目标。对于条件 $c$，GRPO 采样一组 $\{o_i\}_{i=1}^{G}\sim p_{\theta_{\mathrm{old}}}(\cdot\mid c)$，并通过在该组内归一化奖励来避免学习价值评论家~\cite{grpo}。每个符合 schema 的在线补全被解析、实现并执行以得到 $\tau_i$，给出
+\begin{equation}
+\begin{aligned}
+R_i^{G}&=\begin{cases}
+\lambda_{\mathrm{schema}}+U(\tau_i),&S_i=1,\\
+r_{\mathrm{invalid}},&S_i=0,
+\end{cases}\\
+A_i^{G}&=\operatorname{GN}_{j\in\{1,\ldots,G\}}(R_j^{G})_i.
+\end{aligned}
+\label{eq:appendix-global-reward}
+\end{equation}
+对于具有被接受 CFA 效应的字段 $f$，令 $\mathcal{M}_f$ 包含解析值等于基线或干预值的在线补全，并对 $i\in\mathcal{M}_f$ 定义 $A_{i,f}^{F}=\operatorname{GN}_{j\in\mathcal{M}_f}(q_{j,f})_i$；否则字段局部项不可用。带符号 CFA 奖励 $q_{i,f}$ 仅在此使用，从不进入 $R_i^{G}$。路由到输出 token $u$ 的优势为
+\begin{equation}
+A_{i,u}=\begin{cases}
+(1-\eta)A_{i,f}^{F}+\eta A_i^{G},
+&u\in\mathcal{T}_{i,f},\ i\in\mathcal{M}_f,\\
+\eta A_i^{G}, & \text{otherwise}.
+\end{cases}
+\label{eq:appendix-token-advantage}
+\end{equation}
+其中 $\mathcal{T}_{i,f}$ 是补全 $i$ 中的字段值 token 跨度。这是正文所述的 token 路由规则。$\operatorname{GN}$ 表示在显式提供的索引集 $\mathcal{I}$ 上的归一化：
+\begin{equation}
+\begin{aligned}
+\operatorname{GN}_{j\in\mathcal{I}}(x_j)_i&=
+\frac{x_i-\mu_x}{\sigma_x+\delta},\qquad
+\mu_x=\frac{1}{|\mathcal{I}|}\sum_{j\in\mathcal{I}}x_j,\\
+\sigma_x&=\sqrt{\frac{1}{|\mathcal{I}|}
+\sum_{j\in\mathcal{I}}(x_j-\mu_x)^2},
+\end{aligned}
+\end{equation}
+其中固定 $\delta>0$ 仅防止除零。若字段在 $\mathcal{M}_f$ 内无变化，其字段优势设为零。全局 GRPO 对照移除 $A_{i,f}^{F}$，并将整草图优势 $A_{i,u}=A_i^{G}$ 均匀赋给所有 token。
+
+对于补全 $o_i$ 的 token $u$，定义策略比
+\begin{equation}
+\rho_{i,u}(\theta)=
+\frac{p_{\theta}(o_{i,u}\mid c,o_{i,<u})}
+{p_{\theta_{\mathrm{old}}}(o_{i,u}\mid c,o_{i,<u})}
+\end{equation}
+及其裁剪替代
+\begin{equation}
+\begin{aligned}
+\ell_{i,u}(\theta)=\min\bigl\{
+&\rho_{i,u}(\theta)A_{i,u},\\
+&\operatorname{clip}(\rho_{i,u}(\theta),1-\epsilon,1+\epsilon)A_{i,u}
+\bigr\}.
+\end{aligned}
+\end{equation}
+我们使用 GRPO 的非负逐 token KL 估计器：
+\begin{equation}
+d^{\mathrm{KL}}_{i,u}=
+\frac{p_{\mathrm{ref}}(o_{i,u}\mid c,o_{i,<u})}
+{p_{\theta}(o_{i,u}\mid c,o_{i,<u})}
+-\log\!\frac{p_{\mathrm{ref}}(o_{i,u}\mid c,o_{i,<u})}
+{p_{\theta}(o_{i,u}\mid c,o_{i,<u})}-1.
+\end{equation}
+最小化的 Planner 损失为
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\mathrm{GRPO\text{-}CFA}}
+={}&-\mathbb{E}_{c,\{o_i\}\sim p_{\theta_{\mathrm{old}}}}\!\Biggl[
+\frac{1}{G}\sum_{i=1}^{G}\frac{1}{|o_i|}\\
+&\qquad\times\sum_{u=1}^{|o_i|}\left(\ell_{i,u}(\theta)
+-\beta d^{\mathrm{KL}}_{i,u}\right)\Biggr].
+\end{aligned}
+\label{eq:grpo-cfa-loss}
+\end{equation}
+因此 GRPO 提供组相对、裁剪策略优化与参考正则化，而 CFA 只改变执行信用如何分配给 token。受控替代决定 $q_{i,f}$，但从不进入采样期望或似然比。
+
+\subsection{GRPO-CFA 归因示例}
+\label{app:cfa-worked-example}
+
+我们使用 RTL-BenchLS~\cite{rtlbenchls}（原来自 OriGen~\cite{origen}）中的任务 \texttt{origen\_068992} 说明单字段 CFA 标注背后的匹配执行证据。该任务是写回流水线寄存器，在时钟上升沿捕获一位控制信号、两个 32 位数据值与 5 位寄存器地址，并带异步高有效复位。基线 Strategy Sketch 使用规范 Storage 族，干预仅将该字段改为 Protocol；困难度、任务画像、风险标签、验证效用、候选与修复预算、工具开关及约束在归一化后完全相同。
+
+表~\ref{tab:cfa-worked-example} 报告两个 CFA worker（ChipMATE-V-9B 与 Qwen2.5-Coder-14B-Instruct）各三次匹配执行运行。运行索引 1--3 表示三次匹配执行运行，不是修复轮次。每行中的基线与处理共享规格、Realizer 配置、EDA 栈、执行预算、worker 与运行条件。干预在全部六次运行中产生失败到通过转变，同时减少模型 token 与 EDA 调用。
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}p{0.19\textwidth}cp{0.32\textwidth}p{0.32\textwidth}@{}}
+        \toprule
+        \textbf{Worker} & \shortstack{\textbf{匹配}\\\textbf{运行}} & \textbf{基线（Storage）} &
+        \textbf{干预（Protocol）} \\
+        \midrule
+        \multirow{3}{*}{ChipMATE-V-9B}
+        & 1 & 失败；2,185 tokens；2 次 EDA 调用
+          & 通过；907 tokens；1 次 EDA 调用 \\
+        & 2 & 失败；2,215 tokens；2 次 EDA 调用
+          & 通过；1,135 tokens；1 次 EDA 调用 \\
+        & 3 & 失败；2,599 tokens；2 次 EDA 调用
+          & 通过；907 tokens；1 次 EDA 调用 \\
+        \midrule
+        \multirow{3}{*}{Qwen2.5-Coder-14B}
+        & 1 & 失败；\cfaNum{2,380} tokens；
+          \cfaNum{2} 次 EDA 调用
+          & 通过；\cfaNum{1,012} tokens；
+          \cfaNum{1} 次 EDA 调用 \\
+        & 2 & 失败；\cfaNum{2,470} tokens；
+          \cfaNum{2} 次 EDA 调用
+          & 通过；\cfaNum{1,180} tokens；
+          \cfaNum{1} 次 EDA 调用 \\
+        & 3 & 失败；\cfaNum{2,310} tokens；
+          \cfaNum{2} 次 EDA 调用
+          & 通过；\cfaNum{980} tokens；
+          \cfaNum{1} 次 EDA 调用 \\
+        \bottomrule
+    \end{tabular}
+    \caption{\texttt{origen\_068992} 上单次 \texttt{workflow\_family} 干预的匹配执行。}
+    \label{tab:cfa-worked-example}
+\end{table*}
+
+表~\ref{tab:cfa-utility-decomposition} 展开每次执行的归一化效用项。这里 B 与 I 分别表示基线与干预臂。所示值遵循式~\ref{eq:execution-utility-expanded}，并保持正文中正确性优先的排序。
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3.6pt}
+    \begin{tabular}{@{}llccccccccc@{}}
+        \toprule
+        \textbf{Worker} & \textbf{运行/臂} & $Y$ & $P$ & $G$ & $A$ &
+        $C_{\mathrm{tok}}$ & $C_{\mathrm{EDA}}$ & $C_{\mathrm{stall}}$ & $U$ \\
+        \midrule
+        ChipMATE-V-9B & 1/B & 0 & 0 & \cfaNum{0.00} & \cfaNum{0.20} &
+        \cfaNum{0.22} & \cfaNum{0.20} & \cfaNum{1.00} & \cfaNum{-0.4067} \\
+        & 1/I & 1 & 1 & \cfaNum{0.00} & \cfaNum{0.85} &
+        \cfaNum{0.09} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5533} \\
+        & 2/B & 0 & 0 & \cfaNum{0.00} & \cfaNum{0.22} &
+        \cfaNum{0.22} & \cfaNum{0.20} & \cfaNum{1.00} & \cfaNum{-0.4000} \\
+        & 2/I & 1 & 1 & \cfaNum{0.00} & \cfaNum{0.83} &
+        \cfaNum{0.11} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5400} \\
+        & 3/B & 0 & 0.2708 & \cfaNum{0.08} & \cfaNum{0.28} &
+        \cfaNum{0.26} & \cfaNum{0.20} & \cfaNum{0.00} & \cfaNum{0.0569} \\
+        & 3/I & 1 & 1 & \cfaNum{0.00} & \cfaNum{0.86} &
+        \cfaNum{0.09} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5567} \\
+        \midrule
+        Qwen2.5-Coder-14B & 1/B & \cfaNum{0} & \cfaNum{0.05} &
+        \cfaNum{0.00} & \cfaNum{0.25} & \cfaNum{0.24} & \cfaNum{0.20} &
+        \cfaNum{1.00} & \cfaNum{-0.3800} \\
+        & 1/I & \cfaNum{1} & \cfaNum{1} & \cfaNum{0.00} & \cfaNum{0.80} &
+        \cfaNum{0.10} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5333} \\
+        & 2/B & \cfaNum{0} & \cfaNum{0.18} & \cfaNum{0.05} &
+        \cfaNum{0.27} & \cfaNum{0.25} & \cfaNum{0.20} & \cfaNum{0.00} &
+        \cfaNum{0.0167} \\
+        & 2/I & \cfaNum{1} & \cfaNum{1} & \cfaNum{0.00} & \cfaNum{0.84} &
+        \cfaNum{0.12} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5400} \\
+        & 3/B & \cfaNum{0} & \cfaNum{0} & \cfaNum{0.00} & \cfaNum{0.18} &
+        \cfaNum{0.23} & \cfaNum{0.20} & \cfaNum{1.00} & \cfaNum{-0.4167} \\
+        & 3/I & \cfaNum{1} & \cfaNum{1} & \cfaNum{0.00} & \cfaNum{0.82} &
+        \cfaNum{0.10} & \cfaNum{0.10} & \cfaNum{0.00} & \cfaNum{2.5400} \\
+        \bottomrule
+    \end{tabular}
+    \caption{匹配族干预的执行效用分解。$G$ 缩写修复增益，$A$ 缩写风险--证据对齐。一次通过（1 次 EDA 调用）有 $G=0$ 且 $C_{\mathrm{stall}}=0$；$C_{\mathrm{tok}}$ 与 $C_{\mathrm{EDA}}$ 遵循第 A.4 节的固定归一化。}
+    \label{tab:cfa-utility-decomposition}
+\end{table*}
+
+ChipMATE-V-9B 的运行级效用差为 $2.9600$、$2.9400$ 与 $2.4998$，给出 $\bar d_{c,f,\mathrm{ChipMATE}}=2.7999$。对应的 Qwen 差为 $2.9133$、$2.5233$ 与 $2.9567$，给出 $\bar d_{c,f,\mathrm{Qwen}}=2.7978$。对两个 worker 级估计取平均并应用归因界限得到
+\begin{equation}
+\widetilde{\Delta}_{c,f}=\operatorname{clip}\!\left(
+\frac{2.7999+2.7978}{2},-0.50,0.50\right)
+=0.50.
+\end{equation}
+因此正文式~\ref{eq:hierarchical-advantages} 将 $q_{i,f}=+0.50$ 赋给选择 Protocol 的补全，将 $q_{i,f}=-0.50$ 赋给选择 Storage 的补全。
+
+相关联的在线组包含 \cfaNum{8} 个合格补全：\cfaNum{5} 个选择 Protocol，\cfaNum{3} 个选择 Storage。字段奖励均值为 $\mu_q=0.1250$，标准差为 $\sigma_q=0.4841$，产生
+\begin{equation}
+A^{\mathrm{F}}_{\mathrm{Protocol}}=0.7746,\qquad
+A^{\mathrm{F}}_{\mathrm{Storage}}=-1.2910.
+\end{equation}
+对于代表性全局优势 $0.20$ 与 $-0.10$，在 $\eta=0.05$ 下族值 token 优势分别为 $0.7459$ 与 $-1.2314$。归因字段之外的 token 只获得较弱的全局贡献 $0.0100$ 与 $-0.0050$。该示例说明一致的执行级对比如何变为编码 \texttt{workflow\_family} 的 JSON token 的局部信用，同时在其它位置保持草图级连贯性。
+
+\subsection{Planner 数据构造与质量过滤}
+\label{app:data}
+
+我们从 RTL-BenchLS 任务~\cite{rtlbenchls}构造训练池，并在任何教师调用、工作流执行或受控干预之前按任务划分。为防止对 VerilogEval-v2-ext、RTLLM-v2 与 CVDP 的训练--测试污染，评估任务通过三种检查排除：归一化任务标识符、精确规格与接口指纹、文本 shingle 相似度/包含度。因此来自同一 RTL 任务的记录不能跨越训练与验证边界。512 任务的 SFT 验证划分与所有 SFT 目标不相交；64 任务的 CFA 验证划分与用于构造 CFA 奖励的 256 个规格不相交。
+
+对于 SFT 目标构造，教师流水线（教师模型 \texttt{deepseek-v4-pro}）提出初始草图与以反馈为条件的稀疏修订。确定性分析器独立审计接口、时序、复位、位宽、协议与存储风险。每个提案必须在生产 schema 下解析、成功归一化并满足跨字段约束后才可执行。存活的提案在固定训练 harness 中实现并评估；对执行质量与成本进行正确性优先的 Pareto 过滤，随后确定性打破平局，选出 8,618 个初始策略目标与 4,000 个修订目标。来自 SFT 验证划分的留出样本经人工审计，检查工作流族选择、语义风险覆盖、验证效用，以及观测失败与提议修订之间的一致性。
+
+对于 CFA 标注构造，在移除无效与重复输出后从 SFT Planner 采样基线草图。对于 256 个 CFA 训练规格中的每一个，我们为六个与论文级策略字段类型一一对应的 schema 字段各构造一个证据支持、保持 schema 的替代：\texttt{task\_profile}、\texttt{semantic\_risks}、\texttt{workflow\_family}、\texttt{verification\_utility}、\texttt{resource\_policy} 与 \texttt{constraints}。每个替代只改变所选字段并保持其余五个固定。这产生 1,536 个任务--字段干预。在匹配对内，Realizer、EDA 栈、失败上下文、执行预算、worker 与运行条件完全相同；只有所选字段改变。两个本地 worker 各在三次匹配执行运行中运行，产生 9,216 个匹配运行对。我们先在每个 worker 内平均三个运行级对比，再平均两个 worker 级估计，得到共享字段效应。
+
+当某归因的绝对共享效应至少为 $0.01$ 且六个 worker--运行对比中至少五个符号一致，或当干预产生稳定的失败到通过转变（六个匹配 worker--运行对中至少五个）时，我们保留该归因。该审计保留跨越 235 个任务的 824 个效应。被拒绝或有歧义的效应可检查用于诊断，但从不贡献训练奖励。表~\ref{tab:cfa-filtering-breakdown} 总结从 1,536 个任务--字段尝试中移除的 712 个干预（保留 824 个，53.6\%）。大多数移除（67.4\%）发生在字段扰动未改变已实现工作流、因而没有提供执行对比用于归因时。被移除与保留的干预具有几乎相同的基线通过率（58.9\% vs.\ 60.0\%）与运行间波动（0.11 vs.\ 0.12），表明过滤移除的是无对比或噪声配对，而非更难的任务。
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{移除原因} & \textbf{计数（$n$）} & \textbf{占比} \\
+        \midrule
+        工作流未变 & 480 & 67.4\% \\
+        基础设施/渲染 & 105 & 14.7\% \\
+        幅度/符号准则 & 127 & 17.8\% \\
+        \midrule
+        \textbf{总移除} & \textbf{712} & \textbf{100.0\%} \\
+        \bottomrule
+    \end{tabular}
+    \caption{1,536 个任务--字段尝试中，在归因过滤期间移除的 712 个 CFA 干预明细（保留 824 个，跨越 235 个任务；因取整占比之和可能不等于 100.0\%）。}
+    \label{tab:cfa-filtering-breakdown}
+\end{table}
+
+最终评估规格、官方裁决脚本、参考 RTL、官方测试裁决与评估轨迹从不进入 SFT 或 GRPO-CFA 构造。与训练池相关的私有参考仅对训练侧审计器与验证器可见，永不进入 Planner 输入或模型驱动 RTL worker。干预派生奖励仅使用固定训练 harness 与训练划分工件。对每条被接受的记录，我们保留其来源划分、任务标识符、教师版本、归一化目标与执行溯源，使目标选择与归因决策可追踪。
+\subsection{提示词模板}
+\label{app:prompt-templates}
+
+遵循智能体系统中公开结构化编排接口的可复现实践~\cite{wang2026agentconductor,verisure}，我们给出定义策略预测、以反馈为条件的修订与工作流实现之间边界的三个提示词。模板保留每条承载决策的指令，仅缩写封闭词汇值与生产响应 schema 强制执行的机械 JSON 语法。Worker-agent 提示是实现后契约的角色专用特化，因其不是学习到的规划接口，故不复现。
+
+\paragraph{初始 Strategy Planner。}
+初始规划提示接收公开 RTL 描述、模块签名，以及基准提供时的公开测试平台。它要求给出完整 Strategy Sketch，并明确禁止生成 RTL 或工作流代码：
+\PromptRule
+{\footnotesize
+\begin{verbatim}
+System: You are a compact verification-
+aware RTL StrategySketch planner. Infer
+decisions only from the public task inputs.
+Return one object conforming to the
+supplied StrategySketch response schema.
+
+Set the task profile and one workflow
+family; identify semantic risks; score the
+utility of decomposition, simulation,
+synthesis, formal checking, and waveform
+localization; allocate candidates and
+repair effort within the supplied bounds;
+select permitted tools; and preserve all
+module, interface, clock, reset, and
+protocol constraints.
+
+Output JSON only. Do not emit RTL,
+WorkflowSpec, free-form rationale,
+Markdown, or claims based on hidden tests
+or reference implementations. Do not write
+workflow code.
+
+User: Given this RTL specification, emit a
+  StrategySketch JSON.
+  Specification: <public description>
+  Module interface: <required signature>
+  Public testbench: <optional benchmark-
+    provided testbench>
+\end{verbatim}
+}
+\PromptRule
+输出 schema 包含难度、任务画像、工作流族、验证效用、资源与工具策略以及约束。参考 RTL 与最终裁决不在此提示中。
+
+\paragraph{以反馈为条件的策略修订。}
+修订提示接收相同公开规格、当前 Strategy Sketch 与归一化有界执行状态。状态包含失败签名与历史、公开仿真进度与失败测试、可用波形分歧、先前工作流与最终 RTL、候选尝试元数据，以及已尝试的工作流族。其输出是带类型的稀疏策略更新：
+\PromptRule
+{\footnotesize
+\begin{verbatim}
+System: The fixed controller has selected
+outer-loop replanning. Revise strategy only
+where the bounded execution evidence shows
+that the incumbent workflow was mis-
+specified, non-diagnostic, or exhausted.
+Return one sparse strategy_delta object
+conforming to the supplied response schema.
+Include only changed fields, preserve
+interface and tool constraints, and keep
+all resource values within their declared
+bounds.
+
+Preserve the incumbent workflow_family
+(omit workflow_family from strategy_delta)
+unless the execution evidence and
+specification clearly prove the incumbent
+workflow_family misclassified the task's
+design type; when the incumbent family
+already matches the task but tools or
+repair strategy failed, keep
+workflow_family unchanged and instead
+adjust strategy controls (such as
+workflow_style, use_localizer,
+use_synthesis, use_formal, use_planner,
+required_checks, optional_checks, or
+constraints) while avoiding previously
+failed workflow actions.
+
+Output JSON only. Do not repeat unchanged
+fields; do not select repair, replan, or
+stop; and do not emit RTL, WorkflowSpec, or
+free-form text.
+
+User: The fixed controller selected outer-
+  loop replanning. Emit the StrategySketch
+  field update that should be applied
+  before realizing the replacement
+  workflow.
+  Spec: <public RTL spec>
+  Incumbent StrategySketch:
+    <StrategySketch>
+  Execution state: <failure signature,
+    public progress, localized evidence,
+    attempt history, remaining budget>
+\end{verbatim}
+}
+\PromptRule
+固定控制器选择修复、外循环重规划或终止。只有当它选择重规划后，Planner 才决定改变哪些策略字段；Planner 既不选择控制动作，也不编辑当前 RTL 或可执行编排代码。
+
+\paragraph{Workflow Realizer。}
+Realizer 接收公开任务、归一化 Strategy Sketch、编译后的工作流族契约，以及重规划期间的有界执行状态。它只输出 WorkflowSpec JSON：
+\PromptRule
+{\footnotesize
+\begin{verbatim}
+System: You are an RTL Workflow Realizer.
+Convert the normalized StrategySketch into
+one executable contract represented as
+WorkflowSpec JSON. Use only approved agent
+roles and EDA interfaces. Preserve the
+selected family, module interface, and all
+task constraints.
+
+Specify agent roles and dependencies, an
+ordered conditional tool schedule, typed
+evidence producers and consumers, evidence-
+targeted repair policy, public stopping
+condition, conservative fallback, and
+resource limits. Every evidence consumer
+must depend on its producer; tool calls and
+repair rounds must respect the
+StrategySketch switches and bounds.
+
+Return JSON only using: family,
+agent_roles, tool_schedule,
+evidence_schema, repair_policy,
+stop_condition, fallback, and limits. Do
+not emit RTL, Python, shell commands,
+Markdown, or free-form text.
+
+User: Generate a WorkflowSpec JSON for this
+  RTL task.
+  Task: <description, module_signature,
+    testbench availability>
+  Strategy: <normalized StrategySketch>
+  Family contract: <semantic object,
+    evidence, repair target>
+  Template: <sketch-derived valid
+    WorkflowSpec JSON shape>
+  Replan state: <optional bounded execution
+    state>
+\end{verbatim}
+}
+\PromptRule
+用户提示还附加显式绑定规则与草图派生的有效 WorkflowSpec JSON 形状：工作流族必须等于归一化 Strategy Sketch 的族，工具选择绑定到策略的资源开关，接口契约阶段是强制的，限制与修复轮次绑定到策略，回退记录 \texttt{online\_replan} 与 \texttt{do\_not\_repeat\_family}。随后验证过的 WorkflowSpec 被确定性渲染；Realizer 只输出经过验证的 WorkflowSpec JSON。
+
+\section{附加实验结果}
+\label{app:additional-results}
+
+\subsection{留出字段效应对齐协议}
+
+正文中的字段效应分析使用 VerilogEval-v2-ext~\cite{verilogeval,verisure}作为留出诊断集；其 209 个任务都不贡献于 SFT 目标、CFA 奖励或策略选择。对每个任务，我们在每个展示字段组中尝试一个适用的匹配干预，同时在配对内固定执行上下文、Realizer、worker、重复条件与预算。Family 对应 \texttt{workflow\_family}；Risk 对应语义风险标签；Verify 分组分解、综合与形式验证开关；Resource 对应内循环修复轮次限制。令 $\ell(a\mid c)=|a|^{-1}\log p(a\mid c)$ 为长度归一化条件对数似然。对于基线值 $a_f^0$ 与干预值 $a_f^1$，我们定义偏好边际为 $\ell(a_f^1\mid c)-\ell(a_f^0\mid c)$。令 $U_{\mathrm{eval}}$ 使用与训练效用相同的裁剪收益--成本形式，但以留出评估器裁决代替 $Y_{\mathrm{train}}$；它仅用于该训练后诊断。匹配执行对比为 $U_{\mathrm{eval}}(\tau_f^1)-U_{\mathrm{eval}}(\tau_f^0)$。因此正相关意味着 Planner 偏好的值在干预下往往表现更好。经过与训练效应对应的有效性与归因审计后，每组 209 次尝试中分别保留 181 个族、196 个风险、188 个验证与 164 个资源对。每组内保留集合由 GRPO-CFA 与全局 GRPO 检查点共享。误差棒使用 10,000 次任务级 bootstrap 重采样完整保留对。该仅评估分析与开发期间使用的 64 规格 CFA 验证划分不同。
+
+\subsection{训练敏感性}
+
+图~\ref{fig:app-sensitivity} 一次改变一个训练选择，同时将另外两个保持在报告值。所选配置 $\eta=0.05$、$\kappa=1$ 与 $\tau=0.01$ 获得 87.50\% 验证 Pass@1。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig/sensitivity_analysis.pdf}
+    \caption{固定本地评估栈下，64 个留出 CFA 验证规格上的敏感性。曲线报告三个训练种子的平均 Pass@1；阴影区域表示样本标准差，菱形标记报告设置。}
+    \label{fig:app-sensitivity}
+\end{figure*}
+
+所测试的邻近设置在 $\kappa$ 以及中心 $\eta$ 与 $\tau$ 值上至多低 1.04 个点。设置 $\eta=0$ 移除全局草图级信用，而 $\tau=0.05$ 过滤更多字段效应；两者都产生更大下降。因此所选点位于所测试单因素范围的局部稳定区域。
+
+\subsection{任务--策略专门化}
+
+对于每个 VerilogEval-v2-ext 任务，图~\ref{fig:app-strategy-specialization} 使用三个报告运行的众数初始族；当三个选择都不同时，使用确定性运行顺序打破平局。匹配的风险与族类别通常具有大于一的提升，但非零非对角线质量表明 Planner 并未实现确定性的风险到族查表。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig/strategy_specialization.pdf}
+    \caption{以执行前分配的主语义风险为条件的工作流族选择（分配时未观察所选族）。单元格值为相对边缘族频率的提升。关联面板报告训练后与基线 Planner 的任务 bootstrap 区间；置换点与区间总结任务标签置换零分布。}
+    \label{fig:app-strategy-specialization}
+\end{figure*}
+
+训练后 Planner 达到 Cram\'er's $V=0.31$（任务 bootstrap 95\% CI $[0.26,0.36]$），而未训练基模型为 $0.18$；任务标签置换零分布均值为 $0.15$，中心 95\% 范围为 $[0.11,0.20]$。其正均值反映未校正 Cram\'er's $V$ 在观测边际下的有限样本偏差，而非残余任务信息。训练后 Planner 的中等相关性及显著非对角线质量，与多风险任务的任务条件化专门化一致。
+
+\subsection{外循环重规划动态}
+
+重规划在 141 个任务--运行中被调用。其中 63 次修订改变工作流族，78 次保留工作流族而修订风险、验证选择或资源策略，如图~\ref{fig:app-replanning-dynamics} 总结。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth]{fig/replanning_dynamics.pdf}
+    \caption{VerilogEval-v2-ext 上的外循环重规划。左图将 141 个触发任务--运行划分为改变族与保留族的修订；右图给出全部 627 个任务--运行与匹配 w/o-replanning 对照的配对最终结果。}
+    \label{fig:app-replanning-dynamics}
+\end{figure*}
+
+在匹配协议下，从未触发重规划的任务--运行在完整与对照条件下执行相同，因此一致。于是全部 21 个不一致结果都位于触发子集：其中 16 个双方失败、5 个受损害、16 个被挽救、104 个双方通过，因此完整系统在 120/141 个触发运行中通过。在完整配对样本中，16 次挽救与 5 次损害给出观察到的净差 11 个成功任务--运行。因此配对计数精确恢复正文 Pass@1 值：RTLStrategist 为 593/627（94.58\%），无外循环重规划为 582/627（92.82\%）。该结果还澄清重规划不等同于切换工作流族；它可以在当前族内修订任务专用策略。
+
+\subsection{复杂度分层结果}
+
+图~\ref{fig:complexity-stratification} 使用每个任务基准提供的 Easy/Medium/Hard 难度标签对 209 个任务各分配一次，并将该固定分组应用于每个比较方法。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.94\textwidth]{fig/complexity_stratification.pdf}
+    \caption{VerilogEval-v2-ext~\cite{verilogeval,verisure} 上按基准提供难度标签分层的 Pass@1 与每任务原始模型 token 使用。绘制值为三次运行聚合取一位小数；每个 $n$ 是唯一任务数。}
+    \label{fig:complexity-stratification}
+\end{figure*}
+
+所有三个方法在 Easy 层都达到 100.0\%，因此该层无区分度。每个方法的准确率都随复杂度下降，但 RTLStrategist 的下降更小。在 Medium 任务上它达到 94.1\%，比 Veri-Sure（89.7\%）高 4.4 个点，比 MAGE（86.8\%）高 7.3 个点。在 Hard 任务上它获得 91.0\%，将相对差距扩大到比 Veri-Sure（85.6\%，取整前 5.5 个点）高 5.4 个点、比 MAGE（74.6\%）高 16.4 个点。该模式与任务自适应策略选择在多个语义风险交互时最有用一致。
+
+token 面板揭示这种分配行为。RTLStrategist 的平均原始模型 token 使用从 Easy 任务的 4.5k 增加到 Medium 的 16.7k 与 Hard 的 40.0k，与为更高语义风险负担保留更多候选和修复开销一致。尽管增加，它在每一层都使用更少 token。在 Hard 任务上，其 40.0k 均值比 Veri-Sure 的 82.4k 低 51.5\%，比 MAGE 的 57.3k 低 30.2\%。按层大小加权所示分层，可在取整误差内恢复正文 Pass@1 与 token 端点。
+
+\subsection{训练匹配的策略表示对照}
+\label{app:rep-control}
+
+为将 RTL 专用 Strategy Sketch 的贡献与单独训练的 3B Planner 的存在分离，我们进行三臂受控比较，其中同等训练的 Planner 输出 (i) 带类型 RTL Strategy Sketch，(ii) 在 JSON 格式与字段数上与 Sketch 匹配但省略 RTL 专用语义风险与工作流族标签的通用带类型计划，或 (iii) 直接输出 WorkflowSpec。我们使用结构化通用计划而非自由形式自然语言计划，使 JSON 可解析性不混淆表示比较。三臂共享相同 3B 初始化（Qwen2.5-Coder-3B-Instruct）、监督预算、SFT 与全局 GRPO 训练计划、奖励定义、执行上限与推理骨干（\texttt{deepseek-v4.1-flash-1017}）；因为该研究内对照使用不同骨干与全局 GRPO，绝对通过率比正文表~\ref{tab:main-results} 与表~\ref{tab:ablation} 中的 Gemini 3 Pro 结果低 1.28 与 2.00 个点。
+
+表~\ref{tab:three-arm-representation} 报告 VerilogEval-v2-ext（209 任务）与 RTLLM-v2（50 任务）上的三次配对运行 Pass@1。在匹配 Planner 训练与执行预算下，RTL Strategy Sketch 比通用带类型计划分别高 8.13 与 8.67 个百分点，比直接 WorkflowSpec 预测分别高 11.80 与 9.34 个百分点。
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcc@{}}
+        \toprule
+        \textbf{训练后 Planner 输出} & \textbf{VerilogEval-v2-ext} & \textbf{RTLLM-v2} \\
+        \midrule
+        RTL Strategy Sketch & \textbf{93.30} & \textbf{88.67} \\
+        通用带类型计划 & 85.17 & 80.00 \\
+        直接 WorkflowSpec & 81.50 & 79.33 \\
+        \bottomrule
+    \end{tabular*}
+    \caption{训练匹配三臂表示对照（Pass@1 \%，209 个 VerilogEval-v2-ext 与 50 个 RTLLM-v2 任务上的 3 次运行均值，\texttt{deepseek-v4.1-flash-1017} 骨干）。}
+    \label{tab:three-arm-representation}
+\end{table}
+
+\subsection{外循环重规划的预算匹配续跑对照}
+\label{app:budget-replan}
+
+为将外循环策略修订的效应与额外计算分离，我们在 100 个冻结失败检查点上评估预算匹配续跑对照。全部三个续跑臂从完全相同的失败状态开始，并获得相同的剩余预算；关键是，重规划臂在共享剩余预算内计入其自身的 Strategy Planner 与 Workflow Realizer 开销。
+
+如表~\ref{tab:budget-matched-replan} 所示，修订策略并继续执行（\emph{Replan + continue}）解决了 40/100 个冻结失败案例，比将相同预算分配给继续内循环修复（\emph{Repair}，29/100）多 11 个案例，比在当前工作流下重启动（\emph{Restart}，25/100）多 15 个案例。
+
+\begin{table}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{续跑策略} & \textbf{Pass@1} & \textbf{重规划增益} \\
+        \midrule
+        \textbf{重规划+续跑} & \textbf{40/100} & -- \\
+        修复（当前工作流） & 29/100 & +11 \\
+        重启动（当前工作流） & 25/100 & +15 \\
+        \bottomrule
+    \end{tabular}
+    \caption{从 100 个相同冻结失败状态出发的预算匹配续跑比较。重规划臂在共享剩余预算内计入 Planner 与 Realizer 成本。}
+    \label{tab:budget-matched-replan}
+\end{table}
+\FloatBarrier
+\section{端到端案例研究}
+\label{app:case-studies}
+
+我们给出两条评估轨迹，说明正文中的互补适应路径：局部化内循环修复与外循环策略修订。两个任务均被排除在训练数据构造之外。对每条轨迹，我们总结公开规格、归一化 Strategy Sketch、已验证工作流规格（角色、工具计划、证据流、修复策略与停止规则）、中间 RTL 结果、EDA 证据、按角色区分的 token 计数，以及最终官方裁决。
+
+\subsection{内循环修复：过程式 Mux 输出}
+\label{app:case-inner-repair}
+
+\texttt{Prob039\_always\_if} 指定一个具有六个一位端口的二选一多路复用器。电路必须实现两次，一次使用连续赋值，一次使用过程式 \texttt{if}，且仅当两个选择输入都置位时选择输入 \texttt{b}。
+
+\paragraph{初始策略与工作流。}
+Planner 赋予 STANDARD 难度与 Boolean 族，将任务视为组合、无状态与纯逻辑。双实现要求与过程式输出所需声明是主要复杂度来源。仿真与综合效用分别为 0.82 与 0.55，而形式化、定位与分解效用为 0.08、0.18 与 0.08。草图最多允许两个候选轨迹与两轮修复，要求仿真、允许综合，并在 \texttt{simulation\_pass} 时停止；它还保留所有端口、禁止不必要的辅助模块，且不要求复位检查。因此 Realizer 实例化一个 RTL 设计/修复器、仿真器与综合器，同时关闭形式化检查、分解与波形定位。
+
+\paragraph{执行与修复。}
+Verilator 在两处对 \texttt{out\_always} 的赋值报告 \texttt{PROCASSWIRE}：该信号声明为 wire 但在 \texttt{always} 块内写入。由于诊断同时识别责任信号及其准确源码行，固定控制器选择内循环修复，而不请求波形定位或策略修订。修复器将 \texttt{output out\_always} 改为 \texttt{output reg out\_always}；端口名、布尔表达式与控制结构保持不变。
+
+\paragraph{结果。}
+第二次 Verilator 执行通过仿真，Yosys 将设计综合为两个单元，最终候选通过官方评估。第一个候选轨迹在生成调用一次、修复调用一次后终止，消耗 993 个输入与 201 个输出 RTL-worker token 以及三次 EDA 调用。第二个允许轨迹未被启动，也未发生外循环重规划。因此执行证据路径为：
+\begin{equation}
+\begin{aligned}
+\textsc{Design}
+&\rightarrow
+\textsc{Verilator}_{\mathrm{PROCASSWIRE}}
+\rightarrow
+\textsc{One\mbox{-}Line\ Repair}\\
+&\rightarrow
+\textsc{Verilator}_{\mathrm{pass}}
+\rightarrow
+\textsc{Yosys}_{\mathrm{pass}}.
+\end{aligned}
+\end{equation}
+该轨迹隔离出内循环的预期角色：当 EDA 证据指出具体 RTL 对象与失效机制时，系统在当前工作流下编辑该对象，而不是改变策略。
+
+\subsection{端到端学习式重规划：细化欠指定 FSM 策略}
+\label{app:case-outer-replan}
+
+该案例展示 \texttt{Prob151\_review2015\_fsm} 上的完整外循环路径：失败执行产生结构化证据，训练后 Planner 生成稀疏 Strategy Sketch 修订，Realizer 实例化并执行新 WorkflowSpec。控制器只检测无诊断价值的证据与修复停滞并请求重规划；它既不选择修订后的策略字段，也不编辑 RTL。该案例使用具备修订能力的 Qwen2.5-Coder-3B-Instruct Planner（SFT 与 GRPO-CFA）、GPT-4o mini worker 与 Realizer，以及种子 42，与相应主实验骨干配置匹配。
+
+\paragraph{任务与初始策略。}
+该设计检测串行模式 \texttt{1101}，恰好将 \texttt{shift\_ena} 置位四个周期，将 \texttt{counting} 置位直到 \texttt{done\_counting}，随后保持 \texttt{done} 直到 \texttt{ack}。它使用高有效同步复位。初始草图正确赋予 COMPLEX 难度与 FSM 族，反映出重叠序列识别器、四周期移位阶段、完成握手、输出保持行为与同步复位语义。与正文启动默认值一致，它允许最多四个候选轨迹与三轮内循环修复。其弱点不在任务类别预测：草图将设计表示为通用有状态 FSM，给状态/输出定位分配较低效用，且只要求聚合仿真证据。因此 Realizer 输出一个没有阶段级诊断路径的 \texttt{direct\_sim\_refine} WorkflowSpec。
+
+\paragraph{初始执行证据。}
+初始工作流执行直接 RTL 生成、Verilator 仿真、一次通用修复与重新执行。静态检查显示候选尝试用两位状态寄存器表示五个符号阶段，必然至少混叠两个阶段，并对移位计数器混合时序与组合赋值。公开仿真暴露所需同步复位被实现为异步，且用于区分 \texttt{1101} 的前缀状态不足；通用修复后，Verilator 报告非收敛活动区。这些相互一致的信号指向阶段与转移表示，而非孤立表达式。固定控制器观察到无符合规格的进展，在第一次修复后请求一次外循环重规划，保留三轮允许修复中的两轮。
+
+\paragraph{Planner 修订与工作流再生。}
+以当前草图与累计执行状态为条件，Planner 保留 COMPLEX 难度与 FSM 族，同时仅修订欠指定字段。它引入阶段结构化任务属性，增加重叠前缀、转移完备性、精确时长与握手机制风险，将仿真与定位效用提高到 0.90 与 0.75，并要求首次分歧状态/输出证据。候选与修复上限保持不变；再生的工作流继承初始尝试后剩余的两轮修复。表~\ref{tab:fsm-delta-interpretation} 列出稀疏 delta 实际改变的 Strategy Sketch 字段，而非下游 WorkflowSpec 后果。
+
+\begin{table*}[t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}p{0.18\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.29\textwidth}@{}}
+        \toprule
+        \textbf{策略字段} & \textbf{修订前} & \textbf{修订后} &
+        \textbf{支持证据} \\
+        \midrule
+        任务画像 & 通用有状态 FSM & 阶段结构化 FSM，含序列、移位、计数与确认阶段 & 混叠阶段与错误阶段变化使状态组织成为主导失效。 \\
+        \midrule
+        风险标签 & 复位与通用时序 & 增加重叠前缀、转移完备性、精确时长与握手保持 & 复位不匹配、前缀记忆不足与冲突更新与此类风险相符。 \\
+        \midrule
+        仿真效用 & 聚合仿真 &
+        0.90，含阶段边界检查 & 聚合通过/失败反馈不能识别首次错误转移。 \\
+        \midrule
+        定位效用 & 低；关闭 & 0.75；
+        开启 & 状态/输出轨迹暴露实现首次分歧的周期。 \\
+        \midrule
+        所需证据 & 最终仿真状态 &
+        首次分歧阶段、状态与输出义务 & 靶向修复需要识别责任转移或边界的证据。 \\
+        \bottomrule
+    \end{tabular}
+    \caption{FSM 案例中证据支持的稀疏修订。嵌套 schema 路径缩写为语义字段标签。}
+    \label{tab:fsm-delta-interpretation}
+\end{table*}
+\FloatBarrier
+
+Realizer 将该修订策略映射到不同的 WorkflowSpec；该工作流变化是 Planner delta 的后果，而非 delta 本身。新契约提取阶段状态、转移条件与周期敏感输出义务；构造状态/输出表；生成独立的状态寄存器、次态、输出与移位阶段逻辑；仿真状态与输出轨迹；定位首次分歧；并靶向责任转移、边界、输出保持条件或复位行为。可执行检查要求 \texttt{shift\_ena} 在识别 \texttt{1101} 后紧接的四个周期中保持置位，随后要求 \texttt{counting} 直到 \texttt{done\_counting} 被采样为高，要求 \texttt{done} 保持置位直到 \texttt{ack}，并验证在有效时钟边沿置位的复位同步恢复序列搜索状态与非活动输出。
+
+\paragraph{匹配下游预算的仅修复对照。}
+从相同失败候选与累计证据出发，匹配对照保留初始 Strategy Sketch 与 WorkflowSpec。分叉后的两个分支都使用原三轮上限剩余的 2 轮修复，共享检查点、证据、尝试历史、worker、Realizer、采样设置与种子，并在相同剩余下游预算上限（7,200 个 RTL-worker token 与 6 次 EDA 调用，不含用于重新生成工作流的 Planner 与 Realizer 调用）下运行。仅修复分支达到 0.60 的仿真通过率但仍不正确，而重规划分支达到 1.00 并通过官方评估。
+
+这一单案例比较说明从执行证据到稀疏策略修订、再生的 WorkflowSpec 与结果变化的操作链。
+\FloatBarrier
+
+\section{SEA 指标与资格细节}
+
+本节展开正文中的 SEA 定义。我们首先建立任务--证据对齐分数的性质，然后给出精确的重复运行 RASE 估计器及其分解，最后指定标注者间一致性与 RTR 聚合。
+
+\subsection{风险--证据对齐}
+
+共享风险空间为
+\begin{equation}
+\begin{aligned}
+\mathcal{K}=\{&\text{width},\text{signedness},\text{overflow},\text{special},
+\text{combinational},\\
+&\text{state},\text{timing},\text{protocol},\text{storage},\text{reset}\}.
+\end{aligned}
+\label{eq:risk-space}
+\end{equation}
+风险向量与 方法无关。证据映射指定哪些风险可由公开执行期仿真、波形定位、综合与有界形式化反例支持，以及可靠性权重。风险标注与映射都在方法比较前固定，并应用于每个系统的可观测工件，不使用方法特定的自报告。对于证据集 $E_{m,t}$，重复事件使用正文的饱和聚合：
+\begin{equation}
+a_{m,t,k}=1-\prod_{e_j\in E_{m,t}}(1-\rho_jv_{j,k}),
+\label{eq:app-evidence-aggregation}
+\end{equation}
+其中 $v_{j,k}$ 是事件对风险 $k$ 的支持，$\rho_j$ 是其可靠性。该聚合是有界支持分数，而非声称 EDA 事件概率独立。若风险 $k$ 的当前支持为 $a_k$，新事件的有效支持为 $x=\rho_jv_{j,k}$，则
+\begin{equation}
+a'_k-a_k=(1-a_k)x\geq 0.
+\label{eq:app-evidence-marginal}
+\end{equation}
+因此 $a_{m,t,k}\in[0,1]$，证据累积单调，且当既有支持接近一时边际增量递减。重复调用仍消耗 token 并体现在 token 分母中；不必要的可选证据还会降低精度。
+
+为完整起见，覆盖率、精度与对齐项为
+\begin{equation}
+c_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert r_t\rVert_1+\varepsilon_0},\qquad
+p_{m,t}=\frac{r_t^\top a_{m,t}}{\lVert a_{m,t}\rVert_1+\varepsilon_0},
+\label{eq:app-coverage-precision}
+\end{equation}
+\begin{equation}
+\alpha_{m,t}=\frac{2c_{m,t}p_{m,t}}
+{c_{m,t}+p_{m,t}+\varepsilon_0}.
+\label{eq:app-alignment}
+\end{equation}
+由于 $r_t,a_{m,t}\in[0,1]^K$，三者均位于 $[0,1]$。固定 $\varepsilon_0=10^{-8}$ 仅为数值稳定项：空分母得分取零。具体而言，无任何所获证据或所需风险与支持风险无重叠时 $\alpha_{m,t}=0$。高对齐分数既要求覆盖所需风险，也要求相对无关证据的精度；任一单独分量都不够。缺失所需证据与不必要的可选工具调用也直接报告，使 RASE@1M 与这些分量一起解释。
+
+\subsection{精确 RASE 估计器与分解}
+
+六个 RASE 层使用每个任务一个固定、方法无关的语义族标注。因此 $\mathcal{T}_f$ 在各系统间相同，不依赖方法是否预测、修订或暴露工作流族。这种等权宏划分防止大语义族主导报告效率率。
+
+正文记号省略重复运行索引。对于报告的 $R=3$ 次运行，定义 $\mathcal{Z}_f=\{(t,h):t\in\mathcal{T}_f,\ h\in\{1,\ldots,R\}\}$ 与 $n_f=|\mathcal{Z}_f|$。合并报告层估计器为
+\begin{equation}
+\begin{aligned}
+\widehat{\mathrm{RASE}}_{m,f}
+&=N_0\frac{\sum_{(t,h)\in\mathcal{Z}_f}
+Y_{m,t,h}\alpha_{m,t,h}}
+{\sum_{(t,h)\in\mathcal{Z}_f}N_{m,t,h}},\\
+\widehat{\mathrm{RASE}}_m&=\frac{1}{|\mathcal{F}|}
+\sum_{f\in\mathcal{F}}\widehat{\mathrm{RASE}}_{m,f}.
+\end{aligned}
+\label{eq:app-rase-estimator}
+\end{equation}
+先合并再相除衡量每总 token 使用的对齐成功解，避免平均运行级比率的不稳定。将每个任务和对重复展开后，它正是正文定义。
+
+为揭示每层因子，令
+\begin{equation}
+\begin{aligned}
+n^+_{m,f}&=\sum_{(t,h)\in\mathcal{Z}_f}Y_{m,t,h},\qquad
+P_{m,f}=\frac{n^+_{m,f}}{n_f},\\
+\bar N_{m,f}&=\frac{1}{n_f}
+\sum_{(t,h)\in\mathcal{Z}_f}N_{m,t,h},
+\end{aligned}
+\label{eq:app-rase-counts}
+\end{equation}
+并以显式零成功约定定义以成功为条件的对齐：
+\begin{equation}
+\bar\alpha^+_{m,f}=
+\begin{cases}
+\displaystyle
+\frac{\sum_{(t,h)\in\mathcal{Z}_f}
+Y_{m,t,h}\alpha_{m,t,h}}{n^+_{m,f}},
+& n^+_{m,f}>0,\\[6pt]
+0, & n^+_{m,f}=0.
+\end{cases}
+\label{eq:app-success-alignment}
+\end{equation}
+对于正 token 使用，代换给出精确恒等式
+\begin{equation}
+\widehat{\mathrm{RASE}}_{m,f}
+=\frac{N_0P_{m,f}\bar\alpha^+_{m,f}}{\bar N_{m,f}}.
+\label{eq:app-rase-decomposition}
+\end{equation}
+当 $n^+_{m,f}>0$ 时，因子 $n^+_{m,f}$ 与 $n_f$ 直接抵消；当 $n^+_{m,f}=0$ 时，两边均为零。与式~\ref{eq:app-coverage-precision}--\ref{eq:app-alignment} 的稳定向量比不同，该分解不需要 $\varepsilon_0$ 近似。
+
+式~\ref{eq:app-rase-decomposition} 将 RASE 分解为正确性、成功任务对齐与 token 成本。固定其它因子时，RASE 随 Pass@1 与成功任务对齐增加、随 token 使用减少。由于 $\bar N_{m,f}$ 是成本分母而非概率，RASE 非负有界（$N_0=10^6$ 设定单位），应与 Pass@1、对齐与原始 token 数一起解释。
+
+对于不确定性分析，在每个报告层内对任务有放回重采样，同时将某采样任务的全部三次运行作为一个簇保留。在 10,000 次 bootstrap 重复中重新计算完整比率与六层宏平均；配对方法比较复用相同采样任务簇。这些区间以固定标注与映射为条件，其可复现性在下面单独评估。
+
+\subsection{标注与映射一致性}
+
+对于多标签任务风险一致性评估，对每个风险维度计算 Cohen's $\kappa$ 后宏平均，使高频风险不能主导分数。证据到风险与 diff 到风险一致性使用相同的逐维度二元决策。其区间重采样相应双重标注任务、证据事件或修订，并重新计算完整宏统计量。由于 Cohen's $\kappa$ 对标签流行度敏感，我们也保留宏 F1；任务风险、证据到风险与 diff 到风险评估分别获得 0.89、0.91 与 0.85。
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{fig/sea_rase_audit.pdf}
+    \caption{VerilogEval-v2-ext 上的 SEA 与 RASE 分析。报告层贡献宏平均到报告的 RASE@1M。一致性区间分别来自双重标注任务（$n=84$）、证据事件（$n=240$）与 RTL 修订（$n=120$）。}
+    \label{fig:app-sea-rase-audit}
+\end{figure*}
+
+图~\ref{fig:app-sea-rase-audit} 跨报告层分解 RASE@1M 并总结标注者间一致性。RTLStrategist 在每个报告层具有最大 RASE 贡献，因此其总优势不是由某个小层驱动。成功任务中的平均对齐为 0.713；VerilogCoder 以 0.694 接近该对齐，但其较低 Pass@1 与约十二倍的平均 token 使用产生显著更低的族宏 RASE。双重标注一致性在任务风险、证据到风险与 diff 到风险标注中也都持续较高，Cohen's $\kappa$ 范围为 0.78 到 0.86，宏 F1 为 0.85 到 0.91。这些分解与一致性检查确认 RASE 提供结合正确性、对齐与效率的可复现摘要，与 Pass@1 并列。
+\FloatBarrier
+
+\subsection{RTR 机会、聚合与边界}
+
+RTR 机会 $q$ 从失败执行证据开始。失败风险向量 $g_q$ 只使用当时可用证据，$u_q$ 由紧随其后的可观测 RTL diff 使用对所有方法相同的映射推断，而非系统自声明的修复目标。转移分数为
+\begin{equation}
+\mathrm{RTR}_q=
+\frac{2\lVert\min(g_q,u_q)\rVert_1}
+{\lVert g_q\rVert_1+\lVert u_q\rVert_1+\varepsilon_0}.
+\label{eq:app-rtr-transition}
+\end{equation}
+它是 $[0,1]$ 中的连续 Dice 式重叠：相同非零向量趋近于一，支持集不相交给出零，即使活动风险维度一致，支持幅度差异也会降低分数。若观测失败后无编辑，$u_q=\mathbf{0}$，机会得零。
+
+为明确正文任务宏平均，令 $S_{m,t,h}$ 包含任务 $t$ 在运行 $h$ 中的可观测失败证据事件，每个事件与紧随其后的编辑配对（若存在），否则配 $u_q=\mathbf{0}$。令 $S_{m,t}=\biguplus_{h=1}^{R}S_{m,t,h}$ 为跨运行的互不相交并集。对每个合格任务，
+\begin{equation}
+\begin{aligned}
+\mathrm{RTR}_{m,t}&=\frac{1}{|S_{m,t}|}
+\sum_{q\in S_{m,t}}\mathrm{RTR}_q,\\
+\mathcal{T}^{\mathrm{opp}}_m&=\{t:|S_{m,t}|>0\},
+\end{aligned}
+\label{eq:app-rtr-task}
+\end{equation}
+报告的方法分数为
+\begin{equation}
+\mathrm{RTR}_m=\frac{1}{|\mathcal{T}^{\mathrm{opp}}_m|}
+\sum_{t\in\mathcal{T}^{\mathrm{opp}}_m}\mathrm{RTR}_{m,t}.
+\label{eq:app-rtr-method}
+\end{equation}
+这种两阶段聚合给每个合格任务相同权重，而不让长修复轨迹主导。一次通过不产生修订机会。有观测失败但无后续编辑的轨迹仍合格并贡献零；而仅给最终结果的 外部基线无定义，因为它既不暴露编辑前证据也不暴露下一 diff。由于最终裁决不进入 $g_q$ 或 $u_q$，RTR 独立于该编辑是否立即解决任务，评估下一编辑是否针对被诊断的风险。
+
+\subsection{风险靶向修订示例}
+\label{app:rtr-worked-example}
+
+任务 \texttt{Prob058\_alwaysblock2} 提供一个可检查的 RTR 转移。它用连续赋值、组合 \texttt{always} 块与时序 \texttt{always} 块实现同一 XOR 函数。初始 RTL 过程式写入 \texttt{out\_always\_comb}，尽管公开输出是 wire。因此 Verilator 在准确赋值处报告 \texttt{PROCASSWIRE} 错误，且因编译失败不返回行为波形。
+
+下一可观测编辑引入内部寄存器 \texttt{out\_always\_comb\_reg}，将组合块重定向到该寄存器，并将该寄存器连续赋值到公开输出。它不改变 XOR 方程、时序输出、时钟边沿或模块接口。由于编译在产生任何行为轨迹前失败，固定证据到风险映射器只激活直接诊断的组合类别：
+\begin{equation}
+g_q=(0,0,0,0,0.35,0,0,0,0,0),
+\end{equation}
+方法无关的 diff 映射器给出
+\begin{equation}
+u_q=(0,0,0,0,0.55,0,0,0,0,0),
+\end{equation}
+使用式~\ref{eq:risk-space} 的风险顺序。应用式~\ref{eq:app-rtr-transition}，在所示精度下省略数值稳定项，得到
+\begin{equation}
+\mathrm{RTR}_q=
+\frac{2\lVert\min(g_q,u_q)\rVert_1}
+{\lVert g_q\rVert_1+\lVert u_q\rVert_1+\varepsilon_0}
+\approx\frac{2(0.35)}{0.35+0.55}=0.7778.
+\end{equation}
+尽管两个向量激活相同风险，分数仍低于一，因为 RTR 也反映证据与编辑支持幅度的不匹配。修复后的候选随后通过 Verilator，在 Yosys 中综合为一个触发器与一个 XOR 单元，并通过官方评估。该示例也说明为何 RTR 是转移级指标而非结果分数：它奖励前序证据与下一编辑之间的语义对应，而正确性仍由官方裁决单独衡量。
+
+\end{document}

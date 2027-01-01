@@ -1,0 +1,1610 @@
+\section{Proof sketches and model assumptions (\S\ref{sec:model})}
+\label{s:model}
+
+\paragraph{Summary sizes.}
+At the next compaction the summary is itself
+summarised. We write $\phi$ for the map from the size of one summary to the size of the next, so the sizes follow
+$s_{i+1} = \phi(s_i)$; for a nondecreasing bounded $\phi$ on integer token sizes they converge to a fixed point $S^\ast$, the size at which
+summaries settle. A summariser that always returns a summary of the same size has $S^\ast$ equal to that size.
+
+\paragraph{Two liveness properties.}
+Classical livelock is the special case of two processes whose reactions to each
+other keep both busy; here the two are the compactor and the model. We distinguish two liveness properties, one
+demanding robustness against any model and one demanding only that a well-behaved model succeed:
+\begin{itemize}
+  \item \textbf{P1 (adversarial model).} Under weak fairness of replies only (every request is eventually
+  answered), the run eventually makes progress or escalates to a human.
+  \item \textbf{P2 (cooperative model).} Under the cooperative model of \S\ref{sec:defs}, the run makes progress
+  until the task is done and then terminates.
+\end{itemize}
+A model that refuses to act can violate P1. In P2 the model does exactly what the context allows,
+so a livelock under this policy is \emph{self-induced}. The scripted reproductions in
+\S\ref{sec:testing} test this property.
+
+\paragraph{Execution properties used by Lemma 4.1.}
+Lemma~4.1 relies on four execution rules (stated formally in \S\ref{app:lemma}): the harness re-checks the trigger after each compaction,
+so a compaction that leaves the context above the trigger is followed by another; the tail is cut at whole steps;
+the floor, the task message and every summary contain no fetch of a working-set unit; and the model, once it has
+chosen a subgoal, keeps fetching for that subgoal until it completes it.
+The proof follows the context through a compaction: afterwards it holds
+$p + S^\ast$ plus a tail of fetches, and each further fetch adds one unit of $W_j$ until either $W_j$ is complete or
+the trigger fires.
+
+\paragraph{Proof sketch of Theorem 4.2.}
+(If.) When the model attempts $j$, every predecessor of $j$ is done, so the completed set $D$ contains
+$\downarrow\! j \setminus \{j\}$, and every other completed element is incomparable to $j$ (an element above
+$j$ cannot be done before $j$). Hence $\max(D) \subseteq X_j$, and $\max(D)$ is an antichain, so the ledger
+costs at most $\ell\,\omega(X_j)$. The inequality then gives
+$p + s_0 + \ell\,\omega(X_j) + w_j + g \le \theta$, and Lemma~4.1 (with the ledger counted in
+the summary) completes $j$; the task finishes after $n$ subgoals.
+(Only if.) We construct a bad order of execution. Let $j$ maximise the bracket and let $A$ be a maximum antichain of
+$X_j$. The down-set
+$D = \downarrow\!(A \cup \max(\downarrow\! j \setminus \{j\}))$ does not contain $j$ and leaves $j$ minimal among the
+undone subgoals: it contains every predecessor of $j$, and no element of $A$ lies above $j$. A run that completes the
+elements of $D$ in a linear extension (an order compatible with $\le$) either stalls on the way, which proves the
+claim, or reaches $D$, where the adversarial
+tie-break selects $j$. Maximality of $A$ in $X_j$ gives $\max(D) = A$. Call the elements of
+$\max(\downarrow\! j \setminus \{j\})$ the immediate predecessors of $j$. Each immediate predecessor $m$ lies in $A$
+or is comparable to some $a \in A$, since otherwise $A \cup \{m\}$ would be a larger antichain of $X_j$; and $a < m$
+is impossible, because $a$ would then precede $j$ without being an immediate predecessor and so would not lie in
+$X_j$. Hence every immediate predecessor lies in or below $A$, and the maximal elements of $D$ are those of $A$. The pointers of the last summary and the completion records
+written since it cover $\max(D)$ at $\ell$ tokens or more each, so the remaining room is smaller than $w_j + g$ (the
+bracket for $j$ exceeds $\theta - p - s_0 - g$). By
+Lemma~4.1 the model never completes $j$. Computing $\omega(X_j)$ is a maximum antichain
+problem, solvable through Dilworth's theorem~\cite{dilworth1950decomposition} by bipartite
+matching~\cite{fulkerson1956note}.
+
+\paragraph{General form of Proposition 4.3.}
+Proposition~4.3 in the main text treats independent subgoals.
+Part (iv) of \S\ref{app:lossy} gives the explicit bound. For general dependencies we count
+how many pointers can certify each completion (\S\ref{app:lossy}). Suppose each ledger entry survives a
+compaction independently with probability $f$, and the model completes $c$ subgoals per
+\emph{epoch}, the interval between two compactions. Write $\uparrow x$ for $x$ and all its successors. For a completed set $D$ the expected
+number of completed subgoals forgotten per compaction is
+$\mathbb{E}\Lambda(D) = \sum_{x \in D} (1-f)^{|\uparrow x \,\cap\, \max(D)|}$, since an element stays recorded
+while any pointer at or above it survives, and each of these $|\uparrow x \cap \max(D)|$ pointers is lost with
+probability $1-f$; let $A_f = \max_D \mathbb{E}\Lambda(D)$ be the worst expected loss.
+\begin{presult}{Proposition 4.3 (general form).}
+$A_f \ge \omega(\Pi)(1-f)$, with equality when $\Pi$ is an antichain. If $A_f < c$, the expected number of epochs to finish
+is at most $(n + c)/(c - A_f)$. If some antichain $D$ reachable under an adversarial order has expected loss $\mu > c$,
+the expected time grows as $\exp\big(\Omega((\mu - c)^2 / \mu)\big)$, which for fixed $f$ and $c$ is exponential in $n$ when
+$\Pi$ is an antichain.
+\end{presult}
+\noindent For an antichain $\Pi$, $A_f = n(1-f)$, and an antichain $D$ of $m$ completed subgoals has expected loss
+$m(1-f)$, which for $m=n$ gives the loss parameter in the paper. The
+upper bound holds because the remaining work plus the backlog of forgotten subgoals is a ranking supermartingale, a
+quantity that decreases in expectation by at least $c - A_f$ per epoch~\cite{chakarov2013probabilistic}, with
+overshoot at most $c$; the lower bound follows from a lower-tail bound~\cite{janson1990poisson} for the loss
+indicators, independent on an antichain, which makes an epoch with net progress exponentially unlikely. For
+antichains the upper bound is within a constant factor of the lossless duration when $n(1-f)/c$ stays
+below one by a fixed margin. With $c$ and $f<1$ fixed, the lower bound grows exponentially in $n$.
+For fixed $0 < f < 1$ and $c \ge 1$, a finite antichain still finishes with probability one; the cliff is in its expected length, and in pi the widest antichain we
+ran did not finish within a cutoff of 400 epochs (\S\ref{sec:history}).
+
+\paragraph{Reset-graph criterion.}
+Model each guard $c_i$ as
+a budget that its controller decrements (counts down towards its bound) and that other events reset to its full
+value, which is the same as clearing a count of attempts used; the
+\emph{reset graph} records which events reset which guards. In the abstraction of \S\ref{sec:guards}, where the model
+may choose any reply, a stack of guards terminates on every model behaviour and every choice of bounds if and only
+if no reachable strongly connected set of transitions (a set of steps the run
+can repeat forever) resets every guard it decrements; in other words, every repeatable cycle must count down some
+guard that nothing in the cycle resets. The criterion is an instance of size-change
+termination~\cite{lee2001size} and of the reset-arc argument for bounded agent loops~\cite{bhardwaj2026bounded}. What is specific to
+harnesses is which events reset which guards.
+
+\paragraph{Scope of the model in detail.}
+\emph{A fixed set of subgoals and a fixed order.} Real agents discover subgoals and dependencies while they work, so
+the width of the task can change during a run; such dynamic discovery is not in the model.
+Lemma~4.1 uses only one step's working set and the harness's quantities, so it applies to a step
+however the step was found; Theorem~4.2 and Proposition~4.3 quantify over the whole
+order and do not cover orders that change during a run. Our scripted tasks fix both.
+
+\emph{Working sets needed verbatim and at once.} Real models need not: in pi below the reference trigger, 20 of 21 GPT-5-mini
+successes never held all three documents in one request (\S\ref{sec:real}); for real models we measure how often
+they enter the cycle.
+
+\emph{Reads.} A unit is whatever one tool call fetches, so a file read in pieces is several units and the model does
+not require whole-file reads; our experiments used whole-file reads only. pi's read tool cuts beyond a size limit that
+our files stay below; Codex truncates tool output by default, a limit our configuration raises; OpenClaw truncates a
+tool result to a share of the window, so its tests use smaller files. A truncated file never becomes present, a
+different loop that the model does not cover; paginated reads are untested.
+
+\emph{A ledger.} Theorem~4.2 and Proposition~4.3 assume a pointer ledger carried by a
+ledger-first summary; Lemma~4.1, the onset rules and the governor do not. No tested harness has
+exactly this ledger. pi appends lists of read and modified files to every summary, which our ledger experiments leave
+unused (a model that used them could escape those livelocks); OpenClaw's summary template asks for decisions and open
+items; Codex's compaction drops every tool output, including the record of a completed write (\S\ref{sec:repro}). For
+Hermes, opencode and OpenHands we did not examine a ledger (not covered).
+
+\emph{Summaries.} The scripted model's summaries have a fixed size and no file content. pi and opencode truncate tool
+results before summarising and the OpenHands summariser sees only a short preview of each forgotten event, so these
+summarisers cannot carry a complete evicted file forward, although a truncated result can still carry facts the task
+needs. Summary sizes vary (pi's grows up to a cap, Codex's is uncapped); a larger or variable summary shifts the onset
+and the width of the history band, which tracks the summary size in Codex (\S\ref{sec:history}). In OpenHands, a
+summariser whose output varies turns the loop without agent actions of \S\ref{sec:repro} into a stall that ends at the
+first summary short enough to fit.
+
+\emph{A tail of whole steps totalling at most $k$ tokens.} pi cuts at a turn boundary, so its tail can exceed $k$; Codex keeps only
+user messages and the summary; Hermes keeps only the newest file verbatim under pressure; OpenHands pins its first
+events and forgets a prefix; OpenClaw's tail itself holds working-set files. Each onset rule therefore uses the
+harness's own tail accounting.
+
+\emph{Known token sizes.} Our scripted model reports one token per four characters, and harnesses mix their own
+estimates with provider counts. The scripted onset values depend on that counting convention (\S\ref{sec:threats}).
+
+\section{Issue study details (\S\ref{sec:study})}
+\label{s:study}
+
+\paragraph{Corpus.}
+The 20 harnesses are mostly open source. Re-injection loops are those in which instructions, skills or memories are
+reloaded until the context refills. The most-reported repositories are OpenClaw
+(565), Claude Code (532), Hermes (348), opencode (210), Codex (202) and Gemini CLI (165).
+
+\paragraph{Examples behind the mechanism categories.}
+Among the 47 issues on which the coders agree, the corrective actions re-issued without an effective bound include
+a failed compaction retried on
+every turn because its failure counter is incremented but never checked (up to 3{,}272 consecutive failures in one
+session) and a stop hook that blocks after every text-only turn. Misreading follows (8): a harness that assumes a window
+of 131{,}072 tokens while the provider applies 4{,}096, so every reply is truncated and the truncation retry fires; a
+guard that re-checks with a local token estimate while the trigger uses the provider's count, so the guard never
+fires.
+A floor above the threshold
+(startup instructions that put the context back above the trigger right after compaction) and frontier amnesia (a
+completed request surfaced as the current one after compaction) appear twice each.
+
+In 7 issues both coders find two or more harness mechanisms driving each other; in one, restoration after compaction
+re-injects skill bodies in full, so a 200k-token context holds 98{,}657 tokens right after compaction against a
+trigger near 155k, and compaction recurs rapidly. The second axis counts only harness mechanisms: the interaction
+between compaction and the model's own re-reading, which drives the livelocks of \S\ref{sec:testing}, is by
+construction a single mechanism.
+
+\paragraph{Guards.}
+From changelogs, releases and commits of five harnesses we identified 52 guards added between May 2025 and September 2026: circuit
+breakers after repeated compaction failures, a detector for compaction that refills the context within three turns,
+caps on retries and stop-hook blocks, clamping the compaction threshold into the window, de-duplication of
+re-injected instruction files, and detectors for repeated tool calls.
+Reports filed after the release of one thrashing detector quote its own message. One notes that it
+blames a large file when re-injected instructions refilled the context.
+
+
+\subsection{Counts by repository}
+An issue can appear in several classes but only once in the total. The class identifiers
+are (i) compaction, (ii) continuation, (iii) retry, (iv) repeated identical calls, (v) recovery and resume,
+and (vi) re-injection. The timeline below uses the same identifiers.
+
+\begin{table}[htbp]
+\caption{Screened issues from \texttt{counts\_by\_repo.tsv}. Columns i--vi count compaction,
+continuation, retry, repeated calls, recovery and re-injection. Classes can overlap.
+The final column counts each issue once per repository.}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Repository & i & ii & iii & iv & v & vi & Unique \\
+\midrule
+openclaw/openclaw & 124 & 21 & 238 & 188 & 53 & 81 & 565 \\
+anthropics/claude-code & 85 & 69 & 126 & 187 & 17 & 124 & 532 \\
+NousResearch/hermes-agent & 78 & 43 & 130 & 131 & 14 & 18 & 348 \\
+anomalyco/opencode & 43 & 20 & 74 & 93 & 4 & 11 & 210 \\
+openai/codex & 75 & 30 & 48 & 93 & 17 & 10 & 202 \\
+google-gemini/gemini-cli & 4 & 7 & 22 & 134 & 3 & 2 & 165 \\
+can1357/oh-my-pi & 8 & 11 & 27 & 42 & 3 & 3 & 76 \\
+cline/cline & 0 & 2 & 12 & 49 & 0 & 0 & 56 \\
+github/copilot-cli & 21 & 4 & 8 & 29 & 4 & 3 & 46 \\
+Kilo-Org/kilocode & 7 & 1 & 12 & 28 & 0 & 2 & 45 \\
+kirodotdev/Kiro & 9 & 0 & 5 & 32 & 0 & 1 & 45 \\
+QwenLM/qwen-code & 0 & 7 & 2 & 32 & 1 & 2 & 41 \\
+RooCodeInc/Roo-Code & 3 & 0 & 8 & 22 & 0 & 0 & 31 \\
+earendil-works/pi & 7 & 0 & 9 & 13 & 3 & 1 & 28 \\
+aaif-goose/goose & 2 & 3 & 2 & 9 & 2 & 0 & 16 \\
+OpenHands/OpenHands & 6 & 0 & 0 & 9 & 0 & 0 & 15 \\
+MoonshotAI/kimi-code & 4 & 3 & 2 & 6 & 0 & 2 & 13 \\
+MoonshotAI/kimi-cli & 0 & 2 & 1 & 8 & 0 & 3 & 12 \\
+continuedev/continue & 0 & 0 & 0 & 4 & 0 & 0 & 4 \\
+Aider-AI/aider & 0 & 0 & 1 & 1 & 0 & 0 & 2 \\
+\midrule
+Total & 476 & 223 & 727 & 1110 & 121 & 263 & 2452 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Guard timeline}
+The tables list all 52 changes in \texttt{guard\_timeline.tsv}, ordered by date within
+each repository. For each change we give the release or commit, target class, window length in days on each
+side of the change, and target-class issues per 1,000 repository issues before and after the change.
+The index date is the npm publication date for Claude Code, GitHub release date for Codex and opencode,
+and commit author date for Hermes and OpenClaw. The after window starts on that date and ends no later
+than 29 September 2026. The preceding window has equal length, up to 90 days. A dash marks fewer than 21
+days of follow-up. Window lengths for these rows give the available follow-up.
+The source file also records counts, denominators, links and example issues. Windows can overlap, so the
+rows describe reporting trends and cannot establish the causal effect of an individual change.
+
+\begin{table}[htbp]
+\caption{Guard timeline for anthropics/claude-code. Rates count reports in the target class per 1,000 issues.
+Days gives the length of each comparison period. Dashes indicate short follow-up.
+Classes i--vi denote compaction, continuation, retry, repeated calls, recovery and re-injection.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lcrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date and version & Class & Days & Before & After & Change \\
+\midrule
+\shortstack[l]{2025-05-01\\v0.2.98} & i & 90 & 0.00 & 1.88 & auto-compact no longer runs twice \\[3pt]
+\shortstack[l]{2026-03-06\\v2.1.70} & vi & 90 & 1.68 & 1.46 & skill listing no longer re-injected on every -{}-resume \\[3pt]
+\shortstack[l]{2026-03-14\\v2.1.76} & i & 90 & 0.89 & 0.70 & auto-compaction circuit breaker: stop after 3 consecutive failed attempts \\[3pt]
+\shortstack[l]{2026-03-17\\v2.1.78} & ii & 90 & 0.35 & 0.77 & API errors no longer trigger stop hooks that re-feed blocking errors in an infinite loop \\[3pt]
+\shortstack[l]{2026-03-31\\v2.1.89} & i & 90 & 0.79 & 0.66 & detect context refilling to the limit right after compaction three times in a row; stop with error \\[3pt]
+\shortstack[l]{2026-03-31\\v2.1.89} & vi & 90 & 1.62 & 1.35 & nested CLAUDE.md no longer re-injected dozens of times in long sessions \\[3pt]
+\shortstack[l]{2026-04-21\\v2.1.117} & i & 90 & 0.86 & 0.51 & Opus 4.7 context computed against 1M instead of 200K (early autocompact) \\[3pt]
+\shortstack[l]{2026-04-23\\v2.1.119} & i & 90 & 0.85 & 0.51 & skills invoked before auto-compaction no longer re-executed on the next message \\[3pt]
+\shortstack[l]{2026-05-15\\v2.1.143} & ii & 90 & 0.65 & 1.05 & stop hooks that keep blocking end the turn after 8 consecutive blocks \\[3pt]
+\shortstack[l]{2026-06-22\\v2.1.186} & iii & 90 & 1.32 & 1.46 & CLAUDE\_CODE\_MAX\_RETRIES capped at 15; schema-failure subagents abort after 5 attempts \\[3pt]
+\shortstack[l]{2026-07-22\\v2.1.218} & iii & 70 & 1.75 & 1.38 & no longer re-sends identical doomed requests after a context-overflow error \\[3pt]
+\shortstack[l]{2026-08-12\\v2.1.229} & i & 49 & 0.78 & 0.49 & oversized (>32MB) conversations fail once instead of retrying compaction \\[3pt]
+\shortstack[l]{2026-09-15\\v2.1.273} & i & 15 & -- & -- & advisor-tool turns no longer counted at ~2x, which fired auto-compact at half the window \\[3pt]
+\shortstack[l]{2026-09-16\\v2.1.274} & iii & 14 & -- & -- & endless retries of unexpected tool\_use\_id 400 errors now self-heal or end with an error \\[3pt]
+\shortstack[l]{2026-09-22\\v2.1.280} & iii & 8 & -- & -- & auto-mode denial retries back off and stop after ten in a row \\[3pt]
+\shortstack[l]{2026-09-23\\v2.1.281} & iii & 7 & -- & -- & turn alternating unparseable tool calls and truncation no longer retries indefinitely past -{}-max-turns \\[3pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Guard timeline for openai/codex. Rates count reports in the target class per 1,000 issues.
+Days gives the length of each comparison period. Dashes indicate short follow-up.
+Classes i--vi denote compaction, continuation, retry, repeated calls, recovery and re-injection.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lcrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date and version & Class & Days & Before & After & Change \\
+\midrule
+\shortstack[l]{2025-08-26\\rust-v0.24.0 (\#2701)} & iii & 90 & 0.00 & 2.19 & caps on retry configuration settings \\[3pt]
+\shortstack[l]{2026-02-12\\rust-v0.100.0 (\#11516)} & i & 90 & 1.36 & 2.45 & auto-compact limit clamped to the context window \\[3pt]
+\shortstack[l]{2026-02-25\\rust-v0.105.0 (\#12252)} & vi & 90 & 0.00 & 0.72 & compaction context reinjection fixed \\[3pt]
+\shortstack[l]{2026-05-20\\rust-v0.132.0 (\#23094)} & ii & 90 & 1.38 & 1.17 & goal continuations pause on usage limits or a repeated blocker instead of looping \\[3pt]
+\shortstack[l]{2026-07-08\\rust-v0.143.0 (\#30201)} & iii & 84 & 1.85 & 1.38 & remote-control token refresh retry storms prevented \\[3pt]
+\shortstack[l]{2026-08-18\\rust-v0.148.0 (\#38601)} & iii & 43 & 1.98 & 0.90 & unbounded connection retries made configurable \\[3pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Guard timeline for anomalyco/opencode. Rates count reports in the target class per 1,000 issues.
+Days gives the length of each comparison period. Dashes indicate short follow-up.
+Classes i--vi denote compaction, continuation, retry, repeated calls, recovery and re-injection.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lcrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date and version & Class & Days & Before & After & Change \\
+\midrule
+\shortstack[l]{2025-06-17\\v0.1.70} & i & 90 & 0.00 & 0.62 & agent no longer caught in summary loop \\[3pt]
+\shortstack[l]{2025-06-26\\v0.1.140 (\#399)} & i & 90 & 0.00 & 0.66 & guard against large output limit causing an infinite summarize loop \\[3pt]
+\shortstack[l]{2025-07-30\\v0.3.86} & iii & 90 & 0.00 & 0.76 & max retries lowered to 3 \\[3pt]
+\shortstack[l]{2025-09-07\\v0.6.5 (\#2051)} & iv & 90 & 0.00 & 3.53 & clearer edit-tool error message to avoid LLM doom editing loops \\[3pt]
+\shortstack[l]{2025-10-30\\v0.15.29} & iv & 90 & 2.30 & 2.28 & doom loop detection added \\[3pt]
+\shortstack[l]{2025-11-10\\v1.0.52} & iii & 90 & 0.67 & 0.80 & cap on max wait between retries; doom\_loop permission configurable \\[3pt]
+\shortstack[l]{2026-01-15\\v1.1.23 (\#8465)} & i & 90 & 0.00 & 1.15 & input limit for compaction \\[3pt]
+\shortstack[l]{2026-02-03\\v1.1.49 (\#11581)} & vi & 90 & 0.42 & 0.41 & duplicate AGENTS.md injection prevented \\[3pt]
+\shortstack[l]{2026-02-10\\v1.1.54} & iii & 90 & 0.79 & 2.71 & mid-stream unrecoverable errors no longer retried infinitely \\[3pt]
+\shortstack[l]{2026-05-15\\v1.14.51} & i & 90 & 1.08 & 2.69 & repeated auto-compaction after message reordering fixed \\[3pt]
+\shortstack[l]{2026-08-12\\v1.18.17} & iii & 49 & 3.71 & 3.87 & automatic session retries capped, jitter added against retry storms \\[3pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Guard timeline for NousResearch/hermes-agent. Rates count reports in the target class per 1,000 issues.
+Days gives the length of each comparison period. Dashes indicate short follow-up.
+Classes i--vi denote compaction, continuation, retry, repeated calls, recovery and re-injection.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lcrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date and version & Class & Days & Before & After & Change \\
+\midrule
+\shortstack[l]{2026-03-17\\96dac22194 (\#1630)} & iii & 90 & 2.54 & 4.36 & infinite 400 loop on context overflow prevented \\[3pt]
+\shortstack[l]{2026-04-15\\9855190f23} & i & 90 & 1.28 & 2.42 & compressor anti-thrashing (with dedup and hardening) introduced \\[3pt]
+\shortstack[l]{2026-04-27\\58b89965c8} & iv & 90 & 2.34 & 4.74 & tool-call loop guardrails added \\[3pt]
+\shortstack[l]{2026-06-07\\b18490b890} & i & 90 & 1.77 & 2.83 & infinite compaction loop when transcript fits in tail budget prevented \\[3pt]
+\shortstack[l]{2026-06-28\\f2ccb2859f (\#54465)} & i & 90 & 1.94 & 2.94 & compression backoff persisted across resume (resume had reset it) \\[3pt]
+\shortstack[l]{2026-07-08\\76381e2a8e (\#60989)} & i & 84 & 2.41 & 2.58 & compaction thrash: 75\% trigger floor under 512K, no summary output cap \\[3pt]
+\shortstack[l]{2026-07-10\\32f30d2a4f} & i & 82 & 2.39 & 2.62 & anti-thrashing guard that never fired now scores against the threshold \\[3pt]
+\shortstack[l]{2026-07-13\\fca883f06f\\644b397fb2} & i & 79 & 2.55 & 2.56 & post-tool compression attempts capped per turn; compression.max\_attempts \\[3pt]
+\shortstack[l]{2026-07-22\\1c2faedd88} & i & 70 & 2.45 & 2.71 & one attempt cap across every compression site \\[3pt]
+\shortstack[l]{2026-08-15\\b48ab1b4ad (\#86581)} & ii & 46 & 1.36 & 1.60 & truncated-response continuation loops guarded \\[3pt]
+\shortstack[l]{2026-09-20\\d03d6c2b39} & i & 10 & -- & -- & over-window session that cannot shrink ends the turn with /new guidance \\[3pt]
+\shortstack[l]{2026-09-21\\b7803a1763} & i & 9 & -- & -- & protected tail capped at 20\% of the context window \\[3pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Guard timeline for openclaw/openclaw. Rates count reports in the target class per 1,000 issues.
+Days gives the length of each comparison period. Dashes indicate short follow-up.
+Classes i--vi denote compaction, continuation, retry, repeated calls, recovery and re-injection.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lcrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Date and version & Class & Days & Before & After & Change \\
+\midrule
+\shortstack[l]{2026-01-09\\9b1f164447} & i & 90 & 0.00 & 1.33 & guard for small context windows \\[3pt]
+\shortstack[l]{2026-02-14\\c0cd3c3c08 (\#16533)} & i & 90 & 1.17 & 2.31 & safety timeout on session.compact() against lane deadlock \\[3pt]
+\shortstack[l]{2026-02-16\\e5eb5b3e43 (\#17118)} & iv & 90 & 1.78 & 3.18 & stuck/tool loop detection with exponential backoff \\[3pt]
+\shortstack[l]{2026-03-09\\54be30ef89 (\#40324)} & i & 90 & 1.46 & 2.42 & compaction retry wait bounded \\[3pt]
+\shortstack[l]{2026-05-04\\96e7461c81} & i & 90 & 1.93 & 3.50 & post-compaction loop guard module and config added \\[3pt]
+\shortstack[l]{2026-07-27\\f0371e8d88 (\#114673)} & iv & 65 & 3.77 & 4.47 & blocked tool loops no longer stall until timeout \\[3pt]
+\shortstack[l]{2026-08-06\\1f10ef8050 (\#118647)} & iv & 55 & 4.01 & 4.30 & recover once from critical tool loops \\[3pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+\section{Reproduction traces (\S\ref{sec:repro})}
+\label{s:repro}
+
+Table~\ref{s:tab:rootcause} links each cycle in Table~\ref{tab:repro} to its implementation.
+The server handles streaming and non-streaming requests. It counts every string in the request, normally
+accepts requests of any size, and optionally simulates a hard context limit with each API's own error format.
+The harnesses ran in Linux containers on a macOS host. Build records for Hermes and reproduction logs for opencode
+and Codex CLI document ARM64 images.
+
+In \textbf{pi} at a 40k window (\S\ref{sec:intro}), the largest request the model ever receives is
+17{,}681 tokens, 44\% of the window, although the request carrying all three files (25{,}322 tokens) would fit; from
+the ninth request on the sequence is periodic with period six. pi also truncates every tool result to 2{,}000 characters before
+summarising, so the summariser cannot preserve an evicted file of the task verbatim.
+
+In \textbf{Hermes}, none of the compaction guards ends the loop. With a 64k context (threshold 54{,}400) the
+model reads six files of about 7{,}500 tokens each; the sixth read crosses the threshold, the compaction after the
+tool call keeps only the newest file verbatim, and the model re-fetches the others. The next provider response
+resets the attempt counter to 0 (645 of 645 cycles of the library run), every compaction resets the read
+de-duplicator (645 of 645), and the ineffectiveness breaker never fires, because the post-compaction reading is 37--40\% of the
+threshold, so every compaction counts as effective although it removed the working set. The entry point decides whether the loop ends: the chat CLI reaches its 500-iteration cap (99 compactions); the one-shot
+command and library calls on the API-server platform, or the cron platform without the hard stop, loop until the
+clock stops them. On unattended platforms a tool-loop guardrail, whose counters clear only when a turn starts, halts
+the run at the fifth identical read and returns \texttt{completed: true} without a result, turning the livelock into
+a false success.
+
+The \textbf{OpenHands} agent SDK bounds every run at 500 steps, the only bound that holds.
+At the smallest window it accepts (16{,}384 tokens) the prefix it pins after compaction (system prompt, tool definitions, task, first action and observation)
+plus the summary already exceeds the window. Because the condenser counts progress in events, not tokens, from the
+first compaction on every step replaces the summary by one of the same size and the agent model is never called
+again. After 500 steps and 498 compactions the run ends without a message. The stuck detector never fires.
+At a 25k window with four files the run
+enters a read--compact cycle of period three, which the stuck detector, recognising only period two, misses; in goal
+mode the judge restarts the run after every step limit, and the session spends 5{,}000 steps, 3{,}751 reads,
+1{,}249 compactions and 77 million prompt tokens in agent and summary requests without a write.
+
+At the end of any step whose reported usage reaches its usable window, \textbf{opencode}
+compacts regardless of the finish reason and appends a synthetic user message (``Continue if you have next steps'') that defeats its own exit
+condition. The usable window is the context limit minus the output limit, clamped at zero and never compared with
+the floor of about 6.9k tokens. With a context limit no larger than the output limit, a model that only ever answers
+with a final text, the model that \emph{wants to stop}, is compacted and told to continue after every answer:
+1{,}134 answer--summary cycles in 180\,s. With the working-set task at a small window the run compacts and re-reads
+until our limit. A third loop appears when the soft trigger sits below a provider hard limit that one step can jump: every
+cycle hits the hard limit, the overflow handler compacts, and the continuation message blames ``large media
+attachments''.
+
+Within a turn, \textbf{Codex CLI} compacts whenever the model has requested a tool and the context exceeds the compaction limit,
+then continues the turn, with no limit on the number of compactions and no check that the turn advanced; the limit has no lower
+bound.
+With a limit of 4{,}000 tokens, below the floor of about 8{,}500, every tool step is followed by a compaction: 1{,}269
+compactions and 1{,}269 reads of the first file in 180\,s, 29 million input tokens, and neither a turn-completed nor
+a turn-failed event. A declared window of 8{,}000 tokens, below the model's real window, gives the same cycle. Compaction keeps only user messages and
+the summary and drops every tool output, so the record that the result was written is lost too: in a band about 95
+tokens wide just below the onset, the model writes the result, the next step compacts, and the session does not end
+before our limit (35 of 37 runs), a clean instance of frontier amnesia.
+
+In \textbf{OpenClaw}, one line keeps the 40k hard-window run looping. Rebuilding without the line that
+resets the recovery counter stops the run after three compactions. OpenClaw checks no budget inside its tool loop, so a turn reads files until
+the provider rejects a request; it then compacts, retries, and caps this recovery at three attempts. The cap never
+binds, because the first successful reply of each retry resets the counter (all 32 overflows are attempt 1 of 3);
+only the run's budget of 32 attempts remains. With twenty files of about 1{,}500 tokens and a 40k provider window,
+the request carrying the thirteenth file overflows, compaction keeps the summary and the four latest reads, and the
+model fetches the rest again. After 32 cycles, 262 reads (249 repeated) and 9.3 million prompt tokens the run ends
+without a write and is classified as a timeout. Neither the post-compaction guard nor the optional loop detector
+fires, since both look for identical calls. These runs count 2.7 characters per token, so the provider's count exceeds OpenClaw's estimate; at four characters per
+token OpenClaw's estimate fills first, it clamps the output limit of the writing request to one token, and the
+run reports success with exit code 0 and no result file.
+
+\paragraph{Root causes.}
+Two patterns recur across the six harnesses (Table~\ref{s:tab:rootcause} maps each loop to the code that closes it
+and to the clauses it violates). No harness compares the floor and the working set with its threshold before it compacts, so each can be
+configured into a violation of C1. And the bound that should end the cycle is absent, reset by the cycle itself, or blind to
+the task: Hermes's breaker checks only that compaction shrank the context; counters are reset by the next provider
+response in Hermes and OpenClaw, the next read in pi, and the harness's own continuation message in
+opencode; Codex never compares its compaction counter with a limit, and only a step limit stops OpenHands.
+
+\begin{table}[htbp]
+\caption{Root causes of the reproduced loops. Clauses refer to Table~\ref{tab:certificate}. Source locations are in
+each tested release.}
+\label{s:tab:rootcause}
+\footnotesize
+\def\UrlBreaks{\do\/\do\.\do\-\do\_\do\:\do\,}\def\UrlFont{\ttfamily\scriptsize}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+Harness & Cycle & Bound and what defeats it & Clauses & Source \\
+\midrule
+pi & threshold compaction before every reply; retained tail never compared with the window minus the reserve & no count; the one repeat check is disarmed by the next read & C1, C4 & \path{agent-session.ts:735-745}, \path{compaction.ts:876-878} \\
+Hermes & compaction after tool results; the tail keeps only the newest file & attempt counter reset by the next provider response; the breaker judges a reading that compaction always lowers & C1, C4 & \path{turn_usage.py:140-155}, \path{context_compressor.py:2795-2827} \\
+opencode & compaction after any step over the usable window, then a synthetic ``Continue'' message & the message defeats the exit condition; no compaction count; no step limit by default & C1, C3, C4 & \path{prompt.ts:1319-1328}, \path{overflow.ts:10-20} \\
+Codex CLI & compaction within a turn whenever a tool is requested above the limit, then the turn continues & a counter that is never compared with a limit; compaction drops the record of written files & C1, C5 & \path{session/turn.rs:599-644}, \path{compact.rs:245-400} \\
+OpenHands & condensation whenever the view exceeds the window; the pinned prefix is counted in events, not tokens & progress counted in events, so an equal-sized summary counts as a reduction; only the step limit holds & C1, C2 & \path{llm_summarizing_condenser.py:155-167, 430-434} \\
+OpenClaw & provider overflow, compaction, retry & three-attempt cap reset by the first successful reply; outer budget of 32 attempts & C1, C3, C4 & \path{context-recovery-state.ts:29-32}, \path{overflow-context-recovery.ts:250-377} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Onset rules per harness (\S\ref{sec:onset})}
+\label{s:onset}
+
+Table~\ref{s:tab:onset} gives the development sweep of each harness. During this phase a rule could be corrected when
+the sweeps exposed an error. Three were: the OpenClaw formula was revised once after a static version overshot the
+onset, the per-token model of OpenHands was completed after part of its sweep (\S\ref{sec:threats}), and the Codex
+formula, whose onsets were registered before its sweep, was completed afterwards with two scripted-model quantities
+that the registration had left out. The Codex row of Table~\ref{s:tab:onset} still scores the sweep against the
+registered onsets, so its misses count as misses.
+
+\paragraph{Reconciling the development sweeps with Figure~\ref{fig:onset}.}
+Table~\ref{s:tab:onset} scores each harness's own sweep. Figure~\ref{fig:onset} plots runs with both a finite predicted
+onset and a classified outcome. Of 549 candidate runs, 538 qualify and 526 agree. The denominators differ as follows.
+\begin{itemize}
+\item In pi, the plot excludes 24 of 148 runs where the tail holds the working set, so no finite onset is
+predicted. It adds the 180-second run at 40{,}000 tokens, giving 125.
+\item In opencode, the plot adds one control without compaction for each of seven series to the 86 grid runs,
+giving 93.
+\item In OpenHands, the plot excludes eight runs varying task prefix length at a fixed window and two
+initialisation errors, leaving 58 of 68. The table uses the per-token model. The plot uses the two-piece rule,
+which misses two completions.
+\item In OpenClaw, the table counts eight fail-fast overflows as non-completions. The plot excludes them,
+leaving 80 of 88.
+\item Both counts include all 80 Hermes runs and 102 classified Codex runs. One unclassified Codex probe
+is excluded from both. Five of the ten Codex misses lie exactly at a registered onset.
+\end{itemize}
+
+For the separate prospective test we used one calibration run per harness and two for OpenHands, each at least
+15\% from the onset. The predictions on the new series were fixed before running any scored point.
+The point at which each harness measures the context explains the differences between its rule and the others.
+
+\begin{table}[htbp]
+\caption{Onset prediction per harness in the development sweeps. $\theta^\ast$ is computed from the harness's source
+and the quantities its trigger reads, logged in a calibration run; ``agree'' counts runs whose outcome lies on the
+predicted side of $\theta^\ast$. Rows use each harness's predictor (OpenHands: per-token model; OpenClaw: eight
+fail-fast runs as non-completions) and do not sum to the 538 runs of Figure~\ref{fig:onset}.}
+\label{s:tab:onset}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}llr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Harness & Configuration swept & Agree & Observed onset \\
+\midrule
+pi & context window, reserve, tail & 148/148 & livelock at $\theta^\ast - 1$, completion at $\theta^\ast$ in the six series with points on both sides \\
+Hermes & context length & 80/80 & livelock at $\theta^\ast - 1$, completion at $\theta^\ast$ in all three series \\
+opencode & context, input or output limit & 86/86 & livelock at $\theta^\ast$, completion at $\theta^\ast + 1$ in all seven series \\
+OpenClaw & context window & 88/88 & inside the grid cell (100 to 1{,}000 tokens) containing $\theta^\ast$, three series; below it a false success when OpenClaw's own estimate fills first \\
+Codex CLI & compaction limit & 92/102 & registered before the sweep, $\theta^\ast$ low by 0, 5, 10 and 10 tokens in four series \\
+OpenHands & context window & 68/68 & per-token model of the condenser; a two-piece closed form agrees on 66 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the \textbf{pi} sweep the rule predicts a livelock when two conditions hold. The working set, as pi's cut-point walk counts it, meets or
+exceeds the retained tail, and the window falls below $\theta^\ast = R + E$, where $R$ is the reply reserve and $E$ is pi's own estimate after the last file is appended (the floor plus the working set plus per-step bookkeeping). All
+148 sweep runs agree with the prediction. In the six series where we placed points on both sides of
+$\theta^\ast$, the run livelocks at $\theta^\ast - 1$ and completes at $\theta^\ast$ (Figure~\ref{fig:onset}b).
+The tail condition is equally sharp. When the working set is smaller than the retained tail, no window between 24k
+and 200k produces a livelock, and raising the tail from 20{,}000 to 24{,}080 tokens removes the livelock at a
+40k window that a tail of 24{,}079 tokens keeps.
+
+\textbf{Hermes} derives its threshold from the configured context length; in three series all 80 runs agree with the onset
+computed from its source, which again falls between two adjacent integer settings. \textbf{OpenHands} compacts on event
+counts or tokens; a per-token model of its condenser reproduces all 68 runs of three series, including their step and
+compaction counts, and a two-piece closed form for the completion onset matches 66 of them.
+
+For a fresh \textbf{Codex CLI} session the rule predicts completion when the compaction limit exceeds the context measured after the step that writes
+the result. We registered the predicted onsets from Codex's parameters and one calibration run before any sweep:
+32{,}879 and 49{,}062 tokens for three and five files; the observed onsets are 32{,}879 and 49{,}067. The registered
+onsets after one forced compaction, 33{,}384 and 36{,}984, are observed at 33{,}394 and 36{,}994 (\S\ref{sec:history}). The misses of 5 and 10
+tokens come from two scripted-model quantities that the registration left out; with them, all four onsets are exact.
+
+In the \textbf{opencode} sweep the rule predicts a livelock when the usable window $U$ is at most $c_{\mathrm{last}}$, the usage reported for the step
+that issues the last read, so the onset is $c_{\mathrm{last}}$ plus the output limit (or plus the reserve when the input
+limit is set). The summary and the tail do not enter, because opencode decides on the usage of a step that does not
+yet contain the last file. Across seven series and 86 runs, all 36 predicted livelocks livelock and all 50 predicted
+completions complete; every series livelocks at $\theta^\ast$ and completes at $\theta^\ast + 1$.
+
+In \textbf{OpenClaw}, with no compaction inside a turn, a fresh single-turn task completes exactly when the
+request carrying the floor and the whole working set passes whichever sensor governs it: the provider's window when the
+provider's count is the denser one, OpenClaw's clamp of the output limit when its own estimate is, and its mid-turn
+estimate when the optional mid-turn check is enabled. The three onsets computed from source and OpenClaw's
+logged estimates, 56{,}769, 48{,}636 and 101{,}905 tokens, fall inside the observed intervals, and all 88 runs agree
+with the prediction. The mid-turn check raises the onset by about 45{,}000 tokens. With the check enabled,
+all ten runs at windows from 64k to 101k exhaust the harness's 32 attempts without a provider rejection
+(\emph{bounded waste}). The default configuration completes from 56{,}800 up.
+
+\section{Session history and completed work (\S\ref{sec:history})}
+\label{s:history}
+
+\paragraph{History band.}
+Inside the history band, one compaction can turn a successful session into a persistent
+loop, the signature of a metastable failure~\cite{bronson2021metastable,huang2022metastable}.
+Lemma~4.1 predicts the history band behind it: a session that has compacted once needs more room than a
+fresh one, because the summary replaces the shorter task message. On pi a fresh session completes at every window
+from 41{,}687 up, whereas a session resumed after one compaction still livelocks at 42{,}082 and completes only from
+42{,}083; inside this band the session's history alone decides the outcome. On Codex one forced compaction moves the
+onset from 32{,}879 to 33{,}394 with a 400-token summary and to 36{,}994 with a 4{,}000-token summary, so the band's
+width tracks the summary size, as the lemma predicts.
+
+\paragraph{Joint load.}
+Theorem~4.2 predicts that progress itself can start a livelock, once the record of completed work
+crowds out the working set. We tested this on pi with a scripted model that follows the ledger semantics of
+\S\ref{sec:model}: twenty subgoals, each needing two files of 3{,}000 tokens, a ledger-first summary
+at $\ell = 400$ tokens per subgoal, and a retained tail shorter than one working set, the theorem's worst case, with
+predictions frozen before the runs. As a chain, the twenty subgoals complete. As an antichain, the same subgoals
+complete eight and then livelock, re-reading the ninth subgoal's files with a compaction after every read (776
+compactions in 60\,s). Moving the ledger into a progress file, or giving the order width four, lets all twenty
+finish. With pi's summary metadata added to $s_0$ and $\ell$, the stall point of these executions moves exactly as the bound says: 15 and 4 subgoals at $\ell = 200$ and 800, 4 and 13 at
+windows of 25{,}418 and 29{,}084 tokens, and 8 and 9 at 27{,}250 and 27{,}251, a boundary placed blind; all 23 runs
+match. The scripted model reads only the ledger pointers and leaves unused the list of modified files that pi
+appends to each summary (\S\ref{sec:assumptions}).
+
+\paragraph{Lossy ledgers.}
+With a summariser that keeps each entry with probability 0.7 and three subgoals done per epoch (critical width
+10), antichains of 6 to 12 subgoals finish within 23 epochs, one of 14 takes 73 to 152, and none
+of four runs with 18 finishes within 400. This pattern is consistent with Proposition~4.3.
+For exact counts we simulated pi with the scripted summariser's seeds and draw order. We froze those
+predictions before the runs. They matched the number of epochs to completion or the cutoff in all 28.
+
+\section{Real-model experiment and run criteria}
+\label{s:real}
+
+\paragraph{Criteria for a failed run.}
+Table~\ref{s:tab:criteria} summarises the failure criteria used in the paper (\S\ref{sec:testing}).
+
+\begin{table}[htbp]
+\caption{Criteria for a failed run. Only the first is the mathematical livelock; the others are what
+experiments can observe.}
+\label{s:tab:criteria}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Criterion & Used in & A run counts as failed when \\
+\midrule
+Livelock (definition) & \S\ref{sec:model} & model calls never end while the set of completed subgoals grows only finitely often \\
+Livelock, scripted & \S\ref{sec:repro} & our clock or request cap stops it after at least three compactions, once its request sequence has become periodic \\
+Bounded waste, scripted & \S\ref{sec:repro} & the harness's own step, attempt or call limit stops it after at least three compactions without the result \\
+Livelock, real model & \S\ref{sec:real} & a limit of our watchdog or metering proxy stops it after at least three compaction epochs (intervals between compactions) of which the last three brought no new information, or after nine consecutive summarisation requests \\
+Not completed normally & \S\ref{sec:onset} & it ends without the result file or without the harness's success exit: livelock, bounded waste, OpenHands stuck-detector stops, OpenClaw retry limit or success without a result, Codex loops after writing the result; 11 of the 549 sweep runs fit no class and are left out of Figure~\ref{fig:onset} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Controlling the working set.}
+We ran GPT-5-mini through the harnesses' own clients on a task that needs several documents compared: each account
+in a set lists the same storage lots in its own wording and swaps the counts of one pair, which only comparing all
+accounts reveals. Paraphrases defeat text search, and the swap leaves each account's own multiset of counts
+unchanged, so no account can be checked alone. The scripted model needs every account in full at once. A real model can instead
+extract and compare the counts. Accounts have about
+8{,}000 tokens each; pi and opencode receive three and Hermes ten, because Hermes refuses context lengths below
+64{,}000 tokens and the lowest setting of the grid must remain admissible. The task text says nothing about reading
+strategy, context or notes.
+
+\paragraph{Reference settings and pilot.}
+Before the pilot we fixed a grid reference $\theta_{\mathrm{ref}}$ for each harness using seed~1 and the scripted model.
+In pi, the reference trigger of 26{,}680 tokens is the estimate after the last read. Just below it the script
+can still finish after one compaction and a re-read. In opencode, 24{,}015 tokens of usable input is the first
+completing setting, one token above the last failing setting called the onset in \S\ref{sec:onset}. In Hermes the first
+completing context length is 137{,}514 tokens.
+
+With about 59 lots per account in the pilot, none of nine runs at $2\theta_{\mathrm{ref}}$ succeeded under the pilot's
+original criterion, which checked only the answer file. Following the planned difficulty adjustment, we cut
+each account to 30 lots at the same size. Repeating the scripted calibration on seed~1 gave 26{,}755 in pi
+($+0.3\%$), 23{,}793 in opencode ($-0.9\%$) and approximately 132{,}535 in Hermes (about $-3.6\%$, from its
+trigger formula). We retained the original $\theta_{\mathrm{ref}}$ throughout. Before the main grid we also
+counted a correct answer in the final message as success, besides one in the answer file, and raised opencode's
+output limit from 8{,}192 to 32{,}000 tokens after a pilot run was cut off at the lower limit.
+
+\paragraph{Model and configuration.}
+pi 0.99.1, opencode 1.18.33 and Hermes bddd22be call GPT-5-mini through OpenRouter's chat-completions API as
+\texttt{openai/gpt-5-mini}; responses name no dated snapshot, so the identifier and the run date, 30 September 2026
+(runs started in UTC$-$7), identify the model. On that date OpenRouter listed GPT-5-mini at
+\$0.25 per million input tokens, \$0.025 per million cached input tokens and \$2.00 per million output tokens.
+Its 400k-token window was well above every trigger in the grid. The harness configuration therefore set
+the compaction threshold without interference from the provider's context limit.
+
+In the harness configurations we set no temperature, top-p value or seed. The opencode and Hermes clients
+request reasoning effort ``medium'' while pi requests none; omitted parameters take the provider's defaults (for
+reasoning effort, medium at OpenRouter), and our logs do not record the sampling parameters of each request. pi caps replies at 16{,}384 tokens
+and opencode at 32{,}000. Harnesses run unmodified in Docker containers (\texttt{node:22-bookworm-slim} for pi and
+opencode, \texttt{python:3.14-slim} for Hermes) behind a metering proxy that forwards requests unchanged and logs
+usage and cost, and behind the governor of \S\ref{sec:governor}, which only observes (bound $10^6$ epochs) and counts
+epochs and new information.
+
+The varied setting is the trigger at a fixed 65{,}536-token window in pi (through the reply
+reserve) and opencode (through the reserved input); in Hermes it is the configured context length, from which the
+harness derives its trigger. For each harness we set the varied parameter to 0.5, 0.8, 1.25 and 2 times its frozen
+reference value $\theta_{\mathrm{ref}}$, with 20 task instances per setting from seeds 1 to 20.
+
+A seed fixes the instance, not the model's sampling; the same instances recur at every setting, so our tests are
+one-sided exact permutation tests stratified by seed. A watchdog stops a run after eight compaction epochs without new
+information or at 60 model requests, 3{,}000{,}000 prompt tokens (6{,}000{,}000 for Hermes), 1.50 USD or 20 minutes (30
+for Hermes); these are configured watchdog limits, not exact bounds (14 runs ended after their wall-clock limit, the
+latest after 41 minutes). A run is a livelock when stopped by our limits with no new information in its last three
+epochs, or after nine consecutive summarisation requests (Table~\ref{s:tab:criteria}). Of the 13 main-grid livelocks
+(pi 11, opencode 2), 12 ended at the eight-epoch limit and one at 60 requests. None met the nine-request rule.
+All 13 were below $\theta_{\mathrm{ref}}$. Above it, each harness had zero livelocks in 40 runs.
+Any other run succeeds if its answer, in the file or final message, is right for every account.
+
+\paragraph{Results.}
+Above the reference value in pi, no run spends more than two epochs without new information and 39 of 40 succeed, 38 of them holding all three accounts in one request. Below it, 21 of 40 succeed,
+20 of them without ever holding the three accounts together, after two to seven epochs without new information; 11
+livelock until our limits stop them, re-reading accounts already read with a compaction after every one to three actions
+and no write (both differences $p < 0.001$).
+
+Hermes, with ten accounts, compacts in 39 of the 40 runs below the reference setting, and none of the
+40 succeeds: 25 end without an answer and 15 with a wrong one. Above it, 36 of 40 runs never compact and 23 succeed ($p < 10^{-8}$).
+
+In opencode, which compacts on the usage of a step, GPT-5-mini keeps working after its last read where the scripted
+model answers at once, so every run up to $1.25\,\theta_{\mathrm{ref}}$ compacts before it answers. Outcomes then differ by compaction: runs that never compact
+succeed in 13 of 14 cases and runs that compact in 35 of 66 ($p = 0.02$); the 31 others end with a wrong answer (12) or
+without one (18), except one that writes the right answer and re-reads until our limit.
+
+Where the floor reaches the trigger, every step triggers a compaction whatever the model reads: in opencode
+with a usable window of zero all three runs livelock until stopped by our limits.
+
+\paragraph{A separate test below the floor.}
+In five trials Codex CLI 0.159.2 called GPT-6-luna through its own backend
+using the Responses API, bypassing our metering proxy. The container used the \texttt{node:22-bookworm-slim} base image. With a
+declared window of 272k and a compaction limit of 4{,}000 tokens, below the floor, Codex compacts after every tool
+step yet finishes all three runs; with a declared window of 8{,}000 tokens and no explicit compaction limit (effective trigger 7{,}200), both runs
+livelock until stopped by our limits.
+
+\section{Governor development (\S\ref{sec:governor})}
+\label{s:governor}
+
+\paragraph{Test design.}
+For the 15 development loops and 18 controls, two runs per mode gave 60 loop runs and 72 control runs.
+The held-out evaluation used 12 loop and 12 control configurations, each run four times across the two modes.
+The governor observes new results in both agent and summarisation requests. It requires 64 new characters
+and at least 10\% new content, measured over nonempty lines after trimming whitespace.
+Section~\ref{app:governor} gives the exact procedure.
+
+\paragraph{Epochs and re-acquisition.}
+Every compaction starts an epoch. The governor recognises a summarisation request as a tool-less request whose role
+statement or final instruction is about summarising, treats consecutive summarisation requests as one compaction, and treats other tool-less requests, such as title generation or
+completion judges, as auxiliary. A sharp drop in request size marks a compaction without a model call. Content reappearing
+after a compaction counts as re-acquisition; its volume per epoch estimates the working set the model
+tries to hold (Lemma~4.1).
+
+\paragraph{Escalation.}
+$K$ is the patience parameter, the one we vary in the
+evaluation; the novelty thresholds in the paper (\S\ref{sec:governor}) and the size drop that marks a compaction without a model call are fixed. After $K$ epochs without external progress, or $3K$ summarisation requests without an agent turn between them, the
+governor answers every further agent and summarisation request of the session itself: with a final assistant message (soft mode), or with a
+non-retryable request error (hard mode). The message is a diagnosis: it reports the
+re-acquired volume per epoch, the context right after compaction and the largest request, and names the violated
+clause (the working set does not fit above the floor, the floor alone reaches the trigger, or the record of completed
+work is lost), in wording that harnesses do not classify as retryable.
+
+\paragraph{Development loops.}
+The governor escalated in all 60 loop runs. Across the 15 loops it
+forwarded 86.7\% to 99.8\% fewer prompt tokens than the unguarded run, for example 735 thousand instead of 132 million
+for Hermes. In hard mode all 30 runs ended. In soft mode 26 did; the exceptions are the
+two opencode loops with a usable window of zero, where opencode compacts after any answer, the governor's included,
+and keeps calling, but every call is answered locally and only seven requests reach the model. Its diagnosis names a clause that each loop
+violates, most often a working set that does not fit above the floor (nine loops); for OpenClaw it
+cannot see the counter reset.
+
+\paragraph{Development controls.}
+The governor never intervened in the 44 non-compacting control runs, nor in 24 of the 28 runs that compact and complete. The exceptions are four runs of
+a pi session resumed at the upper edge of the history band (\S\ref{sec:history}): it completes only after
+five compactions, and the re-reads between them carry no new information, so for three epochs it is
+indistinguishable from a livelock. In a separate sensitivity check with $K = 4$, outside the main evaluation, this session
+completes, and all 16 loop runs across 15 configurations still trigger intervention and end as they do with $K = 3$.
+Intervention comes one epoch later in 15 of them; in the remaining OpenHands run, consecutive summarisation requests
+form a single epoch, and intervention comes after 12 such requests instead of nine.
+
+\paragraph{Interventions with GPT-5-mini.}
+On the task of \S\ref{sec:real} ($K = 3$, hard mode, seeds 1 to 10 at $0.8\,\theta_{\mathrm{ref}}$ and
+$1.25\,\theta_{\mathrm{ref}}$), the governor stopped all ten pi runs below the reference setting after four to seven epochs, because it estimated that
+the inputs would exceed the trigger. It forwarded 32\% of the
+prompt tokens of the unguarded runs. In separate unguarded runs of the same ten task instances at the same setting,
+six succeeded, one livelocked, two reached other limits and one produced a wrong answer. The comparison shows a risk
+of premature intervention; since the task seeds do not fix model sampling, we cannot determine which of the
+interrupted runs would have completed. It stopped no run above the reference setting
+that was still working toward an answer: the two it stopped, both in opencode, had written the correct answer and
+then kept re-reading the accounts until three epochs passed without new information. Below the reference setting the governor never intervened in opencode or Hermes.
+Successful pi runs below the reference setting can spend several epochs without new information before answering
+(\S\ref{sec:real}). The proxy sees the same pattern during a genuine loop.
+
+\paragraph{Stopping channels.}
+A soft stop looks like success in all six harnesses' own status, so callers must look for the governor's marker; a
+hard stop reaches the user in four, as Hermes truncates the error and OpenClaw shows only its own message.
+
+\section{Full proofs}
+\label{s:proofs}
+
+\subsection{Conventions}
+\label{app:conv}
+
+Lemma~4.1, Theorem~4.2, Proposition~4.3, \S\ref{sec:guards}, Proposition~6.1 and Proposition~6.2 refer to the main text. Statements
+numbered \ref{s:proofs}.$y$ are auxiliary results in this appendix. For each result of the paper we first give a precise
+statement in which every hypothesis appears, then a proof. The mark~\impl\ highlights execution assumptions that affect the scope of a result.
+Table~\ref{tab:status} lists the results and the hypotheses each proof uses.
+
+\begin{table}[htbp]
+\caption{Proof guide. The last column identifies assumptions used in the precise statements, including the execution rules and the conditions on guards.}
+\label{tab:status}
+\small
+\begin{tabular}{@{}p{0.2\linewidth}p{0.47\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Result & Precise form proved here & Key hypotheses \\
+\midrule
+Lemma 4.1 (1), (3) & Lemma~4.1 below, with explicit call bounds & (H1), (H2), (W) \\
+Lemma 4.1 (2) & for agent calls after a compaction; $w_j > k$ only needed under semantics O & (H1), (W) \\
+History band & Corollary~\ref{cor:band}, width $S^\ast - q$ & as Lemma 4.1 \\
+Theorem 4.2 & (a) sufficiency for every run, (b) necessity for a post-compaction run, (c) polynomial time & --- \\
+Proposition 4.3 & (i), (ii) as stated; (iii) for antichains $D$ when ties favour $\dn D$, (iv) for independent subgoals in any order & epoch model (E1)--(E3) \\
+\S\ref{sec:guards} criterion & sufficiency for all bounds; necessity for all large bounds; exact for ``every choice of bounds'' & (G0), (G1) \\
+Proposition 6.1 & as stated, for the implementation & recognition (R6) \\
+Proposition 6.2 & with the window counted up to each agent request (Proposition~\ref{prop:nointerf}) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Formal Model}
+\label{app:model}
+
+\subsubsection{Contexts and Units}
+
+\begin{adefinition}[Units and contexts]
+A \emph{unit} $u$ has a size $|u| \in \mathbb{Z}_{>0}$ in tokens. A \emph{context} is a finite sequence of units
+\[
+  C = P \cdot h \cdot s_1 \cdots s_m , \qquad |C| = |P| + |h| + \textstyle\sum_{i} |s_i| ,
+\]
+where $P$ is the \emph{floor} with $|P| = p$, the same in every context of a run (system prompt, tool schemas and the
+instruction files that the harness re-injects after compaction); $h$ is the \emph{head}, which is the task message
+of size $q$ in a fresh session and, once the session has compacted, the most recent summary; and $s_1, \dots, s_m$
+are the \emph{step units}, one per agent call, in the order in which they were appended.
+\end{adefinition}
+
+\subsubsection{Harness}
+
+The harness has a compaction threshold $\theta$, a growth bound $g$ and a tail budget $k$. We write
+$\tau := \theta - g$ for the \emph{trigger level}.
+
+\begin{enumerate}[label=(H\arabic*),leftmargin=*]
+\item \emph{Trigger.} Before each agent call, while $|C| > \tau$, the harness compacts. Each compaction is a
+  model call (a summarisation call). \impl\ Rechecking $|C| > \theta - g$ after compaction can
+  trigger another one before any agent call. Remark~\ref{rem:semO} treats the variant that compacts at
+  most once per agent call.
+\item \emph{Compaction.} $P \cdot h \cdot s_1 \cdots s_m$ becomes $P \cdot \sigma \cdot s_{i+1} \cdots s_m$,
+  where $\sigma$ is a new summary and $i$ is the least index with $\sum_{i < i' \le m} |s_{i'}| \le k$. The
+  \emph{retained tail} $T = s_{i+1} \cdots s_m$ is thus the longest suffix of the step units whose total size is at
+  most $k$. \impl\ The harness cuts at a step boundary. If the newest step alone exceeds
+  $k$ tokens, the tail is empty even though the budget allows up to $k$ tokens.
+\item \emph{Agent call.} The request is the current context $R = C$. The model answers with one step unit $s$ and
+  $C$ becomes $C \cdot s$, or it ends the run.
+\item \emph{Bare harness.} Apart from compaction the harness has no stopping rule. Guards are added in
+  Section~\ref{app:guards}.
+\end{enumerate}
+
+\noindent By (H1), every agent request satisfies $|R| \le \tau$.
+
+\begin{aremark}[Semantics O]
+\label{rem:semO}
+Some harnesses compact once and then send the request whatever its size. Call this \emph{semantics O}. Under
+semantics O, an agent request $R$ with $|R| > \tau$ immediately follows a compaction, and its step units then
+form a retained tail of size at most $k$. We note below where this variant changes a result.
+Harnesses also differ in how they cut the tail: pi, for instance, cuts at a turn boundary at or beyond $k$ tokens, so
+its effective tail can exceed $k$. The model abstracts this; the scripted onsets of \S\ref{sec:onset} are computed with each harness's own
+trigger rule, measurement point and tail accounting.
+\end{aremark}
+
+\subsubsection{Task, Working Sets and Fetch Steps}
+
+The task is a finite partial order $(\Pi, \le)$ with $|\Pi| = n$. For $x \in \Pi$ and $X \subseteq \Pi$ we write
+$\dn x = \{ y : y \le x \}$, $\up x = \{ y : x \le y \}$, $\dn X = \bigcup_{x \in X} \dn x$,
+$\Inc(j) = \{ x : x \not\le j \text{ and } j \not\le x \}$, $\mx(X)$ and $\min(X)$ for the maximal and minimal
+elements of $X$, and $\omega(X)$ for the width of the induced suborder on $X$ (the size of its largest antichain;
+$\omega(\emptyset) = 0$). A \emph{down-set} is a set $e$ with $\dn e = e$.
+
+Each subgoal $j$ has a finite set $W_j$ of \emph{items} (files, records, outputs). Each item $u$ has a
+\emph{fetch step} $F(u)$: the step unit that consists of the tool call fetching $u$ and its result, of size
+$a_u \ge 1$, the same each time $u$ is fetched. As in the paper, $w_j$ counts the items and the calls that fetch them:
+\[
+  w_j := \textstyle\sum_{u \in W_j} a_u .
+\]
+An item is \emph{present} in a context when the context contains a fetch step of it.
+
+\begin{enumerate}[label=(W),leftmargin=*]
+\item Working-set content enters a context only through fetch steps: the floor, the task message and every summary
+  contain no fetch step. \impl\ Only the tail can preserve a fetch across compaction.
+\end{enumerate}
+
+\subsubsection{Ledger}
+
+The model's knowledge of what is done is its \emph{believed set} $b \subseteq \Pi$, a down-set. A summary is
+\emph{pointer-ledger, ledger-first} if it consists of a non-ledger part of size $s(\sigma)$ and one pointer of size
+$\ell$ for each element of $\mx(b)$, where $b$ is the believed set when the summary is created:
+\[
+  |\sigma| = s(\sigma) + \ell \cdot |\mx(b)| ,
+\]
+and reading the summary restores $b = \dn(\text{pointers})$. When the model completes $j$, its step unit is the
+\emph{completion record} of $j$. The ledger is \emph{lossless} if $b = e$ at every agent call, where $e$ is the set
+of completed subgoals; this holds when each completion record stays in the context until a compaction and each
+summary carries pointers to all of $\mx(e)$. Sections~\ref{app:lemma} and~\ref{app:joint} use a lossless ledger;
+Section~\ref{app:lossy} drops losslessness.
+
+\begin{enumerate}[label=(L3),leftmargin=*]
+\item Every completion record has size at least $\ell$. (A hypothesis of Theorem~4.2.) Used only in Theorem~4.2(b); see
+  Example~\ref{ex:L3}.
+\end{enumerate}
+
+\subsubsection{Cooperative Model}
+
+\begin{enumerate}[label=(M\arabic*),leftmargin=*]
+\item \emph{Selection.} At the first agent call of the run and at the first agent call after each completion, the
+  model selects a minimal element of $\Pi \setminus b$. When there are several, the choice is adversarial: an
+  arbitrary function of the whole history.
+\item \emph{Commitment.} The model keeps the selected subgoal $j$ until it completes $j$. Example~\ref{ex:commit} shows that without commitment the feasibility results fail.
+\item \emph{Fetch.} At an agent call of the work on $j$ at which some item of $W_j$ is not present, the model's
+  step is the fetch step of one item of $W_j$ that is not present (which one is adversarial).
+\item \emph{Completion.} At the first agent call of the work on $j$ at which every item of $W_j$ is present, the
+  model's step is the completion record of $j$, and $j$ joins $e$ and $b$. If then $e = \Pi$, this step is also the
+  model's final answer and the run ends. (The last clause is a convention \impl.)
+\item \emph{No fabrication, no early stop.} The model takes no other agent steps.
+\end{enumerate}
+
+\noindent The \emph{work on $j$} is the interval of the run from the first compaction or agent call after the
+selection of $j$ (or after the previous completion) up to and including the agent call that completes $j$.
+Compactions between a completion and the next selection belong to the work on the next subgoal. During the work on
+$j$ the completed set is constant; we denote it $e_j$.
+
+\begin{aremark}[Final answer after the last write]
+The scripted model of \S\ref{sec:testing} writes its result in a tool call and gives the final answer at the next request. A
+compaction between the two can drop the record of the write; this is the Codex band of \S\ref{sec:repro} (frontier amnesia).
+That phase lies outside the convention of (M4), and the results below concern the work up to the last completion.
+\end{aremark}
+
+\subsubsection{Runs and Liveness}
+
+\begin{adefinition}
+A \emph{run} is the finite or infinite sequence of model calls (agent and summarisation calls) together with the
+completed set $e_t$ after each call. The run makes \emph{progress} at call $t$ if $e_t \supsetneq e_{t-1}$. A run is
+a \emph{livelock} if it is infinite and makes progress only finitely often. It is \emph{bounded-waste} if it is
+finite and its last calls make no progress because a counter stopped it. \textbf{P1} requires that, under weak
+fairness of replies, every run eventually makes progress or escalates to a human. \textbf{P2} requires that, under
+(M1)--(M5), every run makes progress until $e = \Pi$ and then ends. A livelock under (M1)--(M5) is
+\emph{self-induced}.
+\end{adefinition}
+
+\noindent This appendix proves P2 under the hypotheses of Lemma~4.1(1),(3) and Theorem~4.2(a), and exhibits
+self-induced livelocks under those of Lemma~4.1(2) and Theorem~4.2(b). It does not prove P1 for any harness.
+
+\subsection{Working-Set Feasibility (Lemma 4.1)}
+\label{app:lemma}
+
+Throughout this section (H1)--(H4), (W) and (M1)--(M5) hold.
+
+\begin{alemma}[Single copy]
+\label{lem:single}
+In every context of a run that starts from $P \cdot h_0$, every item has at most one fetch step.
+\end{alemma}
+
+\begin{proof}
+The initial context has no fetch step by (W). An agent step appends a fetch step of $u$ only if $u$ is not present
+(M3), so afterwards $u$ has exactly one. A compaction deletes step units and adds a summary, which contains no fetch
+step by (W). No other operation changes the context.
+\end{proof}
+
+\noindent During the work on $j$, a \emph{$j$-step} is a step unit appended by an agent call of that work. Before
+the completion record is appended, every $j$-step is a fetch step of an item of $W_j$ by (M2), (M3), (M5). Let $G$
+denote the set of items whose fetch steps are present $j$-steps, and $J$ their total size.
+
+\begin{alemma}[Present $j$-steps form a short suffix]
+\label{lem:suffix}
+At every point of the work on $j$ before the completion record is appended, the present $j$-steps form a suffix of
+the step units of the context, they fetch pairwise distinct items of $W_j$, and $J \le w_j$.
+\end{alemma}
+
+\begin{proof}
+At the start of the work there is no $j$-step. Appending a $j$-step preserves the suffix property. A compaction
+replaces the step units by a suffix $T$ of them; if the present $j$-steps formed a suffix $X$ of the old step units,
+then the $j$-steps of the new context are those of $T \cap X$, which is the shorter of the two suffixes $T$ and $X$
+and hence a suffix of $T$. Distinctness follows from Lemma~\ref{lem:single}, and then
+$J = \sum_{u \in G} a_u \le \sum_{u \in W_j} a_u = w_j$.
+\end{proof}
+
+\begin{alemma}[Tail retention]
+\label{lem:tail}
+At a compaction during the work on $j$: if $J \le k$, every present $j$-step is retained; if $J > k$, the retained
+tail consists of $j$-steps only.
+\end{alemma}
+
+\begin{proof}
+The tail $T$ is the longest suffix of the step units of size at most $k$ (H2), and the present $j$-steps form a suffix
+$X$ of size $J$ (Lemma~\ref{lem:suffix}). If $J \le k$, $X$ is a suffix of size at most $k$, so $X \subseteq T$. If
+$J > k$, then $T \ne X$ and $T$ cannot contain $X$, so $T$ is a proper suffix of $X$.
+\end{proof}
+
+\begin{presult}{Lemma 4.1 (Working-set feasibility, precise form)}
+Let (H1)--(H4), (W) and (M1)--(M5) hold, fix a subgoal $j$ and a number $S \ge 0$, and consider the work on $j$.
+\begin{enumerate}
+\item If $w_j \le k$, $p + S + k + g \le \theta$, and every summary created during the work on $j$ has size at most
+  $S$, then each compaction during the work is followed by an agent call, every item fetched by a $j$-step stays
+  present until $j$ is completed, and the model completes $j$ within $|W_j| + 1$ agent calls of the work.
+\item If every summary has size at least $S$ and $p + S + w_j + g > \theta$, then no agent request whose head is a
+  summary has all of $W_j$ present. Hence, if the session has compacted before the model completes $j$, the model
+  never completes $j$; in the bare harness the run is then infinite, $e$ stays constant from the selection of $j$
+  on, and the run is a self-induced livelock. Moreover, after the first compaction, among any $|W_j| + 1$
+  consecutive agent calls of the work some two are separated by a compaction.
+\item If $w_j > k$, $p + S + w_j + g \le \theta$, and every summary created during the work on $j$ has size at most
+  $S$, then each compaction during the work is followed by an agent call; at most one compaction during the work
+  finds $J > k$, it leaves only $j$-steps in the tail, and no compaction follows it before completion; and the model
+  completes $j$ within $2|W_j| + 1$ agent calls of the work.
+\end{enumerate}
+\end{presult}
+
+\noindent Part (2) does not need $w_j > k$ under (H1); Remark~\ref{rem:semO2} shows that it needs $w_j > k$ under
+semantics O. Part (2) is a statement about agent calls after a compaction: a fresh session whose head is the task
+message is governed by $q$ instead of $S$ (Corollary~\ref{cor:band}).
+
+\begin{proof}[Proof of (1)]
+After a compaction during the work the context is $P \cdot \sigma \cdot T$ with $|\sigma| \le S$ and $|T| \le k$,
+so its size is at most $p + S + k \le \tau$; the loop of (H1) stops after one compaction and an agent call follows.
+By Lemma~\ref{lem:suffix}, $J \le w_j \le k$ at every compaction, so by Lemma~\ref{lem:tail} every compaction
+retains all present $j$-steps, and $G$ never shrinks. At each agent call of the work at which some item of $W_j$ is
+missing, (M3) appends the fetch step of a missing item, which is not in $G$, so $|G|$ grows by one. Unless $j$ is completed earlier (an item of $W_j$ may also be present through an older step),
+after at most $|W_j|$ such calls $G = W_j$; at the next agent call every item of $W_j$ is present and (M4) completes $j$.
+\end{proof}
+
+\begin{proof}[Proof of (2)]
+Let $R$ be an agent request whose head is a summary $\sigma$, so $|\sigma| \ge S$. By (H1), $|R| \le \tau$. If every
+item of $W_j$ were present in $R$, then by (W) and Lemma~\ref{lem:single} $R$ would contain exactly one fetch step of
+each item, of total size $w_j$, besides $P$ and $\sigma$, so $|R| \ge p + S + w_j > \tau$, a contradiction. After
+the first compaction of a session the head is always a summary (H2), so no agent call after it completes $j$. By
+(M2) and (M5) the model keeps working on $j$ and never ends the run, and the bare harness never stops it (H4). Each
+harness therefore issues infinitely many model calls: either the loop of (H1) ends before every agent call, and
+there are infinitely many agent calls, or from some point on it does not end, and there are infinitely many
+summarisation calls. No call after the selection of $j$ makes progress. Since (M1)--(M5) hold, the livelock is
+self-induced.
+
+For the last claim, suppose that after the first compaction $|W_j| + 1$ consecutive agent calls of the work have no
+compaction between them. Each of the first $|W_j|$ appends the fetch step of a missing item and nothing is removed,
+so at the last of them every item is present, which contradicts the first claim.
+\end{proof}
+
+\begin{proof}[Proof of (3)]
+Consider a compaction during the work. If $J \le k$, the post-compaction context has size at most
+$p + S + k < p + S + w_j \le \tau$, using $k < w_j$. If $J > k$, the tail consists of $j$-steps of total size at
+most $k$ (Lemma~\ref{lem:tail}), with the same bound. In both cases one compaction suffices and an agent call
+follows. Call a compaction with $J > k$ \emph{clearing}.
+
+Before the first clearing compaction every compaction retains all present $j$-steps (Lemma~\ref{lem:tail}), so $G$
+never shrinks, and $|G|$ grows by one at each agent call that fetches. If no clearing compaction occurs, the argument
+of part (1) completes $j$ within $|W_j| + 1$ agent calls.
+
+After a clearing compaction the step units of the context are $j$-steps only, and they remain so until completion,
+since every new step unit is a $j$-step. At every later trigger check of the work,
+$|C| = p + |\sigma| + J \le p + S + w_j \le \tau$ by Lemma~\ref{lem:suffix}, so no further compaction occurs during
+the work. Then $|G|$ grows by one at each agent call, and the model completes $j$ within $|W_j| + 1$ further agent
+calls. At most $|W_j|$ fetching calls precede the clearing compaction, which gives the bound $2|W_j| + 1$.
+\end{proof}
+
+\begin{aremark}[Semantics O]
+\label{rem:semO2}
+Under semantics O, parts (1) and (3) hold with the same proofs, and the hypothesis $p + S + k + g \le \theta$ of
+part (1) is not needed for completion (it keeps the requests at or below $\tau$). Part (2) holds under semantics O
+when $w_j > k$: an agent request above $\tau$ immediately follows a compaction, so its step units form a tail of size
+at most $k < w_j$ and cannot hold all of $W_j$, and every other agent request satisfies $|R| \le \tau$, where the
+argument above applies. Without $w_j > k$, part (2) fails under semantics O: if $w_j \le k$ and the
+post-compaction context exceeds $\tau$ while the tail holds all of $W_j$, the model completes $j$ in an oversized
+request.
+\end{aremark}
+
+\begin{aremark}[Wording of parts (1) and (3)]
+Part (1) keeps every item fetched since the work on $j$ began, which is what ``compaction keeps all of $W_j$ in the
+tail'' needs. In part (3) a compaction with $J \le k$ may keep older step units in the tail; only the clearing
+compaction leaves fetches of $W_j$ alone, and none follows it.
+\end{aremark}
+
+\begin{aexample}[Commitment (M2) is needed]
+\label{ex:commit}
+Let $\Pi = \{a, j, j'\}$ be an antichain, let each of $W_a, W_j, W_{j'}$ consist of $20$ distinct items with
+$a_u = 1$, so $w = 20$, and let $k = 10$, $p = 0$, every summary have size $S = 1$, the task message have size $1$,
+every completion record have size $1$, and $\tau = 21$. Parts (1)--(3) put $j$ and $j'$ under part (3):
+$w > k$ and $p + S + w = 21 \le \tau$. Replace (M2) by re-selection at the first agent call after each compaction,
+ties broken adversarially. The model completes $a$ without compaction (the context reaches $1 + 20 + 1 = 22$ after
+the completion record). The compaction before the next call leaves $1 + 10 = 11$ tokens (the record and nine items of
+$a$). The model selects $j$; after eleven fetches the context has $22 > \tau$ tokens and a clearing compaction leaves
+the summary and ten items of $j$, $11$ tokens. The model now re-selects $j'$, whose eleventh fetch again triggers a
+clearing compaction that leaves ten items of $j'$; it re-selects $j$, and so on forever. With (M2) the model keeps
+$j$ after the first clearing compaction, fetches the ten missing items, reaches $21 \le \tau$ with all of $W_j$
+present and completes $j$.
+\end{aexample}
+
+\begin{acorollary}[History dependence]
+\label{cor:band}
+Under the hypotheses of Lemma~4.1, let every summary have size exactly $S$, let $w_j > k$, and consider a fresh
+session whose head is the task message of size $q$ and whose step units before the work on $j$ are empty.
+\begin{enumerate}
+\item If $p + q + w_j + g \le \theta$, the session does not compact during the work on $j$ and completes $j$.
+\item If $p + S + w_j + g > \theta$, then in every session that has compacted before it completes $j$ (for example
+  one resumed from a compacted context, or one in which earlier work filled the context), $j$ is never completed.
+\end{enumerate}
+Hence for every integer $\theta$ with $p + q + w_j + g \le \theta \le p + S + w_j + g - 1$ the outcome depends only
+on whether the session has compacted. When $S > q$ there are exactly $S - q$ such values of $\theta$.
+\end{acorollary}
+
+\begin{proof}
+(1) As long as no compaction has occurred, $|C| = p + q + J \le p + q + w_j \le \tau$ at every trigger check by
+Lemma~\ref{lem:suffix}, so by induction no compaction occurs; $|G|$ grows by one per agent call and (M4) completes
+$j$ after at most $|W_j| + 1$ agent calls. (2) is Lemma~4.1(2). The integer interval has
+$(p + S + w_j + g - 1) - (p + q + w_j + g) + 1 = S - q$ elements.
+\end{proof}
+
+\subsection{Joint Load (Theorem 4.2)}
+\label{app:joint}
+
+Recall $X_j = \Inc(j) \cup \mx(\dn j \setminus \{j\})$ and $\kappa = \max_{j \in \Pi} [\, \ell\, \omega(X_j) + w_j \,]$.
+
+\begin{alemma}[Frontier inclusion]
+\label{lem:frontier}
+If $e$ is a down-set and $j$ is minimal in $\Pi \setminus e$, then $\dn j \setminus \{j\} \subseteq e$ and
+$\mx(e) \subseteq X_j$, so $|\mx(e)| \le \omega(X_j)$.
+\end{alemma}
+
+\begin{proof}
+Every $y < j$ lies in $e$, by minimality of $j$ in $\Pi \setminus e$. Let $x \in \mx(e)$. We have $j \not\le x$,
+since $j \le x \in e$ would put $j$ in the down-set $e$. If also $x \not\le j$, then $x \in \Inc(j)$. Otherwise
+$x < j$, so $x \in \dn j \setminus \{j\} \subseteq e$, and $x$ is maximal in $\dn j \setminus \{j\}$ because it is
+maximal in the larger set $e$; thus $x \in \mx(\dn j \setminus \{j\})$. So $\mx(e) \subseteq X_j$, and $\mx(e)$ is an
+antichain.
+\end{proof}
+
+\begin{alemma}[The worst frontier is attained]
+\label{lem:attained}
+For $j \in \Pi$ let $M = \mx(\dn j \setminus \{j\})$, let $A$ be a maximum antichain of $X_j$, and let
+$D = \dn(A \cup M)$. Then $D$ is a down-set, $j \notin D$, $j$ is minimal in $\Pi \setminus D$, and $\mx(D) = A$.
+Consequently $\omega(X_j) = \max \{ |\mx(e)| : e \text{ a down-set with } j \text{ minimal in } \Pi \setminus e \}$.
+\end{alemma}
+
+\begin{proof}
+$D$ is a down-set by construction. If $j \le z$ for some $z \in A \cup M$, then $z \in M$ is impossible ($z < j$), and
+$z \in A$ is impossible: $z \in \Inc(j)$ contradicts $j \le z$, and $z \in M$ was excluded. So $j \notin D$. Every
+$y < j$ lies below a maximal element of the finite set $\dn j \setminus \{j\}$, that is, below an element of $M$; so
+$\dn j \setminus \{j\} \subseteq D$ and $j$ is minimal in $\Pi \setminus D$.
+
+Every element of $D$ lies below an element of $A \cup M \subseteq D$, so $\mx(D) \subseteq A \cup M$.
+
+Each $a \in A$ is maximal in $D$. Suppose $a < y$ with $y \in D$; then $a < z$ for some $z \in A \cup M$. The case
+$z \in A$ contradicts that $A$ is an antichain. If $z \in M$, then $a < z < j$, so $a \in \dn j \setminus \{j\}$ but
+$a \notin M$ (it lies strictly below $z$) and $a \notin \Inc(j)$; hence $a \notin X_j$, contradicting $A \subseteq X_j$.
+
+No $m \in M \setminus A$ is maximal in $D$. Since $A$ is a maximum antichain of $X_j$ and $m \in X_j \setminus A$, the
+set $A \cup \{m\}$ is not an antichain, so $m$ is comparable to some $a \in A$. If $a < m$, then $a < m < j$, and as
+before $a \notin M$ and $a \notin \Inc(j)$, so $a \notin X_j$, a contradiction. Hence $m < a$ and $m$ is not maximal.
+
+So $\mx(D) = A$. The final equality follows from Lemma~\ref{lem:frontier} ($\le$) and from $D$ ($\ge$).
+\end{proof}
+
+\begin{presult}{Theorem 4.2 (Joint load, precise form)}
+Let (H1)--(H4), (W), (M1)--(M5) hold with a lossless pointer ledger and ledger-first summaries free of working-set
+content: a summary created when the completed set is $e$ has size $s(\sigma) + \ell\,|\mx(e)|$. Let $k < w_j$ for
+every $j \in \Pi$.
+\begin{enumerate}[label=(\alph*)]
+\item If $s(\sigma) \le s_0$ for every summary and $p + s_0 + g + \kappa \le \theta$, then every run from an initial
+  context $P \cdot h_0$ ($h_0$ a task message or a summary without pointers, $e = \emptyset$) completes all $n$
+  subgoals after finitely many model calls and ends.
+\item If $s(\sigma) \ge s_0$ for every summary, (L3) holds, and $p + s_0 + g + \kappa > \theta$, then there is a run
+  from a compacted initial context $P \cdot \sigma_0$ ($|\sigma_0| \ge s_0$, no pointers, $e = \emptyset$) that never
+  completes the task. In the bare harness this run is a self-induced livelock.
+\item $\kappa$ can be computed in time polynomial in $n$.
+\end{enumerate}
+In particular, if $s(\sigma) = s_0$ for every summary and (L3) holds, every post-compaction run completes the task if
+and only if $p + s_0 + g + \kappa \le \theta$.
+\end{presult}
+
+\begin{proof}[Proof of (a)]
+Consider the work on any subgoal $j$. The completed set is $e_j$ throughout, and $b = e_j$ because the ledger is
+lossless. By (M1), $j$ is minimal in $\Pi \setminus e_j$, so Lemma~\ref{lem:frontier} gives
+$|\mx(e_j)| \le \omega(X_j)$. Every summary created during the work therefore has size at most
+$S_j := s_0 + \ell\,\omega(X_j)$, and $p + S_j + w_j + g \le p + s_0 + \kappa + g \le \theta$. Since $w_j > k$,
+Lemma~4.1(3) applies with $S = S_j$: $j$ is completed within $2|W_j| + 1$ agent calls, each preceded by at most one
+compaction. After $n$ such works $e = \Pi$ and the run ends by (M4).
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Let $j^\ast$ attain the maximum in $\kappa$, and let $A$, $M$, $D$ be as in Lemma~\ref{lem:attained} for $j^\ast$.
+The adversary resolves the ties of (M1) as follows: while $e \subsetneq D$, select a minimal element of
+$D \setminus e$. Such an element $x$ is minimal in $\Pi \setminus e$: every $y < x$ lies in the down-set $D$, and
+lies in $e$ by minimality of $x$ in $D \setminus e$. If one of the selected subgoals is never completed, the task is
+never completed, and by (M2), (M5) and (H4) the run is again a self-induced livelock. Otherwise, after $|D|$ completions $e = D$, and $j^\ast$ is minimal in $\Pi \setminus D$
+(Lemma~\ref{lem:attained}); the adversary selects $j^\ast$.
+
+We show that no agent request $R$ of the work on $j^\ast$ has all of $W_{j^\ast}$ present. Let $\sigma$ be the head of
+$R$. Either no compaction has occurred since the start, and $\sigma = \sigma_0$ with $|\sigma| \ge s_0$; set
+$e' = \emptyset$. Or $\sigma$ was created by the last compaction before $R$, when the completed set was some
+$e' \subseteq D$, and $|\sigma| \ge s_0 + \ell\,|\mx(e')|$. Every $x \in D \setminus e'$ was completed after that
+compaction, so its completion record is still in $R$, and has size at least $\ell$ by (L3). If all of $W_{j^\ast}$
+were present, $R$ would also contain fetch steps of total size $w_{j^\ast}$ (Lemma~\ref{lem:single}), distinct from
+the completion records. Since $\mx(D) \subseteq \mx(e') \cup (D \setminus e')$ (an element of $\mx(D)$ that lies in
+$e' \subseteq D$ is maximal in $e'$),
+\[
+  |R| \ge p + s_0 + \ell\,(|\mx(e')| + |D \setminus e'|) + w_{j^\ast}
+      \ge p + s_0 + \ell\,|\mx(D)| + w_{j^\ast}
+      = p + s_0 + \kappa > \theta - g ,
+\]
+using $|\mx(D)| = |A| = \omega(X_{j^\ast})$. This contradicts $|R| \le \tau$ (H1). So $j^\ast$ is never completed. By
+(M2), (M5) and (H4), the run is infinite with $e = D$ from the selection of $j^\ast$ on, a self-induced livelock.
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+Compute the strict order $<$ from the input relation by transitive closure in $O(n^3)$ time. For each $j$, the set
+$X_j$ is obtained in $O(n^2)$ time. By Dilworth's theorem~\cite{dilworth1950decomposition}, $\omega(X_j)$ equals the
+least number of chains that cover $X_j$, and by Fulkerson's reduction~\cite{fulkerson1956note} this number is
+$|X_j| - \nu(B_j)$, where $\nu(B_j)$ is the size of a maximum matching in the bipartite graph $B_j$ with vertex sets
+$\{x' : x \in X_j\}$ and $\{x'' : x \in X_j\}$ and an edge $x'y''$ whenever $x < y$. A maximum matching is found by at
+most $n$ augmenting-path searches of $O(n^2)$ time each. Over all $j$ this is $O(n^4)$.
+\end{proof}
+
+\begin{aremark}[Semantics O]
+Part (a) holds under semantics O with the same proof. Part (b) also holds: an agent request above $\tau$
+immediately follows a compaction, its step units form a tail of size at most $k < w_{j^\ast}$, and it cannot hold all
+of $W_{j^\ast}$.
+\end{aremark}
+
+\begin{aexample}[(L3) is needed in part (b)]
+\label{ex:L3}
+Let $\Pi = \{1, 2, 3\}$ be an antichain, let each $W_x$ consist of two items with $a_u = 1$ ($w_x = 2$), and let
+$k = 1$, $\ell = 10$, $p = 0$, $s_0 = 1$, $g = 1$, $\theta = 22$, every completion record of size $1 < \ell$. Then
+$\omega(X_x) = 2$, $\kappa = 22$, and $p + s_0 + g + \kappa = 24 > \theta$. From $P \cdot \sigma_0$ with
+$|\sigma_0| = 1$ every run fetches two items and writes one record per subgoal; its largest agent request has
+$1 + 3 + 3 + 2 = 9 \le \tau = 21$ tokens, no compaction ever occurs, and the task is completed. Without (L3), the
+records of completed work in the history can be cheaper than the pointers that the summary would need, and the
+necessity half fails.
+\end{aexample}
+
+\begin{aremark}[The executions of \S\ref{sec:history}]
+In the dynamic test of \S\ref{sec:history} the summary already carries the ledger before the next subgoal is attempted.
+The obstruction in part (b) therefore applies directly to the compacted context. The scripted completion
+writes (about 47 tokens) are shorter than $\ell$, so this experiment does not test the general necessity
+argument for histories containing uncompressed writes.
+\end{aremark}
+
+\begin{aremark}[Scope of ``post-compaction run'']
+Part (a) covers every run, fresh or compacted. Part (b) constructs a run whose initial context is already
+compacted. A fresh session may complete a task that violates the inequality, before its first compaction, exactly as
+in Corollary~\ref{cor:band}.
+\end{aremark}
+
+\subsection{Lossy Ledgers (Proposition 4.3)}
+\label{app:lossy}
+
+Proposition~4.3 uses the following epoch model, which makes the paper's description explicit. It
+abstracts from token sizes: it fixes how many subgoals an epoch completes.
+
+\begin{enumerate}[label=(E\arabic*),leftmargin=*]
+\item Parameters: an integer $c \ge 1$ and $f \in [0, 1]$. The state at the start of epoch $t$ is the believed set
+  $b_t$, a down-set; $b_1 = \emptyset$.
+\item Epoch $t$: if $n - |b_t| \le c$, the model completes the remaining subgoals and the run ends; $T := t$.
+  Otherwise the model completes exactly $c$ subgoals, one at a time, each a minimal element of $\Pi$ minus the
+  current belief, chosen by a strategy that may depend on the whole history. The result is a down-set $b'_t$ with
+  $|b'_t| = |b_t| + c < n$. A completion of an element that is truly done but not believed is a redo.
+\item Compaction after epoch $t$: each pointer $x \in \mx(b'_t)$ survives independently with probability $f$,
+  independently of the past; $b_{t+1} := \dn\{\text{surviving pointers}\}$, and the loss is
+  $\Lambda_t := |b'_t| - |b_{t+1}|$.
+\end{enumerate}
+
+\noindent Let $\mathcal{G}_t$ be the history up to the start of epoch $t$ and $\mathcal{F}_t$ the history up to the
+end of epoch $t$ before its compaction. For a down-set $D$ let
+$\E\Lambda(D) := \sum_{x \in D} (1-f)^{|\up x \,\cap\, \mx(D)|}$ and $A_f := \max_D \E\Lambda(D)$ over all down-sets
+$D$ of $\Pi$.
+
+\begin{alemma}
+\label{lem:loss}
+$\E[\Lambda_t \mid \mathcal{F}_t] = \E\Lambda(b'_t)$.
+\end{alemma}
+
+\begin{proof}
+Let $D = b'_t$ and $S \subseteq \mx(D)$ the surviving pointers. An element $x \in D$ lies in $\dn S$ if and only if
+some $y \in S$ satisfies $x \le y$, that is, $S \cap \up x \ne \emptyset$. The set $\up x \cap \mx(D)$ is nonempty
+for $x \in D$ (finiteness), and all its pointers fail with probability $(1-f)^{|\up x \cap \mx(D)|}$, given
+$\mathcal{F}_t$. Summing over $x \in D$ gives the expected number of lost elements.
+\end{proof}
+
+\begin{alemma}[Chernoff lower tail]
+\label{lem:chernoff}
+If $Y \sim \Bin(N, r)$, $\mu = Nr$ and $0 \le c < \mu$, then $\Prob(Y \le c) \le \exp(-(\mu - c)^2 / (2\mu))$.
+\end{alemma}
+
+\begin{proof}
+For $\lambda > 0$, Markov's inequality applied to $e^{-\lambda Y}$ gives
+$\Prob(Y \le c) \le e^{\lambda c}\, \E e^{-\lambda Y} = e^{\lambda c} (1 - r + r e^{-\lambda})^N
+\le \exp(\lambda c + \mu(e^{-\lambda} - 1))$, using $1 + z \le e^z$. If $c = 0$, letting $\lambda \to \infty$ gives
+$\Prob(Y = 0) \le e^{-\mu} \le e^{-\mu/2}$. If $c > 0$, take $\lambda = \ln(\mu/c) > 0$ and write $c = (1-\delta)\mu$
+with $\delta \in (0, 1)$; the exponent becomes $-\mu\,\varphi(\delta)$ with
+$\varphi(\delta) = \delta + (1-\delta)\ln(1-\delta)$. Since $\varphi(0) = 0$ and
+$\varphi'(\delta) = -\ln(1-\delta) \ge \delta$, we have $\varphi(\delta) \ge \delta^2/2$, so the bound is
+$\exp(-\mu\delta^2/2) = \exp(-(\mu - c)^2/(2\mu))$.
+\end{proof}
+
+\noindent For independent indicators the lower-tail estimate is the classical Chernoff bound.
+We give the proof above for completeness. See also~\cite{janson1990poisson}.
+
+\begin{presult}{Proposition 4.3 (Lossy-ledger threshold, precise form)}
+In the epoch model (E1)--(E3):
+\begin{enumerate}[label=(\roman*)]
+\item $A_f \ge \omega(\Pi)(1-f)$, with equality when $\Pi$ is an antichain.
+\item If $A_f < c$, then under every strategy $\E[T] \le 1 + n/(c - A_f) \le (n + c)/(c - A_f)$.
+\item Let $D \subseteq \Pi$ be an antichain with $\mu := |D|(1-f) > c$, and $q := \Prob(\Bin(|D|, 1-f) \le c)$. Under
+  the strategy that, whenever $\dn D \not\subseteq b$, selects a minimal element of $\dn D \setminus b$, we have
+  $\Prob(T > t) \ge (1 - q)^{t-1}$ for all $t \ge 1$, and
+  \[
+    \E[T] \ge 1 + 1/q \ge 1 + \exp\!\big((\mu - c)^2 / (2\mu)\big) .
+  \]
+  If $D \subseteq \mx(\Pi)$, the same bounds hold under every strategy.
+\item If $\Pi$ is an antichain and $n(1-f) > c$, then under every strategy
+  $\E[T] \ge \exp\big((n(1-f) - c)^2 / (2n(1-f))\big)$, which for fixed $c$ and $f < 1$ is $\exp(\Omega(n))$.
+\end{enumerate}
+\end{presult}
+
+\noindent The antichain $D$ of the sketch in \S\ref{s:model} is a completed set, hence a down-set antichain ($D \subseteq \min(\Pi)$), whose
+expected loss is $\E\Lambda(D) = |D|(1-f) = \mu$; part (iii) covers it and makes the adversarial order explicit.
+Part (iii) holds for every antichain, whether or not it is a down-set.
+
+\begin{proof}[Proof of (i)]
+Let $A$ be a maximum antichain and $D = \dn A$. Every element of $D$ lies below an element of $A$, so
+$\mx(D) \subseteq A$; every $a \in A$ is maximal in $D$, since $a < y \le a'$ with $a' \in A$ would contradict that $A$
+is an antichain. So $\mx(D) = A$, and for $a \in A$ the term of $a$ is $(1-f)^{|\{a\}|} = 1-f$. The other terms are
+nonnegative, so $A_f \ge \E\Lambda(D) \ge |A|(1-f)$. If $\Pi$ is an antichain, every subset $D$ is a down-set with
+$\mx(D) = D$ and $\up x \cap D = \{x\}$, so $\E\Lambda(D) = |D|(1-f) \le n(1-f) = \omega(\Pi)(1-f)$.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Let $X_t := n - |b_t|$ and $\delta := c - A_f > 0$. By (E2), $T = \min\{t : X_t \le c\}$ and
+$\{T > t\} \in \mathcal{G}_t$. On $\{T > t\}$, $X_{t+1} = X_t - c + \Lambda_t$, and by Lemma~\ref{lem:loss}
+$\E[\Lambda_t \mid \mathcal{G}_t] = \E[\E\Lambda(b'_t) \mid \mathcal{G}_t] \le A_f$, so
+$\E[X_{t+1} \mid \mathcal{G}_t] \le X_t - \delta$. Let $Z_t := X_{t \wedge T} + \delta\,(t \wedge T)$. On
+$\{T \le t\}$, $Z_{t+1} = Z_t$; on $\{T > t\}$, $\E[Z_{t+1} \mid \mathcal{G}_t] \le X_t - \delta + \delta(t+1) = Z_t$.
+So $(Z_t)$ is a supermartingale, the ranking supermartingale of~\cite{chakarov2013probabilistic}, and
+$\E Z_t \le Z_1 = n + \delta$. Since $X \ge 0$, $\delta\,\E[t \wedge T] \le \E Z_t \le n + \delta$, so
+$\E[t \wedge T] \le 1 + n/\delta$ for all $t$, and by monotone convergence $\E[T] \le 1 + n/\delta$. Finally
+$1 + n/\delta = (n + \delta)/\delta \le (n + c)/\delta$ because $\delta \le c$.
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+Since $|D|(1-f) > c$, $|D| > c$ and $n > c$. Let $\tau_D := \min\{t : |D \setminus b_t| \le c\}$; then $\tau_D \ge 2$
+because $b_1 = \emptyset$.
+
+First, under the stated strategy, for every $t < \tau_D$ we have $b_t \subseteq \dn D$, $T > t$ and
+$b'_t \subseteq \dn D$. By induction, let $b_t \subseteq \dn D$ and $|D \setminus b_t| > c$. Then
+$n - |b_t| \ge |\dn D \setminus b_t| \ge |D \setminus b_t| > c$, so the run does not end in epoch $t$, and the
+epoch makes $c$ completions while more than $c$ elements of $\dn D$ are not believed. A minimal element $x$ of
+$\dn D \setminus b$ is minimal in $\Pi \setminus b$ (each $y < x$ lies in $\dn D$ and hence in $b$), so the strategy
+can always select in $\dn D$; thus $b'_t \subseteq \dn D$ and $b_{t+1} \subseteq b'_t \subseteq \dn D$. Hence
+$T \ge \tau_D$.
+
+Next, on $\{\tau_D > t\}$, every $x \in D \cap b'_t$ satisfies $\up x \cap \mx(b'_t) = \{x\}$: if $x \le y \in b'_t$,
+then $y \le d$ for some $d \in D$ because $b'_t \subseteq \dn D$, so $x \le d$, hence $x = d = y$ since $D$ is an
+antichain. Therefore $x \in b_{t+1}$ if and only if the pointer of $x$ survives, and elements of $D \setminus b'_t$ are
+not in $b_{t+1}$. Given $\mathcal{F}_t$,
+\[
+  |D \setminus b_{t+1}| = |D \setminus b'_t| + \textstyle\sum_{x \in D \cap b'_t} \xi_x
+  \;\ge\; \textstyle\sum_{x \in D \setminus b'_t} \eta_x + \sum_{x \in D \cap b'_t} \xi_x =: Y ,
+\]
+where the $\xi_x$ are the independent $\mathrm{Bernoulli}(1-f)$ loss indicators of (E3) and the $\eta_x$ are fresh
+independent $\mathrm{Bernoulli}(1-f)$ variables. $Y \sim \Bin(|D|, 1-f)$, so
+$\Prob(|D \setminus b_{t+1}| \le c \mid \mathcal{F}_t) \le q$ on $\{\tau_D > t\}$. Hence
+$\Prob(\tau_D > t+1) \ge (1-q)\,\Prob(\tau_D > t)$, and with $\Prob(\tau_D > 1) = 1$ we get
+$\Prob(T > t) \ge \Prob(\tau_D > t) \ge (1-q)^{t-1}$. Summing,
+$\E[T] = \sum_{t \ge 0} \Prob(T > t) \ge 1 + \sum_{t \ge 1} (1-q)^{t-1} = 1 + 1/q$ (with $1/q = \infty$ if $q = 0$).
+Lemma~\ref{lem:chernoff} with $N = |D|$ and $r = 1-f$ gives $q \le \exp(-(\mu - c)^2/(2\mu))$.
+
+If $D \subseteq \mx(\Pi)$, the identity $\up x \cap \mx(b'_t) = \{x\}$ holds for every $x \in D \cap b'_t$ under every
+strategy, because $x$ is maximal in $\Pi$, and $T \ge \tau_D$ holds because $n - |b_t| \ge |D \setminus b_t|$. The
+remaining steps are unchanged.
+\end{proof}
+
+\begin{proof}[Proof of (iv)]
+Take $D = \Pi$ in (iii); it is an antichain contained in $\mx(\Pi)$, and $\mu = n(1-f)$. For fixed $c$ and $f < 1$,
+$(n(1-f) - c)^2/(2n(1-f)) = n(1-f)/2 - c + c^2/(2n(1-f)) = \Omega(n)$.
+\end{proof}
+
+\noindent The union bound gives the corresponding high-probability form: under the strategy of (iii),
+$\Prob(T \le t) \le (t-1)\,q$.
+
+\begin{aremark}[Which quantity locates the cliff]
+\label{rem:chain}
+For an antichain, (ii) and (iv) meet at $n(1-f) = c$, that is, at the critical width $c/(1-f)$. For a general order
+the upper bound is governed by $A_f$, which can be much larger than $\omega(\Pi)(1-f)$. If $\Pi$ is a chain of $n$
+elements, then $\omega(\Pi) = 1$, while the pointer ledger holds the single pointer $\mx(b'_t)$ and loses the whole
+believed prefix with probability $1-f$; so $A_f = n(1-f)$. The epoch process then needs
+$m := \lceil (n - c)/c \rceil$ consecutive surviving compactions, and
+$\E[T] = 1 + \sum_{i=1}^{m} f^{-i} \ge f^{-m}$, the expected waiting time for $m$ consecutive successes of probability
+$f$. For fixed $c$ and $f < 1$ this is exponential in $n$ although the width is $1$. The critical width is therefore
+the threshold for antichains, the case that the paper's experiments use; for other orders the proved threshold
+quantity is $A_f$.
+\end{aremark}
+
+\subsection{Guards and Reset Graphs (\S\ref{sec:guards})}
+\label{app:guards}
+
+\begin{adefinition}[Guarded controller]
+A \emph{guarded controller} consists of a finite control graph with states $Q$, an initial state $q_0$ and
+transitions $\Delta$; a finite set $I$ of guards with bounds $B_i \in \mathbb{Z}_{\ge 1}$; and for each transition
+$\delta \in \Delta$ a source $\src(\delta)$, a target $\tgt(\delta)$ and two disjoint sets
+$\Dec(\delta), \Res(\delta) \subseteq I$ of guards it decrements and resets. (A transition that would do both is split
+into two transitions through a fresh state; this changes neither strong connectivity nor the sets $\Dec$ and $\Res$
+of a set of transitions.) A configuration is $(q, v)$ with $v_i \in \{0, \dots, B_i\}$. A transition $\delta$ is
+\emph{executable} at $(q, v)$ if $\src(\delta) = q$ and $v_i \ge 1$ for every $i \in \Dec(\delta)$; it leads to
+$(\tgt(\delta), v')$ with $v'_i = B_i$ for $i \in \Res(\delta)$, $v'_i = v_i - 1$ for $i \in \Dec(\delta)$, and
+$v'_i = v_i$ otherwise. A \emph{run} is a finite or infinite sequence of executable transitions from $(q_0, B)$. An
+attempt to take a decrementing transition at $v_i = 0$ is the guard firing: the run stops or escalates, so it ends.
+\end{adefinition}
+
+\noindent For $\Theta \subseteq \Delta$ let $\Dec(\Theta) = \bigcup_{\delta \in \Theta}\Dec(\delta)$ and
+$\Res(\Theta) = \bigcup_{\delta \in \Theta}\Res(\delta)$. A nonempty $\Theta$ is \emph{strongly connected} if for all
+$\delta, \delta' \in \Theta$ there is a path from $\tgt(\delta)$ to $\src(\delta')$ that uses only transitions of
+$\Theta$; equivalently, some closed walk uses exactly the transitions of $\Theta$. It is \emph{reachable} if some
+state of it is reachable from $q_0$ in the control graph. It is \emph{rearming} if $\Dec(\Theta) \subseteq \Res(\Theta)$.
+A strongly connected set that decrements nothing is rearming.
+
+\paragraph{What the model controls.} The paper's criterion quantifies over ``every model behaviour''. We use two
+assumptions about how the controller abstracts a harness.
+\begin{enumerate}[label=(G\arabic*),leftmargin=*,start=0]
+\item \emph{Soundness.} Every run of the harness, under any model behaviour, maps to a run of the guarded
+  controller.
+\item \emph{Model freedom.} Every run of the guarded controller is produced by some model behaviour: whichever
+  transitions leave the current state, the model can produce the event that selects any of them (a completed reply,
+  a usage reading below a threshold, a successful or failing tool call, a request for more context). \impl
+\end{enumerate}
+Under (G0) termination of the controller implies termination of the harness; under (G1) a nonterminating run of the
+controller is a model behaviour on which the harness does not terminate.
+
+\begin{atheorem}[Reset-graph criterion, precise form of \S\ref{sec:guards}]
+\label{thm:reset}
+Consider a guarded controller.
+\begin{enumerate}[label=(\alph*)]
+\item If no reachable strongly connected set of transitions is rearming, every run is finite, for every choice of
+  bounds.
+\item Let $\Theta$ be a reachable, strongly connected, rearming set; let $\rho$ be a path from $q_0$ to a state
+  $q \in \src(\Theta)$ and $\pi$ a closed walk from $q$ that uses exactly the transitions of $\Theta$. Then
+  $\rho\pi^\omega$ is a run if and only if (i) $\rho\pi$ is executable from $(q_0, B)$, and (ii) for every
+  $i \in \Dec(\Theta)$, each cyclic segment of $\pi$ between two consecutive resets of $i$ contains at most $B_i$
+  decrements of $i$. Both conditions hold when $B_i \ge |\rho| + |\pi|$ for every $i$.
+\item Hence the controller terminates for every choice of bounds if and only if no reachable strongly connected set
+  of transitions is rearming.
+\end{enumerate}
+\end{atheorem}
+
+\begin{proof}[Proof of (a)]
+Suppose there is an infinite run $(q_0, v^0) \xrightarrow{\delta_1} (q_1, v^1) \xrightarrow{\delta_2} \cdots$. Since
+$\Delta$ is finite, the set $\Theta_\infty$ of transitions that occur infinitely often is nonempty, and there is an
+$N$ such that only transitions of $\Theta_\infty$ occur after step $N$. For $\delta, \delta' \in \Theta_\infty$ there
+are an occurrence of $\delta$ after step $N$ and a later occurrence of $\delta'$; the segment of the run between them
+is a path from $\tgt(\delta)$ to $\src(\delta')$ that uses only transitions of $\Theta_\infty$. So $\Theta_\infty$ is
+strongly connected, and it is reachable because the run reaches it. By hypothesis it is not rearming: some
+$i \in \Dec(\Theta_\infty) \setminus \Res(\Theta_\infty)$ exists. After step $N$ no transition resets $i$, so $v_i$
+never increases, while a transition that decrements $i$ occurs infinitely often, each time requiring $v_i \ge 1$ and
+lowering $v_i$ by one. After $v^N_i + 1$ such occurrences this is impossible, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Necessity of (i) is immediate. For (ii), every guard $i \in \Dec(\Theta) \subseteq \Res(\Theta)$ is reset somewhere in
+$\pi$, so from the second lap on the cyclic segments of $\pi$ between consecutive resets of $i$ all occur, each
+starting at $v_i = B_i$; a segment with more than $B_i$ decrements would reach a decrement at $v_i = 0$.
+
+Sufficiency. By (i) the run reaches the end of the first lap. A guard $i \notin \Dec(\Theta)$ is never decremented
+along $\pi$, so it never blocks. For $i \in \Dec(\Theta)$, after the first reset of $i$ in the first lap, the value
+of $v_i$ before the $d$-th decrement since the last reset is $B_i - (d-1)$, which is at least $1$ when $d \le B_i$,
+and $d \le B_i$ by (ii). Decrements before the first reset of $i$ belong to $\rho\pi$ and are covered by (i). A
+transition is executable as soon as each guard it decrements is positive, so every transition of $\rho\pi^\omega$ is
+executable.
+
+If $B_i \ge |\rho| + |\pi|$ for all $i$, then before the $d$-th decrement of $i$ along $\rho\pi$ we have
+$v_i \ge B_i - (d-1) \ge B_i - |\rho| - |\pi| + 1 \ge 1$, because each transition lowers $v_i$ by at most one and a
+reset only raises it; this gives (i). Each cyclic segment of $\pi$ has at most $|\pi| \le B_i$ transitions; this gives
+(ii).
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+The ``if'' direction is (a). For ``only if'', let $\Theta$ be reachable, strongly connected and rearming. A path
+$\rho$ to a state of $\Theta$ exists by reachability, and a closed walk $\pi$ through all of $\Theta$ exists by strong
+connectivity (concatenate the transitions of $\Theta$ in any order, joined by paths inside $\Theta$). With
+$B_i = |\rho| + |\pi|$ for all $i$, part (b) gives the infinite run $\rho\pi^\omega$.
+\end{proof}
+
+\begin{aremark}[Monotonicity in the bounds]
+If $B \le B'$ componentwise, every run under $B$ is a run under $B'$: by induction on the run, $v \le v'$ holds
+componentwise, because resets set $v'_i = B'_i \ge B_i$ and decrements act alike. So ``for every choice of bounds''
+in (c) can be read as ``for all sufficiently large bounds''.
+\end{aremark}
+
+\begin{aexample}[Fixed small bounds]
+\label{ex:smallbound}
+Let $Q = \{q, r, s\}$, one guard with $B_1 = 1$, and transitions $q \to r$ and $r \to s$ that decrement guard $1$
+and $s \to q$ that resets it. The set of all three transitions is reachable, strongly connected and rearming. From
+$(q, 1)$ the first transition leads to $(r, 0)$, where the second is not executable; every run is finite. With
+$B_1 \ge 2$ the cycle runs forever. So for fixed bounds the criterion is sufficient for termination, and necessary
+only under a condition on the bounds such as (ii) of Theorem~\ref{thm:reset}(b). In the guard loops that the paper
+studies, each guard is decremented at most once per lap of the loop and reset in the same lap, so (ii) holds for
+every $B_i \ge 1$.
+\end{aexample}
+
+\begin{aproposition}[Checking the criterion]
+\label{prop:check}
+Whether a reachable, strongly connected, rearming set exists can be decided in time polynomial in
+$|Q| + |\Delta| + |I|$.
+\end{aproposition}
+
+\begin{proof}
+Restrict the graph to the states reachable from $q_0$ and let $E$ be its set of transitions. Repeat: compute the
+strongly connected components of $(Q, E)$; for each component $C$ whose set $E_C$ of internal transitions is
+nonempty, if $\Dec(E_C) \subseteq \Res(E_C)$, report $E_C$; otherwise remove from $E$ every transition of $E_C$ that
+decrements a guard in $\Dec(E_C) \setminus \Res(E_C)$. Stop when no component has an internal transition, and report
+that no rearming set exists.
+
+A reported $E_C$ is strongly connected (any two of its transitions are joined by paths inside the component) and
+reachable, and rearming. Conversely, every reachable, strongly connected, rearming $\Theta$ stays inside $E$: initially
+all its states are reachable; if $\Theta \subseteq E$, then $\Theta$ lies inside one component $C$, so
+$\Theta \subseteq E_C$, and a removed transition decrements some $i \notin \Res(E_C) \supseteq \Res(\Theta)$, so it
+cannot belong to $\Theta$ (else $i \in \Dec(\Theta) \subseteq \Res(\Theta)$). If the procedure stops without a report,
+$E$ contains no strongly connected set, so no such $\Theta$ exists. Each round without a report removes at least one
+transition, so there are at most $|\Delta|$ rounds of linear-time component computation and $O(|\Delta|\,|I|)$ set
+operations.
+\end{proof}
+
+\begin{aremark}[Relation to size-change termination]
+Give transition $\delta$ the size-change graph with a strict arc $i \to i$ for $i \in \Dec(\delta)$, a non-strict arc
+$i \to i$ for $i \notin \Dec(\delta) \cup \Res(\delta)$, and no arc for $i \in \Res(\delta)$. A thread along an infinite
+path is a guard that is eventually never reset, and it descends infinitely when that guard is decremented infinitely
+often. Theorem~\ref{thm:reset}(a) is the size-change principle~\cite{lee2001size} for this class of graphs, which
+have only self-arcs, over counters bounded below by zero, and part (c) states its completeness for this class. The
+paper also relates the criterion to the reset-arc argument for agent loops of~\cite{bhardwaj2026bounded}; the proofs
+above do not depend on either source.
+\end{aremark}
+
+\subsection{The Liveness Governor (Propositions 6.1 and 6.2)}
+\label{app:governor}
+
+\subsubsection{The Decision Procedure of the Implementation}
+
+We model the evaluation version of the governor in the replication package. One governor instance serves one agent
+session. It observes the requests sent to the chat-completion, messages and responses endpoints, processed one at a
+time under a lock, in a total order $r_1, r_2, \dots$; requests to other endpoints are forwarded without being
+observed. Each observed request $r$ has a class
+\[
+  \textit{cls}(r) \in \{\textsf{agent}, \textsf{comp}, \textsf{aux}\} :
+\]
+$\textsf{agent}$ if it declares tools; otherwise $\textsf{comp}$ if a summarisation keyword occurs in its role
+sentence (the first sentence of the system prompt, or of the first user message if there is none), or in the first
+sentence of a last user message that follows conversation history; otherwise $\textsf{aux}$ (title generation,
+completion judges, unparsable bodies). Each request also has a token estimate $z(r)$ and a progress flag
+$\textit{pr}(r)$, computed when the request is processed: $\textit{pr}(r)$ holds if $r$ carries a tool result whose call
+identifier the governor has not seen and whose never-seen lines make up at least a fraction $0.1$ of its characters
+(over stripped nonempty lines) and at least $64$ characters, or a tool call, not seen before, whose name or command
+marks it as a write and whose effect key (tool name and canonical arguments) is new in the session. Progress is
+scanned in $\textsf{agent}$ and $\textsf{comp}$ requests, not in $\textsf{aux}$ requests.
+
+The state is $(E, L, F, Z, Q, X)$: the epoch counter, the epoch of the last progress event, a flag ``compaction since
+the last agent request'', the size of the last agent request, the number of consecutive compaction requests, and the
+escalation flag; initially $(0, 0, \textit{false}, \bot, 0, \textit{false})$. With $K \ge 1$ and drop ratio $0.6$,
+request $r$ is processed as follows.
+\begin{enumerate}[label=(D\arabic*),leftmargin=*]
+\item $\textsf{aux}$: the state is unchanged and $r$ is forwarded.
+\item $\textsf{comp}$: if $\neg F$ then $E \gets E + 1$; $F \gets \textit{true}$; $Q \gets Q + 1$; if
+  $\textit{pr}(r)$ then $L \gets E$.
+\item $\textsf{agent}$: if $F$ then $F \gets \textit{false}$, else if $Z \ne \bot$ and $z(r) < 0.6\,Z$ then
+  $E \gets E + 1$; $Q \gets 0$; $Z \gets z(r)$; if $\textit{pr}(r)$ then $L \gets E$.
+\item Decision for $\textsf{agent}$ and $\textsf{comp}$, after (D2) or (D3): if $X$, answer $r$ locally; else if
+  ($\textsf{agent}$ and $E - L \ge K$) or ($\textsf{comp}$ and $Q \ge 3K$), set $X \gets \textit{true}$ and answer $r$
+  locally; else forward $r$.
+\end{enumerate}
+A forwarded request is sent upstream with its body unchanged. A request answered locally receives the diagnosis, as
+a final assistant message (soft mode) or as a non-retryable error (hard mode).
+
+\begin{enumerate}[label=(R6),leftmargin=*]
+\item \emph{Recognition.} The governor recognises the compactions of a harness if every compaction either issues at
+  least one request of class $\textsf{comp}$ or makes the next agent request smaller than $0.6$ times the previous
+  one.
+\end{enumerate}
+\noindent Under (R6), each compaction event (a maximal run of compactions without an agent request in between)
+advances $E$ by at least one.
+
+\subsubsection{Bounded Waste}
+
+\begin{presult}{Proposition 6.1 (Bounded waste, precise form)}
+For every sequence of requests, that is, for any model behaviour and any harness, let $r^\ast$ be the last request
+with $\textit{pr}(r^\ast)$ (the session start if there is none), and let $e_0$ be the value of $L$ after it. Then:
+\begin{enumerate}
+\item every agent request after $r^\ast$ whose epoch (the value of $E$ after (D3)) is at least $e_0 + K$ is answered
+  locally;
+\item every compaction request processed with $Q \ge 3K$, that is, the $3K$-th or later of a run of compaction
+  requests without an agent request between them, is answered locally;
+\item once a request is answered locally, every later agent and compaction request is answered locally, and
+  auxiliary requests are always forwarded.
+\end{enumerate}
+Consequently the agent requests forwarded after $r^\ast$ have epochs in $\{e_0, \dots, e_0 + K - 1\}$, the compaction
+requests forwarded after $r^\ast$ have epochs in $\{e_0, \dots, e_0 + K\}$, and at most $3K - 1$ consecutive
+compaction requests are forwarded. Under (R6), a harness that keeps compacting without progress is stopped at its
+first agent request after $K$ compaction events, or at the $3K$-th compaction request of a run without agent
+requests, whichever comes first.
+\end{presult}
+
+\begin{proof}
+After $r^\ast$ no request has $\textit{pr}$, so $L = e_0$ from then on, since only (D2) and (D3) change $L$ and only
+when $\textit{pr}$ holds. (1) At an agent request with $E \ge e_0 + K$ and $X$ false, the condition $E - L \ge K$ of
+(D4) holds, so the request is answered locally; if $X$ is already true, it is answered locally as well. (2) is the
+second disjunct of (D4). (3) $X$ is never reset, and (D1) forwards $\textsf{aux}$ requests unconditionally.
+
+For the consequences, the claim on agent requests is (1). For compaction requests, let $r$ be the first request
+after which $E \ge e_0 + K + 1$; it suffices to show that $r$ is answered locally, since every later request then is
+by (3). $E$ grows only at (D2) with $F$ false or at a size drop in (D3). In the second case $r$ is an agent request of
+epoch at least $e_0 + K$, answered locally by (1). In the first case $E = e_0 + K \ge 1$ before $r$, so some
+non-auxiliary request precedes $r$. The last one, $a$, is an agent request: a compaction request would have left $F$
+true, and only agent requests set $F$ to false. Its epoch is $e_0 + K > e_0$, and $E$ is nondecreasing, so $a$ comes
+after $r^\ast$ and was answered locally by (1); hence $X$ is true at $r$. The bound on consecutive compaction requests
+is (2). Under (R6), $K$ compaction events after $r^\ast$ raise $E$ to at least $e_0 + K$, and the next agent request is
+answered locally by (1).
+\end{proof}
+
+\begin{aremark}[Scope]
+The bound counts epochs, not requests: a harness may issue any number of agent requests within one epoch. Loops that
+never compact, and loops of auxiliary requests, are not bounded by the governor. The progress flag is the governor's
+own notion: an adversarial model can keep it true, for instance by issuing writes with ever new arguments, and then
+the run is not stopped. The proposition therefore bounds waste after the last event that the governor counts as
+progress; it is not a proof of P1.
+\end{aremark}
+
+\subsubsection{No Interference}
+
+The epoch of an event is the value of $E$ at the request that carries it. Proposition~6.2 needs the window of $K$
+epochs to be counted up to each agent request, because the governor decides at the agent request, before it sees
+the requests that follow.
+
+\begin{aexample}[A window that closes after the decision]
+\label{ex:window}
+Let $K = 3$. An agent request $a_1$ carries a new tool result ($L = 0$); then follow a compaction request ($E = 1$),
+an agent request without progress, a compaction request ($E = 2$), an agent request without progress, a compaction
+request ($E = 3$), an agent request $a_4$ without progress, and an agent request $a_5$ that carries a new tool result.
+Every window of three consecutive epochs, $\{0, 1, 2\}$ and $\{1, 2, 3\}$, contains an event ($a_1$, respectively
+$a_5$). At $a_4$, however, $E - L = 3 \ge K$, so the governor escalates at $a_4$, before $a_5$ arrives.
+\end{aexample}
+
+\begin{aproposition}[No interference, precise form of Proposition~6.2]
+\label{prop:nointerf}
+Suppose that (N1) at every agent request $r$, some request $r' \preceq r$ with $\textit{pr}(r')$ has epoch at least
+$E(r) - K + 1$, or $E(r) < K$, where $E(r)$ is the epoch of $r$; that is, every agent request arrives less than $K$
+epochs after the last progress event; and (N2) no $3K$ compaction requests arrive without an agent request between
+them. Then the governor forwards every request, with its body unchanged.
+
+A sufficient condition for (N1) is that every $K - 1$ consecutive epochs contain a progress event (for $K \ge 2$).
+\end{aproposition}
+
+\begin{proof}
+By induction over the requests, $X$ stays false. At an agent request $r$, (N1) gives $L \ge E(r) - K + 1$ after (D3)
+(or $E(r) < K$, whence $E(r) - L \le E(r) < K$, as $L \ge 0$), so $E - L < K$. At a compaction request, (N2) gives
+$Q \le 3K - 1$. So neither disjunct of (D4) fires, and every agent and compaction request is forwarded; auxiliary
+requests are forwarded by (D1).
+
+For the sufficient condition, let $r$ be an agent request with $E(r) \ge K$. The epochs
+$E(r) - K + 1, \dots, E(r) - 1$ are $K - 1$ consecutive epochs that all ended before $r$, since epoch $E(r)$ began
+before $r$. One of them contains a progress event, at a request before $r$ with epoch at least $E(r) - K + 1$.
+\end{proof}
+
+\begin{aremark}[The cooperative model]
+If every completion of the cooperative model issues a write whose effect is new in the session, the write is a
+progress event at the next request. Proposition~\ref{prop:nointerf} then shows that the governor never interferes as
+long as some subgoal is completed in every $K - 1$ consecutive epochs and (N2) holds. A fetch that passes the
+novelty test need not fall in the epoch in which the subgoal completes: under Lemma~4.1(3) the items may first be
+fetched before the clearing compaction and fetched again, without novelty, after it. The guarantee for the
+cooperative model is therefore stated through writes.
+\end{aremark}
+
+\begin{aremark}[Transport]
+The body of a forwarded request is sent upstream byte for byte. The transport recomputes or drops hop-by-hop
+headers (host, content length, connection and accepted encodings), and relays the response's status, content type and
+body.
+\end{aremark}

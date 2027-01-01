@@ -1,0 +1,729 @@
+%% ======================================================================
+%% What Makes an Agent Skill Effective?
+%% ACM acmart (sigconf) preprint for arXiv.
+%%
+%% Overleaf: upload agent_skill_effectiveness.tex and references.bib into the same folder.
+%% The compiler can be pdfLaTeX (default), XeLaTeX or LuaLaTeX. All
+%% figures are drawn with TikZ/pgfplots, so no image files are needed.
+%%
+%% arXiv: arXiv does not run BibTeX, so also upload the agent_skill_effectiveness.bbl that
+%% Overleaf generates (Overleaf's "Submit to arXiv" includes it).
+%% ======================================================================
+\documentclass[sigconf,nonacm,balance=false]{acmart}
+
+%% ---------------------------------------------------------------------
+%% Packages (acmart already loads xcolor, graphicx, booktabs, hyperref,
+%% amsmath and natbib).
+%% ---------------------------------------------------------------------
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{listings}
+\usepackage{upquote}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, matrix, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+%% Colours used in the figures.
+\definecolor{haikucol}{HTML}{2B78D4}
+\definecolor{sonnetcol}{HTML}{E8683A}
+\definecolor{boxfill}{HTML}{CAEDFB}
+
+%% Table column types.
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+%% Condition names.
+\newcommand{\cond}[1]{\texttt{#1}}
+
+%% Two-column layout: let identifiers such as minus_procedure break after
+%% an underscore, and give the line breaker some extra stretch.
+\AtBeginDocument{%
+  \let\origunderscore\_%
+  \renewcommand{\_}{\origunderscore\allowbreak}}
+\setlength{\emergencystretch}{2em}
+
+%% Do not report underfull (slightly loose) lines and columns, which are
+%% common and harmless in two-column layouts. Overfull boxes, i.e. text
+%% running into the margin, are still reported.
+\hbadness=10000
+\vbadness=10000
+
+%% Listing style for the skill excerpt in the appendix.
+\lstdefinestyle{skill}{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.4pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  showstringspaces=false,
+  upquote=true,
+  literate={'}{\textquotesingle}1 {`}{\textasciigrave}1
+}
+
+%% Preprint settings: no ACM copyright block or reference format box.
+\settopmatter{printacmref=false}
+\setcopyright{none}
+
+%% ======================================================================
+\begin{document}
+
+\title{What Makes an Agent Skill Effective?}
+\subtitle{A Controlled Leave-One-Out Ablation of Skill Components for LLM Coding Agents}
+
+\author{Md Juhaer Adittya Pasha}
+\affiliation{%
+  \institution{Macquarie University}
+  \city{Sydney}
+  \state{NSW}
+  \country{Australia}}
+
+\author{Yash Ram Nimbalkar}
+\affiliation{%
+  \institution{Macquarie University}
+  \city{Sydney}
+  \state{NSW}
+  \country{Australia}}
+
+\author{Aishwarya Pramod Sawant}
+\affiliation{%
+  \institution{Macquarie University}
+  \city{Sydney}
+  \state{NSW}
+  \country{Australia}}
+
+\author{Parthosarothi Mahottam}
+\affiliation{%
+  \institution{Macquarie University}
+  \city{Sydney}
+  \state{NSW}
+  \country{Australia}}
+
+\author{Xiao Cheng}
+\affiliation{%
+  \institution{Macquarie University}
+  \city{Sydney}
+  \state{NSW}
+  \country{Australia}}
+
+\renewcommand{\shortauthors}{Pasha et al.}
+
+%% ---------------------------------------------------------------------
+\begin{abstract}
+Agent skills, short natural-language documents that a coding agent reads before it begins work, are now distributed publicly in large numbers, yet they are written by intuition, and there is little evidence on which of their parts improve performance. We present a controlled leave-one-out ablation of skill components. For each task, one skill with four sections (procedure, examples, validation and recovery advice) is written, and six conditions are derived from it mechanically: the full skill, four variants that each omit exactly one section, and a no-skill baseline. We evaluate Claude Haiku 4.5 and Claude Sonnet 5 within Claude Code on 12 real GitHub issues from SWE-bench Lite and 12 purpose-built repositories seeded with QuixBugs defects, with six trials per configuration (1,728 fully logged runs). On SWE-bench Lite, a skill raises the resolved rate from 30.6\% to 88.9\% for Haiku 4.5 and from 80.6\% to 100\% for Sonnet 5, principally by directing the agent to the file that needs fixing; the weaker model with a skill outperforms the stronger model without one. On the purpose-built repositories, whose issues already name the affected package, a skill has no measurable effect on success. Removing a single section changes the pass rate by at most 6.9 points, too little to resolve with 12 tasks, but trajectory measures separate the sections: removing the procedure delays the first edit to the target file more than removing any other section ($p<0.001$), because the procedure is what converts a located defect into a repair. A skill's effectiveness therefore depends on the information it supplies, on an ordered plan that turns that information into action, and on whether its prescribed actions can be executed in the agent's environment. We derive guidance for skill authors, for teams that configure agents, and for the evaluation of skills.
+\end{abstract}
+
+%% ---------------------------------------------------------------------
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011074.10011099.10011102.10011103</concept_id>
+       <concept_desc>Software and its engineering~Software testing and debugging</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010219.10010221</concept_id>
+       <concept_desc>Computing methodologies~Intelligent agents</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010179</concept_id>
+       <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+       <concept_significance>300</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software testing and debugging}
+\ccsdesc[500]{Computing methodologies~Intelligent agents}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{agent skills, large language models, coding agents, ablation study, automated program repair, SWE-bench, prompt engineering, agent trajectories}
+
+\maketitle
+
+%% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Large language model (LLM) agents such as Claude Code can read a codebase, execute commands and modify files autonomously. To specialise such an agent for a class of tasks, developers increasingly supply it with an \emph{agent skill}: a short natural-language document that the agent reads before it begins work~\cite{anthropic_skills_docs,anthropic2025introducing}. A typical skill combines four kinds of content: a step-by-step \textbf{procedure}, worked \textbf{examples}, \textbf{validation} checks with which the agent can confirm its work, and \textbf{recovery advice} for use after a failed attempt. Skills are now distributed publicly in large numbers~\cite{ling2026agentskills}, yet they are typically authored by intuition, and there is little evidence on which of these components improves performance, which is redundant, and which may be counter-productive. The question is of practical consequence: every token of a skill is paid for each time the agent reads it, and a poorly designed skill may degrade rather than improve an agent's behaviour.
+
+We address this question through a controlled \emph{leave-one-out ablation}. For each task, a single skill was written and six variants were generated from it automatically: the complete skill, four variants that each omit exactly one component, and a no-skill baseline. All other factors (task, model, instructions and step budget) were held constant, so that a difference in outcome can be attributed to the omitted component. Each variant was evaluated repeatedly on two software-engineering task sets, bugs seeded in small purpose-built repositories and real issues from open-source projects (seaborn, requests and sympy), using two models of different capability, Claude Haiku 4.5 and Claude Sonnet 5. Outcomes were verified by executing each project's tests, and every agent action was logged, so that the analysis can explain \emph{how} a component affects behaviour as well as \emph{whether} it improves success. The study addresses five research questions:
+
+\begin{itemize}
+    \item \textbf{RQ1 (Effectiveness):} Does providing a skill improve agent task success compared to no skill?
+    \item \textbf{RQ2 (Mechanisms):} Which specific skill components (procedure, examples, validation, recovery advice) drive the observed gains?
+    \item \textbf{RQ3 (Generalisation):} Do a skill's effectiveness and the components that drive it carry over from simpler to more complex repository-scale tasks, both across task sets (from purpose-built QuixBugs Repository-Level Tasks to real-world SWE-bench Lite issues) and within SWE-bench Lite (from easier to harder instances)?
+    \item \textbf{RQ4 (Efficiency):} What is the trade-off between task success and cost (tokens, tool calls, steps) across skill conditions?
+    \item \textbf{RQ5 (Interaction):} Does the contribution of each component depend on task difficulty and model capability?
+\end{itemize}
+
+\paragraph{Summary of findings.} On real GitHub issues, a skill raised the success rate of the weaker model from 30.6\% to 88.9\% and that of the stronger model from 80.6\% to 100\%, principally by directing the agent to the correct file; Haiku 4.5 with a skill outperformed Sonnet 5 without one. On the purpose-built repositories, whose issues already name the affected package, a skill had no measurable effect on success. With 12 tasks per set, the differences in success rate between components were too small to resolve, so components were ranked on trajectory measures instead: the procedure was the most influential component, followed by recovery advice, while examples contributed least.
+
+\paragraph{Contributions.} The study makes three contributions:
+\begin{enumerate}
+    \item To our knowledge, the first controlled within-skill ablation of agent skills, in which every condition is derived mechanically from a single canonical skill, so that differences between conditions cannot be attributed to authoring.
+    \item Evidence that, when success rates are at or near ceiling, trajectory measures derived from complete tool-call logs, in particular the step at which the agent first edits the file that needs fixing, can rank skill components that pass rate cannot separate.
+    \item An account of the conditions under which a skill helps: tasks that require localisation, weaker models, harder instances, and environments in which the actions a skill prescribes can actually be executed, together with concrete guidance for skill authors and for teams that configure agents.
+\end{enumerate}
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the study design, Section~\ref{sec:results} reports the results by research question. Section~\ref{sec:discussion} discusses what makes a skill effective and the implications for practice, Section~\ref{sec:threats} discusses threats to validity, Section~\ref{sec:future} outlines future work, and Section~\ref{sec:conclusion} concludes. Appendix~\ref{app:skill} reproduces an example skill, and Appendix~\ref{app:cyber} reports a preliminary extension of the design to vulnerability repair.
+
+%% ======================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+Agent skills have emerged rapidly as an infrastructure layer for LLM-based agents, formalised in Anthropic's Agent Skills specification~\cite{anthropic2025equipping,anthropic2025introducing}, the format adopted for every skill in this study, yet which of their components drive performance remains largely untested~\cite{ling2026agentskills}. In particular, no existing study manipulates a single skill's components in a controlled, within-skill way to isolate their individual contributions. This section reviews evidence on skill effectiveness, the origins of the ablated components, and the benchmarks and systems against which our results are compared.
+
+\subsection{Evidence on Skill Effectiveness}
+
+SkillsBench~\cite{li2026skillsbench} motivates RQ1: across 87 tasks and 18 model-harness configurations, curated skills lift pass rate from 33.9\% to 50.5\%, but unevenly (+4.1 to +25.7 points, with 13 tasks negative), a heterogeneity that RQ5 examines in terms of task difficulty and model capability. Its design ablations come closest to RQ2: bundles of one to three modules and compact skills outperform larger bundles and comprehensive documentation, suggesting that some skill content is redundant, a hypothesis that leave-one-out ablation tests directly. Because these ablations group independently authored skills post hoc, however, they cannot separate content from authoring, and the authors note that gains may partly reflect added context. Our design removes this confound by deriving every condition mechanically from one canonical skill, and adopts SkillsBench's normalised gain for comparability.
+
+EffiSkill~\cite{wang2026effiskill} shows that component ablation is feasible: ablating the retrieval, relevance and composition components of a code-efficiency skill framework, it finds that each contributes independently and that degradation differs by model backbone, which motivates running every condition on two models of different capability. Its observation that chain-of-thought instructions alone yield little gain supports our premise that effectiveness depends on the procedural knowledge encoded rather than on elaboration, which the \cond{minus\_procedure} condition tests.
+
+\citet{ling2026agentskills} establish the practical relevance of the question: of 40,285 public skills, most target software-engineering workflows, the domain of our primary experiments; their median length of 1,414 tokens means that every section carries a recurring cost, which RQ4 measures; and 46.3\% duplicate another listing's intent, with 9\% at the highest safety-risk level. \citet{schmotz2025injection} and \citet{liu2026skillsinwild} further document skill files as a prompt-injection vector and marketplaces as exploitable at scale; for this reason all skills in this study were authored by the team rather than drawn from public sources.
+
+\subsection{Origins of the Ablated Components}
+
+Each ablated section has a precedent that indicates what its removal should affect. ReAct~\cite{yao2023react} interleaves reasoning and action, the loop Claude Code runs, so a procedure section is an ordered plan executed within it; chain-of-thought prompting~\cite{wei2022cot} and self-consistency~\cite{wang2022selfconsistency} motivate that component, and Tree of Thoughts~\cite{yao2023tot} and least-to-most prompting~\cite{zhou2023leasttomost} the decomposition each procedure follows: what to inspect, what is wrong, and what to change. Reflexion~\cite{shinn2023reflexion} shows that agents reflecting on failure outperform those that do not, motivating recovery advice and our decision to return failing check output within a run, without which that section has nothing to act on. Self-Refine~\cite{madaan2023selfrefine} is the precedent for the check-and-revise behaviour of the validation and recovery sections.
+
+Voyager's skill library~\cite{wang2023voyager}, self-improving skill discovery in SkillWeaver~\cite{zheng2025skillweaver}, reusable latent building blocks~\cite{jin2026primitives} and Agent Workflow Memory~\cite{wang2024awm} construct or store skills automatically, whereas this study holds one hand-written skill fixed and ablates its components. Toolformer~\cite{schick2023toolformer} informs a tool-guidance component that is not ablated, tool access being held constant instead. The survey of \citet{wang2024survey} supplies the taxonomy from which the four components are defined, \citet{sapkota2025agents} place our single-agent design within the distinction between single- and multi-agent systems, and the failure-mode taxonomy of \citet{cemri2025multiagent} precedes our rule-based classification of failed runs.
+
+\subsection{Benchmarks and Comparable Systems}
+
+QuixBugs~\cite{lin2017quixbugs} offers a deterministic test oracle without the infrastructure of SWE-bench~\cite{jimenez2024swebench} or the function-level scope of HumanEval~\cite{chen2021codex}, and therefore formed our first pipeline. Fixed-answer benchmarks risk contamination~\cite{jain2025livecodebench}, and SWE-bench contains leaked or under-specified solutions~\cite{aleithan2024swebenchplus} that SWE-bench Verified~\cite{chowdhury2024verified} screens out; this partly motivates our task-specific skills, which name the buggy file rather than rely on recall, and scoring with the official, unmodified harness.
+
+Since SWE-bench Lite supplies most of our evidence, our results are best read against systems that improve agents on it through scaffolding rather than instructions. SWE-agent's interface redesign~\cite{yang2024sweagent} raises the resolve rate from 3.8\% to 12.5\% with no model change, AutoCodeRover's AST-based search with fault localisation~\cite{zhang2024autocoderover} reaches 19\% on SWE-bench Lite, and the fixed localise-repair-validate pipeline of Agentless~\cite{xia2025agentless} reaches 32.67\%. Like AutoCodeRover and Agentless, which treat localisation as an explicit first step, our skills act at that stage, but through prompt content with the harness fixed; following their practice of reporting per-issue cost, we report cost per resolved task (RQ4). The survey of 124 such papers by \citet{liu2025agentsse} confirms that most gains come from harness changes. AgentBench~\cite{liu2023agentbench} and WebArena~\cite{zhou2024webarena} motivate testing the design beyond software engineering; we take a first step with a preliminary vulnerability-repair study (Appendix~\ref{app:cyber}), whose attack-based verifier draws on the account of LLM vulnerability detection and repair by \citet{zhou2024vulnrepair}.
+
+\paragraph{Gap.} Prior work thus shows that skills help unevenly and that component ablation is feasible, while gains on SWE-bench have come mainly from harness design. What remains open is a controlled, within-skill leave-one-out ablation that isolates each component's contribution while recording full trajectories, so that effects can be explained mechanistically rather than only as aggregate differences in pass rate.
+
+%% ======================================================================
+\section{Study Design}
+\label{sec:method}
+
+\subsection{Leave-One-Out Ablation}
+
+The study is a controlled leave-one-out ablation of a single document. For each task, one skill is written in Anthropic's Agent Skills format~\cite{anthropic_skills_docs} with four sections (\texttt{Procedure}, \texttt{Examples}, \texttt{Validation} and \texttt{Recovery Advice}); Appendix~\ref{app:skill} reproduces one. A script, \texttt{generate\_variants.py}, parses the section headings and produces six \emph{conditions}: \cond{full}, one \cond{minus\_*} variant per section (\cond{minus\_procedure}, \cond{minus\_examples}, \cond{minus\_validation} and \cond{minus\_recovery}), and \cond{no\_skill}. Because every variant is derived mechanically from one canonical file, any two conditions differ by exactly one section, and a difference in outcome can be attributed to that section rather than to differences in authoring. Figure~\ref{fig:pipeline} shows the complete pipeline; all task sets share the generator, the condition set, the trial structure and the metric code, so that results are directly comparable across datasets and models.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, fill=boxfill, align=center, font=\scriptsize, text width=2.15cm, minimum height=9mm, inner sep=2pt},
+  wide/.style={draw, rounded corners, fill=boxfill!45, align=center, font=\scriptsize, text width=13.5cm, minimum height=9mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, thin}
+]
+\node[wide] (skill) {Task-specific skill per task (fix location named in every section): procedure + examples + validation + recovery advice $\rightarrow$ \texttt{generate\_variants.py}};
+\matrix[row sep=0mm, column sep=1mm, below=7mm of skill] (variants) {
+    \node[box] (noskill)  {No skill (floor)};  &
+    \node[box] (minusex)  {Minus examples};    &
+    \node[box] (minusval) {Minus validation};  &
+    \node[box] (minusrec) {Minus recovery};    &
+    \node[box] (minusproc){Minus procedure};   &
+    \node[box] (full)     {Full skill (ceiling)}; \\
+};
+\node[wide, below=9mm of variants] (harness)
+    {Claude Code agent on each task (QuixBugs Repository-Level Tasks, SWE-bench Lite), Claude Haiku 4.5 and Claude Sonnet 5, six trials per condition; failing checks returned to the agent within the step budget};
+\node[wide, below=7mm of harness] (eval)
+    {GitHub Actions: one workflow per model $\times$ one job per condition; Dockerised hidden pytest or the official \texttt{swebench} harness};
+\node[wide, below=7mm of eval] (analysis)
+    {Trajectory logs $\rightarrow$ pass rate, normalised gain, bootstrap CIs, paired sign-flip tests, step of first target edit, cost, failure types $\rightarrow$ RQ1--RQ5};
+\foreach \n in {noskill, minusex, minusval, minusrec, minusproc, full} {
+  \draw[arr] (skill.south) -- ++(0,-3.5mm) -| (\n.north);
+  \draw[arr] (\n.south) -- ++(0,-2.5mm) -| (harness.north);
+}
+\draw[arr] (harness) -- (eval);
+\draw[arr] (eval) -- (analysis);
+\end{tikzpicture}
+\caption{The evaluation pipeline. Six conditions are generated mechanically from each canonical skill, run by the agent on every task with repeated trials, scored in isolated containers, and analysed from complete tool-call logs.}
+\label{fig:pipeline}
+\Description{A flow diagram. A box describing the task-specific skill and the variant generator feeds six condition boxes: no skill, minus examples, minus validation, minus recovery, minus procedure and full skill. All six feed a box for the Claude Code agent runs, which feeds a box for GitHub Actions evaluation, which feeds a box for the trajectory-based analysis of RQ1 to RQ5.}
+\end{figure*}
+
+\subsection{Task Sets}
+
+Tasks are organised into four sub-projects that trade realism against cost (Table~\ref{tab:subprojects}). QuixBugs Repository-Level Tasks (hereafter QuixBugs) and SWE-bench Lite are the primary task sets. Both are repository-scale, but the former uses purpose-built repositories, a smaller analogue of procedurally generated environments for training SWE agents~\cite{jain2025r2egym}, and the latter real GitHub issues; their comparison, together with a comparison of easier and harder SWE-bench Lite instances, addresses RQ3.
+
+\paragraph{SWE-bench Lite.} SWE-bench Lite was preferred to SWE-bench Verified~\cite{chowdhury2024verified} for its lower evaluation cost, and, given the data-quality concerns raised by SWE-Bench+~\cite{aleithan2024swebenchplus}, all instances are scored with the official, unmodified \texttt{swebench} harness. The 12 instances span three libraries (seaborn 4, requests 3, sympy 5) and include two added specifically for their difficulty.
+
+\paragraph{QuixBugs Repository-Level Tasks.} Each of the 12 repositories is a small multi-file Python package of 21--43 lines whose issue text names the affected package, with an acceptance test hidden from the agent. Each is modelled on QuixBugs~\cite{lin2017quixbugs}: it embeds a small program with a single one-line defect, in most cases a QuixBugs program renamed to suit the package, with its original defect.
+
+\begin{table*}[t]
+\caption{The four sub-projects. The two primary task sets supply the answers to RQ1--RQ5; the isolated pipeline was a pilot, and the cybersecurity sub-project is a preliminary extension reported in Appendix~\ref{app:cyber}.}
+\label{tab:subprojects}
+\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.9\hsize}L >{\hsize=1.2\hsize}L >{\hsize=0.75\hsize}L >{\hsize=1.25\hsize}L >{\hsize=0.9\hsize}L}
+\toprule
+\textbf{Sub-project} & \textbf{Tasks} & \textbf{Skill} & \textbf{Oracle} & \textbf{Role} \\
+\midrule
+QuixBugs Agent (isolated) & 40 single-function bugs~\cite{lin2017quixbugs} & General & QuixBugs pytest suite & Pilot; archived \\
+QuixBugs Repository-Level Tasks & 12 authored small repositories, one seeded bug each & Task-specific (v1.1) & Dockerised hidden pytest & Primary \\
+SWE-bench Lite & 12 real GitHub issues (seaborn, requests, sympy) & Task-specific & Official \texttt{swebench} harness & Primary \\
+Cybersecurity Agent & 21 authored single-function vulnerability-repair tasks (5 in the first design) & Task-specific (general in the first design) & Attack-based: legitimate input still works and the exploit no longer succeeds & Preliminary (Appendix~\ref{app:cyber}) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Skill Authoring}
+
+Two skill-design decisions condition every result. First, pilot runs showed that a single general skill per domain produced no measurable improvement on repository-scale tasks while increasing prompt length; the primary task sets therefore use a \textbf{task-specific} skill for each task, selected through a \texttt{SKILL\_MODE} setting, with the general skill retained for comparison. The resulting skills are 426--822 words long on SWE-bench Lite and 461--544 words on QuixBugs. Ten of the 12 SWE-bench Lite skills state the required change, whereas all 12 QuixBugs skills only indicate the faulty code.
+
+Second, \textbf{the fix location is stated in every section}. In the initial (v1.0) QuixBugs skills the location appeared only in \texttt{Procedure}, so that removing \texttt{Procedure} also removed the location; the resulting 19.4-point whole-skill gap proved to be largely an artefact of this confound. In version 1.1 the location appears in all four sections, as in the SWE-bench Lite skills, so that each leave-one-out cost reflects only the method content of the removed section.
+
+\paragraph{Expected heterogeneity.} Not every task is expected to require every component: the uneven gains and small-bundle advantage reported by SkillsBench~\cite{li2026skillsbench} and the backbone-dependent degradation reported by EffiSkill~\cite{wang2026effiskill} indicate that a component's value may depend on both task and model. RQ5 is therefore addressed by comparing each component's normalised gain across the two models on the same task sets, and across difficulty groups within each dataset.
+
+\subsection{Agent Harness and Trials}
+
+Both models operate within Claude Code's ReAct-style tool loop~\cite{yao2023react,xu2026responses}, restricted to the \texttt{Read}, \texttt{Edit}, \texttt{Write}, \texttt{Bash} and \texttt{Glob} tools, with web search and sub-agents disabled; the harness is structurally comparable to OpenHands~\cite{wang2025openhands}. The step budget is 30 on SWE-bench Lite and 15 on QuixBugs. Repetition occurs at two levels. Within a run, the output of a failing check is returned to the agent, giving the recovery-advice section an opportunity to act~\cite{shinn2023reflexion}. Across runs, each (task, condition) pair is repeated in six independent \emph{trials}, yielding 432 runs per model per task set and 1,728 runs in total.
+
+\subsection{Evaluation Infrastructure}
+
+Evaluation on Modal (a serverless platform) ran into compatibility issues, and a single workstation lacked the disk space to hold the SWE-bench Lite evaluation images. The final pipeline runs on GitHub Actions and is parallelised along two axes: one workflow per model, so that models never share rate limits or failures, and one matrix job per condition, each scored in an isolated container against the same oracle, with a final job merging the results.
+
+\subsection{Metrics and Statistical Analysis}
+
+The primary metric is pass rate, reported together with the normalised gain of SkillsBench~\cite{li2026skillsbench},
+\begin{equation}
+g = \frac{\mathrm{pass}_{\mathrm{skill}} - \mathrm{pass}_{\mathrm{baseline}}}{1 - \mathrm{pass}_{\mathrm{baseline}}},
+\end{equation}
+which expresses the proportion of the available headroom that a skill closes. Because trials of the same task are strongly correlated, the task is the unit of analysis: we report 95\% bootstrap intervals over tasks and exact two-sided sign-flip permutation tests paired over tasks.
+
+Secondary metrics are derived from each run's tool-call log: steps (long tool-call chains are also where context management becomes a bottleneck~\cite{liu2026context}), tool calls, tokens, the stuck-run rate, the step of the first edit to the \emph{target} file (the file modified by the reference fix), the presence of a working check after the final edit, and \emph{dead-end} calls, that is, commands that cannot succeed, such as a test invocation that collects no tests. As these metrics are numerous, an isolated $p<0.05$ is treated as indicative only, and a result is reported as a finding only when it replicates on another dataset or model. Failed runs are classified by rule as never edited, edited a non-target file, edited the target without a subsequent working check, or checked and still incorrect.
+
+\subsection{Design Iterations}
+\label{sec:iterations}
+
+Several design choices above were responses to problems encountered during the study; we report them because each affects how the results should be read.
+
+\begin{itemize}
+    \item \textbf{Ceiling and floor effects.} On the 40 isolated QuixBugs functions, Gemini Flash-Lite and both Claude models succeeded in every condition, whereas Qwen2.5-Coder 3B (35--42.5\%) showed no consistent ordering of conditions, so isolated functions could not discriminate between conditions. The study therefore moved to purpose-built repositories and then to real GitHub issues, added harder SWE-bench instances, and archived the isolated pipeline.
+    \item \textbf{Trial-to-trial variance.} Splitting each condition's runs into trials 1--3 and 4--6 shifts a single condition by up to 16.7 points, enough to reorder the sections. All results therefore use six trials, and findings are judged by effect size and directional consistency across tasks, datasets and models rather than by $p$-values alone.
+    \item \textbf{The location confound} described above was identified by comparing the skill files of the two datasets and resolved by rewriting the QuixBugs skills (v1.1) and re-running both models.
+    \item \textbf{External dependencies.} Intermittent grading failures on the \texttt{requests} instances were traced to the external httpbin.org service, and the affected runs were re-graded after it recovered. Usage limits delayed, but did not truncate, the Sonnet 5 runs.
+    \item \textbf{Environment mismatch.} The trajectory analysis revealed that the QuixBugs sandbox lacks visible tests and a \texttt{python} binary. As every condition ran in the same environment, the 864 runs were retained, and the mismatch is treated as part of the explanation of the results (RQ3).
+    \item \textbf{Harness leakage.} Four of the 432 Sonnet 5 QuixBugs runs invoked a connector tool outside the allow-list. All four passed and no reported result changes, but the tool set is not described as fully restricted.
+\end{itemize}
+
+%% ======================================================================
+\section{Results}
+\label{sec:results}
+
+This section reports results by research question for the final six-trial runs of the two primary task sets. Table~\ref{tab:passrate} gives the pass rates on which RQ1--RQ3 rest.
+
+\begin{table*}[t]
+\caption{Pass rate by condition, 12 tasks $\times$ 6 trials per cell. Brackets give 95\% bootstrap intervals over tasks (omitted where the rate is at or near 100\%).}
+\label{tab:passrate}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Condition} & \textbf{SWE-bench Lite, Haiku 4.5} & \textbf{SWE-bench Lite, Sonnet 5} & \textbf{QuixBugs, Haiku 4.5} & \textbf{QuixBugs, Sonnet 5} \\
+\midrule
+\cond{full}             & 88.9\% (76--99) & 100.0\% & 91.7\% (85--97) & 100.0\% \\
+\cond{minus\_examples}   & 87.5\% (75--97) & 98.6\%  & 90.3\% (83--97) & 100.0\% \\
+\cond{minus\_procedure}  & 81.9\% (67--94) & 98.6\%  & 87.5\% (75--97) & 100.0\% \\
+\cond{minus\_recovery}   & 83.3\% (71--93) & 100.0\% & 86.1\% (76--94) & 100.0\% \\
+\cond{minus\_validation} & 83.3\% (69--94) & 98.6\%  & 91.7\% (83--99) & 100.0\% \\
+\cond{no\_skill}         & 30.6\% (11--51) & 80.6\% (64--94) & 90.3\% (81--97) & 100.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ1: Effectiveness}
+\label{sec:rq1}
+
+\paragraph{A skill improves success on SWE-bench Lite for both models, but not on QuixBugs.} On real GitHub issues every skill condition outperforms \cond{no\_skill}: by 51--58 points for Haiku 4.5 (\cond{full}: +58.3, with 10 of 12 instances improved and none worse) and by 18--19 points for Sonnet 5 (\cond{full}: +19.4, five improved and none worse). A run-level permutation test, which permutes condition labels among the runs of each instance and so uses all 72 runs per condition without mixing instances, gives $p \le 0.0001$ for \cond{full} against \cond{no\_skill} for both models; it describes these 12 instances rather than SWE-bench in general, and no leave-one-out comparison reaches significance on it. The skill also improves reliability. Without it, Haiku 4.5 never solves six of the 12 instances, whereas with any skill every instance is solved at least once; Sonnet 5 with \cond{full} solves all 12 instances in every trial, against seven without a skill (Figure~\ref{fig:passrate}).
+
+On QuixBugs no pass-rate effect is observed: Haiku 4.5 scores 91.7\% with \cond{full} and 90.3\% without (three tasks improved, six tied, three worse), and Sonnet 5 passes all 432 runs. The flat QuixBugs result conceals two opposing effects for Haiku 4.5: \cond{full} gains 16.7 points on the five tasks on which \cond{no\_skill} leaves headroom and loses 9.5 points on the seven it always solves.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=6pt, width=\columnwidth, height=5.4cm,
+  ymin=0, ymax=105, ytick={0,25,50,75,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
+  ylabel={Resolved (official harness)}, ylabel style={font=\footnotesize},
+  symbolic x coords={full,mex,mproc,mrec,mval,none}, xtick=data,
+  xticklabels={full, $-$examples, $-$procedure, $-$recovery, $-$validation, no skill},
+  x tick label style={font=\scriptsize, rotate=30, anchor=north east, inner sep=1pt},
+  y tick label style={font=\scriptsize},
+  enlarge x limits=0.1,
+  ymajorgrids, grid style={gray!20}, axis x line*=bottom, axis y line*=left,
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none, font=\scriptsize, /tikz/every even column/.append style={column sep=0.4cm}},
+  error bars/y dir=both, error bars/y explicit,
+  error bars/error bar style={black!70}, error bars/error mark options={rotate=90, mark size=1.2pt, black!70},
+]
+\addplot[fill=haikucol, draw=none] coordinates {
+  (full,88.9) += (0,10.1) -= (0,12.9)
+  (mex,87.5) += (0,9.5) -= (0,12.5)
+  (mproc,81.9) += (0,12.1) -= (0,14.9)
+  (mrec,83.3) += (0,9.7) -= (0,12.3)
+  (mval,83.3) += (0,10.7) -= (0,14.3)
+  (none,30.6) += (0,20.4) -= (0,19.6)};
+\addplot[fill=sonnetcol, draw=none] coordinates {
+  (full,100) += (0,0) -= (0,0)
+  (mex,98.6) += (0,1.4) -= (0,2.6)
+  (mproc,98.6) += (0,1.4) -= (0,2.6)
+  (mrec,100) += (0,0) -= (0,0)
+  (mval,98.6) += (0,1.4) -= (0,2.6)
+  (none,80.6) += (0,13.4) -= (0,16.6)};
+\legend{Claude Haiku 4.5, Claude Sonnet 5}
+\end{axis}
+\end{tikzpicture}
+\caption{SWE-bench Lite resolved rate by condition, with 95\% bootstrap intervals over instances.}
+\label{fig:passrate}
+\Description{A grouped bar chart of resolved rate for six conditions and two models. Haiku 4.5 scores between 81.9 and 88.9 percent with any skill and 30.6 percent with no skill. Sonnet 5 scores between 98.6 and 100 percent with any skill and 80.6 percent with no skill.}
+\end{figure}
+
+\paragraph{Two stages of the gain.} The SWE-bench Lite gain decomposes into two stages. The first is reaching an edit at all: without a skill, Haiku 4.5 submits a patch in only 50\% of runs, against 85--92\% with one, and 36 of its 50 failed \cond{no\_skill} runs end with an empty patch. The second is the correctness of the edit once made: 61\% of \cond{no\_skill} patches resolve the issue, against 95--98\% with a skill. Sonnet 5 shows the same two stages at a smaller scale (a patch in 90.3\% against 100\% of runs, and 89.2\% against 98.6--100\% of patches resolving). The whole-skill comparison is also stable across trials, whereas individual skill conditions are not: Haiku 4.5's \cond{minus\_validation} scores 75.0\% in trials 1--3 and 91.7\% in trials 4--6, yet every skill-versus-\cond{no\_skill} comparison retains its direction in both halves.
+
+\paragraph{Skill specificity.} These results should be interpreted in light of how much each skill discloses. Ten of the 12 SWE-bench Lite skills state the required change, whereas the QuixBugs skills only indicate the faulty code. With a skill, 48\% (Haiku 4.5) and 66\% (Sonnet 5) of passing SWE-bench patches are identical to the reference fix, compared with 14\% and 28\% without one. RQ1 is therefore answered for highly specific skills; whether skills that only provide hints yield comparable gains on difficult tasks remains an open question.
+
+\subsection{Mechanism: Localisation}
+\label{sec:localisation}
+
+On SWE-bench Lite the principal effect of a skill is to direct the agent to the correct file. Without a skill, Haiku 4.5 edits the file modified by the reference fix in 43\% of runs (Sonnet 5: 76\%), compared with 79--89\% (96--100\%) with one, and runs that edit this file pass in 92\% (98.5\%) of cases. Skill runs also explore less and produce smaller patches: without a skill, patches are a median 1.6 times the size of the reference fix and 47\% modify an additional file, consistent with the ``heavier approach than the task requires'' pattern reported by SkillsBench~\cite{li2026skillsbench}.
+
+The tool logs show how the agent's behaviour changes. With a skill, Sonnet 5's file-reading and search calls fall from 3.8 to 1.3--1.7 per attempt and its shell calls from 14.9 to 11.0--11.4, and its first edit moves from a median of step 7 to step 3--4; Haiku 4.5's reading falls only from 5.2 to 4.0--4.3 calls, so the effect is strongest in the model best able to act on the information. Splitting the first-edit delay into finding the target file and acting on it shows that the skill helps more with the latter: without a skill, Sonnet 5 sees the target only one step later but takes nine more steps to edit it. Edit timing accounts for most of the pass-rate effect: predicting each condition's pass rate from the step of its first target edit alone recovers 59\% (Haiku 4.5) and 72\% (Sonnet 5) of the observed gain, the remainder reflecting edits that are more often correct at the same timing, as expected of skills that state the fix. With a skill, the two models also write the identical patch for the same instance in 49--64\% of cases, against 14--17\% without one, indicating that the skill largely determines what the agent writes.
+
+\subsection{RQ2: Mechanisms}
+\label{sec:rq2}
+
+\paragraph{The procedure is the most influential section, followed by recovery advice.} The planned ranking by pass rate proved infeasible with 12 tasks per dataset. For Haiku 4.5, removing a section reduces pass rate by 0 to 6.9 points (SWE-bench Lite: \cond{procedure} $-6.9$, \cond{recovery\_advice} $-5.6$, \cond{validation} $-5.6$, \cond{examples} $-1.4$; QuixBugs: $-4.2$, $-5.6$, $0.0$, $-1.4$), no difference is distinguishable from \cond{full}, and Sonnet 5 is at ceiling. A power analysis indicates that detecting \cond{procedure}'s $-6.9$ points with 80\% power would require approximately 37 instances. We therefore reformulated the question: rather than asking which section increases the success rate, we ask which section alters the agent's path to the fix, measured by the step of the first edit to the target file. This measure varies in all four dataset-model cells and is closely tied to success: once the target file has been edited, 92--100\% of runs pass in every cell.
+
+\begin{table*}[t]
+\caption{Effect of removing each section relative to \cond{full}, pooled over the four dataset-model cells (48 tasks). Delays are expressed as a percentage of the step budget; $p$-values are from exact sign-flip permutation tests paired over tasks.}
+\label{tab:sections}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Metric} & \textbf{without procedure} & \textbf{without recovery advice} & \textbf{without validation} & \textbf{without examples} \\
+\midrule
+Delay of first target edit (\% of budget) & \textbf{+6.7} ($p<0.001$) & +2.1 ($p=0.043$) & +1.3 ($p=0.30$) & +1.4 ($p=0.26$) \\
+Tasks later / same / earlier & 37 / 3 / 8 & 26 / 5 / 17 & 25 / 3 / 20 & 23 / 5 / 20 \\
+Change in pass rate (points) & $-3.1$ ($p=0.15$) & $-2.8$ ($p=0.22$) & $-1.7$ ($p=0.46$) & $-1.0$ ($p=0.71$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Removing \cond{procedure} delays the first edit to the target file by 6.7\% of the step budget, with a later edit on 37 of 48 tasks (Table~\ref{tab:sections}). This delay exceeds that of every other section in head-to-head comparisons ($p = 0.001$--$0.012$, robust to Bonferroni correction), is the largest in each cell (Figure~\ref{fig:delay}), and remains significant when any single cell is excluded. Decomposing the delay localises the effect: without \cond{procedure}, the agent first observes the target file no later than with the full skill (+0.8\%, $p = 0.06$), since the other sections still name it, but takes longer to act on it (+5.9\%, $p<0.001$). \texttt{Procedure} is the only section that specifies, in order, what to inspect, what is incorrect and what to change; its contribution lies in converting localisation into repair. It therefore governs how quickly the agent reaches the fix rather than whether it succeeds (Table~\ref{tab:sections}, final row). \texttt{Procedure} also has the broadest footprint beyond timing: it is the only removal that reduces Haiku 4.5's working test runs on QuixBugs (from 0.67 to 0.39 per attempt, below the no-skill level of 0.54) and the only one that makes Sonnet 5 measurably costlier there, returning about half of the skill's step and token saving.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=swe,
+  xbar, bar width=6pt, width=0.36\textwidth, height=5.2cm,
+  xmin=-3, xmax=12, xtick={0,5,10},
+  title={SWE-bench Lite}, title style={font=\small\bfseries},
+  symbolic y coords={ex,val,rec,proc}, ytick=data, yticklabels={without examples, without validation, without recovery advice, without procedure},
+  tick label style={font=\footnotesize}, enlarge y limits=0.2,
+  xmajorgrids, grid style={gray!20}, axis y line*=left, axis x line*=bottom,
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={black!60}},
+  legend style={at={(0.98,0.03)}, anchor=south east, draw=none, font=\footnotesize, fill=white},
+  reverse legend,
+]
+\addplot[fill=sonnetcol, draw=none] coordinates {(-0.5,ex) (0.9,val) (-0.2,rec) (7.3,proc)};
+\addplot[fill=haikucol, draw=none] coordinates {(7.6,ex) (2.9,val) (6.3,rec) (10.0,proc)};
+\end{axis}
+\begin{axis}[name=qb, at={($(swe.east)+(0.6cm,0)$)}, anchor=west,
+  xbar, bar width=6pt, width=0.36\textwidth, height=5.2cm,
+  xmin=-3, xmax=12, xtick={0,5,10},
+  title={QuixBugs}, title style={font=\small\bfseries},
+  symbolic y coords={ex,val,rec,proc}, ytick=data, yticklabels={},
+  tick label style={font=\footnotesize}, enlarge y limits=0.2,
+  xmajorgrids, grid style={gray!20}, axis y line*=left, axis x line*=bottom,
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major, major grid style={black!60}},
+  legend style={at={(0.98,0.03)}, anchor=south east, draw=none, font=\footnotesize, fill=white},
+  reverse legend,
+]
+\addplot[fill=sonnetcol, draw=none] coordinates {(-0.1,ex) (0.4,val) (1.0,rec) (3.6,proc)};
+\addplot[fill=haikucol, draw=none] coordinates {(-1.7,ex) (1.1,val) (1.3,rec) (6.0,proc)};
+\legend{Sonnet 5, Haiku 4.5}
+\end{axis}
+\node[font=\footnotesize, anchor=north] at ($(swe.outer south)!0.5!(qb.outer south)$) {Later first edit to the target file than with the full skill (\% of step budget)};
+\end{tikzpicture}
+\caption{Delay to the first edit of the target file when each section is removed, by dataset and model. Removing the procedure causes the largest delay in all four cells.}
+\label{fig:delay}
+\Description{Two horizontal bar charts, one for SWE-bench Lite and one for QuixBugs, showing for each removed section and each model the delay of the first target edit relative to the full skill. On SWE-bench Lite, without procedure the delay is 10.0 for Haiku 4.5 and 7.3 for Sonnet 5; on QuixBugs it is 6.0 and 3.6. The other sections show smaller delays, some slightly negative.}
+\end{figure*}
+
+\paragraph{The remaining sections act more narrowly.} Removing \cond{recovery\_advice} increases the stuck-run rate of Haiku 4.5 by 5.6 points on both datasets, the most replicated single-section effect, but it does not operate by breaking error loops as Reflexion would suggest~\cite{shinn2023reflexion}: without it, the call after a failure is no more likely to fail, failure streaks are no longer, and neither model repeats a failing call verbatim more than about once in fourteen failures. The additional stuck runs are instead runs that never commit to an edit. \texttt{Validation} matters only where tests can be executed: its removal raises Haiku 4.5's stuck-run rate from 6.9\% to 18.1\% on SWE-bench Lite but has no effect on QuixBugs, whose sandbox provides no runnable tests. \texttt{Examples} is the least influential section on every measure.
+
+\paragraph{The sections overlap.} Any three of the four sections retain 88--98\% of Haiku 4.5's SWE-bench Lite gain, because every section restates the location and, on SWE-bench Lite, much of the fix. A small leave-one-out cost therefore indicates redundancy with the remaining sections rather than irrelevance. On edit timing, however, \cond{procedure} is the least replaceable section in every cell: without it the skill retains only 33--78\% of its first-edit speed-up, whereas the other partial skills retain 77--119\%, an independent route to the same ranking as the pooled test.
+
+\subsection{RQ3: Generalisation}
+\label{sec:rq3}
+
+\paragraph{Component effects carry over on both axes; the whole-skill effect carries over from easier to harder SWE-bench Lite instances, but not from QuixBugs to SWE-bench Lite.}
+
+\emph{Within SWE-bench Lite}, the 12 instances are divided into six Hard instances, which Haiku 4.5 never solves without a skill, and six easier ones. The skill helps more on the Hard instances, both for Haiku 4.5 (+91.7 against +25.0 points) and for Sonnet 5 (+30.6 against +8.3), whose result is not circular because the grouping derives from Haiku 4.5. In both groups a skill raises the share of runs that edit the target file, and removing \cond{procedure} causes the largest first-edit delay (pooled over both models, +10.5\% of the budget on Hard instances, $p = 0.011$, and +6.8\% on easier ones, $p = 0.072$). For Haiku 4.5, every section removal costs 11--17 points on Hard instances but none on easier ones, where any part of the skill suffices.
+
+\emph{From QuixBugs to SWE-bench Lite}, every Haiku 4.5 removal is non-positive on both datasets, the same two sections lead on both, and \cond{procedure}'s first-edit delay is the largest on both, arising after the target file has been observed. The whole-skill effect, however, does not transfer (+1.4 points against +58.3). The trajectories indicate four reasons why QuixBugs understates it:
+\begin{enumerate}
+    \item \textbf{Limited headroom:} on tasks where \cond{no\_skill} leaves room for improvement, the normalised gain is 0.78 on SWE-bench Lite against 0.29 on QuixBugs.
+    \item \textbf{No localisation problem:} QuixBugs issues name the affected package, so every condition edits the target file in 90--100\% of runs.
+    \item \textbf{An environment incompatible with the checking step:} without visible tests or a \texttt{python} binary, 58--73\% of skill-condition test invocations are dead ends that consume a 15-step budget.
+    \item \textbf{Skills that indicate rather than state the fix}, as noted under RQ1.
+\end{enumerate}
+Skill sections are therefore not portable in isolation: the actions they prescribe must be executable in the agent's environment.
+
+\subsection{RQ4: Efficiency}
+\label{sec:rq4}
+
+\paragraph{The nature of the saving depends on the model (Table~\ref{tab:cost}).} Haiku 4.5 reaches its step budget in most runs, so a skill cannot shorten its attempts; instead it converts failures into successes, reducing steps per resolved SWE-bench Lite instance by a factor of 3.0. For Sonnet 5, a skill shortens each attempt (24--28\% fewer steps and 17--22\% fewer tokens on SWE-bench Lite; 13.5\% fewer steps on QuixBugs, approximately half of which is lost without \cond{procedure}). Nearly all failures are runs terminated by the step budget: 812 of the 814 runs that ended of their own accord passed. Per character of skill text, \cond{examples} offers the lowest value, comprising over a quarter of the text for a 1.4-point contribution, whereas the shortest sections offer the highest where the environment supports them (\cond{validation} on SWE-bench Lite, \cond{recovery\_advice} on QuixBugs).
+
+\begin{table*}[t]
+\caption{Cost of a skill by dataset and model. ``Skill'' denotes the five skill conditions.}
+\label{tab:cost}
+\small
+\begin{tabularx}{\textwidth}{>{\hsize=1.4\hsize}L >{\hsize=0.9\hsize}C >{\hsize=0.9\hsize}C >{\hsize=0.9\hsize}C >{\hsize=0.9\hsize}C}
+\toprule
+ & \textbf{SWE-bench Lite, Haiku 4.5} & \textbf{SWE-bench Lite, Sonnet 5} & \textbf{QuixBugs, Haiku 4.5} & \textbf{QuixBugs, Sonnet 5} \\
+\midrule
+Step budget & 30 & 30 & 15 & 15 \\
+Steps per attempt, skill / \cond{no\_skill} & 28.4--29.3 / 29.8 & 19.9--21.0 / 27.5 & 14.5--14.7 / 14.2 & 10.5--11.3 / 12.2 \\
+Runs reaching the step budget, skill / \cond{no\_skill} & 83--96\% (all conditions) & 25--31\% / 60\% & 78--83\% / 65\% & 6--13\% / 21\% \\
+Steps per resolved task, \cond{full} / \cond{no\_skill} & 32.7 / 97.5 & 20.1 / 34.2 & 15.8 / 15.8 & 10.8 / 12.2 \\
+Saving per resolved task & 3.0$\times$ & 1.7$\times$ & 1.0$\times$ & 1.14$\times$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{The step budget, rather than the skill, sets the cost for the weaker model.} Once the target file has been edited, 92--100\% of runs pass, whereas runs that have not yet edited it become progressively less likely to succeed: on SWE-bench Lite, Haiku 4.5 runs still unedited at step 20 pass in 45\% of cases, and on QuixBugs a Haiku 4.5 run unedited at step 13 of 15 almost never recovers (27\%, then 0\%). Any step the skill spends elsewhere is drawn from this margin, which explains how a skill can lower pass rate on QuixBugs: its checking instruction there produces consecutive dead-end calls, lengthening failure streaks on 10 of 12 tasks for both models. Judged from the step of each passing run's last edit, reducing the QuixBugs budget from 15 to 10 steps would cost Sonnet 5 at most 2.8 points but Haiku 4.5 between 12 and 36. A budget is therefore economical only if it exceeds the latest step at which runs still reach their first edit, and a stronger model, or a skill that brings the first edit forward, is what permits a shorter one. In tokens, the saving for Sonnet 5 on SWE-bench Lite is 1.5-fold per resolved instance (188--199 against 294 in the logs' relative units); for Haiku 4.5 on QuixBugs, per-attempt tokens are flat across all six conditions (150--156).
+
+\subsection{RQ5: Interaction with Difficulty and Capability}
+\label{sec:rq5}
+
+\paragraph{A stronger model gains fewer points but closes no smaller a share of its headroom, and the gain is concentrated on the hardest tasks.} On SWE-bench Lite the \cond{full} lift falls from 58.3 points (Haiku 4.5) to 19.4 (Sonnet 5), and is larger for Haiku 4.5 on 10 of 12 instances ($p = 0.015$); the normalised gain, however, is 0.84 against 1.00. Haiku 4.5 with a skill (88.9\%) outperforms Sonnet 5 without one (80.6\%), closing 78\% of the capability gap; on QuixBugs it closes 14\%. For task difficulty (Figure~\ref{fig:difficulty}), instances are grouped by Haiku 4.5's no-skill outcome, and Sonnet 5 provides a non-circular test: 79\% of its lift falls on the six instances that Haiku 4.5 never solves without a skill. On QuixBugs, Haiku 4.5's lift increases across difficulty bands ($-12.5$, $0.0$, $+22.2$ points), consistent in direction but based on too few runs to be conclusive.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=12pt, width=\columnwidth, height=5.0cm,
+  ymin=0, ymax=105, ytick={0,25,50,75,100},
+  ylabel={Lift of \texttt{full} over \texttt{no\_skill} (points)}, ylabel style={font=\footnotesize},
+  symbolic x coords={hard,medium,easy}, xtick=data,
+  xticklabels={Hard (6 instances), Medium (5), Easy (1)},
+  tick label style={font=\scriptsize}, enlarge x limits=0.25,
+  nodes near coords={\pgfmathprintnumber[fixed, precision=1, fixed zerofill]{\pgfplotspointmeta}}, nodes near coords style={font=\scriptsize},
+  ymajorgrids, grid style={gray!20}, axis x line*=bottom, axis y line*=left,
+  legend style={at={(0.98,0.97)}, anchor=north east, draw=none, font=\scriptsize},
+]
+\addplot[fill=haikucol, draw=none] coordinates {(hard,91.7) (medium,30.0) (easy,0)};
+\addplot[fill=sonnetcol, draw=none] coordinates {(hard,30.6) (medium,10.0) (easy,0)};
+\legend{Claude Haiku 4.5, Claude Sonnet 5}
+\end{axis}
+\end{tikzpicture}
+\caption{SWE-bench Lite lift of \cond{full} over \cond{no\_skill} by difficulty group (groups defined by Haiku 4.5's \cond{no\_skill} result).}
+\label{fig:difficulty}
+\Description{A grouped bar chart of the lift of the full skill over no skill for three difficulty groups. Hard: 91.7 points for Haiku 4.5 and 30.6 for Sonnet 5. Medium: 30.0 and 10.0. Easy: 0 for both.}
+\end{figure}
+
+\paragraph{Capability also changes which failures a skill removes.} Of the \cond{no\_skill} failures, 78\% (Haiku 4.5) and 79\% (Sonnet 5) either never edit or edit the wrong file, so the skill's localisation addresses the dominant failure of both models. With a skill, none of Sonnet 5's remaining failures are of that kind (all are incorrect patches to the right file), whereas 66\% of Haiku 4.5's still are, mostly runs that do not edit before the 30-step budget is exhausted. The residual failures concentrate on two instances, \texttt{sympy-18199} and \texttt{requests-2674}, which account for 33 of Haiku 4.5's 54 skill-condition failures and all three of Sonnet 5's; the former requires an algorithm absent from the codebase rather than a localised change. The two models agree on difficulty only in part (rank correlation 0.51 between their per-instance \cond{no\_skill} rates), which is why the non-circular reading rests on Sonnet 5.
+
+%% ======================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\begin{table*}[t]
+\caption{Practical guidance and the evidence supporting it. All guidance holds for task-specific skills, most of which state the fix, and for two Claude models in one harness.}
+\label{tab:guidelines}
+\small
+\begin{tabularx}{\textwidth}{>{\hsize=0.8\hsize}L >{\hsize=1.2\hsize}L}
+\toprule
+\textbf{Guideline} & \textbf{Evidence} \\
+\midrule
+\multicolumn{2}{l}{\emph{When to use a skill}} \\
+Target tasks that require localisation & SWE-bench Lite: +58.3 (Haiku 4.5) and +19.4 (Sonnet 5) points; QuixBugs, whose issues name the package: +1.4 and 0 \\
+Expect the largest gain on the hardest tasks & Hard instances: +91.7 against +25.0 points for Haiku 4.5; 79\% of Sonnet 5's lift on the six Hard instances \\
+A skill can substitute for a larger model & Haiku 4.5 with a skill 88.9\% against Sonnet 5 without one 80.6\% \\
+Avoid skills where there is nothing to search & Preliminary (Appendix~\ref{app:cyber}): on single-function security tasks, about 16\% higher cost per trial for Sonnet 5 \\
+\midrule
+\multicolumn{2}{l}{\emph{How to write a skill}} \\
+Invest most in the procedure, as ordered steps & Largest first-edit delay when removed: +6.7\% of budget, later on 37 of 48 tasks, $p<0.001$ \\
+Include only validation checks that can run & Without validation, Haiku 4.5 stalled in 18.1\% rather than 6.9\% of SWE-bench Lite runs; no effect where tests could not run \\
+Phrase recovery advice to prompt commitment to an edit & Without it, stuck runs rose by 5.6 points on both datasets; no lengthening of failure streaks \\
+Trim examples first & Over a quarter of the text for a 1.4-point contribution \\
+State the location in every section; keep the skill compact & Any three sections retain 88--98\% of Haiku 4.5's SWE-bench Lite gain; v1.0 location confound \\
+\midrule
+\multicolumn{2}{l}{\emph{How to run and evaluate skills}} \\
+Make every prescribed command executable & 58--73\% of prescribed test calls were dead ends where tests could not run \\
+Return failing check output to the agent & Recovery advice and validation act only on that output \\
+Set the step budget past the latest first edit & 15 to 10 steps on QuixBugs: at most $-2.8$ points for Sonnet 5, $-12$ to $-36$ for Haiku 4.5 \\
+Treat self-terminated runs as success signals & 812 of 814 runs that ended of their own accord passed \\
+Evaluate over repeated runs, trajectories and many tasks & Three trials rather than six moved a condition by up to 16.7 points; $\approx$37 tasks needed to resolve the procedure on pass rate \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{What Makes a Skill Effective}
+
+Taken together, the results suggest that a skill's effectiveness depends on three properties, of which its section structure is only one.
+
+\paragraph{Information the agent lacks.} The whole-skill effect is largest where the agent must find the code (SWE-bench Lite rather than QuixBugs), for the weaker model, and on the hardest instances; it disappears where the issue already names the location; and much of it reflects skills that state the fix. This accords with the heterogeneous gains reported by SkillsBench~\cite{li2026skillsbench} and suggests that the variation it reports across tasks may largely reflect the size of the information gap a skill closes.
+
+\paragraph{An ordered plan that converts information into action.} Every section names the location, yet only the removal of \cond{procedure} consistently delays the edit, and it does so after the file has been seen. This is the role that ReAct-style decomposition~\cite{yao2023react} and least-to-most prompting~\cite{zhou2023leasttomost} assign to an explicit plan, and it supports the premise, drawn from EffiSkill's finding that chain-of-thought instructions alone yield little gain~\cite{wang2026effiskill}, that the benefit lies in the procedural knowledge encoded rather than in elaboration.
+
+\paragraph{Actionability in the agent's environment.} A checking instruction helps where tests run and costs budget where they do not, so the same section can be beneficial or harmful depending on the sandbox; recovery advice, in turn, helps by prompting commitment to an edit rather than by enabling reflection on errors.
+
+The overlap between sections also offers an explanation of why compact skills outperform comprehensive ones~\cite{li2026skillsbench}: once the location and the plan are present, the remaining sections largely restate them. Finally, the results place skills alongside the scaffolding approaches reviewed in Section~\ref{sec:related}. SWE-agent, AutoCodeRover and Agentless improve localisation through the harness~\cite{yang2024sweagent,zhang2024autocoderover,xia2025agentless}; a task-specific skill achieves a comparable effect through the prompt alone, with the harness held fixed, but only because its author already knows where the defect lies.
+
+\subsection{Implications for Practitioners}
+
+The findings apply to three groups: software engineers who delegate bug fixes and issue resolution to coding agents, including unattended uses such as continuous-integration bots and issue triage; practitioners who write and maintain skills, whether for a team's internal library or for public marketplaces; and teams who choose the model, step budget and tool set an agent runs with. Table~\ref{tab:guidelines} summarises the guidance with the evidence behind each item.
+
+\paragraph{Engineers who delegate work to coding agents.} A skill is most valuable where the agent must locate the code, and its gain concentrates on the hardest tasks (for Haiku 4.5, +91.7 points on the hardest SWE-bench Lite instances against +25.0 on the rest); where an issue already names the location, it adds mainly prompt length. A skill can substitute for a larger model (Haiku 4.5 with a skill, 88.9\%, against Sonnet 5 without one, 80.6\%) and yields smaller patches confined to the correct file, which eases review. It makes outcomes repeatable for a capable model, since Sonnet 5 solved every instance in every trial, but not for a weaker one, which still solved four of the 12 instances in only some trials, so unattended use needs retries or review. Because a skill's tokens are paid on every run, it is best targeted at tasks where the agent would otherwise search or retry: in our preliminary vulnerability-repair study (Appendix~\ref{app:cyber}), whose single-function tasks left nothing to search, it raised the stronger model's cost per trial by about 16\%.
+
+\paragraph{Skill authors.} A skill pays off for a recurring class of defect whose location and repair pattern the author can state; written generically, it showed no measurable benefit in our pilot runs. The procedure warrants the most care, since it converts a located defect into an edit, and is best written as an ordered sequence of what to inspect, what is wrong, what to change and how to confirm it. Validation offers the highest value per character where its checks can run, and its removal left the weaker model stalled most often, but it is of no value where they cannot, so it should list only checks the agent can execute in its environment. Recovery advice reduces stalled runs for weaker models, and is better phrased to prompt commitment to an edit than to diagnose errors, since stalled runs in our data were runs that never edited rather than runs caught in error loops; for a model that rarely fails, it can be omitted. Examples contribute least per token, and because the components overlap, a compact skill suffices; trimming examples first reduces a cost that is incurred every time the skill is read. The location should be stated in every component, so that no single one is its only carrier. How much of the fix a skill discloses is a design choice that trades breadth of applicability for effectiveness. Skills obtained from third parties should be reviewed before use, as skill files are a documented prompt-injection vector~\cite{schmotz2025injection,liu2026skillsinwild}.
+
+\paragraph{Teams configuring agents.} Every command a skill prescribes must run in the agent's environment, with the same interpreter name and test layout, as unrunnable checks consumed the step budget; failing check output should be returned to the agent, since recovery advice and validation act on it; and the tool restriction should be verified in the logs, where four of our runs used a tool outside the allow-list. The step budget should exceed the latest step at which runs still reach their first edit. A run that ends of its own accord is a reliable success signal (812 of 814 passed), whereas a run cut off at the budget warrants review.
+
+
+\subsection{Implications for Evaluating Skills}
+
+For the evaluation of skills, the implication is that pass rate alone is an insufficient measure: near ceiling it cannot distinguish components, and it conflates a skill's content with whether the environment permits its instructions to be followed. A skill should be evaluated over repeated runs, on its trajectories and across many tasks, since three trials per condition rather than six shifted a single condition by up to 16.7 points. Reporting trajectories, and verifying each prescribed command in the target environment, should accompany any claim that a skill or section helps.
+
+%% ======================================================================
+\section{Threats to Validity}
+\label{sec:threats}
+
+\paragraph{Construct validity.} The reference-fix file serves as a proxy for correct localisation, although 23 passing Haiku 4.5 runs never edit it. Token counts exclude prompt-cache traffic and support only relative comparisons. Most SWE-bench Lite skills state the fix (Section~\ref{sec:rq1}), a form of solution leakage analogous to that identified in issue texts by SWE-Bench+~\cite{aleithan2024swebenchplus}.
+
+\paragraph{Internal validity.} The skills, the harness and the analysis were written by the same team, and the location confound in the v1.0 QuixBugs skills shows how authoring choices can masquerade as component effects. The QuixBugs sandbox lacked visible tests and a \texttt{python} binary, and four of 432 Sonnet 5 QuixBugs runs invoked a connector tool outside the allow-list. Every condition ran in the same environment, so neither defect favours one condition, but the first contributes to the QuixBugs null result.
+
+\paragraph{Conclusion validity.} With 12 tasks per dataset, statistical power is limited by the number of tasks rather than trials; the run-level tests for RQ1 apply to these instances rather than to SWE-bench in general; and the section ranking rests on a trajectory metric selected after inspecting the data, because it alone varied in every cell.
+
+\paragraph{External validity.} Two models from one family were evaluated in one harness, on Python repositories from three libraries and on purpose-built packages. The skills were written by the team with knowledge of each defect, unlike most skills in practice.
+
+None of these threats reverses a finding, but each limits its scope.
+
+%% ======================================================================
+\section{Future Work}
+\label{sec:future}
+
+The whole-skill and mechanism findings are robust for the tasks studied, whereas the component findings rest on 12 tasks per dataset and a trajectory metric selected after inspecting the data. We see six directions for further work.
+
+\begin{itemize}
+    \item \textbf{Disclosure of the fix versus instruction in method.} A \cond{location\_only} condition and hint-only versions of the SWE-bench Lite skills would decompose the 58-point effect into localisation, disclosed solution and method, and would show whether skills written without knowledge of the specific defect, as real skills are, remain effective on harder tasks.
+    \item \textbf{Additional tasks rather than additional trials.} Resolving section effects on pass rate would require approximately 37 instances for \cond{procedure} and 95 for \cond{validation} or \cond{recovery\_advice}, with harder instances needed for Sonnet 5. Correcting the QuixBugs sandbox (providing \texttt{python} and visible tests) would permit a fair test of the checking step.
+    \item \textbf{Confirmatory replication.} A pre-registered study with the first edit to the target file as its primary measure would turn the \cond{procedure} ranking from an exploratory into a confirmatory finding. Because the sections overlap, leave-one-out ablation understates their individual contributions; single-section and length-matched placebo conditions, already supported by the cybersecurity generator, would measure what each achieves alone.
+    \item \textbf{Generality and cost.} Replicating the design with other harnesses and model families would establish whether the findings are properties of skills or of Claude Code. Extending the preliminary vulnerability-repair study (Appendix~\ref{app:cyber}) to repository-scale security tasks, with a \cond{location\_only} condition and retry feedback that omits the test source, would test whether the findings hold beyond software engineering. Token accounting that includes prompt-cache traffic would allow cost to be reported in monetary terms.
+    \item \textbf{Skills as practitioners write them.} Applying the design to skills drawn from public marketplaces, whose length and redundancy \citet{ling2026agentskills} document, would test whether the component ranking holds for the generic, often overlapping skills that agents actually receive, and whether trimming such skills to their procedure preserves their effect at lower cost.
+    \item \textbf{Failure analysis and security.} Distinguishing the three intent-level failure patterns of SkillsBench~\cite{li2026skillsbench} requires human annotation or a validated model-based judge. Given the documented security risks of shared skills~\cite{schmotz2025injection,liu2026skillsinwild}, a further extension is to examine which sections carry risk as well as benefit.
+\end{itemize}
+
+The first three extensions can be carried out with the existing pipeline: SWE-bench Lite holds 300 instances, the generator of the vulnerability-repair study already produces \cond{location\_only}, single-section and placebo conditions, and the GitHub Actions matrix scales with the number of instances. The principal challenges are cost and reproducing the same tool restrictions in other harnesses. We therefore regard a pre-registered replication on about 40 SWE-bench Lite instances, adding \cond{location\_only} and hint-only conditions with the first edit to the target file as its primary measure, as the most promising next step.
+
+%% ======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a controlled leave-one-out ablation of agent skills in which every condition is derived mechanically from one canonical skill, evaluated over 1,728 fully logged runs on two repository-scale task sets and two models. On real GitHub issues, a task-specific skill raised the resolved rate from 30.6\% to 88.9\% for Claude Haiku 4.5 and from 80.6\% to 100\% for Claude Sonnet 5, chiefly by directing the agent to the file that needs fixing; on purpose-built repositories whose issues already name the location, it had no measurable effect. Section-level differences in pass rate were too small to resolve with 12 tasks, but the step of the first edit to the target file ranked the sections consistently: the procedure is the most influential section because it converts a located defect into a repair, recovery advice helps weaker models commit to an edit, validation helps only where its checks can run, and examples contribute least per token. A skill is effective, therefore, when it supplies information the agent lacks, orders that information into a plan, and prescribes actions the agent's environment can execute. Evaluations of skills should accordingly report trajectories over repeated runs and many tasks, not pass rate alone.
+
+%% ======================================================================
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% ======================================================================
+\appendix
+
+\section{Example Skill}
+\label{app:skill}
+
+Figure~\ref{fig:skill} reproduces one of the task-specific skills used in the study.
+
+\begin{figure*}[p]
+\begin{lstlisting}[style=skill]
+---
+name: requests-bytes-method-name
+description: Fix requests mangling a bytes HTTP method name into a literal repr string instead of decoding it.
+domain: software-engineering
+version: 1.0
+---
+
+## Procedure
+
+1. Read the issue fully. A bytes method name like `b'GET'` ends up sent as the literal
+   string `"b'GET'"`, not `"GET"` -- the server then 404s because that's not a real HTTP
+   method. This is a string-conversion bug, not a networking bug.
+2. The conversion happens in `requests/sessions.py`, in `Session.request`, on the line
+   `method = builtin_str(method)`.
+3. `builtin_str` is Python's plain `str()`/`bytes` constructor (imported from
+   `requests/compat.py`) -- calling it on a `bytes` object produces its `repr`
+   (`"b'GET'"`), not a decoded string. What's actually needed is a helper that decodes
+   bytes to a native string when given bytes, and leaves an already-native string alone.
+4. `requests`' own `compat`/`utils` modules already provide exactly that kind of helper
+   (a "to native string" conversion, distinct from `builtin_str`) -- find it and use it in
+   place of `builtin_str(method)` instead of writing a new bytes/str check by hand. Update
+   the import at the top of `sessions.py` accordingly (drop `builtin_str` from that import
+   if it's no longer used there).
+5. Run the test suite -- an untested fix is a guess.
+6. Call finish once tests pass, or once you're out of good ideas.
+
+## Examples
+
+**Symptom-led investigation**
+
+Issue: "Passing a bytes method name sends the literal string `b'GET'` as the HTTP method."
+
+1. `list_files` under `requests/`: `sessions.py` is where the request-building logic
+   (`Session.request`) lives.
+2. `read_file sessions.py`: finds `method = builtin_str(method)` right before the
+   `Request(...)` construction.
+3. `builtin_str` doesn't decode bytes, it stringifies them (repr-style). The correct
+   conversion is a "to native string" helper already available elsewhere in the
+   codebase, not a new decode-bytes-if-needed branch written from scratch.
+4. `write_file` swapping the one call and its import.
+5. `run_tests` passes; call `finish`.
+
+Most of the work is step 3 (recognizing `builtin_str` is the wrong helper and that a
+better one already exists), not the edit itself.
+
+## Validation
+
+Before finish, confirm:
+
+- `run_tests` ran after the latest change and passed.
+- `method` is now converted with a helper that actually decodes bytes to a native string
+  (not `str()`/`builtin_str` called on bytes), and only that one call site changed.
+- No renamed functions, reordered args, or moved files.
+
+## Recovery Advice
+
+If `run_tests` fails:
+
+- Read the actual output: if a test still sees a `b'...'`-style string, the replacement
+  helper isn't being applied, or an old import is shadowing it.
+- Re-read the import list at the top of `sessions.py` -- confirm the new helper is
+  actually imported and the unused old one is removed cleanly (no leftover reference).
+- Two failed attempts on the same function -- check whether other call sites in the same
+  file convert method/header strings the same (correct) way, and match that pattern
+  exactly instead of inventing a new one.
+\end{lstlisting}
+\caption{The task-specific skill for SWE-bench Lite instance \texttt{psf\_\_requests-2317}, reproduced verbatim. The four sections parsed by \texttt{generate\_variants.py} are \texttt{Procedure}, \texttt{Examples}, \texttt{Validation} and \texttt{Recovery Advice}; each \cond{minus\_*} condition removes one of them, and \cond{no\_skill} removes the whole file. The fix location is restated across the sections: \texttt{sessions.py} is named in \texttt{Procedure}, \texttt{Examples} and \texttt{Recovery Advice}, and the \texttt{method} conversion call site in \texttt{Validation}.}
+\label{fig:skill}
+\Description{The full text of a skill file with YAML front matter (name, description, domain, version) followed by four Markdown sections: Procedure, Examples, Validation and Recovery Advice.}
+\end{figure*}
+
+\section{Preliminary Results in Vulnerability Repair}
+\label{app:cyber}
+
+This appendix reports a preliminary extension of the design to a second domain. The study is less mature than the software-engineering experiments: its tasks are simpler, its harness records no trajectories, and it was redesigned once during the project. Its results are therefore not used to answer the research questions and are reported only as a first indication of whether the main findings extend beyond software engineering.
+
+\paragraph{Design.} The study follows the same ablation with a simpler harness. Each of its 21 tasks supplies a vulnerable Python function, a reference fix and a test file whose tests are tagged by type: attack tests, functional tests, edge cases implied by the docstring, and edge cases the task never states. The vulnerability classes range from SQL injection, cross-site scripting and unsafe deserialisation to server-side request forgery, regular-expression denial of service, path traversal in archive extraction and broken authorisation. Each task is scored by an attack-based oracle~\cite{zhou2024vulnrepair}: the repaired function must preserve its behaviour on legitimate input, and a concrete exploit must no longer succeed.
+
+Each attempt is a single Claude Code request for the complete corrected file, with no tool use, and a trial allows up to three attempts, a retry receiving the failing test output. The primary measure is first-attempt success under strict scoring, in which a failed attempt counts as a pass only if every failing test checks an unstated edge case; final pass within three attempts and the number of attempts to pass are secondary. Six of the 21 skills were revised after an independent review, so results are reported both for all tasks and for the 15 untouched ones; the review rated 18 of the 21 skills as concrete recipes rather than hints. The final run comprises the six conditions with six trials for both models, 1,512 trials in total; earlier runs through the API are archived and never pooled with it, because the system prompt and output limit differ.
+
+\paragraph{The first design.} An initial design (a general skill, five tasks, five conditions) detected no component effect: Qwen2.5-Coder 3B failed the single discriminating task in every condition, Sonnet 5 passed all 75 trials at the first attempt, and \cond{full} consumed 2.5--3 times the tokens of \cond{no\_skill}; interim runs with a general skill (17 tasks, 675 trials) likewise showed no first-attempt gain. The study was therefore redesigned to mirror the software-engineering design.
+
+\paragraph{Results.} On first-attempt success under strict scoring, the full skill raised Haiku 4.5 by 0.317 over \cond{no\_skill} (95\% CI 0.159--0.492, $p = 0.001$; 0.311 on the 15 skills never revised after review), improving 10 tasks and worsening none on raw scoring, whereas Sonnet 5, at 0.810 without a skill, gained 0.119 (CI $-0.016$ to $0.270$, $p = 0.126$). Within three attempts both models almost always succeed (0.984 and 1.000 with the skill), so the skill chiefly saves retries (0.45 fewer attempts per trial for Haiku 4.5). The largest gains arise on tasks that Haiku 4.5 never solves at the first attempt without a skill (for example, \texttt{mid\_cors\_origin} and \texttt{mid\_csv\_formula\_export}, from none of six trials to all six), resembling the concentration on hard instances on SWE-bench Lite; one task, \texttt{mid\_open\_redirect}, moves in the opposite direction for Sonnet 5 and is treated as an exploratory case. No section removal is distinguishable from \cond{full}, although removing \cond{procedure} produces the largest decrease for both models, as in the main study.
+
+The cost profile differs from SWE-bench Lite: with no exploration for the skill to remove, the skill roughly doubles the first prompt, which the avoided retries offset for Haiku 4.5 (total tokens per trial are approximately equal) but not for Sonnet 5, whose trials cost about 16\% more with the skill.
+
+\paragraph{Limitations.} Each task is a single self-contained function with no localisation problem, the harness requests one rewritten function per attempt, so no trajectory measures exist, and 18 of the 21 skills state the repair. A \cond{location\_only} condition was not run, and retry prompts quote the failing test, so final pass rates are not interpreted. The whole-skill gain for the weaker model and its concentration on the hardest tasks are consistent with the software-engineering findings, but a repository-scale version of the study would be needed before drawing conclusions about this domain.
+
+\end{document}

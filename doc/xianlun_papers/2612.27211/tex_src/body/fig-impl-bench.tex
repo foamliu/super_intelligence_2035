@@ -1,0 +1,33 @@
+\input{figure/impl-bench/out/layout.tex}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (benchimg) at (0,0)
+  {\includegraphics[width=\columnwidth]{figure/impl-bench/out/impl-bench.jpg}};
+\begin{scope}[x={(benchimg.south east)},y={(benchimg.north west)},
+  bl/.style={font=\tiny,text=cInk,fill=white,inner sep=.8pt,align=center,text depth=1.2pt},
+  bdut/.style={bl,text=cPCBUnit,font=\tiny\bfseries},
+  bdot/.style={circle,fill=cInk,draw=white,line width=.3pt,inner sep=0,minimum size=2.2pt},
+  blead/.style={cInk,line width=.35pt,preaction={draw=white,line width=1.1pt}}]
+\foreach \lab/\an/\ly/\px/\py in {
+  {control\\laptop}/south/1.03/\benchXlaptop/\benchYlaptop,
+  {signal\\generator}/south/1.03/\benchXawg/\benchYawg,
+  {software-\\defined radio}/south/1.03/\benchXusrp/\benchYusrp,
+  {oscilloscope}/south/1.03/\benchXscope/\benchYscope,
+  {digital\\multimeter}/south/1.03/\benchXdmm/\benchYdmm,
+  {Ethernet\\switch}/north/-.03/\benchXswitch/\benchYswitch,
+  {DC power\\supply}/north/-.03/\benchXpsuA/\benchYpsuA,
+  {handheld\\spectrum\\analyzer}/north/-.03/\benchXhandheld/\benchYhandheld,
+  {DC power\\supply}/north/-.03/\benchXpsuB/\benchYpsuB}{
+  \draw[blead] (\px,\ly) -- (\px,\py);
+  \node[bdot] at (\px,\py) {};
+  \node[bl,anchor=\an] at (\px,\ly) {\lab};
+}
+\draw[blead,cPCBUnit] (\benchXboard,-.03) -- (\benchXboard,\benchYboard);
+\node[bdot,fill=cPCBUnit] at (\benchXboard,\benchYboard) {};
+\node[bdut,anchor=north] at (\benchXboard,-.03) {FMCW radar\\(board under test)};
+\end{scope}
+\end{tikzpicture}
+\caption{Our FMCW radar board under test on our lab's bench.}
+\label{fig:impl-bench}
+\end{figure}

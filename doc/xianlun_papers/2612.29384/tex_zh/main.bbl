@@ -1,0 +1,682 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{77}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Allegrini et~al\mbox{.}(2025)]%
+        {allegrini2025formalizing}
+\bibfield{author}{\bibinfo{person}{Edoardo Allegrini}, \bibinfo{person}{Ananth Shreekumar}, {and} \bibinfo{person}{Z.~Berkay Celik}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Formalizing the Safety, Security, and Functional Properties of Agentic {AI} Systems}.
+\newblock
+\showeprint[arxiv]{2510.14133}~[cs.AI]
+
+
+\bibitem[Barbaste et~al\mbox{.}(2026)]%
+        {barbaste2026harness}
+\bibfield{author}{\bibinfo{person}{Paul Barbaste}, \bibinfo{person}{Tristan Darrigol}, \bibinfo{person}{Germain Vu}, {and} \bibinfo{person}{Tom Wiltberger}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems}.
+\newblock
+\showeprint[arxiv]{2609.00006}~[cs.SE]
+
+
+\bibitem[Ben~Sghaier et~al\mbox{.}(2026)]%
+        {bensghaier2026blame}
+\bibfield{author}{\bibinfo{person}{Oussama Ben~Sghaier}, \bibinfo{person}{Hao Li}, \bibinfo{person}{Bram Adams}, {and} \bibinfo{person}{Ahmed~E. Hassan}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Don't Blame the Large Language Model: How Agent Harness Evolution Shapes Coding Agent Quality}.
+\newblock
+\showeprint[arxiv]{2607.03691}~[cs.SE]
+
+
+\bibitem[Bhardwaj et~al\mbox{.}(2026)]%
+        {bhardwaj2026bounded}
+\bibfield{author}{\bibinfo{person}{Varun~Pratap Bhardwaj}, \bibinfo{person}{Garima Singh}, {and} \bibinfo{person}{Arun~Pratap Bhardwaj}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Bounded Loops: Pre-Run Spend Bounds, Proved Termination, and Verified Completion for Agent Harnesses}.
+\newblock
+\showeprint[arxiv]{2609.27871}~[cs.SE]
+
+
+\bibitem[Bronson et~al\mbox{.}(2021)]%
+        {bronson2021metastable}
+\bibfield{author}{\bibinfo{person}{Nathan Bronson}, \bibinfo{person}{Abutalib Aghayev}, \bibinfo{person}{Aleksey Charapko}, {and} \bibinfo{person}{Timothy Zhu}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Metastable failures in distributed systems}. In \bibinfo{booktitle}{\emph{Proceedings of the Workshop on Hot Topics in Operating Systems (HotOS '21)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{221--227}.
+\newblock
+\href{https://doi.org/10.1145/3458336.3465286}{doi:\nolinkurl{10.1145/3458336.3465286}}
+
+
+\bibitem[Bui(2026)]%
+        {bui2026building}
+\bibfield{author}{\bibinfo{person}{Nghi D.~Q. Bui}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Building Effective {AI} Coding Agents for the Terminal: Scaffolding, Harness, Context Engineering, and Lessons Learned}.
+\newblock
+\showeprint[arxiv]{2603.05344}~[cs.AI]
+
+
+\bibitem[Cemri et~al\mbox{.}(2025)]%
+        {cemri2025multi}
+\bibfield{author}{\bibinfo{person}{Mert Cemri}, \bibinfo{person}{Melissa~Z. Pan}, \bibinfo{person}{Shuyi Yang}, \bibinfo{person}{Lakshya~A. Agrawal}, \bibinfo{person}{Bhavya Chopra}, \bibinfo{person}{Rishabh Tiwari}, \bibinfo{person}{Kurt Keutzer}, \bibinfo{person}{Aditya Parameswaran}, \bibinfo{person}{Dan Klein}, \bibinfo{person}{Kannan Ramchandran}, \bibinfo{person}{Matei Zaharia}, \bibinfo{person}{Joseph~E. Gonzalez}, {and} \bibinfo{person}{Ion Stoica}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Why Do Multi-Agent {LLM} Systems Fail?}
+\newblock
+\showeprint[arxiv]{2503.13657}~[cs.AI]
+
+
+\bibitem[Chakarov and Sankaranarayanan(2013)]%
+        {chakarov2013probabilistic}
+\bibfield{author}{\bibinfo{person}{Aleksandar Chakarov} {and} \bibinfo{person}{Sriram Sankaranarayanan}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Probabilistic Program Analysis with Martingales}. In \bibinfo{booktitle}{\emph{Computer Aided Verification (CAV 2013)}} \emph{(\bibinfo{series}{Lecture Notes in Computer Science})}, \bibfield{editor}{\bibinfo{person}{Natasha Sharygina} {and} \bibinfo{person}{Helmut Veith}} (Eds.). \bibinfo{publisher}{Springer Berlin Heidelberg}, \bibinfo{address}{Berlin, Heidelberg}, \bibinfo{pages}{511--526}.
+\newblock
+\href{https://doi.org/10.1007/978-3-642-39799-8_34}{doi:\nolinkurl{10.1007/978-3-642-39799-8_34}}
+
+
+\bibitem[Chen et~al\mbox{.}(2026a)]%
+        {chen2026understanding}
+\bibfield{author}{\bibinfo{person}{Jingyi Chen}, \bibinfo{person}{Songqiang Chen}, \bibinfo{person}{Hengcheng Zhu}, \bibinfo{person}{Jialun Cao}, \bibinfo{person}{Jiasi Shen}, {and} \bibinfo{person}{Shing-Chi Cheung}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Understanding Agent-Reactive Bugs at the Model-Harness Boundary: An Empirical Study of {LLM} Agent Issue Reports}.
+\newblock
+\showeprint[arxiv]{2607.15684}~[cs.SE]
+
+
+\bibitem[Chen and Liu(2026)]%
+        {chen2026neural}
+\bibfield{author}{\bibinfo{person}{Liang Chen} {and} \bibinfo{person}{Qi Liu}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Neural Paging: Learning Context Management Policies for {Turing}-Complete Agents}.
+\newblock
+\showeprint[arxiv]{2603.02228}~[cs.LG]
+
+
+\bibitem[Chen(2026)]%
+        {chen2026governance}
+\bibfield{author}{\bibinfo{person}{Shiyang Chen}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon {LLM} Agents}.
+\newblock
+\showeprint[arxiv]{2606.22528}~[cs.AI]
+
+
+\bibitem[Chen et~al\mbox{.}(2025)]%
+        {chen2025shieldagent}
+\bibfield{author}{\bibinfo{person}{Zhaorun Chen}, \bibinfo{person}{Mintong Kang}, {and} \bibinfo{person}{Bo Li}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{ShieldAgent}: Shielding Agents via Verifiable Safety Policy Reasoning}.
+\newblock
+\showeprint[arxiv]{2503.22738}~[cs.LG]
+
+
+\bibitem[Chen et~al\mbox{.}(2026b)]%
+        {chen2026slipstream}
+\bibfield{author}{\bibinfo{person}{Zhuofu Chen}, \bibinfo{person}{Rui Pan}, \bibinfo{person}{Yinwei Dai}, {and} \bibinfo{person}{Ravi Netravali}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{{Slipstream}: Trajectory-Grounded Compaction Validation for Long-Horizon Agents}.
+\newblock
+\showeprint[arxiv]{2605.08580}~[cs.MA]
+
+
+\bibitem[Cim et~al\mbox{.}(2026)]%
+        {cim2026parallel}
+\bibfield{author}{\bibinfo{person}{Musa Cim}, \bibinfo{person}{Burak Topcu}, \bibinfo{person}{Chita Das}, {and} \bibinfo{person}{Mahmut~Taylan Kandemir}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Parallel Context Compaction for Long-Horizon {LLM} Agent Serving}.
+\newblock
+\showeprint[arxiv]{2605.23296}~[cs.AI]
+
+
+\bibitem[Dang et~al\mbox{.}(2026)]%
+        {dang2026addressable}
+\bibfield{author}{\bibinfo{person}{Thang Dang}, \bibinfo{person}{Yuma Ichikawa}, \bibinfo{person}{Sakina Fatima}, {and} \bibinfo{person}{Koichi Shirahata}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Addressable Recall Compaction for Long Context-Window Control in {AI} Agents}.
+\newblock
+\showeprint[arxiv]{2607.25066}~[cs.AI]
+
+
+\bibitem[Denning(1968)]%
+        {denning1968working}
+\bibfield{author}{\bibinfo{person}{Peter~J. Denning}.} \bibinfo{year}{1968}\natexlab{}.
+\newblock \showarticletitle{The working set model for program behavior}.
+\newblock \bibinfo{journal}{\emph{Commun. ACM}} \bibinfo{volume}{11}, \bibinfo{number}{5} (\bibinfo{year}{1968}), \bibinfo{pages}{323--333}.
+\newblock
+\href{https://doi.org/10.1145/363095.363141}{doi:\nolinkurl{10.1145/363095.363141}}
+
+
+\bibitem[Denning(1970)]%
+        {denning1970virtual}
+\bibfield{author}{\bibinfo{person}{Peter~J. Denning}.} \bibinfo{year}{1970}\natexlab{}.
+\newblock \showarticletitle{Virtual Memory}.
+\newblock \bibinfo{journal}{\emph{Comput. Surveys}} \bibinfo{volume}{2}, \bibinfo{number}{3} (\bibinfo{year}{1970}), \bibinfo{pages}{153--189}.
+\newblock
+\href{https://doi.org/10.1145/356571.356573}{doi:\nolinkurl{10.1145/356571.356573}}
+
+
+\bibitem[Denning(1980)]%
+        {denning1980working}
+\bibfield{author}{\bibinfo{person}{P.~J. Denning}.} \bibinfo{year}{1980}\natexlab{}.
+\newblock \showarticletitle{Working Sets Past and Present}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Software Engineering}} \bibinfo{volume}{SE-6}, \bibinfo{number}{1} (\bibinfo{year}{1980}), \bibinfo{pages}{64--84}.
+\newblock
+\href{https://doi.org/10.1109/TSE.1980.230464}{doi:\nolinkurl{10.1109/TSE.1980.230464}}
+
+
+\bibitem[Deshpande et~al\mbox{.}(2025)]%
+        {deshpande2025trail}
+\bibfield{author}{\bibinfo{person}{Darshan Deshpande}, \bibinfo{person}{Varun Gangal}, \bibinfo{person}{Hersh Mehta}, \bibinfo{person}{Jitin Krishnan}, \bibinfo{person}{Anand Kannappan}, {and} \bibinfo{person}{Rebecca Qian}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{TRAIL}: Trace Reasoning and Agentic Issue Localization}.
+\newblock
+\showeprint[arxiv]{2505.08638}~[cs.AI]
+
+
+\bibitem[Dilworth(1950)]%
+        {dilworth1950decomposition}
+\bibfield{author}{\bibinfo{person}{R.~P. Dilworth}.} \bibinfo{year}{1950}\natexlab{}.
+\newblock \showarticletitle{A Decomposition Theorem for Partially Ordered Sets}.
+\newblock \bibinfo{journal}{\emph{Annals of Mathematics}} \bibinfo{volume}{51}, \bibinfo{number}{1} (\bibinfo{year}{1950}), \bibinfo{pages}{161--166}.
+\newblock
+\href{https://doi.org/10.2307/1969503}{doi:\nolinkurl{10.2307/1969503}}
+
+
+\bibitem[Dubey(2026)]%
+        {dubey2026real}
+\bibfield{author}{\bibinfo{person}{Sunny Dubey}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Real-Time Detection and Repair of {LLM} Agent Failures}.
+\newblock
+\showeprint[arxiv]{2608.02464}~[cs.AI]
+
+
+\bibitem[Ehrlich and Blackman(2026)]%
+        {ehrlich2026lcm}
+\bibfield{author}{\bibinfo{person}{Clint Ehrlich} {and} \bibinfo{person}{Theodore Blackman}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{LCM}: Lossless Context Management}.
+\newblock
+\showeprint[arxiv]{2605.04050}~[cs.AI]
+
+
+\bibitem[Ehsani et~al\mbox{.}(2026)]%
+        {ehsani2026coding}
+\bibfield{author}{\bibinfo{person}{Ramtin Ehsani}, \bibinfo{person}{Sakshi Pathak}, \bibinfo{person}{Shriya Rawal}, \bibinfo{person}{Abdullah Al~Mujahid}, \bibinfo{person}{Mia~Mohammad Imran}, {and} \bibinfo{person}{Preetha Chatterjee}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Where Do {AI} Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in {GitHub}}. In \bibinfo{booktitle}{\emph{Proceedings of the 23rd International Conference on Mining Software Repositories (MSR '26), Mining Challenge Track}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{numpages}{5}~pages.
+\newblock
+\showeprint[arxiv]{2601.15195}~[cs.SE]
+
+
+\bibitem[Elnozahy et~al\mbox{.}(2002)]%
+        {elnozahy2002survey}
+\bibfield{author}{\bibinfo{person}{E.~N.~(Mootaz) Elnozahy}, \bibinfo{person}{Lorenzo Alvisi}, \bibinfo{person}{Yi-Min Wang}, {and} \bibinfo{person}{David~B. Johnson}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{A survey of rollback-recovery protocols in message-passing systems}.
+\newblock \bibinfo{journal}{\emph{Comput. Surveys}} \bibinfo{volume}{34}, \bibinfo{number}{3} (\bibinfo{year}{2002}), \bibinfo{pages}{375--408}.
+\newblock
+\href{https://doi.org/10.1145/568522.568525}{doi:\nolinkurl{10.1145/568522.568525}}
+
+
+\bibitem[Fulkerson(1956)]%
+        {fulkerson1956note}
+\bibfield{author}{\bibinfo{person}{D.~R. Fulkerson}.} \bibinfo{year}{1956}\natexlab{}.
+\newblock \showarticletitle{Note on {Dilworth's} Decomposition Theorem for Partially Ordered Sets}.
+\newblock \bibinfo{journal}{\emph{Proc. Amer. Math. Soc.}} \bibinfo{volume}{7}, \bibinfo{number}{4} (\bibinfo{year}{1956}), \bibinfo{pages}{701--702}.
+\newblock
+\href{https://doi.org/10.1090/S0002-9939-1956-0078334-6}{doi:\nolinkurl{10.1090/S0002-9939-1956-0078334-6}}
+
+
+\bibitem[George et~al\mbox{.}(2026)]%
+        {george2026unsupervised}
+\bibfield{author}{\bibinfo{person}{Felix George}, \bibinfo{person}{Harshit Kumar}, \bibinfo{person}{Divya Pathak}, \bibinfo{person}{Kaustabha Ray}, \bibinfo{person}{Mudit Verma}, {and} \bibinfo{person}{Pratibha Moogi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Unsupervised Approaches to Futile Cycle Detection in {AI} Agents}.
+\newblock \bibinfo{howpublished}{Poster at the {IEEE/ACM} International Conference on Software Engineering ({ICSE} 2026)}.
+\newblock
+\href{https://doi.org/10.1145/3774748.3795682}{doi:\nolinkurl{10.1145/3774748.3795682}}
+
+
+\bibitem[Hasan and Biswas(2026)]%
+        {hasan2026breaks}
+\bibfield{author}{\bibinfo{person}{Alif~Al Hasan} {and} \bibinfo{person}{Sumon Biswas}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{What Breaks When {LLMs} Code? Characterizing Operational Safety Failures of Agentic Code Assistants}. In \bibinfo{booktitle}{\emph{Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{numpages}{15}~pages.
+\newblock
+\showeprint[arxiv]{2605.30777}~[cs.SE]
+\href{https://doi.org/10.1145/3832783.3834393}{doi:\nolinkurl{10.1145/3832783.3834393}}
+
+
+\bibitem[Hou et~al\mbox{.}(2026)]%
+        {hou2026agents}
+\bibfield{author}{\bibinfo{person}{Xinyi Hou}, \bibinfo{person}{Shenao Wang}, \bibinfo{person}{Yanjie Zhao}, {and} \bibinfo{person}{Haoyu Wang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{When Agents Do Not Stop: Uncovering Infinite Agentic Loops in {LLM} Agents}.
+\newblock
+\showeprint[arxiv]{2607.01641}~[cs.SE]
+
+
+\bibitem[Huang et~al\mbox{.}(2022)]%
+        {huang2022metastable}
+\bibfield{author}{\bibinfo{person}{Lexiang Huang}, \bibinfo{person}{Matthew Magnusson}, \bibinfo{person}{Abishek~Bangalore Muralikrishna}, \bibinfo{person}{Salman Estyak}, \bibinfo{person}{Rebecca Isaacs}, \bibinfo{person}{Abutalib Aghayev}, \bibinfo{person}{Timothy Zhu}, {and} \bibinfo{person}{Aleksey Charapko}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Metastable Failures in the Wild}. In \bibinfo{booktitle}{\emph{16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)}}. \bibinfo{publisher}{USENIX Association}, \bibinfo{address}{Carlsbad, CA}, \bibinfo{pages}{73--90}.
+\newblock
+\urldef\tempurl%
+\url{https://www.usenix.org/conference/osdi22/presentation/huang-lexiang}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Isaacs et~al\mbox{.}(2025)]%
+        {isaacs2025analyzing}
+\bibfield{author}{\bibinfo{person}{Rebecca Isaacs}, \bibinfo{person}{Peter Alvaro}, \bibinfo{person}{Rupak Majumdar}, \bibinfo{person}{Kiran-Kumar Muniswamy-Reddy}, \bibinfo{person}{Mahmoud Salamati}, {and} \bibinfo{person}{Sadegh Soudjani}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Analyzing Metastable Failures}. In \bibinfo{booktitle}{\emph{Proceedings of the Workshop on Hot Topics in Operating Systems (HotOS '25)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{172--178}.
+\newblock
+\href{https://doi.org/10.1145/3713082.3730380}{doi:\nolinkurl{10.1145/3713082.3730380}}
+
+
+\bibitem[Islam et~al\mbox{.}(2026)]%
+        {islam2026agents}
+\bibfield{author}{\bibinfo{person}{Niful Islam}, \bibinfo{person}{Ragib~Shahriar Ayon}, \bibinfo{person}{Deepak~George Thomas}, \bibinfo{person}{Shibbir Ahmed}, {and} \bibinfo{person}{Mohammad Wardat}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{When Agents Fail: A Comprehensive Study of Bugs in {LLM} Agents with Automated Labeling}.
+\newblock
+\showeprint[arxiv]{2601.15232}~[cs.SE]
+\newblock
+\shownote{Accepted at {ISSRE} 2026}.
+
+
+\bibitem[Janson(1990)]%
+        {janson1990poisson}
+\bibfield{author}{\bibinfo{person}{Svante Janson}.} \bibinfo{year}{1990}\natexlab{}.
+\newblock \showarticletitle{{Poisson} approximation for large deviations}.
+\newblock \bibinfo{journal}{\emph{Random Structures \& Algorithms}} \bibinfo{volume}{1}, \bibinfo{number}{2} (\bibinfo{year}{1990}), \bibinfo{pages}{221--229}.
+\newblock
+\href{https://doi.org/10.1002/rsa.3240010209}{doi:\nolinkurl{10.1002/rsa.3240010209}}
+
+
+\bibitem[Khailo(2026)]%
+        {khailo2026keeping}
+\bibfield{author}{\bibinfo{person}{Maxim Khailo}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Keeping the Cache Warm Pays: Keepalive Economics for Agentic Workloads}.
+\newblock
+\showeprint[arxiv]{2607.19214}~[cs.DC]
+
+
+\bibitem[Khan(2026a)]%
+        {khan2026resume}
+\bibfield{author}{\bibinfo{person}{Sajjad Khan}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Resume Means Resume: A Machine-Checked Conformance Contract for Checkpoint, Interrupt, and Resume Semantics in Workflow Persistence Layers}.
+\newblock
+\showeprint[arxiv]{2608.03836}~[cs.LG]
+
+
+\bibitem[Khan(2026b)]%
+        {khan2026stop}
+\bibfield{author}{\bibinfo{person}{Sajjad Khan}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives}.
+\newblock
+\showeprint[arxiv]{2607.14166}~[cs.SE]
+
+
+\bibitem[Khan(2026c)]%
+        {khan2026verified}
+\bibfield{author}{\bibinfo{person}{Sajjad Khan}.} \bibinfo{year}{2026}\natexlab{c}.
+\newblock \bibinfo{title}{Verified Detection and Prevention of Concurrency Anomalies in Multi-Agent Large Language Model Systems}.
+\newblock
+\showeprint[arxiv]{2606.17182}~[cs.LG]
+
+
+\bibitem[Lee et~al\mbox{.}(2001)]%
+        {lee2001size}
+\bibfield{author}{\bibinfo{person}{Chin~Soon Lee}, \bibinfo{person}{Neil~D. Jones}, {and} \bibinfo{person}{Amir~M. Ben-Amram}.} \bibinfo{year}{2001}\natexlab{}.
+\newblock \showarticletitle{The size-change principle for program termination}. In \bibinfo{booktitle}{\emph{Proceedings of the 28th ACM SIGPLAN-SIGACT symposium on Principles of programming languages (POPL '01)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{81--92}.
+\newblock
+\href{https://doi.org/10.1145/360204.360210}{doi:\nolinkurl{10.1145/360204.360210}}
+
+
+\bibitem[Li et~al\mbox{.}(2026)]%
+        {li2026self}
+\bibfield{author}{\bibinfo{person}{Tianjian Li}, \bibinfo{person}{Jingyu Zhang}, \bibinfo{person}{William Jurayj}, \bibinfo{person}{Xi Wang}, \bibinfo{person}{Chuanyang Jin}, \bibinfo{person}{Mehrdad Farajtabar}, \bibinfo{person}{Eric Nalisnick}, {and} \bibinfo{person}{Daniel Khashabi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Self-Compacting Language Model Agents}.
+\newblock
+\showeprint[arxiv]{2606.23525}~[cs.CL]
+
+
+\bibitem[Liu et~al\mbox{.}(2026a)]%
+        {liu2026agentic}
+\bibfield{author}{\bibinfo{person}{Banruo Liu}, \bibinfo{person}{Haoran Qiu}, \bibinfo{person}{{\'I}{\~n}igo Goiri}, \bibinfo{person}{Rodrigo Fonseca}, \bibinfo{person}{Ricardo Bianchini}, {and} \bibinfo{person}{Esha Choukse}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Agentic Coding in the Wild: Characterizing {GitHub Copilot} Traces at Production Scale}.
+\newblock
+\showeprint[arxiv]{2608.00101}~[cs.AI]
+
+
+\bibitem[Liu et~al\mbox{.}(2026b)]%
+        {liu2026dive}
+\bibfield{author}{\bibinfo{person}{Jiacheng Liu}, \bibinfo{person}{Xiaohan Zhao}, \bibinfo{person}{Xinyi Shang}, {and} \bibinfo{person}{Zhiqiang Shen}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Dive into {Claude Code}: The Design Space of Today's and Future {AI} Agent Systems}.
+\newblock
+\showeprint[arxiv]{2604.14228}~[cs.SE]
+
+
+\bibitem[Liu(2026)]%
+        {liu2026context}
+\bibfield{author}{\bibinfo{person}{Shuyu Liu}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{What Does Context Compression Cost an Agent? Interaction Costs Unrevealed by Task-Completion Metrics}.
+\newblock
+\showeprint[arxiv]{2608.16370}~[cs.AI]
+
+
+\bibitem[Lumer et~al\mbox{.}(2026)]%
+        {lumer2026break}
+\bibfield{author}{\bibinfo{person}{Elias Lumer}, \bibinfo{person}{Faheem Nizar}, \bibinfo{person}{Akshaya Jangiti}, \bibinfo{person}{Kevin Frank}, \bibinfo{person}{Anmol Gulati}, \bibinfo{person}{Mandar Phadate}, {and} \bibinfo{person}{Vamse~Kumar Subbiah}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks}.
+\newblock
+\showeprint[arxiv]{2601.06007}~[cs.CL]
+
+
+\bibitem[Majumdar et~al\mbox{.}(2026)]%
+        {majumdar2026learning}
+\bibfield{author}{\bibinfo{person}{Rupak Majumdar}, \bibinfo{person}{Mahmoud Salamati}, \bibinfo{person}{Nikhil Singh}, {and} \bibinfo{person}{Sadegh Soudjani}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Learning Metastable Dynamics}.
+\newblock
+\showeprint[arxiv]{2609.14712}~[cs.PF]
+
+
+\bibitem[Manke et~al\mbox{.}(2026)]%
+        {manke2026agentinspect}
+\bibfield{author}{\bibinfo{person}{Ruchira Manke}, \bibinfo{person}{Mohammad Wardat}, \bibinfo{person}{Foutse Khomh}, {and} \bibinfo{person}{Hridesh Rajan}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{AgentInspect}: Diagnosing Behavioral Failures in Artificial Intelligence Agents}.
+\newblock \bibinfo{howpublished}{Proceedings of the {ACM} on Software Engineering, {ISSTA} 2026 issue}.
+\newblock
+\href{https://doi.org/10.1145/3832174}{doi:\nolinkurl{10.1145/3832174}}
+
+
+\bibitem[Mason(2026)]%
+        {mason2026missing}
+\bibfield{author}{\bibinfo{person}{Tony Mason}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{The Missing Memory Hierarchy: Demand Paging for {LLM} Context Windows}.
+\newblock
+\showeprint[arxiv]{2603.09023}~[cs.OS]
+
+
+\bibitem[Mehrotra et~al\mbox{.}(2026)]%
+        {mehrotra2026dude}
+\bibfield{author}{\bibinfo{person}{Nikita Mehrotra}, \bibinfo{person}{Ashish Tiwari}, \bibinfo{person}{Priyanshu Gupta}, {and} \bibinfo{person}{Sumit Gulwani}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Dude, Where's My State? Execution Information Requirements for Stateful Agents}.
+\newblock
+\showeprint[arxiv]{2609.32687}~[cs.AI]
+
+
+\bibitem[Miculicich et~al\mbox{.}(2025)]%
+        {miculicich2025veriguard}
+\bibfield{author}{\bibinfo{person}{Lesly Miculicich}, \bibinfo{person}{Mihir Parmar}, \bibinfo{person}{Hamid Palangi}, \bibinfo{person}{Krishnamurthy~Dj Dvijotham}, \bibinfo{person}{Mirko Montanari}, \bibinfo{person}{Tomas Pfister}, {and} \bibinfo{person}{Long~T. Le}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{VeriGuard}: Enhancing {LLM} Agent Safety via Verified Code Generation}.
+\newblock
+\showeprint[arxiv]{2510.05156}~[cs.SE]
+
+
+\bibitem[Min et~al\mbox{.}(2026)]%
+        {min2026reliable}
+\bibfield{author}{\bibinfo{person}{Guanghui Min}, \bibinfo{person}{Liang Wu}, \bibinfo{person}{Mayank Darbari}, \bibinfo{person}{Chen Chen}, {and} \bibinfo{person}{Liangjie Hong}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Towards Reliable Context Compression for Long-Horizon Agents: An Empirical Study of Execution Instability}.
+\newblock
+\showeprint[arxiv]{2608.06503}~[cs.LG]
+
+
+\bibitem[Mogul and Ramakrishnan(1997)]%
+        {mogul1997eliminating}
+\bibfield{author}{\bibinfo{person}{Jeffrey~C. Mogul} {and} \bibinfo{person}{K.~K. Ramakrishnan}.} \bibinfo{year}{1997}\natexlab{}.
+\newblock \showarticletitle{Eliminating receive livelock in an interrupt-driven kernel}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Computer Systems}} \bibinfo{volume}{15}, \bibinfo{number}{3} (\bibinfo{year}{1997}), \bibinfo{pages}{217--252}.
+\newblock
+\href{https://doi.org/10.1145/263326.263335}{doi:\nolinkurl{10.1145/263326.263335}}
+
+
+\bibitem[Mohammadi et~al\mbox{.}(2026)]%
+        {mohammadi2026working}
+\bibfield{author}{\bibinfo{person}{Bardia Mohammadi}, \bibinfo{person}{Lars Klein}, \bibinfo{person}{Aman Chadha}, \bibinfo{person}{Akhil Arora}, {and} \bibinfo{person}{Laurent Bindschaedler}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{The Working Set of a Coding Agent: Coherence Debt in Repository-Scale Tasks}.
+\newblock
+\showeprint[arxiv]{2608.16630}~[cs.SE]
+
+
+\bibitem[Nguyen et~al\mbox{.}(2026)]%
+        {nguyen2026cliffcompaction}
+\bibfield{author}{\bibinfo{person}{Trang Nguyen}, \bibinfo{person}{Eulrang Cho}, \bibinfo{person}{Bingqing Chen}, {and} \bibinfo{person}{Tim Dettmers}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{CliffCompaction}: Cost-Efficient Compaction for Long-Horizon Coding Agents}.
+\newblock
+\showeprint[arxiv]{2609.26779}~[cs.AI]
+
+
+\bibitem[Nikolaou et~al\mbox{.}(2026)]%
+        {nikolaou2026camelot}
+\bibfield{author}{\bibinfo{person}{Elia Nikolaou}, \bibinfo{person}{Magnus~Wiik Eckhoff}, \bibinfo{person}{Robert Flood}, \bibinfo{person}{Gudmund Grov}, \bibinfo{person}{Vasileios Mavroeidis}, {and} \bibinfo{person}{David Aspinall}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{CaMeLoT}: {CaMeL} orchestrated with Temporal logic for static verification and liveness}.
+\newblock
+\showeprint[arxiv]{2609.18674}~[cs.CR]
+
+
+\bibitem[Packer et~al\mbox{.}(2023)]%
+        {packer2023memgpt}
+\bibfield{author}{\bibinfo{person}{Charles Packer}, \bibinfo{person}{Sarah Wooders}, \bibinfo{person}{Kevin Lin}, \bibinfo{person}{Vivian Fang}, \bibinfo{person}{Shishir~G. Patil}, \bibinfo{person}{Ion Stoica}, {and} \bibinfo{person}{Joseph~E. Gonzalez}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{{MemGPT}: Towards {LLM}s as Operating Systems}.
+\newblock
+\showeprint[arxiv]{2310.08560}~[cs.AI]
+
+
+\bibitem[Park and Choi(2026)]%
+        {park2026agent}
+\bibfield{author}{\bibinfo{person}{Hyundoo Park} {and} \bibinfo{person}{Byungho Choi}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{When Do Agent Loops Mistake Stagnation for Progress? Self-Evaluation Bias and Externally Grounded Verification in Long-Running Autonomous {LLM} Agent Loops}.
+\newblock
+\showeprint[arxiv]{2607.25152}~[cs.AI]
+
+
+\bibitem[Rafique and Bindschaedler(2026)]%
+        {rafique2026clawvm}
+\bibfield{author}{\bibinfo{person}{Mofasshara Rafique} {and} \bibinfo{person}{Laurent Bindschaedler}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{{ClawVM}: Harness-Managed Virtual Memory for Stateful Tool-Using {LLM} Agents}. In \bibinfo{booktitle}{\emph{Proceedings of the Sixth European Workshop on Machine Learning and Systems (EuroMLSys '26)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1--12}.
+\newblock
+\showeprint[arxiv]{2604.10352}~[cs.AI]
+\href{https://doi.org/10.1145/3805621.3807648}{doi:\nolinkurl{10.1145/3805621.3807648}}
+
+
+\bibitem[Rahardja et~al\mbox{.}(2025)]%
+        {rahardja2025agents}
+\bibfield{author}{\bibinfo{person}{Alfin~Wijaya Rahardja}, \bibinfo{person}{Junwei Liu}, \bibinfo{person}{Weitong Chen}, \bibinfo{person}{Zhenpeng Chen}, {and} \bibinfo{person}{Yiling Lou}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Can Agents Fix Agent Issues?}
+\newblock
+\showeprint[arxiv]{2505.20749}~[cs.AI]
+
+
+\bibitem[Randell(1975)]%
+        {randell1975system}
+\bibfield{author}{\bibinfo{person}{Brian Randell}.} \bibinfo{year}{1975}\natexlab{}.
+\newblock \showarticletitle{System structure for software fault tolerance}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Software Engineering}} \bibinfo{volume}{SE-1}, \bibinfo{number}{2} (\bibinfo{year}{1975}), \bibinfo{pages}{220--232}.
+\newblock
+\href{https://doi.org/10.1109/TSE.1975.6312842}{doi:\nolinkurl{10.1109/TSE.1975.6312842}}
+
+
+\bibitem[Ray(2026)]%
+        {ray2026enforced}
+\bibfield{author}{\bibinfo{person}{Shawn Ray}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{What Can Be Enforced? A Theory of Certified Runtime Safety for Tool-Using Agents}.
+\newblock
+\showeprint[arxiv]{2607.22868}~[cs.AI]
+
+
+\bibitem[Rombaut(2026)]%
+        {rombaut2026scaffold}
+\bibfield{author}{\bibinfo{person}{Benjamin Rombaut}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Inside the Scaffold: A Source-Code Taxonomy of Coding Agent Architectures}.
+\newblock
+\showeprint[arxiv]{2604.03515}~[cs.SE]
+
+
+\bibitem[Sadhuka et~al\mbox{.}(2025)]%
+        {sadhuka2025evaluator}
+\bibfield{author}{\bibinfo{person}{Shuvom Sadhuka}, \bibinfo{person}{Drew Prinster}, \bibinfo{person}{Clara Fannjiang}, \bibinfo{person}{Gabriele Scalia}, \bibinfo{person}{Bonnie Berger}, \bibinfo{person}{Aviv Regev}, {and} \bibinfo{person}{Hanchen Wang}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{E-valuator}: Reliable Agent Verifiers with Sequential Hypothesis Testing}.
+\newblock
+\showeprint[arxiv]{2512.03109}~[cs.LG]
+
+
+\bibitem[Saha(2026)]%
+        {saha2026delivery}
+\bibfield{author}{\bibinfo{person}{Swapnanil Saha}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Delivery, Not Storage: Cue-Anchored Working Memory as a Harness Property for Coding Agents}.
+\newblock
+\showeprint[arxiv]{2607.20972}~[cs.AI]
+
+
+\bibitem[Semenov and Dorofeev(2026)]%
+        {semenov2026compaction}
+\bibfield{author}{\bibinfo{person}{Andrew Semenov} {and} \bibinfo{person}{Svyatoslav Dorofeev}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Beyond Compaction: Structured Context Eviction for Long-Horizon Agents}.
+\newblock
+\showeprint[arxiv]{2606.11213}~[cs.CL]
+
+
+\bibitem[Song(2026)]%
+        {song2026cache}
+\bibfield{author}{\bibinfo{person}{Yan Song}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Cache-Aware Prompt Compression: A Two-Tier Cost Model for {LLM} {API} Caching}.
+\newblock
+\showeprint[arxiv]{2607.15516}~[cs.LG]
+
+
+\bibitem[Sun et~al\mbox{.}(2024)]%
+        {sun2024anvil}
+\bibfield{author}{\bibinfo{person}{Xudong Sun}, \bibinfo{person}{Wenjie Ma}, \bibinfo{person}{Jiawei~Tyler Gu}, \bibinfo{person}{Zicheng Ma}, \bibinfo{person}{Tej Chajed}, \bibinfo{person}{Jon Howell}, \bibinfo{person}{Andrea Lattuada}, \bibinfo{person}{Oded Padon}, \bibinfo{person}{Lalith Suresh}, \bibinfo{person}{Adriana Szekeres}, {and} \bibinfo{person}{Tianyin Xu}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{Anvil}: Verifying Liveness of Cluster Management Controllers}. In \bibinfo{booktitle}{\emph{18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)}}. \bibinfo{publisher}{USENIX Association}, \bibinfo{address}{Santa Clara, CA}, \bibinfo{pages}{649--666}.
+\newblock
+\urldef\tempurl%
+\url{https://www.usenix.org/conference/osdi24/presentation/sun-xudong}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Tirmazi et~al\mbox{.}(2026)]%
+        {tirmazi2026context}
+\bibfield{author}{\bibinfo{person}{Hayder Tirmazi}, \bibinfo{person}{Sam Markelon}, \bibinfo{person}{Allison Bishop}, {and} \bibinfo{person}{Michael Mitzenmacher}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Context Compaction Theory}.
+\newblock
+\showeprint[arxiv]{2608.01326}~[cs.DS]
+
+
+\bibitem[Wang et~al\mbox{.}(2026d)]%
+        {wang2026unreliable}
+\bibfield{author}{\bibinfo{person}{Boyang Wang}, \bibinfo{person}{Yunhan Wang}, {and} \bibinfo{person}{Yalun Wu}.} \bibinfo{year}{2026}\natexlab{d}.
+\newblock \bibinfo{title}{The Unreliable Progress Bar: Can {LLM} Agents Reliably Report Task Progress Throughout Execution?}
+\newblock
+\showeprint[arxiv]{2609.08589}~[cs.SE]
+
+
+\bibitem[Wang et~al\mbox{.}(2026a)]%
+        {wang2026fail}
+\bibfield{author}{\bibinfo{person}{Chenyu Wang}, \bibinfo{person}{Yunbo Lyu}, \bibinfo{person}{Junda He}, \bibinfo{person}{Zhou Yang}, \bibinfo{person}{Chenxing Zhong}, \bibinfo{person}{Yaniv Harel}, {and} \bibinfo{person}{David Lo}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for {SWE} Agentic Tasks}.
+\newblock
+\showeprint[arxiv]{2608.03222}~[cs.SE]
+
+
+\bibitem[Wang et~al\mbox{.}(2026b)]%
+        {wang2026agentspec}
+\bibfield{author}{\bibinfo{person}{Haoyu Wang}, \bibinfo{person}{Christopher~M. Poskitt}, {and} \bibinfo{person}{Jun Sun}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \showarticletitle{{AgentSpec}: Customizable Runtime Enforcement for Safe and Reliable {LLM} Agents}. In \bibinfo{booktitle}{\emph{Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering (ICSE '26)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{2938--2950}.
+\newblock
+\showeprint[arxiv]{2503.18666}~[cs.AI]
+\href{https://doi.org/10.1145/3744916.3764546}{doi:\nolinkurl{10.1145/3744916.3764546}}
+
+
+\bibitem[Wang et~al\mbox{.}(2026c)]%
+        {wang2026probguard}
+\bibfield{author}{\bibinfo{person}{Haoyu Wang}, \bibinfo{person}{Christopher~M. Poskitt}, \bibinfo{person}{Jiali Wei}, {and} \bibinfo{person}{Jun Sun}.} \bibinfo{year}{2026}\natexlab{c}.
+\newblock \showarticletitle{{ProbGuard}: Proactive Runtime Monitoring for {LLM} Agent Safety via Probabilistic Prediction}. In \bibinfo{booktitle}{\emph{Proceedings of the 41st IEEE/ACM International Conference on Automated Software Engineering (ASE '26)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{1470--1482}.
+\newblock
+\showeprint[arxiv]{2508.00500}~[cs.AI]
+\href{https://doi.org/10.1145/3832783.3837413}{doi:\nolinkurl{10.1145/3832783.3837413}}
+
+
+\bibitem[Wang et~al\mbox{.}(2026e)]%
+        {wang2026lost}
+\bibfield{author}{\bibinfo{person}{Zhiqi Wang}, \bibinfo{person}{Yichi Zhang}, \bibinfo{person}{Dongwon Lee}, \bibinfo{person}{Nathalie Baracaldo}, {and} \bibinfo{person}{Yuchen Yang}.} \bibinfo{year}{2026}\natexlab{e}.
+\newblock \bibinfo{title}{Lost in Context Compaction: When {LLM} Systems Drop Side Constraints}.
+\newblock
+\showeprint[arxiv]{2608.11242}~[cs.CL]
+
+
+\bibitem[Xia et~al\mbox{.}(2026)]%
+        {xia2026tracefix}
+\bibfield{author}{\bibinfo{person}{Shuren Xia}, \bibinfo{person}{Qiwei Li}, \bibinfo{person}{Taqiya Ehsan}, {and} \bibinfo{person}{Jorge Ortiz}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{TraceFix}: Repairing Agent Coordination Protocols with {TLA+} Counterexamples}.
+\newblock
+\showeprint[arxiv]{2605.07935}~[cs.AI]
+
+
+\bibitem[Xu et~al\mbox{.}(2026)]%
+        {xu2026tokenpilot}
+\bibfield{author}{\bibinfo{person}{Buqiang Xu}, \bibinfo{person}{Zirui Xue}, \bibinfo{person}{Dianmou Chen}, \bibinfo{person}{Chenyang Fu}, \bibinfo{person}{Chiyu Wu}, \bibinfo{person}{Caiying Huang}, \bibinfo{person}{Chen Jiang}, \bibinfo{person}{Jizhan Fang}, \bibinfo{person}{Xinle Deng}, \bibinfo{person}{Yijun Chen}, \bibinfo{person}{Yunzhi Yao}, \bibinfo{person}{Xuehai Wang}, \bibinfo{person}{Jin Shang}, \bibinfo{person}{Gong Yu}, {and} \bibinfo{person}{Ningyu Zhang}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{TokenPilot}: Cache-Efficient Context Management for {LLM} Agents}.
+\newblock
+\showeprint[arxiv]{2606.17016}~[cs.CL]
+
+
+\bibitem[Zhang et~al\mbox{.}(2026a)]%
+        {zhang2026engineering}
+\bibfield{author}{\bibinfo{person}{Ruixin Zhang}, \bibinfo{person}{Wuyang Dai}, \bibinfo{person}{Hung~Viet Pham}, \bibinfo{person}{Gias Uddin}, \bibinfo{person}{Jinqiu Yang}, {and} \bibinfo{person}{Song Wang}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{Engineering Pitfalls in {AI} Coding Tools: An Empirical Study of Bugs in {Claude Code}, {Codex}, and {Gemini CLI}}.
+\newblock
+\showeprint[arxiv]{2603.20847}~[cs.SE]
+
+
+\bibitem[Zhang et~al\mbox{.}(2025)]%
+        {zhang2025agent}
+\bibfield{author}{\bibinfo{person}{Shaokun Zhang}, \bibinfo{person}{Ming Yin}, \bibinfo{person}{Jieyu Zhang}, \bibinfo{person}{Jiale Liu}, \bibinfo{person}{Zhiguang Han}, \bibinfo{person}{Jingyang Zhang}, \bibinfo{person}{Beibin Li}, \bibinfo{person}{Chi Wang}, \bibinfo{person}{Huazheng Wang}, \bibinfo{person}{Yiran Chen}, {and} \bibinfo{person}{Qingyun Wu}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Which Agent Causes Task Failures and When? On Automated Failure Attribution of {LLM} Multi-Agent Systems}.
+\newblock
+\showeprint[arxiv]{2505.00212}~[cs.MA]
+
+
+\bibitem[Zhang et~al\mbox{.}(2026b)]%
+        {zhang2026understanding}
+\bibfield{author}{\bibinfo{person}{Xiaowen Zhang}, \bibinfo{person}{Hannuo Zhang}, {and} \bibinfo{person}{Shin~Hwei Tan}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Understanding Bugs in Modern Agentic Frameworks: A Study of Symptoms, Root Causes, and Triggering Conditions}.
+\newblock
+\showeprint[arxiv]{2604.08906}~[cs.SE]
+
+
+\bibitem[Zhu et~al\mbox{.}(2026a)]%
+        {zhu2026tracelab}
+\bibfield{author}{\bibinfo{person}{Kan Zhu}, \bibinfo{person}{Mathew Jacob}, \bibinfo{person}{Chenxi Ma}, \bibinfo{person}{Yi Pan}, \bibinfo{person}{Stephanie Wang}, \bibinfo{person}{Arvind Krishnamurthy}, {and} \bibinfo{person}{Baris Kasikci}.} \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{{TraceLab}: Characterizing Coding Agent Workloads for {LLM} Serving}.
+\newblock
+\showeprint[arxiv]{2606.30560}~[cs.LG]
+
+
+\bibitem[Zhu et~al\mbox{.}(2026b)]%
+        {zhu2026agent}
+\bibfield{author}{\bibinfo{person}{Xinxue Zhu}, \bibinfo{person}{Yanzhou Mu}, \bibinfo{person}{Xiaoyu Zhang}, \bibinfo{person}{Tianlin Li}, \bibinfo{person}{Chao Shen}, \bibinfo{person}{Chunrong Fang}, \bibinfo{person}{Yang Liu}, {and} \bibinfo{person}{Juan Zhai}.} \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Where Agent Frameworks Fall Short: Examining Functional Challenges and Usability Concerns}.
+\newblock
+\showeprint[arxiv]{2602.21806}~[cs.SE]
+
+
+\end{thebibliography}

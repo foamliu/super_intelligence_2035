@@ -1,0 +1,76 @@
+\section{相关工作}
+\label{sec:related}
+
+\paragraph{编码智能体及其工具框架的失败。}
+我们固定模型策略，以复现一类失败：其中某个工具框架操作
+在没有进展的情况下反复重复。经验研究编目了编码工具中的缺陷~\cite{zhang2026engineering}、
+模型--工具框架边界处的缺陷~\cite{chen2026understanding}、智能体软件与
+框架中的缺陷~\cite{zhu2026agent,zhang2026understanding,rahardja2025agents}以及多智能体
+系统中的缺陷~\cite{cemri2025multi}。其他工作将失败归因于轨迹~\cite{deshpande2025trail,zhang2025agent}。
+Islam 等~\cite{islam2026agents} 按类型、
+根因与组件对 1{,}268 条与缺陷相关的帖子及代码片段进行分类。Ehsani 等~\cite{ehsani2026coding} 解释为何智能体编写的拉取
+请求未被合并。Hasan 与 Biswas~\cite{hasan2026breaks} 从 185 项研究与 547 起事件中
+推导出运行安全失败的分类法。
+
+在 3{,}864 个缺陷的研究~\cite{zhang2026engineering} 与我们语料共有的 21 个议题（issue）中，
+5 个带有其「无限循环或递归」的根因，而其顶层类别中没有
+一类是此类问题。
+
+Ben Sghaier 等~\cite{bensghaier2026blame} 同样固定模型，并显示在某工具框架的 35 个发行版中，
+工具框架更新会改变智能体在 SWE-bench Verified 上的质量。他们
+将这些变化追溯到架构决策。我们从源码预测
+在脚本化策略下一个特定循环从何处开始。其他研究比较
+压缩与重试设计~\cite{rombaut2026scaffold,barbaste2026harness,liu2026dive}，或在
+轨迹中计数压缩次数~\cite{liu2026agentic,zhu2026tracelab}。
+
+\paragraph{测试智能体与检测循环。}
+AgentInspect~\cite{manke2026agentinspect} 为 LangChain 智能体生成覆盖引导的测试，模拟异常工具
+响应，并检测轨迹中的六类行为失败。我们编写协作模型回复以隔离
+工具框架设置的影响。George 等
+~\cite{george2026unsupervised} 使用轨迹结构与语义在无监督下检测无效循环。
+其他工作标记异常轨迹或重复调用~\cite{dubey2026real,bui2026building}，停止预测会
+失败的运行~\cite{sadhuka2025evaluator}，或重启失败的运行~\cite{wang2026fail}。由于智能体对自身
+进展的评估不可靠~\cite{park2026agent,wang2026unreliable}，我们的调速器统计外部
+进展迹象之间的压缩次数，其诊断会识别出可疑的配置故障。
+
+\paragraph{上界与运行时强制执行。}
+IAL-Scan~\cite{hou2026agents} 在智能体应用中发现没有有效上界的反馈路径，但排除了
+框架实现与语义性无进展。Bounded Loops~\cite{bhardwaj2026bounded}
+表明恢复按节点预算的修复边如何击败终止性。
+我们将该论证以及尺寸变化终止性~\cite{lee2001size} 应用于六个已发布
+工具框架中的护栏。在 OpenClaw 中，我们将重置隔离到成功回复上并移除了它。局部
+恢复上限随后停止了该循环（\S\ref{sec:repro}）。
+
+智能体运行时已被验证其安全性
+与恢复性~\cite{khan2026stop,khan2026verified,khan2026resume}。智能体协议用时序
+逻辑检查~\cite{xia2026tracefix,nikolaou2026camelot,allegrini2025formalizing}，而运行时强制执行约束
+动作~\cite{wang2026agentspec,chen2025shieldagent,miculicich2025veriguard,ray2026enforced}。ProbGuard~\cite{wang2026probguard}
+从在抽象智能体状态上学习的马尔可夫链预测安全违规。我们的调速器为未观察到进展的压缩轮次设定上界。活性也已在集群
+控制器上被证明~\cite{sun2024anvil}。
+
+\paragraph{上下文管理与记忆层次。}
+压缩设计让智能体自行压缩~\cite{li2026self}、验证摘要~\cite{chen2026slipstream}、
+结构化驱逐~\cite{semenov2026compaction}、保持被丢弃内容可寻址~\cite{dang2026addressable}或
+无损~\cite{ehrlich2026lcm}，或节省成本~\cite{nguyen2026cliffcompaction,cim2026parallel,xu2026tokenpilot,song2026cache,lumer2026break,khailo2026keeping}。
+经验研究测量压缩
+会丢失什么~\cite{liu2026context,wang2026lost,chen2026governance,saha2026delivery,min2026reliable,mohammadi2026working,mehrotra2026dude}。
+压缩理论~\cite{tirmazi2026context} 对单次压缩给出上界，而对重复压缩未作限定。
+
+Denning 的工作集模型将页面需求与可用
+内存关联起来~\cite{denning1968working,denning1970virtual,denning1980working}。在我们的设定中，压缩
+本身通过移除一个文件创造出下一次需求。即使文件都能装进窗口，
+触发阈值也可能使模型永远无法同时使用它们。
+
+继 MemGPT~\cite{packer2023memgpt} 之后，Pichay~\cite{mason2026missing} 解释了分页上下文中的驱逐与
+重新获取。其他系统学习分页策略~\cite{chen2026neural}。
+ClawVM~\cite{rafique2026clawvm} 在所需内容能以最低保真度容纳时排除故障。
+我们区分了脚本可以从中恢复的驱逐（引理~\ref{lem:feasibility}，情形 (3)）
+与阻碍完成的驱逐。该比较包含已完成工作记录的空间。
+我们使用特定发行版的测量来注册预测，之后才测试未见过的文件数量
+与大小（\S\ref{sec:onset}）。
+
+\paragraph{系统中的活锁与亚稳态。}
+接收活锁~\cite{mogul1997eliminating}、非协调
+检查点的多米诺效应~\cite{randell1975system,elnozahy2002survey}以及亚稳态
+失败~\cite{bronson2021metastable,huang2022metastable,isaacs2025analyzing,majumdar2026learning} 都涉及一种维持着本应被其管理的失败的机制。在 pi 与 Codex 中，我们把新会话与恢复会话之间的差异追溯到
+替换任务消息的摘要大小。

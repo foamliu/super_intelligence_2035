@@ -1,0 +1,81 @@
+\section{Empirical study}
+\label{sec:study}
+
+\textbf{RQ1} measures loop reports per issue and examines whether they persist after guard changes.
+Language models screened reports, audited precision and coded mechanisms. We report agreement
+between two model families.
+
+\paragraph{Issue selection.}
+We collected issues opened between 2025-01-01 and 2026-09-30 in the public trackers of 20 coding-agent harnesses
+for six classes of loops involving harness operations. We searched for compaction, continuation (nudges, stop hooks, goal modes), retry, repeated
+identical tool calls, recovery and resume, and re-injection. Class-specific queries returned 37{,}104 distinct issues
+and a rule-based filter kept 6{,}011. A language-model agent screened for harness operations repeated without progress.
+Written rules excluded incidental mentions, hypothetical cases, user resubmissions, repetition inside
+one reply and loops in interfaces, transport or installation. The corpus holds 2{,}452
+issues from 20 repositories (2{,}365 clusters after merging near-duplicates): 2{,}147 report an observed loop, 206
+request a fix and 99 report a guard that fired wrongly.
+
+A language-model agent read 60 issues in full, ten randomly chosen per class. Precision in this stratified
+audit sample is 85.0\% under a broad criterion (a self-management loop is described, possibly with weak evidence)
+and 61.7\% under a strict one (a harness mechanism is clearly the cause). It is highest for compaction (0.9 strict) and continuation (0.8) and lowest
+for repeated calls (0.4), where many reports are channel-delivery repeats. We therefore treat retry, repeated-call and
+recovery counts as upper bounds. Repeated identical calls form the largest class (1{,}110), followed by retry (727), compaction (476),
+re-injection (263), continuation (223) and recovery (121); Appendix~\ref{s:study} gives repository counts and the full guard timeline.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figs/fig_growth.pdf}
+\Description{Line charts of screened loop-related issues per 10,000 issues by quarter from 2025Q1 to 2026Q3, for
+all classes together and for each loop class.}
+\caption{Screened loop-related issues (all 2{,}452, including fix requests and guard misfires) per 10{,}000 issues
+opened in the same repositories and quarter: (a) all classes, (b) by class. An issue can belong to several classes,
+so the classes do not add up to the total.}
+\label{fig:growth}
+\end{figure}
+
+Reports grew faster than issue volume (Figure~\ref{fig:growth}).
+For each quarter we divide loop-related issues by all issues opened that quarter in the same repositories. The rate rose from 34.6 per 10{,}000 issues in 2025Q1 to 88.3 in 2026Q3, and from 34.6 to 77.4 when we count
+only the 2{,}147 reports of observed loops. Two classes drove the increase. Compaction loops rose from 2.5 to 18.2
+and retry loops from 2.5 to 27.0. Continuation, re-injection and recovery loops rose from zero. Repeated
+identical calls fell from 54.2 in 2025Q3 to 35.0, during the rollout of detectors for
+identical consecutive calls in most harnesses.
+
+\paragraph{Attributing loops to mechanisms.}
+Each coding sample holds ten random issues from each of the six classes, so that rare classes are represented. The
+first coding axis is the condition that sustains the loop, one of the five checks of Table~\ref{tab:certificate}
+with the first split in two. We ask whether the fixed content of every request (the \emph{floor})
+exceeds the threshold or the next action's inputs (the \emph{working set}) fail to fit. Other causes
+are summaries that fail to shrink, inaccurate size estimates, unbounded corrective actions and loss of
+the list of completed subgoals (\emph{frontier amnesia}). Causes outside the checklist, such as repetition intrinsic to the model, are allowed. The
+second axis records whether two or more harness mechanisms drive each other.
+
+A Claude-family agent and a GPT-family model independently coded every sampled issue with a written codebook. After a first
+sample of 60 issues we added two rules. The primary condition is the one whose repair alone stops
+the loop. Repetition that no harness mechanism re-issues is intrinsic to the model.
+On a fresh sample of 60, Cohen's agreement statistic on the first axis rose from $\kappa = 0.50$ to $\kappa = 0.72$ (78\%), and on the second it was $\kappa = 0.50$.
+
+The Claude-family coder found enough detail to classify 53 issues and attributed 38 to a harness
+condition (72\%). The GPT-family coder classified 48 and attributed 38 to the harness (79\%).
+The overlap alone covers a majority of the full sample (\S\ref{sec:intro}).
+Other causes included model repetition and concurrency bugs, mainly in repeated calls and re-injection.
+Among the 47 issues on which the coders agree, the most frequent condition
+is a corrective action re-issued without an effective bound (20), for example a failed compaction retried on every
+turn because its failure counter is never checked. Misreading follows (8), for example a guard that re-checks with a
+local token estimate while the trigger uses the provider's count; half of the sampled continuation loops are of this
+kind. A floor above the threshold and frontier amnesia appear twice each. In 7 issues both coders find two or more
+harness mechanisms driving each other. This axis counts only harness mechanisms, so the compaction--re-read
+interaction of \S\ref{sec:testing} counts as one. Appendix~\ref{s:study} gives examples.
+
+\paragraph{Reports after a guard change.}
+From changelogs, releases and commits of five harnesses we identified guards added between May 2025 and
+September 2026, such as circuit breakers after repeated compaction failures, caps on retries and stop-hook blocks,
+de-duplication of re-injected instruction files, and detectors for repeated tool calls (Appendix~\ref{s:study}). For 46 guards
+we compared equal periods of three weeks to 90 days on either side of the change date. Nine had no report of the targeted class
+before the change and at least one afterwards. For the other 37, the rate per issue rose by more than 25\% for 14,
+stayed between 0.8 and 1.25 times its earlier value for 16, and fell by more than 20\% for 7. In all, 13 of the 46
+guards had a strictly lower rate afterwards. Usage and guard misfires can themselves affect these counts
+(\S\ref{sec:threats}). Reports filed after the release of one thrashing detector quote its own message.
+
+\noindent\textbf{Answer to RQ1.} Loop-related issues rose from 34.6 to 88.3 per 10{,}000 issues, and
+all 46 changes with enough follow-up had subsequent reports of the targeted class.
+These counts cannot tell us how many loops the guards prevented.

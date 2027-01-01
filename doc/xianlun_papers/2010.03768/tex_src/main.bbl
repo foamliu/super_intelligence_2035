@@ -1,0 +1,361 @@
+\begin{thebibliography}{}
+
+\bibitem[Adhikari et~al., 2020]{adhikari2020gata}
+Adhikari, A., Yuan, X., C\^ot\'{e}, M.-A., Zelinka, M., Rondeau, M.-A.,
+  Laroche, R., Poupart, P., Tang, J., Trischler, A., and Hamilton, W.~L.
+  (2020).
+\newblock Learning dynamic belief graphs to generalize on text-based games.
+\newblock In {\em Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[Ammanabrolu and Hausknecht, 2020]{ammanabrolu2020graph}
+Ammanabrolu, P. and Hausknecht, M. (2020).
+\newblock Graph constrained reinforcement learning for natural language action
+  spaces.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Anderson et~al., 2018a]{anderson2018vision}
+Anderson, P., Wu, Q., Teney, D., Bruce, J., Johnson, M., S{\"u}nderhauf, N.,
+  Reid, I., Gould, S., and van~den Hengel, A. (2018a).
+\newblock Vision-and-language navigation: Interpreting visually-grounded
+  navigation instructions in real environments.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Anderson et~al., 2018b]{mattersim}
+Anderson, P., Wu, Q., Teney, D., Bruce, J., Johnson, M., S{\"u}nderhauf, N.,
+  Reid, I., Gould, S., and van~den Hengel, A. (2018b).
+\newblock {Vision-and-Language Navigation}: Interpreting visually-grounded
+  navigation instructions in real environments.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}.
+
+\bibitem[Antol et~al., 2015]{VQA}
+Antol, S., Agrawal, A., Lu, J., Mitchell, M., Batra, D., Zitnick, C.~L., and
+  Parikh, D. (2015).
+\newblock {VQA}: {V}isual {Q}uestion {A}nswering.
+\newblock In {\em International Conference on Computer Vision (ICCV)}.
+
+\bibitem[Asai and Fukunaga, 2017]{asai2017classical}
+Asai, M. and Fukunaga, A. (2017).
+\newblock Classical planning in deep latent space: Bridging the
+  subsymbolic-symbolic boundary.
+\newblock {\em arXiv preprint arXiv:1705.00154}.
+
+\bibitem[Ba et~al., 2016]{ba16layernorm}
+Ba, L.~J., Kiros, J.~R., and Hinton, G.~E. (2016).
+\newblock Layer normalization.
+\newblock {\em CoRR}, abs/1607.06450.
+
+\bibitem[Banks et~al., 2020]{banks2020linguistic}
+Banks, B., Wingfield, C., and Connell, L. (2020).
+\newblock Linguistic distributional knowledge and sensorimotor grounding both
+  contribute to semantic category production.
+
+\bibitem[Bisk et~al., 2020]{Bisk2020}
+Bisk, Y., Holtzman, A., Thomason, J., Andreas, J., Bengio, Y., Chai, J.,
+  Lapata, M., Lazaridou, A., May, J., Nisnevich, A., Pinto, N., and Turian, J.
+  (2020).
+\newblock {Experience Grounds Language}.
+\newblock In {\em Empirical Methods in Natural Language Processing}.
+
+\bibitem[Chevalier-Boisvert et~al., 2019]{babyai_iclr19}
+Chevalier-Boisvert, M., Bahdanau, D., Lahlou, S., Willems, L., Saharia, C.,
+  Nguyen, T.~H., and Bengio, Y. (2019).
+\newblock Baby{AI}: First steps towards grounded language learning with a human
+  in the loop.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Cho et~al., 2014]{cho2014gru}
+Cho, K., van Merri{\"e}nboer, B., Gulcehre, C., Bahdanau, D., Bougares, F.,
+  Schwenk, H., and Bengio, Y. (2014).
+\newblock Learning phrase representations using {RNN} encoder{--}decoder for
+  statistical machine translation.
+\newblock In {\em Proceedings of the 2014 Conference on Empirical Methods in
+  Natural Language Processing ({EMNLP})}.
+
+\bibitem[C\^ot\'e et~al., 2018]{cote18textworld}
+C\^ot\'e, M.-A., K\'ad\'ar, A., Yuan, X., Kybartas, B., Barnes, T., Fine, E.,
+  Moore, J., Tao, R.~Y., Hausknecht, M., Asri, L.~E., Adada, M., Tay, W., and
+  Trischler, A. (2018).
+\newblock Textworld: A learning environment for text-based games.
+\newblock {\em CoRR}, abs/1806.11532.
+
+\bibitem[Das et~al., 2018]{embodiedqa}
+Das, A., Datta, S., Gkioxari, G., Lee, S., Parikh, D., and Batra, D. (2018).
+\newblock {E}mbodied {Q}uestion {A}nswering.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR)}.
+
+\bibitem[Dove, 2014]{dove2014thinking}
+Dove, G. (2014).
+\newblock Thinking in words: language as an embodied medium of thought.
+\newblock {\em Topics in cognitive science}, 6(3):371--389.
+
+\bibitem[Gehrmann et~al., 2018]{gehrmann2018bottom}
+Gehrmann, S., Deng, Y., and Rush, A. (2018).
+\newblock Bottom-up abstractive summarization.
+\newblock In {\em Proceedings of the 2018 Conference on Empirical Methods in
+  Natural Language Processing}.
+
+\bibitem[Gordon et~al., 2018]{gordon2018iqa}
+Gordon, D., Kembhavi, A., Rastegari, M., Redmon, J., Fox, D., and Farhadi, A.
+  (2018).
+\newblock Iqa: Visual question answering in interactive environments.
+\newblock In {\em Computer Vision and Pattern Recognition (CVPR), 2018 IEEE
+  Conference on}.
+
+\bibitem[Gulcehre et~al., 2016]{gulcehre2016pointing}
+Gulcehre, C., Ahn, S., Nallapati, R., Zhou, B., and Bengio, Y. (2016).
+\newblock Pointing the unknown words.
+\newblock In {\em Proceedings of the 54th Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers)}.
+
+\bibitem[Ha and Schmidhuber, 2018]{ha2018worldmodels}
+Ha, D. and Schmidhuber, J. (2018).
+\newblock Recurrent world models facilitate policy evolution.
+\newblock In {\em Advances in Neural Information Processing Systems 31}.
+
+\bibitem[Hausknecht and Stone, 2015]{hausknecht2015deep}
+Hausknecht, M. and Stone, P. (2015).
+\newblock Deep recurrent q-learning for partially observable mdps.
+\newblock {\em arXiv preprint arXiv:1507.06527}.
+
+\bibitem[Hausknecht et~al., 2020]{hausknecht19}
+Hausknecht, M.~J., Ammanabrolu, P., C{\^o}t{\'e}, M.-A., and Yuan, X. (2020).
+\newblock Interactive fiction games: A colossal adventure.
+\newblock In {\em AAAI}.
+
+\bibitem[He et~al., 2017]{he2017mask}
+He, K., Gkioxari, G., Doll{\'a}r, P., and Girshick, R. (2017).
+\newblock Mask r-cnn.
+\newblock In {\em Proceedings of the IEEE international conference on computer
+  vision}.
+
+\bibitem[He et~al., 2016]{he2016deep}
+He, K., Zhang, X., Ren, S., and Sun, J. (2016).
+\newblock Deep residual learning for image recognition.
+\newblock In {\em Proceedings of the IEEE conference on computer vision and
+  pattern recognition}.
+
+\bibitem[Helmert, 2006]{helmert-jair2006}
+Helmert, M. (2006).
+\newblock The {Fast} {Downward} planning system.
+\newblock {\em Journal of Artificial Intelligence Research}.
+
+\bibitem[Hu et~al., 2019]{hu2019}
+Hu, H., Yarats, D., Gong, Q., Tian, Y., and Lewis, M. (2019).
+\newblock Hierarchical decision making by generating and following natural
+  language instructions.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[Hu et~al., 2017]{hu2017modeling}
+Hu, R., Rohrbach, M., Andreas, J., Darrell, T., and Saenko, K. (2017).
+\newblock Modeling relationships in referential expressions with compositional
+  modular networks.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Jiang et~al., 2019]{jiang2019language}
+Jiang, Y., Gu, S.~S., Murphy, K.~P., and Finn, C. (2019).
+\newblock Language as an abstraction for hierarchical deep reinforcement
+  learning.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[Johnson et~al., 2017]{johnson2017clevr}
+Johnson, J., Hariharan, B., van~der Maaten, L., Fei-Fei, L., Zitnick, C.~L.,
+  and Girshick, R. (2017).
+\newblock Clevr: A diagnostic dataset for compositional language and elementary
+  visual reasoning.
+\newblock In {\em CVPR}.
+
+\bibitem[Johnson et~al., 2016]{johnson2016densecap}
+Johnson, J., Karpathy, A., and Fei-Fei, L. (2016).
+\newblock Densecap: Fully convolutional localization networks for dense
+  captioning.
+\newblock In {\em Proceedings of the IEEE conference on computer vision and
+  pattern recognition}.
+
+\bibitem[Kaelbling and Lozano-P{\'e}rez, 2011]{kaelbling2011hierarchical}
+Kaelbling, L.~P. and Lozano-P{\'e}rez, T. (2011).
+\newblock Hierarchical task and motion planning in the now.
+\newblock In {\em 2011 IEEE International Conference on Robotics and
+  Automation}, pages 1470--1477. IEEE.
+
+\bibitem[Kingma and Ba, 2014]{kingma14adam}
+Kingma, D.~P. and Ba, J. (2014).
+\newblock Adam: A method for stochastic optimization.
+\newblock {\em arXiv preprint arXiv:1412.6980}.
+
+\bibitem[Kolve et~al., 2017]{kolve2017ai2}
+Kolve, E., Mottaghi, R., Han, W., VanderBilt, E., Weihs, L., Herrasti, A.,
+  Gordon, D., Zhu, Y., Gupta, A., and Farhadi, A. (2017).
+\newblock Ai2-thor: An interactive 3d environment for visual ai.
+\newblock {\em arXiv preprint arXiv:1712.05474}.
+
+\bibitem[Konidaris et~al., 2018]{konidaris2018skills}
+Konidaris, G., Kaelbling, L.~P., and Lozano-Perez, T. (2018).
+\newblock From skills to symbols: Learning symbolic representations for
+  abstract high-level planning.
+\newblock {\em Journal of Artificial Intelligence Research}, 61:215--289.
+
+\bibitem[Kulkarni et~al., 2015]{kulkarni2015deep}
+Kulkarni, T.~D., Whitney, W.~F., Kohli, P., and Tenenbaum, J. (2015).
+\newblock Deep convolutional inverse graphics network.
+\newblock In {\em Advances in neural information processing systems}.
+
+\bibitem[K{\"u}ttler et~al., 2020]{kuttler2020nethack}
+K{\"u}ttler, H., Nardelli, N., Miller, A.~H., Raileanu, R., Selvatici, M.,
+  Grefenstette, E., and Rockt{\"a}schel, T. (2020).
+\newblock The nethack learning environment.
+
+\bibitem[Lin et~al., 2014]{lin2014microsoft}
+Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D.,
+  Doll{\'a}r, P., and Zitnick, C.~L. (2014).
+\newblock Microsoft coco: Common objects in context.
+\newblock In {\em European conference on computer vision}.
+
+\bibitem[Lu et~al., 2019]{lu2019vilbert}
+Lu, J., Batra, D., Parikh, D., and Lee, S. (2019).
+\newblock Vilbert: Pretraining task-agnostic visiolinguistic representations
+  for vision-and-language tasks.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[MacMahon et~al., 2006]{macmahon:aaai06}
+MacMahon, M., Stankiewicz, B., and Kuipers, B. (2006).
+\newblock Walk the talk: Connecting language, knowledge, and action in route
+  instructions.
+\newblock In {\em Proceedings of the 21st National Conference on Artificial
+  Intelligence (AAAI-2006)}.
+
+\bibitem[Marzoev et~al., 2020]{marzoev2020unnatural}
+Marzoev, A., Madden, S., Kaashoek, M.~F., Cafarella, M., and Andreas, J.
+  (2020).
+\newblock Unnatural language processing: Bridging the gap between synthetic and
+  natural language data.
+\newblock {\em arXiv preprint arXiv:2004.13645}.
+
+\bibitem[McDermott et~al., 1998]{mcdermott1998pddl}
+McDermott, D., Ghallab, M., Howe, A., Knoblock, C., Ram, A., Veloso, M., Weld,
+  D., and Wilkins, D. (1998).
+\newblock Pddl-the planning domain definition language.
+
+\bibitem[Narasimhan et~al., 2018]{narasimhanJAIR2018}
+Narasimhan, K., Barzilay, R., and Jaakkola, T. (2018).
+\newblock Grounding language for transfer in deep reinforcement learning.
+\newblock {\em JAIR}, 63(1):849–874.
+
+\bibitem[Press and Wolf, 2016]{press2016using}
+Press, O. and Wolf, L. (2016).
+\newblock Using the output embedding to improve language models.
+\newblock {\em arXiv preprint arXiv:1608.05859}.
+
+\bibitem[Reddy et~al., 1977]{reddy1977speech}
+Reddy, D.~R. et~al. (1977).
+\newblock Speech understanding systems: A summary of results of the five-year
+  research effort.
+\newblock {\em Department of Computer Science. Camegie-Mell University,
+  Pittsburgh, PA}, 17.
+
+\bibitem[Ross et~al., 2011]{ross2011reduction}
+Ross, S., Gordon, G., and Bagnell, D. (2011).
+\newblock A reduction of imitation learning and structured prediction to
+  no-regret online learning.
+\newblock In {\em Proceedings of the fourteenth international conference on
+  artificial intelligence and statistics}.
+
+\bibitem[Sanh et~al., 2019]{sanh2019distilbert}
+Sanh, V., Debut, L., Chaumond, J., and Wolf, T. (2019).
+\newblock Distilbert, a distilled version of bert: smaller, faster, cheaper and
+  lighter.
+\newblock {\em arXiv preprint arXiv:1910.01108}.
+
+\bibitem[Schwartz et~al., 2019]{schwartz2019language}
+Schwartz, E., Tennenholtz, G., Tessler, C., and Mannor, S. (2019).
+\newblock Language is power: Representing states using natural language in
+  reinforcement learning.
+
+\bibitem[Sharma et~al., 2017]{sharma2017relevance}
+Sharma, S., Asri, L.~E., Schulz, H., and Zumer, J. (2017).
+\newblock Relevance of unsupervised metrics in task-oriented dialogue for
+  evaluating natural language generation.
+\newblock {\em arXiv preprint arXiv:1706.09799}.
+
+\bibitem[Shridhar et~al., 2020]{ALFRED20}
+Shridhar, M., Thomason, J., Gordon, D., Bisk, Y., Han, W., Mottaghi, R.,
+  Zettlemoyer, L., and Fox, D. (2020).
+\newblock Alfred: A benchmark for interpreting grounded instructions for
+  everyday tasks.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pages 10740--10749.
+
+\bibitem[Sun et~al., 2019]{sun2019videobert}
+Sun, C., Myers, A., Vondrick, C., Murphy, K., and Schmid, C. (2019).
+\newblock Videobert: A joint model for video and language representation
+  learning.
+\newblock In {\em Proceedings of the IEEE International Conference on Computer
+  Vision}.
+
+\bibitem[Tang et~al., 2020]{tang2020unbiased}
+Tang, K., Niu, Y., Huang, J., Shi, J., and Zhang, H. (2020).
+\newblock Unbiased scene graph generation from biased training.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Todorov et~al., 2012]{todorov2012mujoco}
+Todorov, E., Erez, T., and Tassa, Y. (2012).
+\newblock Mujoco: A physics engine for model-based control.
+\newblock In {\em 2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}.
+
+\bibitem[Vaswani et~al., 2017]{vaswani17transformer}
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A.~N.,
+  Kaiser, L.~u., and Polosukhin, I. (2017).
+\newblock Attention is all you need.
+\newblock In {\em Advances in Neural Information Processing Systems 30}.
+
+\bibitem[Wang et~al., 2019]{wang2019reinforced}
+Wang, X., Huang, Q., Celikyilmaz, A., Gao, J., Shen, D., Wang, Y.-F., Wang,
+  W.~Y., and Zhang, L. (2019).
+\newblock Reinforced cross-modal matching and self-supervised imitation
+  learning for vision-language navigation.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Wu et~al., 2017]{wu2017learning}
+Wu, J., Lu, E., Kohli, P., Freeman, B., and Tenenbaum, J. (2017).
+\newblock Learning to see physics via visual de-animation.
+\newblock In {\em Advances in Neural Information Processing Systems}.
+
+\bibitem[Yu et~al., 2018a]{yu18qanet}
+Yu, A.~W., Dohan, D., Le, Q., Luong, T., Zhao, R., and Chen, K. (2018a).
+\newblock Fast and accurate reading comprehension by combining self-attention
+  and convolution.
+\newblock In {\em International Conference on Learning Representations}.
+
+\bibitem[Yu et~al., 2018b]{yu2018mattnet}
+Yu, L., Lin, Z., Shen, X., Yang, J., Lu, X., Bansal, M., and Berg, T.~L.
+  (2018b).
+\newblock Mattnet: Modular attention network for referring expression
+  comprehension.
+\newblock In {\em Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}.
+
+\bibitem[Yuan et~al., 2018]{yuan2018counting}
+Yuan, X., C{\^o}t{\'e}, M.-A., Sordoni, A., Laroche, R., Combes, R. T.~d.,
+  Hausknecht, M., and Trischler, A. (2018).
+\newblock Counting to explore and generalize in text-based games.
+\newblock {\em arXiv preprint arXiv:1806.11525}.
+
+\bibitem[Zhong et~al., 2020]{zhong2020rtfm}
+Zhong, V., Rocktäschel, T., and Grefenstette, E. (2020).
+\newblock {RTFM}: Generalising to novel environment dynamics via reading.
+\newblock In {\em ICLR}.
+
+\bibitem[Zhu et~al., 2017]{zhu17}
+Zhu, Y., Gordon, D., Kolve, E., Fox, D., Fei{-}Fei, L., Gupta, A., Mottaghi,
+  R., and Farhadi, A. (2017).
+\newblock Visual semantic planning using deep successor representations.
+\newblock In {\em {IEEE} International Conference on Computer Vision, {ICCV}
+  2017, Venice, Italy, October 22-29, 2017}.
+
+\end{thebibliography}

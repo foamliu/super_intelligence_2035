@@ -1,0 +1,106 @@
+\documentclass[acmsmall,screen,nonacm]{acmart}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\newcommand{\sys}{\textsc{LoopLab}\xspace}
+
+\usepackage{enumitem}
+\setlength{\emergencystretch}{2em}
+
+% Environments and notation for the proofs in the appendices.
+\theoremstyle{acmplain}
+\newcommand{\presultname}{}
+\newtheorem*{presultinner}{\presultname}
+\newenvironment{presult}[1]{\renewcommand{\presultname}{#1}\begin{presultinner}}{\end{presultinner}}
+\newtheorem{alemma}{Lemma}[section]
+\renewcommand{\thealemma}{\thesection.\arabic{alemma}}
+\newtheorem{acorollary}[alemma]{Corollary}
+\newtheorem{aproposition}[alemma]{Proposition}
+\newtheorem{atheorem}[alemma]{Theorem}
+\theoremstyle{acmdefinition}
+\newtheorem{adefinition}[alemma]{Definition}
+\newtheorem{aexample}[alemma]{Example}
+\newtheorem{aremark}[alemma]{Remark}
+
+\newcommand{\dn}{{\downarrow}}
+\newcommand{\up}{{\uparrow}}
+\newcommand{\Inc}{\mathrm{Inc}}
+\newcommand{\mx}{\max}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\Pr}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\Dec}{\mathrm{Dec}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\src}{\mathrm{src}}
+\newcommand{\tgt}{\mathrm{tgt}}
+\newcommand{\impl}{\textsuperscript{\upshape\textsc{key}}}
+
+
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Sans CJK SC]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\AtBeginDocument{\renewcommand{\refname}{参考文献}\renewcommand{\abstractname}{摘要}\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}}
+
+\begin{document}
+
+\title{LLM 智能体工具框架中的自致活锁}
+
+\author{Xin Xu}
+\affiliation{\institution{Carnegie Mellon University}\city{Pittsburgh}\state{PA}\country{USA}}
+\email{xuxin@cmu.edu}
+\author{Yuxiang Liu}
+\affiliation{\institution{San Francisco State University}\city{San Francisco}\state{CA}\country{USA}}
+\author{Yang Liu}
+\affiliation{\institution{San Francisco State University}\city{San Francisco}\state{CA}\country{USA}}
+\author{Jiayu Lu}
+\affiliation{\institution{Carnegie Mellon University}\city{Pittsburgh}\state{PA}\country{USA}}
+
+\begin{abstract}
+编码智能体可以读取它需要的每一个文件，却始终无法同时看到它们。它的工具框架调用语言模型并运行其工具。
+为了缩短对话，工具框架用摘要替换较早的消息。这种压缩可能丢弃模型所需的某个文件。再次读取该文件可能触发另一次压缩，
+从而丢弃另一个文件。我们用一个脚本替换模型：该脚本读取缺失的文件，并在文件齐备时立即行动。
+我们把连这个脚本也会陷入的循环称为自致活锁（self-induced livelock）。我们的分析表明，当摘要中已完成步骤的列表
+给下一步留下的空间过小时，循环就会发生。根据工具框架代码与校准运行中测得的请求大小，我们预测了哪些设置能让脚本完成。
+在测试新文件数量或大小之前预先登记的预测与 62 个结果中的 60 个相符。我们在六个已发布工具框架的选定设置上复现了循环。
+其中四个一直循环到我们的计时器到期（pi 工具框架为 180 秒）。另外两个在超大请求后的智能体步数或重试次数上触及上限。
+在一次运行中，Hermes 工具框架发送了 1.32 亿 input token（词片段）却没有任何结果。我们的监视器寻找来自未见工具调用的新文本，
+或具有新工具与参数组合的写入。在留出设置上，它停止了全部 48 个脚本化循环，并放行了全部 48 个对照运行。
+在循环上，它转发的 token 比无护栏运行少 86.8\% 到 99.8\%。此外，我们改变了 pi 执行压缩的大小阈值。
+参考值是脚本最后一次读取后 pi 的大小估计。GPT-5-mini 在该参考值以下的 40 次运行中有 11 次一直循环到被停止，
+在该参考值以上的 40 次中则为 0 次。在 20 个工具框架中，一个语言模型将 6{,}011 份议题报告中的 2{,}452 份分类为与循环相关。
+它们在全部议题中的占比从 2025Q1 到 2026Q3 增加了一倍多。在对循环限制做出的 46 项变更中（每项至少有 3 周跟进），
+每一项变更之后都有用户报告了针对性的循环类型。
+\end{abstract}
+
+\keywords{大语言模型（LLM）智能体, 智能体工具框架, 上下文压缩, 活性, 活锁, 基于模型的测试}
+
+\maketitle
+
+\input{sec_intro}
+\input{sec_background}
+\input{sec_study}
+\input{sec_model}
+\input{sec_testing}
+\input{sec_governor}
+\input{sec_tail_a}
+\input{sec_related}
+\input{sec_tail_b}
+
+\input{main.bbl}
+
+\clearpage
+\appendix
+\input{appendices}
+
+\end{document}

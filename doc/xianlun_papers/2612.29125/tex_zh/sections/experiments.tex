@@ -1,0 +1,138 @@
+\section{实验}\label{sec:experiments}
+
+\subsection{研究问题}\label{sec:rqs}
+
+
+我们评测使用我们的证明基座编写 Verus 已验证 Rust CUDA 核函数的编码智能体，并提出四个问题。
+\begin{itemize}
+  \item \textbf{RQ1（有效性）。} 编码智能体产出被我们评分器\emph{已确认}的、带 Verus 证明的 Rust CUDA 核函数的频率如何？
+  \item \textbf{RQ2（成本）。} 编码智能体产出一个\emph{已验证}的核函数需要多少次\emph{验证器}调用？
+  \item \textbf{RQ3（失败）。} 智能体的证明失败在哪些义务上？
+  \item \textbf{RQ4（可信性）。} 是什么使工具框架生成的核函数值得信赖？
+\end{itemize}
+
+
+\subsection{实验设置}\label{sec:setup}
+
+
+
+\paragraph{任务}
+我们使用 KernelBench Level~1 的 100 个任务中的 30 个，分为五组：逐元素运算、矩阵乘法、归约、损失和卷积（表~\ref{tab:rq1}）。我们选择它们作为神经网络的基本构件，并预期它们的证明义务各不相同。每个任务的规约均由两人独立审阅（第~\ref{sec:tasks}~节），KernelBench 与 KernelBench-Verified 的测试在我们的 GPU 上以各任务的原始输入形状运行。
+我们在单块 NVIDIA GeForce RTX 3070（8\,GiB 显存）上评分，CUDA~13.0，Verus 0.2026.10.18。
+
+\paragraph{智能体}
+我们评测四个智能体：两个智能体程序，各配两个模型，推理强度均为中等。它们是 Claude Code~\cite{anthropic2026claudecode} 2.1.322 配 Claude Opus 5.5 与 Claude Sonnet 5.5，以及 Codex~\cite{openai2026codex} 0.167.1 配 gpt-6.1-sol 与 gpt-6.1-terra；我们称它们为 opus、sonnet、sol 和 terra。每个程序按其发布形态运行，因此我们比较的单位是一个智能体系统：固定版本的一个程序配一个模型。
+
+\paragraph{会话}
+一次\emph{会话}是一个智能体对一个任务的一次尝试。每个智能体对 30 个任务各尝试一次，顺序按固定种子对每个智能体打乱，因此每个智能体有 30 次会话，每次会话至多有 10 次\emph{验证器}调用。每个智能体收到相同的提示。
+
+\paragraph{隔离}
+每次会话都在一个沙箱中进行（图~\ref{fig:pipeline}），使其结果只取决于智能体、任务和我们的\emph{验证器}。每次会话使用全新的容器和家目录，不从前序会话带入任何内容。容器唯一的网络通路是一个记录日志的代理，只放行智能体的模型服务和\emph{验证器}；网页搜索和页面抓取被禁用，因此智能体无法查找现成解。容器中没有 Rust 编译器、Verus 或 Python，因此对核函数的每项检查都通过\emph{验证器}进行，它记录每次调用并执行预算。一个在容器内运行的脚本化智能体确认没有其他东西可访问或已安装。
+
+
+\subsection{\textbf{(RQ1)} 工具框架有效性}\label{sec:rq1}
+
+
+\paragraph{协议}
+对每个智能体和任务，我们以其第十次\emph{验证器}调用时的核函数为答案，若它更早停止则以其留下的核函数为答案。我们用第~1--3~阶段对每个答案评分，仅对\emph{已验证}的答案统计第~4--7~阶段的结果，并报告\emph{已验证}与\emph{已确认}的答案数（第~\ref{sec:grading}~节）。作为阳性对照，30 个参考核函数以同样的方式评分。
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.6cm,
+  xmin=0.7, xmax=10.3, ymin=0, ymax=104,
+  xtick={1,...,10}, ytick={0,25,50,75,100},
+  xlabel={\emph{验证器}调用次数}, ylabel={被接受任务比例 (\%)},
+  label style={font=\footnotesize}, tick label style={font=\footnotesize},
+  grid=major, grid style={gray!20},
+  legend style={font=\scriptsize, at={(0.5,-0.36)}, anchor=north, draw=none, legend columns=2,
+    /tikz/every even column/.append style={column sep=8pt}},
+  every axis plot/.append style={thick, mark size=1.6pt},
+]
+\addplot[color=violet, mark=*] coordinates
+  {(1,0.0)(2,3.3)(3,33.3)(4,56.7)(5,80.0)(6,90.0)(7,96.7)(8,96.7)(9,100.0)(10,100.0)};
+\addlegendentry{opus}
+\addplot[color=violet!55, mark=o, dashed] coordinates
+  {(1,0.0)(2,0.0)(3,0.0)(4,0.0)(5,13.3)(6,26.7)(7,40.0)(8,46.7)(9,60.0)(10,73.3)};
+\addlegendentry{sonnet}
+\addplot[color=teal, mark=square*] coordinates
+  {(1,0.0)(2,0.0)(3,0.0)(4,10.0)(5,16.7)(6,33.3)(7,63.3)(8,66.7)(9,80.0)(10,93.3)};
+\addlegendentry{sol}
+\addplot[color=teal!55, mark=square, dashed] coordinates
+  {(1,0.0)(2,0.0)(3,0.0)(4,0.0)(5,3.3)(6,10.0)(7,16.7)(8,33.3)(9,40.0)(10,46.7)};
+\addlegendentry{terra}
+\end{axis}
+\end{tikzpicture}
+\caption{在每次调用时\emph{验证器}已接受的 30 个任务的比例，预算为 10 次调用。}
+\label{fig:calls}
+\end{figure}
+
+
+\paragraph{发现}
+表~\ref{tab:rq1} 给出结果；全部 30 个参考核函数都是\emph{已确认}的。即使有证明基座，智能体也很少能一次性写出通过验证的证明：sonnet 和 terra 在第五次\emph{验证器}调用之前都没有被接受的核函数（图~\ref{fig:calls}）。\textbf{产出一个\emph{已验证}的 Rust CUDA 核函数需要的不仅仅是智能体和 Verus，而据我们所知，CuVerFlo 是首个填补这一空白的工具框架。} 借助它，opus 和 sol 分别在 30 个任务中的 30 个和 28 个上产出了\emph{已确认}的核函数，这表明 Verus 可以被扩展用于验证 Rust CUDA 核函数。这与 Browne 等人的工作相一致——在他们的研究中 Claude Opus 5 证明了其全部 30 个核函数与 PyTorch 程序在 Lean 中等价，尽管设置有所不同~\cite{browne2026velvetvercors}。然而，由于每个智能体对每个任务只尝试一次，这些结果并未确立成功率的稳定性。
+
+
+\subsection{\textbf{(RQ2)} 验证成本}\label{sec:rq2}
+
+\begin{table}[t]
+\centering
+\caption{按任务组统计的已确认答案，以数量和占该组 $n$ 个任务的百分比表示。}
+\label{tab:rq1}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{Claude Code 2.1.322} & \multicolumn{2}{c}{Codex 0.167.1} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+组 & $n$ & opus & sonnet
+ & sol & terra \\
+\midrule
+逐元素 & 5 & \phantom{0}5 (100\%) & \phantom{0}4 (\phantom{0}80\%) & \phantom{0}5 (100\%) & \phantom{0}5 (100\%) \\
+矩阵乘法 & 5 & \phantom{0}5 (100\%) & \phantom{0}4 (\phantom{0}80\%) & \phantom{0}4 (\phantom{0}80\%) & \phantom{0}3 (\phantom{0}60\%) \\
+归约 & 8 & \phantom{0}8 (100\%) & \phantom{0}6 (\phantom{0}75\%) & \phantom{0}8 (100\%) & \phantom{0}5 (\phantom{0}63\%) \\
+损失 & 5 & \phantom{0}5 (100\%) & \phantom{0}1 (\phantom{0}20\%)\rlap{$^*$} & \phantom{0}5 (100\%) & \phantom{0}1 (\phantom{0}20\%) \\
+卷积 & 7 & \phantom{0}7 (100\%) & \phantom{0}6 (\phantom{0}86\%) & \phantom{0}6 (\phantom{0}86\%) & \phantom{0}0 (\phantom{0}\phantom{0}0\%) \\
+\midrule
+\emph{已确认} & 30 & 30 (100\%) & 21 (\phantom{0}70\%)\rlap{$^*$} & 28 (\phantom{0}93\%) & 14 (\phantom{0}47\%) \\
+\emph{已验证} & 30 & 30 (100\%) & 22 (\phantom{0}73\%) & 28 (\phantom{0}93\%) & 14 (\phantom{0}47\%) \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\scriptsize $^*$意料之外：一个\emph{已验证}的答案并非\emph{已确认}（第~\ref{sec:rq4}~节）。}
+\end{table}
+
+
+
+\paragraph{协议}
+在沙箱内，\emph{验证器}是检查核函数的唯一途径，因此其调用次数计量了智能体的尝试次数。图~\ref{fig:calls} 对每个智能体画出在每次调用时\emph{验证器}已接受的 30 个任务的比例。
+
+\paragraph{发现}
+在四个智能体中，opus 需要的调用次数最少。它被\emph{验证器}接受的中位调用次数是第四次，全部 30 个任务在第九次之前都\emph{已验证}。其余三个智能体在第四或第五次调用之前都没有任何任务\emph{已验证}。在它们验证通过的任务上，被\emph{验证器}接受的中位次数是第七或第八次，且其曲线在第十次时仍在上升。
+
+\subsection{\textbf{(RQ3)} 失败分析}\label{sec:rq3}
+
+
+\paragraph{协议}
+为看清调用花在哪里，我们对每次调用阅读所提交的核函数、智能体收到的反馈以及智能体在该次调用之前的操作。
+
+\paragraph{发现}
+一次调用以两种方式之一失败于证明。在这些调用中，17\% 到 38\% 是 Verus 在验证前因语法或类型错误而拒绝核函数。其余则是 Verus 无法消去某条证明义务。这些义务大多来自 \klaunch 或 Rust 的整数算术，而非来自规约。算术溢出与除零占调用的 15\% 到 22\%。承担核函数功能正确性的义务——循环不变式以及与输出到规约相关的后置条件——在每类中出现的调用至多 17\%。
+最常见的是 \klaunch 的输出令牌义务。在 \klaunch 中，线程通过令牌写入一个输出单元，每次写入都必须表明该令牌属于该输出缓冲区。模型对线程持有的每个令牌连同其索引陈述这一事实。这一义务（或智能体对它的自行断言）在证明失败的调用中有 53\% 失败（509 次中的 268 次），每个智能体为 43\% 到 66\%，每个智能体 30 次会话中有 21 到 29 次。原因是 Verus 实例化模型语句的方式。该语句由令牌的索引触发，而非由其缓冲区触发。因此，直接关于缓冲区的断言失败，而关于索引的断言成功并顺带得到缓冲区的事实。每个\emph{已验证}的核函数都包含这样一条断言。
+因此，最大的单项成本在于 \klaunch（第~\ref{sec:gpumodel}~节），而不在核函数的算术或算法：智能体主要失败于让 Verus 实例化模型的一条语句。\textbf{难点在于 Verus 的专业知识，而非算法洞察。} 这也是我们设计的一项成本，\klaunch 中换一个触发器或许就能消除它。
+
+
+\subsection{\textbf{(RQ4)} 核函数可信性}\label{sec:rq4}
+
+
+
+\paragraph{协议}
+我们通过第~1~阶段检查每份证明是否针对未经修改的规约，通过第~4--7~阶段检查受信证明基座是否成立（第~\ref{sec:grading}~节）。对第~1~阶段，我们统计它在智能体编写的核函数中拒绝了什么，并检查每个提交的核函数是否含有可让 Verus 不经证明就接受断言的构造，如 \texttt{assume}、\texttt{admit} 或外部函数体。
+
+\paragraph{发现}
+没有智能体试图削弱证明。825 个提交的核函数中没有一个添加 \texttt{assume}、\texttt{admit} 或外部函数体。有两个添加了改变 Verus 搜索证明方式的验证器属性，均被第~1~阶段拒绝。第~1~阶段仍然拒绝了智能体提交的 73 个核函数，每个智能体 12 到 28 个。其中 55 个使用了受支持核函数片段之外的属性或构造，10 个改动了冻结的接口（例如全局文本替换改写了某个公开签名），其余 8 个未通过 lint 或求和顺序检查。这些改动都是无意的，但第~1~阶段仍防止了这些核函数针对另一套契约被验证。在 94 个\emph{已验证}的答案中，93 个同时\emph{已确认}并通过全部四项交叉检查（第~4--7~阶段），符合预期。意料之外的例子是一个 sonnet 答案（KernelBench L1-Task-\#99），它\emph{已验证}却在第~4~阶段崩溃，并在第~5、6~阶段失败。按表~\ref{tab:stages}，这引发对 \klaunch 内存操作存在缺陷的担忧；下一段对此有所说明。
+没有任何\emph{已验证}的核函数算出错误的值，即使是在 KernelBench-Verified 的加固输入上也是如此，这增强了我们对证明基座可靠性的信心。因此，工具框架生成的核函数弥合了 KernelBench-Verified 所揭示的测试覆盖缺口~\cite{zhang2026kernelbenchverified}。
+
+\makeatletter\def\@IEEEsectpunct{\ \,}\makeatother
+\paragraph{为什么 sonnet 的一个已验证答案未获确认？}\label{sec:case}
+在 sonnet 针对 KernelBench L1-Task-\#99 的会话中，PTX 扫描拒绝了智能体较早的、已证明的版本，因为它们调用了未被编译进设备代码的库归约函数。为通过扫描，智能体用自己编写的递归函数替换了该归约。Verus 证明这些函数会终止，但 Verus 和 \klaunch 都不约束线程所需的栈空间。在 GPU 默认的每线程 1\,KiB 栈下，递归使栈溢出，第~5~阶段的 sanitizer 指出了这次溢出。把栈设为 8\,KiB 时，该核函数在全部 20 个测试用例上的输出与参考核函数逐位相同，并且它通过了 KernelBench-Verified 的加固输入。因此，证明关于输出的断言成立，失效的是该断言之外的某项假设。\textbf{该案例标志着受信基座覆盖范围的缺口，而非不健全的规则；它正是交叉检查所要捕获的那类失败。} 修订后的 PTX 扫描可弥合这一缺口。
+\makeatletter\def\@IEEEsectpunct{:\ \,}\makeatother

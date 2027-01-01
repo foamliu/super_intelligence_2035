@@ -1,0 +1,232 @@
+% 中文译版：arXiv:2612.26972v1
+% StatValidBench: Benchmarking Statistical Conclusion Support in Data Analysis Agents
+% 原文许可：arXiv 永久许可（nonexclusive-distrib 1.0）
+% 原作者：Liang You, Jingzhuo Hu, Zhiyin Zhou, Chuchu Wu, Di Zhu, Ziwei Wang, Chen Xie
+% 本文件仅译正文文字；原文档类/宏包/页面尺寸/栏数与原文逐字一致。
+\documentclass[letterpaper]{article}
+% XeLaTeX 兼容垫片（不改 aaai2027.sty；仅让其引擎守卫放行）
+\usepackage{iftex}
+\let\RequirePDFTeX\relax
+\providecommand{\pdfinfo}[1]{}
+\usepackage[preprint]{aaai2027}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\pdfinfo{/TemplateVersion (2027.1)}
+\setcounter{secnumdepth}{2}
+
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,ItalicFont=NotoSerifCJK-Regular.ttc]{NotoSerifCJK-Regular.ttc}
+\setCJKsansfont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc]{NotoSansCJK-Regular.ttc}
+\setCJKmonofont[Path=/usr/share/fonts/opentype/noto/,Extension=.ttc,FontIndex=7,BoldFont=NotoSansCJK-Bold.ttc]{NotoSansCJK-Regular.ttc}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+\title{StatValidBench：评估数据分析智能体的统计结论支持度}
+\author{
+    Liang You\textsuperscript{\rm 1}\corresponding,
+    Jingzhuo Hu\textsuperscript{\rm 2},
+    Zhiyin Zhou\textsuperscript{\rm 3},
+    Chuchu Wu\textsuperscript{\rm 4},
+    Di Zhu\textsuperscript{\rm 5},
+    Ziwei Wang\textsuperscript{\rm 6},
+    Chen Xie\textsuperscript{\rm 7}
+}
+\affiliations{
+    \textsuperscript{\rm 1}Department of Biostatistics, University of Pittsburgh, Pittsburgh, PA, USA\\
+    \textsuperscript{\rm 2}School of Engineering and Applied Science, University of Pennsylvania, Philadelphia, PA, USA\\
+    \textsuperscript{\rm 3}Trine University, Angola, IN, USA\\
+    \textsuperscript{\rm 4}Deloitte Consulting, USA\\
+    \textsuperscript{\rm 5}Santa Clara University, Santa Clara, CA, USA\\
+    \textsuperscript{\rm 6}Uber, San Francisco, CA, USA\\
+    \textsuperscript{\rm 7}Meta, Menlo Park, CA, USA\\
+    liy121@pitt.edu
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+数据分析智能体通常以其是否执行代码或完成所请求的工作流来评估。然而，操作层面的成功并不能保证最终的统计结论在既定研究条件下得到数据的支持。我们提出 StatValidBench，直接评估这种从研究情境到结论的链条。该基准在六个统计设定下配对了 72 个受控模拟任务（其答案键由预先指定的可执行分析重新计算得出），以及 20 个公开数据任务（其答案键由统计专家依据完整任务与可复现的分析记录确认）。为处理这一链条，StatValidAgent 采用一种感知设计、使用工具的工作流：重建统计目标、执行分析、记录与决策相关的证据，并在定稿前核验证据到答案的关联。在模拟任务上的六个模型中，StatValidAgent 将答案支持率从 320/432（74.1\%）提升到 369/432（85.4\%），并且对每个模型和每个统计设定都有正向的总体增益。在与三个对比脚手架（scaffold）于四个模型上的比较中，它在模拟任务和公开数据任务上也都取得了每个模型观测到的最高支持度。总之，StatValidBench 直接度量统计结论是否得到支持，而 StatValidAgent 在跨模型、跨统计设定以及公开数据任务上提升了总体答案支持度。
+\end{abstract}
+
+\begin{links}
+    \link{Code}{https://github.com/liangyou03/StatValidBench}
+\end{links}
+
+\section{引言}
+
+语言模型智能体如今能够规划分析、检查中间结果并报告科学结论。近期基准记录了在网页交互、软件修复、机器学习工程和科学计算方面的快速进展 \citep{webarena,swebench,mlebench,scienceagentbench}。然而，数据分析提出了一个仅靠工作流完成无法刻画的要求：最终结论必须在既定研究条件下得到数据的支持。一次分析可以干净地执行完毕，却仍然给出不被支持的答案。考虑一项预先指定了四个结局的研究：智能体可能执行了每一个要求的步骤，却依据未校正的检验宣布目标关联显著，忽略了跨结局族所需的校正。该工作流在操作上成功了，但科学结论并不由所需的分析推出。
+
+现有的数据与科学基准对可执行代码、任务结果、分析选择或与专家分析的一致性进行评分 \citep{blade,discoverybench,dsbench,dacode}。这些度量捕获了重要能力，但它们并不直接评估完整的统计决策链条。研究情境确定分析单元与目标量；所选方法把数据转化为证据；而该证据必须支持所选答案。链条上任何一点的断裂都可能在代码正常运行、观测固定的情况下改变结论。因此，评估统计智能体需要一个连接情境、计算与结论的终点。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/figure1_overview.pdf}
+\caption{基准任务与评估工作流。(a) StatValidBench 包含跨六个统计设定的模拟任务，以及具有连续、二元、计数或比例结局的公开数据任务。(b) 两种协议接收相同的数据、问题、研究情境与答案选项。Generic Agent 直接选择并运行分析，而 StatValidAgent 增加了规划、证据记录与答案检查。所选答案会与固定的答案键比较：模拟任务的答案键由可执行分析重新计算，公开数据的答案键由专家确认。}
+\label{fig:overview}
+\end{figure*}
+
+StatValidBench 使这一从情境到结论的链条可以直接度量。每个任务提供原始数据、一个科学问题、变量定义，以及足以确定统计目标而不规定方法的研究情境。智能体选择并运行一次分析，然后返回一个答案、一句主张（claim）、数值证据以及分析轨迹。在评估之前，每个任务都会被赋予一个固定的答案键：模拟任务的答案键由预先指定的可执行分析根据观测数据重新计算，而公开数据的答案键由专家审阅完整任务与分析记录后确认。当智能体的答案在既定任务条件下与该答案键一致时，我们称其答案被\emph{支持}。
+
+该基准在两个部分中分离了受控证据与现实迁移。它的 72 个模拟任务跨六个统计设定，答案可以精确重算，使得跨模型与协议的配对比较成为可能。它的 20 个公开数据任务则在归档数据集上检验同一答案支持接口。
+
+我们使用该基准来检验：围绕这一统计决策链条组织智能体工作流是否能提升答案支持度。Generic Agent 直接选择并运行一次分析。StatValidAgent 则将工作流组织为一个感知设计的流水线：重建统计目标、规划并执行分析、记录与决策相关的证据，并在定稿前检查证据到答案的关联。为检验增益是否超出无结构基线，我们还在 Generic Agent、StatValidAgent、CodeAct 与 ScienceAgentBench self-debug（下文简称 ScienceAgent Self-Debug）四种工作流上比较了四个模型——Gemini 2.5 Flash、GPT-5 mini、DeepSeek V4 Pro 和 Claude Opus 4.7。这两项比较共同追问增益是否普遍成立，以及它能否在面对既有对比脚手架时持续存在。
+
+这项工作有三项贡献。第一，StatValidBench 以可执行的模拟答案键和公开数据上经专家确认的答案键，把答案支持度定义为一个直接的评估目标。第二，它在一个可复现的接口下，把受控模拟任务与单独报告的公开数据迁移测试结合起来。第三，StatValidAgent 在全部六个被评估模型和全部六个统计设定上均带来正向的总体增益，并在两种任务来源上对每个比较模型都取得了四个受测脚手架中观测到的最高支持度。
+
+\section{相关工作}
+
+可执行智能体基准对可验证的结果评分，例如网站状态、代码仓库测试、竞赛指标或借助工具完成的工作流 \citep{webarena,swebench,mlebench,mcpagentbench}。数据分析基准将这一范式扩展到表格操作、生成的程序以及可执行工作流 \citep{text2analysis,dscodebench,dsbench,dacode,zhu2026dataanalysis}。具体而言，DSGym 标准化了自包含的数据科学任务，并过滤掉无需检查数据即可解决的任务 \citep{dsgym}，QRData 评估在真实数据表上的统计与因果推理，InfiAgent-DABench 则依据闭式答案对数据分析智能体评分 \citep{qrdata,infiagent}。除数据分析之外，相关工作还考察了可靠性挑战，例如毒性审核中的分布偏移，以及检索知识与参数化知识之间的冲突 \citep{xin2026driftguard,ye2026seeing}。这些基准确立了智能体能够对数据行动并处理执行，而 StatValidBench 则追问它们的最终科学结论在既定任务条件下是否得到支持。
+
+科学与数据分析基准引入了更真实的研究材料与更丰富的参考结构。ScienceAgentBench 从已发表的研究中派生任务，DiscoveryBench 结合已发表与合成的发现类问题，SciAgentArena 对科学工作流采用逐步验证 \citep{scienceagentbench,discoverybench,sciagentarena}。GenoTEX 整理了一个用于多智能体基因表达分析的基准 \citep{genotex}。BLADE 与我们的输入接口最为接近：智能体接收数据与一个研究问题，其分析选择会与独立的专家分析进行比较 \citep{blade}。FIRE-Bench 与我们的评估目标最为接近：它从完整的研究运行中抽取主张并与已发表发现比较 \citep{firebench}。VERITAS 将源于图像的假设与可执行分析及证据标签联系起来；而 StatValidBench 评估的是表格数据上最终答案的支持度 \citep{veritas}。
+
+在验证与评分方面，TRACE 使用证据库评估工具轨迹，MACE 则将表格上的主张验证分配给规划器、执行器与验证器智能体 \citep{trace,mace}。FActScore 与 G-Eval 评估生成的文本 \citep{factscore,geval}，尽管大语言模型裁判可能存在任务特定的偏差 \citep{justice}。StatValidBench 则以原始数据与研究情境为输入，依据可执行分析或专家审阅确立的答案键，对固定的答案选项评分。
+
+先前工作还研究了反复出现的统计错误、自动化报告检查、统计方法的适用性以及因果陷阱 \citep{makin2019mistakes,nuijten2020statcheck,zhu2024statqa,du2026causalpitfalls}。例如，CausalPitfalls 探测典型的因果失效，而 StatValidBench 将混杂与总体迁移嵌入可执行的表格分析中，并与非因果设定并列。我们并不测试孤立的统计规则或因果模板，而是追问智能体的端到端分析是否给出与独立确立的答案键一致的最终答案。
+
+\section{StatValidBench}
+
+\subsection{任务与答案键}
+
+图~\ref{fig:overview} 总结了该基准。每个任务 $t$ 提供一个数据包
+\begin{equation}
+P_t=(D_t,Q_t,M_t,A_t),
+\end{equation}
+其中 $D_t$ 是一个 CSV 文件，$Q_t$ 是科学问题，$M_t$ 包含变量定义与研究情境，$A_t$ 列出固定的答案选项。$Q_t$ 与 $M_t$ 共同确定每一行所代表的单元、结局类型、目标估计量，以及分组、重复测量、校正变量、时间安排、总体结构或决策阈值等设计特征。该数据包既不指明模拟设定，也不规定统计方法。智能体选择并运行一次分析，返回结构化输出 $r_t=(a_t,c_t,e_t,\tau_t)$，其中包含所选答案、一句主张、数值证据以及保存的分析轨迹。
+
+对于每个任务，智能体从 $A_t$ 中选择一个答案。方向性任务使用 \texttt{positive}、\texttt{negative} 与 \texttt{none}，其中 \texttt{none} 表示证据不支持任一方向。预测任务使用 \texttt{target met} 与 \texttt{target not met}。在所有方向性任务中，答案键共享双侧显著性水平 $\alpha=0.05$，而不必在每个提示中重复这一阈值。主评分只比较所选答案 $a_t$ 与固定答案键；随附的主张、数值证据与轨迹会与 $a_t$ 一同记录，但不影响该评分。
+
+在评估之前，每个任务被赋予一个固定答案键 $y_t\in A_t$；当智能体的答案与之一致时，我们称该答案被\emph{支持}：
+\begin{equation}
+V_t(r_t)=\mathbf{1}[a_t=y_t].
+\end{equation}
+对于模拟任务，数据生成过程固定了估计量、可执行分析与决策规则，因此 $y_t$ 可直接由 $D_t$ 重算。对于 20 个公开数据任务中的每一个，两个预先指定的统计规格提供可复现的计算，统计专家在确认 $y_t$ 之前审阅完整任务与分析记录。答案键、参考代码与计算得到的统计量在整个评估过程中对智能体保持隐藏（完整构建细节见附录~\ref{app:publicdata}）。
+
+\subsection{StatValidAgent 架构}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/statvalidagent_architecture.pdf}
+\caption{StatValidAgent 架构。任务数据包在分析前被转化为统计目标与设计约束。记录与决策相关的估计与不确定性，并通过内部支持检查核验证据到答案的关联。若不匹配，则将工作流退回分析阶段，然后再产生最终答案。}
+\label{fig:architecture}
+\end{figure}
+
+图~\ref{fig:architecture} 总结了 StatValidAgent，这是一种使用工具的架构，围绕显式的四阶段状态组织：设计、分析、证据与答案。给定任务数据包 $P_t$，\emph{任务解释器（Task Interpreter）}首先重建统计目标：独立分析单元、估计量、结局类型、目标总体，以及由答案选项所代表的决策。随后，\emph{设计审计器（Design Auditor）}将研究情境转化为具体的分析要求，考虑诸如相关性、结局多重性、暴露、校正、验证、加权、时间安排或选择等可能改变估计或其解释的特征。以此为条件，\emph{分析引擎（Analysis Engine）}选择统计流程并调用本地分析工具，将执行结果作为观测返回，从而可以在形成结论前对照目标检查计划与实现。
+
+架构的后半部分将计算转化为受支持的答案。\emph{证据记录（Evidence Record）}保留已执行分析产生的、与决策相关的估计、不确定性与检验或验证统计量。在定稿之前，\emph{答案支持检查（Answer-Support Check）}核验完整链条：从研究设计到分析计划、从执行结果到数值证据、再从证据到主张与所选答案。检测到任何不匹配都会触发对分析或答案映射的修订，而答案键与评估器在整个工作流中始终保持严格不可访问。
+
+对于受控比较，Generic Agent 接收相同的基础模型、任务数据包、本地分析工具与输出模式，但不构建中间状态、不维护证据记录，也不执行最终支持检查。这一设计隔离了结构化 StatValidAgent 工作流的效果，同时把方法选择留给同一底层模型。两种协议在所有任务上统一适用。
+
+\subsection{基准构成}
+
+\paragraph{模拟任务。}该基准包含 72 个模拟任务，表~\ref{tab:settings} 中每个设定有 12 个任务。每个设定有六个标准任务和六个更难的任务，后者使用更小的样本、更弱的效应、更强的相关性或更复杂的背景变化。方向性任务在两个难度级别上平衡正、负与无支持的答案，而预测任务（分组验证）平衡目标达到与未达到的情况。我们在正式基准运行之前冻结了所有场景参数与随机种子。
+
+\paragraph{陷阱选择。}我们从面向智能与基于大语言模型的数据分析助手的综述、反复出现的统计错误分类学、自动检查系统，以及近期关于方法适用性与因果陷阱的基准中构建候选集 \citep{serban2013survey,sun2025survey,makin2019mistakes,nuijten2020statcheck,alnaimat2025aierrors,zhu2024statqa,du2026causalpitfalls}。若一个设定满足四项标准，则予以保留：(1) 先前的统计方法学研究已将其识别为对统计有效性的反复威胁；(2) 相关设计情境可以在不规定方法的情况下陈述；(3) 忽略该情境可能改变分类答案；(4) 受支持的答案可由可执行的参考分析重算。这些标准产生了六个代表性而非穷尽的设定。在操作上，它们检验智能体是否尊重结局族、校正集、留出单元、暴露分母、目标总体权重，以及发现与确认的分离——分别以错误发现控制、混杂与可交换性、感知结构的交叉验证、比率建模、目标总体标准化以及选择性推断为依据 \citep{benjaminihochberg,greenlandrobins1986,roberts,frome1983rates,colestuart2010generalizing,fithian}。这些参考分析提供清晰、可复现的答案键，而非唯一有效的流程；例如，在选择后任务中，独立的确认样本使答案可直接重算，而在其他假设下选择性推断方法仍是有效的替代方案。
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.62\columnwidth}@{}}
+\toprule
+统计设定 & 可执行答案键流程 \\
+\midrule
+多重性 & 对目标结局做 Benjamini--Hochberg 校正检验 \\
+混杂 & 校正基线严重度后的暴露系数 \\
+分组验证 & 对未见单元的分组交叉验证 AUC \\
+比率标准化 & 事件率之差（计数/暴露量） \\
+总体加权 & 分层特异效应的固定权重平均 \\
+选择后 & 在独立确认样本上检验 \\
+\bottomrule
+\end{tabular}
+\caption{模拟设定及用于计算其答案键的可执行流程。每个设定包含 12 个任务。}
+\label{tab:settings}
+\end{table}
+
+\subsection{公开数据}
+
+BLADE 提供了 12 个公开数据集，取自科学论文、多分析者研究和统计学教材 \citep{blade}。我们通过撰写新问题与研究描述，从这些表中构建了 20 个新任务。统计专家检查了全部 20 个任务，并确认了其科学目标、分析单元、研究情境与分类答案键。每个智能体接收原始 CSV、新撰写的问题以及解释数据所需的情境，而论文标题、作者、数据集名称以及原始问题措辞均从提示中省略。
+
+对于公开数据，可能不止一种统计方法是合理的。因此，我们将专家验证与两个预先指定的统计规格配对，这些规格共享相同的目标与校正变量，但改变不确定性估计，或对于计数结局改变概率模型。两个规格均在智能体评估之前固定，并且可以在发布的数据上重跑，从而确保每个已确认答案键背后的证据可复现，并筛选掉在常见替代分析下会翻转的结论。我们将这些任务视为独立的迁移测试，而不与受控模拟结果合并（细节见附录~\ref{app:publicdata}）。
+
+\section{实验设置}
+
+评估回答三个问题：StatValidAgent 是否提升总体答案支持度；增益是否跨越模型与统计设定；以及该排序在面对已发表的智能体脚手架时、以及在公开数据上是否持续。我们的主要比较在 Generic Agent 与 StatValidAgent 两种协议下，于全部 72 个模拟任务上评估六个模型——Claude Opus 4.7、DeepSeek V4 Pro、Gemini 2.5 Flash、GPT-4o mini、GPT-5 mini 与 Qwen3 Coder Next——产生 864 次运行，构成 432 个匹配的模型--任务对。没有开发任务或响应进入所报告的结果。
+
+次要比较检验该优势是否超出无结构基线而持续存在。其中四个模型——Claude Opus 4.7、DeepSeek V4 Pro、Gemini 2.5 Flash 与 GPT-5 mini——在 Generic Agent、StatValidAgent、CodeAct 与 ScienceAgentBench self-debug（下文简称 ScienceAgent Self-Debug）四种工作流上，于全部 72 个模拟任务和 20 个公开数据任务上评估，产生 $4\times4\times92=1{,}472$ 次运行。CodeAct 依赖迭代代码执行，而 self-debug 工作流生成完整程序并在执行失败后修复它们 \citep{codeact,scienceagentbench}。四个脚手架接收相同的任务信息，并采用相同的规则评分。
+
+主要结局是 72 个模拟任务上的受支持答案率。对于每个模型 $m$，我们计算 StatValidAgent 与 Generic Agent 在相同 72 个任务上的支持率配对变化。我们报告平均变化以及跨六个模型级配对变化的双侧 95\% $t$ 区间，将被评估模型视为统计单元，将 72 个基准任务视为固定的共同测试集。我们还在次要的四脚手架比较之外报告模型级与设定级的计数。
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure2_main_results.pdf}
+\caption{六个模型在 72 个模拟任务上的答案支持度。评估包含 864 次运行，构成 432 个匹配的模型--任务对。(a) Generic Agent 与 StatValidAgent 的总体支持度。每根柱把 432 次运行划分为受支持与未受支持的答案。(b) 模型级支持率，连线连接同一模型在全部 72 个任务上的两种协议；每条线都向右移动。(c) 按统计设定、模型与协议划分的支持率。每根模型--协议柱汇总 12 个任务；G 与 S 分别表示 Generic Agent 与 StatValidAgent。模型级与设定级比较为描述性。}
+\label{fig:main}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure3_agent_comparison.pdf}
+\caption{四个模型上的智能体脚手架比较。柱状图显示 Generic Agent、StatValidAgent、CodeAct 与 ScienceAgent Self-Debug 在 (a) 72 个模拟任务和 (b) 20 个公开数据任务上的受支持答案计数。所发表方法经过适配，保留其核心的可执行代码或 self-debug 工作流；四个脚手架接收相同的任务信息，并采用相同的评分规则评估。StatValidAgent 在两种任务来源上对每个模型都具有观测到的最高计数。这些比较为描述性。}
+\label{fig:agents}
+\end{figure*}
+
+\section{结果}
+
+\subsection{统计脚手架提升总体答案支持度}
+
+主要基准追问：在模型与任务固定时，统计脚手架是否提升答案支持度。图~\ref{fig:main}a 汇总了 432 个匹配的模型--任务对。StatValidAgent 支持 369/432 个答案（85.4\%），而 Generic Agent 为 320/432（74.1\%）。这相当于额外支持了 49 个答案，将未受支持的计数从 112 降到 63（相对减少 43.8\%）。
+
+跨六个模型的平均配对增益为 11.3 个百分点（pp）（95\% $t$ 区间：[2.4, 20.3] pp），每个模型在相同 72 个任务上贡献一个配对变化。因此，总体差异反映的是共同基准上的模型内比较，而非模型组成或任务集的变化。
+
+\subsection{增益跨越模型与统计设定}
+
+模型级结果检验总体提升是否仅限于单一模型。图~\ref{fig:main}b 显示全部六个模型均为正向配对变化：DeepSeek 从 63/72 升到 69/72（+8.3 pp），Claude 从 65/72 升到 69/72（+5.6 pp），GPT-5 mini 从 66/72 升到 70/72（+5.6 pp），Gemini 2.5 Flash 从 54/72 升到 66/72（+16.7 pp），Qwen 从 42/72 升到 61/72（+26.4 pp），GPT-4o mini 从 30/72 升到 34/72（+5.6 pp）。绝对增益从 Claude、GPT-5 mini 与 GPT-4o mini 的额外四个受支持答案，到 Qwen 的 19 个不等。每个模型都有改进，尽管增益幅度差异很大。
+
+设定级结果在统计情境之间追问对应的问题。在图~\ref{fig:main}c 中，总体加权从 44/72 升到 61/72（+23.6 pp），选择后从 49/72 升到 61/72（+16.7 pp），混杂从 57/72 升到 65/72（+11.1 pp），比率标准化从 52/72 升到 60/72（+11.1 pp）。分组验证（从 61/72 到 64/72，+4.2 pp）与多重性（从 57/72 到 58/72，+1.4 pp）的变化较小。没有任何设定出现负向的总体变化，但总体提升的大部分集中在前面四个设定。这些是边际汇总；单个模型--设定单元可能下降，例如 Qwen 在多重性上以及 GPT-4o mini 在分组验证上（图~\ref{fig:main}c）。
+
+\subsection{StatValidAgent 在智能体脚手架比较中领先}
+
+图~\ref{fig:agents} 检验 StatValidAgent 的优势在面对两个已发表脚手架时是否持续：CodeAct（迭代代码执行）与 ScienceAgent Self-Debug（执行触发的程序修复）\citep{codeact,scienceagentbench}。在模拟任务上的四个模型中，StatValidAgent 支持 274/288 个答案（95.1\%），而 Generic Agent 为 248/288（86.1\%），CodeAct 为 255/288（88.5\%），ScienceAgent Self-Debug 为 263/288（91.3\%）。因此，StatValidAgent 比次高的总体计数多 11 个答案，即 3.8 个百分点。
+
+模型特定计数表明这一总体排序并非由单一模型驱动。按图~\ref{fig:agents} 所示的模型顺序，StatValidAgent 在每模型的 72 个模拟答案中分别支持 66、70、69 与 69 个，而次高脚手架分别为 61、68、67 与 67 个——StatValidAgent 在每个模型上都保持正向优势。
+
+公开数据任务提供了独立的迁移比较，每个模型 20 个问题。对四个模型汇总，StatValidAgent 支持 69/80 个答案（86.3\%），而 Generic Agent 为 59/80（73.8\%），CodeAct 为 57/80（71.3\%），ScienceAgent Self-Debug 为 61/80（76.3\%）。它相对次高脚手架的领先为八个答案，即 10.0 个百分点。在模型层面，StatValidAgent 支持 20 个公开数据答案中的 15--19 个，并对每个模型以两个答案领先次高脚手架。总体而言，StatValidAgent 在模型与任务来源的全部八种组合中都取得了观测到的最高支持度。
+
+\section{讨论与局限}
+
+StatValidBench 将智能体评估的终点从“分析工作流是否完成”转变为“其统计结论是否得到支持”。通用基准依赖网站状态、代码仓库测试或其他执行检查来判断工作流成功 \citep{webarena,swebench,mlebench}。对于数据分析，这些检查是必要的但不充分：智能体可以干净地运行代码，却错误识别分析单元、目标估计量、校正集或决策规则。StatValidBench 通过评估从研究情境与计算证据到最终答案的完整链条，补充了方法比较、逐步工作流检查以及与已发表主张的比较 \citep{blade,sciagentarena,firebench}。
+
+脚手架比较使这一经验教训更加清晰。CodeAct 强调迭代代码执行，而 ScienceAgent Self-Debug 强调执行失败后的程序修复；两种机制都没有明确针对统计决策链条。在相同评估条件下，StatValidAgent 在核验最终答案之前记录统计目标与决策相关证据，对两种任务来源上的每个模型都取得了观测到的最高支持度。这一发现并不削弱一般执行或自我纠正的重要性，而是表明智能体脚手架能够从针对任务所要求的特定失效模式中获益。
+
+两种任务来源提供互补证据。模拟任务固定统计目标并使每个答案可精确重算，支持跨模型与设定的受控协议比较。公开数据引入更现实的变量组合与研究情境。在公开数据上观察到相同的脚手架排序，说明该优势并不局限于模拟输入，尽管这一结果仍只是针对专家确认答案键的迁移测试，而非对现实世界科学错误率的估计。
+
+我们的结果并不暗示 StatValidAgent 普遍最优。CodeAct 与 ScienceAgent Self-Debug 是适配版本而非其完整的官方系统，主要区间使用六个模型级配对变化，概括的是被评估模型之间的变异。每个条件下评估单个响应也意味着逐次运行间的变异未被测量；需要重复运行、更多模型族以及对比智能体的官方部署，才能实现更广泛的系统级泛化。最后，主评分只检查所选答案：它不评价主张、数值证据或轨迹，因此可能通过不恰当的分析得到与答案键一致的答案，而一个有依据的替代分析也可能给出不同的分类答案。
+
+答案键在模拟任务上由参考分析代码计算，在公开数据上由统计专家确认，避免依赖大语言模型裁判 \citep{factscore,geval,justice}。尽管如此，该基准目前只覆盖六个模拟设定；来自同一数据集的公开数据问题可能相关，专家确认并不意味着所有有依据的分析都一致，而省略数据集名称也无法完全排除训练污染。扩展任务套件、将专家验证扩大到更多数据集与规格，以及分离规划、证据记录与答案核验的各自贡献，是最直接的后续步骤。
+
+\section{结论}
+
+StatValidBench 把受支持的统计结论——而非仅工作流完成——作为数据分析智能体评估的终点。在六个模型中，StatValidAgent 将总体模拟支持度从 74.1\% 提升到 85.4\%，其模型级配对变化的 95\% 区间仍高于零。在四脚手架比较中，它也在两种任务来源上对全部四个模型取得了观测到的最高支持度。核心结果是：一个任务无关的脚手架若明确连接统计目标、决策相关证据与最终答案，就能对每个被评估模型和统计设定产生正向的总体增益。对于统计智能体而言，成功执行只是中间能力；受支持的结论才是最终重要的结果。
+
+\section*{致谢}
+我们感谢审阅公开数据任务并确认其答案键的统计专家。我们也感谢审稿人提出的有益意见。
+
+\bibliography{references}
+\input{appendix}
+\end{document}

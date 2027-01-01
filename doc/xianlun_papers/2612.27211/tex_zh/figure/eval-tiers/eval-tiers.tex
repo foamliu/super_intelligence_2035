@@ -1,0 +1,157 @@
+\begingroup
+\scriptsize\providecommand{\gppct}{\%}
+  \makeatletter
+  \providecommand\color[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package color not loaded in conjunction with
+      terminal option `colourtext'%
+    }{See the gnuplot documentation for explanation.%
+    }{Either use 'blacktext' in gnuplot or load the package
+      color.sty in LaTeX.}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\includegraphics[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package graphicx or graphics not loaded%
+    }{See the gnuplot documentation for explanation.%
+    }{The gnuplot epslatex terminal needs graphicx.sty or graphics.sty.}%
+    \renewcommand\includegraphics[2][]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \@ifundefined{ifGPcolor}{%
+    \newif\ifGPcolor
+    \GPcolortrue
+  }{}%
+  \@ifundefined{ifGPblacktext}{%
+    \newif\ifGPblacktext
+    \GPblacktextfalse
+  }{}%
+  \let\gplgaddtomacro\g@addto@macro
+  \gdef\gplbacktext{}%
+  \gdef\gplfronttext{}%
+  \makeatother
+  \ifGPblacktext
+    \def\colorrgb#1{}%
+    \def\colorgray#1{}%
+  \else
+    \ifGPcolor
+      \def\colorrgb#1{\color[rgb]{#1}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color[rgb]{1,0,0}}%
+      \expandafter\def\csname LT1\endcsname{\color[rgb]{0,1,0}}%
+      \expandafter\def\csname LT2\endcsname{\color[rgb]{0,0,1}}%
+      \expandafter\def\csname LT3\endcsname{\color[rgb]{1,0,1}}%
+      \expandafter\def\csname LT4\endcsname{\color[rgb]{0,1,1}}%
+      \expandafter\def\csname LT5\endcsname{\color[rgb]{1,1,0}}%
+      \expandafter\def\csname LT6\endcsname{\color[rgb]{0,0,0}}%
+      \expandafter\def\csname LT7\endcsname{\color[rgb]{1,0.3,0}}%
+      \expandafter\def\csname LT8\endcsname{\color[rgb]{0.5,0.5,0.5}}%
+    \else
+      \def\colorrgb#1{\color{black}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color{black}}%
+      \expandafter\def\csname LT1\endcsname{\color{black}}%
+      \expandafter\def\csname LT2\endcsname{\color{black}}%
+      \expandafter\def\csname LT3\endcsname{\color{black}}%
+      \expandafter\def\csname LT4\endcsname{\color{black}}%
+      \expandafter\def\csname LT5\endcsname{\color{black}}%
+      \expandafter\def\csname LT6\endcsname{\color{black}}%
+      \expandafter\def\csname LT7\endcsname{\color{black}}%
+      \expandafter\def\csname LT8\endcsname{\color{black}}%
+    \fi
+  \fi
+    \setlength{\unitlength}{0.0500bp}%
+    \ifx\gptboxheight\undefined%
+      \newlength{\gptboxheight}%
+      \newlength{\gptboxwidth}%
+      \newsavebox{\gptboxtext}%
+    \fi%
+    \setlength{\fboxrule}{0.5pt}%
+    \setlength{\fboxsep}{1pt}%
+    \definecolor{tbcol}{rgb}{1,1,1}%
+\begin{picture}(4780.00,1680.00)%
+    \gplgaddtomacro\gplbacktext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1801,1560){\makebox(0,0)[r]{\strut{}人分钟}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2815,1560){\makebox(0,0)[r]{\strut{}CPU 核时}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2901,1560){\makebox(0,0)[l]{\strut{}残余风险（起始 1,542）}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2301,92){\makebox(0,0)[l]{\strut{}损坏}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3023,92){\makebox(0,0)[l]{\strut{}功能失效}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4002,92){\makebox(0,0)[l]{\strut{}退化}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2901,256){\makebox(0,0){\strut{}0}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(3351,256){\makebox(0,0){\strut{}500}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(3800,256){\makebox(0,0){\strut{}1,000}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(4288,256){\makebox(0,0){\strut{}1,542}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,915){\makebox(0,0)[l]{\strut{}\sys}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1388){\makebox(0,0)[l]{\strut{}仅测量智能体}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1228){\makebox(0,0)[l]{\strut{}整板全波仿真（估计）}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1069){\makebox(0,0)[l]{\strut{}裸智能体}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(128,761){\makebox(0,0)[l]{\strut{}损坏}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(128,601){\makebox(0,0)[l]{\strut{}+ 功能失效}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(128,442){\makebox(0,0)[l]{\strut{}+ 退化}}%
+      \colorrgb{0.82,0.23,0.23}%
+      \put(1801,1388){\makebox(0,0)[r]{\strut{}\textbf{13,736}}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(1801,1228){\makebox(0,0)[r]{\strut{}--}}%
+      \colorrgb{0.82,0.23,0.23}%
+      \put(1801,1069){\makebox(0,0)[r]{\strut{}\textbf{5,477}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1801,761){\makebox(0,0)[r]{\strut{}838}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1801,601){\makebox(0,0)[r]{\strut{}1,598}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1801,442){\makebox(0,0)[r]{\strut{}2,519}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2815,1388){\makebox(0,0)[r]{\strut{}--}}%
+      \colorrgb{0.82,0.23,0.23}%
+      \put(2815,1228){\makebox(0,0)[r]{\strut{}\textbf{$\ge$25,900}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2815,1069){\makebox(0,0)[r]{\strut{}0.17}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2815,761){\makebox(0,0)[r]{\strut{}1.8}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2815,601){\makebox(0,0)[r]{\strut{}3.0}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2815,442){\makebox(0,0)[r]{\strut{}4.5}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4019,1388){\makebox(0,0)[l]{\strut{}1,188 (77\gppct)}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3244,1228){\makebox(0,0)[l]{\strut{}326 (21\gppct)}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4087,1069){\makebox(0,0)[l]{\strut{}1,263 (82\gppct)}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3782,761){\makebox(0,0)[l]{\strut{}924 (60\gppct)}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3257,601){\makebox(0,0)[l]{\strut{}340 (22\gppct)}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2952,442){\makebox(0,0)[l]{\strut{}1 (0.1\gppct)}}%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+    }%
+    \gplbacktext
+    \put(0,0){\includegraphics[width={239.00bp},height={84.00bp}]{figure/eval-tiers/eval-tiers-plot}}%
+    \gplfronttext
+  \end{picture}%
+\endgroup

@@ -1,0 +1,223 @@
+\section{Model}
+\label{sec:model}
+
+\textbf{RQ2} asks when even a cooperative model cannot finish. We first count the tokens needed
+for the next action, then account for earlier work and finally ask whether a guard will stop a stall.
+See Appendix~\ref{s:model} for sketches and Appendix~\ref{s:proofs} for proofs.
+
+\subsection{Definitions and progress criteria}
+\label{sec:defs}
+
+\paragraph{Context and compaction.}
+To find what can survive compaction, separate fixed text from replaceable history.
+The \emph{context} $C$ is the sequence of messages sent to the model, of total size $|C|$ tokens.
+The \emph{floor} of $p$ tokens appears in every request. It includes the system prompt, tool descriptions
+and any instructions the harness reloads. A step is a reply or a tool call with its result.
+Let $\theta$ be the size threshold and $g$ an upper bound on growth in one step. Before each agent call,
+the harness compacts while $|C| > \theta-g$. In words, the trigger $\theta-g$ leaves space for the next step.
+
+To determine which inputs survive, let $k$ be the tail budget in tokens. Compaction keeps the floor
+and the longest suffix of whole steps that fits this budget. A summary replaces the rest of the history,
+including any previous summary. Write $S^\ast$ for the size at which repeated summaries settle.
+In words, an older file survives verbatim only if the tail reaches back to its read.
+
+\paragraph{Tasks and inputs.}
+To decide what counts as progress, we need to know which actions depend on others.
+A task is a finite partial order $(\Pi,\le)$ of $n$ subgoals. Write $x\le y$ if $x$ is $y$ or must precede it.
+For instance, a refactoring may require a new interface before any caller changes, but the callers can
+change in any order. Subgoal $j$ needs a \emph{working set} $W_j$ of inputs totalling $w_j$ tokens,
+including the calls that fetch them. In words, the model must see all these inputs at once, as when
+reconciling two files verbatim.
+
+\paragraph{Dependencies.}
+The order tells us how much of the task a summary can leave implicit. The completed set $D$ is a
+\emph{down-set}. With each subgoal $x$ it contains $\downarrow\!x$, meaning $x$ and all its predecessors.
+Its \emph{frontier} $\max(D)$ consists of completed subgoals with no completed successor.
+In words, listing the changed callers also tells us that the interface is ready.
+
+To bound the longest such list, write $\mathrm{Inc}(j)$ for other subgoals independent of $j$ (neither
+predecessors nor successors). A set of mutually independent subgoals is an \emph{antichain}.
+The \emph{width} $\omega(X)$ of a set $X$ is the size of its largest antichain.
+In words, a chain has width 1, while $n$ independent changes have width $n$.
+
+\paragraph{Ledger.}
+To remember progress across compactions, the summary carries a \emph{ledger} of pointers to finished
+subgoals. Each pointer costs $\ell$ tokens. A lossless ledger for $D$ needs $\ell\cdot|\max(D)|$ tokens,
+where the bars count frontier elements. A \emph{ledger-first} summariser keeps these pointers before
+any narrative. In words, a chain needs only one pointer after work begins, but independent changes
+each need their own.
+
+\paragraph{Progress and livelock.}
+To isolate failures caused by the harness, we rule out avoidable delays by the model.
+The cooperative model chooses an unrecorded subgoal $j$ whose predecessors are recorded.
+Ties are adversarial, allowing any eligible choice. It fetches missing inputs of $W_j$ one at a time
+and records completion as soon as all are present. It never fabricates or quits early.
+
+In words, the script always tries to finish its current subgoal.
+To separate useful work from repeated effort, we count progress only when $D$ grows. In a \emph{livelock}, calls continue forever but $D$ grows only finitely
+often. A livelock under the cooperative model is \emph{self-induced}. In \emph{bounded waste}, a counter
+stops the stalled run. In words, once progress stops, the distinction is whether anything eventually ends the repetition.
+
+\subsection{When the next step can finish}
+\label{sec:feasibility}
+
+A short tail can be harmless if the model can reload everything before the trigger fires.
+We need to distinguish retention from recovery. Assume that the harness re-checks the trigger after
+compaction, cuts at whole steps and has no other stopping rule. The floor, task message and summary
+supply no working-set items. The model sticks to its chosen subgoal (Appendix~\ref{s:model}).
+
+\begin{lemma}[Working-set feasibility]
+\label{lem:feasibility}
+Assume summaries of size $S^\ast$. While the cooperative model works on $j$, its new fetches form
+the most recent steps. Compare two sizes, the tail budget and the space below the trigger.
+\begin{enumerate}
+  \item If $w_j \le k$ and $p + S^\ast + k + g \le \theta$, each compaction retains all inputs fetched
+  during work on $j$, and $j$ completes.
+  \item If $w_j > k$ and $p + S^\ast + w_j + g > \theta$, then once the session has compacted, no subsequent
+  agent request holds all of $W_j$. An unfinished $j$ cannot complete.
+  \item If $w_j > k$ and $p + S^\ast + w_j + g \le \theta$, at most one compaction during the work on $j$ finds
+  more than $k$ tokens of new fetches for $j$. If it occurs, the tail holds only fetches for $j$ and no further
+  compaction precedes completion. The model completes $j$ in either event.
+\end{enumerate}
+\end{lemma}
+
+In words, case (1) keeps every new input. In case (2) assembling the files would itself cross the
+trigger. In case (3) compaction may discard an input, but it also clears enough older history for
+the model to recover the missing files.
+
+\paragraph{A worked example.}
+In the three-file pi run of \S\ref{sec:intro}, pi estimates the request at 25{,}303 tokens after the third
+read. With 16{,}384 tokens reserved for a reply, the smallest window that avoids compaction before the write is therefore
+$25{,}303 + 16{,}384 = 41{,}687$. At this window pi compacts once after the write and still finishes. At 40{,}000 tokens the window falls short. Whether the files survive now depends
+on the tail. Unlike the lemma's whole-step rule, pi walks backwards and cuts when the accumulated size
+\emph{reaches} the tail budget. It counts 24{,}079 tokens for the three files and their calls. Raising the budget
+from 24{,}079 to 24{,}080 preserves all three and lets the run finish (Appendix~\ref{s:onset}).
+
+The lemma adapts working-set reasoning~\cite{denning1968working} and the idea of fault-free
+paging~\cite{rafique2026clawvm} to a harness. First, the lemma gives a \emph{feasible band} of tail sizes.
+Under case (1), the tail must hold the inputs yet leave space for the floor and summary below the trigger.
+Second, reloading instructions raises the floor and can push a task outside that band.
+
+Third, a resumed session may fail where a fresh one succeeds. To see why, let $q$ be the task message
+size and suppose $w_j>k$. A fresh session can assemble the files if $p+q+w_j+g\le\theta$.
+A compacted session needs $p+S^\ast+w_j+g\le\theta$. In words, replacing a short task message with
+a longer summary raises the required threshold. The gap is the \emph{history band}, of width
+$S^\ast-q$ when $S^\ast>q$, as in pi and Codex (\S\ref{sec:history}).
+
+\subsection{When completed work competes with the next step}
+\label{sec:jointload}
+
+A summary can grow precisely because the model makes progress. We need the largest ledger that
+could accompany the inputs of $j$. At that point all predecessors are complete, unrelated subgoals
+may be complete and no successor can be. Thus only immediate predecessors and unrelated subgoals
+can be on the frontier. Call this set of candidates $X_j$. The \emph{joint load} adds the ledger size
+to $w_j$. Let $\kappa$ be the largest such load and $s_0$ the fixed narrative size in each summary.
+
+\begin{theorem}[Joint load]
+\label{thm:jointload}
+Keep the execution rules of \S\ref{sec:feasibility}, but let summary size vary with the ledger.
+Assume a tail shorter than every working set and lossless ledger-first summaries. Each completion record costs at least $\ell$ tokens. Start immediately after compaction
+with only the floor and a summary of size $s_0$, no completed work and an empty ledger. The largest frontier allowed by the dependencies for $j$ has size $\omega(X_j)$,
+so define
+\[
+ X_j=\mathrm{Inc}(j)\cup\max(\downarrow\! j\setminus\{j\}),\qquad
+ \kappa=\max_{j\in\Pi}\big[\,\ell\cdot\omega(X_j)+w_j\,\big].
+\]
+Every cooperative run from this start completes all subgoals if and only if
+$p+s_0+g+\kappa\le\theta$. Computing $\kappa$ takes polynomial time.
+\end{theorem}
+
+In words, the inputs must fit alongside the longest list of completions possible when they are needed.
+If the bound fails, some order stalls, possibly before reaching the maximising subgoal.
+We stop at the last completed subgoal (M4 in Appendix~\ref{s:proofs}). Codex can still loop between its last
+write and final reply (\S\ref{sec:repro}).
+
+\paragraph{Example and proof idea.}
+Let subgoal $a$ precede $b$, $c$ and $d$, which are mutually independent, and let
+$e$ follow $b$. For $j = e$, $X_e = \mathrm{Inc}(e) \cup \{b\} = \{b, c, d\}$, an antichain of width 3. When $e$ is
+attempted, $b$, $c$ and $d$ may all be done and the ledger holds three pointers ($a$ is implied). For $b$, $c$ and $d$
+the width is 2. With equal working sets of size $w$, $\kappa = 3\ell + w$, attained at $e$.
+
+For sufficiency, the frontier lies in $X_j$ and has size at most $\omega(X_j)$. The bound leaves
+enough space to recover any missing inputs. For necessity, consider the worst order. Completing a maximum antichain of $X_j$ and its
+predecessors leaves exactly that frontier and makes $j$ eligible unless the run has already stalled.
+Bipartite matching computes such an antichain by Dilworth's
+theorem~\cite{dilworth1950decomposition,fulkerson1956note}.
+
+At fixed capacity this ledger cannot guarantee completion for tasks of unbounded width.
+An external progress file removes the ledger cost if the environment identifies the next eligible step.
+In pi, moving the list outside the summary let the script finish (\S\ref{sec:jointdyn}).
+
+\paragraph{Lossy ledgers.}
+Forgetting a pointer can force the model to redo work. To measure the delay we count \emph{epochs},
+rounds of work separated by compactions. An interior round spans the interval between two compactions.
+Let $c\ge 1$ be the integer number of subgoals the model can finish per epoch. At each compaction each pointer survives independently with probability $f$.
+We compare the work possible per epoch with the expected loss from a full ledger (Appendix~\ref{s:model}).
+
+\begin{proposition}[Lossy-ledger threshold]
+\label{prop:lossy}
+Start with an empty ledger for $n$ independent subgoals. Complete $c$ unrecorded subgoals per epoch
+or finish if fewer remain. If $n(1-f)<c$, the expected number of epochs to finish is at most
+$(n+c)/(c-n(1-f))$. If $n(1-f)>c$, it is at least $\exp((n(1-f)-c)^2/(2n(1-f)))$ under any execution order.
+\end{proposition}
+
+In words, when expected loss stays below capacity by a fixed fraction, forgetting costs at most a
+constant factor in expectation. For fixed $c$ and $f<1$, expected time eventually grows exponentially
+with $n$. The proof bounds the average decrease in remaining work and the chance of losing few enough
+pointers to finish~\cite{chakarov2013probabilistic,janson1990poisson}.
+
+\subsection{Guard resets and configuration checks}
+\label{sec:certificate}
+\label{sec:guards}
+
+To decide if a stalled run must stop, we must track resets as well as attempts.
+A \emph{reset graph} has finitely many control states. Each transition spends or restores the budgets
+of specified guards. Assume the model can realise any path permitted by the budgets.
+Termination for every model behaviour and every choice of bounds then has an exact test. Every
+nonempty reachable closed walk must spend some budget that no transition on the walk restores
+(Appendix~\ref{s:proofs}). In words, termination requires a guard that counts down across repetitions of each cycle.
+This applies size-change termination~\cite{lee2001size} and the reset argument of Bounded
+Loops~\cite{bhardwaj2026bounded}. In OpenClaw successful replies restored the recovery budget,
+but a separate cap ended the run (\S\ref{sec:repro}).
+
+Table~\ref{tab:certificate} collects the conditions into a \emph{liveness certificate}, a five-clause checklist.
+Each clause targets a failure mechanism from the issue study.
+
+\begin{table}[t]
+\caption{Configuration checks for compacting harnesses. The middle column gives a possible symptom
+of a failed check. Static checks inspect settings or code, and log checks use observed requests.}
+\label{tab:certificate}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+Clause & Violation observed as & Check \\
+\midrule
+C1 Feasible load: $p + S^\ast + k + g \le \theta$ when the tail holds each working set (Lem.~\ref{lem:feasibility}), $p + s_0 + g + \kappa \le \theta$ when it is shorter than every one (Thm.~\ref{thm:jointload}) & floor above threshold; working set does not fit & static (config) + log \\
+C2 Bounded summaries: $S^\ast$ bounded and counted in C1 & summaries grow across compactions & log \\
+C3 Consistent sensing: trigger and check use calibrated estimates, with a margin between them larger than the estimator's error & compaction on stale or implausible usage & static + log \\
+C4 Guards reset only on externally verified progress & retry and breaker counters reset every cycle & static (reset graph) \\
+C5 Ledger preserved or externalised & completed work redone after compaction & log \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scope of the model}
+\label{sec:assumptions}
+
+The lemma tells us what to measure for one step. Each onset rule uses the harness's own trigger,
+measurement point and tail accounting (\S\ref{sec:onset}). Appendix~\ref{s:model} details the differences.
+Theorem~\ref{thm:jointload} and Proposition~\ref{prop:lossy} also need fixed dependencies and a pointer
+ledger. Agents can discover subgoals as they work, and no tested harness implements this ledger exactly.
+The lemma, onset rules and governor require no ledger.
+
+Our script needs simultaneous verbatim inputs. Below the reference trigger in pi, 20 of 21 GPT-5-mini
+successes never held all three documents in one request (\S\ref{sec:real}).
+We read whole files. Paginated reads would give several units and remain untested. Truncation can
+prevent a file from ever arriving, a different failure. Scripted summaries have fixed size and no
+file content. Onsets depend on the default count of one token per four characters (\S\ref{sec:threats}).
+
+\noindent\textbf{Answer to RQ2.} The predicted completion count matched all 23 scripted pi runs
+with a lossless ledger. With random losses, simulation matched the completion or cutoff epoch in all
+28 runs (\S\ref{sec:history}). Under Lemma~\ref{lem:feasibility}, once the session has compacted,
+inputs too large for the tail cannot be assembled if they exceed the trigger together with the floor
+and summary, even when the excess comes entirely from records of earlier progress.

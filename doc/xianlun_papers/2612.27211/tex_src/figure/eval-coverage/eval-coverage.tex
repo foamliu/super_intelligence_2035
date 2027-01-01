@@ -1,0 +1,281 @@
+\begingroup
+\scriptsize\providecommand{\gpsub}[1]{{\color[HTML]{52514E}#1}}\providecommand{\gppct}{\%}
+  \makeatletter
+  \providecommand\color[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package color not loaded in conjunction with
+      terminal option `colourtext'%
+    }{See the gnuplot documentation for explanation.%
+    }{Either use 'blacktext' in gnuplot or load the package
+      color.sty in LaTeX.}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\includegraphics[2][]{%
+    \GenericError{(gnuplot) \space\space\space\@spaces}{%
+      Package graphicx or graphics not loaded%
+    }{See the gnuplot documentation for explanation.%
+    }{The gnuplot epslatex terminal needs graphicx.sty or graphics.sty.}%
+    \renewcommand\includegraphics[2][]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \@ifundefined{ifGPcolor}{%
+    \newif\ifGPcolor
+    \GPcolortrue
+  }{}%
+  \@ifundefined{ifGPblacktext}{%
+    \newif\ifGPblacktext
+    \GPblacktextfalse
+  }{}%
+  \let\gplgaddtomacro\g@addto@macro
+  \gdef\gplbacktext{}%
+  \gdef\gplfronttext{}%
+  \makeatother
+  \ifGPblacktext
+    \def\colorrgb#1{}%
+    \def\colorgray#1{}%
+  \else
+    \ifGPcolor
+      \def\colorrgb#1{\color[rgb]{#1}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color[rgb]{1,0,0}}%
+      \expandafter\def\csname LT1\endcsname{\color[rgb]{0,1,0}}%
+      \expandafter\def\csname LT2\endcsname{\color[rgb]{0,0,1}}%
+      \expandafter\def\csname LT3\endcsname{\color[rgb]{1,0,1}}%
+      \expandafter\def\csname LT4\endcsname{\color[rgb]{0,1,1}}%
+      \expandafter\def\csname LT5\endcsname{\color[rgb]{1,1,0}}%
+      \expandafter\def\csname LT6\endcsname{\color[rgb]{0,0,0}}%
+      \expandafter\def\csname LT7\endcsname{\color[rgb]{1,0.3,0}}%
+      \expandafter\def\csname LT8\endcsname{\color[rgb]{0.5,0.5,0.5}}%
+    \else
+      \def\colorrgb#1{\color{black}}%
+      \def\colorgray#1{\color[gray]{#1}}%
+      \expandafter\def\csname LTw\endcsname{\color{white}}%
+      \expandafter\def\csname LTb\endcsname{\color{black}}%
+      \expandafter\def\csname LTa\endcsname{\color{black}}%
+      \expandafter\def\csname LT0\endcsname{\color{black}}%
+      \expandafter\def\csname LT1\endcsname{\color{black}}%
+      \expandafter\def\csname LT2\endcsname{\color{black}}%
+      \expandafter\def\csname LT3\endcsname{\color{black}}%
+      \expandafter\def\csname LT4\endcsname{\color{black}}%
+      \expandafter\def\csname LT5\endcsname{\color{black}}%
+      \expandafter\def\csname LT6\endcsname{\color{black}}%
+      \expandafter\def\csname LT7\endcsname{\color{black}}%
+      \expandafter\def\csname LT8\endcsname{\color{black}}%
+    \fi
+  \fi
+    \setlength{\unitlength}{0.0500bp}%
+    \ifx\gptboxheight\undefined%
+      \newlength{\gptboxheight}%
+      \newlength{\gptboxwidth}%
+      \newsavebox{\gptboxtext}%
+    \fi%
+    \setlength{\fboxrule}{0.5pt}%
+    \setlength{\fboxsep}{1pt}%
+    \definecolor{tbcol}{rgb}{1,1,1}%
+\begin{picture}(4780.00,4720.00)%
+    \gplgaddtomacro\gplbacktext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,4599){\makebox(0,0)[l]{\strut{}\textbf{(a)} Parts checked}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2094,4599){\makebox(0,0)[l]{\strut{}\sys: all parts}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3665,4599){\makebox(0,0)[l]{\strut{}Bare agent}}%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,4345){\makebox(0,0)[r]{\strut{}IC \gpsub{(97)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,4207){\makebox(0,0)[r]{\strut{}Connector \gpsub{(181)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,4068){\makebox(0,0)[r]{\strut{}Inductor \gpsub{(21)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3930){\makebox(0,0)[r]{\strut{}Capacitor \gpsub{(488)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3792){\makebox(0,0)[r]{\strut{}Resistor \gpsub{(396)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3654){\makebox(0,0)[r]{\strut{}Test pt./hole/jumper \gpsub{(76)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3516){\makebox(0,0)[r]{\strut{}Diode \gpsub{(44)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3378){\makebox(0,0)[r]{\strut{}LED \gpsub{(33)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3240){\makebox(0,0)[r]{\strut{}Transistor \gpsub{(34)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,3102){\makebox(0,0)[r]{\strut{}Resistor array/pot. \gpsub{(23)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,2964){\makebox(0,0)[r]{\strut{}Switch/relay \gpsub{(15)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,2826){\makebox(0,0)[r]{\strut{}Crystal/oscillator \gpsub{(11)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,2688){\makebox(0,0)[r]{\strut{}Choke/balun \gpsub{(10)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,2549){\makebox(0,0)[r]{\strut{}Fuse/ferrite bead \gpsub{(9)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1766,2411){\makebox(0,0)[r]{\strut{}Other \gpsub{(2)}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,4345){\makebox(0,0)[l]{\strut{}97/97}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,4207){\makebox(0,0)[l]{\strut{}75/181}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,4068){\makebox(0,0)[l]{\strut{}16/21}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3930){\makebox(0,0)[l]{\strut{}99/488}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3792){\makebox(0,0)[l]{\strut{}104/396}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3654){\makebox(0,0)[l]{\strut{}0/76}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3516){\makebox(0,0)[l]{\strut{}23/44}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3378){\makebox(0,0)[l]{\strut{}29/33}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3240){\makebox(0,0)[l]{\strut{}29/34}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,3102){\makebox(0,0)[l]{\strut{}8/23}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,2964){\makebox(0,0)[l]{\strut{}12/15}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,2826){\makebox(0,0)[l]{\strut{}11/11}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,2688){\makebox(0,0)[l]{\strut{}10/10}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,2549){\makebox(0,0)[l]{\strut{}6/9}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4145,2411){\makebox(0,0)[l]{\strut{}2/2}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(1808,2258){\makebox(0,0){\strut{}0\%}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2385,2258){\makebox(0,0){\strut{}25\%}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(2963,2258){\makebox(0,0){\strut{}50\%}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(3540,2258){\makebox(0,0){\strut{}75\%}}%
+      \colorrgb{0.32,0.32,0.31}%
+      \put(4117,2258){\makebox(0,0){\strut{}100\%}}%
+    }%
+    \gplgaddtomacro\gplbacktext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,2128){\makebox(0,0)[l]{\strut{}\textbf{(b)} Where each quote was found}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1192){\makebox(0,0)[l]{\strut{}On the cited page:}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1537,1192){\makebox(0,0)[l]{\strut{}given datasheet}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2822,1192){\makebox(0,0)[l]{\strut{}file the agent fetched}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,1050){\makebox(0,0)[l]{\strut{}Not verified:}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1537,1050){\makebox(0,0)[l]{\strut{}wrong page}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2537,1050){\makebox(0,0)[l]{\strut{}file not found}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3774,1050){\makebox(0,0)[l]{\strut{}no source}}%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(766,1791){\makebox(0,0)[r]{\strut{}PCBUnit}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(766,1502){\makebox(0,0)[r]{\strut{}Bare agent}}%
+      \colorrgb{1.00,1.00,1.00}%
+      \put(1566,1791){\makebox(0,0){\strut{}325}}%
+      \colorrgb{1.00,1.00,1.00}%
+      \put(1529,1502){\makebox(0,0){\strut{}350}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3517,1791){\makebox(0,0){\strut{}513}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2773,1502){\makebox(0,0){\strut{}255}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1791){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3332,1502){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1791){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3673,1502){\makebox(0,0){\strut{}149}}%
+      \colorrgb{1.00,1.00,1.00}%
+      \put(4712,1791){\makebox(0,0){\strut{}}}%
+      \colorrgb{1.00,1.00,1.00}%
+      \put(4346,1502){\makebox(0,0){\strut{}178}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1566,1650){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(1529,1360){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3517,1650){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(2773,1360){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1650){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3332,1360){\makebox(0,0){\strut{}17}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1650){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3673,1360){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1650){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4346,1360){\makebox(0,0){\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(809,1936){\makebox(0,0)[l]{\strut{}\textbf{838/838} on the cited page}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(809,1646){\makebox(0,0)[l]{\strut{}\textbf{605/949} on the cited page}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1936){\makebox(0,0)[r]{\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(4712,1646){\makebox(0,0)[r]{\strut{}\textbf{344} not verified}}%
+    }%
+    \gplgaddtomacro\gplbacktext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(0,842){\makebox(0,0)[l]{\strut{}\textbf{(c)} Verdicts by a validated simulator}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3032,842){\makebox(0,0)[l]{\strut{}\sys}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(3817,842){\makebox(0,0)[l]{\strut{}Bare agent}}%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,664){\makebox(0,0)[r]{\strut{}DC}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,664){\makebox(0,0)[r]{\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,478){\makebox(0,0)[r]{\strut{}Quasi-static}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,478){\makebox(0,0)[r]{\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,292){\makebox(0,0)[r]{\strut{}Full-wave}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,292){\makebox(0,0)[r]{\strut{}}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,107){\makebox(0,0)[r]{\strut{}Thermal}}%
+      \colorrgb{0.04,0.04,0.04}%
+      \put(733,107){\makebox(0,0)[r]{\strut{}}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(4328,664){\makebox(0,0){\strut{}99\gppct}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(4600,664){\makebox(0,0){\strut{}1\gppct}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(4328,478){\makebox(0,0){\strut{}99\gppct}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(4600,478){\makebox(0,0){\strut{}13\gppct}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(4328,292){\makebox(0,0){\strut{}65\gppct}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(4600,292){\makebox(0,0){\strut{}0\gppct}}%
+      \colorrgb{0.16,0.47,0.84}%
+      \put(4328,107){\makebox(0,0){\strut{}98\gppct}}%
+      \colorrgb{0.92,0.41,0.20}%
+      \put(4600,107){\makebox(0,0){\strut{}0\gppct}}%
+    }%
+    \gplgaddtomacro\gplbacktext{%
+    }%
+    \gplgaddtomacro\gplfronttext{%
+    }%
+    \gplbacktext
+    \put(0,0){\includegraphics[width={239.00bp},height={236.00bp}]{figure/eval-coverage/eval-coverage-plot}}%
+    \gplfronttext
+  \end{picture}%
+\endgroup

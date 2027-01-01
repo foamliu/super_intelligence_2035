@@ -1,0 +1,7 @@
+\section{Background and Problem Formulation}
+\label{sec:problem}
+Given an original GPU EDA project $B_0$ (Fig.~\ref{fig:method}(a)), the agent submits one modified program $P$. Each task fixes the editable source, build recipe, development inputs, and budget. To qualify, $P$ must build, perform all required contract stages, and pass all correctness and QoR checks.
+
+Local edits can change global design decisions. An and-inverter graph (AIG) rewrite changes a Boolean network, a placer moves cells that must later be legalized, and routing and timing propagate state across a design. These dependencies make the complete solve the unit of evaluation.
+
+Let $q(P)=1$ for a qualified program and $q(P)=0$ otherwise. Delivery rate is the fraction of assigned searches with \mbox{$q(P)=1$.}\enspace Performance is the complete-solve speedup over $B_0$. A failed search falls back to $B_0$ and scores $1\times$. A high best-case speedup can therefore coexist with frequent delivery failures. We report both the arithmetic mean over assigned searches and the best result.

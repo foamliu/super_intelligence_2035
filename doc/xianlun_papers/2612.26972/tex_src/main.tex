@@ -1,0 +1,214 @@
+\documentclass[letterpaper]{article}
+\usepackage[preprint]{aaai2027}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+\pdfinfo{/TemplateVersion (2027.1)}
+\setcounter{secnumdepth}{2}
+
+\title{StatValidBench: Benchmarking Statistical Conclusion Support \\in Data Analysis Agents}
+\author{
+    Liang You\textsuperscript{\rm 1}\corresponding,
+    Jingzhuo Hu\textsuperscript{\rm 2},
+    Zhiyin Zhou\textsuperscript{\rm 3},
+    Chuchu Wu\textsuperscript{\rm 4},
+    Di Zhu\textsuperscript{\rm 5},
+    Ziwei Wang\textsuperscript{\rm 6},
+    Chen Xie\textsuperscript{\rm 7}
+}
+\affiliations{
+    \textsuperscript{\rm 1}Department of Biostatistics, University of Pittsburgh, Pittsburgh, PA, USA\\
+    \textsuperscript{\rm 2}School of Engineering and Applied Science, University of Pennsylvania, Philadelphia, PA, USA\\
+    \textsuperscript{\rm 3}Trine University, Angola, IN, USA\\
+    \textsuperscript{\rm 4}Deloitte Consulting, USA\\
+    \textsuperscript{\rm 5}Santa Clara University, Santa Clara, CA, USA\\
+    \textsuperscript{\rm 6}Uber, San Francisco, CA, USA\\
+    \textsuperscript{\rm 7}Meta, Menlo Park, CA, USA\\
+    liy121@pitt.edu
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Data-analysis agents are often evaluated by whether they execute code or complete a requested workflow. Operational success, however, does not guarantee that the final statistical conclusion follows from the data under the stated study conditions. We introduce StatValidBench to evaluate this context-to-conclusion chain directly. The benchmark pairs 72 controlled simulation tasks across six statistical settings—with answer keys recomputed from prespecified executable analyses—with 20 public-data tasks whose keys are confirmed by statistical experts from complete task and reproducible analysis records. To address this chain, StatValidAgent uses a design-aware, tool-using workflow that reconstructs the statistical target, executes an analysis, records decision-relevant evidence, and verifies the evidence-to-answer link before finalization. Across six models on the simulation tasks, StatValidAgent raises answer support from 320/432 (74.1\%) to 369/432 (85.4\%), with positive aggregate gains for every model and statistical setting. Against three comparator scaffolds across four models, it also achieves the highest observed support for each model on both simulation and public-data tasks. Together, StatValidBench directly measures whether statistical conclusions are supported, and StatValidAgent improves aggregate answer support across models, statistical settings, and public-data tasks.
+\end{abstract}
+
+\begin{links}
+    \link{Code}{https://github.com/liangyou03/StatValidBench}
+\end{links}
+
+\section{Introduction}
+
+Language model agents can now plan analyses, inspect intermediate results, and report scientific conclusions. Recent benchmarks document rapid progress across web interaction, software repair, machine learning engineering, and scientific computation \citep{webarena,swebench,mlebench,scienceagentbench}. Yet data analysis imposes a requirement that workflow completion alone cannot capture: the final conclusion must be supported by the data under the stated study conditions. An analysis can run cleanly and still yield an unsupported answer. Consider a study with four prespecified outcomes: an agent may execute every requested step and declare a target association significant from an unadjusted test, overlooking the required correction across the outcome family. The workflow is operationally successful, but the scientific conclusion does not follow from the required analysis.
+
+Existing data and science benchmarks score executable code, task outcomes, analysis choices, or agreement with expert analyses \citep{blade,discoverybench,dsbench,dacode}. These measures capture important capabilities, but they do not directly evaluate the full statistical decision chain. Study context identifies the analysis unit and target quantity; the chosen method converts data into evidence; and that evidence must support the selected answer. A break at any point can change the conclusion even when the code runs and the observations remain fixed. Evaluating statistical agents therefore requires an endpoint that connects context, computation, and conclusion.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/figure1_overview.pdf}
+\caption{Benchmark tasks and evaluation workflow. (a) StatValidBench contains simulation tasks across six statistical settings and public-data tasks with continuous, binary, count, or proportion outcomes. (b) Both protocols receive the same data, question, study context, and answer choices. The Generic Agent chooses and runs an analysis directly, whereas StatValidAgent adds planning, evidence recording, and answer checking. The selected answer is compared with a fixed answer key: recomputed from executable analyses for simulation tasks and confirmed by experts for public data.}
+\label{fig:overview}
+\end{figure*}
+
+StatValidBench makes this context-to-conclusion chain directly measurable. Each task provides raw data, a scientific question, variable definitions, and enough study context to identify the statistical target without prescribing a method. The agent chooses and runs an analysis, then returns an answer, a claim sentence, numerical evidence, and an analysis trace. Before evaluation, every task is assigned a fixed answer key: simulation keys are recomputed from the observed data by prespecified executable analyses, whereas public-data keys are confirmed by expert review of the complete task and analysis record. We call an agent's answer \emph{supported} when it matches this key under the stated task conditions.
+
+The benchmark separates controlled evidence from realistic transfer across two parts. Its 72 simulation tasks span six statistical settings with exactly recomputable answers, enabling matched comparisons across models and protocols. Its 20 public-data tasks test the same answer-support interface on archived datasets.
+
+We use the benchmark to test whether structuring the agent workflow around this statistical decision chain improves answer support. The Generic Agent chooses and runs an analysis directly. StatValidAgent instead organizes the workflow into a design-aware pipeline that reconstructs the statistical target, plans and executes the analysis, records decision-relevant evidence, and checks the evidence-to-answer link before finalization. To test whether any gain extends beyond an unstructured baseline, we also compare four models—Gemini 2.5 Flash, GPT-5 mini, DeepSeek V4 Pro, and Claude Opus 4.7—across the Generic Agent, StatValidAgent, CodeAct, and ScienceAgentBench self-debug (hereafter ScienceAgent Self-Debug) workflows. Together, these two comparisons ask whether the gain holds broadly and persists against established comparator scaffolds.
+
+This work makes three contributions. First, StatValidBench defines answer support as a direct evaluation target using executable simulation keys and keys confirmed by experts on public data. Second, it combines controlled simulation tasks with a separately reported transfer test on public data under one reproducible interface. Third, StatValidAgent yields positive aggregate gains across all six evaluated models and all six statistical settings, and achieves the highest observed support among all four tested scaffolds for each comparison model on both task sources.
+
+\section{Related Work}
+
+Executable agent benchmarks score verifiable outcomes such as website states, repository tests, competition metrics, or tool-mediated workflows \citep{webarena,swebench,mlebench,mcpagentbench}. Data-analysis benchmarks extend this paradigm to table operations, generated programs, and executable workflows \citep{text2analysis,dscodebench,dsbench,dacode,zhu2026dataanalysis}. Specifically, DSGym standardizes self-contained data-science tasks and filters out tasks solvable without inspecting the data \citep{dsgym}, QRData evaluates statistical and causal reasoning over real data sheets, and InfiAgent-DABench scores data-analysis agents against closed-form answers \citep{qrdata,infiagent}. Beyond data analysis, related work also examines reliability challenges such as distribution shifts in toxicity moderation and conflicts between retrieved and parametric knowledge \citep{xin2026driftguard,ye2026seeing}. Whereas these benchmarks establish that agents can act on data and handle execution, StatValidBench asks whether their final scientific conclusions are supported under the stated task conditions.
+
+Scientific and data analysis benchmarks introduce realistic study materials and richer reference structures. ScienceAgentBench derives tasks from published studies, DiscoveryBench combines published and synthetic discovery problems, and SciAgentArena uses stepwise verification across scientific workflows \citep{scienceagentbench,discoverybench,sciagentarena}. GenoTEX curates a benchmark for multi-agent gene-expression analysis \citep{genotex}. BLADE is closest to our input interface: agents receive data and a research question, and their analysis choices are compared with independent expert analyses \citep{blade}. FIRE-Bench is closest to our evaluation target: it extracts claims from full research runs and compares them with published findings \citep{firebench}. VERITAS links image-derived hypotheses to executable analyses and evidence labels; StatValidBench instead evaluates support for final answers on tabular data \citep{veritas}.
+
+For verification and scoring, TRACE evaluates tool trajectories using an evidence bank, while MACE distributes claim verification over tables across planner, executor, and verifier agents \citep{trace,mace}. FActScore and G-Eval assess generated text \citep{factscore,geval}, though LLM judges can exhibit task-specific biases \citep{justice}. StatValidBench instead takes raw data and study context as input, scoring fixed answer choices against keys established by executable analyses or expert review.
+
+Prior work also studies recurring statistical errors, automated reporting checks, the applicability of statistical methods, and causal pitfalls \citep{makin2019mistakes,nuijten2020statcheck,zhu2024statqa,du2026causalpitfalls}. For instance, CausalPitfalls probes canonical causal failures, whereas StatValidBench embeds confounding and population transport inside executable tabular analyses alongside non-causal settings. Rather than testing isolated statistical rules or causal templates, we ask whether an agent's end-to-end analysis yields a final answer matching an independently established key.
+
+\section{StatValidBench}
+
+\subsection{Tasks and Answer Keys}
+
+Figure~\ref{fig:overview} summarizes the benchmark. Each task $t$ provides a packet
+\begin{equation}
+P_t=(D_t,Q_t,M_t,A_t),
+\end{equation}
+where $D_t$ is a CSV file, $Q_t$ is the scientific question, $M_t$ contains variable definitions and study context, and $A_t$ lists the fixed answer choices. Together, $Q_t$ and $M_t$ identify the unit represented by each row, the outcome type, the target estimand, and design features such as grouping, repeated measurements, adjustment variables, timing, population structure, or a decision threshold. The packet neither names the simulation setting nor prescribes a statistical method. The agent chooses and runs an analysis, returning a structured output $r_t=(a_t,c_t,e_t,\tau_t)$ that comprises a selected answer, a claim sentence, numerical evidence, and a saved analysis trace.
+
+For each task, the agent selects one answer from $A_t$. Directional tasks use \texttt{positive}, \texttt{negative}, and \texttt{none}, where \texttt{none} means that the evidence supports neither direction. Prediction tasks use \texttt{target met} and \texttt{target not met}. Across directional tasks, answer keys use a shared two-sided significance level of $\alpha=0.05$ rather than repeating this threshold in every prompt. The primary score compares only the selected answer $a_t$ with the fixed key; the accompanying claim, numerical evidence, and trace are recorded alongside $a_t$ without affecting this score.
+
+Before evaluation, each task is assigned one fixed answer key $y_t\in A_t$, and we call an agent's answer \emph{supported} when it matches this key:
+\begin{equation}
+V_t(r_t)=\mathbf{1}[a_t=y_t].
+\end{equation}
+For a simulation task, the data-generating process fixes the estimand, the executable analysis, and the decision rule, so $y_t$ is recomputed directly from $D_t$. For each of the 20 public-data tasks, two prespecified statistical specifications provide reproducible calculations, and statistical experts review the complete task and analysis record before confirming $y_t$. Answer keys, reference code, and computed statistics remain hidden from the agent throughout evaluation (see Appendix~\ref{app:publicdata} for full construction details).
+
+\subsection{StatValidAgent Architecture}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/statvalidagent_architecture.pdf}
+\caption{StatValidAgent architecture. The task packet is translated into a statistical target and design constraints before analysis. Decision-relevant estimates and uncertainty are recorded, and an internal support check verifies the evidence-to-answer link. A mismatch returns the workflow to analysis before the final answer is produced.}
+\label{fig:architecture}
+\end{figure}
+
+Figure~\ref{fig:architecture} summarizes StatValidAgent, a tool-using architecture organized around an explicit four-stage state covering design, analysis, evidence, and answer. Given a task packet $P_t$, the \emph{Task Interpreter} first reconstructs the statistical target: the independent analysis unit, estimand, outcome type, target population, and decision represented by the answer choices. The \emph{Design Auditor} then translates the study context into concrete analysis requirements, accounting for features such as dependence, outcome multiplicity, exposure, adjustment, validation, weighting, timing, or selection that can alter the estimate or its interpretation. Conditioned on this state, the \emph{Analysis Engine} selects a statistical procedure and invokes the local analysis tool, returning execution results as observations so the plan and implementation can be checked against the target before a conclusion is formed.
+
+The second half of the architecture turns computation into a supported answer. An \emph{Evidence Record} retains the decision-relevant estimate, uncertainty, and test or validation statistic produced by the executed analysis. Before finalization, an \emph{Answer-Support Check} verifies the complete chain from study design to analysis plan, from executed results to numerical evidence, and from evidence to the claim and selected answer. Any detected mismatch triggers a revision of the analysis or answer mapping, while the answer key and evaluator remain strictly inaccessible throughout the workflow.
+
+For the controlled comparison, the Generic Agent receives the same base model, task packet, local analysis tool, and output schema, without constructing the intermediate state, maintaining the Evidence Record, or performing the final support check. This design isolates the effect of the structured StatValidAgent workflow while leaving method selection to the same underlying model. Both protocols are applied uniformly across all tasks.
+
+\subsection{Benchmark Composition}
+
+\paragraph{Simulation tasks.} The benchmark contains 72 simulation tasks, with 12 tasks for each setting in Table~\ref{tab:settings}. Each setting has six standard tasks and six harder tasks that use smaller samples, weaker effects, stronger dependence, or more complex background variation. Directional tasks balance positive, negative, and unsupported answers at both difficulty levels, while prediction tasks (grouped validation) balance cases where the target is met against those where it is not. We froze all scenario parameters and random seeds before the formal benchmark runs.
+
+\paragraph{Pitfall selection.} We constructed the candidate set from surveys of intelligent and LLM-based data-analysis assistants, taxonomies of recurring statistical errors, automated checking systems, and recent benchmarks of method applicability and causal pitfalls \citep{serban2013survey,sun2025survey,makin2019mistakes,nuijten2020statcheck,alnaimat2025aierrors,zhu2024statqa,du2026causalpitfalls}. We retained a setting if it satisfied four criteria: (1) prior methodological work identified it as a recurring threat to statistical validity; (2) the relevant design context could be stated without prescribing a method; (3) ignoring that context could alter the categorical answer; and (4) the supported answer could be recomputed by an executable reference analysis. These criteria yielded six representative, rather than exhaustive, settings. Operationally, they test whether an agent respects the outcome family, adjustment set, held-out unit, exposure denominator, target-population weights, and separation of discovery from confirmation—grounded respectively in false-discovery control, confounding and exchangeability, structure-aware cross-validation, rate modeling, target-population standardization, and selective inference \citep{benjaminihochberg,greenlandrobins1986,roberts,frome1983rates,colestuart2010generalizing,fithian}. These reference analyses provide clear, reproducible answer keys rather than the only valid procedures; for example, in post-selection tasks an independent confirmation sample makes the answer directly recomputable, whereas selective-inference methods remain valid alternatives under other assumptions.
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\columnwidth}>{\raggedright\arraybackslash}p{0.62\columnwidth}@{}}
+\toprule
+Statistical setting & Executable answer-key procedure \\
+\midrule
+Multiplicity & Benjamini--Hochberg-adjusted test of the target outcome \\
+Confounding & Exposure coefficient adjusted for baseline severity \\
+Grouped validation & Grouped cross-validated AUC for unseen units \\
+Rate normalization & Difference in event rates (count/exposure) \\
+Population weighting & Fixed-weight average of stratum-specific effects \\
+Post-selection & Test on an independent confirmation sample \\
+\bottomrule
+\end{tabular}
+\caption{Simulation settings and executable procedures used to compute their answer keys. Each setting contains 12 tasks.}
+\label{tab:settings}
+\end{table}
+
+\subsection{Public Data}
+
+BLADE provides 12 public datasets drawn from scientific papers, multi-analyst studies, and statistics texts \citep{blade}. We construct 20 new tasks from these tables by writing fresh questions and study descriptions. Statistical experts examined all 20 tasks and confirmed their scientific targets, analysis units, study contexts, and categorical answer keys. Each agent receives the raw CSV, the newly written question, and the context needed to interpret the data, while paper titles, authors, dataset names, and original question wording are omitted from the prompt.
+
+For public data, more than one statistical method may be reasonable. We therefore pair expert validation with two prespecified statistical specifications that share the same target and adjustment variables but vary the uncertainty estimate or, for count outcomes, the probability model. Both specifications were fixed before agent evaluation and can be rerun on the released data, ensuring that the evidence underlying each confirmed key is reproducible and screening out conclusions that flip under a common alternative analysis. We treat these tasks as a separate transfer test rather than pooling them with the controlled simulation results (see Appendix~\ref{app:publicdata} for details).
+
+\section{Experimental Setup}
+
+The evaluation addresses three questions: whether StatValidAgent improves aggregate answer support, whether any gain spans models and statistical settings, and whether the ranking persists against published agent scaffolds and on public data. Our primary comparison evaluates six models—Claude Opus 4.7, DeepSeek V4 Pro, Gemini 2.5 Flash, GPT-4o mini, GPT-5 mini, and Qwen3 Coder Next—across all 72 simulation tasks under both the Generic Agent and StatValidAgent protocols, yielding 864 runs that form 432 matched model--task pairs. No development task or response enters the reported results.
+
+The secondary comparison tests whether the advantage persists beyond an unstructured baseline. Four of these models—Claude Opus 4.7, DeepSeek V4 Pro, Gemini 2.5 Flash, and GPT-5 mini—are evaluated across the Generic Agent, StatValidAgent, CodeAct, and ScienceAgentBench self-debug (hereafter ScienceAgent Self-Debug) workflows on all 72 simulation and 20 public-data tasks, yielding $4\times4\times92=1{,}472$ runs. CodeAct relies on iterative code execution, whereas the self-debug workflow generates complete programs and repairs them after execution failures \citep{codeact,scienceagentbench}. All four scaffolds receive identical task information and are scored by the same rule.
+
+The primary outcome is the supported-answer rate on the 72 simulation tasks. For each model $m$, we compute the paired change in support rate between StatValidAgent and the Generic Agent over the same 72 tasks. We report the mean change and a two-sided 95\% $t$ interval across the six model-level paired changes, treating the evaluated models as the statistical units and the 72 benchmark tasks as a fixed common test set. We also report model- and setting-level counts alongside the secondary four-scaffold comparison.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure2_main_results.pdf}
+\caption{Answer support on 72 simulation tasks across six models. The evaluation contains 864 runs that form 432 matched model--task pairs. (a) Aggregate support under the Generic Agent and StatValidAgent. Each bar partitions the 432 runs into supported and unsupported answers. (b) Model-level support rates, with lines connecting the two protocols for the same model across all 72 tasks; every line moves rightward. (c) Support rates by statistical setting, model, and protocol. Each model--protocol bar summarizes 12 tasks; G and S denote the Generic Agent and StatValidAgent, respectively. Model- and setting-level comparisons are descriptive.}
+\label{fig:main}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure3_agent_comparison.pdf}
+\caption{Agent-scaffold comparison across four models. Bars show supported-answer counts for the Generic Agent, StatValidAgent, CodeAct, and ScienceAgent Self-Debug on (a) 72 simulation tasks and (b) 20 public-data tasks. The published methods are adaptations that preserve their central executable-code or self-debug workflow; all four scaffolds receive the same task information and are evaluated by the same scoring rule. StatValidAgent has the highest observed count for every model on both task sources. These comparisons are descriptive.}
+\label{fig:agents}
+\end{figure*}
+
+\section{Results}
+
+\subsection{Statistical Scaffolding Raises Aggregate Answer Support}
+
+The primary benchmark asks whether statistical scaffolding increases answer support when the model and task are held fixed. Figure~\ref{fig:main}a summarizes the 432 matched model--task pairs. StatValidAgent supports 369/432 answers (85.4\%), compared with 320/432 (74.1\%) for the Generic Agent. This corresponds to 49 additional supported answers, reducing the unsupported count from 112 to 63 (a 43.8\% relative reduction).
+
+The mean paired gain across the six models is 11.3 percentage points (pp) (95\% $t$ interval: [2.4, 20.3] pp), with each model contributing one paired change over the same 72 tasks. Thus, the aggregate difference reflects within-model comparisons on a common benchmark rather than changes in the model mix or task set.
+
+\subsection{The Gain Spans Models and Statistical Settings}
+
+The model-level results test whether the aggregate increase is confined to one model. Figure~\ref{fig:main}b shows a positive paired change for all six models: DeepSeek rises from 63/72 to 69/72 (+8.3 pp), Claude from 65/72 to 69/72 (+5.6 pp), GPT-5 mini from 66/72 to 70/72 (+5.6 pp), Gemini 2.5 Flash from 54/72 to 66/72 (+16.7 pp), Qwen from 42/72 to 61/72 (+26.4 pp), and GPT-4o mini from 30/72 to 34/72 (+5.6 pp). The absolute gain ranges from four additional supported answers for Claude, GPT-5 mini, and GPT-4o mini to 19 for Qwen. Every model improves, though the magnitude of the gain varies substantially.
+
+The setting-level results ask the corresponding question across statistical contexts. In Figure~\ref{fig:main}c, population weighting rises from 44/72 to 61/72 (+23.6 pp), post-selection from 49/72 to 61/72 (+16.7 pp), confounding from 57/72 to 65/72 (+11.1 pp), and rate normalization from 52/72 to 60/72 (+11.1 pp). The changes are smaller for grouped validation, from 61/72 to 64/72 (+4.2 pp), and multiplicity, from 57/72 to 58/72 (+1.4 pp). No setting has a negative aggregate change, but most of the overall increase is concentrated in the first four settings. These are marginal aggregates; individual model--setting cells can decline, such as Qwen on multiplicity and GPT-4o mini on grouped validation (Figure~\ref{fig:main}c).
+
+\subsection{StatValidAgent Leads the Agent-Scaffold Comparison}
+
+Figure~\ref{fig:agents} tests whether StatValidAgent's advantage persists against two published scaffolds: CodeAct (iterative code execution) and ScienceAgent Self-Debug (execution-triggered program repair) \citep{codeact,scienceagentbench}. Across the four models on simulation tasks, StatValidAgent supports 274/288 answers (95.1\%), compared with 248/288 (86.1\%) for the Generic Agent, 255/288 (88.5\%) for CodeAct, and 263/288 (91.3\%) for ScienceAgent Self-Debug. StatValidAgent therefore exceeds the next-highest aggregate count by 11 answers, or 3.8 percentage points.
+
+The model-specific counts show that this aggregate ordering is not driven by a single model. In the model order shown in Figure~\ref{fig:agents}, StatValidAgent supports 66, 70, 69, and 69 of the 72 simulation answers, compared with 61, 68, 67, and 67 for the next-highest scaffold—leaving a positive margin for StatValidAgent on every model.
+
+The public-data tasks provide a separate transfer comparison using 20 questions per model. Aggregated over the four models, StatValidAgent supports 69/80 answers (86.3\%), compared with 59/80 (73.8\%) for the Generic Agent, 57/80 (71.3\%) for CodeAct, and 61/80 (76.3\%) for ScienceAgent Self-Debug. Its margin over the next-highest scaffold is eight answers, or 10.0 percentage points. At the model level, StatValidAgent supports 15--19 of the 20 public-data answers and leads the next-highest scaffold by two answers for every model. Overall, StatValidAgent achieves the highest observed support across all eight combinations of model and task source.
+
+\section{Discussion and Limitations}
+
+StatValidBench shifts the endpoint of agent evaluation from whether an analysis workflow completes to whether its statistical conclusion is supported. General benchmarks rely on website states, repository tests, or other execution checks to judge workflow success \citep{webarena,swebench,mlebench}. For data analysis, these checks are necessary but incomplete: an agent can run code cleanly while misidentifying the analysis unit, target estimand, adjustment set, or decision rule. StatValidBench complements method comparisons, stepwise workflow checks, and comparisons against published claims \citep{blade,sciagentarena,firebench} by evaluating the full chain from study context and computed evidence to the final answer.
+
+The scaffold comparison sharpens this empirical lesson. CodeAct emphasizes iterative code execution, while ScienceAgent Self-Debug emphasizes program repair after execution failures; neither mechanism explicitly targets the statistical decision chain. Under identical evaluation conditions, StatValidAgent records the statistical target and decision-relevant evidence before verifying the final answer, achieving the highest observed support for every model on both task sources. This finding does not diminish the importance of general execution or self-correction, but rather shows that an agent scaffold benefits from targeting the specific failure modes the task demands.
+
+The two task sources provide complementary evidence. Simulation tasks fix the statistical target and make every answer exactly recomputable, supporting controlled protocol comparisons across models and settings. Public data introduce more realistic combinations of variables and study contexts. Observing the same scaffold ranking on public data suggests that the advantage is not confined to simulated inputs, although this result remains a transfer test against answer keys confirmed by experts rather than an estimate of real-world scientific error rates.
+
+Our results do not imply that StatValidAgent is universally optimal. CodeAct and ScienceAgent Self-Debug are adaptations rather than their complete official systems, and the primary interval uses six model-level paired changes, summarizing variation across the evaluated models. Evaluating a single response per condition also leaves run-to-run variability unmeasured; repeated runs, additional model families, and official deployments of comparator agents are needed for broader system-level generalization. Finally, the primary score checks only the selected answer: it does not score the claim, numerical evidence, or trace, so a keyed answer can be reached through an inappropriate analysis, and a defensible alternative analysis could yield a different categorical answer.
+
+Answer keys are computed from reference analysis code on simulation tasks and confirmed by statistical experts on public data, avoiding reliance on LLM judges \citep{factscore,geval,justice}. Nonetheless, the benchmark currently covers six simulation settings; public-data questions drawn from the same dataset may be correlated, expert confirmation does not imply that all defensible analyses agree, and omitting dataset names cannot fully rule out training contamination. Extending the task suite, broadening expert validation to additional datasets and specifications, and isolating the contributions of planning, evidence recording, and answer verification are the most direct next steps.
+
+\section{Conclusion}
+
+StatValidBench makes a supported statistical conclusion, rather than workflow completion alone, the endpoint of data-analysis agent evaluation. Across six models, StatValidAgent raises overall simulation support from 74.1\% to 85.4\%, with a 95\% interval for the paired model-level changes that remains above zero. In the four-scaffold comparison, it also achieves the highest observed support across all four models on both simulation and public-data tasks. The central result is that a task-agnostic scaffold explicitly connecting the statistical target, decision-relevant evidence, and final answer yields a positive aggregate gain for every evaluated model and statistical setting. For statistical agents, successful execution is an intermediate capability; a supported conclusion is the outcome that ultimately matters.
+
+\section*{Acknowledgments}
+We thank the statistical experts who reviewed the public-data tasks and confirmed their answer keys. We also thank the reviewers for their helpful comments.
+
+\bibliography{references}
+\input{appendix}
+\end{document}

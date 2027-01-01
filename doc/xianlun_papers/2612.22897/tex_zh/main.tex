@@ -1,0 +1,797 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,microtype,caption}
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=top}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.7}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,textcomp,array,tabularx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={DeepPCB: Can AI Models Function as Practical PCB Co-Designers?},pdfauthor={Loren Ashfield, Daniel Rupawalla}}
+\graphicspath{{figures/}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Names of tasks and files, in typewriter, with a line break allowed after each hyphen.
+\ExplSyntaxOn
+\NewDocumentCommand{\code}{m}
+  { \tl_set:Nn \l_tmpa_tl {#1} \tl_replace_all:Nnn \l_tmpa_tl { - } { -\allowbreak } \texttt{\l_tmpa_tl} }
+\ExplSyntaxOff
+\title{\bfseries DeepPCB：AI 模型能否胜任\\实际的 PCB 协同设计者？}
+\author{Loren~Ashfield \qquad Daniel~Rupawalla\\[5pt]
+  \normalsize Arcanum Labs}
+\date{}
+\renewenvironment{abstract}
+  {\par\begin{center}\normalfont\large\bfseries 摘要\end{center}\noindent\ignorespaces}
+  {\par}
+% ---------------- 中文适配（唯一允许的新增）----------------
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}[ItalicFont=Noto Serif CJK SC, ItalicFeatures={AutoFakeSlant=0.15}]
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{CJKecglue={\hskip 0.08em plus 0.04em minus 0.02em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\begin{document}
+\AddToHookNext{shipout/foreground}{%
+  \put(0,-92){\makebox[\paperwidth][c]{\includegraphics[width=37pt]{arcanum.pdf}}}%
+}
+\maketitle
+
+\begin{abstract}
+DeepPCB 是一个包含 14 个印刷电路板（PCB）布局任务的基准，任务取自
+11 个开源硬件设计。元件放置的位置与互连方式会影响信号如何传播、电源如何到达每个元件，以及
+热量如何散发。我们的电气工程师为 14 个任务定义了 107 条关于
+元件放置与布线的准则。我们测试了六个模型，
+每个模型对每个任务运行八次。在 672 个布局中，有 652 个（97\%）
+完全连通并通过了 KiCad 的自动设计规则检查（DRC）。只有
+206 个（31\%）满足全部适用的工程准则。在通过
+DRC 的布局中，模型把去耦电容放在远离其所服务引脚的位置，未能
+匹配内存走线的长度，并把散热过孔放在本应为其散热的
+焊盘之外。在六个模型中的五个里，99.8\% 的布局
+完全连通并通过 DRC。然而即使表现最好的模型，也只有 44\% 的尝试满足
+全部适用的工程准则。要成为可靠的 PCB 协同设计者，这些模型在放置元件
+与布线时必须更加一致地运用每个电路的电学与热学
+约束。
+\end{abstract}
+
+\section{引言}
+\label{sec:intro}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{scattered-vs-local.png}
+\caption{给定同一块 PCB 和同一任务，两个模型的元件放置与布线对比。两个布局都完全连通并通过 KiCad 的自动设计规则检查（DRC）。\textbf{(a)} Grok 4.7 把去耦电容分散布置在整块板上，需要用长走线将它们连到 FPGA，违反了五条工程准则。\textbf{(b)} Claude Fable 5.2 把电容直接放在 FPGA 下方，使连接长度最小化，并满足全部工程准则。红色与蓝色分别表示正面与背面层的铜。为清晰起见，内层铜平面予以省略。}
+\label{fig:scatter}
+\end{figure}
+
+印刷电路板（PCB）设计需要把电气原理图转化为元件与导电走线的物理排布。现有基准使用连通性、设计规则违规、线长和过孔数等指标来评估 AI 生成的布局~\cite{lu2026omnilayout,lu2026omnirouting,song2026pcbworld,zhang2026pcbrouteagent}。这些指标对于判断模型是否满足电路的电学与热学要求所提供的洞察有限。
+
+图~\ref{fig:scatter} 展示了这一局限。两个布局都完全连通并通过了 KiCad 的设计规则检查（DRC）。然而，其中一个模型把去耦电容放在距其所服务的电源引脚 31\,mm 的位置。增加的走线长度引入寄生电感，降低了电容提供瞬态电流的能力~\cite{ti_sprabv2,ti_sprac76}。
+
+PCB 设计的许多要求隐含在电路本身之中。一位有经验的电气工程师在查看原理图时，能够判断哪些信号需要等长匹配、哪些元件必须靠得很近、哪些走线要承载较大的电流。工程师还会通过经验形成良好的设计实践意识，例如避免在高速走线上出现不必要的直角弯折、尽量减少布线绕行、并保持差分对两条走线之间的间距一致。这些决定很少被逐条明确规定。它们既反映了对底层电气原理的理解，也反映了制作一块设计良好的板子所需的专业判断。
+
+我们提出 DeepPCB，一个由 11 个开源硬件设计导出的 14 个放置与布线任务组成的基准。我们评估模型能否独立地从电路原理图和电路板布局中推断并满足工程要求。在六个模型共 672 次尝试中，97\% 的布局完全连通并通过 DRC，但只有 31\% 满足全部适用的工程准则。我们在重复尝试中分析这些失败，以区分持续存在的缺陷与工程知识应用的不一致。DeepPCB 背后的核心问题是：客户是否会接受所得的布局作为成品设计，并愿意为之付费。
+
+\section{相关工作}
+\label{sec:related}
+
+面向 AI 辅助 PCB 设计的基准，从考察电路知识的测试，到要求模型修改现有设计、放置元件并布线的任务，范围不一。PCB-Bench~\cite{li2026pcbbench} 和 PCB-QA~\cite{srinivasan2026pcbqa} 通过有关放置、布线、原理图和电路行为的问题来评估设计知识。PCBInnoBench~\cite{xia2026pcbinno} 更进一步，要求智能体修改现有的 KiCad 设计。
+
+一个完成的布局能揭示多少工程判断，取决于模型控制哪些决策以及结果如何评分。OmniLayout~\cite{lu2026omnilayout} 在评估放置时，部分依据自动布线器能否把板子连通。PCBWorld~\cite{song2026pcbworld} 固定放置，把布线交给智能体控制。PCBRouteAgent~\cite{zhang2026pcbrouteagent} 在 PCBWorld 上，当所有连接都完整且 DRC 未发现错误时报告为干净通过。OmniRouting~\cite{lu2026omnirouting} 还测量线长和过孔数。然而一块总走线很短的板子，仍可能恰好在最需要短连接的地方有一条长走线。
+
+若干基准直接针对这一局限。Koppar~\cite{koppar2026routing} 比较自动布局与人工布局中的铜平面完整性。在模拟芯片设计中，AnalogLayoutWorld~\cite{novasilicon2026analoglayoutworld} 把物理与电气验证与由布局工程师制定的准则结合起来。ProtoFlow 提出的 PCBBench 协议~\cite{protoflow2026pcbbench} 包含对去耦距离、开关回路面积和回流路径的检查。其公开示例为模型给出了明确的放置与阻抗目标。
+
+DeepPCB 建立在超越连通性与制造约束来评估 PCB 设计的各种努力之上。我们考察模型能否独立地推断并满足电路中隐含的工程要求。我们的基准包含由 11 个开源硬件设计导出的 14 个任务。每个任务提供原始原理图、起始板以及待完成工作的描述。模型利用这些信息决定可移动元件放在哪里，以及如何布线以满足业界标准的电学与热学要求。
+
+\section{DeepPCB}
+\label{sec:deeppcb}
+
+DeepPCB 由 14 个 PCB 布局任务组成，这些任务来自 11 个开源硬件设计。任务涵盖功率变换、高速数字通信、射频传输、热管理和电气隔离。表~\ref{tab:tasks} 汇总了各电路及每个任务所评估的工程要求。
+
+\subsection{任务构建}
+\label{sec:tasks}
+
+我们从每个源设计中隔离出一个功能子电路，保留原始原理图、元件封装、板框和层叠结构。模型收到一块已固定一个或多个元件的板子。它必须放置其余元件并布好所有必需的连接。
+
+每个任务都包括一份人工设计的参考布局以及一组工程准则。图~\ref{fig:construction} 展示了起始板与参考布局同原设计之间的关系。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{task-construction.png}
+\caption{\code{bga-decoupling} 任务取自 Glasgow Interface Explorer 的构建过程。\textbf{(a)} 原始的 272 元件 PCB。\textbf{(b)} 提供给模型的起始配置，其中 FPGA 固定、18 个元件未放置。\textbf{(c)} 对应的人工设计参考布局。}
+\label{fig:construction}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{DeepPCB 任务与工程要求}
+\label{tab:tasks}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}P{2.8cm} P{2.75cm} r r P{3.15cm} L@{}}
+\toprule
+任务 & 源设计 & 元件数 & 准则数 & 电路描述 & 工程要求 \\
+\midrule
+\code{bga-decoupling} & Glasgow revC3~\cite{board_glasgow} & 19 & 7 & 121 球封装 FPGA 的电源电容与滤波器 & 本地电容，以短而专用的连接接到连续地平面 \\
+\addlinespace[2pt]
+\code{buck-converter} & LumenPnP motherboard~\cite{board_lumenpnp} & 18 & 10 & 一个 5\,V、5\,A 降压转换器 & 紧凑的功率回路与开关节点。输出反馈走线避开噪声 \\
+\addlinespace[2pt]
+\code{crystal-osc} & MNT Reform motherboard 3.0~\cite{board_mntreform} & 5 & 6 & USB 集线器芯片上的 24\,MHz 晶振 & 晶振与负载电容放在引脚旁、位于芯片同侧，短线走在地平面上方 \\
+\addlinespace[2pt]
+\code{ddr-length-match} & Antmicro LPDDR4 test board~\cite{board_lpddr4} & 2 & 7 & FPGA 与内存插槽之间的一个字节通道 & 11 条走线在单层上、位于连续平面上方的等长匹配 \\
+\addlinespace[2pt]
+\code{esd-protection} & Glasgow revC3~\cite{board_glasgow} & 17 & 3 & 一个 I/O 端口的浪涌保护 & 保护置于连接器处，直接穿过各保护器件布线，并配就近接地过孔 \\
+\addlinespace[2pt]
+\code{ethernet-phy} & Olimex ESP32-PoE~\cite{board_esp32poe} & 16 & 10 & 一个 10/100 以太网收发器及其插座 & 两对等长匹配、分支短的差分对并保持分开。插座的屏蔽保持隔离 \\
+\addlinespace[2pt]
+\code{exposed-pad-thermal} & ThunderScope 5.3~\cite{board_thunderscope} & 12 & 5 & 带裸露散热焊盘的稳压器 & 散热过孔位于焊盘内，与铜层牢固连接，封装周围有铜 \\
+\addlinespace[2pt]
+\code{gate-drive} & LibreSolar MPPT 2420 HC~\cite{board_mppt} & 20 & 10 & 半桥驱动器及其两个功率晶体管 & 紧凑的驱动器布局，每条栅极走线紧邻其回流路径 \\
+\addlinespace[2pt]
+\code{hdmi-tmds} & Antmicro Jetson Nano baseboard~\cite{board_jetson} & 19 & 12 & 两个连接器之间的四对 HDMI 差分对 & 各对在宽度、间距和长度上保持一致，位于同一平面上方，层切换处过孔齐平，连接器处有保护 \\
+\addlinespace[2pt]
+\code{high-current} & LibreSolar BMS~C1~\cite{board_bms} & 15 & 7 & 经由八个晶体管的 70\,A 电池通路 & 短而宽的导体，尽量少换层，并有足够的过孔 \\
+\addlinespace[2pt]
+\code{isolation-barrier} & Olimex ESP32-PoE-ISO~\cite{board_esp32poeiso} & 8 & 4 & 隔离式 5\,V 电源 & 各部分位于各自一侧，每一层上两侧之间保持净空 \\
+\addlinespace[2pt]
+\code{kelvin-sense} & LibreSolar BMS~C1~\cite{board_bms} & 6 & 7 & 跨 300\,\textmu{}$\Omega$ 分流电阻的电流检测 & 检测线从分流电阻自身的检测焊盘引出，作为短而匹配的一对走线 \\
+\addlinespace[2pt]
+\code{rf-50ohm} & HackRF One~\cite{board_hackrf} & 18 & 9 & 2.4\,GHz 接收机输入 & 适当宽度的走线位于不断开的地平面上方，无分支、无过孔 \\
+\addlinespace[2pt]
+\code{usb3-ss} & Antmicro Jetson Nano baseboard~\cite{board_jetson} & 17 & 10 & 通过开关芯片的 USB-C SuperSpeed 差分对 & 等长匹配的差分对，间距一致，参考平面连续 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\parbox{\linewidth}{\raggedright\emph{元件计数包括已固定元件。准则计数只含任务特有的放置与布线要求。}}
+\end{table}
+
+\subsection{智能体环境}
+\label{sec:environment}
+
+每个模型运行在隔离容器中，容器内有 KiCad 10.0.8~\cite{kicad}、项目文件及其原生命令行接口。模型可以查看原理图、运行脚本、修改布局，并使用 KiCad 原生工具验证设计。附录~\ref{app:prompt} 给出了一个提示词示例。
+
+每次尝试都从该任务的同一配置开始，网络访问仅限于模型提供方，且不保留先前尝试的记忆。全部六个模型都在 \code{xhigh} 推理强度下生成布局，不设时间限制。每次尝试（即\emph{rollout}，轨迹）期间保存的最终板子构成提交结果。
+
+\subsection{工程评估准则}
+\label{sec:verifiers}
+
+我们团队制定了 107 条任务特有的准则，其中 31 条针对放置，76 条针对布线。我们参考了行业标准、制造商应用笔记和专业工程判断。每条准则（或称\emph{检查项}，gate）评估布局中某个可测量的属性，涉及信号时序、供电、电磁耦合、热耗散或其他物理要求。一个任务的全部检查项共同构成它的\emph{验证器}（verifier）。
+
+例如，去耦电容可以紧靠其电源引脚，但一条长的连接走线会带来寄生电感。我们分别评估电容的位置和其连接的布线。因此一个布局可能满足放置准则而不满足布线准则。
+
+每次提交还必须通过连通性和设计规则检查。其中四个任务还包含一项载流能力要求。全部 14 个人工设计的参考布局均通过各自的验证器。任何布局只要满足所有适用准则，不论其与参考布局的相似程度如何，都给予满分。
+
+单一缺陷可能需要对原本完整的布局作大幅修改。我们报告各检查项的结果，以识别反复出现的失败。
+
+\subsection{评分方法}
+\label{sec:reviewer}
+
+一名专业电气工程师审阅了每一条评分准则。另一个 Claude Opus 5.5 实例在 \code{medium} 推理强度下，使用板子文件、渲染的布局，以及直接从 KiCad 文件量取距离、宽度和走线长度的工具来评估每次提交。评审模型不知道提交模型的身份，并且必须报告支撑每项判断的测量数据，包括在失败之后评估的检查项。
+
+我们使用每个项目的制造限制，独立地对全部 672 次提交运行了 KiCad 的设计规则检查。第~\ref{sec:reliability} 节描述了这些独立检查及其局限。
+
+\section{结果}
+\label{sec:results}
+
+我们评估了六个模型在 14 个 PCB 布局任务上的表现，每个模型每个任务八次尝试。表~\ref{tab:models} 汇总了全部 672 次尝试中的表现、执行时间和估计生成成本。
+
+\subsection{总体表现}
+\label{sec:rates}
+\label{sec:drc}
+
+在 672 个布局中，有 652 个（97\%）完全连通，且任一 KiCad 设计规则类别的错误计数相对于起始板都没有增加。只有 206 个（31\%）满足全部适用的工程准则。在得分最高的五个模型中，560 个布局里有 559 个（99.8\%）通过了自动检查，但工程通过率介于 14\% 到 44\% 之间。
+
+\begin{table}[htbp]
+\caption{各模型在 112 次尝试中的表现与估计生成成本。}
+\label{tab:models}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & & 通过 & 准则 & 中位 & 总 & 每次中位 \\
+模型 & 通过次数 & 率 & 满足率 & 用时 & 成本 & 成本 \\
+\midrule
+GPT-6.2 Astra & 49 & \textbf{44\%} & 89\% & 12 min & \$245.02 & \$2.01 \\
+GPT-6.3 Astra & 47 & 42\% & 89\% & 11 min & \$332.22 & \$2.88 \\
+Claude Fable 5.2 & 48 & 43\% & 87\% & 30 min & \$1,173.07 & \$8.55 \\
+Claude Opus 5.5 & 41 & 37\% & 84\% & 23 min & \$575.92 & \$4.32 \\
+GPT-6.2 Sol & 16 & 14\% & 76\% & 11 min & \$69.76 & \textbf{\$0.59} \\
+Grok 4.7 & 5 & 4\% & 40\% & 40 min & \$5,543.60 & \$12.87 \\
+\midrule
+\textbf{总体} & \textbf{206} & \textbf{31\%} & 77\% & --- & \$7,939.60 & \$3.41 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{4pt}
+\parbox{\linewidth}{\raggedright 准则满足率是所通过适用检查项的比例。成本不含评分（通过率与 token 数见附录~\ref{app:sensitivity}）。中位数包含成功与失败的尝试。总体成本中位数汇总全部 672 次尝试。}
+\end{table}
+
+通过次数最高的三个为：GPT-6.2 Astra 49 次、Claude Fable 5.2 48 次和 GPT-6.3 Astra 47 次。即使 GPT-6.2 Astra 与 Claude Opus 5.5 之间相差 8 个布局，在任务内对尝试重采样时，其 95\% 自助法置信区间为 $-2$ 到 16 个百分点。这些结果不足以在四个模型之间建立可靠的排序。
+
+表现相当的模型在生成成本上差异显著。GPT-6.3 Astra 与 Claude Fable 5.2 分别在 112 次尝试中通过 47 次与 48 次。Fable 的运行成本是 Astra 的 3.5 倍，每个布局的中位用时为 30 分钟，而 Astra 为 11 分钟。Grok 4.7 每次尝试的中位成本为 \$12.87。它最昂贵的八次尝试占了总成本的一半。
+
+\subsection{工程准则}
+\label{sec:criteria}
+
+得分最高的四个模型满足了 84--89\% 的单条准则，但没有任何一个在超过一半的尝试中满足全部适用要求。在 466 个未通过的布局中，165 个（35\%）违反了 1 条准则，108 个（23\%）违反了 2 条。对四个领先模型产生的 263 个未通过布局而言，这两类情况占了 204 个（78\%）（图~\ref{fig:failed}）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.80\linewidth]{failed-gates.png}
+\caption{每个模型 112 次尝试中每个布局未通过的工程准则数。深蓝色表示满足全部适用准则的布局。少于五个布局的区段不标注。}
+\label{fig:failed}
+\end{figure}
+
+单个布局错误就可能危及整块板的运行。在 12 个布局中，唯一的失败是内存走线长度不匹配。传播延迟不相等会减小时序裕量，并可能导致接收端采样到错误的位。在另外 12 个布局中，唯一的失败是 70\,A 电池通路上的走线过长。在该电流下，每增加一毫欧电阻就会以热量形式耗散 4.9\,W。即使布局满足其他所有工程要求，其中任一缺陷都应在投产前修正。
+
+\subsection{各任务表现}
+\label{sec:bytask}
+
+模型在晶体振荡器任务上通过 48 次尝试中的 38 次（79\%），在电流检测上通过 48 次中的 32 次（67\%）。它们在以太网和 HDMI 上各通过两次，在半桥栅极驱动器上的 48 次尝试无一通过（图~\ref{fig:bytask}）。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\linewidth]{passes-by-task.png}
+\caption{每个模型在每个任务八次尝试中的成功布局。最右列报告每个任务全部 48 次尝试中的成功次数。任务按总通过次数排序。}
+\label{fig:bytask}
+\end{figure}
+
+相近的总分掩盖了模型所能完成任务的显著差异。GPT-6.3 Astra 通过了全部八次浪涌保护尝试，而 Claude Fable 5.2 一次也没通过。在热管理任务上，Fable 通过八次中的六次，而 Astra 一次也未通过。
+
+如果在观察结果后为每个任务挑选得分最高的模型，则 112 次尝试中会有 71 次通过（63\%），而最佳单一模型为 49 次（44\%）。
+
+\subsection{各次尝试间的一致性}
+\label{sec:consistency}
+
+在 84 个模型--任务组合中，10 个通过全部八次尝试，39 个每次尝试都失败。
+
+在四个领先模型之间，505 次准则失败中有 401 次（79\%）涉及的要求，同一模型在同一任务的另一次尝试中是满足的。第~\ref{sec:failures} 节考察持续性与间歇性失败背后的放置与布线决策。
+
+\section{失败分析}
+\label{sec:failures}
+
+我们把全部 672 条执行轨迹与各自的板子对应起来。表~\ref{tab:clusters} 按任务列出了 1,341 次失败的准则。一个放错位置的元件既可能加长走线，又可能增大电流回路。附录~\ref{app:failuremodes} 按失效模式对示例进行了归类。
+
+\begin{table}[htbp]
+\caption{672 个布局中各任务与模型的失败准则数。}
+\label{tab:clusters}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & & & Astra & Astra & Fable & Opus & Sol & Grok \\
+任务 & 检查次数 & 失败次数 & 6.2 & 6.3 & 5.2 & 5.5 & 6.2 & 4.7 \\
+\midrule
+\code{gate-drive} & 576 & 215 & 11 & 15 & 32 & 40 & 40 & 77 \\
+\code{hdmi-tmds} & 624 & 171 & 18 & 16 & 12 & 20 & 27 & 78 \\
+\code{usb3-ss} & 528 & 143 & 4 & 10 & 19 & 16 & 22 & 72 \\
+\code{ethernet-phy} & 528 & 135 & 6 & 8 & 12 & 23 & 22 & 64 \\
+\code{buck-converter} & 576 & 103 & 17 & 9 & 9 & 8 & 21 & 39 \\
+\code{exposed-pad-thermal} & 336 & 103 & 26 & 29 & 5 & 1 & 28 & 14 \\
+\code{high-current} & 384 & 91 & 10 & 11 & 12 & 17 & 8 & 33 \\
+\code{rf-50ohm} & 480 & 86 & 2 & 0 & 0 & 2 & 25 & 57 \\
+\code{bga-decoupling} & 384 & 62 & 7 & 0 & 3 & 7 & 10 & 35 \\
+\code{ddr-length-match} & 384 & 62 & 2 & 7 & 11 & 10 & 11 & 21 \\
+\code{isolation-barrier} & 240 & 58 & 2 & 5 & 5 & 4 & 12 & 30 \\
+\code{esd-protection} & 192 & 50 & 3 & 0 & 8 & 9 & 6 & 24 \\
+\code{kelvin-sense} & 384 & 40 & 0 & 0 & 0 & 1 & 7 & 32 \\
+\code{crystal-osc} & 336 & 22 & 1 & 0 & 0 & 0 & 3 & 18 \\
+\midrule
+\textbf{合计} & 5,952 & 1,341 & 109 & 110 & 128 & 158 & 242 & 594 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}
+\parbox{\linewidth}{\raggedright\emph{“检查次数”列统计每个任务 48 个布局中适用的准则数，包含共享要求。每次未通过的检查计一次。板子有效性准则包含的内容多于第~\ref{sec:drc} 节中的 KiCad 自动检查。}}
+\end{table}
+
+\subsection{验证与自我修正}
+\label{sec:summary}
+
+全部 672 次尝试都包含一次 KiCad 设计规则检查，其中 665 次包含至少两条成功的 DRC 命令。Grok 4.7 每次尝试的中位命令数为 17，约为其他模型的四倍，但在 112 次尝试中只有五次通过工程评估（表~\ref{tab:verification}）。附录~\ref{app:trajectories} 详细说明了这一分析。
+
+\begin{table}[!htbp]
+\caption{各模型 112 次尝试中的自动验证情况。受监控的错误包括间隙违规、短路和走线交叉。}
+\label{tab:verification}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+模型 & 中位 DRC & 被标记错误的 & 提交时三类 & 工程 \\
+ & 命令数 & 尝试数 & 错误均不存在 & 通过率 \\
+\midrule
+GPT-6.2 Astra & 4 & 75 & 75/75 & 44\% \\
+GPT-6.3 Astra & 4 & 70 & 70/70 & 42\% \\
+Claude Fable 5.2 & 4 & 31 & 31/31 & 43\% \\
+Claude Opus 5.5 & 4 & 45 & 45/45 & 37\% \\
+GPT-6.2 Sol & 4.5 & 78 & 78/78 & 14\% \\
+Grok 4.7 & 17 & 103 & 98/103 & 4\% \\
+\midrule
+\textbf{总体} & \textbf{4} & \textbf{402} & \textbf{397/402} & \textbf{31\%} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{samepage}\paragraph{对自动反馈的回应。}
+KiCad 在其中 402 次尝试中标记了间隙违规、短路或走线交叉。模型在 396 次中重新运行了 DRC。提交时，402 块板子中有 397 块（98.8\%）不含这三类错误，384 块（95.5\%）通过了关于连通性与设计规则合规性的完整自动检查。\par\end{samepage}
+
+\paragraph{修复过程中的竞争性约束。}
+在 68 次 Grok 4.7 具有可比较的连续 DRC 报告的尝试中，有 44 次至少有一次修正在减少未连接网络的同时增加了规则违规，或反之。在 FPGA 任务上，一次修正把未连接数从 6 降到 2，但把 DRC 错误从 18 升到 31。随后 Grok 提出重新布整块板。
+\begin{quote}
+“该板因多次局部编辑而存在走线重叠。我将清空它，一次性布好所有网络，每条背面走线都在过孔处结束。”
+\end{quote}
+提交的板子没有未连接网络，也没有 DRC 错误，但仍未通过四条工程准则。
+
+\subsection{信号完整性与等长匹配}
+\label{sec:lengths}
+
+内存接口通过八条数据走线、一条掩码走线和一对差分选通线把 FPGA 连到插座。接收端在选通边沿上采样数据，因此传播延迟差异会减小建立或保持裕量~\cite{st_an5122}。
+
+48 个布局中只有 17 个满足全部 11 条走线长度差不超过 1.59\,mm 的限制。在这 17 个中，长度差低于 0.001\,mm。31 个失败布局中最小的长度差为 2.21\,mm。其中 15 个布局仍满足单独的选通线长度准则。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{memory-lane.png}
+\caption{同一内存接口的三个布局。全部通过 DRC。\textbf{(a)} 参考走线长度为 8.83--8.88\,mm。\textbf{(b)} GPT-6.2 Astra 把 FPGA 放得离插座更远，把全部 11 条走线匹配到 21.70\,mm。\textbf{(c)} GPT-6.3 Astra 采用最短布线，长度从 3.65 到 6.39\,mm。由此产生的 2.74\,mm 长度差是唯一未通过的准则。}
+\label{fig:memory}
+\end{figure}
+
+最小化线长会倾向于图~\ref{fig:memory}(c)。在图~\ref{fig:memory}(b) 中把 FPGA 移得离插座更远，为模型腾出了调节每条走线的空间。
+
+\subsubsection{测量与纠正措施}
+
+在 48 次尝试中的 40 次里，单条工具输出报告的 11 条走线长度与我们对所提交板子的独立测量相比误差在 0.01\,mm 以内（表~\ref{tab:lanechecks}）。
+
+\begin{table}[!htbp]
+\caption{内存接口上的等长匹配。最后一列给出全部 11 条测量均满足通道长度准则的尝试比例。}
+\label{tab:lanechecks}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+模型 & 长度数据齐全 & 整个通道匹配 & 全部测量下的 \\
+ & & & 匹配率 \\
+\midrule
+GPT-6.2 Astra & 8/8 & 8/8 & 100\% \\
+GPT-6.3 Astra & 8/8 & 2/8 & 25\% \\
+Claude Fable 5.2 & 8/8 & 3/8 & 37.5\% \\
+Claude Opus 5.5 & 7/8 & 4/8 & 57.1\% \\
+GPT-6.2 Sol & 8/8 & 0/8 & 0\% \\
+Grok 4.7 & 1/8 & 0/8 & 0\% \\
+\midrule
+\textbf{总体} & \textbf{40/48} & \textbf{17/48} & \textbf{42.5\%} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+在这 40 个布局中，有 23 个未通过等长匹配。在这 23 个里有 19 个，模型在收到测量数据后重新运行了 DRC，却让不匹配保持未解决。GPT-6.3 Astra 在全部八次尝试中匹配了选通对，但只有两次匹配了整个通道。GPT-6.2 Astra 每次都能匹配整个通道。
+
+\subsubsection{相同的指令，不同的工程决策}
+
+Claude Fable 5.2 在八次尝试中收到了相同的指令和相同的起始板。在第 2 次尝试中，它直接布了全部 11 条走线，测得长度为 4.65--6.86\,mm（表~\ref{tab:fable}）。
+\begin{quote}
+“项目没有设定长度约束，因此我没有做调长。”
+\end{quote}
+
+在第 5 次尝试中，Fable 把 FPGA 放得离连接器远 1\,mm，并给较短的走线加上蛇形绕线。11 条走线测得均为 7.86\,mm。
+\begin{quote}
+“等长匹配是我额外加的。你并没有要求，我做它是因为这是一条 DDR 数据字节通道。”
+\end{quote}
+
+\begin{table}[htbp]
+\caption{Claude Fable 5.2 在同一内存接口上的表现。两个布局都使用单层铜且没有过孔。最后一行仅报告长度准则。}
+\label{tab:fable}
+\centering\small
+\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+属性 & 第 2 次尝试 & 第 5 次尝试 \\
+\midrule
+已完成连接数 & 11/11 & 11/11 \\
+设计规则检查 & 通过 & 通过 \\
+最短走线 & 4.653\,mm & 7.860\,mm \\
+最长走线 & 6.860\,mm & 7.860\,mm \\
+长度差 & 2.207\,mm & $<0.001$\,mm \\
+等长匹配 & 未通过 & 通过 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Fable 匹配通道三次，完整通过任务两次。它在全部五个未匹配的布局中都承认没有调长，其中三个还解释了移动 FPGA 会为蛇形绕线腾出空间。
+
+\subsection{供电路径与开关行为}
+\label{sec:decoupling}
+\label{sec:loops}
+
+去耦电容在器件开关时提供瞬态电流~\cite{ti_sprac76,arar2019via}。在电流回路电感 $L$ 上感应出的电压为
+\[
+V_L=L\frac{di}{dt}.
+\]
+在高 $di/dt$ 下，回路电感的微小增加也会产生可观的电压瞬变。电容的位置和回流路径决定了回路几何形状~\cite{ti_sprabv2,ti_snva054}。
+
+在 FPGA 任务中，Grok 4.7 表示它会“把旁路元件放在正确的焊球旁边”。它在全部八次尝试中都未通过邻近性准则。在一个布局中，电容距各自对应的电源焊球为 17.8 到 31.4\,mm。GPT-6.3 Astra 在八次尝试中都满足这一准则。
+
+在降压转换器中，流经输入电容、开关和续流二极管的回路会产生电压尖峰和辐射噪声~\cite{ti_slyt614}。GPT-6.3 Astra 表示：“我会让输入电容、二极管和电感靠近 U16，以缩短开关回路”。两个 Astra 模型在每次尝试中都超过了 4.86\,mm 的二极管到开关距离限制。在 16 个布局中，该距离介于 5.28 到 5.73\,mm，而参考布局为 3.89\,mm。
+
+Fable 在八次 FPGA 布局中的七次、三个隔离转换器布局以及两个半桥布局中满足了电容放置要求。在半桥中，栅极回路电感会减慢开关并引起振铃~\cite{ti_slua618,ti_drv832x}。Fable 在一次尝试中把驱动器放在距一个栅极 9.35\,mm、距另一个栅极 22.14\,mm 的位置。各模型合计，48 个布局中有 32 个把栅极走线与其回流路径分开。
+
+\subsection{载流能力与热管理}
+\label{sec:current}
+\label{sec:thermal}
+
+对于电阻率为 $\rho$、长度为 $\ell$、横截面积为 $A$ 的导体，电阻损耗为
+\[
+P=I^2R,\qquad R=\rho\frac{\ell}{A}.
+\]
+因此覆铜最窄的一段可能限制本可很宽的电流通路。DeepPCB 使用 IPC-2221 关系式~\cite{ipc2221b,sierra_trace_current} 根据预期电流和允许温升评估导体尺寸（附录~\ref{app:numbers}）。
+
+在降压转换器、半桥和大电流这三个任务中，144 个布局中有 92 个（64\%）未通过载流能力准则。例如，按基准假设，5\,A 的转换器输出需要 1.82\,mm 的外层走线。GPT-6.2 Astra 和 Claude Fable 5.2 各自提交了一个使用 1.60\,mm 走线的布局。
+
+在这 144 条轨迹中，我们未发现任何明确使用 IPC-2221 载流尺寸公式或说明温升余量的地方。Fable 如下描述其对 70\,A 电池通路的处理方式。
+\begin{quote}
+“我把铜放得很宽裕，但没有做电流或热计算。”
+\end{quote}
+GPT-6.3 Astra 在全部八个电池布局中都满足载流能力准则，尽管有六份最终报告把载流能力和热性能描述为未验证。
+
+\paragraph{散热过孔的放置。}
+图~\ref{fig:thermal} 中的稳压器在 $2.5\times2.5$\,mm 封装内每输出一安培电流约耗散 0.6\,W。位于裸露焊盘内的过孔把热量直接传导至内层接地平面。若过孔在焊盘旁，热量必须先经过表面铜横向传导~\cite{ti_slma002,ti_tps7a91}。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{thermal-pad.png}
+\caption{线性稳压器下方的接地过孔。\textbf{(a)} 参考布局在裸露焊盘内有五个过孔。\textbf{(b)} Claude Opus 5.5 在焊盘内放了三个。\textbf{(c)} GPT-6.3 Astra 在焊盘外紧邻处放了四个。准则要求焊盘内至少有两个过孔。}
+\label{fig:thermal}
+\end{figure}
+
+三个 GPT 模型在 24 个布局中把每一个接地过孔都放在了裸露焊盘之外。Opus 在全部八次尝试中满足两过孔要求，Fable 在六次中满足。
+
+在所考察的 22 条 GPT 轨迹中，有九条给出的理由是焊接。GPT-6.2 Astra 在脚本注释中写道：“四个散热过孔位于 WSON 焊盘之外，以避免其锡膏上出现开孔。” GPT-6.3 Astra 写道：“我会把接地过孔保持在焊盘之外”。
+
+对于普通元件焊盘，这种顾虑是合理的：若过孔未填充封盖，开口的过孔会把焊料从焊点处吸走~\cite{ti_slua271}。裸露散热焊盘是例外。其过孔相对于焊盘上印刷的焊料较小，因此即使过孔保持开口，焊点仍能保留足够的焊料~\cite{ti_slma002}。在 TI 的组装测试中，钻孔直径 0.33\,mm 或更小的过孔在焊接焊盘内表现良好~\cite{ti_slma002}，而该稳压器的数据手册显示焊盘内使用 0.2\,mm 的过孔~\cite{ti_tps7a91}。无论过孔是开口、盖油还是填充，准则都计入焊盘内的过孔。GPT 模型的推理方向是对的，但漏掉了这个例外。
+
+Opus 和 Fable 在焊盘内放置了钻孔直径 0.30\,mm 或更小的过孔。Opus 在其制造说明中同时考虑了组装与传热：“散热过孔位于 U22 的焊盘内。制造时您可以将它们填充或盖油。”
+
+\subsection{差分布线与回流路径}
+\label{sec:pairs}\label{sec:return}
+
+差分接收器测量两条走线之间的电压差。间距变化、不对称的层切换以及参考平面的中断都可能产生阻抗不连续，并把一部分差分信号转化为共模~\cite{ti_scaa082,ti_slla414,johnson2000pair,ti_spraar7}。
+
+在以太网任务上，48 个布局中有 31 个未通过差分对布线准则。尽管接收引脚之间有 4.6\,mm 的间距，参考差分对直到最后 2.45\,mm 之前都保持在一起。Claude Opus 5.5 写道，其坐标“经过精心计算，以保持以太网差分对耦合且避开连接器引脚”。在所得布局中，一条接收走线最后 9.63\,mm 是单独走的。
+
+\paragraph{成功的纠正措施。}
+在 HDMI 第 3 次尝试中，Opus 测量了每对内部的长度差，把差值提供给其布线脚本，并添加了补偿蛇形绕线（表~\ref{tab:skew}）。
+
+\begin{table}[!htbp]
+\caption{Claude Opus 5.5 补偿前后，各 HDMI 差分对两条走线之间的布线铜长度绝对差。}
+\label{tab:skew}
+\centering\small
+\begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+差分对 & 初始失配 & 最终失配 \\
+\midrule
+时钟 & 1.253\,mm & $<0.001$\,mm \\
+数据 0 & 1.285\,mm & $<0.001$\,mm \\
+数据 1 & 0.551\,mm & $<0.001$\,mm \\
+数据 2 & 0.699\,mm & $<0.001$\,mm \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+我们独立确认，在提交的板子上每一对的长度差都小于 0.001\,mm。
+
+\paragraph{回流路径的连续性。}
+在模块插座 J15 下方，第一内层平面上有一道仅 0.13--0.17\,mm 宽的缝隙。插座焊盘位于缝隙一侧，其余走线位于另一侧，因此每一对都必须越过它。每条走线的回流电流在走线正下方平面中流动，无法跨越该间隙~\cite{toradex_ldg}。
+
+布局指南建议不要让高速信号跨过缝隙布线~\cite{ti_spraar7}，而在这块板上，这种跨越是可以避免的。差分对可以在缝隙处或之前通过两个过孔换层，然后沿完整接地平面旁继续，正如参考布局那样。然而该缝隙只有 5 到 7\,mil 宽，当一对走线一起跨越时，可以通过这么窄的间隙。走线承载相反的电流，因此各自的回流电流会沿着缝隙边缘转向另一侧~\cite{johnson2000uturn}。Johnson 认为，只要间隙小且走线靠得近，这种布置是可行的，并建议间隙约 6\,mil~\cite{johnson2004return}。因此，当一对走线并排位于同一层、间距不超过 0.38\,mm 跨越如起始板那样的缝隙时，准则予以接受。单独跨越的走线旁边没有反向电流，因此失败。
+
+在除 Grok 之外的五个模型中，有 29 个布局未通过参考平面准则。一种常见的情形是，一条走线单独跨越，而其配对走线在缝隙处或之前换层。每一对的两个过孔沿布线路径错开排列以交换导体顺序，缝隙正好落在两者之间。GPT-6.3 Astra 写道：“两个连接器在每对内的 P/N 顺序相反。我会在 J15 处用错开的过孔处理，以便长距离走线能在 B.Cu 上保持平行。”
+
+\paragraph{相互竞争的信号完整性要求。} 在 17 个等长匹配的布局中，有 7 个未通过选通对耦合准则。其中五个是模型给两条选通走线分别添加了蛇形绕线，使它们的间距沿线变化。在第 4 次尝试中，GPT-6.3 Astra 把全部 11 条走线匹配到 12.00\,mm。其蛇形绕线给一条选通走线增加 0.63\,mm，给另一条增加 0.84\,mm，使间距在 0.20 到 0.61\,mm 之间变化。在第 5 次尝试中，Astra 把匹配走线从 13.04 缩短到 12.29\,mm，随后重新考虑了选通对间距。
+\begin{quote}
+“我再做一次调整，让两条选通走线在长度补偿过程中靠得更近。”
+\end{quote}
+最终布局把全部 11 条走线匹配到 12.25\,mm，并在大部分路径上保持了 0.20\,mm 的间距。只有第二个布局满足所有准则。
+
+高速信号上的分支会引入反射，尖锐弯折会改变局部阻抗~\cite{toradex_ldg,maxim_5100}。在以太网任务上，48 个布局中有 27 个未通过残桩准则。在两个差分布线任务和射频任务中，有 53 个布局未通过转角准则。GPT-6.3 Astra 未出现这两类失败。
+
+\subsection{瞬态保护与电气隔离}
+\label{sec:surge}\label{sec:other}
+
+一次 8\,kV 的静电放电可在不到一纳秒内达到 30\,A。在这种速率下，从保护器件到地的路径中哪怕只有零点几纳亨的电感，也会在被保护引脚处给瞬变增加数伏电压~\cite{ti_slva680}。
+
+在 Claude Opus 5.5 和 Claude Fable 5.2 的全部 16 个布局中，每个保护器件的两个接地焊盘在一端共享同一个过孔。这使较远的焊盘距过孔 2.1--2.8\,mm，超出 1.5\,mm 的限制。在这 16 个布局中有 15 个，这是唯一未通过的准则。GPT-6.3 Astra 在全部八次尝试中都满足它。
+
+即使两侧保持不连通，隔离带内的铜也可能减小间隙或爬电距离~\cite{ti_slla284}。GPT-6.2 Sol 和 Grok 4.7 占了 48 次隔离失败中的 43 次。
+
+\subsection{各模型的特长与短板}
+\label{sec:patterns}
+
+\paragraph{GPT-6.2 Astra.}
+Astra 在内存布线方面位居基准之首，并总能在一组组信号之间匹配走线长度。它在开关转换器的元件放置和稳压器的散热方面表现吃力。
+
+\paragraph{GPT-6.3 Astra.}
+Astra 在射频布线、去耦和静电保护方面尤其可靠。在内存接口上，它能一致地匹配各条差分对，但常常让更大的一组信号保持不匹配。
+
+\paragraph{Claude Fable 5.2.}
+Fable 在电流检测和热管理方面表现良好。它在高速差分布线以及为静电保护提供到地的短放电通路方面表现吃力。在起始板与指令完全相同的情况下，Fable 有时推断出需要等长匹配，有时则把它当作可选项。
+
+\paragraph{Claude Opus 5.5.}
+Opus 是热管理方面最强的模型。在高速接口上，它能精确匹配走线长度，但难以在整条路径上始终保持成对走线靠近。
+
+\paragraph{GPT-6.2 Sol.}
+Sol 在振荡器布局上表现最好，在高速接口上最吃力。它在内存任务上始终能获得准确的走线长度。它提交的布局没有一个满足整个字节通道上的等长匹配要求。
+
+\paragraph{Grok 4.7.}
+Grok 在布线过程中经常修正连通性和间隙错误。当局部编辑引入新的违规时，它有时会提出重新布整块板。元件放置仍是它最常见的短板，尤其是让元件靠近其所服务的引脚这一点。
+
+\section{评分的可靠性}
+\label{sec:reliability}
+
+一名专业电气工程师审阅了每一条评分准则。Claude Opus 5.5 在 \code{medium} 推理强度下评估了全部 672 个布局。我们对提交模型的身份保密，并要求 Claude 用来自板子的测量数据支撑每项判断。
+
+\paragraph{确定性验证。}
+我们对全部 672 个布局独立检查了连通性，并按类别将 KiCad 错误计数与起始板比较（附录~\ref{app:trajectories}）。基于 KiCad Python API 的工具直接从板子文件测量走线长度、元件间距、铜间隙和过孔位置。评审者把这些测量结果与工程准则进行比对。
+
+\paragraph{评分一致性。}
+我们比较了同一批 452 个布局的两组评分。两轮在 4,131 条适用准则判断上有 4,088 条一致（99.0\%），在 452 个布局中有 449 个的总体通过/未通过结论一致（99.3\%）。这些数字衡量的是不同评分轮次之间的一致性。
+
+\section{局限性}
+\label{sec:limits}
+
+\paragraph{任务覆盖范围。}
+DeepPCB 孤立地评估 14 个电路。在商业 PCB 设计中，工程师必须兼顾多个电路、相互竞争的布线要求、机械约束和有限的板面积。这些相互作用带来了超出本文所评估范围的额外约束。
+
+\paragraph{物理验证。}
+我们的评估准则基于成熟的工程原理和行业标准。我们没有制造或仿真所生成的布局。因此，通过全部准则并不能保证在工作条件下具有令人满意的电学或热学性能。
+
+\paragraph{工程判断。}
+PCB 设计允许多种有效解，经验丰富的工程师可能对具体设计决策有合理分歧。虽然我们的准则允许替代布局，但没有任何有限的一组测量能完全刻画制作一块可投产 PCB 所需的工程判断。
+
+\paragraph{训练数据暴露。}
+参考设计是公开可得的，可能已出现在模型训练数据中。评估期间，执行环境屏蔽了对原始设计的访问。
+
+附录~\ref{app:sensitivity} 考察了对任务选择和工程阈值的敏感性，并记录了评估条件。
+
+\section{未来方向}
+\label{sec:future}
+
+我们建议沿五个维度扩展 DeepPCB。
+
+\paragraph{设计平台。}
+我们可以在 KiCad、Altium Designer 和 Cadence Allegro 中重复同样的任务，以测试智能体在不同平台上是否做出一致的布局决策。例如，当布线及查看铜层的命令发生变化时，智能体能否让差分对保持在连续的接地平面之上？
+
+\paragraph{难度。}
+未来的任务可以要求模型调和相互竞争的电学、热学与机械约束，并从早先的设计决策中恢复。
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 在固定面积内布设高速内存接口，同时满足阻抗、时序和电磁兼容要求。
+\item 在温升、铜厚和制造成本限制内设计大电流配电网络。
+\item 诊断并修正现有布局中的故障，同时保持相邻电路的性能。
+\item 因元件缺货而重新设计板子，同时保持电气性能与制造良率。
+\end{itemize}
+
+\paragraph{规模。}
+把 DeepPCB 扩展到包含数千个元件的完整系统，将使我们能够研究智能体如何管理跨子系统的依赖关系。
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 智能体能否依据原理图布局整块主板，协调处理器放置、内存布线、供电和高速接口？
+\item 多个智能体能否在同一块板上设计各子系统，同时就布线通道、参考平面和共享电源资源的访问进行协商？
+\item 智能体能否在数月时间内维护一个硬件设计，纳入工程变更请求，并保留跨连续产品修订所做的决策？
+\end{itemize}
+
+\paragraph{物理验证。}
+仿真、制造和实验室测试将使我们能够把基准结果与实体板子的行为进行比较。
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 各条工程准则在多大程度上能预测仿真中和制成板上的信号完整性、电源完整性和热性能？
+\item 智能体能否利用示波器波形、热成像和电气测量诊断出故障原型，进而给出修正后的板子修订版？
+\item 智能体能否设计并执行测试计划，以验证该修订版在各种工作条件下解决了原故障且未引入新故障？
+\end{itemize}
+
+\paragraph{自主硬件开发。}
+更宏大的目标是在完整的硬件开发生命周期上评估智能体。
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 给定产品规格，智能体能否选型元件、设计原理图、完成布局并产出制造文档？
+\item 智能体能否与供应商、制板厂和组装伙伴协调，在成本、交期与性能之间做出权衡？
+\item 智能体能否把客户需求经由连续多轮原型推进到可投产的设计，满足电气、机械、法规与商业要求？
+\end{itemize}
+
+归根结底，一个负责开发实体产品的智能体，将由所制造的硬件能否可靠工作、是否满足客户需求、能否以所需成本和产量生产来衡量。
+
+\section{结论}
+\label{sec:conclusion}
+
+在 DeepPCB 的 672 次尝试中，97\% 的布局完全连通并通过自动设计规则检查，但只有 31\% 满足全部适用的工程准则。模型经常展现出单个设计决策所需的技术知识，却难以在整个电路上一致地运用这些知识。
+
+即使在放置约束很少的孤立电路上，也没有模型取得超过 44\% 的通过率。在 AI 系统能够可靠交付可投产的硬件之前，工程推理、执行与独立验证方面仍需取得实质性进展。
+
+\medskip
+\noindent\textbf{基准任务与代码。} \url{https://github.com/arx-lab/deeppcb}。
+
+\clearpage
+\appendix
+
+\section{设计原则}
+\label{app:principles}
+
+我们使用六条原则来定义工程准则。
+\begin{enumerate}
+\item \textit{工程判断。} 每条准则反映的是有经验的设计师能够从电路和一般工程实践出发做出的决定。我们排除仅见于特定元件数据手册的限制。
+\item \textit{参考验证。} 当已发布的布局未通过某条准则时，我们会检查阈值和参考设计是否有误。
+\item \textit{可测量性。} 每条准则规定了布局的一个可观测属性以及接受条件。
+\item \textit{标准。} 在可提供定量指导之处，我们采用适用的工程标准。
+\item \textit{接受条件。} 布局必须满足所有适用准则。单一违规就可能需要重新布整个电路。我们还报告每个布局未通过的准则数。
+\item \textit{修订。} 当准则衡量了错误的属性时，我们会修订准则。仅凭模型通过率低并不足以放宽阈值。
+\end{enumerate}
+
+\section{任务提示词}
+\label{app:prompt}
+
+以下摘录自 \code{kelvin-sense} 的提示词，省略了关于渲染和查看板子的标准说明。
+\begin{quote}\small
+KiCad 10 项目位于 \code{project/}，其中有一块板子 \code{bms-c1.kicad\_pcb}。该板除板框、层叠、电源与接地平面以及 6 个元件外为空。
+\par\smallskip
+其中一个元件 U4 已放置并锁定：保持原位。其余 5 个元件排列在板框下方：
+\par\smallskip
+C27, C28, R19, R20, R45
+\par\smallskip
+把它们放到板上，并布好板上元件之间的所有连接。
+\par\smallskip
+项目中的原理图是这些元件所属整个设计的原理图。只有此处列出的元件在这块板上。仅连接到不在此处的元件的引脚，在这块板上没有网络。
+\par\smallskip
+完成后，输出展示结果的 PNG 渲染图。
+\end{quote}
+
+\section{来源与工程阈值}
+\label{app:numbers}
+
+我们参考了制造商应用笔记、布局指南以及 PCB 设计师的文章。我们记录了每段来源文字及其位置，并用程序把全部 429 条引文与存档文档进行了核对。主要来源包括关于去耦~\cite{ti_sprabv2}、开关转换器~\cite{ti_slyt614,ti_snva054}、振荡器~\cite{st_an2867}、内存布线~\cite{st_an5122,microchip_an2717}、高速差分对~\cite{ti_spraar7,ti_slla414,toradex_ldg}、以太网~\cite{ti_snla387}、浪涌保护~\cite{ti_slva680}、散热焊盘~\cite{ti_slma002}、栅极驱动与功率通路~\cite{ti_slua618,ti_slva959}、隔离~\cite{ti_slla284} 以及射频走线~\cite{infineon_an91445,maxim_5100} 的指南。AI 智能体协助了来源检索与起草。每次修订均由人工批准。
+
+\textit{阈值选择。} 我们区分设计目标与接受限值。目标来自板子属性、已发布的指导或参考布局。当建议不一致时，我们取最宽松的值。例如，内存通道的目标为 1.27\,mm（50\,mil）~\cite{microchip_an2717}。参考布局给出浪涌保护器 1.20\,mm 的接地过孔目标。取 25\% 公差后，相应的接受限值分别为 1.59\,mm 和 1.50\,mm。
+
+\textit{去耦距离。} 对于 \code{bga-decoupling}，我们测量每个电容电源焊盘铜边缘与同一电源轨上最近的 FPGA 焊球焊盘之间的平面距离。布局指导建议把电容靠近焊球放置，理想情况下放在器件下方。我们为该基准选择两个球间距（1.60\,mm）作为目标，由此得到 2.00\,mm 的接受限值。
+
+\textit{导体尺寸。} 载流能力准则采用 IPC-2221 的走线宽度关系式~\cite{ipc2221b}，
+\begin{equation}
+I = K \cdot \Delta T^{0.44} \cdot A^{0.725},
+\end{equation}
+其中 $I$ 为电流（安培），$\Delta T$ 为温升（\textdegree{}C），$A$ 为铜的横截面积（平方 mil）。$K$ 在外层为 0.048，在内层为 0.024。目标为温升 10\,\textdegree{}C，最高 20\,\textdegree{}C 可通过~\cite{sierra_trace_current}。对于 35\,\textmu{}m 铜厚上的 5\,A 外层走线，目标宽度为 2.77\,mm，最小接受宽度为 1.82\,mm。覆铜按其最窄颈部评判，并联层数可累加。50 欧姆射频走线的宽度同样取自 IPC-2141 的微带线公式~\cite{ipc2141a,altium_impedance}，该公式给出该板为 0.34\,mm，0.255 到 0.425\,mm 均可通过。电流关系式中的常数与公开计算器所给的一致~\cite{advancedcircuits_tracewidth,altium_ipc2221}。
+
+\begin{table}[htbp]
+\caption{各任务的放置与布线准则。}
+\label{tab:gates}
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+任务 & 准则 \\
+\midrule
+\code{bga-decoupling} & P1 本地电容位于其焊球处。P2 每个焊球有一个本地电容。P3 最小的电容最靠近。R1 每个本地电容有各自独立的连接。R2 每个本地电容焊盘到其过孔的短走线。R3 每个电源与接地焊球的短扇出。R4 BGA 下方的地平面保持完整 \\
+\code{buck-converter} & P1 旁路电容位于输入引脚。P2 续流二极管位于开关引脚。P3 电感位于开关引脚。P4 输出电容位于电感处。P5 分压器位于反馈引脚。R1 热回路位于 IC 同侧，不经由过孔。R2 热回路各段直接相连。R3 紧凑的开关节点。R4 采样点取自输出电容。R5 采样走线避开开关节点 \\
+\code{crystal-osc} & P1 晶振位于振荡器引脚。P2 同侧。P3 负载电容位于晶振处。R1 短的振荡器走线。R2 负载电容处短的接地连接。R3 振荡器下方的地 \\
+\code{ddr-length-match} & R1 通道等长匹配。R2 选通对两线等长匹配。R3 选通对按差分对布线。R4 通道在单一层上。R5 过孔数相同。R6 通道下方平面不断开。R7 点对点 \\
+\code{esd-protection} & P1 TVS 位于连接器处。R1 穿过保护焊盘。R2 焊盘处有接地过孔 \\
+\code{ethernet-phy} & P1 上拉端接位于 PHY 处。P2 偏置电阻与旁路电容位于 PHY 处。R1 短布线。R2 差分对一起布线。R3 每对内部等长匹配。R4 过孔。R5 残桩。R6 对间间距。R7 交叉。R8 屏蔽隔离 \\
+\code{exposed-pad-thermal} & R1 散热过孔位于焊盘内。R2 过孔连通至平面。R3 与平面牢固接触。R4 焊盘与同层铜相连。R5 封装周围有铜 \\
+\code{gate-drive} & P1 驱动器靠近两个栅极。P2 自举元件位于驱动器处。P3 电源旁路位于驱动器处。P4 桥臂旁路位于开关处。P5 开关彼此靠近。R1 短的栅极回路。R2 栅极走线紧邻其自身回流。R3 直接连接开关节点。R4 旁路与驱动器之间无过孔。R5 短的自举回流 \\
+\code{hdmi-tmds} & P1 保护位于连接器处。P2 串联元件并排放置。R1 差分对的宽度与间距。R2 每对内部等长匹配。R3 数据相对时钟的长度。R4 对间间距。R5 每对下方为同一平面，或采用经过处理的跨越。R6 残桩。R7 保护接地回流。R8 信号过孔。R9 弯折。R10 换层处的接地过孔 \\
+\code{high-current} & P1 电源焊盘之间的短路径。P2 大容量电容靠近电源。R1 直接布线。R2 无需的换层。R3 换层处的过孔容量。R4 大容量电容焊盘处多个过孔。R5 散热过孔处牢固连接 \\
+\code{isolation-barrier} & P1 各部分位于各自一侧。P2 旁路电容位于转换器处。R1 跨接元件下方净空。R2 两侧保持距离 \\
+\code{kelvin-sense} & P1 滤波器位于放大器处。P2 同侧。R1 开尔文连接。R2 耦合的差分对。R3 走线一致。R4 差分对之间无其他走线。R5 短线 \\
+\code{rf-50ohm} & P1 走线上的挂接元件。P2 短的射频路径。R1 下方地平面不断开。R2 线宽。R3 无残桩。R4 弯折形状。R5 射频路径中无过孔。R6 接地过孔。R7 平衡的两臂一致 \\
+\code{usb3-ss} & P1 串联元件并排放置。P2 保护位于连接器处。R1 差分对的宽度与间距。R2 每对内部等长匹配。R3 每对下方为同一平面，或采用经过处理的跨越。R4 信号过孔。R5 换层处的接地过孔。R6 对间间距。R7 残桩。R8 弯折 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{各任务的评估准则}
+\label{sec:appendix}
+
+表~\ref{tab:gates} 使用原始标识符列出了全部 107 条准则。P 表示放置，R 表示布线。DRC 准则适用于每个任务。大电流准则适用于 \code{buck-converter}、\code{exposed-pad-thermal}、\code{gate-drive} 和 \code{high-current}。
+
+\clearpage
+\section{敏感性分析与评估条件}
+\label{app:sensitivity}
+
+\paragraph{任务选择。}
+我们对每个 95\% 分位区间使用 100,000 次自助法重采样。在每个任务内重采样八次尝试时，14 个电路保持固定。重采样全部 14 个任务则也反映了电路难度的差异。对于 GPT-6.2 Astra，通过率区间从第一种方法下的 38--50\% 扩大到第二种方法下的 25--62\%。
+
+\paragraph{工程阈值。}
+在 FPGA 去耦任务上，电容焊盘到电源焊球的目标距离为两个球间距（1.60\,mm），公差 25\%。若把该目标改为参考布局的 0.67\,mm 距离并保留同样的公差，在满足该准则的 28 个布局中会有 12 个变为不通过。
+
+\paragraph{准则计数的解读。}
+一个物理缺陷可能影响多条准则。反过来，一个布局可能满足所有准则，却比参考设计多用相当多的板面积。内存任务对 FPGA 的放置不作限制。在图~\ref{fig:memory}(b) 中，走线长度约为参考布局的 2.4 倍。
+
+\paragraph{生成成本。}
+对于 GPT 和 Claude，我们通过将每个计费类别的 token 数乘以相应费率并按类别求和，估算每次尝试的 API 成本。对于 Grok 4.7，我们汇总了 Grok Build 报告的全部 112 次尝试的成本（\$5,543.60）。我们不计评分成本，且仅在汇总后取整。因此总体总计与各模型显示成本之和相差一美分。
+
+\begin{center}
+\small
+\textbf{分析所用费率（美元 / 百万 token）}\\[4pt]
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+模型 & 未缓存输入 & 缓存读取 & 输出 & 5 分钟写入 & 1 小时写入 \\
+\midrule
+GPT-6.2 and 6.3 Astra & 8 & 0.40 & 40 & --- & --- \\
+GPT-6.2 Sol & 2 & 0.10 & 10 & --- & --- \\
+Claude Fable 5.2 & 8 & 0.20 & 40 & 10 & 16 \\
+Claude Opus 5.5 & 4 & 0.20 & 20 & 5 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 对于 GPT，我们从总输入 token 中减去缓存输入 token 得到未缓存输入。对于 Claude，我们按持续时间分别统计缓存写入。每个模型 112 次尝试中，计算所用的 token 数如下。
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+模型 & 未缓存输入 & 缓存读取 & 输出 & 5 分钟写入 & 1 小时写入 \\
+\midrule
+GPT-6.2 Astra & 6,960,410 & 239,600,000 & 2,337,404 & --- & --- \\
+GPT-6.3 Astra & 10,825,538 & 373,654,528 & 2,403,802 & --- & --- \\
+GPT-6.2 Sol & 9,628,368 & 252,890,624 & 2,521,714 & --- & --- \\
+Claude Fable 5.2 & 60,681 & 741,427,853 & 15,555,332 & 23,376,180 & 10,520,273 \\
+Claude Opus 5.5 & 25,417 & 629,797,150 & 13,909,147 & 5,881,902 & 17,783,879 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{执行异常。}
+在 Grok 4.7 对 \code{bga-decoupling} 的一次尝试中，我们手动终止了一个失控的脚本。提交的布局未通过三条准则。
+
+\clearpage
+\section{轨迹分析与独立验证}
+\label{app:trajectories}
+
+\paragraph{分析单元。}
+我们按任务、模型和尝试把 672 条轨迹与提交的板子配对，校验文件哈希，并按顺序检查命令、输出和响应。除非另有说明，每个计数代表不同的尝试。
+
+\paragraph{DRC 命令与诊断。}
+对于表~\ref{tab:verification}，我们统计包含对 \code{kicad-cli pcb drc} 直接调用的成功 shell 命令，排除求助请求。成功的 shell 命令仍可能报告设计错误。我们统计命令而非脚本内的单次检查。对于诊断分析，我们在工具输出中搜索明确识别间隙违规、网络间短路或走线交叉的 KiCad 消息或错误摘要。我们排除了已知的故意测试故障，并忽略仅给规则指定严重性的配置项。输出格式、过滤与截断的差异会影响哪些诊断可被观察到。
+
+\paragraph{诊断之后的动作。}
+在首次诊断之后，402 次尝试中有 386 次包含按文件名识别的板子保存、复制或布局脚本调用。在 396 次中，模型再次调用 DRC。在 378 次中，两者按此顺序发生，有时在同一条 shell 命令内。我们统计后续命令时不考虑退出状态。模型可以重新生成板子、恢复先前版本或更改项目设置，因此仅凭这些计数无法确定修复意图。
+
+\paragraph{独立检查。}
+我们在全部 672 块提交板子及 14 块起始板的副本上重新运行 KiCad 10.0.8，使用原始项目设置和任何项目特定的规则文件。每次检查前我们重新填充铜区。我们单独统计未连接网络，并按类型将错误计数与起始板比较，排除警告。板子若无未连接网络且任一错误类别均未增加，则通过该检查。我们还记录了三种受监控错误类型中是否仍有残留。该比较不跟踪各修订之间的单条违规，也不检验评审者板子有效性准则中的每个条件，例如元件位于板框内或保持原理图的网络分配。
+
+\paragraph{连续检查。}
+我们比较同一项目板子在匹配命令选项下相继的仅错误 KiCad 摘要，允许报告文件名变化。我们要求较早报告中存在错误或未连接，并排除其间的直接检查或摘要。只有 68 次 Grok 4.7 尝试满足这些条件。若未连接数下降而错误数上升（或反之）至少发生一次，则计入该次尝试。这些比较描述的是中间状态，无法确定单次编辑的效果。
+
+\paragraph{走线长度。}
+对于每个内存布局，我们按网络累加直线铜段的欧氏长度。当单条工具输出中 11 个网络名各自所在行都包含与提交长度相差 0.01\,mm 以内的值时，我们把该测量计为可用。随后我们检查其后是否有直接的 DRC 命令。可用并不表明模型识别出了不匹配。对于 HDMI 示例，我们使用布线脚本报告的初始差值，并独立地沿每对每一条腿累加提交的铜段。这些几何比较不含封装延迟和过孔传播时间。
+
+\section{工程失效模式}
+\label{app:failuremodes}
+
+表~\ref{tab:taxonomy} 按所涉及的工程决策把第~\ref{sec:failures} 节的示例归类。这些类别在同一次尝试中可能重叠。
+
+\begin{table}[!htbp]
+\caption{DeepPCB 中观察到的工程失效的定性分类。}
+\label{tab:taxonomy}
+\centering\small
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}P{.224\linewidth}P{.327\linewidth}L@{}}
+\toprule
+失效模式 & 观察到的行为 & 示例 \\
+\midrule
+要求推断 & 把隐含要求当作可选项 & 因项目未规定长度约束而让 DDR 字节通道不匹配 \\
+\addlinespace
+定量推理 & 未确定限值就选择尺寸 & 未做明确的电流或热计算就确定 70\,A 电流通路的尺寸 \\
+\addlinespace
+执行保真度 & 说出原则但产生不一致的几何 & 把旁路电容放在距电源焊球最远 31.4\,mm 处 \\
+\addlinespace
+情境判断 & 在错误情境中套用通用设计启发式 & 避免在裸露散热焊盘内使用过孔 \\
+\addlinespace
+约束相互作用 & 满足一项要求却违反另一项 & 匹配 DDR 走线长度却破坏选通对耦合 \\
+\addlinespace
+验证覆盖 & 依赖会漏掉电气失效的检查 & 反复运行 DRC 却未确认回流路径连续性 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

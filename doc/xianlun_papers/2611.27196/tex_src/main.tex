@@ -1,0 +1,30 @@
+% EDAGoat arXiv source. Compile main.tex with pdfLaTeX.
+\RequirePackage[T1]{fontenc}
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\newif\ifIEEEFormat
+\IEEEFormattrue
+\input{preamble}
+  \title{EDAGoat: An EDA-Aware Agent\\for Project-Level GPU Optimization}
+  \author{\IEEEauthorblockN{Chengxi Li, Liang Xiao, Yutao Wang, Wenhao Lin, Xinzhuang Xiong, Han Zhao and Evangeline Young}
+    \IEEEauthorblockA{Department of Computer Science and Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China\\
+    \{cxli23, lxiao23, ytwang1, whlin23, xzxiong26, hzhao, fyyoung\}@cse.cuhk.edu.hk}}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+% Author metadata for the local arXiv edition.
+\hypersetup{pdfauthor={Chengxi Li, Liang Xiao, Yutao Wang, Wenhao Lin, Xinzhuang Xiong, Han Zhao, Evangeline Young},
+  pdftitle={EDAGoat: An EDA-Aware Agent for Project-Level GPU Optimization},
+  pdfsubject={},pdfkeywords={}}
+
+\input{sections/introduction}
+% Input early so Table~\ref{tab:tasks} floats to the page where Section~\ref{sec:benchmark} starts.
+\input{sections/benchmark-table}
+\input{sections/related-work}
+\input{sections/background}
+\input{sections/benchmark}
+\input{sections/method}
+\input{sections/evaluation}
+\input{sections/conclusion}
+\input{sections/references}
+\end{document}

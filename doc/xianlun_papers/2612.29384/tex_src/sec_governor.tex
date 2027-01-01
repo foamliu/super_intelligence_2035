@@ -1,0 +1,78 @@
+\section{Governor}
+\label{sec:governor}
+
+\textbf{RQ4} tests whether an external monitor can interrupt a loop without disrupting useful work.
+Our governor sits between harness and model. It estimates progress from tool activity (C4) and
+reports evidence of missing inputs (C1) or lost completion records (C5) in all three request formats.
+
+\paragraph{Measuring progress.}
+For each session the governor counts compaction epochs since the last \emph{external} progress event. A tool result
+must pass two tests. The call identifier must be new. Previously unseen lines must contribute at
+least 64 characters and at least 10\% of the text after trimming whitespace and dropping empty lines. A new write call counts if its combination of tool name and arguments is new to the session.
+Repeating the same write has no effect. A new write counts even if it fails. Completing a reply or a compaction never resets the counter (clause C4).
+
+\paragraph{Epochs and escalation.}
+The governor groups successive summarisation requests into one epoch. It recognises these by a summary
+instruction in a request without tools. Other tool-less requests are auxiliary and always pass through.
+A sharp drop in request size marks a compaction without a model call. With patience $K$, the first agent
+request after $K$ epochs without progress or the $3K$-th summarisation request without an intervening agent
+turn triggers escalation. The governor answers that and later non-auxiliary requests locally with a diagnosis
+in a final message (soft mode) or a non-retryable error (hard mode).
+
+We bound what reaches the model after visible progress stops (Appendix~\ref{s:proofs}).
+
+\begin{proposition}[Bounded waste]
+For any model and a harness whose compactions the governor recognises, after the last observed progress event
+the governor forwards agent requests for at most $K$ epochs and at most $3K-1$ consecutive summarisation requests
+between agent turns. The bound allows arbitrarily many agent requests within an epoch.
+\end{proposition}
+
+In words, the two limits cover repeated compactions and repeated requests for summaries.
+A harness can keep calling the proxy after escalation. We next specify when the proxy stays silent.
+
+\begin{proposition}[No interference with progress]
+If every agent request of a session arrives less than $K$ epochs after the latest progress
+event (including any in that request, counting from session start if none) and no $3K$ summarisation requests arrive without an agent turn between them, the governor forwards every request
+with its body unchanged.
+\end{proposition}
+
+In words, a session stays uninterrupted if it shows progress often enough and avoids long bursts
+of summaries. For $K\ge 2$, a new write in every $K-1$ consecutive epochs suffices for the first condition.
+
+\subsection{Interventions and premature stops}
+Across both modes the frozen governor stopped all 48 held-out scripted loops and spared all 48
+controls. It forwarded 86.8\% to 99.8\% fewer tokens on loops than unguarded runs with the same
+time limit.
+
+We set $K=3$ before the first run. Development used 15 reproduced loops and 18 control configurations
+(11 completing without compaction and 7 with compaction), each run twice per mode.
+We then froze the governor and recorded expected outcomes for 24 held-out configurations,
+two new loops and two new controls per harness.
+
+\paragraph{Development runs.}
+The governor intervened in all 60 loop runs. It forwarded 86.7\% to 99.8\% fewer prompt tokens,
+including 735 thousand instead of 132 million in Hermes. All 30 hard-mode and 26 of 30 soft-mode runs
+ended. In the other four, opencode had zero usable input. It compacted after the governor's answer
+and kept calling. Only seven requests reached the model. The governor's diagnosis names a violated clause in every loop, most often a working
+set that does not fit above the floor (nine loops).
+
+The governor spared the 44 non-compacting control runs and
+24 of the 28 that compact and complete. The exceptions are four runs of a pi session at the upper edge of the history
+band (\S\ref{sec:history}), whose five compactions bring no new information. With $K = 4$ this session completes and
+all 16 loop runs still trigger intervention (Appendix~\ref{s:governor}).
+
+\paragraph{Interventions with GPT-5-mini.}
+We tested hard mode on the task of \S\ref{sec:real} with $K=3$, seeds 1 to 10 and settings
+$0.8\,\theta_{\mathrm{ref}}$ and $1.25\,\theta_{\mathrm{ref}}$. Below the reference in pi the governor stopped
+all ten runs after four to seven epochs. It diagnosed insufficient space for the inputs and forwarded
+32\% of the prompt tokens used in separate unguarded runs. On the same ten inputs those runs yielded
+six successes, one livelock, two other limit stops and one wrong answer. The seed fixes the task alone.
+Because the model samples fresh replies, we cannot tell which interrupted runs would have succeeded.
+
+Below the reference the governor never intervened in opencode or Hermes. Above it, the only
+interventions were in two opencode runs that kept reading after writing the correct answer.
+A soft stop looks like success in all six harnesses' own status, while a hard stop reaches the user in four.
+
+\noindent\textbf{Answer to RQ4.} The governor stopped all 48 held-out scripted loops and spared all
+48 controls, but its four premature stops in development show why a lack of visible progress alone
+cannot establish that a run will never finish.

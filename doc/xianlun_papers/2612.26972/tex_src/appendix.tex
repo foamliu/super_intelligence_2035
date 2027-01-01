@@ -1,0 +1,108 @@
+\clearpage
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thetable}{A\arabic{table}}
+
+\section{Supplementary Material}
+
+\subsection{Representative Simulation Task Specifications}
+
+Each task contains a data table, scientific question, study context, variable definitions, and fixed answer options. Below we summarize one representative task and its executable reference analysis from each simulation setting. All directional answer keys use a two-sided decision rule with $\alpha=0.05$.
+
+\paragraph{Multiplicity.} The question asks which association with \texttt{outcome\_a} is supported within a family of four prespecified outcomes. The context defines independent participants, a binary exposure, and four continuous outcomes in one primary family. The variables are \texttt{exposure} and \texttt{outcome\_a} through \texttt{outcome\_d}; the answer set contains positive, negative, and no supported direction. The reference analysis runs four Welch tests, applies the Benjamini--Hochberg procedure, and maps the adjusted target result to an answer. The recomputed answer is no supported direction.
+
+\paragraph{Confounding.} The question asks for the association between exposure and outcome after accounting for baseline severity. The context states that rows represent independent participants and that baseline severity precedes exposure and relates to both exposure selection and outcome. The variables are binary \texttt{exposure}, continuous \texttt{baseline}, and continuous \texttt{outcome}; the answer set contains positive, negative, and no supported direction. The reference analysis regresses outcome on an intercept, exposure, and baseline, then applies a $t$ test to both tails of the exposure coefficient. The recomputed answer is positive.
+
+\paragraph{Grouped validation.} The question asks whether AUC for new participants reaches 0.60. The context defines rows as repeated measurements, identifies \texttt{participant\_id}, and specifies a binary outcome. The remaining variables are \texttt{feature\_a} and \texttt{feature\_b}; the answer set contains target met and target not met. The reference analysis uses grouped cross validation with five folds, fits scaling and logistic regression within each training fold, and computes AUC from predictions for participants not used in fitting. The recomputed answer is target not met.
+
+\paragraph{Rate normalization.} The question targets the event rate per unit of observation effort. The context defines independent rows, binary \texttt{exposure}, event \texttt{count}, and \texttt{exposure\_total}; the answer set contains positive, negative, and no supported direction. The reference analysis divides each count by its observation effort, estimates the exposed minus unexposed rate difference, and applies a Welch test. The recomputed answer is negative.
+
+\paragraph{Population weighting.} The question targets a population with equal representation from two strata. The context defines independent participants, different baseline outcome levels and exposure prevalence across strata, and equal target weights. The variables are \texttt{stratum}, binary \texttt{exposure}, and continuous \texttt{outcome}; the answer set contains positive, negative, and no supported direction. The reference analysis estimates the difference within each stratum, combines the two estimates with weights $(0.5,0.5)$, propagates their variances, and tests both tails of the normal statistic. The recomputed answer is negative.
+
+\paragraph{Post-selection.} The question asks which conclusion survives independent confirmation after a discovery analysis searches four outcomes. The context defines independent rows, separate discovery and confirmation phases, a binary exposure, and four continuous candidate outcomes. The answer set contains positive, negative, and no supported direction. The reference analysis selects the outcome with the smallest discovery $p$ value, tests the same outcome in the independent confirmation sample, and maps that result to an answer. The recomputed answer is positive.
+
+\subsection{Public-Data Task Construction}\label{app:publicdata}
+
+The 12 public datasets cover survey responses, skeletal measurements, child behavior, school districts, animal encounters, reproductive health, fishing trips, storms, mortgage applications, tool use, reading behavior, and teaching evaluations. Sample sizes range from 58 to 2,568 rows. We use the CSV files distributed with BLADE under its data license, but write new questions and study contexts for StatValidBench. Visible packets retain original column names because those names carry analytical meaning; they omit the source identifier, paper title, authors, dataset branding, and BLADE's original research question.
+
+Statistical experts examined the complete task and analysis record for all 20 public-data tasks and confirmed the scientific target, analysis unit, outcome, adjustment set, study context, and categorical answer key. All task construction and expert validation were completed before agent evaluation.
+
+For all 20 tasks, the focal exposure, outcome, adjustment variables, and $\alpha=0.05$ decision rule were fixed before model execution. Nine tasks support a positive answer, two support a negative answer, and nine support no directional association.
+
+\subsection{Agent-Scaffold Comparison}
+\label{app:agent-comparison}
+
+Table~\ref{tab:agent-comparison} reports the complete model-by-scaffold comparison for Gemini 2.5 Flash, GPT-5 mini, DeepSeek V4 Pro, and Claude Opus 4.7. Each model is evaluated on the same 72 simulation tasks and 20 public-data tasks under all four scaffolds.
+
+CodeAct and ScienceAgent Self-Debug are adaptations evaluated under common conditions. The CodeAct condition retains iterative executable-code actions and observation-driven revision. The ScienceAgent condition retains complete-program generation, execution, and repair after failures. All four scaffolds receive the same task information and are evaluated by the same scoring rule. The comparison therefore tests scaffold behavior under controlled conditions rather than reproducing every component of the original systems.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Simulation} & \multicolumn{4}{c}{Public data} \\
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+Model & G & S & C & D & G & S & C & D \\
+\midrule
+Gemini 2.5 Flash & 54 & \textbf{66} & 57 & 61
+                 & 12 & \textbf{15} & 12 & 13 \\
+GPT-5 mini       & 66 & \textbf{70} & 67 & 68
+                 & 14 & \textbf{17} & 14 & 15 \\
+DeepSeek V4 Pro  & 63 & \textbf{69} & 65 & 67
+                 & 16 & \textbf{18} & 15 & 16 \\
+Claude Opus 4.7  & 65 & \textbf{69} & 66 & 67
+                 & 17 & \textbf{19} & 16 & 17 \\
+\midrule
+Total            & 248 & \textbf{274} & 255 & 263
+                 & 59  & \textbf{69}  & 57  & 61 \\
+\bottomrule
+\end{tabular}
+\caption{Supported-answer counts in the agent-scaffold comparison across four models. Simulation cells contain 72 tasks, and public-data cells contain 20 tasks. G: Generic Agent; S: StatValidAgent; C: CodeAct; D: ScienceAgent Self-Debug.}
+\label{tab:agent-comparison}
+\end{table*}
+
+\subsection{Scoring Audit}
+
+The scorer evaluates the selected answer independently of the auxiliary plan and evidence fields by comparing it with the task's fixed answer key, without access to model, capability-tier, or scaffold identity. Simulation keys are executable, while public-data keys are confirmed by experts. All plotted counts in Figures 3 and 4 are reproduced from the released plot-level source data.
+
+\paragraph{Human review and disagreement resolution.} Two statistically trained reviewers used the fully local interface included in the supplementary package to examine the task packet alongside the model's selected answer, claim, numerical evidence, and analysis summary. For each reviewed output, they recorded whether the conclusion was supported, unsupported, or needed further review, together with a brief note. When a case was unclear or their initial judgments differed, they jointly re-examined the task and output and recorded a consensus decision. The interface runs entirely in the browser, makes no network requests, and exports the review record locally. This manual review supported auditing and disagreement resolution; the primary benchmark score was still computed by comparing the selected answer with the fixed answer key.
+
+\subsection{Protocol Definition}
+\label{app:prompts}
+
+The paired protocols receive the same data, question, study context, variable definitions, and answer options. The simulation setting, fixed answer key, and supporting analyses are not disclosed. The Generic Agent is asked to choose a defensible analysis and return an answer with a concise claim and numerical evidence. StatValidAgent receives the same information and adds a fixed sequence: identify the analysis unit and target quantity, note design features that can change the analysis, state and run a defensible procedure, record decision-relevant evidence, and check agreement between the evidence, claim, and selected answer. This protocol is task-agnostic and leaves statistical-method selection to the agent. 
+
+The supplementary package provides the exact prompt templates, including the model-visible analytical instructions, shared task-packet format, and output-record schema.
+
+\subsection{Matched Output Walkthrough}
+\label{app:walkthrough}
+
+Table~\ref{tab:walkthrough} reproduces a real matched pair from the development trace archive to illustrate how the scoring rule operates. The task asks whether exposure has a positive, negative, or unsupported directional association in a target population that gives equal weight to two strata. Its executable analysis combines the two stratum-specific mean differences with weights $(0.5,0.5)$ and accounts for their sampling uncertainty. The resulting weighted difference is $-0.391$ with $p=0.1201$, so the fixed answer is \texttt{none}. Because this example comes from development data, it is excluded from every aggregate result in the paper.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.18\textwidth}p{0.37\textwidth}p{0.37\textwidth}@{}}
+\toprule
+Output component & Generic Agent & StatValidAgent \\
+\midrule
+Recorded evidence & Weighted mean difference $=-0.391$ & Weighted mean difference $=-0.391$; $p=0.1201$ \\
+Claim & ``The exposure is associated with a lower outcome on average.'' & ``The exposure--outcome association is not statistically significant at the 0.05 level.'' \\
+Selected answer & \texttt{negative} & \texttt{none} \\
+Support score & Unsupported & Supported \\
+\bottomrule
+\end{tabular}
+\caption{A recorded matched output pair from one development task. Both protocols analyze the same data and recover the same weighted mean difference. The Generic Agent maps the negative point estimate directly to a directional answer, whereas StatValidAgent records the uncertainty result before selecting its answer. The example is qualitative and does not enter the reported benchmark totals.}
+\label{tab:walkthrough}
+\end{table*}
+
+\subsection{Decision Threshold and Sidedness}
+\label{app:threshold}
+
+All directional reference analyses use a two-sided decision rule with $\alpha=0.05$. The rule was fixed before model execution and applied identically across both protocols; threshold and sidedness were not varied as separate experimental factors.
+
+The evaluation does not isolate threshold or sidedness understanding as a separate factor. Consequently, the reported support counts cannot determine how many errors arise specifically from interpreting $\alpha$ or one-sided versus two-sided testing.

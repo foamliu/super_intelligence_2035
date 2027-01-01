@@ -1,0 +1,366 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ali et~al.(2024)Ali, Fromm, Thellmann, Rutmann, L{\"u}bbering,
+  Leveling, Klug, Ebert, Doll, Buschhoff, Jain, Weber, Jurkschat, Abdelwahab,
+  John, Ortiz~Suarez, Ostendorff, Weinbach, Sifa, Kesselheim, and
+  Flores-Herr}]{ali2024tokenizer}
+Mehdi Ali, Michael Fromm, Klaudia Thellmann, Richard Rutmann, Max
+  L{\"u}bbering, Johannes Leveling, Katrin Klug, Jan Ebert, Niclas Doll, Jasper
+  Buschhoff, Charvi Jain, Alexander Weber, Lena Jurkschat, Hammam Abdelwahab,
+  Chelsea John, Pedro Ortiz~Suarez, Malte Ostendorff, Samuel Weinbach, Rafet
+  Sifa, and 2 others. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.findings-naacl.247}
+  {Tokenizer choice for {LLM} training: Negligible or crucial?}
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {NAACL} 2024}, pages 3907--3924, Mexico City, Mexico. Association for
+  Computational Linguistics.
+
+\bibitem[{Arnett et~al.(2025)Arnett, Chang, Biderman, and
+  Bergen}]{arnett2025inequities}
+Catherine Arnett, Tyler Chang, Stella Biderman, and Benjamin Bergen. 2025.
+\newblock \href {https://doi.org/10.52202/085713-2126} {Explaining and
+  mitigating crosslingual tokenizer inequities}.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~38.
+
+\bibitem[{Bandarkar et~al.(2024)Bandarkar, Liang, Muller, Artetxe, Shukla,
+  Husa, Goyal, Krishnan, Zettlemoyer, and Khabsa}]{bandarkar2024belebele}
+Lucas Bandarkar, Davis Liang, Benjamin Muller, Mikel Artetxe, Satya~Narayan
+  Shukla, Donald Husa, Naman Goyal, Abhinandan Krishnan, Luke Zettlemoyer, and
+  Madian Khabsa. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.acl-long.44} {The {Belebele}
+  benchmark: a parallel reading comprehension dataset in 122 language
+  variants}.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 749--775,
+  Bangkok, Thailand. Association for Computational Linguistics.
+
+\bibitem[{Barrault et~al.(2020)Barrault, Biesialska, Bojar, Costa-juss{\`a},
+  Federmann, Graham, Grundkiewicz, Haddow, Huck, Joanis, Kocmi, Koehn, kiu Lo,
+  Ljube{\v{s}}i{\'c}, Monz, Morishita, Nagata, Nakazawa, Pal, Post, and
+  Zampieri}]{barrault2020findings}
+Lo{\"i}c Barrault, Magdalena Biesialska, Ond{\v{r}}ej Bojar, Marta~R.
+  Costa-juss{\`a}, Christian Federmann, Yvette Graham, Roman Grundkiewicz,
+  Barry Haddow, Matthias Huck, Eric Joanis, Tom Kocmi, Philipp Koehn, Chi kiu
+  Lo, Nikola Ljube{\v{s}}i{\'c}, Christof Monz, Makoto Morishita, Masaaki
+  Nagata, Toshiaki Nakazawa, Santanu Pal, and 2 others. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.wmt-1.1} {Findings of the
+  2020 conference on machine translation ({WMT}20)}.
+\newblock In \emph{Proceedings of the Fifth Conference on Machine Translation},
+  pages 1--55, Online. Association for Computational Linguistics.
+
+\bibitem[{Bisk et~al.(2020)Bisk, Zellers, Bras, Gao, and Choi}]{bisk2020piqa}
+Yonatan Bisk, Rowan Zellers, Ronan~Le Bras, Jianfeng Gao, and Yejin Choi. 2020.
+\newblock \href {https://doi.org/10.1609/aaai.v34i05.6239} {{PIQA}: Reasoning
+  about physical commonsense in natural language}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  34(5):7432--7439.
+
+\bibitem[{Chang et~al.(2026)Chang, Arnett, Sadallah, Eldesokey, Kashar, Daud,
+  Olanihun, Mohammed, Praise, Sharma, Gupta, Merin, Bremang, Iyigun,
+  Simpl{\'{\i}}cio, Essouaied, Chorana, Eppa, Oladipo, Kuri, Ramesh, Dorkin,
+  Kondoro, Aji, {\c{C}}etinta{\c{s}}, Hanbury, Dembele, Niksarli, Arroyo,
+  Bajand, Khanna, Chkhaidze, Condez, Hartl, Mkhonto, Hoblitzell, Tran, Poulis,
+  Majumder, Chaudhary, Vacalopoulou, Wong, Simonsen, Kovalev, Nayak, S, Lana,
+  Purwarianti, Alhafni, Busole, Ghanem, Nathani, {\DJ}uri{\'{c}}, Ogundipe,
+  Agbonile, Bergsson, Fischer, Tutar, {\c{C}}{\i}nar, Kane, Udomcharoenchaikit,
+  Helwe, Nerella, Liu, Nwokolo, Homan, Sampebgo, Espa{\~{n}}a-Bonet, Amol, Lee,
+  Smart, Arad, Dzenhaliou, Choi, Liu, Semedo, Anugraha, Popoola, Mataciunas,
+  Nyaboke, Owusu, Kumar, Tavares, Gl{\'{o}}ria-Silva, Goyal, Lee, Buchanan,
+  Anajemba, Grace, Mickel, Herranen, Acharya, Nisar, Anand, Habumuremyi,
+  Ajiboye, Yulianrifat, Adenuga, Rudnicka, Itiola, Butt, Sheikh, Thekkekara,
+  Haouari, Nsengiyumva, Ilasariya, Tjiaranata, Laakom, Grasso, Periti, Orabona,
+  Solomon, Winata, Ngo, Udhedhe-oze, Vinagre, Challagolla, Urbizu-Garmendia,
+  Vadithya, Son, Abdykadyrova, Mohapatra, Ullah, Einarsson, Hu, Saffari, Zaidi,
+  Zhang, Shairah, Vuong, Kuulmets, Patel, Bouamor, Yu, Debess, Deveci, Hanif,
+  Cho, Vieira, Calvo, Manzi, Salifou, Daud, Yusuf, Itzhak, Zhelyazkov,
+  Belashkin, Spada, Brinton, Isbarov, {\v{C}}ibej, Koco{\'{n}}, Cuhel, Krito,
+  Purbey, Za, Mickel, Kunz, Ratovondranto, Varsha, Jeong, D{\'{a}}valos, Lee,
+  Magalh{\~{a}}es, Yi, Kim, Chataignon, Imperial, Thevakumar, Land, Alekseenko,
+  Jiang, Kim, Sirts, R, V, Tshinu, Kukk, Ponkshe, Huseynova, He, Enevoldsen,
+  Alvarez, Zaman, Mrini, Kyars, Gour, Lainitha, Kruusmaa, Mukherjee, Chouhan,
+  Castro, Porrino-Moscoso, Nzambi, Choshen, Sencan, {\O}vrelid, Alazraki,
+  Jones, Ehimen-Ugbede, Thevakumar, Thavarasa, Malik, Keita, Jangid, Santis,
+  Garcia, {\v{S}}uppa, D'Ciofalo, Ojastu, Attaullah, Sikander, Narayan,
+  Skandalis, Mehak, Bozkurt, Bayu, Velayuthan, Vizo, Leventhal,
+  Marci{\'{n}}czuk, Almasi, Poto{\v{c}}njak, Bangera, Shafiei, Ansari, Sharma,
+  Indoria, Rehman, Habibi, Koli{\'{c}}, K{\i}nay, Galant, Rathore,
+  Permpredanun, Maugin, Norman, Corr{\^{e}}a, Ljube{\v{s}}i{\'{c}}, Thomas,
+  de~Silva, Joshi, Ponkshe, Habash, Udeze, Thomas, Ligeti-Nagy, Coulibaly,
+  Ogundepo, Buliaminu, Fejiro, God'spraise, Samuel, Oluwaseun, Akindejoye,
+  Snissarenko, Chiemezie, K{\i}nay, Tursun, Joshua, Fiyinfoluwa,
+  Rodr{\'{\i}}guez, Gamallo, Arora, Valente, Rupnik, Ekiugbo, Agarwal, Sahoo,
+  Prokopidis, Niau-Puhipau, Yahya, Mignone, Singhal, Raja, Kadiyala, Merx,
+  Larsen, Rajalakshmi, Ghosh, Oji, Solis, Guerra, Zawar, Bashir, Alzaabi,
+  Sandeep, Batchu, Kantareddy, Muzammil, Pranida, Buchanan, Rutunda, Land,
+  Sulollari, Ali, Sapkota, Kengatharaiyer, Tautvaisas, Sen, Banerjee, Diarra,
+  Afolayan, M, Lee, Shah, Venkitachalam, Djurabaeva, Ibejih, Dutta, Gupta,
+  Su{\'{a}}rez, Ahmadi, Sukumar, Song, A, Sofianopoulos, Simon, Ben{\v{c}}ina,
+  Gvasalia, More, Dragazis, Milosavljevi{\'{c}}, Kaufhold, S, Alrashed,
+  Ranathunga, Someya, Punger{\v{s}}ek, Haklay, Jibril, Aoyama, Abashidze, Cruz,
+  Blevins, Nikas, Idoko, Do, Chubakov, Munda, Owoeye, Gargiani, Rathore,
+  Johannesen, Ugwu, Putra, Kumar, Arzt, Konovalov, Nedumpozhimana, Ondrejova,
+  Horbik, Kummitha, Dini{\'{c}}, Sewunetie, Wu, Zhao, Diarra, Nikankin, Mathur,
+  Bagla, Bangera, Chen, Li, Xavier, Belinkov, Alyafeai, Batozargalova, Shan,
+  Tam, Tang, Nadova, Abbasi, Biderman, Stap, Ataman, Schmidt, Gonen, Wang, and
+  Adelani}]{chang2025globalpiqa}
+Tyler~A. Chang, Catherine Arnett, Abdelrahman Sadallah, Abdelrahman Eldesokey,
+  Abeer Kashar, Abolade Daud, Abosede~Grace Olanihun, Adamu~Labaran Mohammed,
+  Adeyemi Praise, Adhikarimayum~Meerajita Sharma, Aditi Gupta, Adril~Putra
+  Merin, Adwoa Bremang, Afitab Iyigun, Afonso Simpl{\'{\i}}cio, Ahmed
+  Essouaied, Aicha Chorana, Akhil Eppa, Akintunde Oladipo, and 361 others.
+  2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2510.24081} {{Global PIQA}:
+  Evaluating commonsense reasoning across 100+ languages and cultures}.
+\newblock \emph{Preprint}.
+
+\bibitem[{Clark et~al.(2018)Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick,
+  and Tafjord}]{clark2018arc}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa
+  Schoenick, and Oyvind Tafjord. 2018.
+\newblock \href {https://doi.org/10.48550/arXiv.1803.05457} {Think you have
+  solved question answering? try {ARC}, the {AI2} reasoning challenge}.
+\newblock arXiv preprint arXiv:1803.05457.
+
+\bibitem[{Coup{\'e} et~al.(2019)Coup{\'e}, Oh, Dediu, and
+  Pellegrino}]{coupe2019linguistic}
+Christophe Coup{\'e}, Yoon~Mi Oh, Dan Dediu, and Fran{\c{c}}ois Pellegrino.
+  2019.
+\newblock \href {https://doi.org/10.1126/sciadv.aaw2594} {Different languages,
+  similar encoding efficiency: Comparable information rates across the human
+  communicative niche}.
+\newblock \emph{Science Advances}, 5(9):eaaw2594.
+
+\bibitem[{Goldman et~al.(2024)Goldman, Caciularu, Eyal, Cao, Szpektor, and
+  Tsarfaty}]{goldman2024unpacking}
+Omer Goldman, Avi Caciularu, Matan Eyal, Kris Cao, Idan Szpektor, and Reut
+  Tsarfaty. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.findings-acl.134} {Unpacking
+  tokenization: Evaluating text compression and its correlation with model
+  performance}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {ACL} 2024}, pages 2274--2286, Bangkok, Thailand. Association for
+  Computational Linguistics.
+
+\bibitem[{Huang et~al.(2024)Huang, Reichle, and Li}]{huang2024comparative}
+Linjieqiong Huang, Erik~D. Reichle, and Xingshan Li. 2024.
+\newblock \href {https://doi.org/10.1111/nyas.15178} {Comparative analyses of
+  the information content of letters, characters, and inter-word spaces across
+  writing systems}.
+\newblock \emph{Annals of the New York Academy of Sciences}, 1537(1):129--139.
+
+\bibitem[{Koplenig(2021)}]{koplenig2021written}
+Alexander Koplenig. 2021.
+\newblock \href {https://doi.org/10.1515/lingvan-2019-0057} {Quantifying the
+  efficiency of written language}.
+\newblock \emph{Linguistics Vanguard}, 7(s3):20190057.
+
+\bibitem[{Lai et~al.(2017)Lai, Xie, Liu, Yang, and Hovy}]{lai2017race}
+Guokun Lai, Qizhe Xie, Hanxiao Liu, Yiming Yang, and Eduard Hovy. 2017.
+\newblock \href {https://doi.org/10.18653/v1/D17-1082} {{RACE}: Large-scale
+  {ReAding} comprehension dataset from examinations}.
+\newblock In \emph{Proceedings of the 2017 Conference on Empirical Methods in
+  Natural Language Processing}, pages 785--794, Copenhagen, Denmark.
+  Association for Computational Linguistics.
+
+\bibitem[{Li and Su(2021)}]{li2021modernchinese}
+Xingjian Li and Xinchun Su, editors. 2021.
+\newblock \href {https://www.cp.com.cn/book/b17238d6-9.html} {\emph{List of
+  Common Words in Modern {Chinese}}}, second edition.
+\newblock The Commercial Press.
+
+\bibitem[{Liu et~al.(2026)Liu, Shen, Zhu, Xu, Qian, Song, Zhang, Tang, Zhang,
+  Yang, Wang, and Hu}]{liu2026zhoblimp}
+Yikang Liu, Yeting Shen, Hongao Zhu, Lilong Xu, Zhiheng Qian, Siyuan Song,
+  Kejia Zhang, Jialong Tang, Pei Zhang, Baosong Yang, Rui Wang, and Hai Hu.
+  2026.
+\newblock \href {https://doi.org/10.1162/tacl.a.648} {A systematic assessment
+  of language models with linguistic minimal pairs in {Chinese}}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  14:755--771.
+
+\bibitem[{Mielke et~al.(2019)Mielke, Cotterell, Gorman, Roark, and
+  Eisner}]{mielke2019kind}
+Sabrina~J. Mielke, Ryan Cotterell, Kyle Gorman, Brian Roark, and Jason Eisner.
+  2019.
+\newblock \href {https://doi.org/10.18653/v1/P19-1491} {What kind of language
+  is hard to language-model?}
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics}, pages 4975--4989, Florence, Italy.
+  Association for Computational Linguistics.
+
+\bibitem[{{Mxode}(2024)}]{mxode2024bist}
+{Mxode}. 2024.
+\newblock \href {https://huggingface.co/datasets/Mxode/BiST} {{BiST}: Bilingual
+  synthetic translation dataset}.
+\newblock Hugging Face Datasets.
+
+\bibitem[{Penedo et~al.(2026)Penedo, Kydl{\'\i}{\v{c}}ek, Kargaran, and von
+  Werra}]{penedo2026finetranslations}
+Guilherme Penedo, Hynek Kydl{\'\i}{\v{c}}ek, Amir~Hossein Kargaran, and Leandro
+  von Werra. 2026.
+\newblock \href
+  {https://huggingface.co/datasets/HuggingFaceFW/finetranslations}
+  {{FineTranslations}}.
+\newblock Hugging Face dataset.
+
+\bibitem[{Petrov et~al.(2023)Petrov, Malfa, Torr, and
+  Bibi}]{petrov2023tokenizers}
+Aleksandar Petrov, Emanuele~La Malfa, Philip Torr, and Adel Bibi. 2023.
+\newblock \href
+  {https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html}
+  {Language model tokenizers introduce unfairness between languages}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{{Qwen Team}(2026)}]{qwen2026qwen35}
+{Qwen Team}. 2026.
+\newblock \href {https://qwen.ai/blog?id=qwen3.5} {{Qwen3.5}: Towards native
+  multimodal agents}.
+
+\bibitem[{Raffel et~al.(2020)Raffel, Shazeer, Roberts, Lee, Narang, Matena,
+  Zhou, Li, and Liu}]{raffel2020t5}
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael
+  Matena, Yanqi Zhou, Wei Li, and Peter~J. Liu. 2020.
+\newblock \href {https://jmlr.org/papers/v21/20-074.html} {Exploring the limits
+  of transfer learning with a unified text-to-text transformer}.
+\newblock \emph{Journal of Machine Learning Research}, 21(140):1--67.
+
+\bibitem[{Schmidt et~al.(2024)Schmidt, Reddy, Zhang, Alameddine, Uzan, Pinter,
+  and Tanner}]{schmidt2024pathpiece}
+Craig~W Schmidt, Varshini Reddy, Haoran Zhang, Alec Alameddine, Omri Uzan,
+  Yuval Pinter, and Chris Tanner. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.emnlp-main.40} {Tokenization
+  is more than compression}.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 678--702, Miami, Florida, USA.
+  Association for Computational Linguistics.
+
+\bibitem[{Sennrich et~al.(2016)Sennrich, Haddow, and
+  Birch}]{sennrich2016subword}
+Rico Sennrich, Barry Haddow, and Alexandra Birch. 2016.
+\newblock \href {https://doi.org/10.18653/v1/P16-1162} {Neural machine
+  translation of rare words with subword units}.
+\newblock In \emph{Proceedings of the 54th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 1715--1725,
+  Berlin, Germany. Association for Computational Linguistics.
+
+\bibitem[{Seto et~al.(2025)Seto, Ter~Hoeve, de~Seyssel, and
+  Grangier}]{seto2025dataquality}
+Skyler Seto, Maartje Ter~Hoeve, Maureen de~Seyssel, and David Grangier. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.findings-emnlp.1236}
+  {Assessing the role of data quality in training bilingual language models}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  {EMNLP} 2025}, pages 22694--22720, Suzhou, China. Association for
+  Computational Linguistics.
+
+\bibitem[{Shimizu et~al.(2026)Shimizu, Wang, and
+  Suzuki}]{shimizu2026revisiting}
+Takahiro Shimizu, Tianqi Wang, and Jun Suzuki. 2026.
+\newblock \href {https://doi.org/10.18653/2026.mrl-1.44} {Revisiting the
+  effectiveness of word-level tokenization in language model pretraining}.
+\newblock In \emph{Proceedings of the 6th Workshop on Multilingual
+  Representation Learning ({MRL} 2026)}, pages 542--559, Budapest, Hungary.
+  Association for Computational Linguistics.
+
+\bibitem[{Si et~al.(2023)Si, Zhang, Chen, Qi, Wang, Liu, Wang, Liu, and
+  Sun}]{si2023subcharacter}
+Chenglei Si, Zhengyan Zhang, Yingfa Chen, Fanchao Qi, Xiaozhi Wang, Zhiyuan
+  Liu, Yasheng Wang, Qun Liu, and Maosong Sun. 2023.
+\newblock \href {https://doi.org/10.1162/tacl_a_00560} {Sub-character
+  tokenization for {Chinese} pretrained language models}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  11:469--487.
+
+\bibitem[{{State Council of China}(2013)}]{statecouncil2013hanzi}
+{State Council of China}. 2013.
+\newblock \href
+  {https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201306/t20130601_186002.html}
+  {Table of general standard {Chinese} characters}.
+
+\bibitem[{Sun et~al.(2019)Sun, Yu, Chen, Yu, Choi, and Cardie}]{sun2019dream}
+Kai Sun, Dian Yu, Jianshu Chen, Dong Yu, Yejin Choi, and Claire Cardie. 2019.
+\newblock \href {https://doi.org/10.1162/tacl_a_00264} {{DREAM}: A challenge
+  data set and models for dialogue-based reading comprehension}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  7:217--231.
+
+\bibitem[{Sun et~al.(2020)Sun, Yu, Yu, and Cardie}]{sun2020c3}
+Kai Sun, Dian Yu, Dong Yu, and Claire Cardie. 2020.
+\newblock \href {https://doi.org/10.1162/tacl_a_00305} {Investigating prior
+  knowledge for challenging {Chinese} machine reading comprehension}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  8:141--155.
+
+\bibitem[{T{\u{a}}nase and Pelican(2026)}]{tanase2026supratok}
+Andrei-Valentin T{\u{a}}nase and Elena Pelican. 2026.
+\newblock \href {https://doi.org/10.1162/tacl.a.774} {{SupraTok}:
+  Cross-boundary tokenization for enhanced language model performance}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  14:1787--1802.
+
+\bibitem[{Wang et~al.(2025)Wang, Lu, Weber, Ryabinin, Adelani, Chen, Tang, and
+  Stenetorp}]{wang2025transwebedu}
+Jiayi Wang, Yao Lu, Maurice Weber, Max Ryabinin, David~Ifeoluwa Adelani, Yihong
+  Chen, Raphael Tang, and Pontus Stenetorp. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.emnlp-main.1426}
+  {Multilingual language model pretraining using machine-translated data}.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing}, pages 28087--28107. Association for
+  Computational Linguistics.
+
+\bibitem[{Won et~al.(2026)Won, Yoo, Cho, Park, Song, and Lim}]{won2026trex}
+Inho Won, Hangyeol Yoo, Minkyung Cho, Jungyeul Park, Hoyun Song, and KyungTae
+  Lim. 2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.eacl-long.298} {{TReX}:
+  Tokenizer regression for optimal data mixture}.
+\newblock In \emph{Proceedings of the 19th Conference of the European Chapter
+  of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages 6353--6370, Rabat, Morocco. Association for Computational Linguistics.
+
+\bibitem[{Xue et~al.(2021)Xue, Constant, Roberts, Kale, Al-Rfou, Siddhant,
+  Barua, and Raffel}]{xue2021mt5}
+Linting Xue, Noah Constant, Adam Roberts, Mihir Kale, Rami Al-Rfou, Aditya
+  Siddhant, Aditya Barua, and Colin Raffel. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.naacl-main.41} {{mT5}: A
+  massively multilingual pre-trained text-to-text transformer}.
+\newblock In \emph{Proceedings of the 2021 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 483--498. Association for Computational Linguistics.
+
+\bibitem[{Yang et~al.(2026)Yang, Wilcox, and Arnett}]{yang2026apples}
+Xiulin Yang, Ethan~Gotlieb Wilcox, and Catherine Arnett. 2026.
+\newblock \href {https://doi.org/10.18653/2026.emnlp-main.1724} {Apples to
+  apples? towards comparable crosslingual language model evaluation}.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing}, pages 39332--39351, Budapest, Hungary.
+  Association for Computational Linguistics.
+
+\bibitem[{Zellers et~al.(2019)Zellers, Holtzman, Bisk, Farhadi, and
+  Choi}]{zellers2019hellaswag}
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. 2019.
+\newblock \href {https://doi.org/10.18653/v1/P19-1472} {{HellaSwag}: Can a
+  machine really finish your sentence?}
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics}, pages 4791--4800, Florence, Italy.
+  Association for Computational Linguistics.
+
+\bibitem[{Zeng et~al.(2023)Zeng, Liu, Du, Wang, Lai, Ding, Yang, Xu, Zheng,
+  Xia, Tam, Ma, Xue, Zhai, Chen, Zhang, Dong, and Tang}]{zeng2023glm130b}
+Aohan Zeng, Xiao Liu, Zhengxiao Du, Zihan Wang, Hanyu Lai, Ming Ding, Zhuoyi
+  Yang, Yifan Xu, Wendi Zheng, Xiao Xia, Weng~Lam Tam, Zixuan Ma, Yufei Xue,
+  Jidong Zhai, Wenguang Chen, Peng Zhang, Yuxiao Dong, and Jie Tang. 2023.
+\newblock \href {https://arxiv.org/abs/2210.02414} {{GLM-130B}: An open
+  bilingual pre-trained model}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhu(2021)}]{zhu2021mvp}
+Wei Zhu. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.acl-srw.27} {{MVP-BERT}:
+  Multi-vocab pre-training for {Chinese} {BERT}}.
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association
+  for Computational Linguistics and the 11th International Joint Conference on
+  Natural Language Processing: Student Research Workshop}, pages 260--269,
+  Online. Association for Computational Linguistics.
+
+\end{thebibliography}
