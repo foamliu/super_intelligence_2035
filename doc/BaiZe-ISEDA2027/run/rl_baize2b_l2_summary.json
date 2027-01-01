@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26 21:21:00",
+  "timestamp": "2027-01-01 00:30:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -364,15 +364,45 @@
       "note": "GRPO g8 on balanced_295k SPT, v2 — 4/6 done: bbh=68%/mbpp=19%/humaneval=24%/mmlu=25%; gsm8k+math still running"
     },
     "grpo_gsm8k_math_400upd": {
-      "gsm8k": 0.40,
+      "gsm8k": 0.4,
       "math": 0.21,
       "humaneval": 0.27,
       "mbpp": 0.17,
-      "bbh": 0.70,
+      "bbh": 0.7,
       "mmlu": 0.25,
       "l2_avg": 33.33,
       "n_done": 6,
       "note": "GRPO g8 on balanced_295k SFT (gsm8k+math combined reward), 400upd — NOT new best (33.33% < 33.67% best=sft_balanced_295k_final). gsm8k 40%↑ vs SFT 39%, but humaneval 27%↓/mbpp 17%↓"
+    },
+    "sft_metamath_394k_600k_final": {
+      "gsm8k": 0.49,
+      "math": 0.22,
+      "humaneval": 0.28,
+      "mbpp": 0.02,
+      "bbh": 0.63,
+      "mmlu": 0.31,
+      "l2_avg": 32.5,
+      "n_done": 6
+    },
+    "sft_balanced_295k_650k_final": {
+      "gsm8k": 0.34,
+      "math": 0.26,
+      "humaneval": 0.27,
+      "mbpp": 0.04,
+      "bbh": 0.68,
+      "mmlu": 0.32,
+      "l2_avg": 31.83,
+      "n_done": 6
+    },
+    "sft_metamath_394k_600k_step8000": {
+      "gsm8k": 0.48,
+      "math": 0.22,
+      "humaneval": 0.3,
+      "mbpp": 0.01,
+      "bbh": 0.66,
+      "mmlu": 0.33,
+      "l2_avg": 33.33,
+      "n_done": 6
     }
   },
   "sft_combined_large_hlr_final": {
