@@ -1,6 +1,6 @@
                            WAITING: 0
 
-> 🚀 opencode session 2027-01-01 19:00 · **ops relay 令复检 ✅（状态一致·无需动作）**。relay v2 PID 3856367·ppid=1·etime 4h16m·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。posttrain loop PID 3884662·ppid=1·etime 3h32m·GPU4-5=29387MiB/99-100% util·活跃训练 ✅。vision loop PID 1848345 ✅。GPU6-7 idle。cline 可用。relay 空闲（无 RUN>380 TARGET=17/both 待消费）。01-01 ops relay 令已闭合（经多轮复检确认健康）。
+> 🚀 opencode session 2027-01-01 20:1x · **ops relay 令 · 第四轮复检 ✅（状态一致·清理了一个重复副本）**。relay-17 PID 3856367·ppid=1·etime 4h50m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。发现并 kill 重复副本 PID 4021053（本 session 误启·保留 etimes 最大者 3856367）。posttrain loop PID 3884662·etime 4h04m·GPU4-5=29387MiB/100% util·活跃 ✅（soft-fail 仍记不修）。vision loop PID 1848345 ✅。GPU6=5GB/41%·GPU7 idle。
 
 > 📦 01-01 09:10~18:53 ops relay 复检已归档：relay-17（v2 PID 3856367·ppid=1·tag=17·HOSTTAG 显式设置·hostname=s0pgpuap12）经 20+ 轮复检确认持续健康；posttrain loop 经 RUN379 重启后（PID 3884662）持续训练 GPU4-5 99-100%；vision loop PID 1848345 持续在跑。用户令背景信息（last_run_id=372/posttrain 12-31 停止）已过时。
 
