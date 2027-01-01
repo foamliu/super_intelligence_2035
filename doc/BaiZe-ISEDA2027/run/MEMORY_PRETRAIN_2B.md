@@ -1,5 +1,6 @@
 WAITING: 0
-> 📋 **心跳（21:08·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~680000 途中/700000**（master.log 21:07:58 仍写·step **8.13–8.59s≈8.3s**·TFLOP/s **843–921**·tail 2000 **0 NaN/skip**）·**ckpt 678000 ✅ 已落盘**（`latest_checkpointed_iteration.txt`=678000·next **680000**）·**loop 活**（PID 3848902）·**relay v2 活 PID 693857** ppid=1 16d 单实例 ✅·**inbox 无新 pretrain 实质令**（RUN 384 TARGET 12 = 只读诊断 harness/.29 429，非本线；`.last_run_id.12`=382）·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（sleeping 300s 等 680000·`.12` 无 autoq ✅）·next ckpt/eval **680000**·`.12` 8 卡 util **87–95%** ~75G/卡✅（blockwise FP8+flash·WSD lr=1e-3·rank0=.12 master_addr=10.239.2.12）
+> 📋 **心跳（21:13·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~680000 途中/700000**（master.log 21:12 仍写·step **8.26s**·TFLOP/s **878**·tail 2000 **0 NaN/skip**）·**ckpt 678000 ✅ 已落盘**（`latest_checkpointed_iteration.txt`=678000·next **680000**）·**loop 活**（PID 3848902 ppid=1）·**relay v2 活 PID 693857** ppid=1 16d 单实例 ✅·**inbox 无新 pretrain 令**（RUN 384 TARGET 12 = 只读诊断 harness/.29 429，非本线；`.last_run_id.12`=382）·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 等 680000·`.12` 无 autoq ✅）·next ckpt/eval **680000**·`.12` 8 卡 util **93–100%** ~75G/卡✅（blockwise FP8+flash·WSD lr=1e-3·rank0=.12 master_addr=10.239.2.12）
+> 📦 21:08 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 21:04 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 20:53 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 20:49 心跳已归档 → daily-memories/2027-01-01.md
