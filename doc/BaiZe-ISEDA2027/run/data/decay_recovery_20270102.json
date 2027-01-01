@@ -1,0 +1,20 @@
+{
+  "generated_at": "2027-01-02 00:20",
+  "operator": "data",
+  "event": "decay blend 配置回退恢复 + 重验",
+  "found": {
+    "blend_d1_transition_50_50.tsv": "MISSING（configs/ 目录无此文件；01-01 09:46 verify PASS 后丢失）",
+    "blend_d2_template.tsv": "REVERTED（盘上为 11 源/33 shard 旧草稿，非 01-01 verify 的 14 源/81 shard 版）",
+    "blend_d1_template.tsv": "INTACT（22 源/212 shard，重验 PASS）"
+  },
+  "recovery": {
+    "blend_d1_transition_50_50.tsv": "由 git 已提交证据 decay_verify_blend_d1_transition_50_50.json 逐源重建（22 源/212 shard），重验 PASS weight_sum=1.0",
+    "blend_d2_template.tsv": "由 git 已提交证据 decay_verify_blend_d2_template.json 逐源重建（14 源/81 shard，对齐 DECAY_D1D2_PLAN.md §4.3），重验 PASS weight_sum=1.0"
+  },
+  "reverify_20270102": {
+    "blend_d1_template": {"blocked": false, "shards": 212, "weight_sum": 1.0, "n_sources": 22},
+    "blend_d1_transition_50_50": {"blocked": false, "shards": 212, "weight_sum": 1.0, "n_sources": 22},
+    "blend_d2_template": {"blocked": false, "shards": 81, "weight_sum": 1.0, "n_sources": 14}
+  },
+  "note": "三个 blend 均恢复至与 01-01 decay_verify_20270101.json 一致；可追溯源=git 已提交的 decay_verify_blend_*.json。"
+}
