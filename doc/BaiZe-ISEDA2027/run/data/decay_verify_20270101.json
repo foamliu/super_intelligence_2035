@@ -1,0 +1,44 @@
+{
+  "generated_at": "2027-01-01 09:55:01",
+  "operator": "data",
+  "order": "2026-12-28 decay D1+D2 数据就绪终检",
+  "repo_commit": "acabae3a53",
+  "gen_blend_path": "code/baize-llm/scripts/gen_blend.py",
+  "tok_root": "/",
+  "result": "ALL PASS",
+  "blends": {
+    "blend_d1_template": {
+      "tsv": "code/baize-llm/configs/blend_d1_template.tsv",
+      "blocked": false,
+      "shards": 212,
+      "weight_sum": 1.0,
+      "weight_sum_exact_1p0": true,
+      "n_sources": 22,
+      "n_dirs": 22,
+      "incomplete_remnants": 0,
+      "verify_cmd": "python gen_blend.py --tsv code/baize-llm/configs/blend_d1_template.tsv --tok-root / --verify --json"
+    },
+    "blend_d1_transition_50_50": {
+      "tsv": "code/baize-llm/configs/blend_d1_transition_50_50.tsv",
+      "blocked": false,
+      "shards": 212,
+      "weight_sum": 1.0,
+      "weight_sum_exact_1p0": true,
+      "n_sources": 22,
+      "n_dirs": 22,
+      "incomplete_remnants": 0,
+      "verify_cmd": "python gen_blend.py --tsv code/baize-llm/configs/blend_d1_transition_50_50.tsv --tok-root / --verify --json"
+    },
+    "blend_d2_template": {
+      "tsv": "code/baize-llm/configs/blend_d2_template.tsv",
+      "blocked": false,
+      "shards": 81,
+      "weight_sum": 1.0,
+      "weight_sum_exact_1p0": true,
+      "n_sources": 14,
+      "n_dirs": 14,
+      "incomplete_remnants": 0,
+      "verify_cmd": "python gen_blend.py --tsv code/baize-llm/configs/blend_d2_template.tsv --tok-root / --verify --json"
+    }
+  }
+}

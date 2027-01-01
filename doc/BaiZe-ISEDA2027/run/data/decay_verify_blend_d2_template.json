@@ -1,0 +1,134 @@
+{
+  "blocked": false,
+  "shards_total": 81,
+  "weight_sum": 1.0,
+  "sources": [
+    {
+      "key": "prolong_longdoc",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/prolong",
+      "shards": 1,
+      "prop": 0.208,
+      "w_per_shard": 0.208,
+      "tokens": 30830808937,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "wholebooks_longdoc",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/wholebooks",
+      "shards": 1,
+      "prop": 0.139,
+      "w_per_shard": 0.139,
+      "tokens": 18441052087,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "mixcontext_longdoc",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/mixcontext",
+      "shards": 1,
+      "prop": 0.07,
+      "w_per_shard": 0.07,
+      "tokens": 9194962875,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "nextlong_longdoc",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/nextlong",
+      "shards": 1,
+      "prop": 0.033,
+      "w_per_shard": 0.033,
+      "tokens": 4318159971,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "synth_retrieval",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/synth_retrieval",
+      "shards": 1,
+      "prop": 0.2,
+      "w_per_shard": 0.2,
+      "tokens": 636215500,
+      "target_epochs": 12.0
+    },
+    {
+      "key": "longalign_instr",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/longalign",
+      "shards": 1,
+      "prop": 0.05,
+      "w_per_shard": 0.05,
+      "tokens": 153733167,
+      "target_epochs": 12.0
+    },
+    {
+      "key": "agenttrove_d2ret",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove",
+      "shards": 1,
+      "prop": 0.06,
+      "w_per_shard": 0.06,
+      "tokens": 16345586108,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "agent2609_d2ret",
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/agent2609",
+      "shards": 8,
+      "prop": 0.04,
+      "w_per_shard": 0.005,
+      "tokens": 5969140740,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "opencode_d2ret",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning",
+      "shards": 1,
+      "prop": 0.05,
+      "w_per_shard": 0.05,
+      "tokens": 6133337834,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "openmath_d2ret",
+      "dir": "/nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2",
+      "shards": 1,
+      "prop": 0.05,
+      "w_per_shard": 0.05,
+      "tokens": 8163043423,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "en_v1_4_d2pt",
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/en_v1_4",
+      "shards": 16,
+      "prop": 0.04,
+      "w_per_shard": 0.0025,
+      "tokens": 2237073612082,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "code_l2_d2pt",
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/code_l2",
+      "shards": 16,
+      "prop": 0.03,
+      "w_per_shard": 0.001875,
+      "tokens": 421450419455,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "math_l1_d2pt",
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/math_l1",
+      "shards": 16,
+      "prop": 0.02,
+      "w_per_shard": 0.00125,
+      "tokens": 164437183984,
+      "target_epochs": 0.0
+    },
+    {
+      "key": "ufw_l1_d2pt",
+      "dir": "/nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq",
+      "shards": 16,
+      "prop": 0.01,
+      "w_per_shard": 0.000625,
+      "tokens": 150155374778,
+      "target_epochs": 0.0
+    }
+  ],
+  "train_data_path": "0.208000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/prolong/prolong_text_document 0.139000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/wholebooks/wholebooks_text_document 0.070000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/mixcontext/mixcontext_text_document 0.033000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/nextlong/nextlong_text_document 0.200000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/synth_retrieval/synth_retrieval_text_document 0.050000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d2_sources/longalign/longalign_text_document 0.060000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/AgentTrove/agenttrove_text_document 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s000 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s001 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s002 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s003 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s004 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s005 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s006 0.005000 /nas_user/app.e0031982/datasets/pre-blend/agent2609/agent2609_s007 0.050000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenCodeReasoning/opencode_text_document 0.050000 /nas_user/app.e0031982/datasets/baize-data/tokenized/d1_sources/OpenMathInstruct-2/openmath_text_document 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s000 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s001 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s002 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s003 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s004 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s005 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s006 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s007 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s008 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s009 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s010 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s011 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s012 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s013 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s014 0.002500 /nas_user/app.e0031982/datasets/pre-blend/en_v1_4/en_v1_4_pb_s015 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s000 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s001 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s002 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s003 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s004 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s005 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s006 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s007 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s008 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s009 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s010 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s011 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s012 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s013 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s014 0.001875 /nas_user/app.e0031982/datasets/pre-blend/code_l2/code_l2_pb_s015 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s000 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s001 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s002 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s003 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s004 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s005 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s006 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s007 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s008 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s009 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s010 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s011 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s012 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s013 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s014 0.001250 /nas_user/app.e0031982/datasets/pre-blend/math_l1/math_l1_pb_s015 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s000 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s001 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s002 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s003 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s004 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s005 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s006 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s007 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s008 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s009 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s010 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s011 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s012 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s013 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s014 0.000625 /nas_user/app.e0031982/datasets/pre-blend/ufw_l1_en_hq/ufw_l1_en_hq_pb_s015"
+}

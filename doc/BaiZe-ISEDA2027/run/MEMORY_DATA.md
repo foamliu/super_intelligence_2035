@@ -2,6 +2,13 @@
 
 WAITING: 0
 
+> ✅ **第3284轮 · 01-01 09:5x · 🔴 执行 12-28 令「decay D1+D2 数据就绪终检 + 收尾补齐」· 4 项全交付**：
+> **① D1/D2 blend 终检 = 3/3 PASS**：`blend_d1_template` 212 shard/22 源 · `blend_d1_transition_50_50` 212 shard/22 源 · `blend_d2_template` 81 shard/14 源，weight_sum 全 =1.000000，0 缺 shard、0 `.incomplete`。交付 `run/data/decay_verify_20270101.json`（+3 个 `decay_verify_<blend>.json`）。
+> **② multihop/nolima 已闭环（无需 API）**：两 stub 早已模板化（`generate_synthetic_retrieval.py`），已生成+分词入 `blend_d2` synth_retrieval = 636,215,500 tok / 9000 docs / 25 文件 = 5 任务×5 长度（含 multihop/nolima 各 1800 行）。无 TODO(BLOCKED)。
+> **③ D2 packing 复核**：EOD tokenizer 就位（`tokenizer_eod` eod_id=129280）；`mamba2_hybrid_2b/recipe.py:378-380` 仍硬编码 False、launcher 无 flag ⇒ **起 D2 前必须 apply patch**。**发现旧 `d2_packing.patch` 损坏**（`git apply --check` 报 corrupt patch at line 13）→ 已重生成可干净 apply 版（`git apply --check` PASS，2 文件 +21/−3，含 minicpm5/xmodel guard）。
+> **④ 交接包**：`run/data/blendswitch/DECAY_SWITCH_RUNBOOK.md`（1 页：3 blend 路径 / S2→D1 前 250 步 50:50→后 250 步 0:100 二值切换 / D1→D2 切换点 / epoch 口径 / verify 结果 / .idx mmap 不影响 data 产物）。
+> 纪律：全程只读 gen_blend + 纯 CPU；未改 pretrain 文件（仅重写本线 patch 文件）；未碰训练。数字全追 `decay_verify_*.json` + `.json`/`.done`/tokenize.log。设 WAITING:0。
+
 > ✅ **第3283轮 · 12-27 13:2x · 例行巡检（无 data 新令 · 两条 12-27 令交付态复核全绿 · 🔧 本轮根治 loop 回滚）**：① CPU 复测报告 `reports/report_baize2b_cpu_8thread_speed_zh.html`（13,976B · mtime 10:44 · tg64=20.50±0.55 复现 #1355 的 21 / 620000 warmup 25.93）✅；② V4 报告 `reports/report_v4_improve_data_zh.html`（22,365B · mtime 08:27 · 0 script/img · 7 外链全参考文献）✅；TASK.md 顶部两条 12-27 令完好（grep=2），`git diff origin/main -- BAIZE_DATA_TASK.md` 空 ✅。inbox 无 data 新令（.last_run_id=366 · RUN 372/370/369 均 posttrain/vision 只读通知）。**🔧 发现并修复 loop 回滚根因**：工作树 `baize_data_loop.sh` 仍旧版（whitelist 含 BAIZE_DATA_TASK.md），HEAD 已是 4a8936d098 修复版 → 本轮 `git checkout HEAD -- baize_data_loop.sh` 恢复 + pkill 旧 loop(3569874) + setsid 重启（与 harness/posttrain 已做的同款修复对齐，根治 TASK.md 被 auto-commit 回滚）。例行：data 0 独立后台 I/O（仅 sglang detokenizer 非 data）· relay v2 693857 ppid=1（10d18h）/ pretrain loop 2403755 ppid=1 健康 · pretrain 活（双机 torchrun mamba2 baize2b 700k · rank0 2003902 · iter~623k/700k）· load 28.27 · disk 90/81/40 · HEAD==origin/main==074ec8dabf（0/0）。设 WAITING:0。
 
 > ✅ **第3282轮 · 12-27 13:2x · 例行巡检（无 data 新令 · 两条 12-27 令交付态复核全绿）**：① CPU 复测报告 `reports/report_baize2b_cpu_8thread_speed_zh.html`（13,976B · mtime 10:44 · 0 script/img/外链 · tg64=20.50±0.55 精确复现 #1355 的 21 / 620000 warmup=25.93）✅；② V4 改进报告 `reports/report_v4_improve_data_zh.html`（22,365B · mtime 08:27 · 0 script/img · 7 外链全参考文献）✅。TASK.md 顶部两条 12-27 令完好（grep 用户令 12-27=2）✅，`git diff origin/main -- BAIZE_DATA_TASK.md` 空（无回滚风险）✅。inbox 无 data 新令（顶部 RUN 372 为 posttrain/vision 只读通知 · .last_run_id=366 · RUN 372/370/369/368 均非 data）。例行：data 0 后台 I/O（pgrep tokenize/pre_blend/gen_blend/ckpt_exp/llama-bench 命中仅 pretrain 双机 torchrun 命令行串，非 data 独立进程）· relay v2 693857 ppid=1（etime 10d18h）/ data loop 3569874 ppid=1（6d4h）/ pretrain loop 2403755 ppid=1 健康 · pretrain 活（双机 torchrun mamba2 baize2b 700k · rank0 workers 2011679–2011682 · iter~623k/700k）· load 27.52 · disk train 90%/user 81%/inference 40% · `git fetch` 后 HEAD==origin/main（0/0）。**⚠️ loop 重启仍待运维**（工作树 `baize_data_loop.sh` 仍旧版 whitelist 含 BAIZE_DATA_TASK.md，需运维 checkout HEAD + pkill + setsid 重启生效 4a8936d098；自测重启 kill 自身 loop 不自行操作）。设 WAITING:0。
@@ -61,9 +68,9 @@ WAITING: 0
 
 
 ```
-PHASE:        例行巡检 + V4 改进建议报告 + CPU 8 线程复测报告 均已交付
-  已完成:      ckpt 分析实验 A/B/C 全量闭环(2.2203B/323张量 · α 9点6.39→3.50→4.0-4.4无α<2 · ΔW 5对rel_delta1.95收敛未冻结) · **A/B/C 中文 HTML 报告(内联SVG) 12-22 ✅** · **V4 改进建议报告 report_v4_improve_data_zh.html 12-27 ✅** · **CPU 8 线程复测报告 report_baize2b_cpu_8thread_speed_zh.html 12-27 ✅（tg64=20.50±0.55 t/s 精确复现 #1355 的 21；620000 warmup=25.93±1.10；均数值破损·Mamba2 bug）** · git 事故恢复 SUCCESS · cimi MCP 健康 · 1-bit UD-IQ1_S 下载(232.98GB) · llama.cpp CPU 测速 · S3 调研报告 · D1+D2 全部完成 · CPU 微调工具调研 12-19 · ops relay v2 健康(PID 693857)
-                                                       当前动作:     第3283轮：例行巡检——两条 12-27 用户令交付态复核全绿（CPU 复测报告 13,976B / V4 报告 22,365B）· 🔧 已根治 loop 回滚（git checkout HEAD 恢复 baize_data_loop.sh 修复版 + pkill 3569874 + setsid 重启新 loop）· pretrain 活(双机 torchrun mamba2 baize2b 700k iter~623k) + relay v2 693857 / pretrain loop 2403755 ppid=1 健康 · data 0 后台 I/O · MEMORY ~24KB
-                                           下一步:       等新 data 用户令；P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续主动推进；S3 分词等 S2 完成(~2027-01-03)后恢复；提交交 loop git_sync（已修复版，不再回滚 TASK.md）
-                                          阻塞:         无
+PHASE:        🔴 12-28 令「decay D1+D2 数据就绪终检 + 收尾补齐」4 项全交付（01-01）
+  已完成:      **decay 终检 3 blend PASS**（blend_d1_template 212shard/22源 · blend_d1_transition_50_50 212/22 · blend_d2_template 81/14 · weight_sum=1.000000 · 0 incomplete · `run/data/decay_verify_20270101.json`）· **multihop/nolima 已模板化闭环**（636.2M tok 含 5任务×5长度）· **d2_packing.patch 修复为可干净 apply**（git apply --check PASS）· **DECAY_SWITCH_RUNBOOK.md 交付** · A/B/C ckpt 报告 12-22 ✅ · V4 报告 12-27 ✅ · CPU 8线程报告 12-27 ✅（tg64=20.50±0.55 复现 #1355 21）· S3 调研 · D1+D2 全部完成 · 1-bit UD-IQ1_S(232.98GB) · CPU 微调调研 12-19 · ops relay v2 健康
+                                                       当前动作:     第3284轮：执行 12-28 令，4 项交付完毕（① blend 终检 3/3 PASS ② synth 补齐已闭环 ③ D2 packing 结论+patch 修复 ④ runbook）· pretrain 活(双机 torchrun mamba2 baize2b 700k iter~623k) · data 0 后台 I/O · 本轮只读+纯 CPU 未碰训练
+                                           下一步:       提交交 loop git_sync（修复版，不再回滚 TASK.md）；等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续推进
+                                          阻塞:         无（D2 起训前 pretrain 需 apply run/data/d2_packing.patch，已写 runbook 交 pretrain）
 ```

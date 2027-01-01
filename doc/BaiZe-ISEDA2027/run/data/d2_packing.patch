@@ -1,7 +1,7 @@
-diff --git a/mamba2_hybrid_2b/recipe.py b/mamba2_hybrid_2b/recipe.py
 --- a/mamba2_hybrid_2b/recipe.py
 +++ b/mamba2_hybrid_2b/recipe.py
-@@ -261,6 +261,9 @@ def pretrain_config(
+@@ -265,6 +265,10 @@
+     finetune: bool = False,
      # Override checkpoint load directory (for loading weights from a different run)
      load_dir: Optional[str] = None,
 +    # D2 packing: document boundary isolation (default False = S1/S2 behavior)
@@ -10,7 +10,9 @@ diff --git a/mamba2_hybrid_2b/recipe.py b/mamba2_hybrid_2b/recipe.py
 +    eod_mask_loss: bool = False,
  ) -> ConfigContainer:
      """Create a pre-training configuration for the Mamba Hybrid ~2B model."""
-@@ -370,9 +373,9 @@ def pretrain_config(
+     base_output_dir = dir if dir is not None else os.path.join(os.getcwd(), "nemo_experiments")
+@@ -375,9 +379,9 @@
+         ),
          dataset=GPTDatasetConfig(
              random_seed=seed,
 -            reset_attention_mask=False,
@@ -22,10 +24,23 @@ diff --git a/mamba2_hybrid_2b/recipe.py b/mamba2_hybrid_2b/recipe.py
              sequence_length=seq_length,
              num_dataset_builder_threads=1,
              blend=blend,
-diff --git a/pretrain_launcher.py b/pretrain_launcher.py
 --- a/pretrain_launcher.py
 +++ b/pretrain_launcher.py
-@@ -268,6 +268,15 @@ def main() -> None:
+@@ -176,6 +176,13 @@
+         recompute_num_layers=args.recompute_num_layers if args.recompute_num_layers and args.recompute_num_layers > 0 else None,
+         finetune=args.finetune,
+         load_dir=args.load_dir,
++        # D2 packing flags（仅显式开启时透传，避免 minicpm5/xmodel recipe 收到未知 kwarg）
++        if any(getattr(args, f, False) for f in ("reset_position_ids", "reset_attention_mask", "eod_mask_loss")):
++            call_kwargs.update(
++                reset_position_ids=args.reset_position_ids,
++                reset_attention_mask=args.reset_attention_mask,
++                eod_mask_loss=args.eod_mask_loss,
++            )
+         # perf optimization knobs
+         enable_cuda_graph=args.enable_cuda_graph,
+         fp8_recipe=args.fp8_recipe,
+@@ -272,6 +279,13 @@
      p.add_argument("--load-dir", default=None,
                     help="Override checkpoint load directory (for loading weights from a different run, "
                          "e.g. loading stable phase weights into a decay phase run).")
@@ -37,10 +52,5 @@ diff --git a/pretrain_launcher.py b/pretrain_launcher.py
 +    p.add_argument("--eod-mask-loss", action="store_true",
 +                   help="Mask loss on EOD tokens (D2 packing)")
      args = p.parse_args()
-@@ -192,6 +201,9 @@ def build_config(args, pretrain_config_fn):
-         overlap_param_gather_with_optimizer_step=args.overlap_param_gather_with_optimizer_step,
-+        reset_position_ids=args.reset_position_ids,
-+        reset_attention_mask=args.reset_attention_mask,
-+        eod_mask_loss=args.eod_mask_loss,
-     )
-     # RoPE theta (ABF). 仅在显式传入时透传——mamba2 recipe 接受 rotary_base；
+ 
+     # Normalize --train-data-path: the blend may arrive as one or more
