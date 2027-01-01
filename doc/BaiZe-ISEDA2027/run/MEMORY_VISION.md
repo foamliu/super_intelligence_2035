@@ -1,5 +1,7 @@
                                                                                                                                                                                                                                                      WAITING: 0
 
+> 📌 01-02 04:01 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 3856367·ppid=1·etime 8h45m·tag=17·last_run_id=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）；posttrain 活跃（PID 3884662·GPU4-5=73%/99%·29389MiB）；vision loop PID 1848345。无需操作。
+
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
 > ② **修复**：`eval_rice.py` 的 `vqa_match()` 新增 `startswith` + `rstrip('.')` + `first_word` 匹配；短答 benchmark `max_new_tokens` 128→32。
