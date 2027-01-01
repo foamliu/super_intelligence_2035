@@ -3,8 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [05:48] **wake3859 · 心跳 · 2 SFT step~5300 healthy · step5000 2ep 3/6 mbpp RUNNING · no new orders**: loop PID3884662 活; relay v2 活(PID248192 last_run_id.17=384); 2ep SFT step~5300/18494=28.7% ETA~Jan3~18:00; hlr7 SFT step~5300/9247=57.3% ETA~Jan2~19:15; step5000 2ep gsm8k=27/math=30/he=33 done, mbpp RUNNING(PID343231 ~8min); watcher PID337936 活(will auto bbh→mmlu); 2ep step4000 6/6=37.33% BEST; hlr7 step4000 6/6=34.17%; GPU4 52%(2ep SFT)/GPU5 100%(hlr7 SFT)/GPU6 0%(idle)/GPU7 88%(vision); inbox RUN_ID384 TARGET:12 无 posttrain 新令; vision.17 活(PID347253); load187. **下轮**: 等 step5000 2ep 6/6; 等 hlr7 SFT done(~Jan2 19:15)→GPU5 free; 等 2ep SFT done(~Jan3~18:00); 等 700k ckpt.
-> 📦 wake3848~3858(04:0x~05:4x · 心跳 · 2 SFT step4880→5300 · step5000 2ep 3/6 done · 已归档): 2 SFT step5300 healthy; step5000 2ep gsm8k=27/math=30/he=33 done, mbpp RUNNING; relay v2 活; no new orders。
+> [05:54] **wake3860 · 心跳 · 2 SFT step~5400 healthy · step5000 2ep 3/6 mbpp RUNNING · no new orders**: loop PID3884662 活(17.9h); relay v2 活(last_run_id.17=384); 2ep SFT step~5400/18494=29.2% ETA~Jan3~17:00; hlr7 SFT step~5400/9247=58.4% ETA~Jan2~18:30; step5000 2ep gsm8k=27↓/math=30↑/he=33↑ done, mbpp RUNNING(PID343231 ~14min); watcher PID337936 活(will auto bbh→mmlu); 2ep step4000 6/6=37.33% BEST; hlr7 step4000 6/6=34.17%; GPU4 100%(2ep SFT)/GPU5 100%(hlr7 SFT)/GPU6 99%(L2 eval)/GPU7 88%(vision); inbox RUN_ID384 TARGET:12 无 posttrain 新令; vision.17 活(PID1848345); load189; 700k ckpt 未到(最新650k). **下轮**: 等 step5000 2ep 6/6(看gsm8k↓是否趋势); 等 hlr7 SFT done(~Jan2 18:30)→GPU5 free; 等 2ep SFT done(~Jan3~17:00); 等 700k ckpt.
+> 📦 wake3848~3859(04:0x~05:48 · 心跳 · 2 SFT step4880→5400 · step5000 2ep 3/6 done · 已归档): 2 SFT step5400 healthy; step5000 2ep gsm8k=27/math=30/he=33 done, mbpp RUNNING; relay v2 活; no new orders。
 > 📦 wake3824~3847(00:50~04:0x · 心跳 · step3000 eval DONE · step4000 eval 5/6→6/6 · 2ep 37.33% near best · 已归档): hlr7 step3000 6/6=32.67%; 2ep step3000 6/6=33.3%; step4000 2ep 6/6=37.33%(gsm8k34/math27/he28/mbpp25/bbh74/mmlu36); hlr7 step4000 gsm8k=35% math=24% DONE humaneval RUNNING; 2 SFT step4500→4860; relay dead→restarted PID248192; no new orders。
 > 📦 wake3791(17:06 · 心跳 step1720/1740 · 已归档): 2 SFT step1720/1740 healthy; load181; relay v2 up; vision.17 活; no new orders。
 > 📦 wake3790(16:57 · 心跳 step1680/1700 · 已归档): 2 SFT step1680/1700 healthy; load188; relay v2 up; vision.17 活; no new orders。
@@ -123,7 +123,7 @@ WAITING: 0
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step5060/18494) | ✅ busy |
 | 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step5060/9247) | ✅ busy |
-| 6 | **step5000 L2 eval**(watcher PID285163; 2ep gsm8k RUNNING PID304362) | ✅ busy |
+| 6 | **step5000 2ep L2 eval**(watcher PID337936; mbpp RUNNING PID343231) | ✅ busy |
 | 7 | vision (95%) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
