@@ -1,5 +1,7 @@
                                                                                                                           WAITING: 0
 
+> 📌 01-01 19:22 heartbeat（用户令·拉 ops relay·第四轮复检）：状态不变——relay-17 健康（PID 3856367·ppid=1·etime 8h05m·tag=17·last_run_id=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）；posttrain 活跃（PID 3884662·GPU4-5=99-100%/29389MiB·日志 19:24 刚写·wake3796 已提交）；vision loop PID 1848345。无需操作。
+
 > 📌 01-01 19:13 heartbeat（用户令·拉 ops relay·第三轮复检）：状态与 18:13 一致——relay-17 健康（PID 3856367·ppid=1·etime 7h56m·STAT=Ss·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·etime 7h10m·GPU4=99%/GPU5=100%·29387MiB）；vision loop PID 1848345。无需操作。
 
 > 📌 01-01 18:13 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 3856367·ppid=1·etime 6h54m·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=4MiB idle、GPU7 idle。`.last_run_id.12`=382 是 .12 机 relay 经共享 NFS 写的（非本机误生，不删）。任务已完成——relay 从未挂，posttrain 未停。
