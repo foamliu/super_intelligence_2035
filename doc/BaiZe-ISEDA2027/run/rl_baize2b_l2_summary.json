@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01 00:30:00",
+  "timestamp": "2027-01-01 23:25:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -473,5 +473,16 @@
     "l2_avg": 32.67,
     "n_done": 6,
     "note": "GRPO math reward on balanced_295k SFT, 200upd — NEGATIVE (< best 33.67%)"
+  },
+  "sft_balanced_295k_600k_hlr7_step2000": {
+    "gsm8k": 0.24,
+    "math": 0.23,
+    "humaneval": 0.18,
+    "mbpp": 0.3,
+    "bbh": 0.56,
+    "mmlu": 0.26,
+    "l2_avg": 29.5,
+    "n_done": 6,
+    "note": "balanced_295k_600k hlr7 (lr=7e-5) step2000 interim — hlr7 lower than 2ep at step2000 (29.5 vs 30.5)"
   }
 }
