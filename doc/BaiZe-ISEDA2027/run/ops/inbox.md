@@ -1,5 +1,27 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 382 | TARGET: 12 -->## RUN_ID 382 — 只读复查：pretrain / data 在 16:09 之后再次静默（疑似 API 额度 429 复发）
+
+> **现象（用户 01-01 16:5x 问进展）**：pretrain 最后一次提交 16:09（心跳 16:07，ckpt 676000 已落盘）；data 最后一次提交 16:05（wake3320）。此后 ~45min 两条线 0 新提交，而 posttrain(16:52)/vision(16:53)/harness(16:20) 仍在提交。
+> 14:3x 曾因 `Too Many Requests: 本次Token额度已用完`（429）静默 ~3.5h 后自愈；本轮确认是否同因复发。
+> ⚠️ **只读**：不 kill / 不重启 / 不改脚本 / 不碰 torchrun 与 GPU。
+
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load="$1}' /proc/loadavg
+echo "== loops =="; pgrep -af baize_pretrain_loop.sh | awk '{print substr($0,1,120)}'; echo "pretrain_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"; pgrep -af baize_data_loop.sh | awk '{print substr($0,1,120)}'; echo "data_count=$(pgrep -fc baize_data_loop.sh 2>/dev/null || true)"
+echo "== log mtime =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null | awk '{print $6,$7,$5,$NF}'
+echo "== pretrain tail =="; tail -8 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,180)}'
+echo "== data tail =="; tail -8 /tmp/baize_data_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,180)}'
+echo "== 429 lines =="; grep -ac 'Too Many Requests' /tmp/baize_pretrain_loop.log /tmp/baize_data_loop.log 2>/dev/null; grep -a 'Too Many Requests' /tmp/baize_pretrain_loop.log 2>/dev/null | tail -2 | awk '{print substr($0,1,180)}'
+echo "== last_push =="; for f in /tmp/baize_pretrain_last_push /tmp/baize_data_last_push; do printf '%s = ' "$f"; cat "$f" 2>/dev/null | tr -d '\r' | head -c 40; echo; done
+echo "== git =="; git log --oneline -1; git log -1 --format='%h %ad %s' --date=format:'%m-%d %H:%M' -- doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md doc/BaiZe-ISEDA2027/run/MEMORY_DATA.md | awk '{print substr($0,1,140)}'
+echo "== master.log =="; stat -c '%y' /tmp/baize_s1_baize2b_master.log 2>/dev/null; tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | awk '{print substr($0,1,180)}'
+echo "== train =="; pgrep -af torchrun | awk '{print substr($0,1,100)}' | sed -n '1,2p'; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | sed -n '1,8p'
+```
+
+---
+
 <!-- RUN_ID: 381 | TARGET: 12 -->## RUN_ID 381 — 🟠 只读诊断：pretrain / data 两条 agent loop 为何 01-01 11:07 之后不再提交心跳
 
 > **现象（用户 01-01 12:3x 问）**：`MEMORY_PRETRAIN_2B.md` 最后提交 `3962976deb` @ 01-01 11:07（心跳 11:04）；`MEMORY_DATA.md` 最后提交 `37efdf8a2d` @ 01-01 11:05（wake3296）。此后 ~1h25m 两条线 0 新提交，而 posttrain / vision 仍在每几分钟提交（12:23 / 12:21）。
@@ -14,7 +36,7 @@
 > 5. 共享工作树 `git log --oneline -2`；两个 loop 脚本里 `LAST_PUSH 内容非数字` 修复是否在（`grep -c`）？
 > 6. 训练侧是否仍活：`pgrep -af torchrun`（截断 120 字符）、GPU util / mem、`master.log` mtime。
 
-```bash
+```text
 cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
 echo "== now =="; hostname; date '+%F %T'; awk '{print "load="$1}' /proc/loadavg
 echo "== pretrain loop =="; pgrep -af baize_pretrain_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,3p'; echo "pretrain_loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
