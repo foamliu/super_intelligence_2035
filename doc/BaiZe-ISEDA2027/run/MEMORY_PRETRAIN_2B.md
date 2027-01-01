@@ -1,6 +1,6 @@
 WAITING: 0
-> 📦 20:06 心跳已归档 → daily-memories/2027-01-01.md
-> 📋 **心跳（20:09·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~677000 途中/700000**（master.log `/tmp/baize_s1_baize2b_master.log` **20:08 仍写**·step **8.00–9.32s≈8.3s**（末段 9.32s ckpt save 抖动）·TFLOP/s **778–913**·tail 0 NaN）·ckpt **676000 ✅ 已落盘**（`latest_checkpointed_iteration.txt`=676000·next **678000**）·**loop 活**（PID **3848902** ppid=1·relay v2 PID **693857** 健康单实例✅）·**inbox 无新 pretrain 实质令**（`.last_run_id.12`=382·RUN 384 为只读 .29 harness 诊断，非本线）·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 等 680000·`.12` 无 autoq ✅）·next ckpt **678000** / eval **680000**（整万点）·`.12` 8 卡 util **97–100%** ~75G/卡✅（blockwise FP8+flash·WSD lr=1e-3）·`.12` 内存 available 41G（S2 32-worker 固有·无告警）
+> 📋 **心跳（20:17·01-01·无新令·训练健康✅）**：训练**未崩**·iter **~677000 途中/700000**（master.log `/tmp/baize_s1_baize2b_master.log` **20:16 仍写**·step **7.93–9.32s≈8.3s**·TFLOP/s **778–914**·tail 400 **0 NaN/0 skip**）·ckpt **676000 ✅ 已落盘**（`checkpoints/latest_checkpointed_iteration.txt`=676000·`checkpoints/iter_0676000` 在·next **678000**）·**loop 活**（PID **3848902** ppid=1·relay v2 PID **693857** 健康单实例✅）·**inbox 无新 pretrain 实质令**（`.last_run_id.12`=382·RUN 384 TARGET12 为只读 .29 harness 诊断，非本线）·**L1/L2 670000 已评（59.75%/18.17%）**·`.29` autoq 活（L1 97595/L2 142835·sleeping 等 680000·`.12` 无 autoq ✅）·next ckpt **678000** / eval **680000**（整万点）·`.12` 8 卡 util **94–100%** ~75G/卡✅（blockwise FP8+flash·WSD lr=1e-3）
+> 📦 20:06/20:09 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 19:51 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 19:45 心跳已归档 → daily-memories/2027-01-01.md
 > 📦 19:42 心跳已归档 → daily-memories/2027-01-01.md
