@@ -1,6 +1,6 @@
                             WAITING: 0
 
-> 🚀 opencode session 2027-01-01 21:50 · **ops relay 令 · 第九轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h19m·tag=17·last_run_id=380·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h33m·GPU4-5=29387MiB/100% util·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6-7 idle。
+> 🚀 opencode session 2027-01-01 21:54 · **ops relay 令 · 第十轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h23m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=29387MiB/100%·97% util·last MEMORY commit 01-01 15:45(wake3787)·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6-7 idle。
 
 > 🚀 opencode session 2027-01-01 16:30 · **ops relay 令 · 第八轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h13m·子进程 sleep 20（正常 poll）·tag=17·last_run_id=380·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h27m·GPU4-5=29387MiB/100% util·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6=4919MiB/42%·GPU7 idle。
 
