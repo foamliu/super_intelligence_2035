@@ -1,4 +1,6 @@
-  WAITING: 0
+     WAITING: 0
+
+> 🚀 opencode session 2027-01-01 14:23 · **ops relay 令复检 ✅（状态与 13:38 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 03:06:27·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·etime 02:20:55·GPU4-5=29327MiB/100% util·活跃训练 ✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6-7 idle（eval 间歇期）。relay 空闲（无 RUN>380 待消费）。01-01 ops relay 令已闭合。
 
 > 🚀 opencode session 2027-01-01 13:38 · **ops relay 令复检 ✅（状态与 13:33 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 01:44·STAT=Ss·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·GPU4-5=29327MiB/100% util·活跃训练 ✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6=6061MiB/42% util（Stage1.5 eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。hostname=s0pgpuap12（HOSTTAG=17 显式设置）。
 
