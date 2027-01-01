@@ -1,5 +1,7 @@
   WAITING: 0
 
+> 🚀 opencode session 2027-01-01 13:12 · **ops relay 副本清理**：发现 posttrain agent 12:20 起的 v1 relay `baize_ops_relay.sh` PID 3897612（ppid=1·与 v2 PID 3856367 共用 `.last_run_id.17`·竞态风险）已 kill。现仅 v2 PID 3856367·ppid=1·tag=17·last_run_id=380=inbox max ✅。posttrain loop PID 3884662·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345 ✅。hostname=s0pgpuap12（HOSTTAG=17 显式设置）。
+
 > 🚀 opencode session 2027-01-01 13:0x · **SigLIP2 Stage2 eval 完成 ✅（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ Stage1.5 eval 进行中（PID 3881397·GPU6·23min）**。ops relay PID 3856367·ppid=1·~1h·tag=17·last_run_id=380 ✅。posttrain loop PID 3884662·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345 ✅。01-01 ops relay 令已闭合。
 
 > 🚀 opencode session 2027-01-01 12:52 · **复检确认：三线全健康 ✅**。ops relay v2 PID 3856367·ppid=1·etime 55min·tag=17·last_run_id=380=inbox max ✅。posttrain loop PID 3884662·ppid=1·etime 9:51·child PID 3891995（刚 spawn 20s）·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345·ppid=1·etime 8d17h ✅。GPU6=6101MiB/42% util（eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
