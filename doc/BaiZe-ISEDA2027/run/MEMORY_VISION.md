@@ -1,4 +1,6 @@
-                           WAITING: 0
+                            WAITING: 0
+
+> 🚀 opencode session 2027-01-01 16:24 · **ops relay 令 · 第七轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h05m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·etime 4h20m·GPU4-5=29387MiB/100% util·last MEMORY commit 01-01 15:45(wake3787·SFT step1320/1330)·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6=4912MiB/41%(posttrain L2 GSM8K smoke)·GPU7 idle。SigLIP2 Stage1.5 eval PID 3881397 已结束（结果待查）。
 
 > 🚀 opencode session 2027-01-01 16:16 · **ops relay 令 · 第六轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 4h58m·state=S·wchan=do_wait·子进程 sleep 20（正常 poll）·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=100%/29387MiB·log 16:17 活跃（balanced_295k_600k_2ep_step1000 GSM8K=20.0%, 接着跑 hlr7 step1000）·last_push=1798789649(valid epoch·15:47) ✅。
 
