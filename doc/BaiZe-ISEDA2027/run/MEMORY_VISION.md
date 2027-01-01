@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 07:35 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 健康（PID 248192·ppid=1·etime 4h11m·tag=17·`.last_run_id.17`=384·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·etime 19h13m·GPU4-5=30GB/100%/94%）。vision loop 活跃（PID 1848345）。**结论**：用户令背景假设（relay 死/posttrain 停）已过时——两者均健康，无需操作。**650k+SigLIP2 Stage2 训练中** 🔄：PID 217905·GPU6=25GB/42%·step 76000/150K（50.7%）·4.5 samples/s·loss 0.0072·ETA ~12:00·pipeline 将自动跑 13-bench eval（含 vqa_match 修复）。
+> 📌 01-02 07:42 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 健康（PID 248192·ppid=1·etime 4h18m·tag=17·`.last_run_id.17`=384·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·GPU4-5=30GB/100%）。vision loop 活跃（PID 1848345）。**结论**：用户令背景假设（relay 死/posttrain 停）已过时——两者均健康，无需操作。**650k+SigLIP2 Stage2 训练中** 🔄：PID 217905·GPU7=22GB/91%·step 78700/150K（52.5%）·4.5 samples/s·loss ~0.7-1.5·lr 9.23e-6·ETA ~14:00·pipeline 将自动跑 13-bench eval（含 vqa_match 修复）。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
@@ -145,10 +145,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·step 43000/59000 73%·ETA~02:21）+ ops relay-17 健康 + posttrain GPU4-5 活跃** |
+| PHASE | **650k+SigLIP2 Stage2 训练中（GPU7·step 78700/150K 52.5%·ETA~14:00）+ ops relay-17 健康 + posttrain GPU4-5 活跃** |
 | WAITING | 0 |
 | 已完成 | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·avg +0.62pp）** · **SigLIP2 Stage2 训练+eval ✅（avg=25.60% rescored·OCRBench 40%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=13.68% rescored）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·PID 48005·step 43000/59000 73%·loss~1.4·4.3 s/s·ETA~02:21）。ops relay-17 健康（PID 4161081）。posttrain GPU4-5 活跃（PID 3884662）。 |
-| 下一步 | 等 650k+SigLIP2 Stage1.5 完成（ETA~02:21）→ Stage2 训练 → 13-bench eval 对比 600k+SigLIP2（25.60%）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
+| 当前动作 | 650k+SigLIP2 Stage2 训练中（GPU7·PID 217905·step 78700/150K 52.5%·loss~0.7-1.5·4.5 s/s·ETA~14:00）。ops relay-17 健康（PID 248192·last_run_id=384）。posttrain GPU4-5 活跃（PID 3884662·100%）。 |
+| 下一步 | 等 650k+SigLIP2 Stage2 完成（ETA~14:00）→ 自动 13-bench eval 对比 600k+SigLIP2（25.60% rescored）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-02 01:21**：ops relay 复检全线健康。650k+SigLIP2 Stage1.5 训练中（step 43000/59000 73%）。posttrain GPU4-5 100%。磁盘 14TB free。 |
+| 更新 | **2027-01-02 07:42**：ops relay 复检全线健康。650k+SigLIP2 Stage2 训练中（step 78700/150K 52.5%）。posttrain GPU4-5 100%。磁盘 14TB free。 |
