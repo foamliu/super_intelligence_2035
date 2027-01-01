@@ -118,54 +118,10 @@
 
 ---
 
-> ## 🔴 2026-11-28 10:2x 用户令 · **走方案 C（A 立即解锁 + B 后台 pre-blend）**
->
-> **用户原话**（逐字）：「安排 data 走 方案 C」
->
-> 依据你自己的 `S2_E2BIG_DIAGNOSIS.md` §2 方案 C：**立即应用方案 A 补丁解除 E2BIG，同时后台并行跑方案 B pre-blend。**
->
-> **要做的**：
-> 1. **方案 A（立即）**：把 `fix_arg_too_long.patch` 交给 pretrain 应用，并**主动跟进确认已应用 + `DRY=1 bash train.sh s1` 验证通过**（你是补丁作者，pretrain 是执行方）。
-> 2. **方案 B（后台并行）**：按 §2 方案 B 的 5 条 `pre_blend.py` 命令开工，优先级 `stackv3_filt`(8192→16, 1.8TB, 2-4h) 最高——
->    它最耗时，先起它；其余 4 个源并行或排队。⚠️ 重活必须 `setsid nice -n 19` 后台 + 落盘 + `.done` 标记，**不许阻塞自己的唤醒**。
-> 3. **B 完成后**：更新 `blend_s2_preblend.tsv` 指向 pre-blend 目录，重新生成 blend 验证（shard 数应从 13,847 降到 ~192、BLEND < 100KB）。
-> **交付**：A 已应用并验证的证据 + B 各源进度/耗时/`.done` + 更新后的 TSV 与验证结果。
-
-> ## 🔴 2026-11-28 08:2x 用户令（最高优先）
->
-> 「安排 data 关注 pretrain 切换 S2 时遇到的问题，思考解法，献计献策。」
+> 📦 **§2026-11-28 两条已闭环令（走方案 C = A 立即解锁 + B 后台 pre-blend；关注 S2 切换献计献策）** → 原文见 git history。结论：已交付闭环，S2 已切（现训练 673k/700k）。
 
 
-> 🔴 **用户令 · 2026-11-27 08:3x — S2 切换职责分工：你交付 patch + know-how，pretrain 执行切换（最高优先）**
-
-> **用户原话**：「按照方案 A 做准备」——即 data 交付 patch + know-how，**pretrain 执行切换并继续监控**。
-
-**你的职责**：
-
-1. **确保交付物完整可读**（已基本完成，检查一遍）：
-   - `run/data/blendswitch/blend_hotswitch.patch` — patch 本体
-   - `run/data/blendswitch/blend_switcher.py` — 核心逻辑
-   - `run/data/blendswitch/README_PATCH.md` — 安装步骤 + 验证结果
-   - `run/data/blendswitch/s2_blend_switch_config.json` — S2 切换配置
-   - `run/data/blendswitch/test_blend_switch.py` — 验证脚本
-   - `run/data/blendswitch/verify_results.json` — standalone 8/8 PASS
-   - `run/data/blendswitch/verify_results_integration.json` — integration 7/7 PASS
-   - `code/baize-llm/configs/blend_s2_preblend.tsv` — S2 blend TSV
-
-2. **写一份「切换操作速查」**（1 页，给 pretrain 用的 runbook 补充）：
-   - patch 怎么应用（`git apply` 还是手动 cp？应用到哪个目录？）
-   - `--blend-hot-switch` 开关怎么传（改 `s1.env`？改 `train.sh`？还是命令行参数？）
-   - S2 blend TSV 路径怎么配（`BLEND_TSV` 环境变量？）
-   - 切换后前 100 步的预期行为（loss 可能微跳但不应 spike，ratio 偏差 ≤1pp）
-   - 如果出问题怎么回退（撤 patch + 恢复 S1 blend TSV + 从 350k ckpt resume）
-   - 落盘到 `run/data/blendswitch/SWITCH_RUNBOOK.md`
-
-3. **配合 pretrain 疑问**：pretrain 可能在 MEMORY 里记「待 data 确认：<问题>」，你看到后在 MEMORY_DATA 回答即可。常见问题预判：
-   - patch 是否与当前训练用的 Megatron 版本兼容？（README_PATCH 已记录 base commit + 验证过的包版本）
-   - `--blend-hot-switch` 是否需要额外依赖？（否，纯 Python，numpy 已有）
-   - S2 blend 的 source keys 与 S1 的映射关系？（`s2_blend_switch_config.json` 已含完整映射）
-
-4. **继续 blendswitch 复验**（直到 350k 切换完成）：保持 8/8 + 7/7 PASS 的验证节奏，确保切换时刻验证仍然通过。
+> 📦 **§用户令 · 2026-11-27 08:3x（S2 切换职责分工：data 交付 patch + know-how，pretrain 执行切换）· ✅ 已交付闭环** → 原文见 git history。交付 `run/data/blendswitch/`（blend_hotswitch.patch / blend_switcher.py / README_PATCH.md / s2_blend_switch_config.json / test_blend_switch.py / verify_results.json 8/8 + integration 7/7）+ `blend_s2_preblend.tsv` + `SWITCH_RUNBOOK.md`。结论：S2 已切（现 673k/700k），后续由 12-06 零重叠令收口。
 
 
 
