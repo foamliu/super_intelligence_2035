@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:1x] **wake3784 · 心跳 · 2 SFT step1170 healthy · L2 GSM8K smoke generating on GPU6(12min) · relay up · no new orders**: loop PID3884662 活; relay v2 活(PID3856367, ppid=1, last_run_id.17=380); inbox 无 posttrain 新令。**2 SFT healthy**: GPU4 2ep step1170/18494 loss~0.15-0.47(noisy) lr=5.00e-05 12.8s/step ETA~2.0d；GPU5 hlr7 step1180/9247 loss~0.14-0.56(noisy) lr=6.89e-05 12.6s/step ETA~1.0d。step1000 ckpt 已出(两个 run 均有)。**L2 GSM8K smoke**: PID3980119 on GPU6(4.9GB,41%), 12min, eval balanced_295k_600k_2ep step500, result dir still empty(generating)。vision.17 活(loop PID1848345, opencode PID3984788)。700k ckpt 未到(latest=650k, ETA~Jan2 明天)。**下轮**: 收 GSM8K smoke 结果→若 promising 则 full L2 6/6；等 hlr7(~1.0d)或 2ep(~2.0d) done 后 full L2；等 700k final ckpt。
+> [15:3x] **wake3785 · 2 SFT step1200 healthy · step500 GSM8K smoke DONE(2ep=19%>base14%, hlr7=14%=base) · step1000 smoke BLOCKED(load183 NFS I/O) · relay up · no new orders**: loop PID3884662 活; relay v2 活(last_run_id.17=381); inbox RUN_ID381=只读诊断pretrain/data线停摆(非posttrain令)。**2 SFT healthy**: GPU4 2ep step1200/18494 loss~0.15-0.52 lr=5.00e-05 12.8s/step ETA~2.0d；GPU5 hlr7 step1210/9247 loss~0.14-0.56 lr=6.88e-05 12.6s/step ETA~1.0d。**step500 GSM8K smoke DONE**: 2ep=19%(+5pp vs base600k 14%), hlr7=14%(=base, lr7 too high at step500?)。**step1000 GSM8K smoke BLOCKED**: sys load=183(NFS I/O saturated by SFT training+sglang+kworker), CPU-only eval hung in D-state>5min, killed。base GSM8K: 480k=11%, 600k=14%, 650k=12%。vision.17 活(loop PID1848345)。700k ckpt 未到(latest=650k, ETA~Jan2)。**下轮**: 等 hlr7 done(~1.0d)→full L2 6/6；等 2ep done(~2.0d)→full L2 6/6；等 700k final ckpt；step1000 smoke 等 load 降后再试或跳过。
+> 📦 wake3784(15:1x · 心跳 step1170 · step500 GSM8K generating · 已归档): 2 SFT step1170 healthy; L2 GSM8K smoke generating; relay up; no new orders。
 > 📦 wake3782(13:05 · 心跳 step570 · 已归档): 2 SFT step570 healthy; L2 GSM8K smoke generating; relay up; no new orders。
 > 📦 wake3781(13:0x · L2 smoke 修复重跑 · 2 SFT step530 · 已归档): L2 smoke 修复 nice 语法 bug 后重跑；2 SFT step530 healthy。
 > 📦 wake3780(12:50 · step500 ckpt · L2 smoke 起跑(瞬死) · 已归档): step500 ckpt 出；L2 smoke 因 nice 语法 bug 瞬死（本轮修复重跑）。
@@ -111,10 +112,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step530/18494) | ✅ busy |
-| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step530/9247) | ✅ busy |
-| 6 | vision eval_rice (PID3847622, GPU6=0MiB 可能 loading) | ✅ vision |
-| 7 | 空闲 (vision stage2 done?) | ⬜ |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step1200/18494) | ✅ busy |
+| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step1210/9247) | ✅ busy |
+| 6 | 空闲 (0MiB) | ⬜ |
+| 7 | 空闲 (0MiB) | ⬜ |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
