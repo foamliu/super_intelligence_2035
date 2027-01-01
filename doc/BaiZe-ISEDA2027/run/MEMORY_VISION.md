@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-02 02:11 heartbeat（用户令·拉 ops relay·第 6 轮复检）：状态不变。**relay-17 v2** PID 4161081·ppid=1·etime 5h57m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费。**posttrain** PID 3884662·ppid=1·etime 14h·GPU4-5=99-100%/30GB。**vision loop** PID 1848345。GPU6=5GB/42%·GPU7=20GB/99%。**用户令已闭合：relay 无需重启，.17 全线健康**。
+
 > 📌 01-02 04:49 heartbeat（用户令·拉 ops relay·第 5 轮复检）：**relay-17 v2 持续健康**（PID 4161081·ppid=1·etime 5h53m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费）。**posttrain 活跃**（PID 3884662·ppid=1·etime 14h·GPU4-5=100%/30GB·SFT 训练中）。**vision loop** PID 1848345·ppid=1·etime 9d+。**GPU7**=SigLIP2 Stage1.5 训练（20GB/93%）。**用户令已闭合：relay 无需重启，.17 全线健康**。
 
 > 📌 01-02 02:44 heartbeat（用户令·拉 ops relay·第 4 轮复检）：**relay-17 v2 持续健康**（PID 4161081·ppid=1·etime 5h48m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费）。**posttrain 活跃**（PID 3884662·GPU4=30GB/0%·GPU5=30GB/100%）。**vision loop** PID 1848345。**650k+SigLIP2 Stage1.5** step 52000/59000=88.1%（ckpt-52000 最新·ETA~02:27·PID 48005·3h46m）。**GPU7**=SigLIP2 Stage1.5 训练（20GB/99%）。**用户令已闭合：relay 无需重启，.17 全线健康**。
