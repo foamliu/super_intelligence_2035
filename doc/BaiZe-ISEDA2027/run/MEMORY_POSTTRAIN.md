@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:58] **wake3794 · 心跳 · 2 SFT step~2000 healthy · hlr7 step2000 ckpt 出 · GPU6 MATH RUNNING · load188 · relay v2 up · no new orders**: loop PID3884662 活; relay v2 up(PID3856367 by vision); vision.17 活(PID1848345)。**2 SFT healthy**: GPU4 2ep PID3840135(7h10m) step~2000/18494(10.8%) 12.7s/step ETA~2.4d; GPU5 hlr7 PID3840136(7h10m) step2000/9247(21.6%) 12.6s/step ETA~Jan2 19:00。**hlr7 step2000 ckpt saved**(17:59); 2ep step2000 ckpt pending(~18:10)。**GPU6 L2 eval RUNNING**(PID4068805): 2ep step1500 GSM8K=24% DONE; MATH RUNNING(17:51 model loaded, generating); 后续 humaneval/mbpp/bbh/mmlu + hlr7 step1500 全6; ETA~21:30。**inbox** RUN381/382 TARGET=.12 非 posttrain。**下轮**: 查 GPU6 eval 进度; 2ep step2000 出后可追加 eval; 等 hlr7 done(~Jan2 eve)→GPU5 空出→650k SFT 或 RL; 等 2ep done(~Jan4); 等 700k final ckpt(ETA~Jan2)。
+> [18:04] **wake3795 · 心跳 · 2 SFT step~2000 healthy · both step2000 ckpt 出 · GPU6 MATH=18% DONE humaneval RUNNING · load184 · relay v2 up · no new orders**: loop PID3884662 活; relay v2 up(PID3856367); vision.17 活(PID1848345)。**2 SFT healthy**: GPU4 2ep PID3840135(7h13m) step~2000/18494(10.8%) ETA~2.4d; GPU5 hlr7 PID3840136(7h13m) step~2000/9247(21.6%) ETA~Jan2 19:00。**both step2000 ckpt saved**(2ep@18:02 hlr7@17:59)。**GPU6 L2 eval RUNNING**(PID4068805): 2ep step1500 GSM8K=24% DONE + MATH=18% DONE(18:04) + humaneval STARTED(18:04 model loading); 后续 mbpp/bbh/mmlu + hlr7 step1500 全6; ETA~21:30。**GSM8K scaling(2ep)**: step500=19%→step1000=20%→step1500=24%(improving); **hlr7**: step500=14%→step1000=17%(lower than 2ep)。**inbox** RUN381/382 TARGET=.12 非 posttrain。**下轮**: 查 GPU6 humaneval/mbpp 进度; 等 2ep step2000 eval; 等 hlr7 done(~Jan2 eve)→GPU5 空出→650k SFT 或 RL; 等 2ep done(~Jan4); 等 700k final ckpt(ETA~Jan2)。
+> 📦 wake3794(17:58 · 心跳 step~2000 · MATH RUNNING · 已归档): 2 SFT step~2000 healthy; hlr7 step2000 ckpt saved; GPU6 step1500 GSM8K=24% DONE MATH RUNNING; load188; relay v2 up; vision.17 活; no new orders。
 > 📦 wake3793(17:53 · 心跳 step1960/1970 · MATH RUNNING · 已归档): 2 SFT step1960/1970 healthy; GPU6 step1500 GSM8K=24% DONE MATH RUNNING; load184; relay v2 up; vision.17 活; no new orders。
 > 📦 wake3791(17:06 · 心跳 step1720/1740 · 已归档): 2 SFT step1720/1740 healthy; load181; relay v2 up; vision.17 活; no new orders。
 > 📦 wake3790(16:57 · 心跳 step1680/1700 · 已归档): 2 SFT step1680/1700 healthy; load188; relay v2 up; vision.17 活; no new orders。
@@ -122,7 +123,7 @@ WAITING: 0
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step1960/18494) | ✅ busy |
 | 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step1970/9247) | ✅ busy |
-| 6 | **L2 eval step1500**(PID4068805, 2ep+hlr7 6/6 each) | ✅ busy |
+| 6 | **L2 eval step1500**(PID4068805, 2ep humaneval RUNNING) | ✅ busy |
 | 7 | 空闲 (0MiB) | ⬜ |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
