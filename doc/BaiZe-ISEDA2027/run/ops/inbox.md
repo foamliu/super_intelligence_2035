@@ -1,5 +1,37 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 377 | TARGET: 12 -->## RUN_ID 377 — 🔴 用户令：诊断 .12 上 pretrain agent loop 是否停止（心跳停在 12-30 19:31）
+
+> **用户令（2027-01-01）**：依次修 — ① pretrain agent loop ② .17 的 ops 中继（后缀改 .17）③ posttrain agent loop
+> **已知**：harness 09:4x 在 .12 上看到 **torchrun 训练仍在跑**（16 卡 100% / 75GB）；但 `MEMORY_PRETRAIN_2B.md` 的最后一次提交是 **12-30 19:31**（13h 前），`/tmp/baize_pretrain_loop.log` 也要看 mtime ⇒ **loop 疑似已死，而训练还在跑**。
+> ⚠️ 本 RUN **只读诊断**：不要动 torchrun / 训练进程 / GPU。
+>
+> **要回答（逐条）**：
+> 1. `pgrep -af 'baize_pretrain_loop.sh'` → loop 进程在不在？`ps -o pid,ppid,etime,cmd -p <pid>`（真 loop 的 ppid=1）
+> 2. `/tmp/baize_pretrain_loop.log` 的 **mtime** + `tail -20`（最后几行 / 最后有无报错）
+> 3. **有无 unbound variable / set -u 报错**？（对比 posttrain：`line 74: c26af52ed8: unbound variable`）
+> 4. `/tmp/baize_pretrain_last_push` 的**内容**（正常应是 epoch 秒数；若内容是 commit hash 就中了同款 bug）
+> 5. `crontab -l`、`screen -ls`、`pgrep -af ops_relay`（别把别的当 loop）
+> 6. 训练侧确认：`pgrep -af torchrun | head -3`；`nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader | head -8`；`stat -c %y <master.log 路径>`（未变的时间）
+>
+> **不要**：kill 任何进程、重启 loop、改脚本（读齐全后再由 harness/运维定）。
+
+```bash
+echo "== now =="; hostname; date '+%F %T'; cat /proc/loadavg
+echo "== pretrain loop proc =="; pgrep -af 'baize_pretrain_loop.sh' | cut -c1-140; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
+echo "== loop log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -20 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-180
+echo "== unbound/variable errors? =="; grep -aE 'unbound variable|line [0-9]+:' /tmp/baize_pretrain_loop.log 2>/dev/null | tail -5 | cut -c1-180
+echo "== last_push file =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_last_push 2>/dev/null | awk '{print $6,$7,$5}'; cat /tmp/baize_pretrain_last_push 2>/dev/null | cut -c1-60
+echo "== crontab/screen =="; crontab -l 2>/dev/null | head -5; screen -ls 2>&1 | head -8
+echo "== relay procs =="; pgrep -af ops_relay_v2.sh | cut -c1-120
+echo "== train side =="; pgrep -af 'torchrun' | head -3 | cut -c1-140
+echo "== gpu =="; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== master.log mtime =="; ls -l --time-style=+%m-%d_%H:%M /nas_train/app.e0031982/*/master.log 2>/dev/null | tail -3 | cut -c1-120
+echo "== MEMORY mtime =="; ls -l --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null | awk '{print $6,$7,$5}'
+```
+
+---
+
 <!-- RUN_ID: 376 | TARGET: 17 -->## RUN_ID 376 — 🔴 harness 代投：只读诊断 .17 上 posttrain loop 是否停止（pretrain/data 已由 harness 直接查清）
 
 > **背景**：pretrain（✅运行中，16 卡 100%）/ data（❌已死→harness 已重启，PID 2281169）已由 harness 直接 ssh `.12` 查清。posttrain 在 `.17`（GPU4-5），harness 无法 ssh 到 `.17`，故投递本只读诊断到 `.17` relay。
@@ -10,7 +42,7 @@
 > 3. `nvidia-smi` GPU 全表（重点 GPU4-5 是否仍被 posttrain 占用）；
 > 4. `MEMORY_POSTTRAIN.md` 的 mtime（心跳是否停在 12-31 00:06）。
 
-```bash
+```text
 echo "== now =="; hostname; date '+%F %T'; cat /proc/loadavg
 echo "== posttrain loop =="; pgrep -af 'baize_posttrain_loop' | cut -c1-140; echo "loop_count=$(pgrep -fc baize_posttrain_loop.sh 2>/dev/null || true)"
 echo "== posttrain log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_posttrain_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -12 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-180
