@@ -45,7 +45,10 @@ git_push_if_needed() {
     local now last
     now=$(date +%s)
     last=0
-    [ -f "$LAST_PUSH" ] && last="$(cat "$LAST_PUSH" 2>/dev/null)"
+    [ -f "$LAST_PUSH" ] && last="$(cat "$LAST_PUSH" 2>/dev/null || echo 0)"
+    case "$last" in
+        ''|*[!0-9]*) last=0; date +%s > "$LAST_PUSH" ;;
+    esac
     if [ $((now - last)) -lt "$PUSH_INTERVAL" ]; then
         return
     fi
