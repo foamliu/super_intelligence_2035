@@ -4,6 +4,12 @@
 
 > 📦 01-01 09:10~18:53 ops relay 复检已归档：relay-17（v2 PID 3856367·ppid=1·tag=17·HOSTTAG 显式设置·hostname=s0pgpuap12）经 20+ 轮复检确认持续健康；posttrain loop 经 RUN379 重启后（PID 3884662）持续训练 GPU4-5 99-100%；vision loop PID 1848345 持续在跑。用户令背景信息（last_run_id=372/posttrain 12-31 停止）已过时。
 
+> 🚀 opencode session 2027-01-01 19:13 · **ops relay 令 · 第三轮复检 ✅（状态一致）+ 新发现：posttrain soft-fail + .12 API quota 耗尽（只记不修）**。
+> - relay-17 PID 3856367·ppid=1·etime 4h29m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅
+> - **posttrain loop soft-fail** ⚠️：PID 3884662 存活、GPU4-5=99-100%/29387MiB，但 cline 返回「你粘贴了 BAIZE_POSTTRAIN_TASK.md 的内容。你想让我用它做什么？」而非执行任务——loop 在空转（每 60s 唤醒→cline 返回 meta 问句→sleep）。last_push=1798789649(epoch·valid)·mtime 15:47。**只记不修**（归 posttrain 线自管）。
+> - **pretrain/data loop (.12) API quota 耗尽** ⚠️：RUN381 outbox 显示两线均报 `Too Many Requests: 本次Token额度已用完，请等待1小时58分钟`（12:33）→ loop 存活但每轮 cline 调用失败。训练侧 torchrun 仍 8 卡 100% 健康。relay_count=2 on .12（PID 693857+2207774·需查是否重复副本）。
+> - vision loop PID 1848345 ✅·GPU6-7 idle·cline 可用（本 session 正常）。
+
 > 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
 > ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·74% util·22GB·step 111800/150K 74.5%·4.4 samples/s·lr 3.03e-6·ckpt-110000 最新·ETA ~11:15 Jan 1·auto 13-bench eval×2 后完成）：
 > ② **Augmented v2 13-bench eval 全部完成 ✅**（ckpt-67990·max_samples=100·GPU7·mmmu_pro/realworldqa OOM 修复后补全）：
