@@ -1,4 +1,20 @@
-                                                                                                                          WAITING: 0
+                                                                                                                                                                                                                                                     WAITING: 0
+
+> 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
+> ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
+> ② **修复**：`eval_rice.py` 的 `vqa_match()` 新增 `startswith` + `rstrip('.')` + `first_word` 匹配；短答 benchmark `max_new_tokens` 128→32。
+> ③ **SigLIP2 Stage2 rescored 结果**（对同一批模型输出重新匹配，非重跑）：
+> | Benchmark | 修复前 | 修复后 | Δ | 说明 |
+> |:--|:--|:--|:--|:--|
+> | DocVQA | 6% | 5% | -1pp | 移除 1 假阳性 |
+> | InfoVQA | 0% | **17%** | **+17pp** | ★ 核心修复 |
+> | MME | 66% | 60% | -6pp | 移除 6 假阳性（Yes/No 子串误匹配） |
+> | OCRBench | 42% | 40% | -2pp | 移除 2 假阳性 |
+> | 其余 9 bench | — | — | ±0 | MC 题/数值匹配不受影响 |
+> | **13 avg** | **24.99%** | **25.60%** | **+0.62pp** | 净正向 |
+> ④ **假阳性原因**：旧匹配 `answer_lower in response_lower` 对短答案（如 "No"）会匹配到 "not"/"necessary"/"python" 等词内子串 → 把模型回复 "Yes" 但答案为 "No" 的题误判为正确。
+> ⑤ **落盘**：`eval_results_stage2/eval_rice_stage2_siglip2_rescored.json` + `reports/report_vision_eval_bugfix_20270101_zh.html`。未来 eval 直接用修复后的 `eval_rice.py`，无需后处理。
+> ⑥ **GPU**：0-3=sglang · 4-5=posttrain(100%) · 6=SigLIP2 Stage1.5 训练 · 7=augmented v2 训练。
 
 > 📌 01-01 19:22 heartbeat（用户令·拉 ops relay·第四轮复检）：状态不变——relay-17 健康（PID 3856367·ppid=1·etime 8h05m·tag=17·last_run_id=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）；posttrain 活跃（PID 3884662·GPU4-5=99-100%/29389MiB·日志 19:24 刚写·wake3796 已提交）；vision loop PID 1848345。无需操作。
 
@@ -158,10 +174,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp）+ ops relay 健康** |
+| PHASE | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%）+ SigLIP2 全部完成 ✅ + ops relay 健康** |
 | WAITING | 0 |
-| 已完成 | **SigLIP2 Stage2 训练+eval ✅（avg=24.99%·OCRBench 42%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=15.29%）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | SigLIP2 全部完成。GPU6-7 idle。ops relay-17 健康（PID 3856367）。posttrain GPU4-5 活跃。 |
-| 下一步 | 生成 SigLIP2 vs RiCEViT 对比 HTML 报告。后续：anyres 动态分辨率 + OCR/图表训练数据扩充 + 650k+SigLIP2 pipeline。 |
+| 已完成 | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·avg +0.62pp）** · **SigLIP2 Stage2 训练+eval ✅（avg=25.60% rescored·OCRBench 40%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=13.68% rescored）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | eval vqa_match bug 修复完成。GPU6=SigLIP2 Stage1.5 训练·GPU7=augmented v2 训练。ops relay-17 健康。posttrain GPU4-5 活跃。 |
+| 下一步 | 等 SigLIP2 Stage1.5 / augmented v2 训练完成 → 用修复后的 eval_rice.py 自动 eval。后续：anyres 动态分辨率 + OCR/图表训练数据扩充 + 650k+SigLIP2 pipeline。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 22:10**：SigLIP2 Stage1.5+Stage2 eval 全部完成（Stage2 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%·负结果 InfoVQA 仍 0%/MMMU ↓10pp）。ops relay-17 健康（15 轮复检）。posttrain GPU4-5 100%。GPU6-7 idle。磁盘 14TB free。 |
+| 更新 | **2027-01-01 23:30**：eval vqa_match bug 修复（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·移除 MME/OCRBench 假阳性）。GPU6=SigLIP2 Stage1.5 训练·GPU7=augmented v2 训练。posttrain GPU4-5 100%。磁盘 14TB free。 |

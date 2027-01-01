@@ -150,10 +150,12 @@ def extract_mc_answer(response, choices=None):
 
 def vqa_match(response, answer):
     response_lower = response.lower().strip()
-    answer_lower = str(answer).lower().strip()
+    answer_lower = str(answer).lower().strip().rstrip('.')
     if not answer_lower:
         return False
-    if answer_lower == response_lower:
+    if answer_lower == response_lower.rstrip('.'):
+        return True
+    if response_lower.startswith(answer_lower):
         return True
     words = response_lower.split()
     if answer_lower in words:
@@ -162,6 +164,9 @@ def vqa_match(response, answer):
         w_clean = w.strip('.,!?;:\'"()[]{}')
         if w_clean == answer_lower:
             return True
+    first_word = words[0].strip('.,!?;:\'"()[]{}') if words else ''
+    if first_word == answer_lower:
+        return True
     return answer_lower in response_lower
 
 
@@ -742,6 +747,8 @@ def evaluate_benchmark(model, tokenizer, image_processor, image_token_id,
     correct = 0
     total = 0
 
+    short_answer_benchmarks = {'infovqa', 'docvqa', 'chartqa', 'countbench', 'ocrbench'}
+
     for s in samples:
         image = s['image']
         question = s['question']
@@ -749,8 +756,11 @@ def evaluate_benchmark(model, tokenizer, image_processor, image_token_id,
         is_mc = s['is_mc']
         choices = s.get('choices')
 
+        is_short_answer = benchmark_name.lower() in short_answer_benchmarks
+        max_new = 32 if is_short_answer else (64 if is_mc else 128)
+
         response = generate_response(model, tokenizer, image_processor, image_token_id,
-                                     image, question, max_new_tokens=64 if is_mc else 128,
+                                     image, question, max_new_tokens=max_new,
                                      device=device)
 
         if benchmark_name == 'waveview':
