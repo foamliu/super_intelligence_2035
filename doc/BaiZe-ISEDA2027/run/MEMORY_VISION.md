@@ -1,5 +1,7 @@
   WAITING: 0
 
+> 🚀 opencode session 2027-01-01 10:52 · **复检 3（用户令 01-01）**：relay-17 仍健康（PID 3783907·ppid=1·last_run_id=380）✅。posttrain 活跃（PID 3813371·etime 36min·GPU4=13.6GB/GPU5=9GB·SFT 模型已加载 10:45·训练将启动·09:59 commit wake3768）✅。**SigLIP2 Stage2 step 139700/150K = 93%·loss~1.47·4.4 s/s·ETA ~11:30**（ckpt-138000 最新·GPU6 18.4GB/66%）。本令（relay+posttrain 排障）已完成，vision 主线 = 等 Stage2 完成后跑 13-bench eval。
+
 > 🚀 opencode session 2027-01-01 10:23 · **复检 2（用户令 01-01 step①-④）**：relay-17 仍健康（PID 3783907·ppid=1·last_run_id=380·outbox 10:00:54 已执行 pretrain restart）✅。**posttrain 已完全恢复**：PID 3813371·ppid=1·etime 11min·wake3768 于 10:21:40 完成（L2 eval：balanced_295k_600k avg=37.5% 仍 BEST·3 个负结果照写）·已 push `760b96c906`·GPU4-5 idle 是因 posttrain 在做 eval 非训练（正常）。vision loop PID 1848345 在·GPU6=23GB/73%（SigLIP2 Stage2）。**结论：relay + posttrain + vision 三线均健康，本令已完成。**
 
 > 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
