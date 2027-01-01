@@ -1,4 +1,6 @@
-                            WAITING: 0
+                                                         WAITING: 0
+
+> 🚀 opencode session 2027-01-01 16:51 · **ops relay 令 · 第十一轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h34m·STAT=Ss(正常 poll)·HOSTTAG=17(env 显式)·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·ppid=1·etime 4h48m·GPU4-5=100%/29387MiB·活跃训练中 ✅（只记不修）。vision loop PID 1848345 ✅。本机 IP=10.252.32.17（hostname=s0pgpuap12 不含 17，但 relay IP 兜底 + env HOSTTAG=17 双保险，tag 正确）。
 
 > 🚀 opencode session 2027-01-01 21:54 · **ops relay 令 · 第十轮复检 ✅（状态一致·无需操作）**。relay-17 PID 3856367·ppid=1·etime 5h23m·tag=17·last_run_id=380·inbox max=381(TARGET:12)·无待消费 .17 RUN ✅。posttrain loop PID 3884662·GPU4-5=29387MiB/100%·97% util·last MEMORY commit 01-01 15:45(wake3787)·活跃 ✅（只记不修）。vision loop PID 1848345 ✅。GPU6-7 idle。
 
