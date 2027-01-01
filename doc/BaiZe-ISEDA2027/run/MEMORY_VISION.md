@@ -1,5 +1,7 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              WAITING: 0
 
+> 📌 01-01 21:13 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 62m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
+
 > 📌 01-01 21:05 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 52m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
 
 > 📌 01-01 20:58 heartbeat（用户令·拉 ops relay + 650k+SigLIP2 pipeline 启动）：relay-17 健康（PID 4161081·ppid=1·etime 47m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=99-100%/30109MiB）。vision loop PID 1848345。GPU6-7 均已 idle（SigLIP2 Stage1.5 + augmented v2 训练已完成）。**启动 650k+SigLIP2 pipeline**（GPU7·PID 4190044·Stage1 projector 训练中·`/nas_data/.../baize2b_mllm_650k_siglip2/`）。同时将 vqa_match bug fix + short_answer_benchmarks max_new_tokens=32 修复同步到 code 目录的 `eval_rice.py`（原仅有 SigLIP2 支持但缺 bug fix）。
