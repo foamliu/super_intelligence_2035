@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 05:33 recheck（用户令·拉 ops relay·已闭合）：ops relay-17 健康（PID 248192·ppid=1·etime 2h09m·tag=17·`.last_run_id.17`=384·无重复副本·无错 tag 文件）。posttrain loop 活跃（PID 3884662·ppid=1·etime 17h20m·GPU4-5=30GB/100%·SFT 训练中）。vision loop 活跃（PID 1848345·ppid=1）。GPU6=0GB/idle·GPU7=14GB/81%。**.29 SSH 超时**（pretrain worker 不可达·已记入 outbox·只记不修）。
+> 📌 01-02 05:41 recheck（用户令·拉 ops relay·已闭合）：ops relay-17 健康（PID 248192·ppid=1·etime 2h17m·tag=17·`.last_run_id.17`=384）。posttrain loop 活跃（PID 3884662·ppid=1·GPU4-5=30GB/100%·SFT 训练中）。vision loop 活跃（PID 1848345）。**全线健康**：pretrain commit 05:38（ckpt680000·训练 8.2s/step）、data 05:35、harness 05:37、posttrain 05:35 均在 6min 内有心跳。**SSH .17→.12/.29 超时**（ping 通但 22 端口超时·不影响各线本地 loop·只记不修）。**650k+SigLIP2 Stage2 训练中**：GPU6 PID 217905·step 49950/150000(33%)·4.5 samples/s·loss ~1.0-1.5·ETA ~6h（~12:00）。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
