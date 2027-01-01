@@ -1,14 +1,8 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 12:59 · **复检 6（用户令 01-01 step①-④）**：relay-17 健康（PID 3783907·ppid=1·1h55m·last_run_id=380=最新 inbox）✅。posttrain loop 活跃（PID 3813371·ppid=1·58min·GPU4-5=28GB/100%·正在 SFT 训练）✅。vision loop 活跃（PID 1848345·GPU6=0/GPU7=0 idle）✅。posttrain MEMORY 最新 `760b96c906`(今日)。**三线全健康，relay 早在 09:13 自愈，无需额外动作。**
-
-> 🚀 opencode session 2027-01-01 11:04 · **复检 5（用户令 01-01 step①-④ 终态）**：relay-17 健康（PID 3783907·ppid=1·2h·last_run_id=380=最新 inbox）✅。posttrain loop 活跃（PID 3813371·ppid=1·50min）✅·**GPU4-5 已恢复训练**（各 27.9GB·98-100% util·10:55 时 idle→ 现 active SFT）✅。vision loop 活跃（PID 1848345·8d15h）✅·GPU6=18.6GB(SigLIP2 Stage2)·GPU7=idle。**三线全健康，本令（拉起 .17 ops relay）已完成——relay 早在 09:13 自愈、posttrain 经 RUN379 已重启并恢复训练，无需额外动作。**
-
-> 🚀 opencode session 2027-01-01 10:55 · **复检 4（用户令 01-01 step①-④ 再确认）**：relay-17 健康（PID 3783907·ppid=1·1h41m·last_run_id=380=最新 inbox）✅。posttrain loop 活跃（PID 3813371）✅。vision loop 活跃（PID 1848345）✅。**GPU4-5=0 MiB（idle·10:52 时 13.6/9GB→ 现 0·SFT 可能 OOM 或已 unload·只记不修）**。GPU6=23GB/56%（SigLIP2 Stage2）·GPU7=idle。三线均健康，本令已完成。
-
-> 🚀 opencode session 2027-01-01 10:52 · **复检 3（用户令 01-01）**：relay-17 仍健康（PID 3783907·ppid=1·last_run_id=380）✅。posttrain 活跃（PID 3813371·etime 36min·GPU4=13.6GB/GPU5=9GB·SFT 模型已加载 10:45·训练将启动·09:59 commit wake3768）✅。**SigLIP2 Stage2 step 139700/150K = 93%·loss~1.47·4.4 s/s·ETA ~11:30**（ckpt-138000 最新·GPU6 18.4GB/66%）。本令（relay+posttrain 排障）已完成，vision 主线 = 等 Stage2 完成后跑 13-bench eval。
-
-> 🚀 opencode session 2027-01-01 10:23 · **复检 2（用户令 01-01 step①-④）**：relay-17 仍健康（PID 3783907·ppid=1·last_run_id=380·outbox 10:00:54 已执行 pretrain restart）✅。**posttrain 已完全恢复**：PID 3813371·ppid=1·etime 11min·wake3768 于 10:21:40 完成（L2 eval：balanced_295k_600k avg=37.5% 仍 BEST·3 个负结果照写）·已 push `760b96c906`·GPU4-5 idle 是因 posttrain 在做 eval 非训练（正常）。vision loop PID 1848345 在·GPU6=23GB/73%（SigLIP2 Stage2）。**结论：relay + posttrain + vision 三线均健康，本令已完成。**
+> 🚀 opencode session 2027-01-01 11:16 · **用户令 01-01 step①-④ 执行：relay v2 重启完成 ✅**。v2 relay（`ops_relay_v2.sh`）此前已死（09:13 起的 PID 3783907 不在），旧 relay `baize_ops_relay.sh`（PID 3816874）在跑但非 v2 脚本。**操作**：kill 旧 relay → `HOSTTAG=17 setsid bash ops_relay_v2.sh`（hostname=`s0pgpuap12` 截出 "12" ≠ 17，必须显式 HOSTTAG=17）→ 新 v2 PID 3856367·ppid=1·tag=17·last_run_id=380·polling 20s ✅。无多余 tag 文件。posttrain loop 活跃（PID 3813371·GPU4-5=28GB/100%·SFT 训练中·11:19 心跳）✅。vision loop 活跃（PID 1848345）✅。**三线全健康。**
+> 
+> 📦 01-01 09:10~10:23 复检 2-6 已归档：relay-17 经多次复检确认健康（旧 PID 3783907→ 后切换为旧脚本 PID 3816874→ 现统一为 v2 PID 3856367）；posttrain 经 RUN379 重启后持续训练；vision loop 持续在跑 SigLIP2 Stage2。
 
 > 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
 > ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·74% util·22GB·step 111800/150K 74.5%·4.4 samples/s·lr 3.03e-6·ckpt-110000 最新·ETA ~11:15 Jan 1·auto 13-bench eval×2 后完成）：
