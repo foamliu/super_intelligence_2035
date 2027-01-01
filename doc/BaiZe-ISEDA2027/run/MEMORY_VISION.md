@@ -1,4 +1,6 @@
-                                                            WAITING: 0
+                                                                                                                         WAITING: 0
+
+> 📌 01-01 17:45 heartbeat：ops relay-17 仍健康（PID 3856367·ppid=1·tag=17·last_run_id=380·outbox 16:57 更新）；posttrain 仍活跃（PID 3884662·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=42%/5GB（L2 eval）、GPU7 idle。pretrain/data 线在 .12 遇 429 额度耗尽（等待 ~2.5h，infra 非能力）。状态与前轮一致，无操作。
 
 > 🚀 opencode session 2027-01-01 22:10 · **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ ops relay 第十五轮复检 ✅（状态一致）**。
 > ① **SigLIP2 Stage2 训练+eval 全部完成 ✅**（step 142187·Epoch 0 done·avg loss 1.2779·9h·LoRA merged·`stage2.0_final/checkpoint-142187`）：
