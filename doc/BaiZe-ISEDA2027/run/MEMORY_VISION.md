@@ -1,5 +1,7 @@
                                                                                                                                                                                                                                                       WAITING: 0
 
+> 📌 01-02 04:50 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 35m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 8h45m·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
+
 > 📌 01-01 20:31 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 17m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN·hostname=s0pgpuap12 但 relay 正确用 HOSTTAG=17）。posttrain 活跃（PID 3884662·ppid=1·etime 8h27m·GPU4-5=100%/29429MiB·2 SFT 训练中·step2000 L2 eval 20:29 启动·日志 20:31 刚写）。vision loop PID 1848345。GPU6=5GB(posttrain L2 eval)·GPU7 idle。**结论：relay 从未挂（已被前序 wake 拉起）·posttrain 未停（活跃训练中）·无需操作**。
 
 > 📌 01-02 04:15 heartbeat（用户令·拉 ops relay·清重复）：发现两个 ppid=1 的 relay（旧 PID 3856367 etime 8h57m + 新 PID 4161081 etime 2m·HOSTTAG=17）⇒ kill 旧的、保留新的。hostname=`s0pgpuap12`（不末尾17），新 relay 用显式 HOSTTAG=17 ✅。`.last_run_id.17`=380·无多余 tag 文件·inbox 无待消费 TARGET=17 RUN。posttrain 活跃（PID 3884662·GPU4-5=100%/29389MiB）；vision loop PID 1848345。无需操作。
