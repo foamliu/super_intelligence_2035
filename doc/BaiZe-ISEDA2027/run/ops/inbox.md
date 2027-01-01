@@ -1,12 +1,34 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 383 | TARGET: 29 -->## RUN_ID 383 — 只读诊断：harness 心跳自 16:2x 停（疑似同 agi-gateway Token 额度 429）
+
+> **现象（用户 01-01 18:2x 问进展）**：`MEMORY_HARNESS.md` 最后提交 **16:20**（auto-commit）/ 最后一次 wake 16:04；此后 ~2h 无新提交。同期 vision / posttrain（`.17`，模型 `cxmt/glm-5.2`）仍在提交（17:45 / 17:47）⇒ 不是网络/仓库问题。
+> • `baize_harness_loop.sh:36` 用 **`agi/deepseek-v4-pro-cloud`**（同 agi-gateway 家族）；`.12` 的 pretrain/data 用 `agi-gateway/deepseek-v4-pro-cloud`，自 16:09 起报 `Too Many Requests: 本次Token额度已用完`（预计 ~19:30 恢复）⇒ harness 很可能同因。
+> • 另有保护闸：`baize_harness_loop.sh:59` `HARNESS_LOAD_MAX=120` → load 超阈值会 `SKIP opencode`（16:2x harness 自报 loadavg 103 且在升）。
+> • 另：17:47 已在 `BAIZE_HARNESS_TASK.md` 顶部下发新用户令「**Qiming 仓库已到 v0.3.0：适当时候拉最新代码**」，harness 唤醒时需能看到（现在它还没动）。
+> ⚠️ **只读**：不 kill / 不重启 / 不改脚本。若确实是 429，**什么都不用做**（19:30 会自愈）。
+
+```bash
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load1="$1}' /proc/loadavg
+echo "== harness loop =="; pgrep -af baize_harness_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,2p'; echo "loop_count=$(pgrep -fc baize_harness_loop.sh 2>/dev/null || true)"
+echo "== opencode =="; pgrep -af 'opencode run' | awk '{print substr($0,1,120)}' | sed -n '1,3p'
+echo "== log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_harness_loop.log 2>/dev/null | awk '{print $6,$7,$5,$NF}'; tail -12 /tmp/baize_harness_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | awk '{print substr($0,1,180)}'
+echo "== 429 count =="; grep -ac 'Too Many Requests' /tmp/baize_harness_loop.log 2>/dev/null; grep -a 'Too Many Requests' /tmp/baize_harness_loop.log 2>/dev/null | tail -2 | awk '{print substr($0,1,180)}'
+echo "== SKIP opencode =="; grep -a 'SKIP opencode' /tmp/baize_harness_loop.log 2>/dev/null | tail -3 | awk '{print substr($0,1,160)}'
+echo "== last_push =="; cat /tmp/baize_harness_last_push 2>/dev/null | head -c 40; echo
+echo "== relay =="; pgrep -af ops_relay_v2.sh | awk '{print substr($0,1,120)}' | sed -n '1,3p'; echo "relay_count=$(pgrep -fc ops_relay_v2.sh 2>/dev/null || true)"
+echo "== git =="; cd ~/super_intelligence_2035 2>/dev/null || cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null; pwd; git log --oneline -2 | awk '{print substr($0,1,120)}'; grep -c 'Qiming' doc/BaiZe-ISEDA2027/run/BAIZE_HARNESS_TASK.md
+```
+
+---
+
 <!-- RUN_ID: 382 | TARGET: 12 -->## RUN_ID 382 — 只读复查：pretrain / data 在 16:09 之后再次静默（疑似 API 额度 429 复发）
 
 > **现象（用户 01-01 16:5x 问进展）**：pretrain 最后一次提交 16:09（心跳 16:07，ckpt 676000 已落盘）；data 最后一次提交 16:05（wake3320）。此后 ~45min 两条线 0 新提交，而 posttrain(16:52)/vision(16:53)/harness(16:20) 仍在提交。
 > 14:3x 曾因 `Too Many Requests: 本次Token额度已用完`（429）静默 ~3.5h 后自愈；本轮确认是否同因复发。
 > ⚠️ **只读**：不 kill / 不重启 / 不改脚本 / 不碰 torchrun 与 GPU。
 
-```bash
+```text
 cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
 echo "== now =="; hostname; date '+%F %T'; awk '{print "load="$1}' /proc/loadavg
 echo "== loops =="; pgrep -af baize_pretrain_loop.sh | awk '{print substr($0,1,120)}'; echo "pretrain_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"; pgrep -af baize_data_loop.sh | awk '{print substr($0,1,120)}'; echo "data_count=$(pgrep -fc baize_data_loop.sh 2>/dev/null || true)"
