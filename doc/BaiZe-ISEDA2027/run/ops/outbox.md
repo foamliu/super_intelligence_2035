@@ -13814,3 +13814,61 @@ loop_count=0
 788502 opencode run --dir /root --model gw/deepseek-v4-pro-cloud --auto I'd like you to output a STEP file in `/app/out.step` which contains
 792709 opencode run --dir /app --model gw/deepseek-v4-pro-cloud --auto Design a Sky130 (`ngspice`) transistor-level 8-bit LFSR with serial s
 ```
+
+---
+
+## RUN_ID 377 · 2027-01-01 09:54:06 · host=`whag0pgpuap12` · exit=0
+
+**命令**
+```bash
+echo "== now =="; hostname; date '+%F %T'; cat /proc/loadavg
+echo "== pretrain loop proc =="; pgrep -af 'baize_pretrain_loop.sh' | cut -c1-140; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
+echo "== loop log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -20 /tmp/baize_pretrain_loop.log 2>/dev/null | cut -c1-180
+echo "== unbound/variable errors? =="; grep -aE 'unbound variable|line [0-9]+:' /tmp/baize_pretrain_loop.log 2>/dev/null | tail -5 | cut -c1-180
+echo "== last_push file =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_pretrain_last_push 2>/dev/null | awk '{print $6,$7,$5}'; cat /tmp/baize_pretrain_last_push 2>/dev/null | cut -c1-60
+echo "== crontab/screen =="; crontab -l 2>/dev/null | head -5; screen -ls 2>&1 | head -8
+echo "== relay procs =="; pgrep -af ops_relay_v2.sh | cut -c1-120
+echo "== train side =="; pgrep -af 'torchrun' | head -3 | cut -c1-140
+echo "== gpu =="; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null | head -8
+echo "== master.log mtime =="; ls -l --time-style=+%m-%d_%H:%M /nas_train/app.e0031982/*/master.log 2>/dev/null | tail -3 | cut -c1-120
+echo "== MEMORY mtime =="; ls -l --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 2>/dev/null | awk '{print $6,$7,$5}'
+```
+
+**输出**
+```
+== now ==
+whag0pgpuap12
+2027-01-01 09:54:06
+cat: '/proc/loadavg'$'\r': No such file or directory
+== pretrain loop proc ==
+loop_count=0
+== loop log ==
+12-30_19:34 /tmp/baize_pretrain_loop.log 83384133
+cut: invalid byte/character position ‘\r’
+Try 'cut --help' for more information.
+== unbound/variable errors? ==
+cut: invalid byte/character position ‘\r’
+Try 'cut --help' for more information.
+== last_push file ==
+12-30_19:34 /tmp/baize_pretrain_last_push 20
+cut: invalid byte/character position ‘\r’
+Try 'cut --help' for more information.
+== crontab/screen ==
+0 3 */10 * * find /tmp -mindepth 1 -maxdepth 1 -mtime +10 -delete 2>/dev/null
+head: invalid trailing option -- 
+Try 'head --help' for more information.
+== relay procs ==
+cut: invalid byte/character position ‘\r’
+Try 'cut --help' for more information.
+== train side ==
+cut: invalid byte/character position ‘\r’
+Try 'cut --help' for more information.
+== gpu ==
+head: invalid trailing option -- 
+Try 'head --help' for more information.
+== master.log mtime ==
+cut: invalid byte/character position ‘\r’
+Try 'cut --help' for more information.
+== MEMORY mtime ==
+12-30_19:33 doc/BaiZe-ISEDA2027/run/MEMORY_PRETRAIN_2B.md 24409
+```
