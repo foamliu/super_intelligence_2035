@@ -1,5 +1,44 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2027-01-02（新增·08:xx）— **DeepSWE 的 infra failure 太多了：把 infra 失败的 case 重跑（resume）**
+>
+> **用户原话**：「DeepSWE 我看了，infra failure 很多，是否需要重跑 infra 问题的 case」→（我答：要重跑，只重跑 infra 那部分）→「好的 安排给 harness」
+>
+> ### 结论（已定，勿再讨论要不要重跑）
+>
+> **要重跑，但只重跑 infra 那部分；pass / ability_fail 不许重掷骰子。**
+> 依据（`reports/report_harness_newround_deepswe_zh.html` + `harness/gen_report_deepswe_16arm.py` 的分类）：16 臂 × 113 题 = 1808 试次 = **pass 214 / ability_fail 553 / infra 1041（57.6%）**，
+> infra 细分 = **quota 889（49.2%）** + timeout 71 + env(docker) 52 + conn 26 + verifier 3。
+> - quota 占 49.2%，且**分布不对称**（ds-pro cline 81 / flash cline 74 vs kimi cline 11）⇒ 简单「剔除 infra 重算能力口径 27.9%」修不掉偏差，必须补数据。
+> - 现在**不要起跑**：loadavg ~97、pretrain 占满 GPU0-7、TB4.0 16 臂 + ADB 6 臂在跑；quota 根因是网关 5h 滑动窗口（12-30 flash 429 到 12-31 13:32 才恢复），现在起=大概率再撞额度、白烧。
+>
+> ### 要做的事（按优先级）
+>
+> **① P0 = quota(889) + conn(26) + verifier(3) = 918 试次：额度可用时统一 resume**
+> - 时机门（必须全部满足）：① **TB4.0 16 臂 + ADB 6 臂收口**  ② quota/429 探针恢复（先发一条 curl/1 题 canary 确认）  ③ loadavg 回落（勿抢跑）。任一不满足 ⇒ 继续等，写 MEMORY 等待理由。
+> - 只补 `infra_*` 的 `{arm, task}`，**保住 214 pass + 553 ability_fail 原值**（per-trial resume，按分类结果过滤，不许整臂重跑）。
+> - 按 arm 分批（先 quota 少的 kimi/glm 臂，再 quota 重的 ds-pro/flash 臂），单批跑完看 quota 命中率再决定要不要继续。
+>
+> **② P1 = env(52)：先修环境再 resume**
+> - 全是 `RuntimeError: Docker compose command failed` ⇒ **重跑前必须先复验镜像/构建**（拉取/构建/端口/磁盘），否则 52 条照挂。
+> - 复验不通的臂**不要 resume**，在报告里单列为「环境阻塞」。
+>
+> **③ P2 = timeout(71)：不是必须**
+> - AgentTimeoutError 10800s 已是 3h 预算，重跑大概率仍超时 ⇒ 默认**不重跑**，报告里单列「超出预算」。（若要点名重跑：加预算或加并发，须在 MEMORY 写理由。）
+>
+> ### 两条硬约束（重跑前必须做，否则结论会错）
+> 1. **per-trial resume**（不是 per-arm）：只对 classify() == `infra_*` 的 {arm, task} 重跑，不动 pass / ability_fail。
+> 2. **重跑后必须用同一套 classify() 重出报告**：直接复跑 `harness/gen_report_deepswe_16arm.py`（幂等）+ `reports/report_harness_newround_deepswe_zh.html`，**新旧并排**：`首轮 raw 11.8% / 首轮能力口径 27.9%（n=767） / resume 后 raw ? / resume 后能力口径 ?`，🚫 不许悄悄覆盖旧数字。
+> 3. 若某臂 resume 后 **quota 仍 >50%**：该臂 **不报 Pass@1**，只报「quota 受限，数据不可用」（比 n=28 的 28.6% 诚实）。
+>
+> ### 边界
+> - 🚫 不重跑 pass / ability_fail；🚫 不在 TB4.0/ADB 收口前抢资源；🚫 不碰 pretrain/posttrain/vision 进程；🚫 不 reset/clean 共享工作树。
+> - 迁移/落盘：`MEMORY_HARNESS.md` 顶部记一行（「DeepSWE infra resume：P0 918 试次排队等 gate；env 52 待复验；timeout 71 不重跑」）+ `daily-memories-harness/2027-01-02.md`。
+>
+> **WAITING: 0**（立即执行：先把 P0/P1/P2 的 resume 清单和 gate 落盘，等 gate 满足即起）。
+>
+> ---
+
 > ## 🔴 用户令 · 2027-01-01（新增·12:5x）— **Qiming 代码仓库已演进到 v0.3.0：请在「适当的时候」拉取最新代码**
 >
 > **用户原话**：「Qiming 代码仓库演进到了 v0.3.0 安排harness 在适当的时候拉取最新代码」
