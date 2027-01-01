@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:05] **wake3775 · loop 死因查明+修复+重启 · 2 SFT healthy step300**: posttrain loop 12-31 00:06 死（LAST_PUSH 被写成 commit hash → `$((now-last))` 算术崩 → `set -u` 退出）。fix(commit 2a68645731)曾被 auto-commit f55ca9a98d 回滚。已重新应用 fix→commit 864e5579c4→push。旧 loop(PID3813371, vision 起的无 fix 版)已 kill；新 loop PID3884662(ppid=1, 12:02 起, 已 wake invoking cline)。relay v2 活(PID3856367+3881559)。**2 SFT healthy**: GPU4 balanced_295k_600k_2ep step300/18494 loss0.32 12.5s/step ETA~2.6d；GPU5 balanced_295k_600k_hlr7 step300/9247 loss0.31 12.5s/step ETA~1.3d。first ckpt@step500 ETA~12:44。vision.17 活。inbox RUN379(posttrain restart)+RUN380(pretrain restart)已执行。**下轮**: step500 ckpt 出后起 L2 eval；等 hlr7(~1.3d)或 2ep(~2.6d) done 后 full L2 6/6；等 700k final ckpt(ETA~Jan2)。
+> [12:08] **wake3776 · 心跳 · 2 SFT healthy step330**: loop PID3884662 活(ppid=1, fix 已验证 in script)。relay v2 活(started 11:56, last_run_id.17=380, 无新 posttrain 令)。**2 SFT healthy**: GPU4 balanced_295k_600k_2ep step330/18494 loss~0.5-1.0 12.5s/step ETA~2.6d；GPU5 balanced_295k_600k_hlr7 step330/9247 loss~0.5-1.0 12.5s/step ETA~1.3d。gn=0.000=已知 logging issue（旧 SFT 同款，loss 在变=模型在学）。first ckpt@step500 ETA~12:43。vision.17 活(PID3888603)。700k ckpt 未到(ETA~Jan2)。**下轮**: step500 ckpt 出后起 L2 eval；等 hlr7(~1.3d)或 2ep(~2.6d) done 后 full L2 6/6；等 700k final ckpt。
+> 📦 wake3775(12:05 · loop 死因查明+修复+重启 · 已归档): loop 12-31 00:06 死（LAST_PUSH 非数字→算术崩→set -u 退出）；fix commit 864e5579c4 已 push；旧 loop killed→新 loop PID3884662；relay v2 by vision；2 SFT started step300。
 > 📦 wake3768~3771(10:20~11:25 · 3 L2 闭+relay 重启+心跳 · 已归档): metamath_394k final=32.5% NEG; balanced_650k final=31.8% NEG; step8000=33.3% plateau; GPU4/5 freed→2 SFT started; relay v2 by vision.
 > 📦 wake3760~3767(22:40~00:05 · 心跳 · 已归档): step8000 L2 5/6→6/6(33.3%); relay 多次死→重启→去重; metamath SFT 66→71%→DONE(Dec31 09:11); balanced_650k SFT 13→18%→DONE(Jan1 02:28); 无新令。
 > 📦 **wake3721~3766（2026-12-30 15:1x~23:55 · 心跳 · 已归档）**：base 600k 6/6=22.17%; base 650k 6/6=20.33%; metamath_step2000 6/6=28.5%; metamath_step6000 6/6=32.5%; metamath_step7000 6/6=33.5%; focused_150k_final 6/6=33.5%; step8000 L2 5/6→6/6; 2 SFT DONE; relay 多次死→重启→去重; loop/vision.17 活; 无新令。
@@ -104,8 +105,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step40/18494) | ✅ busy |
-| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step40/9247) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step330/18494) | ✅ busy |
+| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step330/9247) | ✅ busy |
 | 6 | vision eval_rice (PID3847622, GPU6=0MiB 可能 loading) | ✅ vision |
 | 7 | 空闲 (vision stage2 done?) | ⬜ |
 
