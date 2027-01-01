@@ -13608,3 +13608,63 @@ count=0
 == git log -1 ==
 040b99596c 12-27 18:51 Merge remote-tracking branch 'origin/main'
 ```
+
+---
+
+## RUN_ID 375 · 2027-01-01 07:49:37 · host=s0pgpuap12 · exit=0
+
+**Command**
+```bash
+echo "== now =="; hostname; date '+%F %T'
+echo "== [1] TB4.0 task.toml [agent] timeout_sec 分布 =="
+for d in "$HOME/terminal-bench-4.0" "$HOME/terminal-bench" "$HOME/deep-swe/tasks"; do
+  if [ -d "$d" ]; then
+    n=$(ls -d "$d"/*/ 2>/dev/null | wc -l)
+    echo "-- $d (n=$n) --"
+    grep -h -A2 '^\[agent\]' "$d"/*/task.toml 2>/dev/null | grep -o 'timeout_sec[[:space:]]*=[[:space:]]*[0-9.]*' | sort | uniq -c | sort -rn | head -12
+  else
+    echo "-- $d MISSING --"
+  fi
+done
+echo "== [2] TB_AGENT_TIMEOUT 在线上 harbor 进程 environ =="
+pid=$(pgrep -f 'harbor.*jobs_arm0.*tb40' | head -1); echo "pid=${pid:-none}"
+[ -n "$pid" ] && tr '\0' '\n' < /proc/$pid/environ 2>/dev/null | grep -i 'TB_AGENT_TIMEOUT\|TB_MODEL' | cut -c1-80
+echo "== [3] DeepSWE pier 是否覆盖 timeout =="
+ls -l "$HOME/deep-swe" 2>/dev/null | head -8
+grep -n 'timeout' doc/BaiZe-ISEDA2027/run/harness/launch_deepswe_full.sh doc/BaiZe-ISEDA2027/run/harness/launch_deepswe_full_direct.sh 2>/dev/null | head -8
+pier run --help 2>&1 | grep -i -A2 'timeout' | cut -c1-140 | head -20
+echo "== [4] ADB dataset TB_DIR =="
+grep -n 'TB_DIR' doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh 2>/dev/null | head -4
+echo "== [5] 各 launch 脚本 TB_AGENT_TIMEOUT 命中 =="
+grep -n 'TB_AGENT_TIMEOUT' doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_tb40.sh doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_newround.sh doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh 2>/dev/null | cut -c1-160
+echo "== [6] _base.py 默认值 =="
+grep -n 'TB_AGENT_TIMEOUT' doc/BaiZe-ISEDA2027/run/harness/terminalbench/agents/_base.py | head -5
+echo "== [7] eval 脚本硬编码 1800 =="
+grep -n '1800' doc/BaiZe-ISEDA2027/run/harness/eval_terminalbench_4h_tb40.sh | head -6
+```
+
+**Output**
+```
+== now ==
+s0pgpuap12
+2027-01-01 07:49:38
+== [1] TB4.0 task.toml [agent] timeout_sec 分布 ==
+-- /home/app.e0031982/terminal-bench-4.0 MISSING --
+-- /home/app.e0031982/terminal-bench MISSING --
+-- /home/app.e0031982/deep-swe/tasks MISSING --
+== [2] TB_AGENT_TIMEOUT 在线上 harbor 进程 environ ==
+pid=none
+== [3] DeepSWE pier 是否覆盖 timeout ==
+== [4] ADB dataset TB_DIR ==
+32:TB_DIR="${TB_DIR:-$HOME/analog-design-bench/benchmarks/v2.1}"
+99:TB_TASKS=$(ls -d "$TB_DIR"/*/ 2>/dev/null | xargs -n1 basename | sort || true)
+101:echo "ADB dataset: $TB_DIR  ($N_TASKS tasks)"
+115:  [ -d "$TB_DIR" ] || { echo "FAIL: ADB 数据源不存在 $TB_DIR"; exit 1; }
+== [5] 各 launch 脚本 TB_AGENT_TIMEOUT 命中 ==
+doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh:85:# self._timeout = opts.timeout or TB_AGENT_TIMEOUT 作为 environment.exec 的
+doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh:88:export TB_AGENT_TIMEOUT="${ADB_AGENT_TIMEOUT:-14400}"
+== [6] _base.py 默认值 ==
+83:TB_AGENT_TIMEOUT = int(os.environ.get("TB_AGENT_TIMEOUT", "1800"))
+191:            timeout_sec=int(timeout or TB_AGENT_TIMEOUT),
+== [7] eval 脚本硬编码 1800 ==
+```
