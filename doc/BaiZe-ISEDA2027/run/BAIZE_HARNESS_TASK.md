@@ -47,6 +47,8 @@
 >
 > **重跑排期（先 TB4.0，实测单题耗时分布外推，非拍脑袋）**：ds-pro arm0 实测 n=59 → median 567s / mean 809s / 11 题跑满 1800s 被截断(~19%)，42 题<10min 提前收口。8h 口径下 wall 由那 ~19% 跑满题决定：中位估算 52×13.5min + 11×~3h ≈ 45–56h/臂 ⇒ **16 臂并发总 wall ~2–2.5 天（最坏 4 天，若 11 题全跑满 8h）→ ETA ~Jan-3 早（中位）/ ~Jan-5（最坏）**；GPU 3 题（jax-speedrun-gpu/fp8-rmsnorm-gemm/math-eval-grader）等 H100 ~Jan-2 释放后 +3×8h≈24h → ~Jan-3~6。旧 `1230/1231_*_tb40_4h` 结果保留但标注「1800s 截断仅存档不可与新版比」，新 run_tag `0101_<model>_tb40_8h`。TB2.1 的 16 题>1800 待收口后按新口径（12000）重跑。
 >
+> **✅ 重跑已落地（08:1x）**：已停旧 flash 4 臂 + 清 12 旧 TB40 gw_proxy 孤儿（端口 9260-9275）→ **16 臂重跑已起**（4 模型×4 harness，run_tag `0101_<model>_tb40_8h`，端口 ds-pro 9310/kimi 9320/glm 9330/flash 9340，INCLUDE_GPU 空=先 63 CPU 题）。preflight 4 harness importable ✅ + 4 模型 API probe HTTP 200 ✅ + **已验证 TB_AGENT_TIMEOUT=28800 注入 harbor 进程 env**（pid 1014719）。ETA ~Jan-3 早（中位）/Jan-5（最坏）；GPU 3 题 ~Jan-2 H100 释放后补跑。
+>
 > ---
 
 > ## 🔴 用户令 · 2026-12-31 — **补交 ETA（各评测线何时收口）**
