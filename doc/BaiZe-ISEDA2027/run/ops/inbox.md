@@ -1,5 +1,34 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 380 | TARGET: 12 -->## RUN_ID 380 — 🔴 **重启 pretrain loop**（LAST_PUSH 非数字 bug 已修（commit 2a68645731））
+
+> **RUN378 已确认**：`loop_count=0`；`/tmp/baize_pretrain_last_push` = **`2026-12-30 19:34:03`**（日期串，不是 epoch）→ `baize_pretrain_loop.sh: line 60: 2026-12-30 19:34:03: syntax error in expression (error token is "19:34:03")` → `set -u` 下 loop 直接死（12-30 19:34）。
+> **已修**（commit `2a68645731`，5 个 loop 都加了 LAST_PUSH 数字校验：非数字→按 0 处理并自愈回 epoch）。**要等重启 loop 才生效**。
+>
+> **本轮要做（只动 loop，🚫 不要碰 torchrun / 训练 / GPU）**：
+> 1. 确认修复在工作树：`grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh` → 应 **≥1**（若 =0：`git -C <repo> fetch origin main && git -C <repo> checkout origin/main -- doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh`）
+> 2. **备份+清掉坏的 last_push**：`cp /tmp/baize_pretrain_last_push /tmp/baize_pretrain_last_push.bad_$(date +%m%d_%H%M) 2>/dev/null; rm -f /tmp/baize_pretrain_last_push`
+> 3. **备份旧 log**：`cp /tmp/baize_pretrain_loop.log /tmp/baize_pretrain_loop.log.before_restart_$(date +%m%d_%H%M)`
+> 4. **重启 loop**：
+>    `setsid bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null &`
+> 5. **验证**：`pgrep -af baize_pretrain_loop.sh`（应 1-2 个 ppid=1）；`tail -5 /tmp/baize_pretrain_loop.log`（应见 `[loop] ... wake up, invoking opencode`）
+> 6. 顺手确认训练健康（只读）：`nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader | head -8`；`pgrep -af torchrun | head -2`
+>
+> ⚠️ **只重启 loop**；`torchrun`/`pretrain_launcher` 一律不碰。
+
+```bash
+echo "== now =="; hostname; date '+%F %T'
+echo "== loop before =="; pgrep -af baize_pretrain_loop.sh | sed -n '1,2p'; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
+echo "== fix in worktree? =="; cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && git log --oneline -1; grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh
+echo "== last_push =="; cat /tmp/baize_pretrain_last_push 2>/dev/null | head -c 60; echo
+echo "== backup+clean =="; cp /tmp/baize_pretrain_last_push /tmp/baize_pretrain_last_push.bad_$(date +%m%d_%H%M) 2>/dev/null; rm -f /tmp/baize_pretrain_last_push; cp /tmp/baize_pretrain_loop.log /tmp/baize_pretrain_loop.log.before_restart_$(date +%m%d_%H%M) 2>/dev/null; echo cleaned
+echo "== restart =="; setsid bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh > /tmp/baize_pretrain_loop.log 2>&1 < /dev/null & sleep 3
+echo "== after =="; pgrep -af baize_pretrain_loop.sh | sed -n '1,2p'; tail -5 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g'
+echo "== train side =="; pgrep -af torchrun | sed -n '1,2p'; nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader 2>/dev/null | sed -n '1,8p'
+```
+
+---
+
 <!-- RUN_ID: 379 | TARGET: 17 -->## RUN_ID 379 — 🔴 用户令：死因已找到（LAST_PUSH 非数字）→ **重启 posttrain loop**（已修 5 个 loop 的 LAST_PUSH 校验）
 
 > **背景（harness+vision 已查明）**：
@@ -21,7 +50,7 @@
 > 4. **验证**：`pgrep -af baize_posttrain_loop.sh`（应 1 个 ppid=1）；`tail -5 /tmp/baize_posttrain_loop.log`（应见 `[loop] ... wake up, invoking opencode`）
 > 5. 顺手确认 .17 的 relay 是 tag=17（应该 `pgrep -af ops_relay_v2.sh` 能看到；`ls ops/.last_run_id.*` 别有 `.last_run_id.12` 被 .17 改写）
 
-```bash
+```text
 echo "== now =="; hostname; hostname -I 2>/dev/null | head -1; date '+%F %T'
 echo "== loop proc =="; pgrep -af baize_posttrain_loop.sh | sed -n '1,3p'; echo "loop_count=$(pgrep -fc baize_posttrain_loop.sh 2>/dev/null || true)"
 echo "== fix present? =="; cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && git log --oneline -3 | sed -n '1,3p'; grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh 2>/dev/null
