@@ -1,5 +1,7 @@
   WAITING: 0
 
+> 🚀 opencode session 2027-01-01 13:33 · **ops relay 令复检 ✅（状态与 13:23 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 01:36·tag=17·last_run_id=380=inbox max(381=TARGET:12)·存活 ✅。② posttrain loop PID 3884662·ppid=1·etime 47:58·GPU4-5=29327MiB/100% util·活跃训练（log: 12:50 invoking cline·last commit 8014563dd5 wake3780）✅。③ vision loop PID 1848345 ✅。④ GPU6=6103MiB/42% util（Stage1.5 eval）·GPU7 idle。relay 空闲。
+
 > 🚀 opencode session 2027-01-01 13:23 · **用户令 01-01 ops relay 令复检 ✅（状态与 13:12 一致·无需动作）**。① ops relay v2 PID 3856367·ppid=1·etime 01:26:45·tag=17·last_run_id=380=inbox max·存活 ✅（前序会话已拉起）。② posttrain loop PID 3884662·ppid=1·etime 41:59·GPU4-5=29327MiB/100% util·活跃训练（log: L2 eval 对比中·waiting step-500 ckpt）✅（非停止）。③ vision loop PID 1848345 ✅。④ GPU6=6143MiB/42% util（eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
 
 > 🚀 opencode session 2027-01-01 13:12 · **ops relay 副本清理**：发现 posttrain agent 12:20 起的 v1 relay `baize_ops_relay.sh` PID 3897612（ppid=1·与 v2 PID 3856367 共用 `.last_run_id.17`·竞态风险）已 kill。现仅 v2 PID 3856367·ppid=1·tag=17·last_run_id=380=inbox max ✅。posttrain loop PID 3884662·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345 ✅。hostname=s0pgpuap12（HOSTTAG=17 显式设置）。
