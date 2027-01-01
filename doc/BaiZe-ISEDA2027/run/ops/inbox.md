@@ -1,5 +1,40 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 379 | TARGET: 17 -->## RUN_ID 379 — 🔴 用户令：死因已找到（LAST_PUSH 非数字）→ **重启 posttrain loop**（已修 5 个 loop 的 LAST_PUSH 校验）
+
+> **背景（harness+vision 已查明）**：
+> - `baize_posttrain_loop.sh` 崩于 **12-31 00:06:22**，报错 `baize_posttrain_loop.sh: line 74: c26af52ed8: unbound variable` — **`c26af52ed8` 是一个 commit hash** ⇒ `/tmp/baize_posttrain_last_push` 被写成了非数字 → `$((now - last))` 算术崩 → `set -u` 直接退出。
+> - （同款 bug 也杀了 pretrain：`/tmp/baize_pretrain_last_push` = `2026-12-30 19:34:03`（日期串）→ `line 60: syntax error in expression (error token is "19:34:03")` → 12-30 19:34 死）
+> - **已修（2027-01-01 09:57 commit `2a68645731`）**：5 个 loop 的 `LAST_PUSH` 读取处都加了数字校验（非数字→按 0 处理并自愈回 epoch）。
+>
+> **本轮要做**：
+> 1. **确认修复已在共享工作树**：`git -C /nas_train/.../super_intelligence_2035 log --oneline -3` 应含 `2a68645731`；`grep -n 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh` 应有命中。
+> 2. **清掉那个坏掉的 LAST_PUSH 文件**（它还在，下次读还会崩在没有校验的旧版里；有校验也行，但清掉更干脆）：
+>    `cp /tmp/baize_posttrain_last_push /tmp/baize_posttrain_last_push.bad_$(date +%m%d_%H%M); rm -f /tmp/baize_posttrain_last_push`
+> 3. **重启 posttrain loop**（loop 已死，`loop_count=0`）：
+>    ```bash
+>    setsid bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh \
+>      > /tmp/baize_posttrain_loop.log 2>&1 < /dev/null &
+>    ```
+>    ⚠️ 旧 log 先备份：`cp /tmp/baize_posttrain_loop.log /tmp/baize_posttrain_loop.log.before_restart_$(date +%m%d_%H%M)`
+>    ⚠️ **只重启 loop，别碰 GPU/训练/其它进程**（GPU4-5 是 posttrain 的活，但 loop 只是编排，不占卡）
+> 4. **验证**：`pgrep -af baize_posttrain_loop.sh`（应 1 个 ppid=1）；`tail -5 /tmp/baize_posttrain_loop.log`（应见 `[loop] ... wake up, invoking opencode`）
+> 5. 顺手确认 .17 的 relay 是 tag=17（应该 `pgrep -af ops_relay_v2.sh` 能看到；`ls ops/.last_run_id.*` 别有 `.last_run_id.12` 被 .17 改写）
+
+```bash
+echo "== now =="; hostname; hostname -I 2>/dev/null | head -1; date '+%F %T'
+echo "== loop proc =="; pgrep -af baize_posttrain_loop.sh | sed -n '1,3p'; echo "loop_count=$(pgrep -fc baize_posttrain_loop.sh 2>/dev/null || true)"
+echo "== fix present? =="; cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null && git log --oneline -3 | sed -n '1,3p'; grep -c 'LAST_PUSH 内容非数字' doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh 2>/dev/null
+echo "== last_push content (before clean) =="; cat /tmp/baize_posttrain_last_push 2>/dev/null | head -c 60; echo
+echo "== backup+clean last_push =="; cp /tmp/baize_posttrain_last_push /tmp/baize_posttrain_last_push.bad_$(date +%m%d_%H%M) 2>/dev/null; rm -f /tmp/baize_posttrain_last_push; echo cleaned
+echo "== backup log =="; cp /tmp/baize_posttrain_loop.log /tmp/baize_posttrain_loop.log.before_restart_$(date +%m%d_%H%M) 2>/dev/null; echo ok
+echo "== restart =="; setsid bash /nas_train/app.e0031982/code/super_intelligence_2035/doc/BaiZe-ISEDA2027/run/baize_posttrain_loop.sh > /tmp/baize_posttrain_loop.log 2>&1 < /dev/null & sleep 3
+echo "== after restart =="; pgrep -af baize_posttrain_loop.sh | sed -n '1,2p'; tail -5 /tmp/baize_posttrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g'
+echo "== relay =="; pgrep -af ops_relay_v2.sh | sed -n '1,2p'; ls -l --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/ops/.last_run_id.* 2>/dev/null | awk '{print $6,$7}'
+```
+
+---
+
 <!-- RUN_ID: 378 | TARGET: 12 -->## RUN_ID 378 — 🔴 pretrain loop 已确认死（loop_count=0, log mtime 12-30 19:34）；请读取死因 + 重启
 
 > **RUN 377 已确认（2027-01-01 09:54 由 .12 执行）**：
@@ -21,7 +56,7 @@
 >
 > ⚠️ 若 **`.12` 上 loop 脚本路径不是 `/nas_train/...`**（共享 NFS），先 `ls doc/BaiZe-ISEDA2027/run/baize_pretrain_loop.sh` 确认，用实际路径。
 
-```bash
+```text
 echo "== now =="; hostname; date '+%F %T'
 echo "== loop proc =="; pgrep -af baize_pretrain_loop.sh | sed -n '1,3p'; echo "loop_count=$(pgrep -fc baize_pretrain_loop.sh 2>/dev/null || true)"
 echo "== loop log tail =="; tail -30 /tmp/baize_pretrain_loop.log 2>/dev/null | sed 's/[[:cntrl:]]//g' | sed -n '1,30p'
