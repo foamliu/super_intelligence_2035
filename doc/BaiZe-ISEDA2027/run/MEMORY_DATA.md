@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第3285轮 · 01-01 10:0x · 例行巡检（无 data 新令）· 🔧 修复 data loop 跑旧脚本（缺 LAST_PUSH 数字校验）**：12-28 令 4 项交付态复核全绿（`decay_verify_20270101.json`+3 blend verify+`DECAY_SWITCH_RUNBOOK.md`+`d2_packing.patch` 均已在 origin/main，HEAD==origin==f55ca9a98d）。inbox 顶部 RUN 380/379/378（TARGET 12/17）均为 pretrain/posttrain loop 重启（LAST_PUSH 非数字 bug 2a68645731），**无 data 新令**（.last_run_id=366）。**发现**：工作树 `baize_data_loop.sh` 缺 2a68645731 的 LAST_PUSH 数字校验（HEAD 含、工作树 grep=0）——harness 09:38 重启 data loop(2281169) 用的是 pre-fix 旧脚本 → 本轮 `git checkout HEAD -- baize_data_loop.sh` 恢复 + 重启 loop 使修复生效（同 pretrain/posttrain 已做的同款修复）。例行：data 0 后台 I/O（无 tokenize/pre_blend/gen_blend/ckpt_exp/s3 独立进程）· relay v2 693857 ppid=1（15d15h）健康 · pretrain 活（双机 torchrun mamba2 baize2b 700k · rank0 2003902 · ssh .29 1995247）· load 27.17 · disk 90/81/40。设 WAITING:0。
+
 > ✅ **第3284轮 · 01-01 09:5x · 🔴 执行 12-28 令「decay D1+D2 数据就绪终检 + 收尾补齐」· 4 项全交付**：
 > **① D1/D2 blend 终检 = 3/3 PASS**：`blend_d1_template` 212 shard/22 源 · `blend_d1_transition_50_50` 212 shard/22 源 · `blend_d2_template` 81 shard/14 源，weight_sum 全 =1.000000，0 缺 shard、0 `.incomplete`。交付 `run/data/decay_verify_20270101.json`（+3 个 `decay_verify_<blend>.json`）。
 > **② multihop/nolima 已闭环（无需 API）**：两 stub 早已模板化（`generate_synthetic_retrieval.py`），已生成+分词入 `blend_d2` synth_retrieval = 636,215,500 tok / 9000 docs / 25 文件 = 5 任务×5 长度（含 multihop/nolima 各 1800 行）。无 TODO(BLOCKED)。
