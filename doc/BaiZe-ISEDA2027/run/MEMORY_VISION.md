@@ -1,14 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 01:21 heartbeat（用户令·拉 ops relay·复检）：relay-17 v2 持续健康（PID 4161081·ppid=1·etime 5h10m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·ppid=1·GPU4-5=100%/30GB）。vision loop PID 1848345·GPU7=18GB/86%。**SigLIP2 Stage1.5 训练中**：step 43000/59000=73%·loss~1.4·4.3 samples/s·ETA~02:21。hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用 IP 推导 HOSTTAG=17 ✅。**全线健康，无需操作**。
-
-> 📌 01-02 04:58 heartbeat（用户令·拉 ops relay·复检）：relay-17 v2 持续健康（PID 4161081·ppid=1·etime 6h02m·tag=17·`.last_run_id.17`=384·无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·ppid=1·GPU4-5=99-100%/30GB·git wake3826 最新）。vision loop PID 1848345·GPU7=18GB/84%。**全线健康，无需操作**。
-
-> 📌 01-02 01:11 heartbeat（用户令·拉 ops relay·复检）：relay-17 v2 持续健康（PID 4161081·ppid=1·etime 4h59m·tag=17·`.last_run_id.17`=384·inbox 最高 RUN_ID=333·已全部消费完毕）。posttrain 活跃（PID 3884662·ppid=1·etime 13h08m·GPU4-5=100%/30GB）。vision loop PID 1848345·ppid=1·etime 9d·GPU7=17GB/100%。**全线健康，无需操作**。
-
-> 📌 01-02 01:40 heartbeat（用户令·拉 ops relay·复检·v1 中继清理）：relay-17 v2 健康（PID 4161081·ppid=1·etime 4h57m·tag=17·`.last_run_id.17`=384=inbox 最新·已全部消费）。**v1 陈旧中继已 kill**（PID 132762·`baize_ops_relay.sh`·ppid=1·38min·不过滤 TARGET·误执行 RUN 384 TARGET:12 两次于 .17·已 kill 只留 v2）。posttrain 活跃（PID 3884662·GPU4-5=100%/30GB·2 SFT runs healthy）。vision loop PID 1848345·GPU6=idle·GPU7=12GB/84% miniforge3 py310 训练中。hostname=s0pgpuap12 但 IP=10.252.32.17·v2 relay 用显式 HOSTTAG=17 ✅。**全线健康，无需操作**。
-
-> 📦 01-01 18:13~01-02 00:30 ops relay 复检（~30 轮·均状态一致·无操作）已归档。relay-17 持续健康（PID 4161081·tag=17·hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用显式 HOSTTAG=17 ✅·`.last_run_id.17` 380→384 已消费至 inbox 最新）。posttrain loop 持续活跃（PID 3884662·GPU4-5=100%）。vision loop PID 1848345 持续在跑。
+> 📌 01-02 01:32 heartbeat（用户令·拉 ops relay·复检·已合并前 5 轮心跳）：**relay-17 v2 持续健康**（PID 4161081·ppid=1·etime 5h36m·tag=17·hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用显式 HOSTTAG=17 ✅·`.last_run_id.17`=384=inbox 最新·已全部消费·无待消费 TARGET=17 RUN）。**v1 陈旧中继已于前轮 kill**（PID 132762·不过滤 TARGET·误执行 RUN 384 于 .17·已 kill 只留 v2）。**posttrain 活跃**（PID 3884662·ppid=1·etime 13h28m·GPU4-5=100%/30GB）。**vision loop** PID 1848345·ppid=1·etime 9d+。**SigLIP2 Stage1.5 训练中**（GPU7·PID 48005·step 45000/59000=76%·loss~1.4·4.3 s/s·ETA~02:27）。**GPU6** L2 HumanEval eval（PID 170613·baize2b SFT step3000·12min）。⚠️ **.29 不可达**（outbox RUN384 诊断：ssh 10.239.2.29 port 22 timeout·影响 pretrain worker+harness）。**全线（.17）健康，无需操作**。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
