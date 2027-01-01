@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 00:30 heartbeat（用户令·拉 ops relay·第 9 轮复检）：relay-17 PID 4161081·ppid=1·6h17m·tag=17·`.last_run_id.17`=384=inbox 最新。posttrain PID 3884662·GPU4-5=100%/30GB。vision loop PID 1848345·GPU6=5GB/41%·GPU7=idle。全线健康，无需操作。
+> 📌 01-02 02:34 heartbeat（用户令·拉 ops relay·第 10 轮复检·最终确认）：relay-17 PID 4161081·ppid=1·6h21m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费。posttrain PID 3884662·ppid=1·14h33m·GPU4-5=100%/30GB·活跃（wake3837 最新提交）。vision loop PID 1848345·ppid=1·9d+。GPU6=0MiB idle·GPU7=4MiB idle。**用户令已完全闭合：relay 无需重启，.17 全线健康**。
 
 > 📌 01-02 02:22 heartbeat（用户令·拉 ops relay·第 8 轮复检）：状态不变。relay-17 PID 4161081·ppid=1·6h10m·tag=17·`.last_run_id.17`=384=inbox 最新。posttrain PID 3884662·GPU4-5=100%/30GB。vision loop PID 1848345·GPU7=84%/25GB。全线健康，无需操作。
 
