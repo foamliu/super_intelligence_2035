@@ -1,5 +1,25 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 384 | TARGET: 12 -->## RUN_ID 384 — 只读：从 .12 ssh 到 .29 看 harness loop / relay 是否还活着（RUN 383 TARGET:29 未被消费）
+
+> **背景**：01-01 18:27 投递的 RUN 383（TARGET 29）到 18:32 仍未被执行（`ops/.last_run_id.29` 仍 =375）⇒ `.29` 的 ops relay 疑似也不在了（同时 `MEMORY_HARNESS.md` 心跳自 16:20 起停）。`.12` relay 正常（16:57 跑过 RUN 382）。
+> ⚠️ **本 RUN 只读**：只做 ssh 快照 + 打印，**不 kill、不重启、不改任何脚本**。（若确认 .29 的 harness loop / relay 都不在，会在下一条 RUN 里按 AGENTS 约定重启。）
+
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load1="$1}' /proc/loadavg
+echo "== .12 relay =="; pgrep -af "[o]ps_relay_v2.sh" | sed -n '1,2p'
+echo "== .12 loops =="; pgrep -af "[b]aize_pretrain_loop.sh" | sed -n '1,1p'; pgrep -af "[b]aize_data_loop.sh" | sed -n '1,1p'
+echo "== master.log =="; stat -c '%y' /tmp/baize_s1_baize2b_master.log 2>/dev/null; tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | sed -n '1,2p'
+echo "== .29 via ssh =="
+SNAP=/tmp/x29_snap_$(date +%m%d_%H%M).txt
+ssh -n -o StrictHostKeyChecking=no -o ConnectTimeout=8 -o BatchMode=yes 10.239.2.29 'hostname; date "+%F %T"; uptime; echo "--harness-loop--"; pgrep -af "[b]aize_harness_loop.sh" | sed -n "1,3p"; echo "--harness-relay--"; pgrep -af "[o]ps_relay_v2.sh" | sed -n "1,3p"; echo "--opencode--"; pgrep -af "[o]pencode run" | sed -n "1,3p"; echo "--log--"; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_harness_loop.log 2>/dev/null; tail -8 /tmp/baize_harness_loop.log 2>/dev/null | sed "s/[[:cntrl:]]//g"' > "$SNAP" 2>&1
+echo "ssh_rc=$?"
+sed -n '1,60p' "$SNAP" | sed 's/[[:cntrl:]]//g'
+```
+
+---
+
 <!-- RUN_ID: 383 | TARGET: 29 -->## RUN_ID 383 — 只读诊断：harness 心跳自 16:2x 停（疑似同 agi-gateway Token 额度 429）
 
 > **现象（用户 01-01 18:2x 问进展）**：`MEMORY_HARNESS.md` 最后提交 **16:20**（auto-commit）/ 最后一次 wake 16:04；此后 ~2h 无新提交。同期 vision / posttrain（`.17`，模型 `cxmt/glm-5.2`）仍在提交（17:45 / 17:47）⇒ 不是网络/仓库问题。
@@ -8,7 +28,7 @@
 > • 另：17:47 已在 `BAIZE_HARNESS_TASK.md` 顶部下发新用户令「**Qiming 仓库已到 v0.3.0：适当时候拉最新代码**」，harness 唤醒时需能看到（现在它还没动）。
 > ⚠️ **只读**：不 kill / 不重启 / 不改脚本。若确实是 429，**什么都不用做**（19:30 会自愈）。
 
-```bash
+```text
 echo "== now =="; hostname; date '+%F %T'; awk '{print "load1="$1}' /proc/loadavg
 echo "== harness loop =="; pgrep -af baize_harness_loop.sh | awk '{print substr($0,1,140)}' | sed -n '1,2p'; echo "loop_count=$(pgrep -fc baize_harness_loop.sh 2>/dev/null || true)"
 echo "== opencode =="; pgrep -af 'opencode run' | awk '{print substr($0,1,120)}' | sed -n '1,3p'
