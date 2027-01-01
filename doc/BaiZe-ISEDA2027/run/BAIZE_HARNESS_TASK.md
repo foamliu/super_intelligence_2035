@@ -21,6 +21,11 @@
 > - 🚫 别碰 pretrain / posttrain / vision 的任何进程；🚫 不 reset/clean 本仓库共享工作树。
 >
 > **WAITING: 0**（可先做第 1 步只读确认 + MEMORY 记「待收口后拉 v0.3.0」；收口窗口一到即执行 3–5 步）。
+>
+> **✅ 只读确认（2027-01-01 19:3x 已做，拉取仍阻塞）**：
+> - `git fetch --all --tags` ✅ → 新 tag `v0.1.0/v0.2.0/v0.3.0`；**v0.3.0 = `857eb73`（2027-01-01）**。origin/main **force-update**（`08a3ec3...5ff3c24`）。本地 HEAD 仍 `08a3ec3`，`git status --porcelain` 干净，`rev-list --left-right --count origin/main...HEAD` = **65 10** ⇒ **无共同祖先，`git pull --ff-only` 必失败**。
+> - ⚠️ **关键：本地 Qiming 是 harness 自建 fork**（10 本地 commit，根 `eb7948d`，中文优先、`--lang` 默认 **zh**@`packages/cli/src/index.ts:31`）；上游 v0.3.0 是**另一条血统**（65 commit，桌面/npm/ATIF，`--lang` 默认 **en**@`index.ts:42`）——**不是同库演进**。`run_qiming_predict.py:276` 显式传 `--lang`，故 SWE 线不立即受影响，但收口后需按令④验证 `QIMING_HOME`/`qiming.json`/`--json`/`--cwd` 契约。
+> - 🚫 **此刻不拉**：`pgrep -af index.ts` 大量活进程（TB4.0 8h 重跑 freight-dispatch/embedding-drift/lake-temp + ADB sky130-ota/limiting-amp 等 qiming 臂）⇒ 同 run 混版本=作废。**收口后拉取需三方决策（保留 fork / rebase 10 commit 到 v0.3.0 / 全切上游丢中文默认），不可当 `git pull` 随手做。**
 
 > ---
 
