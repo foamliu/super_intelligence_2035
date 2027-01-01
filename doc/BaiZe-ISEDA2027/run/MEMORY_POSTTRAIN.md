@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:41] **wake3787 · 心跳 · 2 SFT step1320/1330 healthy · load186 step1000 smoke 仍BLOCKED · relay v2 up(RUN381 for .12 not posttrain) · no new orders · git behind**: loop PID3884662 活; relay v2 PID3856367 活(inbox RUN381 系 .12 诊断令非 posttrain); vision.17 活(loop PID1848345)。**2 SFT healthy**: GPU4 2ep step1320/18494 loss~0.13-1.61 lr=4.99e-05 12.8s/step ETA~2.6d；GPU5 hlr7 step1330/9247 loss~0.13-1.73 lr=6.84e-05 12.6s/step ETA~1.1d。**step1000 smoke 仍BLOCKED**: sys load=186(NFS I/O), CPU eval 无法跑。ckpts: 2ep+hlr7 均有 step_500/step_1000。700k ckpt 未到(latest=650k Dec30, ETA~Jan2)。**下轮**: 等 hlr7 done(~1.1d)→full L2 6/6；等 2ep done(~2.6d)→full L2 6/6；等 700k final ckpt；step1000 smoke 等 load 降后再试或跳过。
+> [16:3x] **wake3788 · 心跳 · 2 SFT step1580/1590 healthy · load183 step1500 smoke BLOCKED(Python startup>30s) · relay v2 up · no new orders · git 0/0**: loop PID3884662 活; relay v2 PID3856367 活(inbox RUN381 系 .12 诊断令非 posttrain); vision.17 活(loop PID1848345)。**2 SFT healthy**: GPU4 2ep step1580/18494(8.5%) loss~0.44 lr=4.98e-05 12.7s/step ETA~2.5d；GPU5 hlr7 step1590/9247(17.2%) loss~0.50 lr=6.72e-05 12.6s/step ETA~1.1d。**step1500 ckpt 已出**(2ep+hlr7 均 global_step_1500 saved 16:14-16:17)。**step1500 smoke BLOCKED**: sys load=182.9(NFS I/O), Python import transformers>30s 无法启动, CPU eval 完全不可跑。ckpts: 2ep+hlr7 均有 step_500/step_1000/step_1500。700k ckpt 未到(latest=650k Dec30, ETA~Jan2)。**下轮**: 等 hlr7 done(~1.1d, Jan2 eve)→GPU5 空出→full L2 6/6；等 2ep done(~2.5d, Jan4)→full L2 6/6；等 700k final ckpt；smoke 等 load 降后再试或跳过(直接等 full L2)。
+> 📦 wake3787(15:41 · 心跳 step1320/1330 · step1000 BLOCKED · 已归档): 2 SFT step1320/1330 healthy; load186; relay v2 up(inbox empty); vision.17 活; no new orders。
 > 📦 wake3786(15:35 · 心跳 step1290/1310 · step1000 BLOCKED · 已归档): 2 SFT step1290/1310 healthy; load186; relay v2 up(inbox empty); vision.17 活; no new orders。
 > 📦 wake3785(15:3x · step1200 · step500 smoke DONE · step1000 BLOCKED · 已归档): 2ep step500 GSM8K=19%(+5pp vs base 14%), hlr7=14%(=base); step1000 smoke BLOCKED load183。
 > 📦 wake3784(15:1x · 心跳 step1170 · step500 GSM8K generating · 已归档): 2 SFT step1170 healthy; L2 GSM8K smoke generating; relay up; no new orders。
@@ -114,8 +115,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step1200/18494) | ✅ busy |
-| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step1210/9247) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step1580/18494) | ✅ busy |
+| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step1590/9247) | ✅ busy |
 | 6 | 空闲 (0MiB) | ⬜ |
 | 7 | 空闲 (0MiB) | ⬜ |
 
