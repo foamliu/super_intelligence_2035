@@ -1,5 +1,7 @@
   WAITING: 0
 
+> 🚀 opencode session 2027-01-01 13:0x · **SigLIP2 Stage2 eval 完成 ✅（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ Stage1.5 eval 进行中（PID 3881397·GPU6·23min）**。ops relay PID 3856367·ppid=1·~1h·tag=17·last_run_id=380 ✅。posttrain loop PID 3884662·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345 ✅。01-01 ops relay 令已闭合。
+
 > 🚀 opencode session 2027-01-01 12:52 · **复检确认：三线全健康 ✅**。ops relay v2 PID 3856367·ppid=1·etime 55min·tag=17·last_run_id=380=inbox max ✅。posttrain loop PID 3884662·ppid=1·etime 9:51·child PID 3891995（刚 spawn 20s）·GPU4-5=29327MiB/100% util ✅。vision loop PID 1848345·ppid=1·etime 8d17h ✅。GPU6=6101MiB/42% util（eval）·GPU7 idle。relay 空闲（无 RUN>380 待消费）。
 
 > 🚀 opencode session 2027-01-01 12:47 · **复检：ops relay 健康 ✅·posttrain loop 新 PID 3884662（etime 6m·刚重启）·GPU4-5 训练持续 99-100%**。relay PID 3856367·ppid=1·last_run_id=380=inbox max。posttrain loop 旧 PID 3813371 → 新 PID 3884662（ppid=1·etime 6:24），GPU4-5 python3 PID 3840135/3840136 持续 29320MiB/99-100% util。vision loop PID 1848345 ✅。GPU6=6437MiB（py310 eval）·GPU7 idle。
@@ -139,10 +141,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **自主优化实验：aug v2 13-bench eval 进行中 🔄（GPU7·6/13·infovqa 中·docvqa=5%·ETA ~07:15）+ SigLIP2 Stage2 训练中 🔄（GPU6·step 69400/150K 46.3%·ETA ~11:20）·v1 评测完成 ✅（+1.95pp·InfoVQA 遗忘-16pp）** |
+| PHASE | **SigLIP2 Stage2 eval 完成 ✅（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp）+ Stage1.5 eval 进行中 🔄（GPU6·PID 3881397）** |
 | WAITING | 0 |
-| 已完成 | **augmented v2 训练完成 ✅（avg loss=1.6878·ckpt-67990）** · **SigLIP2 Stage1+1.5 完成 ✅（avg loss=1.7215）** · **SigLIP2 下载+pipeline 启动 ✅** · **augmented v1 评测补全 ✅** · **650k+RiCEViT pipeline 全部完成 ✅** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-benchmark 基线+rescore ✅（avg=21.72%）** · **600k+RiCEViT MLLM 三阶段+评测+对比报告 ✅** · **600k+SigLIP MLLM 三阶段+评测+三方对比报告 ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | Aug v2 13-bench eval 进行中（GPU7·eval PID 3668568·6/13 infovqa 中·ai2d=31%·blink=49%·chartqa=14%·countbench=12%·docvqa=5%·ckpt-67990·ETA ~07:15）。SigLIP2 Stage2 训练中（GPU6·PID 3551306·step 69400/150K 46.3%·ckpt-68000·ETA ~11:20）。 |
-| 下一步 | aug v2 eval ~07:15 完成 → 对比 aug v2 vs aug v1 vs baseline（重点看 InfoVQA 是否恢复）。SigLIP2 Stage2 ETA ~11:20 → auto eval×2 → 对比 SigLIP2 vs RiCEViT 13-bench。后续：anyres 动态分辨率 + 更多 OCR/图表训练数据。 |
+| 已完成 | **SigLIP2 Stage2 训练+eval ✅（avg=24.99%·OCRBench 42%·CountBench 35%）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
+| 当前动作 | SigLIP2 Stage1.5 eval 进行中（GPU6·PID 3881397·ckpt-59000·13 benchmarks·elapsed 23min）。Stage2 eval 已完成（avg=24.99%）。 |
+| 下一步 | Stage1.5 eval 完成 → 生成 SigLIP2 vs RiCEViT 对比报告。后续：anyres 动态分辨率 + OCR/图表训练数据扩充 + 650k+SigLIP2 pipeline。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 06:24**：aug v2 eval 6/13（infovqa 中·docvqa=5%·ai2d=31%·blink=49%·chartqa=14%·countbench=12%·ETA ~07:15）。SigLIP2 Stage2 step 69400/150K 46.3%·ckpt-68000·ETA ~11:20。inbox 无 vision 新令。磁盘 14TB free。 |
+| 更新 | **2027-01-01 13:00**：SigLIP2 Stage2 eval 完成（13 avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%·MME 58%→66%）。Stage1.5 eval 进行中。ops relay 健康。posttrain GPU4-5 100%。磁盘 14TB free。 |
