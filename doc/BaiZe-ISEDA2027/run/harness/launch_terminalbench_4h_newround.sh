@@ -73,6 +73,12 @@ export no_proxy="127.0.0.1,localhost,agi-gateway.cxmt.com"
 export NO_PROXY="127.0.0.1,localhost,agi-gateway.cxmt.com"
 unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY 2>/dev/null || true
 
+# 🔴 2027-01-01 用户令 · timeout 口径修复：TB2.1 task.toml [agent] timeout_sec 分布在 600–12000s
+#   （16 题 > 1800：2400×2 / 3600×12 / 7200×1 / 12000×1）。adapter 默认 1800 会先于 harbor 的
+#   per-task timeout 触发，把那 16 题真实求解中的 agent 提前杀掉。设 12000（=本地最大值）让
+#   harbor 的 per-task timeout 成为唯一权威（≤1800 的题仍由 harbor 正确截断，不受影响）。
+export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-12000}"
+
 # 4 harness 臂（arm id / agent import_path / class / ak 参数，`|` 分隔多 ak）
 CONFIGS=(
   "0:terminalbench.agents.qiming:QimingTB:lang=en"

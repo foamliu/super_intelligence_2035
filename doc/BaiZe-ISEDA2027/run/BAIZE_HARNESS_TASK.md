@@ -32,6 +32,21 @@
 >
 > **WAITING: 0（立刻执行。先出「各 benchmark 官方 timeout 核实表」，再改脚本、再排重跑）**。
 >
+> **✅ 回答（2027-01-01 08:1x 已执行）**：核实表 + 脚本修复 + 重跑排期已落盘（`MEMORY_HARNESS.md` `TIMEOUT:` 行 = 主、本令区、`daily-memories-harness/2027-01-01.md`「08:1x」节）。逐 benchmark：
+>
+> | benchmark | 官方 agent timeout | 我们当前值 | 是否合规 | 动作 |
+> |:--|:--|:--|:--|:--|
+> | **TB4.0** | **28800s(8h)**，66/66 题 `[agent] timeout_sec=28800` | **1800s**（fallback 漏配） | ❌ 不合规（差 16×） | **必须重跑**（已修 launch export 28800） |
+> | **TB2.1** | **per-task 600–12000s**（89 题分布见下） | **flat 1800s** | ⚠️ 部分（16/89 题>1800 被截断） | 16 题>1800 重跑（已修 launch export 12000） |
+> | **DeepSWE** | **本地 10800s(3h)**（pier 读 task.toml；上游 5400/论文 9000） | 10800s（pier 不覆盖） | ✅ 合规 | 不重跑 |
+> | **ADB** | **14400s(4h)**（v2.1 50/50 题） | 14400s（export 已设） | ✅ 合规 | 不重跑（复核确认） |
+>
+> **证据**：① TB4.0 = tbench.ai《Terminal-Bench 4.0》「flat agent timeout of 8 hours」+ 本地 `~/terminal-bench-4.0/*/task.toml` 全量 grep 66/66 `[agent] timeout_sec=28800.0`（个别 `timeout_sec=60/10` 属 `[verifier.collect]`/`[environment.healthcheck]` 段，非 agent）。② TB2.1 分布 = `~/terminal-bench/*/task.toml` 89 题 `[agent] timeout_sec`：min 600 / 中位 900 / max 12000（900×49、1800×16、3600×12、1200×6、2400×2、7200×1、12000×1、750×1、600×1）；>1800 的 16 题名单见 daily。③ DeepSWE = `~/deep-swe/tasks/*/task.toml` 113/113 `[agent] timeout_sec=10800.0`（git `0b9fabb` 已升）+ pier `trial/execution.py:110` 读 `task.config.agent.timeout_sec`，`launch_deepswe_full.sh` 无 override。④ ADB = `~/analog-design-bench/benchmarks/v2.1/*/task.toml` 50/50 `[agent] timeout_sec=14400.0` + `launch_terminalbench_4h_adb.sh:88` export 14400。
+>
+> **根因链**（为何是 1800）：`launch_terminalbench_4h_tb40.sh` 与 `launch_terminalbench_4h_newround.sh`/`6x89` 全文无 `TB_AGENT_TIMEOUT` → `terminalbench/agents/_base.py:83` `TB_AGENT_TIMEOUT=int(os.environ.get("TB_AGENT_TIMEOUT","1800"))` → 4 adapter（qiming:59/cline_patched:76/opencode:58/pi:62）`self._timeout=opts.timeout or TB_AGENT_TIMEOUT` → `environment.exec(timeout_sec=self._timeout)`。harbor 本有 per-task `[agent] timeout_sec`（`trial/trial.py:1548`），但 adapter 的 1800 先触发。**已修 4 个脚本**：TB4.0 launch `export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-28800}"`、eval 归因 4 处硬编码 1800→读 `TB40_AGENT_TIMEOUT` 变量、TB2.1 两个 launch `export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-12000}"`。
+>
+> **重跑排期（先 TB4.0，实测单题耗时分布外推，非拍脑袋）**：ds-pro arm0 实测 n=59 → median 567s / mean 809s / 11 题跑满 1800s 被截断(~19%)，42 题<10min 提前收口。8h 口径下 wall 由那 ~19% 跑满题决定：中位估算 52×13.5min + 11×~3h ≈ 45–56h/臂 ⇒ **16 臂并发总 wall ~2–2.5 天（最坏 4 天，若 11 题全跑满 8h）→ ETA ~Jan-3 早（中位）/ ~Jan-5（最坏）**；GPU 3 题（jax-speedrun-gpu/fp8-rmsnorm-gemm/math-eval-grader）等 H100 ~Jan-2 释放后 +3×8h≈24h → ~Jan-3~6。旧 `1230/1231_*_tb40_4h` 结果保留但标注「1800s 截断仅存档不可与新版比」，新 run_tag `0101_<model>_tb40_8h`。TB2.1 的 16 题>1800 待收口后按新口径（12000）重跑。
+>
 > ---
 
 > ## 🔴 用户令 · 2026-12-31 — **补交 ETA（各评测线何时收口）**
