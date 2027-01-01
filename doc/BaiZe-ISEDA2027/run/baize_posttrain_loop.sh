@@ -71,6 +71,13 @@ git_sync_and_push() {
     now=$(date +%s)
     last=0
     [ -f "$LAST_PUSH" ] && last="$(cat "$LAST_PUSH" 2>/dev/null || echo 0)"
+    # 2027-01-01 fix: 同 pretrain —— LAST_PUSH 被写入非数字（commit hash `c26af52ed8`）→
+    #   line 74 `$((now-last))` 报 `unbound variable` → set -u 下 loop 直接死（12-31 00:06 停）。
+    #   非纯数字一律按 0 处理（=立即允许推送），并自愈把文件纠正回 epoch。
+    case "$last" in
+        ''|*[!0-9]*) echo "[push] WARN: LAST_PUSH 内容非数字（$(echo "$last" | head -c 40)）→ 按 0 处理并自愈"
+                     last=0; date +%s > "$LAST_PUSH" ;;
+    esac
     if [ $((now - last)) -lt "$PUSH_INTERVAL" ]; then
         return
     fi

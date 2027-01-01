@@ -49,6 +49,11 @@ git_sync_and_push() {
     now=$(date +%s)
     last=0
     [ -f "$LAST_PUSH" ] && last="$(cat "$LAST_PUSH" 2>/dev/null || echo 0)"
+    # 2027-01-01 fix: 同 pretrain/posttrain —— LAST_PUSH 曾被写成非数字（日期串 / commit hash）→
+    #   $((now-last)) 算术报 syntax error / unbound variable → set -u 下 loop 直接死。
+    case "$last" in
+        ''|*[!0-9]*) echo "[push] WARN: LAST_PUSH 内容非数字 → 按 0 处理并自愈"; last=0; date +%s > "$LAST_PUSH" ;;
+    esac
     if [ $((now - last)) -lt "$PUSH_INTERVAL" ]; then
         return
     fi
