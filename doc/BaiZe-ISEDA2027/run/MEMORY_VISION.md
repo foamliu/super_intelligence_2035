@@ -1,50 +1,8 @@
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           WAITING: 0
+WAITING: 0
 
-> 📌 01-02 00:30 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 4h21m·tag=17·`.last_run_id.17`=384·已消费至 inbox 最新）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU7=87%/17GB·GPU6=4.9GB。**结论：全线健康，无需操作**。
+> 📌 01-02 00:33 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 4h37m·tag=17·`.last_run_id.17`=384=inbox 最新·已全部消费）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU6=4.9GB/41%·GPU7=16GB/100%（650k+SigLIP2 Stage1.5 step 30700/59000 52%·4.3 s/s·loss~1.5·ETA~02:22）。**全线健康，无需操作**。
 
-> 📌 01-02 00:17 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 4h21m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU7=77%/16.5GB·GPU6=43%/4.9GB。**结论：全线健康，无需操作**。
-
-> 📌 01-02 00:13 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·tag=17·`.last_run_id.17`=380·inbox 381-382 全 TARGET:12·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU7=84%/17GB。**结论：全线健康，无需操作**。
-
-> 📌 01-01 23:34 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 3h21m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 11h31m·GPU4-5=100%/30109MiB）。vision loop PID 1848345。**结论：全线健康，无需操作**。
-
-> 📌 01-01 23:28 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 3h14m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·wake3818 done·2 SFT healthy·GPU4-5=100%/30109MiB·step3000 L2 eval on GPU6·loop log 23:26 有输出）。vision loop PID 1848345·GPU7=99%/17GB。**结论：全线健康，无需操作**。
-
-> 📌 01-01 23:20 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 3h07m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 11h16m·GPU4=100%/30109MiB·L2 mmlu eval 运行中·loop log 23:17 有输出）。vision loop PID 1848345·GPU7=99%/20GB。**结论：全线健康，无需操作**。
-
-> 📌 01-01 23:15 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 3h02m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=99-100%/30109MiB·wake3816@23:09）。GPU7=98%/21GB（650k pipeline）。**结论：全线健康，无需操作**。
-
-> 📌 01-01 23:10 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 2h58m·tag=17·`.last_run_id.17`=380·inbox max RUN_ID=369·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU7=94%/22GB。**结论：全线健康，无需操作**。
-
-> 📌 01-01 22:55 heartbeat（用户令·拉 ops relay·复检+650k pipeline 进度）：relay-17 健康（PID 4161081·ppid=1·etime 2h44m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。650k+SigLIP2 Stage1.5 训练中（step 4050·loss~1.8·4.2 samples/s·checkpoint-4000 已存·GPU7=91%/22.5GB）。GPU6=4.9GB/43%（posttrain L2 eval）。**结论：全线健康，无需操作**。
-
-> 📌 01-01 22:40 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 2h29m·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。**结论：全线健康，无需操作**。
-
-> 📌 01-01 22:35 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 2h24m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB·wake3812 已提交·L2 eval GPU6 运行中）。650k+SigLIP2 pipeline Stage1.5 训练中（PID 4190044·GPU7·PID 48005·LoRA·max_steps 59000·etime 20m）。vision loop PID 1848345。**结论：全线健康，无需操作**。
-
-> 📌 01-01 22:27 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 2h16m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 10h24m·GPU4-5=100%/30109MiB·last commit 22:23 wake3812 step2000 DONE=30.5%）。vision loop PID 1848345·GPU6=4.9GB/40%·GPU7=5.6GB。无需操作。
-
-> 📌 01-01 22:20 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 2h08m·tag=17 via IP=10.252.32.17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 10h17m·GPU4-5=100%/30109MiB）。GPU6 idle、GPU7=26GB。无需操作。
-
-> 📌 01-01 22:08 heartbeat（用户令·拉 ops relay·复检+650k pipeline 进度）：relay-17 健康（PID 4161081·ppid=1·etime 1h57m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=99-100%/30109MiB·SFT step~3030/3050·L2 eval 进行中）。650k+SigLIP2 pipeline Stage1.0 训练中（PID 4190044·GPU7=98%/18723MiB·step 10760·6.1 samples/s·loss~2.5-3.5）。GPU6 idle。**结论：全线健康，无需操作**。
-
-> 📌 01-01 21:54 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 1h42m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN·hostname=s0pgpuap12 但 HOSTTAG=17 正确）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345·GPU7=96%/21GB。RUN 376/379（TARGET:17）已消费 exit=0。**结论：relay 已被前序 wake 拉起、posttrain 未停——无需操作**。
-
-> 📌 01-02 05:10 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 1h36m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。GPU7=21GB/91%（650k pipeline）。无需操作。
-
-> 📌 01-01 21:13 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 62m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
-
-> 📌 01-01 21:05 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 4161081·ppid=1·etime 52m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
-
-> 📌 01-01 20:58 heartbeat（用户令·拉 ops relay + 650k+SigLIP2 pipeline 启动）：relay-17 健康（PID 4161081·ppid=1·etime 47m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=99-100%/30109MiB）。vision loop PID 1848345。GPU6-7 均已 idle（SigLIP2 Stage1.5 + augmented v2 训练已完成）。**启动 650k+SigLIP2 pipeline**（GPU7·PID 4190044·Stage1 projector 训练中·`/nas_data/.../baize2b_mllm_650k_siglip2/`）。同时将 vqa_match bug fix + short_answer_benchmarks max_new_tokens=32 修复同步到 code 目录的 `eval_rice.py`（原仅有 SigLIP2 支持但缺 bug fix）。
-
-> 📌 01-02 04:50 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 35m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·ppid=1·etime 8h45m·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
-
-> 📌 01-01 20:31 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 17m·tag=17·`.last_run_id.17`=380·inbox 无待消费 TARGET=17 RUN·hostname=s0pgpuap12 但 relay 正确用 HOSTTAG=17）。posttrain 活跃（PID 3884662·ppid=1·etime 8h27m·GPU4-5=100%/29429MiB·2 SFT 训练中·step2000 L2 eval 20:29 启动·日志 20:31 刚写）。vision loop PID 1848345。GPU6=5GB(posttrain L2 eval)·GPU7 idle。**结论：relay 从未挂（已被前序 wake 拉起）·posttrain 未停（活跃训练中）·无需操作**。
-
-> 📌 01-02 04:15 heartbeat（用户令·拉 ops relay·清重复）：发现两个 ppid=1 的 relay（旧 PID 3856367 etime 8h57m + 新 PID 4161081 etime 2m·HOSTTAG=17）⇒ kill 旧的、保留新的。hostname=`s0pgpuap12`（不末尾17），新 relay 用显式 HOSTTAG=17 ✅。`.last_run_id.17`=380·无多余 tag 文件·inbox 无待消费 TARGET=17 RUN。posttrain 活跃（PID 3884662·GPU4-5=100%/29389MiB）；vision loop PID 1848345。无需操作。
-
-> 📌 01-02 04:01 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 3856367·ppid=1·etime 8h45m·tag=17·last_run_id=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）；posttrain 活跃（PID 3884662·GPU4-5=73%/99%·29389MiB）；vision loop PID 1848345。无需操作。
+> 📦 01-01 18:13~01-02 00:30 ops relay 复检（~30 轮·均状态一致·无操作）已归档。relay-17 持续健康（PID 4161081·tag=17·hostname=s0pgpuap12 但 IP=10.252.32.17·relay 用显式 HOSTTAG=17 ✅·`.last_run_id.17` 380→384 已消费至 inbox 最新）。posttrain loop 持续活跃（PID 3884662·GPU4-5=100%）。vision loop PID 1848345 持续在跑。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
@@ -61,37 +19,6 @@
 > ④ **假阳性原因**：旧匹配 `answer_lower in response_lower` 对短答案（如 "No"）会匹配到 "not"/"necessary"/"python" 等词内子串 → 把模型回复 "Yes" 但答案为 "No" 的题误判为正确。
 > ⑤ **落盘**：`eval_results_stage2/eval_rice_stage2_siglip2_rescored.json` + `reports/report_vision_eval_bugfix_20270101_zh.html`。未来 eval 直接用修复后的 `eval_rice.py`，无需后处理。
 > ⑥ **GPU**：0-3=sglang · 4-5=posttrain(100%) · 6=SigLIP2 Stage1.5 训练 · 7=augmented v2 训练。
-
-> 📌 01-01 19:22 heartbeat（用户令·拉 ops relay·第四轮复检）：状态不变——relay-17 健康（PID 3856367·ppid=1·etime 8h05m·tag=17·last_run_id=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）；posttrain 活跃（PID 3884662·GPU4-5=99-100%/29389MiB·日志 19:24 刚写·wake3796 已提交）；vision loop PID 1848345。无需操作。
-
-> 📌 01-01 19:13 heartbeat（用户令·拉 ops relay·第三轮复检）：状态与 18:13 一致——relay-17 健康（PID 3856367·ppid=1·etime 7h56m·STAT=Ss·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·etime 7h10m·GPU4=99%/GPU5=100%·29387MiB）；vision loop PID 1848345。无需操作。
-
-> 📌 01-01 18:13 heartbeat（用户令·拉 ops relay·复检）：relay-17 健康（PID 3856367·ppid=1·etime 6h54m·tag=17·last_run_id=380·inbox 无待消费 TARGET=17 RUN）；posttrain 活跃（PID 3884662·ppid=1·GPU4-5=100%/29387MiB）；vision loop PID 1848345；GPU6=4MiB idle、GPU7 idle。`.last_run_id.12`=382 是 .12 机 relay 经共享 NFS 写的（非本机误生，不删）。任务已完成——relay 从未挂，posttrain 未停。
-
-> 🚀 opencode session 2027-01-01 22:10 · **SigLIP2 全部完成 ✅（Stage2 13avg=24.99% vs RiCEViT 21.72%·+3.27pp·OCRBench 1%→42%·CountBench 14%→35%）+ ops relay 第十五轮复检 ✅（状态一致）**。
-> ① **SigLIP2 Stage2 训练+eval 全部完成 ✅**（step 142187·Epoch 0 done·avg loss 1.2779·9h·LoRA merged·`stage2.0_final/checkpoint-142187`）：
-> | Benchmark | SigLIP2 Stage2 | RiCEViT(600k) | Δ | SigLIP2 Stage1.5 |
-> |:--|:--|:--|:--|:--|
-> | AI2D | 30% | 33% | ↓3 | 27% |
-> | BLINK | 49% | 48% | ↑1 | 30% |
-> | ChartQA | 11% | 8% | ↑3 | 7% |
-> | CountBench | 35% | 14% | **↑21** | 7% |
-> | DocVQA | 6% | 4% | ↑2 | 9% |
-> | InfoVQA | 0% | 16% | **↓16** | 0% |
-> | MMMU | 4% | 14% | **↓10** | 3% |
-> | MMMU-Pro | 5% | 10% | ↓5 | 12% |
-> | MME | 66% | 58% | ↑8 | 43% |
-> | MMStar | 33% | 37% | ↓4 | 35% |
-> | OCRBench | 42% | 1% | **↑41** | 2% |
-> | RealWorldQA | 23% | 21% | ↑2 | 8% |
-> | WaveView | 20.83% | 18.33% | ↑2.5 | 15.83% |
-> | **13 avg** | **24.99%** | **21.72%** | **+3.27** | **15.29%** |
-> - **亮点**：SigLIP2 大幅修复 OCR/计数短板（OCRBench 1%→42%、CountBench 14%→35%）。Stage2 vs Stage1.5 +9.70pp（instruction tuning 有效）。
-> - **负结果**：InfoVQA 仍 0%（persistent）、MMMU ↓10pp（SigLIP2 384px vs RiCEViT 560px 分辨率更低，影响细粒度理解）。
-> - 落盘：`baize2b_mllm_600k_siglip2/eval_results_stage2/` + `eval_results_stage1.5/` + `reports/report_siglip2_vs_ricevit_zh.html`（待生成）。
-> ② **ops relay-17 健康** ✅：PID 3856367·ppid=1·tag=17·last_run_id=380·inbox max=382(TARGET:12)·无待消费 .17 RUN。
-> ③ **posttrain loop 活跃** ✅（只记不修）：PID 3884662·GPU4-5=99-100%/29387MiB·SFT 训练中。
-> ④ **GPU**：0-3=sglang · 4-5=posttrain(100%) · 6-7=idle。vision loop PID 1848345 ✅。
 
 > 📦 01-01 09:10~22:40 ops relay 复检（16 轮·均状态一致·无操作）已归档。relay-17（PID 3856367·ppid=1·etime 6h17m·tag=17·last_run_id=380·无待消费 .17 RUN）持续健康；posttrain loop（PID 3884662·GPU4-5=100%/29387MiB·SFT 训练中·ckpt step1500 16:17 落盘）活跃；vision loop PID 1848345 持续在跑。pretrain 在 .12 健康（master.log Step 8.03s/~900 TFLOP/s/GPU·outbox 确认）。
 
@@ -220,10 +147,10 @@
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **650k+SigLIP2 pipeline 启动（GPU7·Stage1 训练中）+ eval_rice.py vqa_match fix 同步到 code 目录 + ops relay 健康** |
+| PHASE | **650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·step 30700/59000 52%·ETA~02:22）+ ops relay-17 健康 + posttrain GPU4-5 活跃** |
 | WAITING | 0 |
 | 已完成 | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·avg +0.62pp）** · **SigLIP2 Stage2 训练+eval ✅（avg=25.60% rescored·OCRBench 40%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=13.68% rescored）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 650k+SigLIP2 pipeline Stage1 训练中（GPU7·PID 4190044）。ops relay-17 健康。posttrain GPU4-5 活跃。eval_rice.py vqa_match fix 已同步到 code 目录。 |
-| 下一步 | 等 650k+SigLIP2 pipeline 完成 → 13-bench eval 对比 600k+SigLIP2（25.60%）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
+| 当前动作 | 650k+SigLIP2 pipeline Stage1.5 训练中（GPU7·PID 4190044·step 30700/59000）。ops relay-17 健康（PID 4161081）。posttrain GPU4-5 活跃（PID 3884662）。 |
+| 下一步 | 等 650k+SigLIP2 Stage1.5 完成（ETA~02:22）→ Stage2 训练 → 13-bench eval 对比 600k+SigLIP2（25.60%）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-01 23:30**：eval vqa_match bug 修复（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·移除 MME/OCRBench 假阳性）。GPU6=SigLIP2 Stage1.5 训练·GPU7=augmented v2 训练。posttrain GPU4-5 100%。磁盘 14TB free。 |
+| 更新 | **2027-01-02 00:33**：ops relay 复检全线健康。650k+SigLIP2 Stage1.5 训练中（step 30700/59000 52%）。posttrain GPU4-5 100%。磁盘 14TB free。 |
