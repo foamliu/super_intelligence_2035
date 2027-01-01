@@ -1,8 +1,6 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              WAITING: 0
 
-> 📌 01-01 21:40 heartbeat（用户令·拉 ops relay·修复）：relay-17 健康（PID 4161081·ppid=1·etime 1h29m·tag=17·`.last_run_id.17`=380·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=90-100%/30109MiB·SFT global_step_3000）。vision loop PID 1848345。**本轮修复**：① `baize_vision_loop.sh` LAST_PUSH 加数值校验（同 pretrain/data/posttrain 的 fix·防非数字日期串崩 loop）；② `ops_relay_v2.sh` 从 origin/main 恢复（工作树曾回滚 inbox_run_id/inbox_target 的注释锚定 regex → 贪婪匹配·已还原）。relay 已在运行不需重启（bash 已加载函数）。
-
-> 📌 01-01 21:29 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 1h16m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。650k+SigLIP2 pipeline GPU7 PID 4190048（18.7GB/86%）。无需操作。
+> 📌 01-02 05:10 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 1h36m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。GPU7=21GB/91%（650k pipeline）。无需操作。
 
 > 📌 01-01 21:13 heartbeat（用户令·拉 ops relay·复检）：状态不变——relay-17 健康（PID 4161081·ppid=1·etime 62m·tag=17·`.last_run_id.17`=380·inbox 381-384 全 TARGET:12/29·无待消费 .17 RUN）。posttrain 活跃（PID 3884662·GPU4-5=100%/30109MiB）。vision loop PID 1848345。无需操作。
 
