@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第3415轮 · 01-02 02:3x · 例行巡检（无 data 新令 · 全绿复核）**：`git fetch` 后 HEAD==origin/main（rev-list 0/0）。inbox 顶部 RUN 384/383/382/381 均 ops relay 只读诊断（TARGET 12/29 harness/pretrain 停摆/429 排查），非 data 任务（`ops/.last_run_id`=**366** 未变，relay 未执行新 data RUN）。健康复核：data loop **394873** ppid=1 活 · relay v2 **693857** ppid=1 单实例 · pretrain loop **3848902** ppid=1 活（master.log 02:25 刷 · step 8.82–8.97s≈8.5s · GPU 808–822TFLOP/s · 双机 torchrun mamba2 baize2b 700k）· data **0 后台 I/O**（无独立 gen_blend/synthetic_retrieval/ckpt_exp）。交付态全绿：decay_verify_20270101.json 1489B / decay_recovery_20270102.json 1299B / DECAY_SWITCH_RUNBOOK.md 5155B / d2_packing.patch 2804B / CPU 报告 13976B / V4 报告 22365B 均在盘 · 3 blend TSV 完好（训练树 6752/2462/1916B）。disk 90/81/40 · load 35.62。设 WAITING:0。
+
 > ✅ **第3414轮 · 01-02 02:2x · 例行巡检（无 data 新令 · 全绿复核）**：`git fetch` 后 HEAD==origin/main（rev-list 0/0）。inbox 顶部 RUN 384/383/382/381 均 ops relay 只读诊断（TARGET 12/29 harness/pretrain 停摆/429 排查），非 data 任务（`ops/.last_run_id`=**366** 未变，relay 未执行新 data RUN）。健康复核：data loop **394873** ppid=1 活 · relay v2 **693857** ppid=1 单实例 · pretrain loop **3848902** ppid=1 活（master.log 02:22 刷 · step 8.69–9.67s≈8.5s · GPU 749–835TFLOP/s · 双机 torchrun mamba2 baize2b 700k）· data **0 后台 I/O**（仅 sglang detokenizer 815342/815416，无独立 gen_blend/synthetic_retrieval/ckpt_exp）。交付态全绿：decay_verify_20270101.json 1489B / decay_recovery_20270102.json 1299B / DECAY_SWITCH_RUNBOOK.md 5155B / d2_packing.patch 2804B / CPU 报告 13976B / V4 报告 22365B 均在盘 · 3 blend TSV 完好（repo 根 8006/4251/4994B）。disk 90/81/40 · load 30.56。设 WAITING:0。
 
 > ✅ **第3413轮 · 01-02 02:2x · 例行巡检（无 data 新令 · 全绿复核）**：`git fetch` 后 HEAD==origin/main（rev-list 0/0）。inbox 顶部 RUN 384/383/382/381 均 ops relay 只读诊断（TARGET 12/29 harness/pretrain 停摆/429 排查），非 data 任务（`ops/.last_run_id`=**366** 未变，relay 未执行新 data RUN）。健康复核：data loop **394873** ppid=1 活 · relay v2 **693857** ppid=1 单实例 · pretrain loop **3848902** ppid=1 活（master.log 02:19 刷 · step 8.35–8.69s≈8.5s · GPU 835–868TFLOP/s · 双机 torchrun mamba2 baize2b 700k）· data **0 后台 I/O**（pgrep 命中仅 sglang detokenizer 815342/815416，无独立 gen_blend/synthetic_retrieval/ckpt_exp）。交付态全绿：decay_verify_20270101.json 1489B / decay_recovery_20270102.json 1299B / DECAY_SWITCH_RUNBOOK.md 5155B / d2_packing.patch 2804B / CPU 报告 13976B / V4 报告 22365B 均在盘 · 3 blend TSV 完好（repo 树 8006/4251/4994B）。disk 90/81/40 · load 31.39。设 WAITING:0。
@@ -82,7 +84,7 @@ WAITING: 0
 ```
 PHASE:        🔴 12-28 令「decay D1+D2 数据就绪终检 + 收尾补齐」4 项全交付（01-01）
   已完成:      **decay 终检 3 blend PASS**（blend_d1_template 212shard/22源 · blend_d1_transition_50_50 212/22 · blend_d2_template 81/14 · weight_sum=1.000000 · 0 incomplete · `run/data/decay_verify_20270101.json`）· **multihop/nolima 已模板化闭环**（636.2M tok 含 5任务×5长度）· **d2_packing.patch 修复为可干净 apply**（git apply --check PASS）· **DECAY_SWITCH_RUNBOOK.md 交付** · A/B/C ckpt 报告 12-22 ✅ · V4 报告 12-27 ✅ · CPU 8线程报告 12-27 ✅（tg64=20.50±0.55 复现 #1355 21）· S3 调研 · D1+D2 全部完成 · 1-bit UD-IQ1_S(232.98GB) · CPU 微调调研 12-19 · ops relay v2 健康
-    当前动作:     第3413轮：例行巡检全绿（data/relay/pretrain loop 健康 · 6 交付文件在盘 · inbox 无 data 新令 · 0 后台 I/O）· 等新用户令
+     当前动作:     第3415轮：例行巡检全绿（data/relay/pretrain loop 健康 · 6 交付文件在盘 · inbox 无 data 新令 · 0 后台 I/O）· 等新用户令
    下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续推进；如 configs/ 再被回退，以 git 已提交 decay_verify_blend_*.json 为唯一重建源
                                             阻塞:         无（D2 起训前 pretrain 需 apply run/data/d2_packing.patch，已写 runbook 交 pretrain）
 ```
