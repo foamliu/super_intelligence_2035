@@ -1,10 +1,28 @@
   WAITING: 0
 
-> 🚀 opencode session 2027-01-01 06:24 · **心跳·aug v2 eval 6/13（infovqa 中·docvqa=5%·ai2d=31%·blink=49%·chartqa=14%·countbench=12%·ETA ~07:15）+ SigLIP2 Stage2 step 69400/150K（46.3%·4.3 s/s·ETA ~11:20）**。inbox 无 vision 新令。
-> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·78% util·24.2GB·step 69400/150K 46.3%·4.3 samples/s·lr 1.12e-5·ckpt-68000 最新·ETA ~11:20 Jan 1）：
-> ② **Augmented v2 13-bench eval 进行中** 🔄（GPU7·eval PID 3668568·ckpt-67990·6/13 infovqa 中@06:24·ai2d=31%·blink=49%·chartqa=14%·countbench=12%·docvqa=5%·10.3GB GPU·ETA ~07:15·max_samples=100）：
-> ③ **inbox 无 vision 新令**（RUN 373/374 均 .29 harness 线只读诊断）
-> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(24.2GB·78%) · 7=aug v2 eval(10.3GB·0%)
+> 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
+> ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·74% util·22GB·step 111800/150K 74.5%·4.4 samples/s·lr 3.03e-6·ckpt-110000 最新·ETA ~11:15 Jan 1·auto 13-bench eval×2 后完成）：
+> ② **Augmented v2 13-bench eval 全部完成 ✅**（ckpt-67990·max_samples=100·GPU7·mmmu_pro/realworldqa OOM 修复后补全）：
+> | Benchmark | aug v2 | baseline(600k) | Δ | aug v1 |
+> |:--|:--|:--|:--|:--|
+> | AI2D | 31% | 33% | -2 | 31% |
+> | BLINK | 49% | 48% | +1 | 50% |
+> | ChartQA | 14% | 8% | +6 | 13% |
+> | CountBench | 12% | 14% | -2 | 11% |
+> | DocVQA | 5% | 4% | +1 | 3% |
+> | InfoVQA | 0% | 16% | **-16** ← 仍遗忘 | 0% |
+> | MMMU | 15% | 14% | +1 | 21% |
+> | MMMU-Pro | 9% | 10% | -1 | N/A |
+> | MME | 67% | 58% | +9 | 82% |
+> | MMStar | 37% | 37% | 0 | 38% |
+> | OCRBench | 1% | 1% | 0 | 1% |
+> | RealWorldQA | 25% | 21% | +4 | N/A |
+> | WaveView | 20.83% | 18.33% | +2.5 | 26.67% |
+> | **13 avg** | **21.99%** | **21.72%** | **+0.27** | — |
+> - **负结果**：v2 混合数据(30K aug + ~40K original)未修复 InfoVQA 遗忘(仍 0%)；11-bench 可比 v2=22.89% < v1=25.15%（-2.26pp）；MME 82%→67%（-15pp）、WaveView 26.7%→20.8%（-5.9pp）、MMMU 21%→15%（-6pp）均退化。
+> - **mmmu_pro/realworldqa OOM 修复**：image_processor 调用移入 try/except + 前置 empty_cache；落盘 `eval_augmented_v2_mmmu_pro_rwqa/`。
+> ③ **inbox 无 vision 新令**（RUN 374/375 均 .29 harness 线只读诊断）
+> ④ **GPU**：0-3=sglang · 4=idle · 5=idle · 6=SigLIP2 Stage2(22GB·74%) · 7=idle
 > ⑤ **磁盘**：/nas_data 14TB avail（90% used）
 > ⑥ **650k ckpt 已确认落盘** `/nas_data/app.e0031982/models/baize2b/hf_iter_650000`（650k+RiCEViT pipeline 已于 12-31 完成 ✅）
 
