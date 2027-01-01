@@ -25,7 +25,7 @@
 > ③ **posttrain loop 活跃** ✅（只记不修）：PID 3884662·GPU4-5=99-100%/29387MiB·SFT 训练中。
 > ④ **GPU**：0-3=sglang · 4-5=posttrain(100%) · 6-7=idle。vision loop PID 1848345 ✅。
 
-> 📦 01-01 09:10~21:55 ops relay 复检（15 轮·均状态一致·无操作）已归档。relay-17（PID 3856367·ppid=1·tag=17·HOSTTAG 显式）持续健康；posttrain loop 经 RUN379 重启后持续训练 GPU4-5 99-100%；vision loop PID 1848345 持续在跑。
+> 📦 01-01 09:10~22:40 ops relay 复检（16 轮·均状态一致·无操作）已归档。relay-17（PID 3856367·ppid=1·etime 6h17m·tag=17·last_run_id=380·无待消费 .17 RUN）持续健康；posttrain loop（PID 3884662·GPU4-5=100%/29387MiB·SFT 训练中·ckpt step1500 16:17 落盘）活跃；vision loop PID 1848345 持续在跑。pretrain 在 .12 健康（master.log Step 8.03s/~900 TFLOP/s/GPU·outbox 确认）。
 
 > 🚀 opencode session 2027-01-01 09:10 · **心跳·aug v2 13-bench eval 完成 ✅（13 avg=21.99% vs baseline 21.72%·+0.27pp·负结果：InfoVQA 仍 0% 未修复）+ SigLIP2 Stage2 step 111800/150K（74.5%·4.4 s/s·ETA ~11:15）**。inbox 无 vision 新令。
 > ① **SigLIP2 Stage 2 训练中** 🔄（GPU6·PID 3551306·74% util·22GB·step 111800/150K 74.5%·4.4 samples/s·lr 3.03e-6·ckpt-110000 最新·ETA ~11:15 Jan 1·auto 13-bench eval×2 后完成）：
