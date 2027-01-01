@@ -13769,3 +13769,48 @@ doc/BaiZe-ISEDA2027/run/harness/launch_terminalbench_4h_adb.sh:88:export TB_AGEN
 191:            timeout_sec=int(timeout or TB_AGENT_TIMEOUT),
 == [7] eval 脚本硬编码 1800 ==
 ```
+
+---
+
+## RUN_ID 376 · 2027-01-01 09:42:11 · host=whag0pgpuap29 · exit=0
+
+**Command**
+```bash
+echo "== now =="; hostname; date '+%F %T'; cat /proc/loadavg
+echo "== posttrain loop =="; pgrep -af 'baize_posttrain_loop' | cut -c1-140; echo "loop_count=$(pgrep -fc baize_posttrain_loop.sh 2>/dev/null || true)"
+echo "== posttrain log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_posttrain_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -12 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-180
+echo "== nvidia-smi =="; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
+echo "== MEMORY_POSTTRAIN mtime =="; ls -l --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/MEMORY_POSTTRAIN.md 2>/dev/null | awk '{print $6,$7,$5}'
+echo "== opencode/cline procs =="; pgrep -af 'opencode|cline' 2>/dev/null | grep -vE 'pgrep|bash -c|grep' | head -6 | cut -c1-140
+```
+
+**Output**
+```
+== now ==
+whag0pgpuap29
+2027-01-01 09:42:11
+74.72 75.73 78.50 85/14056 2292432
+== posttrain loop ==
+875692 timeout -k 15 2400 nice -n 19 ionice -c 3 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md  > ## 🔴 用户�
+875701 opencode run --auto -m agi/deepseek-v4-pro-cloud # BAIZE_HARNESS_TASK.md  > ## 🔴 用户令 · 2027-01-01 — **ops 中继挂了：
+loop_count=0
+== posttrain log ==
+== nvidia-smi ==
+0, 100 %, 74855 MiB
+1, 100 %, 74847 MiB
+2, 100 %, 74913 MiB
+3, 100 %, 74849 MiB
+4, 100 %, 74971 MiB
+5, 94 %, 74847 MiB
+6, 100 %, 74831 MiB
+7, 100 %, 74833 MiB
+== MEMORY_POSTTRAIN mtime ==
+01-01_05:24 doc/BaiZe-ISEDA2027/run/MEMORY_POSTTRAIN.md 24114
+== opencode/cline procs ==
+171674 opencode run --dir /root --model gw/kimi-k2.6-cloud --auto Implement a PyDrake biped trajectory generator at `/app/submission/solve.p
+478169 cline -c /app --data-dir /tmp/cline_tb_data -P openai -m kimi-k2.6-cloud --auto-approve true --compaction basic --thinking medium --j
+487685 opencode --model=openai/glm-5.2 run --format=json --thinking --dangerously-skip-permissions -- `ShapeIndex` lacks serialization, forc
+487686 tee /logs/agent/opencode.txt
+788502 opencode run --dir /root --model gw/deepseek-v4-pro-cloud --auto I'd like you to output a STEP file in `/app/out.step` which contains
+792709 opencode run --dir /app --model gw/deepseek-v4-pro-cloud --auto Design a Sky130 (`ngspice`) transistor-level 8-bit LFSR with serial s
+```

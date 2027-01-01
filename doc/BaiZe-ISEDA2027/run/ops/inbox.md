@@ -1,5 +1,26 @@
 # OPS INBOX — 运维下发命令（外部运维编辑，中继只读）
 
+<!-- RUN_ID: 376 | TARGET: 17 -->## RUN_ID 376 — 🔴 harness 代投：只读诊断 .17 上 posttrain loop 是否停止（pretrain/data 已由 harness 直接查清）
+
+> **背景**：pretrain（✅运行中，16 卡 100%）/ data（❌已死→harness 已重启，PID 2281169）已由 harness 直接 ssh `.12` 查清。posttrain 在 `.17`（GPU4-5），harness 无法 ssh 到 `.17`，故投递本只读诊断到 `.17` relay。
+>
+> **要求**：只读诊断——不 kill / 不重启 / 不改文件，每行 `cut -c1-140` 限长（避免撑爆 20000 字符输出额度）。逐项回报：
+> 1. `baize_posttrain_loop.sh` 进程在不在（在 → etime / stat；不在 → loop_count=0）；
+> 2. `/tmp/baize_posttrain_loop.log` 最后几行（最后 wake / 结果时间，判断心跳是否停在 12-31 00:06）；
+> 3. `nvidia-smi` GPU 全表（重点 GPU4-5 是否仍被 posttrain 占用）；
+> 4. `MEMORY_POSTTRAIN.md` 的 mtime（心跳是否停在 12-31 00:06）。
+
+```bash
+echo "== now =="; hostname; date '+%F %T'; cat /proc/loadavg
+echo "== posttrain loop =="; pgrep -af 'baize_posttrain_loop' | cut -c1-140; echo "loop_count=$(pgrep -fc baize_posttrain_loop.sh 2>/dev/null || true)"
+echo "== posttrain log =="; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_posttrain_loop.log 2>/dev/null | awk '{print $6,$7,$5}'; tail -12 /tmp/baize_posttrain_loop.log 2>/dev/null | cut -c1-180
+echo "== nvidia-smi =="; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
+echo "== MEMORY_POSTTRAIN mtime =="; ls -l --time-style=+%m-%d_%H:%M doc/BaiZe-ISEDA2027/run/MEMORY_POSTTRAIN.md 2>/dev/null | awk '{print $6,$7,$5}'
+echo "== opencode/cline procs =="; pgrep -af 'opencode|cline' 2>/dev/null | grep -vE 'pgrep|bash -c|grep' | head -6 | cut -c1-140
+```
+
+---
+
 <!-- RUN_ID: 375 | TARGET: 29 -->## RUN_ID 375 — 🔴 用户令：核实 4 个 benchmark 的官方 agent timeout，按需重跑（TB4.0 官方 8h，我们跑的是 1800s）
 
 > **用户原话**：「TB4.0 规定 agent 单题 timeout 是多少秒，现在设置 1800s 是否有依据？」→ 已核实：**无依据，是漏配**。完整令文已写入 `BAIZE_HARNESS_TASK.md` 顶部（2027-01-01 令），本轮唤醒会作为 prompt 读到。**本 inbox 只做一件事：只读核实 + 回报，不要动脚本、不要起重跑。**
