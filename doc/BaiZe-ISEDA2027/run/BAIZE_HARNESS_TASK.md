@@ -1,5 +1,30 @@
 # BAIZE_HARNESS_TASK.md
 
+> ## 🔴 用户令 · 2027-01-01（新增·12:5x）— **Qiming 代码仓库已演进到 v0.3.0：请在「适当的时候」拉取最新代码**
+>
+> **用户原话**：「Qiming 代码仓库演进到了 v0.3.0 安排harness 在适当的时候拉取最新代码」
+>
+> ### 已知（不用再查）
+> - **Qiming 仓库位置**：`/nas_train/app.e0031982/code/Qiming`（候选 `/nas_train/app.e0031982/harness/Qiming`，判据 `packages/cli/src/index.ts` 存在 —— `run_qiming_predict.py:38-42` 就是这么定位的）。
+> - **harness 对它的依赖**：`run_qiming_predict.py:271-276` → `~/.bun/bin/bun run <QIMING_REPO>/packages/cli/src/index.ts … --lang <zh|en>`；TB 侧是 `terminalbench/agents/` 的 Qiming 适配器（同样依赖 `--lang` / `QIMING_HOME` / `qiming.json`）。
+> - **「适当的时候」= 不要在评测正在跑的时候拉**：每条 case 都会新起一个 qiming 进程，中途换代码会让**同一次 run 的前后题跑在不同版本**上，结果不可比。
+>
+> ### 要做的事
+> 1. **先只读确认（随时可做，不影响任何 run）**：`cd /nas_train/app.e0031982/code/Qiming && git fetch --all --tags`；看 `git log -1 --format='%h %ad %s' --date=short`、`git tag --sort=-creatordate | head -5`、`cat package.json`（及 `packages/cli/package.json`）里 version 是否 **0.3.0**；`git status --porcelain`（脏 ⇒ 别动，记 MEMORY 阻塞）；`git rev-list --left-right --count origin/main...HEAD`。
+> 2. **等收口点再拉**：等**当前在跑的 qiming 相关评测收口** —— 优先 TB4.0 8h 重跑 16 臂里 qiming 的 4 臂（或全部 16 臂）running→收口；其次 DeepSWE 16 组 / ADB 16 臂 / TB2.1 20 组里的 qiming 臂。若还要很久（>1 天）就先只记录、不拉，在 MEMORY「阻塞/等待」写明「等 X 收口后拉 Qiming v0.3.0」。拉之前 `pgrep -af 'index.ts'`、`pgrep -af qiming` 确认真没有活的 qiming 进程。
+> 3. **拉**：`cd /nas_train/app.e0031982/code/Qiming && git pull --ff-only`（或 `git merge --ff-only origin/main`）。工作树不干净 ⇒ 停下写阻塞，🚫 不 reset / clean 别线改动。
+> 4. **拉完必须验证契约没变**：`~/.bun/bin/bun run packages/cli/src/index.ts --help`（能起、`--lang` 仍在、参数名未改）；`git diff <old>..<new> --stat` 看 README/CHANGELOG 是否有 `QIMING_HOME` / `qiming.json` 格式变更；有 build/install 步骤按 README 做；**最小 canary**：1–2 题跑 `run_qiming_predict.py --lang en`，确认 patch 正常产出 + usage sidecar 有数。
+> 5. **落盘**：`MEMORY_HARNESS.md` 顶部记一行「Qiming 已升 v0.3.0（commit X，YYYY-MM-DD；变化：…；`run_qiming_predict.py` / `QimingDriver` 是否需要改：是/否）」。若 v0.3.0 破坏了契约 ⇒ 写 MEMORY 阻塞并**只回滚 Qiming 仓库**到旧 commit（别动本仓库）。
+>
+> ### 边界
+> - 🚫 别在评测进行中拉代码（同 run 混版本 = 结果作废）。
+> - 🚫 别碰 pretrain / posttrain / vision 的任何进程；🚫 不 reset/clean 本仓库共享工作树。
+>
+> **WAITING: 0**（可先做第 1 步只读确认 + MEMORY 记「待收口后拉 v0.3.0」；收口窗口一到即执行 3–5 步）。
+
+> ---
+
+
 > ## 🔴 用户令 · 2027-01-01 — **ops 中继挂了：请你把 `.29` 和 `.12` 的 ops relay 拉起来**（然后才能排查 pretrain/data/posttrain）
 >
 > **用户原话**：「harness 在.29，如果.29的ops中继挂了，你可以让harness把.29和.12的ops中继拉起来。同样 由于 vision和posttrain都在.17 如果posttrain挂了，你可以让 vision 把.17的ops中继拉起来。然后用ops中继来排查 pretrain/data/posttrain agent loop的问题，按需重启」
