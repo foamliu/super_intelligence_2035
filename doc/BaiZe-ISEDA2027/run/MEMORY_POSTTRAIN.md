@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:50] **wake3780 · step500 ckpt 出 · L2 GSM8K smoke 起跑 · relay up · no new orders**: loop PID3884662 活; relay 活(last_run_id.17=380, inbox RUN_ID381=只读诊断 pretrain/data loops on .12, 非 posttrain action); **2 SFT healthy**: GPU4 balanced_295k_600k_2ep step500/18494 loss=0.72 lr=2.71e-05 12.5s/step ETA~2.5d；GPU5 balanced_295k_600k_hlr7 step500/9247 loss=0.74 lr=7.00e-05 12.5s/step ETA~1.2d。**step500 ckpt 已落盘**(2ep+hlr7 各 global_step_500/)。**L2 GSM8K smoke 起跑**(PID3912940=2ep, PID3912941=hlr7, CPU-only limit=100, ETA~30-60min)。gn=0.000=已知 logging issue。vision.17 活(loop PID1848345)。700k ckpt 未到(latest=650k, ETA~Jan2)。**下轮**: 收 GSM8K smoke 结果→若 promising 则 full L2 6/6；等 hlr7(~1.2d)或 2ep(~2.5d) done 后 full L2；等 700k final ckpt。
+> [13:0x] **wake3781 · L2 smoke 修复重跑 · 2 SFT step530 healthy · relay up · no new orders**: loop PID3884662 活; relay v2 活(PID3856367, last_run_id.17=380); inbox 无 posttrain 新令(RUN381=只读诊断 .12 pretrain/data)。**2 SFT healthy**: GPU4 2ep step530/18494 loss~0.55 lr=2.87e-05 12.6s/step ETA~2.6d；GPU5 hlr7 step530/9247 loss~0.56 lr=7.00e-05 12.6s/step ETA~1.3d。**L2 GSM8K smoke 修复重跑**: 前次(wake3780)因 `nice OMP_NUM_THREADS=4` 语法 bug 瞬死(nice 把 OMP_NUM_THREADS=4 当文件名)；修复为 `OMP_NUM_THREADS=4 nice -n 19`，重跑 2ep+hlr7 step500 GSM8K limit=100 CPU-only(PID3917840/3917842, ETA~30-60min)。gn=0.000=已知 logging issue。vision.17 活。700k ckpt 未到(latest=650k, ETA~Jan2)。**下轮**: 收 GSM8K smoke 结果→若 promising 则 full L2 6/6；等 hlr7(~1.3d)或 2ep(~2.6d) done 后 full L2；等 700k final ckpt。
+> 📦 wake3780(12:50 · step500 ckpt · L2 smoke 起跑(瞬死) · 已归档): step500 ckpt 出；L2 smoke 因 nice 语法 bug 瞬死（本轮修复重跑）。
 > 📦 wake3778(12:20 · 心跳 step380 · 已归档): 2 SFT healthy step380, relay up, no new orders。
 > 📦 wake3777(12:16 · 心跳 step380 · 已归档): 2 SFT healthy step360, relay up, no new orders。
 > 📦 wake3776(12:08 · 心跳 step330 · 已归档): 2 SFT healthy step330, relay up, no new orders。
@@ -108,8 +109,8 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step330/18494) | ✅ busy |
-| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step330/9247) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step530/18494) | ✅ busy |
+| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step530/9247) | ✅ busy |
 | 6 | vision eval_rice (PID3847622, GPU6=0MiB 可能 loading) | ✅ vision |
 | 7 | 空闲 (vision stage2 done?) | ⬜ |
 
