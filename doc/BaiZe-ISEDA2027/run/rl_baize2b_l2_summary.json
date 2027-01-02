@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02 12:15:00",
+  "timestamp": "2027-01-01 00:30:00",
   "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100, OMP_NUM_THREADS=4",
   "tasks": [
     "gsm8k",
@@ -403,16 +403,6 @@
       "mmlu": 0.33,
       "l2_avg": 33.33,
       "n_done": 6
-    },
-    "sft_balanced_295k_600k_hlr7_step5000": {
-      "gsm8k": 0.3,
-      "math": 0.25,
-      "humaneval": 0.28,
-      "mbpp": 0.29,
-      "bbh": 0.63,
-      "mmlu": 0.31,
-      "l2_avg": 34.33,
-      "n_done": 6
     }
   },
   "sft_combined_large_hlr_final": {
@@ -483,38 +473,5 @@
     "l2_avg": 32.67,
     "n_done": 6,
     "note": "GRPO math reward on balanced_295k SFT, 200upd — NEGATIVE (< best 33.67%)"
-  },
-  "sft_balanced_295k_600k_hlr7_step2000": {
-    "gsm8k": 0.24,
-    "math": 0.23,
-    "humaneval": 0.18,
-    "mbpp": 0.3,
-    "bbh": 0.56,
-    "mmlu": 0.26,
-    "l2_avg": 29.5,
-    "n_done": 6,
-    "note": "balanced_295k_600k hlr7 (lr=7e-5) step2000 interim — hlr7 lower than 2ep at step2000 (29.5 vs 30.5)"
-  },
-  "sft_balanced_295k_600k_hlr7_step6500": {
-    "gsm8k": 0.33,
-    "math": 0.27,
-    "humaneval": 0.27,
-    "mbpp": 0.29,
-    "bbh": 0.59,
-    "mmlu": 0.31,
-    "l2_avg": 34.33,
-    "n_done": 6,
-    "note": "hlr7 (lr=7e-5) step6500 — overfitting vs step6000=35.33% (-1.0pp). bbh 62→59, gsm8k 35→33. No further hlr7 steps needed."
-  },
-  "sft_balanced_295k_600k_hlr7_final": {
-    "gsm8k": 0.38,
-    "math": 0.28,
-    "humaneval": 0.25,
-    "mbpp": 0.29,
-    "bbh": 0.64,
-    "mmlu": 0.32,
-    "l2_avg": 36.0,
-    "n_done": 6,
-    "note": "balanced_295k_600k hlr7 (lr=7e-5) final ckpt L2 6/6 — 36.0% < lr=5e-5 1ep 37.5% BEST. Higher lr hurt. Negative result."
   }
 }
