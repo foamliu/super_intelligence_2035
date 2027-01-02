@@ -3,8 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [17:03] **wake3931 · 心跳 · 3 SFT healthy · hlr7 ETA~19:25 · 700k NOT YET · no new orders**: hlr7 GPU5 step8570/9247=92.7% loss=0.14 12.6s/step ETA~19:25; 2ep GPU4 step8590/18494=46.4% loss=0.52 12.6s/step ETA~Jan4; lr4e5 GPU7 step160/9247=1.7% loss=0.39 12.7s/step ETA~Jan4; wait_hlr7 PID453483 alive; relay alive(last_run_id.17=384, inbox RUN383/384=harness.29 not posttrain); loop PID3884662 alive(1d05h); GPU6=86% vision alive; **700k NOT YET** (latest=650k; pretrain iter~686k/700k ETA~Jan4); inbox 无 .17 新令; **下轮**: hlr7 done~19:25→wait_hlr7 triggers ①hlr7 final L2 eval GPU6 ②700k not arrived→6h timeout→fallback 600k lr3e5 SFT GPU5; lr4e5+2ep continue; **BEST remains 1ep=37.5%**(target=58.5%).
+> [17:10] **wake3932 · 心跳 + hlr7 step6500 L2 6/6 DONE=34.33% · hlr7 ETA~17:23 · 700k NOT YET · no new orders**: hlr7 GPU5 step8600/9247=92.9% loss=0.66 12.6s/step ETA~17:23; 2ep GPU4 step8620/18494=46.6% loss=0.77 12.6s/step ETA~Jan4; lr4e5 GPU7 step200/9247=2.2% loss=0.40 12.7s/step ETA~Jan4; **hlr7 step6500 L2 6/6 DONE=34.33%**(gsm8k=0.33/math=0.27/he=0.27/mbpp=0.29/bbh=0.59/mmlu=0.31; <step6000 35.33% → hlr7 plateauing); wait_hlr7 PID453483 alive(8h40m); relay alive(last_run_id.17=384); loop PID3884662 alive; vision.17 alive(loop PID1848345, MEMORY mtime 17:05); **700k NOT YET**(latest=650k, pretrain ETA~Jan4); inbox 无 .17 新令; **下轮**: hlr7 done~17:23→wait_hlr7 triggers ①hlr7 final L2 eval GPU6 ②700k not arrived→6h timeout→fallback 600k lr3e5 SFT GPU5; lr4e5+2ep continue; **BEST remains 1ep=37.5%**(target=58.5%).
 
+> 📦 wake3931(17:03 · 心跳 · 3 SFT healthy · hlr7 92.7% ETA~19:25 · 已归档): hlr7 step8570; 2ep step8590; lr4e5 step160; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3930(16:56 · 心跳 · 3 SFT healthy step8530/8550/130 · 已归档): hlr7 92%, 2ep 46%, lr4e5 1.4%; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3928(16:35 · 心跳 · 3 SFT healthy step8430/8450/30 · 已归档): hlr7 91%, 2ep 46%, lr4e5 0.3%; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 
