@@ -1,5 +1,5 @@
 WAITING: 1
-> 📋 心跳（16:14·01-02·例行巡检·全绿 ✅）：① 训练健康 master.log 仍写·step 8.72–9.77s（S2 固有 I/O 竞争，略高于 8.5s）·TFLOP/s 742–832·latest ckpt **686000**（iter_0686000 完整）·`iter_0700000/` ABSENT·真实 NaN=0·16 卡全跑（.12 rank0 8 卡 util 67–93%·显存 ~75G/卡 + .29 rank1）② loop 单实例 PID **1082842**（`decay_700k_ready()` 触发器在线）·relay v2 PID **693857** ✅③ decay marker ABSENT·**gate①(700k) 未满足→D1 不起（ETA ~01-04 凌晨）**④ inbox 无新 pretrain 令（首块 RUN384/383/382 为 harness relay 只读诊断，非本线令）。**01-02 令四项已闭环·维持 WAITING:1 等 700k（自动 D1 先过 6 gate）。**
+> 📋 心跳（16:24·01-02·例行巡检·全绿 ✅）：① 训练健康 master.log 16:24:11 仍写·step 8.09–8.74s（偶发 10.2s 瞬态）·TFLOP/s 709–896·latest ckpt **686000**（iter_0686000 完整）·`iter_0700000/` ABSENT·真实 NaN=0·16 卡全跑（.12 rank0 8 卡 ~75G/卡 95–100% util + .29 rank1）② loop 单实例 PID **1082842**（ppid=1·lstart 08:43:50 晚于触发器 commit `766916a8e0` 08:29:46 → `decay_700k_ready()` 已加载）·relay v2 PID **693857** ✅③ decay marker ABSENT·**gate①(700k) 未满足→D1 不起（ETA ~01-04 凌晨）**④ inbox 无新 pretrain 令（RUN 384/383/382 均 harness/relay 只读诊断，非本线令）。**01-02 令四项已闭环·维持 WAITING:1 等 700k（自动 D1 先过 6 gate）。**
 > 📦 14:5x–16:1x 九段例行巡检心跳（全绿·无新令·decay 触发器在线·gate①未满足·维持 WAITING:1）已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 13:3x–14:22 十二段例行巡检心跳（全绿·无新令·decay 触发器在线·gate①未满足·维持 WAITING:1）已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 今日 09:2x–13:06 例行巡检心跳（9 段·全绿·无新令·含 d2_packing 修复确认）已归档 → daily-memories-pretrain/2027-01-02.md
