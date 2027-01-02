@@ -1,0 +1,26 @@
+{
+  "model": "baize2b_sft_balanced_295k_600k_hlr7/global_step_6500",
+  "base_model": "hf_iter_600000",
+  "sft_config": "balanced_295k, lr=7e-5, 1ep, step6500",
+  "timestamp": "2027-01-02 12:10:00",
+  "eval_config": "HF transformers direct, CPU-only, nice 19, limit=100",
+  "results": {
+    "gsm8k": 0.33,
+    "math": 0.27,
+    "humaneval": 0.27,
+    "mbpp": 0.29,
+    "bbh": 0.59,
+    "mmlu": 0.31,
+    "l2_avg": 34.33,
+    "n_done": 6
+  },
+  "comparison": {
+    "hlr7_step4000": 34.17,
+    "hlr7_step5000": 34.33,
+    "hlr7_step6000": 35.33,
+    "hlr7_step6500": 34.33,
+    "delta_vs_step6000": -1.0,
+    "1ep_best": 37.5
+  },
+  "verdict": "hlr7 step6500=34.33% < step6000=35.33% (-1.0pp). Overfitting continues. bbh dropped 62\u219259, gsm8k 35\u219233, math 29\u219227. hlr7 (lr=7e-5) confirmed worse than 1ep (lr=5e-5) BEST=37.5%. No further hlr7 steps needed."
+}
