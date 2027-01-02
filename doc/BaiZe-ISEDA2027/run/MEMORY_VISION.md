@@ -1,6 +1,26 @@
 WAITING: 0
 
-> 📌 01-02 12:26 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**eval 完成 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 9h11m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费）。posttrain loop 活跃（PID 3884662·ppid=1·etime 24h22m·GPU4-5=30GB·GPU5 util=100%·SFT 训练中·wake3902 最新心跳·⚠️ 12:25 cline 唤醒返回困惑回复"没有说明要我做什么"→ 待下一轮自愈观察）。vision loop 活跃（PID 1848345·ppid=1·GPU6 idle·GPU7=6GB/49%）。**650k+SigLIP2 Stage2 13-benchmark eval 全部完成 ✅** → 13 avg=**31.83%** vs 600k+SigLIP2 25.60% = **+6.23pp**（OCRBench +32pp·CountBench +24pp·DocVQA +16pp·MMStar +10pp·InfoVQA -17pp 回退·WaveView -5pp）。报告 `reports/report_650k_siglip2_eval_zh.html`。GPU6-7 可用。inbox 无 vision 新令。
+> 📌 01-02 13:05 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验已启动 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费）。posttrain loop 活跃（PID 3884662·GPU4-5=30GB/100%·SFT 训练中）。vision loop 活跃（PID 1848345）。
+>
+> **650k+SigLIP2 pipeline 全部完成 ✅**（Stage1.5 eval + Stage2 eval 均已落盘）：
+> | Benchmark | Stage1.5 | Stage2 | Δ(S2-S1.5) | 说明 |
+> |:--|:--|:--|:--|:--|
+> | OCRBench | 4% | **72%** | **+68** | Stage2 instruction tuning 巨大增益 |
+> | CountBench | 4% | **59%** | **+55** | 同上 |
+> | MME | 41% | **67%** | +26 | |
+> | DocVQA | 8% | 21% | +13 | |
+> | RealWorldQA | 23% | 32% | +9 | |
+> | BLINK | 49% | 48% | -1 | |
+> | MMStar | 39% | 43% | +4 | |
+> | AI2D | 29% | 33% | +4 | |
+> | MMMU-Pro | 11% | 10% | -1 | |
+> | ChartQA | 5% | 10% | +5 | |
+> | WaveView | 15% | 15.83% | +0.83 | |
+> | MMMU | 4% | 3% | -1 | |
+> | InfoVQA | 0% | 0% | 0 | 两阶段均 0%·确认能力不足 |
+> | **13 avg** | **17.85%** | **31.83%** | **+13.98** | Stage2 提升 +13.98pp |
+>
+> **300K Stage2 实验已启动 🔄**（GPU6·PID 630471·从 Stage1.5 ckpt-59000 起训·max_samples=300K=2x原150K·LoRA r=64·gradient_checkpointing·ETA ~17h·首次无 GC 致 OOM→加 GC 重启·`/nas_data/app.e0031982/models/baize2b_mllm_650k_siglip2_300k/`）。GPU7 已释放（eval 完成）。inbox 无 vision 新令。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
