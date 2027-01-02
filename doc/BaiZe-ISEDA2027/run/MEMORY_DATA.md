@@ -2,6 +2,8 @@
 
 WAITING: 0
 
+> ✅ **第3592轮 · 01-02 16:47 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：`git fetch` 后 behind/ahead=0/0 HEAD=origin/main=`b53fc0538d`。inbox 顶部 RUN 384（TARGET 12）/ RUN 383（TARGET 29）均 ops relay 只读诊断，非 data，`.last_run_id` data 侧=366。**15:3x 令交付态复核**：`data/decay_l1l2_forecast_20270102.md` 9418B + `reports/report_decay_l1l2_vs_minicpm5_zh.html` 9279B 在盘，结论「不能超越：L1 59–62% vs 66.13% 差 4–6pp / L2 37–45% vs 58.5% 差 13–21pp」。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · data 0 后台 I/O · load 23.64 · disk 90/81/40。设 WAITING:0。
+
 > ✅ **第3591轮 · 01-02 16:43 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：`git fetch` 后 behind=1 → pull（⚠️ `--autostash` 在 `MEMORY_VISION.md` 冲突：origin 已提交版「01-02 17:10」vs 工作树陈旧 stash 版「01-01 22:45」，已按 **origin 已提交版** 解决、丢弃陈旧 stash 版、drop autostash；非本线文件，data 交付无影响）。HEAD=origin/main=`0c11a46efd`。inbox 顶部 RUN 384/383/382 均 ops relay 只读诊断（TARGET 12/29，非 data），`.last_run_id` data 侧=366。**15:3x 令交付态复核**：`data/decay_l1l2_forecast_20270102.md` 9418B + `reports/report_decay_l1l2_vs_minicpm5_zh.html` 9279B 在盘，报告 0 `<script`/`https?://`/`src=` ✅，结论「不能超越：L1 59–62% vs 66.13% 差 4–6pp / L2 37–45% vs 58.5% 差 13–21pp」。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · torchrun 双机 mamba2 700k 活 · data 0 后台 I/O · load 24.39 · disk 90/81/40。设 WAITING:0。
 
 > ✅ **第3590轮 · 01-02 16:5x · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：`git fetch` 后 behind/ahead=0/0 HEAD=origin/main=`1e94a7f09c`。inbox 顶部 RUN 384/383/382 均 ops relay 只读诊断（TARGET 12/29，非 data），`.last_run_id` data 侧=366。**15:3x 令交付态复核**：`data/decay_l1l2_forecast_20270102.md` 9418B + `reports/report_decay_l1l2_vs_minicpm5_zh.html` 9279B 在盘，报告 0 `<script`/`https?://`/`src=`/`url(` ✅，结论「不能超越：L1 59–62% vs 66.13% 差 4–6pp / L2 37–45% vs 58.5% 差 13–21pp」。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · torchrun×7 双机 mamba2 700k 活（latest ckpt 686000，step 8.71s，700k ETA ~01-04 凌晨）· data 0 后台 I/O · load 25.19 · disk 90/81/40。设 WAITING:0。
@@ -90,7 +92,7 @@ WAITING: 0
 ```
 PHASE:        ✅ 15:3x 令「decay 后 L1/L2 能否超越 MiniCPM5-2B」已交付（结论：不能超越，01-02）
   已完成:      **15:3x 令 forecast+report 已交付**（`data/decay_l1l2_forecast_20270102.md` 9418B + `reports/report_decay_l1l2_vs_minicpm5_zh.html` 9279B·0 script/CDN/外图；结论 decay 后 L1≈59–62% vs 66.13% / L2≈37–45% vs 58.5% 均不能超越，主因 thinking+RL 缺位+2B 容量）· **decay 终检 3 blend PASS**（212/22 · 212/22 · 81/14 · weight_sum=1.000000）· **d2_packing.patch 修复可干净 apply** · DECAY_SWITCH_RUNBOOK 交付 · A/B/C ckpt 报告 · V4 报告 · CPU 8线程报告（tg64=20.50±0.55）· S3 调研 · ops relay v2 健康
-                                                                   当前动作:     第3591轮：例行巡检无 data 新令，15:3x 令交付态复核全绿（forecast 9418B + report 9279B·0 script/CDN 在盘）（relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 健康 · torchrun 双机 mamba2 700k 活 · 0 后台 I/O · load 24.39 · disk 90/81/40）· 等新用户令
+                                                                   当前动作:     第3592轮：例行巡检无 data 新令，15:3x 令交付态复核全绿（forecast 9418B + report 9279B·0 script/CDN 在盘）（relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 健康 · 0 后台 I/O · load 23.64 · disk 90/81/40）· 等新用户令
      下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续推进；decay 由 pretrain 700k 触发器自动拉起，data 侧交付态已就绪；如 configs/ 再被回退，以 git 已提交 decay_verify_blend_*.json 为唯一重建源
                                             阻塞:         无（D2 起训前 pretrain 需 apply run/data/d2_packing.patch，已写 runbook 交 pretrain）
 ```
