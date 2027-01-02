@@ -1,10 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 10:57 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**·六轮复检一致）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 7h45m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·22h53m·GPU4-5=100%/30GB·SFT 训练中·wake3893 10:48 提交·loop log 10:40 有 eval JSON）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 Stage2.0 训练中** 🔄：PID 217905·step 136350/150K（90.9%）·4.6 samples/s·loss~0.5-1.5·ETA ~11:45。GPU6 idle·GPU7=76%/17GB。inbox 无 vision 新令。
-
-> 📌 01-02 09:37 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 6h21m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·GPU4-5=100%/30GB·SFT 训练中）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 Stage2.0 训练中** 🔄：PID 217905·GPU7=20.8GB·step 114350/150K（76.2%）·4.5 samples/s·loss~1.2·ckpt-114000 最新·ETA ~11:50。GPU6 idle（Stage1.5 已完成）。inbox 无 vision 新令。
-
-> 📌 01-02 09:37 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 6h21m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·GPU4-5=100%/30GB·SFT 训练中）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 Stage2.0 训练中** 🔄：PID 217905·GPU7=20.8GB·step 114350/150K（76.2%）·4.5 samples/s·loss~1.2·ckpt-114000 最新·ETA ~11:50。GPU6 idle（Stage1.5 已完成）。inbox 无 vision 新令。
+> 📌 01-02 11:07 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**·七轮复检一致）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 7h52m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·23h·GPU4-5=99-100%/30GB·SFT 训练中）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 Stage2.0 训练中** 🔄：PID 217905·step 139100/150K（92.7%）·4.6 samples/s·loss~0.7-3.2·ETA ~11:46。GPU6 idle·GPU7=88%/20GB。inbox 无 vision 新令。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
