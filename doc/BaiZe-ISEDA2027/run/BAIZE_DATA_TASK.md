@@ -1,5 +1,60 @@
 # BAIZE_DATA_TASK.md
 
+> 🔴 **用户令 · 2027-01-02 15:3x — 审视 decay 数据 + 参考 posttrain 最近实验：评估「decay 后 L1 / L2 能否超越 MiniCPM5-2B」**
+>
+> **用户原话**：「安排 data 审视一下 decay 数据，参考 posttrain 最近的实验，评估一下 decay 后 L1 和 L2 能否超越 MiniCPM5-2B」
+>
+> **为什么现在做（时间压力）**：D1 起训在即 —— pretrain 现 iter ~686k/700k，latest ckpt 684000，**700k ETA ~01-04 凌晨**，自动触发器 `decay_700k_ready()` 已在线（判据 latest==700000 + `iter_0700000/common.pt`，见 `run/BAIZE_PRETRAIN_2B_TASK.md`）。**若结论是「不能 / 差得远」，必须在 D1 起训前把 data 侧可改的东西改完**（改 blend TSV 属 data 交付物），否则 D1+D2 的 ~240B token（D1 200B / D2 37.5B）就白烧了。**要求 01-03 白天出结论**，最迟不迟于 700k 落盘。
+>
+> ### 必须回答的三问
+> 1. decay 数据现在到底是什么（现状审视，只陈述事实）
+> 2. 参考 posttrain 最近实验，这套数据能把 L1 / L2 推到多少（定量预估）
+> 3. 能否超越 MiniCPM5-2B → 否则 data 侧怎么改（可落地）
+>
+> ### 参考基线（已落盘，直接引用，不许另编口径）
+>
+> | 对标 / 现状 | L1 Avg（8 集 harness 口径） | L2 Avg（6 集：gsm8k / math / humaneval / mbpp / bbh / mmlu） | 口径 / 来源 |
+> |:--|--:|--:|:--|
+> | **MiniCPM5-2B（目标线）** | **66.13%** | **58.5%** | llama.cpp GGUF F16 · limit=100 · `run/rl_baize2b_l2_summary.json` → `results.minicpm5_2b_ref`（L1 逐项 arc_c .38 / arc_e .71 / boolq .84 / hellaswag .58 / obqa .38 / piqa .79 / sciq .95 / wino .66；L2 逐项 gsm8k .79 / math .46 / humaneval .70 / mbpp .24 / bbh .87 / mmlu .45） |
+> | BaiZe-2B **pretrain ckpt** L1（llama.cpp GGUF F16 · limit=100 · **同口径**） | 660k **60.87%** / 670k **59.75%** / 680k **59.63%** | — | `run/reports/` L1 GGUF lmeval（同口径可直接比 ⇒ **差 ~6.5pp**） |
+> | BaiZe-2B **pretrain ckpt** L2（无 SFT） | — | 670k **18.17%**（680000 评测进行中） | `.29` L2 autoq |
+> | BaiZe-2B **SFT 后** L2（posttrain · HF transformers direct CPU bf16 · ⚠️ 与 MiniCPM5 口径不同） | — | **best 37.5%**（`sft_balanced_295k_600k` 1ep）· 2ep step4000 **37.33%**（峰值）→ step5000 35.0 → step6000 34.5（**过拟合确认**）· hlr7(lr=7e-5) step6000 35.33 → step6500 34.33（**更差**，已停） | `run/rl_baize2b_l2_summary.json` |
+> | 各维度最好（SFT 后，不同 ckpt 各自峰值） | — | gsm8k **49%** / math **30%** / humaneval **38%** / mbpp **29%** / bbh **74%** / mmlu **36%** | 同上 |
+> | 参照上限（同轮） | — | dsv41_1bit **61.2%**（说明该评测可拉很高） | 同上 |
+>
+> ⚠️ **口径警告（必须在报告里显式写清）**：posttrain 的 L2 是 **HF transformers direct CPU bf16**，MiniCPM5-2B 的 L2 是 **llama.cpp GGUF F16** —— 同模型换口径会有若干 pp 差。所以「能否超越 58.5%」这个判断，**必须先处理口径**：报告要写明是否有同口径（llama.cpp）的 BaiZe L2 数字；没有就给「补测 1 个 ckpt 同口径」的成本 + 复现命令。**L1 侧无此问题**（两边都是 llama.cpp F16 GGUF）。
+
+>
+> ### 任务（逐项可执行，带判据）
+> 1. **decay 数据现状审视（只读，不改）**：把 3 个 blend TSV 的真实成分列全 —— `code/baize-llm/configs/blend_d1_template.tsv`（212 shard / 22 源）、`blend_d1_transition_50_50.tsv`（212 / 22）、`blend_d2_template.tsv`（81 / 14）：
+>    - 逐源：`prop` / `tokens`（`.bin` 字节/4，int32）/ `epoch`（= total_tokens×prop/source_tokens；D1_total≈200B、D2_total≈37.5B）/ 归桶到 D1 计划书 §3.2 的 7 桶（Agentic SFT 25% / Code SFT 20% / Math SFT 15% / Instr SFT 10% / Web PT 15% / Code PT 8% / Math PT 7%）；
+>    - **实际配比 vs 计划书 §3.2 的偏差**（逐桶 实际 vs 目标，>1pp 的偏差必须标出）；
+>    - SFT:PT 实际比（目标 70:30）；D2 是否真含 20% D1 保留数据（防回退）；
+>    - **哪一桶撑不起目标**：结合第 2 项 posttrain 实测（mmlu 36 / math 30 / humaneval 38 / mbpp 29 是短板），指出哪维缺数据、缺格式。
+> 2. **必读 posttrain 最近实验（证据已在盘）**：`run/rl_baize2b_l2_summary.json` + `run/daily-memories-posttrain/2027-01-02.md`。关键事实：① SFT 能带来约 +14pp 量级提升（pretrain 670k L2 18.17% → SFT 后 37.5%），但天花板停在 37.5%，离 58.5% 差 21pp；② **过拟合已确认**（2ep / hlr7 两条线都在 step4000–6000 见顶后回落）；③ 提 lr（hlr7=7e-5）比 2ep（5e-5）更差；④ 逐维度：只有 **mbpp 29% > MiniCPM5 的 24%**（唯一已超越），其余全落后。→ **逐维度算「还差多少 pp」，反推必须在预训练 decay 阶段补什么**（知识面→MMLU、CoT 数学→MATH、指令式代码→HumanEval）。
+> 3. **定量评估：decay 后 L1 / L2 能否超越 MiniCPM5-2B（本令核心，必须给「能/不能 + 差距 pp」）**：
+>    - 给 **三情景（保守 / 基准 / 乐观）× 两条口径**（a. decay 完直接评；b. decay→SFT 后 L2 = 最终可达）；**每个数字必须挂依据**（data 证据 / posttrain 实测 / 计划书 §8 / 文献），不许只写「可能」；
+>    - 对照计划书 **§8.3 的既有预估**（GSM8K 35–45 / MATH 15–25 / HE 45–55 / MBPP 45–55 / MMLU 40–48 / BBH 25–35 / L1 58–60 / TB 5–12）：**它与 posttrain 实测（37.5%）是否一致 / 矛盾**？矛盾以实测为准并说明；
+>    - **明确回答**：L1（66.13% vs 现 59.63%）能否超越？L2（58.5% vs 现 37.5%）能否超越？**若不能 → 给诚实的差距区间（pp）+ 归因**；
+>    - 结论要敢下，不许骑墙。
+> 4. **若不能 → data 侧可落地改法（按优先级排序）**：
+>    - 每条写：`改什么（具体到源 / 桶）｜怎么改（prop / 新增源 / 每源 epoch）｜预期 L2 收益 pp｜风险｜多久能落地｜是否需 pretrain 配合`；
+>    - **硬约束**：S2 期 🚫 不动训练仓；D1 起训 ~01-04 凌晨 ⇒ 只有「01-03 前能交付」的改动才有意义。**必须区分「D1 前能改」与「只能 D2 / 后续」**；
+>    - 不许无证据大改（如无依据翻倍 math SFT）—— 给数字和依据。
+> 5. **交付（3 件）**：
+>    - `run/data/decay_l1l2_forecast_20270102.md`：数据成分表 + 三情景预估表 + 判据 + 改法表（数字齐、可复核）；
+>    - `run/reports/report_decay_l1l2_vs_minicpm5_zh.html`（自包含中文 HTML · 内联 CSS · 0 script/CDN/外链图片）：一句话结论 → 现状 vs 目标 → 逐维度差距 → 三情景表 → 改法 → 口径与局限 → 自查；
+>    - `MEMORY_DATA.md` 顶部一行（一句话结论：「decay 后 L1≈xx% vs 66.13% / L2≈xx% vs 58.5% ⇒ 能/不能，差 xx pp」）+ 本令写入 `daily-memories-data`。
+> 6. **不要编造**：数字必须来自落盘文件或实测；查不到写 `TODO(BLOCKED: 原因)` + 可复现命令；
+> 7. **只读 + 纯 CPU**（`nice -n 19`）：不碰训练仓 / GPU / pretrain 训练 I/O（S2 训练不可被打断）；
+> 8. 交付前自查：逐数字对源（TSV / tokens / JSON）；口径差异写清；结论直接。
+>
+> **纪律**：本令非例行巡检 ⇒ 优先级高于巡检，**WAITING: 0**。
+>
+> ⚠️ 本令若被 data-prep auto-commit 覆盖删除，以 git 历史为准恢复（`git log --oneline -- doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md`）。
+>
+> ---
+
 > 🔴 **用户令 · 2027-01-02 11:4x— 接管并修复 `d2_packing.patch` 语法硬伤（pretrain 实测问题，用户指派 data 线解决）**
 >
 > **用户原话**：「pretrain 说的问题，安排给data去解决。」
