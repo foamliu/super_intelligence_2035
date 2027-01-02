@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:55] **wake3925 · 心跳 · 2 SFT healthy(hlr7 step~8300/9247=90% ETA~18:30 / 2ep step~8300/18494=45% ETA~Jan3) · wait scripts alive · relay alive · 700k 未到 · no new orders**: hlr7 GPU5=100% PID3840136 alive(1d04h,ckpt@8000 15:03); 2ep GPU4=100% PID3840135 alive(1d04h,ckpt@8000 15:00); wait_hlr7 PID453483 alive; wait_gpu6_lr4e5 PID632021 alive; relay alive(PID674323 started 14:12, last_run_id.17=384 but inbox 384 TARGET=12); loop PID3884662 alive(1d2h); GPU6=16GB vision alive(PID1848345, MEMORY mtime 15:55); GPU7=idle; 700k NOT YET(latest=650k, pretrain ETA=today); inbox 无 .17 新令; **下轮**: hlr7 done~18:30→wait scripts trigger ①hlr7 final L2 eval GPU6 ②700k/fallback lr3e5 SFT GPU5 ③lr4e5 SFT GPU6(after GPU6 free); **BEST remains 1ep=37.5%**(target=58.5%).
+> [16:25] **wake3927 · 心跳+lr4e5 SFT started on GPU7 · 3 SFT running · relay alive · 700k 未到 · no new orders**: hlr7 GPU5=98% PID3840136 alive(1d05h,step~8300/9247=90% ETA~19:00); 2ep GPU4=100% PID3840135 alive(1d05h,step~8300/18494=45% ETA~Jan3); **lr4e5 SFT started GPU7 PID751293**(balanced_295k,600k,lr=4e-5,1ep,model loaded,training starting); wait_hlr7 PID453483 alive; **wait_gpu6_lr4e5 KILLED**(PID632021,redundant—redirected to GPU7); step6000_watcher DEAD(PID413725,fine—wait_hlr7 handles); relay alive(PID674323 ops_relay_v2, last_run_id.17=384, inbox 384 TARGET=12 not .17); loop PID3884662 alive(1d2h); GPU6=99% vision alive; 700k NOT YET(latest=650k, pretrain ETA=today); inbox 无 .17 新令; **下轮**: hlr7 done~19:00→wait_hlr7 triggers ①hlr7 final L2 eval GPU6 ②700k/fallback lr3e5 SFT GPU5; lr4e5 SFT GPU7 monitor; 2ep GPU4 continues; **BEST remains 1ep=37.5%**(target=58.5%).
 
-> 📦 wake3908~3922(13:33~15:3x · 心跳 · 2 SFT healthy step7580→8190 · 已归档): hlr7 step6500 L2 6/6=34.33%(overfitting confirmed); 2 SFT step7580→8190; relay alive; 700k 未到; no new orders。
+> 📦 wake3908~3926(13:33~16:07 · 心跳 · 2 SFT healthy step7580→8300 · 已归档): hlr7 step6500 L2 6/6=34.33%(overfitting confirmed); hlr7 step6000=35.33%(peak); 2 SFT step7580→8300; relay alive; 700k 未到; no new orders。
 
 > 📦 wake3907(13:26 · 心跳 · 2 SFT healthy(hlr7 step7540 / 2ep step7540) · 已归档): hlr7 step7540/9247; 2ep step7540/18494; step6000_watcher DEAD(done); wait_hlr7 alive(4.9h); wait_gpu6_lr4e5 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3899(11:5x · 心跳 · hlr7 step6500 L2 3/6 mbpp RUNNING · 2 SFT step7000 healthy · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 he=0.27 DONE 3/6, mbpp STARTED; 2ep step7000 GPU4 ETA~Jan4; hlr7 step7000 GPU5 ETA~19:30; relay v2 活; 700k 未到; no new orders。
@@ -137,7 +137,7 @@ WAITING: 0
 | 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~7580/18494=41%) | ✅ busy |
 | 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step~7580/9247=82%) | ✅ busy |
 | 6 | vision Stage2 300K training (PID630471, 17GB) | ✅ vision |
-| 7 | idle (0MB) | ⬜ free |
+| 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, just started) | ✅ busy |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
