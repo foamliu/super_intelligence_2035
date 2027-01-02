@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [13:26] **wake3907 · 心跳 · 2 SFT healthy(hlr7 step7540 / 2ep step7540) · step6000_watcher DEAD · wait_hlr7 alive · wait_gpu6_lr4e5 alive · relay alive · 700k ETA Jan4 · no new orders**: hlr7 SFT step7540/9247(81.5%) GPU5=100% 12.6s/step ETA~19:30; 2ep SFT step7540/18494(40.8%) GPU4=100% 12.6s/step ETA~Jan4; step6000_watcher PID413725 DEAD(done); wait_hlr7 PID453483 alive(4.9h); wait_gpu6_then_lr4e5 PID632021 alive(started 13:06, waits for hlr7 done+GPU6 free→lr4e5 SFT batch_size=2 on GPU6); relay v2 alive(PID248192 last_run_id=384); loop PID3884662 alive; GPU6=14.6GB/73% vision active; GPU7=idle(0MB); 700k 未到(latest=650k pretrain ETA~Jan4); inbox 无 posttrain 令(RUN384→.12, RUN383→.29); **下轮**: hlr7 done~19:30→wait scripts trigger: ①hlr7 final L2 eval on GPU6 ②700k/fallback lr3e5 SFT on GPU5 ③lr4e5 SFT on GPU6(after eval done); **BEST remains 1ep=37.5%**; lr sweep: 3e-5(fallback) / 4e-5(wait_gpu6 script queued) / 5e-5(BEST 37.5%) / 7e-5(step6500=34.33%, overfitting confirmed).
+> [13:33] **wake3908 · 心跳 · 2 SFT healthy(hlr7 step~7580 / 2ep step~7580) · wait scripts alive · relay alive · 700k ETA Jan4 · no new orders**: hlr7 SFT step~7580/9247(82%) GPU5=100% 12.6s/step ETA~19:30; 2ep SFT step~7580/18494(41%) GPU4=100% 12.6s/step ETA~Jan4; step6000_watcher PID413725 DEAD(done); wait_hlr7_done_then_700k PID453483 alive(5h, waits hlr7 done→hlr7 final L2 eval on GPU6→700k/fallback lr3e5 SFT on GPU5); wait_gpu6_then_lr4e5 PID632021 alive(27min, waits hlr7 done+GPU6 free→lr4e5 SFT bs=2 on GPU6); relay v2 alive(PID248192 last_run_id=384); loop PID3884662 alive; GPU6=17GB/58% vision PID630471 Stage2 training; GPU7=idle(0MB); 700k 未到(latest=650k pretrain ETA~Jan4); inbox 无 posttrain 令(RUN384→.12, RUN383→.29 ssh timeout); **下轮**: hlr7 done~19:30→wait scripts trigger: ①hlr7 final L2 eval on GPU6 ②700k/fallback lr3e5 SFT on GPU5 ③lr4e5 SFT on GPU6(after eval done); **BEST remains 1ep=37.5%**; lr sweep: 3e-5(fallback) / 4e-5(wait_gpu6 script queued) / 5e-5(BEST 37.5%) / 7e-5(step6500=34.33%, overfitting confirmed).
 
-> 📦 wake3905(13:0x · 心跳 · 2 SFT healthy(hlr7 step7430 / 2ep step7430) · lr4e5 DEAD · 已归档): hlr7 step7430/9247; 2ep step7430/18494; lr4e5 DEAD(OOM GPU6); step6000_watcher still alive; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
+> 📦 wake3907(13:26 · 心跳 · 2 SFT healthy(hlr7 step7540 / 2ep step7540) · 已归档): hlr7 step7540/9247; 2ep step7540/18494; step6000_watcher DEAD(done); wait_hlr7 alive(4.9h); wait_gpu6_lr4e5 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3899(11:5x · 心跳 · hlr7 step6500 L2 3/6 mbpp RUNNING · 2 SFT step7000 healthy · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 he=0.27 DONE 3/6, mbpp STARTED; 2ep step7000 GPU4 ETA~Jan4; hlr7 step7000 GPU5 ETA~19:30; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3898(12:0x · 心跳 · hlr7 step6500 L2 2/6 humaneval RUNNING · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 DONE humaneval RUNNING; 2ep step7000 GPU4; hlr7 step7000 GPU5; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3894(11:01 · hlr7 step6000 L2 6/6=35.33% + step6500 eval started + heartbeat · 已归档): hlr7 step6000 6/6=35.33%; 2ep step6000 6/6=34.5%(过拟合); step6500 L2 started GPU6; 2 SFT healthy; relay v2 活; 700k 未到; no new orders。
@@ -132,10 +132,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step7320/18494=39.6%) | ✅ busy |
-| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step7320/9247=79.2%) | ✅ busy |
-| 6 | **balanced_295k_600k_lr4e5 SFT**(PID620315, lr=4e-5, 1ep, step1/9247, NEW) | ✅ busy |
-| 7 | vision MLLM training (99%) | ✅ vision |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~7580/18494=41%) | ✅ busy |
+| 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step~7580/9247=82%) | ✅ busy |
+| 6 | vision Stage2 300K training (PID630471, 17GB) | ✅ vision |
+| 7 | idle (0MB) | ⬜ free |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
