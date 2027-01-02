@@ -3,8 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [16:56] **wake3930 · 心跳 · 3 SFT healthy · hlr7 ETA~19:25 · 700k NOT YET · no new orders**: hlr7 GPU5 step8530/9247=92% loss=0.32 12.6s/step ETA~19:25; 2ep GPU4 step8550/18494=46% loss=1.27 12.6s/step ETA~Jan4; lr4e5 GPU7 step130/9247=1.4% loss=0.75 12.7s/step ETA~Jan4; wait_hlr7 PID453483 alive; relay alive(last_run_id.17=384, inbox RUN383/384=harness.29 not posttrain); loop PID3884662 alive; GPU6=77% vision alive; **700k NOT YET** (latest=650k; pretrain iter~686k/700k ETA~Jan4); inbox 无 .17 新令; **下轮**: hlr7 done~19:25→wait_hlr7 triggers ①hlr7 final L2 eval GPU6 ②700k not arrived→6h timeout→fallback 600k lr3e5 SFT GPU5; lr4e5+2ep continue; **BEST remains 1ep=37.5%**(target=58.5%).
+> [17:03] **wake3931 · 心跳 · 3 SFT healthy · hlr7 ETA~19:25 · 700k NOT YET · no new orders**: hlr7 GPU5 step8570/9247=92.7% loss=0.14 12.6s/step ETA~19:25; 2ep GPU4 step8590/18494=46.4% loss=0.52 12.6s/step ETA~Jan4; lr4e5 GPU7 step160/9247=1.7% loss=0.39 12.7s/step ETA~Jan4; wait_hlr7 PID453483 alive; relay alive(last_run_id.17=384, inbox RUN383/384=harness.29 not posttrain); loop PID3884662 alive(1d05h); GPU6=86% vision alive; **700k NOT YET** (latest=650k; pretrain iter~686k/700k ETA~Jan4); inbox 无 .17 新令; **下轮**: hlr7 done~19:25→wait_hlr7 triggers ①hlr7 final L2 eval GPU6 ②700k not arrived→6h timeout→fallback 600k lr3e5 SFT GPU5; lr4e5+2ep continue; **BEST remains 1ep=37.5%**(target=58.5%).
 
+> 📦 wake3930(16:56 · 心跳 · 3 SFT healthy step8530/8550/130 · 已归档): hlr7 92%, 2ep 46%, lr4e5 1.4%; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3928(16:35 · 心跳 · 3 SFT healthy step8430/8450/30 · 已归档): hlr7 91%, 2ep 46%, lr4e5 0.3%; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 
 > 📦 wake3907(13:26 · 心跳 · 2 SFT healthy(hlr7 step7540 / 2ep step7540) · 已归档): hlr7 step7540/9247; 2ep step7540/18494; step6000_watcher DEAD(done); wait_hlr7 alive(4.9h); wait_gpu6_lr4e5 alive; relay alive; 700k 未到; no new orders。
