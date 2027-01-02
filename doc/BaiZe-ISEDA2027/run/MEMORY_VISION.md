@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 13:52 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·本轮复检确认**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·10h37m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费 TARGET:17 RUN·log 1 行无报错）。5 线全活：posttrain（PID 3884662·25.8h·log 13:51·GPU4-5=30GB/99%·2 SFT runs healthy·hlr7 step7640/9247 ETA~19:20·BEST 1ep=37.5%）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d18h）。300K Stage2 训练中（PID 630471·GPU6=82%/22GB·从 Stage1.5 ckpt-59000 起训·max_samples=300K）。
+> 📌 01-02 14:00 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·本轮复检确认**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·10h49m·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费 TARGET:17 RUN·log 1 行无报错）。5 线全活：posttrain（PID 3884662·26h·log 13:54·GPU4-5=30GB/100%·2 SFT runs healthy·hlr7 step7640/9247 ETA~19:20·BEST 1ep=37.5%）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d19h）。300K Stage2 训练中（PID 630471·55min·GPU6=20GB/68%·从 Stage1.5 ckpt-59000 起训·max_samples=300K）。
 >
 > **650k+SigLIP2 pipeline 全部完成 ✅**（Stage1.5 eval + Stage2 eval 均已落盘）：
 > | Benchmark | Stage1.5 | Stage2 | Δ(S2-S1.5) | 说明 |
