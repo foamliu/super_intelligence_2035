@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-02 22:01 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·7h48m·tag=17·last_run_id=384=inbox max·无待消费。posttrain PID 3884662·1d09h·GPU4=100%/30GB·GPU7=100%/35GB(SFT coldstart PID 751293)·GPU5=idle。300K Stage2 PID 630471·9h·GPU6=76%/24GB·step~88800/300K=29.6%·ETA ~Jan 3 18:00。inbox 无 vision 新令。
+
 > 📌 01-02 21:50 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：ops relay-17 PID 674323·ppid=1·etime 7h27m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN·relay 进程存活且 poll 正常。posttrain loop PID 3884662·ppid=1·**未停**·1d09h·GPU4=100%/30GB·GPU5=idle·cline 活跃·MEMORY 最后提交 wake3962(01-02 21:4x)。vision loop PID 1848345 活跃·GPU6=70%/12GB·GPU7=100%/35GB。300K Stage2 step 88800/300K=29.6%·2.9 s/s·loss 0.21·ETA ~Jan 3 18:00。inbox 无 vision 新令。
 
 > 📌 01-02 21:45 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检 .17 ops relay 状态不变——PID 674323·ppid=1·etime 7h19m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·ppid=1·**未停**·1d09h·GPU4=100%/30GB·GPU5=idle·last_push=1798895593(有效epoch)·MEMORY 最后提交 wake3961(01-02 21:31)。vision loop PID 1848345 活跃·GPU6=71%/22GB·GPU7=100%/35GB。5 线全活（pretrain 21:32 / data 21:30 / harness 21:30 / vision 21:29 / posttrain 21:27）。`.12` relay last_run_id=382(落后2条·383 TARGET:29 / 384 TARGET:12·但 .12 agent loops 活跃·非紧急)。300K Stage2 训练中。inbox 无 vision 新令。
