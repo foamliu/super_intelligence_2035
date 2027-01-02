@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>decay 后 L1/L2 能否超越 MiniCPM5-2B · 评估报告</title>
+<style>
+:root{--bg:#0f1420;--panel:#171e2e;--panel2:#1e2738;--fg:#e6ebf4;--muted:#93a0b4;--line:#2a3448;--acc:#4da3ff;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;line-height:1.65;padding:24px;}
+h1{font-size:1.5rem;margin-bottom:4px;}
+h2{font-size:1.15rem;margin:28px 0 12px;color:var(--acc);border-left:4px solid var(--acc);padding-left:10px;}
+h3{font-size:1rem;margin:18px 0 8px;color:#cfe0ff;}
+p{margin:8px 0;color:var(--fg);}
+.muted{color:var(--muted);font-size:.85rem;}
+.concl{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:8px;padding:16px 20px;margin:16px 0;font-size:1.05rem;}
+.concl b{color:var(--bad);}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.88rem;background:var(--panel);border-radius:8px;overflow:hidden;}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:center;}
+th{background:var(--panel2);color:#cfe0ff;font-weight:600;}
+td:first-child,th:first-child{text-align:left;}
+.good{color:var(--good);font-weight:600;}
+.bad{color:var(--bad);font-weight:600;}
+.warn{color:var(--warn);font-weight:600;}
+.ok{color:var(--good);}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;}
+.tag.a{background:#1e3a5f;color:#8ec5ff;}
+.tag.b{background:#3a2a1e;color:#ffc98e;}
+.tag.c{background:#2a1e3a;color:#d0b3ff;}
+.warnbox{background:#2a2210;border:1px solid #5a4a1a;border-radius:8px;padding:12px 16px;margin:12px 0;font-size:.9rem;}
+ul,ol{margin:8px 0 8px 22px;}
+li{margin:4px 0;}
+.check{list-style:none;margin-left:0;}
+.check li{padding-left:22px;position:relative;}
+.check li:before{content:"✅";position:absolute;left:0;}
+.foot{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;}
+</style>
+</head>
+<body>
+
+<h1>decay 后 L1 / L2 能否超越 MiniCPM5-2B</h1>
+<p class="muted">评估报告 · 2027-01-02 · data 线 · 依据：3 个 decay blend TSV + <code>rl_baize2b_l2_summary.json</code> + <code>DECAY_D1D2_PLAN.md</code> §3.2/§8.3 + posttrain 最近实验</p>
+
+<div class="concl">
+一句话结论：<b>不能超越</b>。<br>
+decay 后 L1 ≈ 59–62%（vs MiniCPM5-2B <b>66.13%</b>，差 <b>4–6pp</b>）；L2 ≈ 37–45%（vs <b>58.5%</b>，差 <b>13–21pp</b>）。<br>
+主因不是 decay 数据配比，而是 <b>thinking + RL 缺位 + 2B 容量上限</b>——posttrain 已用 30+ 套 SFT 配方撞 37.5% 天花板并确认过拟合，data 侧 D1 前可做的改动预期收益 ≤5pp，抹不平差距。
+</div>
+
+<h2>① 现状 vs 目标（硬差距）</h2>
+<table>
+<tr><th>指标</th><th>BaiZe 现状</th><th>MiniCPM5-2B 目标</th><th>差距</th><th>能否超越</th></tr>
+<tr><td>L1 Avg（8 集 · llama.cpp GGUF F16）</td><td>680k = 59.63%（660k 60.87 / 670k 59.75）</td><td>66.13%</td><td class="bad">−6.5pp</td><td class="bad">不能</td></tr>
+<tr><td>L2 Avg（6 集 · pretrain 无 SFT）</td><td>670k = 18.17% / 680k = 20.17%</td><td>58.5%</td><td class="bad">−40pp</td><td class="bad">不能</td></tr>
+<tr><td>L2 Avg（SFT 后 · best）</td><td>37.5%（天花板，过拟合确认）</td><td>58.5%</td><td class="bad">−21pp</td><td class="bad">不能</td></tr>
+</table>
+<p class="muted">口径警告：MiniCPM5 L2=58.5% 是 llama.cpp GGUF F16；BaiZe SFT 37.5% 是 HF transformers direct CPU bf16；BaiZe pretrain 18.17% 是 .29 L2 autoq。三口径不同，但同口径下 SFT 天花板即 37.5%（<code>rl_baize2b_l2_summary.json.base</code>=23.5% → SFT best 37.5%），离 58.5% 差 21pp 是硬数字。</p>
+
+<h2>② 逐维度差距（MiniCPM5 vs BaiZe SFT 峰值）</h2>
+<table>
+<tr><th>维度</th><th>MiniCPM5-2B</th><th>BaiZe SFT 峰值</th><th>差距 pp</th><th>判定</th></tr>
+<tr><td>gsm8k</td><td>79%</td><td>49%</td><td class="bad">−30</td><td>落后</td></tr>
+<tr><td>math</td><td>46%</td><td>30%</td><td class="bad">−16</td><td>落后</td></tr>
+<tr><td>humaneval</td><td>70%</td><td>38%</td><td class="bad">−32</td><td>落后</td></tr>
+<tr><td>mbpp</td><td>24%</td><td>29%</td><td class="good">+5</td><td>✅ 唯一超越</td></tr>
+<tr><td>bbh</td><td>87%</td><td>74%</td><td class="bad">−13</td><td>落后</td></tr>
+<tr><td>mmlu</td><td>45%</td><td>36%</td><td class="bad">−9</td><td>落后</td></tr>
+</table>
+
+<h2>③ 三情景预估</h2>
+<h3>L1（llama.cpp GGUF F16 · limit=100）</h3>
+<table>
+<tr><th>情景</th><th>decay 后 L1</th><th>vs 66.13%</th><th>依据</th></tr>
+<tr><td>保守</td><td>58–59%</td><td class="bad">−7~8pp</td><td>D1 SFT 70% 高 + 退火高 LR，冲击 L1 常识</td></tr>
+<tr><td>基准</td><td>59–61%</td><td class="bad">−5~7pp</td><td>D1 30% PT 维持；计划书 §8.3 预估 58–60%</td></tr>
+<tr><td>乐观</td><td>61–62%</td><td class="bad">−4~5pp</td><td>历史 L1 峰值 650k=61.75%</td></tr>
+</table>
+<h3>L2（两条口径）</h3>
+<table>
+<tr><th>情景</th><th>a. decay 完直接评</th><th>b. decay→SFT</th><th>vs 58.5%</th></tr>
+<tr><td>保守</td><td>22–25%</td><td>35–37%</td><td class="bad">−21~24pp</td></tr>
+<tr><td>基准</td><td>30–35%</td><td>37–42%</td><td class="bad">−16~21pp</td></tr>
+<tr><td>乐观</td><td>37–40%</td><td>42–45%</td><td class="bad">−13~16pp</td></tr>
+</table>
+
+<div class="warnbox">
+<b>与计划书 §8.3 对照</b>：§8.3 对 code 类过度乐观（HumanEval 预期 45–55% vs 实测 38%、MBPP 预期 45–55% vs 实测 29%），对 BBH 严重低估（预期 25–35% vs 实测 74%）。<b>以实测为准</b>——code 类才是真短板。
+</div>
+
+<h2>④ decay 数据现状（归 7 桶）</h2>
+<table>
+<tr><th>桶</th><th>目标</th><th>实际 D1</th><th>偏差</th></tr>
+<tr><td>Agentic SFT</td><td>0.25</td><td>0.25</td><td class="good">0</td></tr>
+<tr><td>Code SFT</td><td>0.20</td><td>0.20</td><td class="good">0</td></tr>
+<tr><td>Math SFT</td><td>0.15</td><td>0.15</td><td class="good">0</td></tr>
+<tr><td>Instr SFT</td><td>0.10</td><td>0.10</td><td class="good">0</td></tr>
+<tr><td>Web PT</td><td>0.15</td><td>0.15</td><td class="good">0</td></tr>
+<tr><td>Code PT</td><td>0.08</td><td>0.08</td><td class="good">0</td></tr>
+<tr><td>Math PT</td><td>0.07</td><td>0.07</td><td class="good">0</td></tr>
+<tr><td><b>SFT:PT</b></td><td><b>70:30</b></td><td><b>70:30</b></td><td class="good">0</td></tr>
+</table>
+<p class="muted">D1 配比与计划书 §3.2 零偏差（22 源 / prop=1.000000）。D2 真含 20% D1 保留数据（agenttrove 0.06 + agent2609 0.04 + opencode 0.05 + openmath 0.05 = 0.20）✅。</p>
+
+<h2>⑤ data 侧可落地改法（按优先级）</h2>
+<table>
+<tr><th>优先级</th><th>改什么</th><th>怎么改</th><th>预期 L2 收益</th><th>风险</th><th>窗口</th></tr>
+<tr><td>P0-1</td><td>HumanEval（−32pp）</td><td>OpenCodeReasoning 0.15→0.13，Magicoder 0.03→0.05（instruction-code 型）</td><td>+3~5pp</td><td class="good">低</td><td>D1 前</td></tr>
+<tr><td>P0-2</td><td>math（−16pp）</td><td>降 MetaMathQA(0.03) 换更高质 CoT</td><td>+2~3pp</td><td class="warn">中</td><td>D1 前</td></tr>
+<tr><td>P1-1</td><td>MMLU（−9pp）</td><td>知识面，D1 web PT 15% 不足以补</td><td>+1~2pp</td><td class="good">低</td><td>S3</td></tr>
+<tr><td>P1-2</td><td>真正收口</td><td>thinking 轨迹 SFT 数据 + RL 可验证题交 posttrain</td><td class="good">决定性</td><td>—</td><td>后续</td></tr>
+</table>
+<div class="warnbox">
+<b>诚实结论</b>：data 侧 D1 前可改（P0）预期总收益 ≤5pp，<b>无法抹平 13–21pp 差距</b>。差距主因是 thinking+RL 缺位 + 2B 容量，靠改配比无解。<b>不建议</b>为撑指标无证据大改（如翻倍 math SFT）——posttrain 已证伪该路线（过拟合）。
+</div>
+
+<h2>⑥ 口径与局限</h2>
+<ul>
+<li>L2 三口径不混比：llama.cpp GGUF F16（MiniCPM5 58.5%）/ HF transformers direct CPU bf16（BaiZe SFT 37.5%）/ .29 L2 autoq（BaiZe pretrain 18.17%）。</li>
+<li>「各维峰值」取自不同 ckpt，非单 ckpt 同时达到，实际单 ckpt l2_avg 更低（best 37.5% 已是单 ckpt 峰值）。</li>
+<li>三情景为预估，非实测；数字依据已在表内标注，取不到处不编造。</li>
+<li>本报告只评估 decay 数据 vs MiniCPM5；thinking SFT + RL 的收口属 posttrain，非 data 单侧可解。</li>
+</ul>
+
+<h2>⑦ 自查清单</h2>
+<ul class="check">
+<li>三 blend 成分归桶逐源核对，prop 和 = 1.000000</li>
+<li>配比 vs §3.2 偏差 = 0；SFT:PT = 70:30 = 目标</li>
+<li>D2 真含 20% D1 保留数据</li>
+<li>数字追 <code>rl_baize2b_l2_summary.json</code> + <code>MEMORY_PRETRAIN_2B.md</code></li>
+<li>口径差异显式标注（三口径）</li>
+<li>结论直接（不能超越 + 差距 pp + 归因），不骑墙</li>
+<li>纯 CPU / 只读，未碰训练仓 / GPU / pretrain I/O</li>
+</ul>
+
+<div class="foot">data 线 · 2027-01-02 · 自包含 HTML（内联 CSS / 0 script / 0 CDN / 0 外链图片）</div>
+</body>
+</html>
