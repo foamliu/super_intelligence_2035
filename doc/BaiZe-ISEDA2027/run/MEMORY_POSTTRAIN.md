@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:0x] **wake3952 · heartbeat · hlr7 final L2 MATH=28% DONE humaneval RUNNING · 2ep 51.0% · lr4e5 10.8% · 700k NOT YET · no new orders**: hlr7 final L2 eval on GPU6 (GSM8K=38% DONE, MATH=28% DONE@19:54, humaneval PID892387 RUNNING since 19:54; wait_hlr7 auto-continues to mbpp/bbh/mmlu); 2ep GPU4 step9430/18494=51.0%(epoch2/2) 12.6s/step ETA~Jan4 03:40; lr4e5 GPU7 step1000/9247=10.8%(ckpt-1000 saved) 12.6s/step ETA~Jan4 01:00; wait_hlr7 PID453483 alive(check 3/36 700k, GPU5 free waiting); GPU5 idle(4MB); relay v2 alive(PID674323 last_run_id.17=384); vision.17 alive(opencode PID895924 GPU6+7); **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: hlr7 final L2 6/6 progress; 2ep+lr4e5 continue; 700k check; **BEST remains balanced_295k_600k_1ep=37.5%**(target=58.5% MiniCPM5-2B).
+> [20:1x] **wake3953 · heartbeat · hlr7 final L2 humaneval RUNNING(11min) · 2ep 51.2% · lr4e5 11.1% · 700k NOT YET · no new orders**: hlr7 final L2 eval on GPU6 (GSM8K=38% DONE, MATH=28% DONE, humaneval PID892387 RUNNING 11min; wait_hlr7 auto-continues to mbpp/bbh/mmlu); 2ep GPU4 step9460/18494=51.2%(epoch2/2) 12.6s/step ETA~Jan4 03:40; lr4e5 GPU7 step1030/9247=11.1% 12.6s/step ETA~Jan4 01:00; wait_hlr7 PID453483 alive(check 700k, GPU5 free waiting); GPU5 idle(4MB); relay v2 alive(PID674323 last_run_id.17=384); vision.17 alive(PID630471 GPU6+7); **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: hlr7 final L2 6/6 progress; 2ep+lr4e5 continue; 700k check; **BEST remains balanced_295k_600k_1ep=37.5%**(target=58.5% MiniCPM5-2B).
 
-> 📦 wake3951(19:5x · hlr7 final L2 GSM8K=38% MATH generating · 2ep 50.8% · 已归档): hlr7 final GSM8K=38% DONE; MATH generating; 2ep 50.8%; lr4e5 10.5%; 700k 未到; no new orders。
+> 📦 wake3952(20:0x · hlr7 final L2 MATH=28% DONE humaneval RUNNING · 2ep 51.0% · lr4e5 10.8% · 已归档): hlr7 final GSM8K=38% DONE; MATH=28% DONE; humaneval RUNNING; 2ep 51.0%; lr4e5 10.8%; 700k 未到; no new orders。
 > 📦 wake3949(19:39 · hlr7 final L2 GSM8K generating · 已归档): hlr7 final L2 GSM8K PID874679 13min generating; 2ep 50.4%; lr4e5 9.8%; 700k 未到; no new orders。
 > 📦 wake3948(19:3x · hlr7 SFT DONE→final L2 eval STARTED · 已归档): hlr7 SFT DONE@19:27; hlr7 final L2 GSM8K started GPU6; 2ep 50.2%; lr4e5 9.4%; 700k 未到; no new orders。
 > 📦 wake3928~3946(16:35~19:06 · 心跳 · 已归档): hlr7 91→99.8%; 2ep 46→49.7%; lr4e5 0.3→8.9%; step6500 L2 6/6=34.33%(overfitting); l2_summary updated(+5 entries); step_9000 ckpt saved; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
@@ -135,9 +135,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~9400/18494=50.8%) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~9460/18494=51.2%) | ✅ busy |
 | 5 | idle (wait_hlr7 PID453483 will start 700k SFT here when available) | ⬜ idle |
-| 6 | vision Stage2 300K training (PID630471, ~11GB) + hlr7 final L2 MATH eval (PID884408, sharing) | ✅ shared |
+| 6 | vision Stage2 300K training (PID630471, ~17GB) + hlr7 final L2 humaneval eval (PID892387, sharing) | ✅ shared |
 | 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, step~970/9247=10.5%) | ✅ busy |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
