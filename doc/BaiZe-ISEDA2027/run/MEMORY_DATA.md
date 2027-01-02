@@ -79,7 +79,7 @@ WAITING: 0
 ```
 PHASE:        🔴 12-28 令「decay D1+D2 数据就绪终检 + 收尾补齐」4 项全交付（01-01）
   已完成:      **decay 终检 3 blend PASS**（blend_d1_template 212shard/22源 · blend_d1_transition_50_50 212/22 · blend_d2_template 81/14 · weight_sum=1.000000 · 0 incomplete · `run/data/decay_verify_20270101.json`）· **multihop/nolima 已模板化闭环**（636.2M tok 含 5任务×5长度）· **d2_packing.patch 修复为可干净 apply**（git apply --check PASS）· **DECAY_SWITCH_RUNBOOK.md 交付** · A/B/C ckpt 报告 12-22 ✅ · V4 报告 12-27 ✅ · CPU 8线程报告 12-27 ✅（tg64=20.50±0.55 复现 #1355 21）· S3 调研 · D1+D2 全部完成 · 1-bit UD-IQ1_S(232.98GB) · CPU 微调调研 12-19 · ops relay v2 健康
-                          当前动作:     第3512轮：例行巡检全绿（HEAD==origin/main · 3 blend TSV prop_sum=1.0 无回退 · relay v2 693857/data loop 394873/pretrain loop 858830 ppid=1 健康 · pretrain ckpt 682000/700000 活 step 7.94-9.90s · 6 交付文件在盘 · 0 后台 I/O）· 等新用户令
+                          当前动作:     第3515轮：例行巡检全绿（origin/main 已随他线前移 · 3 blend TSV prop_sum=1.0 无回退 · relay v2 693857/data loop 394873/pretrain loop 1082842 ppid=1 健康 · pretrain ckpt 682000/700000 活 step 8.52s · 6 交付文件在盘 · 0 后台 I/O）· 等新用户令
     下一步:       等新 data 用户令；S3 分词等 S2 完成(~2027-01-03)后恢复；P0×2（Skill 任务匹配筛选 + 每软件 SFT 污染隔离）可后续推进；decay 由 pretrain 700k 触发器自动拉起，data 侧交付态已就绪；如 configs/ 再被回退，以 git 已提交 decay_verify_blend_*.json 为唯一重建源
                                             阻塞:         无（D2 起训前 pretrain 需 apply run/data/d2_packing.patch，已写 runbook 交 pretrain）
 ```
