@@ -3,7 +3,7 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [15:1x] **wake3918 · 心跳 · 2 SFT healthy(hlr7 step8000/9247=87% ETA~18:00 / 2ep step8000/18494=43% ETA~Jan4) · wait scripts alive · relay alive · 700k ETA Jan4 · no new orders**: hlr7 GPU5=99% PID3840136 28.3h alive; 2ep GPU4=100% PID3840135 28.3h alive; step8000 ckpt both saved~15:00; wait_hlr7 PID453483 alive(6.7h); wait_gpu6_lr4e5 PID632021 alive(2.1h); relay v2 alive(PID674323 last_run_id=384); loop PID3884662 alive(1d2h); GPU6=18.9GB vision 75%; GPU7=idle; pretrain iter~686k latest ckpt=684k ETA 700k~Jan4; inbox empty(无 posttrain 令); **下轮**: hlr7 done~18:00→wait scripts trigger ①hlr7 final L2 eval GPU6 ②700k/fallback lr3e5 SFT GPU5 ③lr4e5 SFT GPU6(after GPU6 free); **BEST remains 1ep=37.5%**(target=58.5%).
+> [15:2x] **wake3919 · 心跳 · 2 SFT healthy(hlr7 step8080/9247=87% ETA~18:30 / 2ep step8100/18494=44% ETA~Jan4) · wait scripts alive · relay alive · 700k ETA Jan4 · no new orders**: hlr7 GPU5=100% PID3840136 alive; 2ep GPU4=100% PID3840135 alive; wait_hlr7 PID453483 alive; wait_gpu6_lr4e5 PID632021 alive; relay v2 alive(PID674323 ppid=1 last_run_id=384); loop PID3884662 alive(1d2h); GPU6=76% vision; GPU7=idle; 700k NOT YET(latest=650k); inbox RUN384 TARGET=12(非.17); **下轮**: hlr7 done~18:30→wait scripts trigger ①hlr7 final L2 eval GPU6 ②700k/fallback lr3e5 SFT GPU5 ③lr4e5 SFT GPU6(after GPU6 free); **BEST remains 1ep=37.5%**(target=58.5%).
 
 > 📦 wake3908~3917(13:33~14:58 · 心跳 · 2 SFT healthy step7580→8000 · 已归档): hlr7 step6500 L2 6/6=34.33%(overfitting confirmed); 2 SFT step7580→8000; relay alive; 700k 未到; no new orders。
 
