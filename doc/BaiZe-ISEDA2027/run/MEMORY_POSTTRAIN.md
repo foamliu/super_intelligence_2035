@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [01:10] **wake3974 · heartbeat · 2ep step10880(59%) · lr4e5 step2440(26%) · GPU5 idle · 700k NOT YET · no new orders**: 2ep GPU4 PID3840135 step10880/18494(59%) 12.6s/step ETA~Jan4 03:30; lr4e5 GPU7 PID751293 step2440/9247(26%) 12.7s/step ETA~Jan4 01:00; **GPU5 idle** available for new experiment; **BEST = sft_balanced_295k_600k_2ep_step4000 = 37.3%** (target=58.5% MiniCPM5-2B, gap=21.2pp); 36 L2 entries in summary; 2ep overfitting confirmed(step4000=37.3>5000=35.0>6000=34.5); 650k<600k(31.8%<37.5%); relay alive(PID979519,last_run_id.17=380); vision.17 alive; **700k NOT YET**(latest=650k, pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 2ep→DONE(~Jan4)→final L2 eval; lr4e5→DONE(~Jan4)→L2 eval; 700k→wait; GPU5 可开新实验.
+> [01:35] **wake3975 · heartbeat + GPU5 新实验起跑(NuminaMath 150k+OH 50k) · 3 SFT 并行 · 700k NOT YET · no new orders**: 2ep GPU4 PID3840135 step~11000/18494(59%) ETA~Jan4 03:30; lr4e5 GPU7 PID751293 step~2500/9247(27%) ETA~Jan4 01:00; **GPU5 NEW: numina150k_oh50k SFT PID1092231 step1/6250 18.2s/step ETA~Jan5** (600k base, lr=5e-5, 1ep, save@500; NuminaMath=860k diverse math CoT subsampled 150k + OpenHermes 50k general; zero code data — code SFT hurts humaneval); **BEST = 37.3%** (2ep step4000, target=58.5%, gap=21.2pp); biggest gaps vs MiniCPM5-2B: GSM8K 34→79(45pp), HumanEval 28→70(42pp); 36 L2 entries; relay alive(PID979519,last_run_id.17=380); 700k NOT YET(latest=650k, pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 2ep→DONE(~Jan4)→final L2; lr4e5→DONE(~Jan4)→L2; numina→step500→L2 smoke; 700k→wait.
+
+> 📦 wake3974(01:10 · heartbeat · 2ep 59% lr4e5 26% GPU5 idle · 已归档): 2ep step10880(59%); lr4e5 step2440(26%); GPU5 idle; BEST=37.3%; 700k NOT YET; no new orders.
 
 > 📦 wake3973(00:52 · heartbeat · lr4e5 step1500 L2 6/6 DONE=33.0% · 已归档): 2ep step10500(57%); lr4e5 step2000(22%); lr4e5 step1500 L2 DONE=33.0%(gsm24/math20/he31/mbpp13/bbh72/mmlu38); l2_summary updated; relay alive; 700k 未到; no new orders。
 
