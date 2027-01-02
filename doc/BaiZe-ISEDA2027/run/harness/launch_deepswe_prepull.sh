@@ -19,12 +19,20 @@ fi
 
 echo "== DeepSWE image pre-pull == tasks_root=$TASKS_ROOT parallel=$MAX_PARALLEL log=$LOGFILE"
 
-# 1) Collect unique images (only dirs that actually contain a task.toml).
+# 1) Collect unique images from TWO sources:
+#    (a) task.toml `docker_image = "..."`  (docker-image-based environments)
+#    (b) Dockerfile `FROM public.ecr.aws/...`  (Dockerfile-based environments;
+#        buildkit cannot reach public.ecr.aws directly, so the base image must be
+#        pre-pulled via `docker pull` which uses the daemon proxy).
 mapfile -t IMAGES < <(
-  find "$TASKS_ROOT" -mindepth 2 -maxdepth 2 -name task.toml -print0 2>/dev/null \
-    | xargs -0 grep -h '^docker_image = ' 2>/dev/null \
-    | sed -E 's/^docker_image = "([^"]+)".*/\1/' \
-    | sort -u
+  {
+    find "$TASKS_ROOT" -mindepth 2 -maxdepth 2 -name task.toml -print0 2>/dev/null \
+      | xargs -0 grep -h '^docker_image = ' 2>/dev/null \
+      | sed -E 's/^docker_image = "([^"]+)".*/\1/'
+    find "$TASKS_ROOT" -name Dockerfile -print0 2>/dev/null \
+      | xargs -0 grep -h '^FROM public.ecr.aws' 2>/dev/null \
+      | awk '{print $2}'
+  } | sort -u
 )
 
 TOTAL="${#IMAGES[@]}"
