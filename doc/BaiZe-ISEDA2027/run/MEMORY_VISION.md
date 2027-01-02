@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-03 01:37 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检 relay-17 PID 979519·ppid=1·etime ~2h·`.last_run_id.17`=380·hostname=s0pgpuap12（非 *17，但 tag=17 正确·无多余 tag 文件）。posttrain loop PID 3884662 **存活**·GPU4=30GB（**未停**·2ep step10500/lr4e5 step2000·最近提交 23:54 wake3971）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 114000/300K=38%·ETA~Jan 3 18:00。inbox 无 vision 新令。
+
 > 📌 01-03 00:15 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime ~1h55m·`.last_run_id.17`=380·inbox max=384（TARGET:17 无待消费·384=TARGET:12 已由 .12 relay 执行）。posttrain loop PID 3884662 **存活**·GPU4=92%/30GB（**未停**）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 114000/300K=38%·2.9 s/s·loss ~0.5-1.0·ETA~Jan 3 18:00。inbox 无 vision 新令。
 
 > 📌 01-02 23:57 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：**三次复检 relay-17 健康** — PID 979519·ppid=1·etime ~1h41m·`.last_run_id.17`=384=inbox max·无待消费。**5 线全活（git 提交 23:45–23:54）**：pretrain 23:45（ckpt 688000）、data 23:5x（wake3685）、harness 23:52（TB4.0/ADB/DeepSWE）、posttrain 23:54（wake3971·2ep step10000 56.3%·GPU4=100%/30GB·GPU5=4.9GB/40%·PID 3884662·1d11h）、vision PID 1848345。⚠️ **infra**：SSH .17→.12/.29 均超时（网络分区），不影响 loop（走 NFS+git）；.12 relay `.last_run_id.12`=382 mtime Jan 1 17:59（疑似 stale，但 pretrain/data loop 经 git 确认存活）。inbox 无 vision 新令。
