@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 13:05 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验已启动 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费）。posttrain loop 活跃（PID 3884662·GPU4-5=30GB/100%·SFT 训练中）。vision loop 活跃（PID 1848345）。
+> 📌 01-02 13:28 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费）。posttrain loop 活跃（PID 3884662·GPU4-5=30GB/100%·SFT 训练中）。vision loop 活跃（PID 1848345）。300K Stage2 训练中（PID 630471·25min elapsed·GPU6=64%/22GB·ETA ~17h）。
 >
 > **650k+SigLIP2 pipeline 全部完成 ✅**（Stage1.5 eval + Stage2 eval 均已落盘）：
 > | Benchmark | Stage1.5 | Stage2 | Δ(S2-S1.5) | 说明 |
