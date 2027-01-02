@@ -1,16 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 22:42 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：独立复检确认 relay-17 PID 979519·ppid=1·etime 30min·HOSTTAG=17（IP 修正 hostname `s0pgpuap12`→17）·`.last_run_id.17`=384=inbox max·无待消费·日志仅 startup 行（正常：first inbox RUN 384 TARGET:12 非 .17 且已消费）。posttrain loop PID 3884662·ppid=1·**存活**·opencode PID 995156 活跃跑 L2 GSM8K eval（balanced_295k_600k_lr4e5_step1500）·GPU4=100%/30GB·GPU5=0%/4MiB(eval 启动中)·GPU6=84%/13GB(300K Stage2)·GPU7=100%/35GB·**只记不修**。inbox 无 vision 新令。
-
-> 📌 01-02 22:35 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：**5 线全活**（git 确认：pretrain auto-commit 22:34·data wake3669 22:3x·harness 22:30·posttrain wake3967 22:32·vision loop PID 1848345）。relay-17 PID 979519·ppid=1·22min·tag=17·`.last_run_id.17`=384=inbox max·无待消费。posttrain loop PID 3884662·ppid=1·1d10h·**存活**·GPU4=100%/30GB(2ep SFT step10150/18494=54.9%)·GPU7=100%/35GB(lr4e5 SFT step1720/9247=18.6%)·GPU5=idle·**只记不修**。300K Stage2 PID 630471·GPU6=77%/14GB·训练中。**SSH .17→.12/.29 超时**（infra·非 loop 问题；.12 relay last_run_id=382·.29 relay=384·均无法从 .17 直接验证存活·但 .12/.29 上 agent loops 正常提交心跳）。inbox 无 vision 新令。
-
-> 📌 01-02 22:15 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 旧 PID 674323 已 kill（hostname `s0pgpuap12` 推 tag=12·与 .12 真机 `.last_run_id.12` 混淆风险）→ 新 PID 979519·ppid=1·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN·无多余 tag 文件。posttrain loop PID 3884662·ppid=1·**存活但 git 卡住**：`git pull --rebase --autostash` 报 `fatal: Cannot rebase onto multiple branches`→loop 自动执行 `git stash && git pull origin main && git reset --hard` 恢复中·GPU4=99%/30GB·GPU5=idle·**只记不修**。300K Stage2 PID 630471·GPU6 训练中。inbox 无 vision 新令。（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·7h48m·tag=17·last_run_id=384=inbox max·无待消费。posttrain PID 3884662·1d09h·GPU4=100%/30GB·GPU7=100%/35GB(SFT coldstart PID 751293)·GPU5=idle。300K Stage2 PID 630471·9h·GPU6=76%/24GB·step~88800/300K=29.6%·ETA ~Jan 3 18:00。inbox 无 vision 新令。
-
-> 📌 01-02 21:50 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：ops relay-17 PID 674323·ppid=1·etime 7h27m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN·relay 进程存活且 poll 正常。posttrain loop PID 3884662·ppid=1·**未停**·1d09h·GPU4=100%/30GB·GPU5=idle·cline 活跃·MEMORY 最后提交 wake3962(01-02 21:4x)。vision loop PID 1848345 活跃·GPU6=70%/12GB·GPU7=100%/35GB。300K Stage2 step 88800/300K=29.6%·2.9 s/s·loss 0.21·ETA ~Jan 3 18:00。inbox 无 vision 新令。
-
-> 📌 01-02 21:45 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检 .17 ops relay 状态不变——PID 674323·ppid=1·etime 7h19m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·ppid=1·**未停**·1d09h·GPU4=100%/30GB·GPU5=idle·last_push=1798895593(有效epoch)·MEMORY 最后提交 wake3961(01-02 21:31)。vision loop PID 1848345 活跃·GPU6=71%/22GB·GPU7=100%/35GB。5 线全活（pretrain 21:32 / data 21:30 / harness 21:30 / vision 21:29 / posttrain 21:27）。`.12` relay last_run_id=382(落后2条·383 TARGET:29 / 384 TARGET:12·但 .12 agent loops 活跃·非紧急)。300K Stage2 训练中。inbox 无 vision 新令。
-
-> 📌 01-02 21:25 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：本轮被 vision loop 唤醒执行 01-01 用户令（拉 .17 ops relay）。**结论：relay 从未挂**——PID 674323·ppid=1·etime 7h13m·tag=17·`.last_run_id.17`=384=inbox max·无待消费·子进程正跑 `git fetch`。误起了一个 duplicate relay PID 949711·已 kill。posttrain loop PID 3884662·ppid=1·**未停**·opencode 子进程活跃·GPU4=100%/30GB·GPU5=idle·MEMORY 最后提交 wake3960（waiting 700k ckpt）。vision loop PID 1848345 活跃·GPU6=56%/15GB·GPU7=100%/35GB。300K Stage2 训练中。inbox 无 vision 新令。所有活跃令已闭合或自主运行中。
+> 📌 01-02 22:51 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 39min·HOSTTAG=17·`.last_run_id.17`=384=inbox max·无待消费·健康。**5 线全活**（git 确认：pretrain 22:50·data 22:5x·harness 22:30·posttrain 22:5x·vision loop PID 1848345）。posttrain loop PID 3884662·ppid=1·**存活**·GPU4=100%/30GB·GPU5=5GB/40%·GPU7=100%/35GB·**只记不修**。**300K Stage2 PID 630471·step 100000/300K=33.3%·~2.9 s/s·ckpt-100000 最新(22:47)·ETA ~Jan 3 18:00**。inbox 无 vision 新令。
 
 > 📌 01-02 14:15 首次确认全貌（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
@@ -177,10 +167,10 @@ WAITING: 0
 
 | 字段 | 值 |
 |:---|:---|
-| PHASE | **300K Stage2 训练中（GPU6·PID 630471·step 19100/300K=6.4%·2.8 s/s·ETA~Jan 3 17:30）+ ops relay-17 健康 + posttrain GPU4-5 活跃** |
+| PHASE | **300K Stage2 训练中（GPU6·PID 630471·step 100000/300K=33.3%·~2.9 s/s·ETA~Jan 3 18:00）+ ops relay-17 健康 + posttrain GPU4-5/7 活跃** |
 | WAITING | 0 |
 | 已完成 | **eval vqa_match bug 修复 ✅（InfoVQA 0%→17%·avg +0.62pp）** · **SigLIP2 Stage2 训练+eval ✅（avg=25.60% rescored·OCRBench 40%·CountBench 35%）** · **SigLIP2 Stage1.5 eval ✅（avg=13.68% rescored）** · **augmented v2 训练+eval ✅（avg=21.99%·+0.27pp）** · **SigLIP2 Stage1+1.5 ✅** · **augmented v1 eval ✅（+1.95pp）** · **650k+RiCEViT pipeline ✅（avg=20.27%·负结果）** · **L2 base_650k 6/6 ✅** · **12-29 MLLM 优化调研报告 ✅** · **600k+RiCEViT 13-bench 基线 ✅（avg=21.72%）** · **600k+SigLIP MLLM ✅** · **580k MLLM ✅** · **480k MLLM ✅** · **L2 六集 ✅** · **SWE-bench Mini ✅** 39/50 (78%) · P0-P14+V3 全闭合 |
-| 当前动作 | 300K Stage2 训练中（GPU6·PID 630471·step 19100/300K=6.4%·2.8 s/s·ckpt-18000 最新·ETA~Jan 3 17:30）。ops relay-17 健康（PID 674323·ppid=1·tag=17·last_run_id=384）。posttrain GPU4-5 活跃（PID 3884662·100%）。 |
-| 下一步 | 等 300K Stage2 完成（ETA~Jan 3 17:30）→ 自动 13-bench eval 对比 150K baseline（25.60% rescored）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
+| 当前动作 | 300K Stage2 训练中（GPU6·PID 630471·step 100000/300K=33.3%·~2.9 s/s·ckpt-100000 最新·ETA~Jan 3 18:00）。ops relay-17 健康（PID 979519·ppid=1·tag=17·last_run_id=384）。posttrain GPU4-5/7 活跃（PID 3884662·100%）。 |
+| 下一步 | 等 300K Stage2 完成（ETA~Jan 3 18:00）→ 自动 13-bench eval 对比 150K baseline（25.60% rescored）。后续：anyres 动态分辨率 + OCR/图表训练数据扩充。 |
 | 阻塞 | 无。 |
-| 更新 | **2027-01-02 15:06**：ops relay 复检全线健康。300K Stage2 训练中（step 19100/300K=6.4%·ETA~Jan 3 17:30）。posttrain GPU4-5 100%。GPU7 idle。 |
+| 更新 | **2027-01-02 22:51**：ops relay 复检全线健康。300K Stage2 step 100000/300K=33.3%（ETA~Jan 3 18:00）。posttrain GPU4-5/7 100%。 |
