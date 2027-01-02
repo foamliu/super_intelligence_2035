@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:04] **wake3978 · heartbeat · 3 SFT healthy + watcher v3 launched + 700k NOT YET + no new orders**: 2ep GPU4 PID3840135 step~11150/18494(60.3%) 12.6s/step ETA~Jan4 03:40; lr4e5 GPU7 PID751293 step~2700/9247(29.2%) 12.7s/step ETA~Jan4 01:00; numina150k_oh50k GPU5 PID1092231 step~100/6250(1.6%) 15.9s/step ETA~Jan4 05:10; 2ep ckpt@11000 saved; lr4e5 ckpt@2500 saved; numina no ckpt yet(step 100, first@500); **BEST=37.3%**(2ep_step4000, target=58.5%, gap=21pp); relay alive(RUN_ID384 executed); vision.17 活(MLLM Stage2 PID630471 GPU6-7, MEMORY mtime 02:03); 700k NOT YET(latest=650k Dec30, pretrain ETA~01-04, currently 690k); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **wait_3sft_then_l2_v3.sh launched**(PID1118964, watches 3 SFT PIDs→auto L2 6/6 on completion); **下轮**: 3 SFT→DONE(~Jan4)→watcher auto-runs final L2; 700k→wait; if 700k arrives→start 700k SFT.
+> [02:10] **wake3979 · heartbeat · 3 SFT healthy + relay dead→restarted + 700k NOT YET + no new orders**: 2ep GPU4 PID3840135 step~11000/18494(59.5%) ckpt@11000 saved ETA~Jan4 03:40; lr4e5 GPU7 PID751293 step~2500/9247(27%) ckpt@2500 saved ETA~Jan4 01:00; numina150k_oh50k GPU5 PID1092231 step~100/6250(1.6%) no ckpt yet ETA~Jan4 05:10; watcher v3 alive(PID1118964); **BEST=37.3%**(2ep_step4000, target=58.5%, gap=21pp); relay dead→restarted(PID1125158); vision.17 活(MLLM Stage2 PID630471 GPU6 21.5GB, loop PID1848345, MEMORY mtime 02:09); 700k NOT YET(latest=650k Dec30, pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 3 SFT→DONE(~Jan4)→watcher auto-runs final L2 6/6; 700k→wait; if 700k arrives→start 700k SFT.
+
+> 📦 wake3978(02:04 · heartbeat · 3 SFT healthy + watcher v3 launched · 已归档): 2ep 60.3%; lr4e5 29.2%; numina 1.6%; BEST=37.3%; relay alive; vision.17 活; 700k NOT YET; no new orders.
 
 > 📦 wake3975~3977(01:35~01:55 · heartbeat · 3 SFT healthy · 已归档): 2ep 59→60%; lr4e5 27→28%; numina started step30; relay dead→restarted; BEST=37.3%; 700k NOT YET; no new orders.
 
