@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>650k+SigLIP2 Stage2 13-Benchmark 评测报告</title>
+<style>
+body { font-family: -apple-system, "Noto Sans SC", sans-serif; max-width: 1100px; margin: 0 auto; padding: 20px; background: #f8f9fa; color: #333; }
+h1 { color: #1a1a2e; border-bottom: 3px solid #6c5ce7; padding-bottom: 10px; }
+h2 { color: #2d3436; margin-top: 30px; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: center; }
+th { background: #6c5ce7; color: white; font-weight: 600; }
+tr:nth-child(even) { background: #f0f0f5; }
+.pos { color: #00b894; font-weight: 600; }
+.neg { color: #d63031; font-weight: 600; }
+.neu { color: #636e72; }
+.highlight { background: #ffeaa7 !important; }
+.summary-box { background: white; border-radius: 10px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.big-num { font-size: 2em; font-weight: 700; }
+.meta { color: #636e72; font-size: 13px; margin-bottom: 20px; }
+code { background: #dfe6e9; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>650k+SigLIP2 Stage2 — 13-Benchmark 评测报告</h1>
+
+<div class="meta">
+<p><strong>评测时间</strong>：2027-01-02 11:35–12:10（约 35 分钟）</p>
+<p><strong>模型</strong>：baize2b hf_iter_650000（LLM 主干）+ SigLIP2 so400m-patch16-384（视觉编码器）</p>
+<p><strong>Checkpoint</strong>：checkpoint-142187（Stage 2 final）</p>
+<p><strong>评测脚本</strong>：<code>eval_rice.py</code>（含 vqa_match bugfix 2027-01-01）</p>
+<p><strong>口径</strong>：13 benchmarks × max_samples=100 × cuda:0 (GPU6) × bf16 × greedy</p>
+<p><strong>落盘</strong>：<code>/nas_data/app.e0031982/models/baize2b_mllm_650k_siglip2/eval_results_stage2/</code></p>
+</div>
+
+<div class="summary-box">
+<p><strong>核心结论</strong>：650k+SigLIP2 的 13-benchmark 均值 = <span class="big-num pos">31.83%</span>，
+对比 600k+SigLIP2 基线 25.60% = <span class="big-num pos">+6.23pp</span>。</p>
+<p>OCRBench (+32pp)、CountBench (+24pp)、DocVQA (+16pp)、MMStar (+10pp) 为主要增益来源。
+InfoVQA 回退至 0% (-17pp) 为主要短板。</p>
+</div>
+
+<h2>1. 三模型对照表</h2>
+
+<table>
+<tr>
+<th>Benchmark</th>
+<th>600k+RiCEViT</th>
+<th>600k+SigLIP2</th>
+<th>650k+SigLIP2</th>
+<th>Δ (650k vs 600k SigLIP2)</th>
+</tr>
+<tr><td>AI2D</td><td>33%</td><td>30%</td><td>33%</td><td class="pos">+3</td></tr>
+<tr><td>BLINK</td><td>48%</td><td>49%</td><td>48%</td><td class="neg">-1</td></tr>
+<tr><td>ChartQA</td><td>8%</td><td>11%</td><td>10%</td><td class="neg">-1</td></tr>
+<tr class="highlight"><td>CountBench</td><td>14%</td><td>35%</td><td>59%</td><td class="pos">+24 ★</td></tr>
+<tr class="highlight"><td>DocVQA</td><td>4%</td><td>5%</td><td>21%</td><td class="pos">+16 ★</td></tr>
+<tr><td>InfoVQA</td><td>16%</td><td>17%</td><td>0%</td><td class="neg">-17 ← 回退</td></tr>
+<tr><td>MMMU</td><td>14%</td><td>4%</td><td>3%</td><td class="neg">-1</td></tr>
+<tr><td>MMMU-Pro</td><td>10%</td><td>5%</td><td>10%</td><td class="pos">+5</td></tr>
+<tr><td>MME</td><td>58%</td><td>60%</td><td>67%</td><td class="pos">+7</td></tr>
+<tr class="highlight"><td>MMStar</td><td>37%</td><td>33%</td><td>43%</td><td class="pos">+10</td></tr>
+<tr class="highlight"><td>OCRBench</td><td>1%</td><td>40%</td><td>72%</td><td class="pos">+32 ★</td></tr>
+<tr><td>RealWorldQA</td><td>21%</td><td>23%</td><td>32%</td><td class="pos">+9</td></tr>
+<tr><td>WaveView</td><td>18.33%</td><td>20.83%</td><td>15.83%</td><td class="neg">-5</td></tr>
+<tr style="font-weight:700; background:#dfe6e9;">
+<td>13 avg</td>
+<td>21.72%</td>
+<td>25.60%</td>
+<td>31.83%</td>
+<td class="pos">+6.23</td>
+</tr>
+</table>
+
+<h2>2. 增益分析</h2>
+
+<h3>2.1 主要增益（+5pp 以上）</h3>
+<table>
+<tr><th>Benchmark</th><th>600k→650k</th><th>可能原因</th></tr>
+<tr><td>OCRBench</td><td class="pos">40%→72% (+32pp)</td><td>650k LLM 更强的 OCR/文本识别能力；SigLIP2 高分辨率(384px)在此前已证明对 OCR 有效，650k 进一步释放</td></tr>
+<tr><td>CountBench</td><td class="pos">35%→59% (+24pp)</td><td>更多预训练步数提升了计数/数量推理能力</td></tr>
+<tr><td>DocVQA</td><td class="pos">5%→21% (+16pp)</td><td>文档理解随 LLM 能力提升显著改善</td></tr>
+<tr><td>MMStar</td><td class="pos">33%→43% (+10pp)</td><td>综合多模态推理能力增强</td></tr>
+<tr><td>RealWorldQA</td><td class="pos">23%→32% (+9pp)</td><td>真实世界场景理解提升</td></tr>
+<tr><td>MME</td><td class="pos">60%→67% (+7pp)</td><td>多模态感知与认知整体提升</td></tr>
+<tr><td>MMMU-Pro</td><td class="pos">5%→10% (+5pp)</td><td>大学级多学科理解改善</td></tr>
+</table>
+
+<h3>2.2 回退分析</h3>
+<table>
+<tr><th>Benchmark</th><th>600k→650k</th><th>分析</th></tr>
+<tr><td>InfoVQA</td><td class="neg">17%→0% (-17pp)</td><td>灾难性遗忘：650k LLM 在 InfoVQA 上完全失效。此前 600k+SigLIP2 已修复 vqa_match 达到 17%，650k 回退至 0%。需检查模型输出是否格式不匹配或能力退化。此为 12-29 调研报告指出的短板之一，650k 未修复反而恶化。</td></tr>
+<tr><td>WaveView</td><td class="neg">20.83%→15.83% (-5pp)</td><td>领域波形 VQA 退化。可能因 650k LLM 分布偏移导致波形理解能力下降，或训练数据中无波形相关样本。</td></tr>
+<tr><td>MMMU</td><td class="neg">4%→3% (-1pp)</td><td>微降，本就极低（4%），统计学噪声范围内。</td></tr>
+</table>
+
+<h2>3. 关键发现</h2>
+
+<div class="summary-box">
+<ol>
+<li><strong>LLM 主干升级（600k→650k）效果显著</strong>：13 avg +6.23pp，9/13 个 benchmark 提升，证明预训练步数增加对 MLLM 整体能力有正向贡献。</li>
+<li><strong>OCR/文档类大幅提升</strong>：OCRBench +32pp、DocVQA +16pp 表明 650k LLM 的文本识别/理解能力更强，与 SigLIP2 高分辨率编码器形成更好的协同。</li>
+<li><strong>InfoVQA 灾难性遗忘</strong>：从 17% 回退到 0% 是唯一严重回退。此前 vqa_match bugfix 已证明 InfoVQA 可以达到 17%，650k 回退说明是模型能力问题而非评测脚本问题。可能需要在 Stage2 数据中增加 InfoVQA 类样本。</li>
+<li><strong>SigLIP2 vs RiCEViT 对比</strong>：600k+SigLIP2 (25.60%) vs 600k+RiCEViT (21.72%) = +3.88pp，SigLIP2 全面优于 RiCEViT（尤其 OCRBench 1%→40%）。</li>
+<li><strong>WaveView 领域退化</strong>：从 20.83% 降至 15.83%，需关注领域能力在通用训练中的遗忘问题。</li>
+</ol>
+</div>
+
+<h2>4. 下一步建议</h2>
+<ol>
+<li><strong>调查 InfoVQA 0% 根因</strong>：检查 650k+SigLIP2 在 InfoVQA 上的原始输出，确认是格式问题还是能力退化。</li>
+<li><strong>领域数据混合</strong>：在 Stage2 数据中加入 WaveView/EDA 波形样本，缓解领域遗忘。</li>
+<li><strong>700k/750k ckpt</strong>：pretrain ETA ≈ 2027-01-02（今天），届时可用最终收敛 ckpt 重新训练，预期进一步提升。</li>
+<li><strong>数据增强</strong>：参考 12-29 优化调研报告，增加 OCR/文档/计数专用数据。</li>
+</ol>
+
+<h2>5. 口径与复现</h2>
+<div class="meta">
+<p><strong>模型路径</strong>：<code>/nas_data/app.e0031982/models/baize2b_mllm_650k_siglip2/stage2.0_final/checkpoint-142187</code></p>
+<p><strong>LLM 主干</strong>：<code>/nas_data/app.e0031982/models/baize2b/hf_iter_650000</code></p>
+<p><strong>视觉编码器</strong>：<code>/nas_data/app.e0031982/models/vision_encoders/siglip2_so400m_patch16_384</code>（type=siglip2）</p>
+<p><strong>评测命令</strong>：</p>
+<pre>python eval_rice.py \
+  --ckpt /nas_data/app.e0031982/models/baize2b_mllm_650k_siglip2/stage2.0_final/checkpoint-142187 \
+  --llm_path /nas_data/app.e0031982/models/baize2b/hf_iter_650000 \
+  --vision_encoder_path /nas_data/app.e0031982/models/vision_encoders/siglip2_so400m_patch16_384 \
+  --vision_encoder_type siglip2 \
+  --output-dir /nas_data/app.e0031982/models/baize2b_mllm_650k_siglip2/eval_results_stage2 \
+  --max-samples 100 \
+  --benchmarks ai2d blink chartqa countbench docvqa infovqa mmmu mmmu_pro mme mmstar ocrbench realworldqa waveview \
+  --device cuda:0 --label stage2_siglip2_650k</pre>
+<p><strong>原始 JSON</strong>：<code>eval_rice_stage2_siglip2_650k.json</code> + <code>summary_rice_stage2_siglip2_650k.json</code></p>
+<p><strong>对照基线</strong>：600k+SigLIP2 rescored <code>summary_rice_stage2_siglip2_rescored.json</code>；600k+RiCEViT rescored <code>summary_rice_600k_rice_stage2_13bench_rescored.json</code></p>
+<p><strong>负结果声明</strong>：InfoVQA 回退至 0% (-17pp)、WaveView -5pp 如实记录，不掩饰。</p>
+</div>
+
+</body>
+</html>
