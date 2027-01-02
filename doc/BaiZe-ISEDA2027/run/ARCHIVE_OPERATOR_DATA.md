@@ -3346,3 +3346,11 @@ R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain 误以
 > ✅ **第3588轮 · 01-02 16:26 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`8ae77e4c1e`。daily-memories-data/2027-01-02.md 已含本令（50 处命中）。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · master.log Step Time 8.35→8.55s · load 28.39 · disk 90/81/40。
 
 > ✅ **第3587轮 · 01-02 16:2x · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`1f8b29c466`。forecast 三情景表 + 逐维差距 + 归因齐全。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · load 23.56 · disk 90/81/40。
+
+---
+
+## 归档 2027-01-02 心跳（第3581–3585 + 3595–3608轮）
+
+> 📦 **第3595–3608轮例行巡检原文（均「无 data 新令 · 15:3x+11:4x 两条令交付态复核全绿」，无状态变化）已归档于此**。要点：`git fetch` 后 behind/ahead=0/0 HEAD=origin/main（3608=`3dca139e1c`）。inbox 顶部 RUN 384（TARGET 12）/ RUN 383（TARGET 29）/ RUN 382（TARGET 12）均 ops relay 只读诊断（ssh 快照 / harness 心跳 / 429 复查），非 data，`.last_run_id.12`=382。交付态 6 件在盘复核全绿：`data/decay_l1l2_forecast_20270102.md` 9418B（结论「不能超越：L1 59–62% vs 66.13% 差 4–6pp / L2 37–45% vs 58.5% 差 13–21pp」）+ `reports/report_decay_l1l2_vs_minicpm5_zh.html` 9279B（`<script`=0 / 外链=0）+ `data/d2_packing.patch` 3154B + `d2_packing_verify_20270102.json` 3719B + `D2_PACKING_ANALYSIS.md` 6030B + `blendswitch/DECAY_SWITCH_RUNBOOK.md` 5251B。健康：relay v2 693857 ppid=1 / data loop 394873 ppid=1 / pretrain loop 1082842 ppid=1 · torchrun 双机 mamba2 700k 活（master.log step 7.7–8.9s · TFLOP/s 807–923 · latest ckpt 686000）· data 0 后台 I/O · load 22.7–27.6 · disk 90/81/40。
+
+> 📦 **第3581–3585轮例行巡检原文（均「无 data 新令 · 11:4x 令交付态独立 /tmp 复验全绿」，无状态变化）已归档于此**。要点：`d2_packing.patch` sha256 `490a309c...`（3154B）与 verify JSON 一致 · 训练仓 `git apply --check` rc=0 · /tmp 隔离 apply + py_compile 双 PASS rc=0/0 · if 块在 launcher:195/196 = `call_kwargs=dict(...)` 收尾 `)` 后（对齐 rotary_base guard 模式）· 3582 轮复跑 FAIL→PASS 证据链（修前版 `37dcb6487b` py_compile rc=1 SyntaxError line 180）· 3 blend prop_sum=1.000000 22/22/14 源无回退 · 训练仓现实文件未变（launcher 12-05 20:50 / recipe 12-07 03:53）· inbox 无 data 新令(.last_run_id=366→382) · relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 健康 · pretrain 双机 torchrun mamba2 700k 活 · data 0 后台 I/O · disk 90/81/40。
