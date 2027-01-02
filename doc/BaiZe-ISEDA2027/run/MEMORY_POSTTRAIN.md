@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [02:47] **wake3984 · heartbeat · 3 SFT healthy + relay alive + 700k NOT YET + no new orders**: 2ep GPU4 PID3840135 step~11380/18494(61.5%) 12.6s/step ckpt@11000 next@11500 ETA~Jan4 03:40; lr4e5 GPU7 PID751293 step~2930/9247(31.7%) 12.7s/step ckpt@2500 next@3000 ETA~Jan4 01:00; numina150k_oh50k GPU5 PID1092231 step~290/6250(4.6%) 15.9s/step no ckpt yet(next@500) ETA~Jan4 05:00; watcher v3 alive(PID1118964); **BEST=37.3%**(2ep_step4000, target=58.5%, gap=21pp); relay alive(started 02:10 last_run_id.17=384); vision.17 活(loop PID1848345); 700k NOT YET(latest=650k, pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 3 SFT→DONE(~Jan4)→watcher auto-runs final L2 6/6; 700k→wait; if 700k arrives→start 700k SFT.
+> [03:10] **wake3985 · heartbeat · 3 SFT healthy + relay alive + 700k NOT YET + no new orders**: 2ep GPU4 PID3840135 step~11490/18494(62.1%) 12.6s/step ckpt@11000 next@11500 ETA~Jan4 03:40; lr4e5 GPU7 PID751293 step~3030/9247(32.8%) 12.7s/step ckpt@3000 next@3500 ETA~Jan4 01:00; numina150k_oh50k GPU5 PID1092231 step~370/6250(5.9%) 15.9s/step no ckpt yet(next@500) ETA~Jan4 05:00; watcher v3 alive(PID1118964); **BEST=37.3%**(2ep_step4000, target=58.5%, gap=21pp); relay alive(started 02:10 last_run_id.17=384); vision.17 活(loop PID1848345); 700k NOT YET(latest=650k, pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 3 SFT→DONE(~Jan4)→watcher auto-runs final L2 6/6; 700k→wait; if 700k arrives→start 700k SFT.
+
+> 📦 wake3984(02:47 · heartbeat · 3 SFT healthy · 已归档): 2ep 61.5%; lr4e5 31.7%; numina 4.6%; BEST=37.3%; relay alive; vision.17 活; 700k NOT YET; no new orders.
 
 > 📦 wake3983(02:37 · heartbeat · 3 SFT healthy · 已归档): 2ep 61.3%; lr4e5 31.3%; numina 4.0%; BEST=37.3%; relay alive; vision.17 活; 700k NOT YET; no new orders.
 
