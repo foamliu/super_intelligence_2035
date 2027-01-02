@@ -1,5 +1,31 @@
 # BAIZE_DATA_TASK.md
 
+> 🔴 **用户令 · 2027-01-02 11:4x— 接管并修复 `d2_packing.patch` 语法硬伤（pretrain 实测问题，用户指派 data 线解决）**
+>
+> **用户原话**：「pretrain 说的问题，安排给data去解决。」
+>
+> **问题（pretrain 01-02 11:17 心跳 · 衔接点 6 已由 ✅ 降级 ❌）**：`run/data/d2_packing.patch` 文本 `git apply --check` PASS，但**真 apply 后 `pretrain_launcher.py` 是 SyntaxError** —— patch 把
+> `if any(getattr(args,f,False) for f in (...)): call_kwargs.update(...)` 这一块插进了 `call_kwargs = dict(...)` 构造器**内部**（`load_dir=args.load_dir,` 与 `# perf optimization knobs` 之间），`python3 -m py_compile` 实测 FAIL（pretrain 已在 /tmp 隔离复现）。recipe.py 那一半 OK（`reset_attention_mask/reset_position_ids/eod_mask_loss` 三开关 False→参数，py_compile 过）。**D2 起训即崩 ⇒ 硬 gate。**
+>
+> **现状**：pretrain 11:33 已先抢修一版（commit `6cd7624a2e`，把 if 块移到 `call_kwargs = dict(...)` 收尾 `)` 之后、并补了 `diff --git`/`index` 头与上下文行）。**该文件是 data 交付物 ⇒ 由 data 线正式接管：复核修法 + 出证据链 + 同步全部 data 侧交付文档。**（S2 训练期未结束，🚫 不要在训练仓里真 apply，只在 /tmp 隔离副本做验证。）
+>
+> **任务（逐项可执行，带判据）**：
+> 1. **复核 pretrain 的修法（/tmp 隔离，不碰训练仓）**：把训练仓 `/nas_train/app.e0031982/code/BaiZe-ISEDA2027` 的 `pretrain_launcher.py` + `mamba2_hybrid_2b/recipe.py` 拷到 /tmp 目录 → `git apply`（或用 `patch -p1`）**当前 origin 版** `run/data/d2_packing.patch` → 对**两个文件**跑 `python3 -m py_compile`，必须双 PASS；同时在训练仓跑 `git apply --check run/data/d2_packing.patch` 必须 PASS。
+>    ⚠️ pretrain 提到训练仓里 `recipe.py` / `pretrain_launcher.py` **有未提交改动**（FP8 custom 配方，Dec-7 03:53）⇒ patch 的上下文行必须与**训练仓现实文件**对齐（不是与 git HEAD 对齐），否则 D2 前 apply 会被拒或打歪。这点必须实测确认。
+> 2. **逻辑复核（不只是语法过）**：① 三个 CLI arg `--reset-position-ids / --reset-attention-mask / --eod-mask-loss` 是否真贯通 `args → call_kwargs → pretrain_config() → GPTDatasetConfig`；② if 块是否在 `call_kwargs = dict(...)` **之后**、且 `call_kwargs` 在同一作用域可改（对齐既有 `if getattr(args,"rotary_base",None) is not None: call_kwargs["rotary_base"]=...` guard 模式）；③ 缺省（三个 flag 都不传）时 `call_kwargs` **完全不变** ⇒ minicpm5/xmodel recipe 不受影响、S1/S2 行为 100% 向后兼容；④ `recipe.py` 三开关默认 False 且真接到 `GPTDatasetConfig(reset_attention_mask=..., reset_position_ids=..., eod_mask_loss=...)`。
+> 3. **证据链（修前 FAIL → 修后 PASS）**：用修前版本（`6cd7624a2e^` 的 patch）在 /tmp 复现语法 FAIL、用当前版本复现 PASS，两条命令与输出摘要记进交付 JSON（不要只写"已修"）。
+> 4. **同步 data 侧交付物**（不改 pretrain 文件）：
+>    - 新建 `run/data/d2_packing_verify_20270102.json`：字段至少含 patch sha256、`git apply --check` rc、两个文件的 `py_compile` rc、if-block 是否在 dict 构造器外、默认 False 兼容性核对、训练仓未提交改动对齐结论。
+>    - 回填 `run/data/D2_PACKING_ANALYSIS.md`（补丁版本/SHA/修法/验证结论）+ `run/data/blendswitch/DECAY_SWITCH_RUNBOOK.md` §5（应用方式、三个 `BAIZE_*` env、D2-4/5 的 `--no-create-attention-mask-in-dataloader`），确保 runbook 描述的是**当前在盘版**的 patch。
+>    - `MEMORY_DATA.md` 一行结论（3 blend prop_sum 复验仍 = 1.000000 顺带复核）。
+> 5. **回报**：结论一句话写进 `MEMORY_DATA.md`（含「patch 已可干净 apply + py_compile 双 PASS + 默认 False 兼容」判据）；若发现 pretrain 这版修法仍有问题（上下文行对不上训练仓现实文件、arg 未贯通等），在 `D2_PACKING_ANALYSIS.md` 写清根因与正确修法并给出一句给 pretrain 的话，**不要动 pretrain 的文件**。
+>
+> **纪律**：纯 CPU / 隔离目录（/tmp）/ S2 期🚫 不动训练仓代码、🚫 不在训练仓真 apply、🚫 不碰 torchrun 与 GPU；不抢 S2 训练 I/O（`nice -n 19`）；数字追到落盘文件、不编造。**WAITING: 0（本条令优先于例行巡检）。**
+>
+> ⚠️ 本令若被 data-prep auto-commit 覆盖删除，以 git 历史为准恢复（`git log --oneline -- doc/BaiZe-ISEDA2027/run/BAIZE_DATA_TASK.md`）。
+>
+> ---
+
 > 🔴 **用户令 · 2026-12-28 — decay（D1+D2）训练前数据就绪终检 + 收尾补齐**
 >
 > **背景**：pretrain S2 训练 iter≈630k→700k，**ETA ≈ 2027-01-03 收尾**，随即进入 decay 阶段（D1 能力退火 200B + D2 长上下文 37.5B）。`DECAY_D1D2_PLAN.md` 的 D1/D2 数据自 **2026-12-07** 最后一次 `gen_blend --verify` PASS 后已 **~3 周未复验**（期间 data 线在忙其它任务、且有多轮磁盘清理 / git 事故），现在 decay 临近，需要对 decay 数据做一次**端到端就绪终检 + 收尾补齐**，确保 pretrain 在 S2 结束后能直接拉起 decay。
