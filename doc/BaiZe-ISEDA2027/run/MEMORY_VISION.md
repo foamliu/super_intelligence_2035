@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-02 10:36 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**·三次复检一致）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 7h12m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·GPU4-5=100%/30GB·SFT 训练中）。vision loop 活跃（PID 1848345·GPU7=97%/18GB）。inbox 无 vision 新令。
+
 > 📌 01-02 10:14 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**·复检一致）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 7h02m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·22h12m·GPU4-5=100%/30GB·SFT 训练中）。**650k+SigLIP2 Stage2.0 训练中** 🔄：step 118150/150K（78.8%）·4.5 samples/s·loss~0.68·ETA ~12:00。inbox 无 vision 新令。
 
 > 📌 01-02 09:37 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 6h21m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·GPU4-5=100%/30GB·SFT 训练中）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 Stage2.0 训练中** 🔄：PID 217905·GPU7=20.8GB·step 114350/150K（76.2%）·4.5 samples/s·loss~1.2·ckpt-114000 最新·ETA ~11:50。GPU6 idle（Stage1.5 已完成）。inbox 无 vision 新令。
