@@ -1,5 +1,8 @@
 WAITING: 1
-> 📋 心跳（01:40·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 01:39·step 8.06–9.32s ≈8.4s·TFLOP/s 778–900·真实 NaN=0（nan/inf 匹配全为 config 串 / `check_for_nan_in_loss` 字段，非实值）·skip=0 ② ckpt **690000** 已落盘（`latest_checkpointed_iteration.txt`=690000·`iter_0690000/` 完整·`iter_0700000/` ABSENT·last saved=690000）③ **触发器 ACTIVE**：loop **1082842** 单实例（ppid=1·etime 16h57m）·`decay_700k_ready()` 判据完好（==700000 且 `iter_0700000/common.pt` 就位）·`CKPT_DIR` 与实机一致·marker ABSENT ④ relay v2 活 PID **693857** ⑤ inbox 无新本线令（`.last_run_id.12`=382·`.17`=380·RUN 384 已消费为 harness 只读诊断）⑥ **gate① 未满足（690000≠700000）→ D1 不起（剩 ~9k 步 ≈ 21h → 700k ETA ~01-04 凌晨）**。维持 WAITING:1 等 700k（触发器自管 D1 起跑，不需人肉）。
+> 📋 心跳（01:53·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 01:53·step 7.98–8.30s ≈8.2s·TFLOP/s 873–908·真实 NaN=0·skip=0 ② ckpt **690000** 已落盘（`latest_checkpointed_iteration.txt`=690000·`iter_0690000/` 完整·`iter_0700000/` ABSENT·`hf_iter_690000/` 已转换）③ **触发器 ACTIVE**：loop **1082842** 单实例·`decay_700k_ready()` 判据完好·marker ABSENT ④ relay v2 活 PID **693857** ⑤ inbox 无新本线令（`.last_run_id.12`=382·`.17`=380·RUN 384 已消费为 harness 只读诊断）⑥ **gate① 未满足（690000≠700000）→ D1 不起（剩 ~10k 步 ≈ 23h → 700k ETA ~01-04 凌晨）**。维持 WAITING:1 等 700k（触发器自管 D1 起跑，不需人肉）。
+> 📦 01:50 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
+> 📦 01:45 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
+> 📦 01:40 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
 > 📦 01:36 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
 > 📦 01:26 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
 > 📦 01:21 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
