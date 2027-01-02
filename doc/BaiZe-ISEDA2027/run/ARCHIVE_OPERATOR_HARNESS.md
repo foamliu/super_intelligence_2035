@@ -8070,3 +8070,172 @@ bash eval_deepseek_6x500.sh
 > 🎯 **01-02 06:0x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅**（游标 384）· loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json 累计 **480/1008**（ds-pro 172/flash 121/glm 85/kimi 102，16 臂 harbor 全活 + 69 docker compose 进程）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅ 200 + flash 4/4✅ 200 + glm/kimi arm3✅），glm/kimi arm0-2 共 6 臂在跑（glm 剩 14/23/11、kimi 剩 17/15/12 = 剩 ~92 题）。DeepSWE ✅已交付。Qiming v0.3.0 拉取仍阻塞（宿主 fork=0，qiming 臂在跑）。⚠️ gw_proxy 总数 124 / etime>3d 孤儿 54，待收口后清理。loadavg ~104（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
 > 🎯 **01-02 05:5x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅**（游标 384）· loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：累计 **480/1008**（ds-pro 172/flash 121/glm 85/kimi 102，16 臂 harbor 全活；⚠️ 5 题全臂系统性 error=cumulative-layout-shift/kv-live-surgery/legacy-utility-triage/intrastat-meldung/live-database-cutover，疑 task 级 infra 非能力）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅ + flash 4/4✅ + glm/kimi arm3✅），glm/kimi arm0-2 共 6 臂在跑（剩 ~92 题）。DeepSWE ✅已交付。Qiming v0.3.0 拉取仍阻塞（宿主 fork=0，qiming 臂在跑）。⚠️ **gw_proxy 孤儿 ~53 个（etime>3d 旧 run 残留）+ 待收口后清理**。loadavg ~93-107（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
 > 🎯 **01-02 05:4x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅**（游标 384）· loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：per-task result.json 累计 **493/1008**（ds-pro 175/flash 124/kimi 106/glm 88，16 臂 harbor 进程全活，docker 容器内 qiming/opencode/cline/pi 28800s 任务活跃，8h 长题静默属正常）。**ADB 全量推进中**：result.json 累计 **769**（16 臂 harbor 全活，ngspice 题在容器内活跃跑）。loadavg **107.98**（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=0）。0 本线孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+
+
+## 归档 2027-01-02 11:0x（任务书体积瘦身 · 01-01 ops 中继 / 01-01 超时口径 / 12-31 ETA 三令原文，均已交付）
+> ## 🔴 用户令 · 2027-01-01 — **ops 中继挂了：请你把 `.29` 和 `.12` 的 ops relay 拉起来**（然后才能排查 pretrain/data/posttrain）
+>
+> **用户原话**：「harness 在.29，如果.29的ops中继挂了，你可以让harness把.29和.12的ops中继拉起来。同样 由于 vision和posttrain都在.17 如果posttrain挂了，你可以让 vision 把.17的ops中继拉起来。然后用ops中继来排查 pretrain/data/posttrain agent loop的问题，按需重启」
+>
+> ### 背景（运维侧已核实，你复核后执行）
+>
+> 1. **三线心跳全停**（git 里）：
+>    - `MEMORY_PRETRAIN_2B.md` 最后提交 **12-30 19:33**（13h 前）
+>    - `MEMORY_DATA.md` 最后提交 **12-27 13:30**（5 天前）
+>    - `MEMORY_POSTTRAIN.md` 最后提交 **12-31 00:06**
+>    - 同期 harness(08:42)/vision(06:27)/research(07:16) 都正常 ⇒ 是**这三条线停了**，不是网络问题
+> 2. **ops 中继的消费游标停在 RUN 372**（inbox 最新 375）：
+>    - `ops/.last_run_id.12` = **372**  ⇒ **`.12` 的 relay 没在跑**
+>    - `ops/.last_run_id.17` = **372**  ⇒ **`.17` 的 relay 大概率也没在跑**
+>    - 我没法从公网 VPS 直接 ssh 到 `10.239.2.29` / `10.239.2.12`（内网不可达）
+> 3. **你（harness）在 `.29` 上** ⇒ 这台机器的 relay 状态你能直接查。
+>
+> ### 要做的事（按顺序）
+>
+> **① `.29` 的 ops relay（本机）—— 先查后起**
+> ```bash
+> # 查：是不是真死了（ppid=1 的那个才是真 relay）
+> pgrep -af ops_relay_v2.sh
+> ps -o pid,ppid,etime,cmd -p <pid>
+> # 起（若无进程）
+> cd ~/super_intelligence_2035 && setsid bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh \
+>   > /tmp/baize_ops_relay.29.log 2>&1 < /dev/null &
+> # 验证：应该有 1 个 ppid=1 的进程；日志出现 "[relay-29] ... v2 started"
+> ```
+> ⚠️ **注意 `HOSTTAG`**：`ops_relay_v2.sh` 用 `hostname` 末两位截 tag。`.29` 的 hostname 如果是 `whag0pgpuap29` 这类能截到 `29` ✅；**如果 hostname 不是这个（比如 hostname 变成别的），必须 `HOSTTAG=29 setsid bash ...` 显式指定**，否则会建出一个 `.last_run_id.<错误tag>` 并重复消费 RUN 372。起完 `ls ops/.last_run_id.*` 确认没有多出来的 tag 文件；有就删掉（`rm ops/.last_run_id.<错tag>`）。
+>
+> **② `.12` 的 ops relay —— 你从 `.29` ssh 过去起**
+> - `.12` 是 pretrain rank-0 机（`10.239.2.12`）。**你先确认能不能 ssh**（`ssh -o BatchMode=yes liuyang@10.239.2.12 'echo ok'`）。
+> - 能：`ssh liuyang@10.239.2.12 'cd ~/super_intelligence_2035 && setsid bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh > /tmp/baize_ops_relay.12.log 2>&1 < /dev/null & sleep 2; pgrep -af ops_relay_v2.sh'`
+> - 不能（无免密/无通路）：**在 `MEMORY_HARNESS.md` 的 `阻塞` 里写清「`.12` relay 起不来，原因=<ssh 报错原文>」**，并**不要**退而求其次去碰 pretrain 的进程。
+> - ⚠️ `.12` 上还有 pretrain 训练在跑（16 卡）。**只起 relay，别动训练进程**（别 pkill、别 restart、别占 GPU）。
+>
+> **③ 用 relay 来排查 pretrain / data / posttrain（不用你亲自动手改它们）**
+> - relay 起来后，**往 `run/ops/inbox.md` 投递**要查的问题（按 AGENTS.md 约定：**新命令块放最前，旧的 bash 块降级为 ```text**，relay 只执行第一个 bash 块；RUN_ID 用下一个可用号（现 375 → 376）；`TARGET: 12` 只给 .12、`TARGET: 17` 只给 .17）。
+> - 建议的排查项（每个都写成「只读诊断」的 bash 块）：
+>   1. `TARGET: 12` — pretrain：`pgrep -af 'torchrun|pretrain'`、`nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader`、`tail -20 <master.log>`（找最新 iter / step 时间 / loss / TFLOP/s）、`cat latest_checkpointed_iteration.txt`、**是否还在出 iter**（对比 `stat master.log` 的 mtime）。
+>   2. `TARGET: 12` — data：`pgrep -af baize_data_loop`、`tail /tmp/baize_data_loop.log`。
+>   3. `TARGET: 17` — posttrain：`pgrep -af baize_posttrain_loop`、`nvidia-smi`（GPU4-5）。
+> - **拿到读的结果后判断「是不是死了」，死了才按需重启**（重启命令走 relay 的 bash 块，或用你说的「让 X 把它拉起来」的路径）。
+>
+> ### 边界（重要）
+> - **🚫 不要碰 pretrain 的训练进程**（GPU0-7 满，loadavg ~90-100，重启训练要用户点头）。
+> - **🚫 不要在 `.12` 上跑重 I/O**（它是 pretrain rank-0）。
+> - 发现「`.29` relay 其实没死、是别的问题」→ 写进 MEMORY 并说明。
+> - **`.17` 的中继不归你管** —— 已另行通知 vision（它就在 .17 上）。
+>
+> **WAITING: 0（立即执行：先起 .29 relay → 再起 .12 relay → 再投递排查令）**。
+>
+> **✅ 回答（2027-01-01 09:4x~10:2x 已闭环，10:2x 复核全绿）**：① `.29` relay 拉起 ✅（PID **1372414** ppid=1，HOSTTAG=29 由 hostname `whag0pgpuap29` 正确推导）。② `.12` relay 复核 = **本就活着**（whag0pgpuap12，正确消费 RUN380 重启 pretrain loop **PID 3848902**）。③ 三线排查结论：**pretrain**=loop 死于 LAST_PUSH 非数字 bug（`/tmp/baize_pretrain_last_push`=`2026-12-30 19:34:03` 日期串 → `set -u` 崩）→ **已修 5 个 loop 的 LAST_PUSH 校验 + 重启**（训练 torchrun 从未停，勿碰）；**data**=12-27 13:30 停 → **已重启 PID 2281169**；**posttrain**=12-31 00:06 crash（`unbound variable`）→ **由 vision 在 .17 重启**（PID 3813371，10:22 已在滚 commit）。④ 顺带揪出「陈旧 v1 中继」（PID 4104252，STATE 硬编码 .17 无 TARGET 过滤）= RUN376-380 被误在 .29 执行的根因，已消失。⑤ 遗留：`baize_posttrain_loop.sh` 的 LAST_PUSH fix 被 `f55ca9a98d` 在 HEAD 回滚 → 归 vision/posttrain；`ops_relay_v2.sh` IP-HOSTTAG fix（`efa91394fe`）工作树回滚 → 归 vision。**WAITING: 0**。
+>
+> ---
+
+
+
+> ## 🔴 用户令 · 2027-01-01 — **超时口径错了：TB4.0 官方 8h，我们跑的是 1800s ⇒ 核实各 benchmark 官方 timeout，按需重跑**
+>
+> **用户原话**：「TB4.0 规定 agent 单题 timeout 是多少秒，现在设置 1800s 是否有依据？」→ 已核实：**无依据，是漏配**。现令核查 + 补救。
+>
+> **已核实的结论（运维侧查证，你直接采信并复核落点）**：
+> 1. **TB4.0 官方 = 每任务 flat 8 小时（28800s）**。证据：tbench.ai 官方博客《Terminal-Bench 4.0》原话 "All tasks in TB 4.0 are now set to a **flat agent timeout of 8 hours**"；EvalScope 文档 "Official agent timeout of 8 hours per task"；TB4.0 `task.toml` `[agent] timeout_sec = 28800`（我们自己在 12-30 canary 就撞见过：`atrx-vep-crispr` `expert_time_estimate=7.0h`、`[agent] timeout_sec=28800`，见 `ARCHIVE_OPERATOR_HARNESS.md:7523`）。**8h 是 TB4.0 的评测基线的一部分**（它就是为「消除 3.0 的 timeout 噪声」才统一抬到 8h 的）——不是可有可无的预算。
+> 2. **我们现在实际生效 = 1800s**。链条：`launch_terminalbench_4h_tb40.sh` **全文没有 `TB_AGENT_TIMEOUT`**（grep 0 命中）→ `terminalbench/agents/_base.py:83` `TB_AGENT_TIMEOUT = int(os.environ.get("TB_AGENT_TIMEOUT", "1800"))` → 4 个 adapter（qiming:59 / cline_patched:76 / opencode:58 / pi:62）`self._timeout = opts.timeout or TB_AGENT_TIMEOUT` → `environment.exec(..., timeout_sec=self._timeout)`。**1800 不是谁定的，是 `_base.py` 的 fallback 从没被覆盖。**
+> 3. **同一个坑 12-31 在 ADB 线已踩过并修了**：`launch_terminalbench_4h_adb.sh:88` `export TB_AGENT_TIMEOUT="${ADB_AGENT_TIMEOUT:-14400}"` + 注释（recanny4 里 pi 臂 30 calls 却被 1800s 杀死）。**但 TB4.0 与 TB2.1（`launch_terminalbench_4h_newround.sh`）这两条线没修** —— 两条都 grep 不到 `TB_AGENT_TIMEOUT`。
+> 4. **后果已写进报告**：`report_terminalbench_4h_tb40_1230_*_zh.html` 的 timeout 列 —— kimi·qiming **47/63**、kimi·cline **32/63**、kimi·opencode **33/63**、kimi·pi **24/63**；glm 19–30/63；ds-pro 11–13/63。`eval_terminalbench_4h_tb40.sh:42-43` 把 `1800` 硬编码进了归类文案（`"timed out after 1800 seconds"` → `("timeout","agent 执行超时 1800s")`）。⇒ 之前结论「几乎全灭」**是 30 分钟截断造成的，不是模型不行**。
+> 5. 顺带：`RUN_TAG` 里的 `_4h` 只是「新一轮 4 harness」的历史命名，**不代表超时 4 小时**（别再被这个名字误导）。
+>
+> **要做的事（先核实，再决定重跑；不许只改文档不改行为）**：
+> 1. **逐个 benchmark 核实官方 agent 单题 timeout**（要带证据：官方博客/论文/仓库 `task.toml`/框架文档 URL + 原文摘录 + 本地数据集里 `task.toml` 的实际值），至少覆盖本轮 4 个：
+>    - **TB4.0**：官方 28800（已核，见上）。**同时核**：本地 `~/terminal-bench-4.0/*/task.toml` 是不是真的都是 28800？有没有个别任务不同？
+>    - **TB2.1**：本地 `~/terminal-bench/*/task.toml` 的 `[agent] timeout_sec` 是多少？EvalScope 只说「继承上游」，**必须逐个读本地 89 个 task.toml 取实际值**（可给分布：min/中位/max + 是否有 600s 之类的短超时）。已知第三方记录：TB2.1 的 verifier 允许 360–12,000s。
+>    - **DeepSWE**：本地 `~/deep-swe/tasks/*/task.toml` 的 `[agent] timeout_sec`（上游仓库 `datacurve-ai/deep-swe` 是 **5400**；论文写 9000；官方 full 配置用 task.toml 的 90min；dev 配置 30min `override_timeout_sec`）。**我们的 pier 启动有没有覆盖它？**（`launch_deepswe_full.sh` 里 grep 不到 timeout 参数 —— 要确认 pier 默认会不会用 task.toml 的值、我们的 `deepswe_agents/*` 有没有传 timeout，别又是个 1800 的隐形默认）
+>    - **ADB**：`task.toml` `[agent] timeout_sec=14400` + 我们已经 export 14400（**这条已对**，只需复核确认）。
+>    - 结论写进 `MEMORY_HARNESS.md` 快照 + 令区回答；**每个数字必须带来源**（URL 或本地文件路径 + 行号）。
+> 2. **按需重跑**（判据 = 「我们设的值 vs 官方值」）：
+>    - **TB4.0 必须重跑**（1800 → 28800，差 16 倍）。修法对齐 ADB：`export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-28800}"`；`eval_terminalbench_4h_tb40.sh:42-43` 的硬编码 `1800` 改成读同一变量（否则报告归因文案还是「1800s」）。
+>    - **TB2.1 先核实再定**：若本地 task.toml 的 timeout 明显 > 1800 ⇒ 同样重跑；若就是 1800 ⇒ 记录「1800 有依据」并**不重跑**。
+>    - **DeepSWE**：若 pier 走 task.toml 的 5400 ⇒ 现状 OK 不用重跑；若也是 1800 默认 ⇒ 同样修 `TB_AGENT_TIMEOUT`（或 pier 等价物）并重跑。
+>    - **ADB**：不重跑（已 14400，复核即可）。
+> 3. **重跑要守的纪律**（写在 `ARCHIVE_OPERATOR_HARNESS.md:2097` 的规矩照办）：
+>    - ① 心跳里记「改之前值 / 改之后值 / 为什么」；
+>    - ② **旧/新参数结果分开记账、绝不混算**（新 run_tag，比如 `1231_<model>_tb40_8h`；旧 `1230_*_tb40_4h` 的结果保留但标注「timeout 口径错，仅存档不可与新版比」）；
+>    - ③ 报告里写清「参数差异是否影响归因」（旧的 timeout 数要在报告里显式标注「该列因 1800s 截断，已废弃」）。
+> 4. **重跑排期**：先动 TB4.0（差最大、结论最受影响）；重跑前先确认 H100 是否已释放（3 道 GPU 题，~Jan-2）；TB4.0 12 臂 × 63 题在 8h 口径下 wall 会显著变长 ⇒ **先给重排后的 ETA**（按新口径重算：单题上限 28800s ⇒ 最坏 63×8h/臂 = 21d/臂？—— 必须说明实际是按「跑满才占 8h」还是「大多提前收口」，用已有 12-31 的实测单题耗时分布外推，别拍脑袋）。
+> 5. **落盘**：`MEMORY_HARNESS.md` 快照（新增 `TIMEOUT:` 行，逐 benchmark 写「官方值 / 我们当前值 / 是否合规」）+ 令区回答 + `daily-memories-harness/2027-01-01.md`。
+>
+> **WAITING: 0（立刻执行。先出「各 benchmark 官方 timeout 核实表」，再改脚本、再排重跑）**。
+>
+> **✅ 回答（2027-01-01 08:1x 已执行）**：核实表 + 脚本修复 + 重跑排期已落盘（`MEMORY_HARNESS.md` `TIMEOUT:` 行 = 主、本令区、`daily-memories-harness/2027-01-01.md`「08:1x」节）。逐 benchmark：
+>
+> | benchmark | 官方 agent timeout | 我们当前值 | 是否合规 | 动作 |
+> |:--|:--|:--|:--|:--|
+> | **TB4.0** | **28800s(8h)**，66/66 题 `[agent] timeout_sec=28800` | **1800s**（fallback 漏配） | ❌ 不合规（差 16×） | **必须重跑**（已修 launch export 28800） |
+> | **TB2.1** | **per-task 600–12000s**（89 题分布见下） | **flat 1800s** | ⚠️ 部分（16/89 题>1800 被截断） | 16 题>1800 重跑（已修 launch export 12000） |
+> | **DeepSWE** | **本地 10800s(3h)**（pier 读 task.toml；上游 5400/论文 9000） | 10800s（pier 不覆盖） | ✅ 合规 | 不重跑 |
+> | **ADB** | **14400s(4h)**（v2.1 50/50 题） | 14400s（export 已设） | ✅ 合规 | 不重跑（复核确认） |
+>
+> **证据**：① TB4.0 = tbench.ai《Terminal-Bench 4.0》「flat agent timeout of 8 hours」+ 本地 `~/terminal-bench-4.0/*/task.toml` 全量 grep 66/66 `[agent] timeout_sec=28800.0`（个别 `timeout_sec=60/10` 属 `[verifier.collect]`/`[environment.healthcheck]` 段，非 agent）。② TB2.1 分布 = `~/terminal-bench/*/task.toml` 89 题 `[agent] timeout_sec`：min 600 / 中位 900 / max 12000（900×49、1800×16、3600×12、1200×6、2400×2、7200×1、12000×1、750×1、600×1）；>1800 的 16 题名单见 daily。③ DeepSWE = `~/deep-swe/tasks/*/task.toml` 113/113 `[agent] timeout_sec=10800.0`（git `0b9fabb` 已升）+ pier `trial/execution.py:110` 读 `task.config.agent.timeout_sec`，`launch_deepswe_full.sh` 无 override。④ ADB = `~/analog-design-bench/benchmarks/v2.1/*/task.toml` 50/50 `[agent] timeout_sec=14400.0` + `launch_terminalbench_4h_adb.sh:88` export 14400。
+>
+> **根因链**（为何是 1800）：`launch_terminalbench_4h_tb40.sh` 与 `launch_terminalbench_4h_newround.sh`/`6x89` 全文无 `TB_AGENT_TIMEOUT` → `terminalbench/agents/_base.py:83` `TB_AGENT_TIMEOUT=int(os.environ.get("TB_AGENT_TIMEOUT","1800"))` → 4 adapter（qiming:59/cline_patched:76/opencode:58/pi:62）`self._timeout=opts.timeout or TB_AGENT_TIMEOUT` → `environment.exec(timeout_sec=self._timeout)`。harbor 本有 per-task `[agent] timeout_sec`（`trial/trial.py:1548`），但 adapter 的 1800 先触发。**已修 4 个脚本**：TB4.0 launch `export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-28800}"`、eval 归因 4 处硬编码 1800→读 `TB40_AGENT_TIMEOUT` 变量、TB2.1 两个 launch `export TB_AGENT_TIMEOUT="${TB_AGENT_TIMEOUT:-12000}"`。
+>
+> **重跑排期（先 TB4.0，实测单题耗时分布外推，非拍脑袋）**：ds-pro arm0 实测 n=59 → median 567s / mean 809s / 11 题跑满 1800s 被截断(~19%)，42 题<10min 提前收口。8h 口径下 wall 由那 ~19% 跑满题决定：中位估算 52×13.5min + 11×~3h ≈ 45–56h/臂 ⇒ **16 臂并发总 wall ~2–2.5 天（最坏 4 天，若 11 题全跑满 8h）→ ETA ~Jan-3 早（中位）/ ~Jan-5（最坏）**；GPU 3 题（jax-speedrun-gpu/fp8-rmsnorm-gemm/math-eval-grader）等 H100 ~Jan-2 释放后 +3×8h≈24h → ~Jan-3~6。旧 `1230/1231_*_tb40_4h` 结果保留但标注「1800s 截断仅存档不可与新版比」，新 run_tag `0101_<model>_tb40_8h`。TB2.1 的 16 题>1800 待收口后按新口径（12000）重跑。
+>
+> **✅ 重跑已落地（08:1x）**：已停旧 flash 4 臂 + 清 12 旧 TB40 gw_proxy 孤儿（端口 9260-9275）→ **16 臂重跑已起**（4 模型×4 harness，run_tag `0101_<model>_tb40_8h`，端口 ds-pro 9310/kimi 9320/glm 9330/flash 9340，INCLUDE_GPU 空=先 63 CPU 题）。preflight 4 harness importable ✅ + 4 模型 API probe HTTP 200 ✅ + **已验证 TB_AGENT_TIMEOUT=28800 注入 harbor 进程 env**（pid 1014719）。ETA ~Jan-3 早（中位）/Jan-5（最坏）；GPU 3 题 ~Jan-2 H100 释放后补跑。
+>
+> ---
+
+
+> ## 🔴 用户令 · 2026-12-31 — **补交 ETA（各评测线何时收口）**
+>
+> **用户原话**：「harness 是否有ETA，如果没有安排它出个ETA」。
+>
+> **背景**：新一轮 4×4×4=64 组（12-30 令）已跑约 1 天，`MEMORY_HARNESS.md` 的进度快照里**只有「在跑/健康」的计数，没有任何 ETA 字段**；`ETA:` 行还是 10-way 的旧收口结论。⇒ **先出 ETA，再继续干活。**
+>
+> **要做的事（本轮优先，先于其它推进）**：
+> 1. **在 `MEMORY_HARNESS.md` 顶部（进度快照代码块内）加一行 `ETA:`**（跟 `PHASE:` / `下一步:` 同级），写明**每个评测线的预计收口时间（绝对时刻，精确到小时）**：
+>    - 逐条线给：**TB2.1（16 组） / DeepSWE（16 组） / TB4.0（12 臂） / ADB（canary5 余 2 臂 → 50 题×4 臂全量） / 4×4 报告**
+>    - 每条线写清：**当前已完成组数/题数（分母）→ 已用时间 → 实测吞吐（题/小时 或 组/天）→ ETA 时刻**。
+>    - 数字必须带口径来源（读得到哪个 result.json / gw usage / 日志），**不许拍脑袋给 ETA**；无法给出时写「不可估 + 为什么」。
+> 2. **阻塞要对 ETA 的影响写清**：
+>    - **flash 429（上游额度，02:04 起）**：DeepSWE flash 4 组 + TB4.0 flash 4 臂（9264-9267 未起）→ ETA 给两版：**「429 今日恢复」** 与 **「429 持续到明天」**。
+>    - **TB4.0 3 道 GPU 题需 H100**，`.29` 8×H100 被 pretrain 占满（待 ~2027-01-02）→ 受影响的组单独标注 ETA 依赖。
+>    - **ADB 单题 4h（verifier 1h）**：50 题 × 4 臂的 wall 预算要算进去。
+> 3. **ETA 落盘到 3 处**：`MEMORY_HARNESS.md` 顶部 `ETA:` 行（主） + `BAIZE_HARNESS_TASK.md` 令区的回答 + 当日 `daily-memories-harness/2026-12-31.md`。
+> 4. **每轮心跳刷新 ETA**：完成组数/题数变了就把 ETA 重算（只写新值 + 箭头，如 `ETA: 13:00 → 14:30（+1.5h，因 flash 仍 429）`），**让运维一条命令就能读到**。
+> 5. **发现 ETA 滑点 > 2h 必须写明原因**（是能力问题 / 429 / GPU 占用 / 题难），不许只更新数字不写原因。
+>
+> **WAITING: 0（立即执行；先出 ETA，再继续推进 4×4×4）**。
+>
+> **✅ 回答（2026-12-31 08:3x 已交付）**：ETA 已落盘 3 处（`MEMORY_HARNESS.md` 快照代码块 `ETA:` 行 = 主、本令区、`daily-memories-harness/2026-12-31.md`「08:3x ETA」节）。核心结论：
+>
+> | 线 | 已完成 | 已用 | 实测吞吐 | ETA |
+> |:--|:--|:--|:--|:--|
+> | TB2.1（16 组×89 题） | 28–46/89 | ~18h | 活期 ~4 题/h | ⚠️ **harbor 进程已死（0/16）→ 重启续跑后 ~12-31 晚 ~ Jan-1 早** |
+> | DeepSWE（16 组×113 题，-n2） | 18–111/113 | ~13.5h | ds-pro ~6–8/h、opencode ~1.5/h | ds-pro cline/pi **~09:00** · qiming-dspro ~12:30 · kimi/glm ~18:30–Jan-1 · **opencode ~Jan-2~3** |
+> | TB4.0（12 臂×63 CPU 题，8h，串行） | 19–41/63 | ~9h | ds-pro ~4/h、kimi ~2.2/h | ds-pro **13:30–16:00** · glm **16–19:30** · kimi **19:30–Jan-1 04:00**；3 GPU 题需 H100（阻塞至 ~Jan-2） |
+> | ADB（50 题×4 臂，≤4h/题） | canary5 ✅4/4 | — | 31–64 min/题 | 全量未起：**~Jan-2 ~ Jan-9**（1–2h/题≈2–4 天；4h/题≈8 天） |
+> | 4×4 报告（4 HTML+JSON） | 0 | — | — | TB2.1 ~Jan-1 · DeepSWE ~Jan-3 · TB4.0 ~Jan-2 · ADB ~Jan-3~9 |
+>
+> **flash 429 两版**：① 今日恢复 → DeepSWE flash 重跑 76–87 题 + TB4.0 flash 4 臂 ≈ **Jan-1~2 收口**；② 持续到明天 → flash 线整体 **+24h**。
+> **滑点原因**：TB2.1 = harbor 进程异常退出（非 429/非能力）；DeepSWE opencode 慢 = 工具循环长；TB4.0 3 GPU 题 = H100 被 pretrain 占；flash = 上游额度。
+>
+> ---
+
+
+
+## 归档 2027-01-02 11:2x（MEMORY 体积瘦身 · 01-02 07:4x~10:4x 巡检心跳 16 条，均闭合无新令）
+> 🎯 **01-02 10:4x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384，无 RUN≥385）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **523**/err **64**/run **16**/pend **469**（ds-pro 189/flash 134/glm 91/kimi 109，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅200 + flash 4/4✅200 + glm/kimi arm3✅），glm/kimi arm0-2 共 6 臂在跑（glm 159 err21 / kimi 164 err12 comp）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` 落盘，**gate 未满**：TB4.0 523 comp + ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **105.05** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策；活 qiming 进程 21 个属 TB4.0/ADB）。loadavg 105.05（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿（pier 0）。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 10:3x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **523**/err **64**/run **16**/pend **469**（ds-pro 189/flash 133/glm 91/kimi 109，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 159/kimi 164 comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 523 comp + ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **106.75** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 106.75（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+
+> 🎯 **01-02 09:4x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **507**/err **59**/run **16**/pend **485**（ds-pro 178/flash 131/glm 90/kimi 108，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 38/28/43 + kimi 34/38/40 = glm 109/kimi 112 comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 507 comp + ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **92.98** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 92.98（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 09:3x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **505**/err **58**/run **16**/pend **487**（16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常，`n_completed_trials/n_errored_trials/n_running_trials/n_pending_trials` 口径）。**ADB 全量 16 臂**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 37/28/43 + kimi 34/38/40 = glm 108/kimi 112 comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 505 comp + ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **100.82** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 100.82（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 09:1x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json **519/1008**（ds-pro 180 / flash 134 / glm 93 / kimi 112，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅51 + flash 4/4✅51 + glm/kimi arm3✅），glm/kimi arm0-2 共 6 臂在跑（glm 38/29/44 + kimi 35/37/41 = **224** comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` 已落盘，**gate 未满**：TB4.0 519/1008 + ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **104.36** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 104.36（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 09:0x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **502**/err **57**/run **16**/pend **490**（ds-pro 176 / flash 129 / glm 89 / kimi 108，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常，当前活跃题 lake-temp-glm/formal-crypto/layout-config 等）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 37/28/43 + kimi 34/36/40 = glm 108/kimi 110 comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 502/1008+ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **89.55** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 89.55（回落中 154→89，pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿（15 opencode run 全为 TB4.0/ADB 活跃任务执行体）。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:5x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **502**/err **57**/run **16**/pend **490**（ds-pro 176 / flash 129 / glm 89 / kimi 108，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 37/28/43 + kimi 34/36/40 = glm 108/kimi 110 comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 502/1008+ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **154.47** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 154.47（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:4x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json 累计 **517/1008**（flash 132 / ds-pro 180 / glm 93 / kimi 112，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅ + flash 4/4✅ + glm/kimi arm3✅），glm/kimi arm0-2 共 6 臂在跑（glm 38/29/44 + kimi 35/37/40 = **223** comp，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 517/1008+ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **111.20** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 111.20（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:32 · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **501**/err **57**/run **16**/pend **491**（ds-pro 176/flash 128/glm 89/kimi 108，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 158/kimi 159 comp，pend 77，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0 501/1008+ADB 6 臂未收口 ❌ + quota 探针未做 ❌ + loadavg **123.42** ❌ ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 123.42（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:25 · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：comp **500**/err **57**/run **16**/pend **492**（ds-pro 176/flash 128/glm 88/kimi 108，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 158/kimi 158 comp，pend 各 39，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单落盘，gate 未满：TB4.0/ADB 未收口 + loadavg 80.78 ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 80.78（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:18 · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：n_total 1008，comp **500**/err **57**/run **16**/pend **492**（ds-pro 176/flash 128/glm 88/kimi 108，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（comp 316/err 33/run 6/pend 78，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单 `deepswe_infra_resume_manifest.json` P0=918/P1_env=52/P2_timeout=71 已落盘，**gate 未满**：TB4.0/ADB 未收口 + loadavg **120.19** ⇒ 继续等，不抢跑）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 120.19（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:13 · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json 累计 **553/1008**（comp 497+err 56+run 16+pend 495；ds-pro 176/flash 127/glm 88/kimi 106，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 37/28/43、kimi 33/36/39，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单已落盘 P0=918/P1_env=52/P2_timeout=71，gate 未满：TB4.0/ADB 未收口 + loadavg 100.39）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 100.39（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:07 · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json 累计 **553/1008**（comp 497 + err 56 + run 16 + pend 495；ds-pro 176/flash 127/glm 88/kimi 106，16 harbor 进程 ppid=1 全活，n-concurrent=1 串行，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅50 + flash 4/4✅50 + glm/kimi arm3✅50），glm/kimi arm0-2 共 6 臂在跑（glm 36/27/43、kimi 33/36/39，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单落盘，gate 未满：TB4.0/ADB 未收口 + loadavg 115.87）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 115.87（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 08:0x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **2977787 ppid=1✅** · loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json 累计 **511/1008**（ds-pro 179/flash 130/glm 92/kimi 110，16 harbor 进程 ppid=1 全活，57 docker 容器活跃，8h 长题静默属正常）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅51 + flash 4/4✅51 + glm arm3✅51 + kimi arm3✅51），glm/kimi arm0-2 共 6 臂在跑（glm 37/28/44、kimi 34/37/40 = glm 160 / kimi 162 total，sky130 ngspice 题容器内活跃）。DeepSWE ✅已交付（resume 清单已落盘，gate 未满）。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg 109.2（pretrain 饱和 GPU0-7 勿碰，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
+> 🎯 **01-02 07:4x · 例行巡检：无新令，全线健康推进**（inbox 最新 RUN384 已消费，`ops/.last_run_id.29`=384）。relay .29 **v2 活**（log「v2 started」，tag=29✅）· loop **2004951 ppid=1✅**。**TB4.0 8h 重跑 16/16 臂推进中**：result.json 累计 **510/1008**（ds-pro 179/flash 130/glm 92/kimi 109，16 harbor 进程 ppid=1 全活 etime~23.5h，n-concurrent=1 串行，8h 长题静默属正常，docker 容器内 qiming/opencode/cline/pi 28800s 任务活跃）。**ADB 全量**：**10/16 臂收口**（ds-pro 4/4✅51 + flash 4/4✅51 + glm/kimi arm3✅51），glm/kimi arm0-2 共 6 臂在跑（glm 37/28/43、kimi 34/37/40，ngspice LDO/DAC 题容器内活跃）。DeepSWE ✅已交付。Qiming v0.3.0 拉取仍阻塞（宿主 fork=10 commit 与上游 v0.3.0 无共同祖先 → 三方决策）。loadavg ~95-98（pretrain 饱和 GPU0-7 勿碰，8×H100 全 72-100%/75GB，GPU 3 题仍等 H100）。0 本线 eval 孤儿。ERROR=0。WAITING→1（TB4.0/ADB eval running）。
