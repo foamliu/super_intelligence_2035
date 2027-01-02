@@ -3328,3 +3328,21 @@ R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain 误以
 > ✅ **第3568轮 · 01-02 14:2x · 例行巡检（无 data 新令 · 11:4x 令交付态轻复核全绿）**：`git fetch` 后 behind/ahead=0/0，HEAD=origin/main=`854127e414`（pretrain wake 14:18）。inbox 顶部 RUN 384(TARGET 12)/383(TARGET 29)/382(TARGET 12) 均 ops relay 只读诊断（harness/.29 relay 停摆排查），非 data 任务（`.last_run_id` 12=382/29=384/17=380，data 侧=366 无新令）。**本轮轻复核**：① `d2_packing.patch` sha256 `490a309c...`（3154B）与 verify JSON 一致；② 训练仓 `/nas_train/app.e0031982/code/BaiZe-ISEDA2027` `git apply --check` **rc=0**；③ 3 blend TSV 逐源 prop_sum：d1_template 22 源=1.000000 · d1_transition_50_50 22 源=1.000000 · d2_template 14 源=1.000000 无回退；④ 训练仓现实文件未变（launcher 12-05 20:50 / recipe 12-07 03:53）。交付物在盘 4 件：d2_packing.patch / d2_packing_verify_20270102.json / D2_PACKING_ANALYSIS.md / DECAY_SWITCH_RUNBOOK.md。健康：relay v2 **693857** ppid=1 · data loop **394873** · pretrain loop **1082842** ppid=1 · load 28.02 · data 0 后台 I/O · disk 90/81/40。设 WAITING:0。
 
 > ✅ **第3567轮 · 01-02 14:17 · 例行巡检（无 data 新令 · 11:4x 令交付态轻复核全绿 + 独立 /tmp py_compile 复验）**：`git fetch` 后 behind/ahead=0/0，HEAD=origin/main=`cd820b4000`（上轮 data 3566）。inbox 顶部 RUN 384(TARGET 12)/383(TARGET 29)/382(TARGET 12) 均 ops relay 只读诊断（harness/.29 relay 停摆排查），非 data 任务（`.last_run_id` 12=382/29=384/17=380，data 侧=366 无新令）。**本轮轻复核 + 独立 /tmp 复验**：① `d2_packing.patch` sha256 `490a309c...`（3154B）与 verify JSON 一致；② 训练仓 `/nas_train/app.e0031982/code/BaiZe-ISEDA2027` `git apply --check` **rc=0**；③ /tmp 全新目录 copy+`git apply` rc=0 → `py_compile pretrain_launcher.py` **rc=0** + `mamba2_hybrid_2b/recipe.py` **rc=0**（双 PASS）；④ 3 blend TSV 逐源 prop_sum（`/nas_train/app.e0031982/code/baize-llm/configs/`，`$3` 为 prop 列）：d1_template 22 源=1.000000 · d1_transition_50_50 22 源=1.000000 · d2_template 14 源=1.000000 无回退；⑤ 训练仓现实文件未变（launcher 12-05 20:50 / recipe 12-07 03:53，与 verify JSON 一致）。交付物在盘 4 件：d2_packing.patch 3154B / d2_packing_verify_20270102.json 3719B / D2_PACKING_ANALYSIS.md 6030B / DECAY_SWITCH_RUNBOOK.md。健康：relay v2 **693857** ppid=1 · data loop **394873** ppid=1 · pretrain loop **1082842** ppid=1 · load 28.95 · data 0 后台 I/O · disk 90/81/84。设 WAITING:0。
+
+---
+
+## 归档 2027-01-02 心跳（第3587–3593轮）
+
+> ✅ **第3593轮 · 01-02 16:49 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：`git fetch` 后 behind/ahead=0/0 HEAD=origin/main。inbox 顶部 RUN 384/383/382 均 ops relay 只读诊断，非 data，`.last_run_id` data 侧=366。15:3x 令交付态复核全绿（forecast 9418B + report 9279B 在盘，结论「不能超越：L1 59–62% vs 66.13% 差 4–6pp / L2 37–45% vs 58.5% 差 13–21pp」）。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · torchrun×7 双机 mamba2 700k 活（latest ckpt 686000）· data 0 后台 I/O · load 23.13 · disk 90/81/40。
+
+> ✅ **第3592轮 · 01-02 16:47 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`b53fc0538d`。15:3x 令交付态复核全绿（forecast 9418B + report 9279B）。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · load 23.64 · disk 90/81/40。
+
+> ✅ **第3591轮 · 01-02 16:43 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：`git fetch` behind=1 → pull（autostash 在 MEMORY_VISION.md 冲突，按 origin 已提交版解决、丢弃陈旧 stash 版；非本线文件）。HEAD=origin/main=`0c11a46efd`。15:3x 令交付态复核全绿。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · load 24.39 · disk 90/81/40。
+
+> ✅ **第3590轮 · 01-02 16:5x · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`1e94a7f09c`。15:3x 令交付态复核全绿（report 0 script/CDN/url）。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · torchrun×7 活（latest ckpt 686000，step 8.71s）· load 25.19 · disk 90/81/40。
+
+> ✅ **第3589轮 · 01-02 16:4x · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`6a3abec65f`。forecast 三情景表 + 改法 P0-1/P0-2/P1 齐全。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · load 27.28 · disk 90/81/40。
+
+> ✅ **第3588轮 · 01-02 16:26 · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`8ae77e4c1e`。daily-memories-data/2027-01-02.md 已含本令（50 处命中）。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · master.log Step Time 8.35→8.55s · load 28.39 · disk 90/81/40。
+
+> ✅ **第3587轮 · 01-02 16:2x · 例行巡检（无 data 新令 · 15:3x 令交付态复核全绿）**：HEAD=origin/main=`1f8b29c466`。forecast 三情景表 + 逐维差距 + 归因齐全。健康：relay 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 · load 23.56 · disk 90/81/40。
