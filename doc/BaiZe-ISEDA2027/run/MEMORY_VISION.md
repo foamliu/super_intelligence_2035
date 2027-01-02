@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 09:05 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·三次复检一致**）：ops relay-17 健康（PID 248192·ppid=1·etime 5h52m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·ppid=1·etime 21h·GPU4-5=30GB/100%·SFT step~6290 RUNNING）。vision loop 活跃（PID 1848345·ppid=1·etime 9d13h）。**650k+SigLIP2 Stage2 训练中** 🔄：PID 217905·GPU7=21.7GB/99% util·ckpt-104000@08:59·step ~104000/150K（69.3%）·~270 steps/min·ETA ~11:55·pipeline 将自动跑 13-bench eval（含 vqa_match 修复）。inbox 无 vision 新令。
+> 📌 01-02 09:20 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 6h·tag=17·`.last_run_id.17`=384=inbox max·无待消费 .17 RUN）。**杀掉 posttrain 误起的 v1 relay 副本**（PID 484129·`baize_ops_relay.sh`·09:13 起·与 v2 共用 `.last_run_id.17` 竞态→已 kill·仅留 v2）。posttrain loop 活跃（PID 3884662·ppid=1·etime 21h·GPU4=100%/GPU5=30GB·SFT step~6350/18494 34%·wake3881@09:13 心跳）。vision loop 活跃（PID 1848345·ppid=1·etime 9d13h）。**650k+SigLIP2 Stage2 训练中** 🔄：PID 217905·GPU7=21.7GB/99% util·step ~104000/150K（69.3%）·ETA ~11:55。inbox 无 vision 新令。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
