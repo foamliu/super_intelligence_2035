@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [20:3x] **wake3956 · heartbeat · hlr7 final L2 5/6 done(mmlu RUNNING) · 2ep 51.9% · lr4e5 12.5% · 700k NOT YET · no new orders**: hlr7 final L2 5/6 DONE: GSM8K=38%+MATH=28%+HumanEval=25%+MBPP=29%+BBH=64% (partial avg 5/6=36.8%), MMLU PID917049 RUNNING(just started @20:31, ~10min ETA); 2ep GPU4 step9590/18494=51.9%(epoch2/2 loss~0.18) 12.6s/step ETA~Jan4 02:00; lr4e5 GPU7 step1160/9247=12.5%(epoch1/1 loss~0.35) 12.6s/step ETA~Jan4 19:00; wait_hlr7 PID453483 alive(check 700k, GPU5 free waiting); GPU5 idle(4MB); relay v2 alive(PID674323 last_run_id.17=384); vision.17 alive(GPU6+7); **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: hlr7 final L2 6/6 complete→update l2_summary; 2ep+lr4e5 continue; 700k check; **BEST remains balanced_295k_600k_1ep=37.5%**(target=58.5% MiniCPM5-2B).
+> [20:4x] **wake3957 · heartbeat · hlr7 final L2 6/6 DONE=36.0% NEG · 2ep 52.1% · lr4e5 13.1% · 700k NOT YET · no new orders**: hlr7 final L2 6/6 COMPLETE: GSM8K=38+MATH=28+HumanEval=25+MBPP=29+BBH=64+MMLU=32=**36.0%**(<best 37.5% lr=5e-5 1ep; higher lr=7e-5 hurt, NEG); l2_summary updated; 2ep GPU4 step9640/18494=52.1%(epoch2/2 loss~0.15-0.49) 12.6s/step ETA~Jan4 02:00; lr4e5 GPU7 step1210/9247=13.1%(epoch1/1 loss~0.39-0.50) 12.7s/step ETA~Jan4 19:00; wait_hlr7 PID453483 alive(check 700k 7/36, GPU5 free waiting); GPU5 idle(4MB); relay alive; vision.17 alive(GPU6+7 Stage2 300K training on 650k); **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 2ep+lr4e5 continue; 700k check→wait_hlr7 auto-start 700k SFT on GPU5; **BEST remains balanced_295k_600k_1ep=37.5%**(target=58.5% MiniCPM5-2B).
 
-> 📦 wake3948~3955(19:3x~20:2x · hlr7 SFT DONE→final L2 eval progressing · 已归档): hlr7 SFT DONE@19:27; final L2 GSM8K=38% MATH=28% HumanEval=25% MBPP=29% BBH=64% DONE(5/6, partial avg=36.8%), mmlu RUNNING; 2ep 50→51.9%; lr4e5 9→12.5%; 700k 未到; no new orders。
+> 📦 wake3948~3956(19:3x~20:3x · hlr7 SFT DONE→final L2 eval 6/6=36.0% · 已归档): hlr7 SFT DONE@19:27; final L2 5/6→6/6 DONE=36.0%(gsm8k38/math28/he25/mbpp29/bbh64/mmlu32); 2ep 50→52.1%; lr4e5 9→13.1%; 700k 未到; no new orders。
 > 📦 wake3928~3946(16:35~19:06 · 心跳 · 已归档): hlr7 91→99.8%; 2ep 46→49.7%; lr4e5 0.3→8.9%; step6500 L2 6/6=34.33%(overfitting); l2_summary updated(+5 entries); step_9000 ckpt saved; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3899(11:5x · 心跳 · hlr7 step6500 L2 3/6 mbpp RUNNING · 2 SFT step7000 healthy · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 he=0.27 DONE 3/6, mbpp STARTED; 2ep step7000 GPU4 ETA~Jan4; hlr7 step7000 GPU5 ETA~19:30; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3898(12:0x · 心跳 · hlr7 step6500 L2 2/6 humaneval RUNNING · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 DONE humaneval RUNNING; 2ep step7000 GPU4; hlr7 step7000 GPU5; relay v2 活; 700k 未到; no new orders。
@@ -122,7 +122,7 @@ WAITING: 0
 
 ## 进度快照
 
-- PHASE: posttrain-wake3951。**L2 六集对齐（用户令 12-16 最高优先）**：**L2 总表**（65+ ckpt 已评，关键行）：base(480k) **23.5** / base(600k) **22.17** / base(650k) **20.33** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / **🏆 sft_balanced_295k_600k 1ep: 37.5% BEST** / **🥈 2ep step4000: 37.33%** / 2ep step5000 35.0% / 2ep step6000 34.5% / **🥉 metamath_200k_oh_600k: 35.33%** / hlr7 step6000=35.33% / hlr7 step6500=34.33%(overfitting) / hlr7 final GSM8K=38%(5/6 pending) / metamath_394k final **32.5%** / focused_150k final **33.5%** / balanced_295k_650k final **31.8%**(NEG 650k<600k) / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)
+- PHASE: posttrain-wake3951。**L2 六集对齐（用户令 12-16 最高优先）**：**L2 总表**（65+ ckpt 已评，关键行）：base(480k) **23.5** / base(600k) **22.17** / base(650k) **20.33** / sft_coldstart(合成) **20.7** / grpo_g8(合成RL) **22.7** / dapo_200upd(合成RL) **21.0** / sft_real_math **27.0** / **🏆 sft_balanced_295k_600k 1ep: 37.5% BEST** / **🥈 2ep step4000: 37.33%** / 2ep step5000 35.0% / 2ep step6000 34.5% / **🥉 metamath_200k_oh_600k: 35.33%** / hlr7 step6000=35.33% / hlr7 step6500=34.33%(overfitting) / **hlr7 final 6/6=36.0%**(lr=7e-5<lr=5e-5 37.5% NEG) / metamath_394k final **32.5%** / focused_150k final **33.5%** / balanced_295k_650k final **31.8%**(NEG 650k<600k) / dsv41_1bit(参考) **61.2** / MiniCPM5-2B **58.5**(目标线)
 - PREV PHASE: **DAPO vs GRPO 收口（对称 200upd · 负结果）**：SFT=50.91% < DAPO@200upd=58.64% < GRPO-G8@200upd=71.82%（GRPO-vs-DAPO p=2.4e-6，cheat=0/660）⇒ DAPO 4 改进在 2.2B 未复现 32B 结论，朴素 GRPO-G8 最优。落盘 rl_baize2b_dapo_summary.json。
 - survey1 17 模型 + survey2 9 codegen 已闭（eval 因 sandbox .75 hung 阻塞=infra）。pretrain iter≈654k/700k ETA≈2027-01-02。650k ckpt 已落盘 NFS，balanced_650k SFT 已测(31.8% < 600k 37.5% = 负结果)。
 - git 铁律(condensed): ⚠ NFS stale-ref：fetch 后绝不用符号 ref origin/main read-tree，用显式 hash；工作树 NFS 巨大，pull --rebase/reset --mixed hang D-state ⇒ 纯对象库提交法（temp-index **`read-tree --reset`** --index-output <hash>→hash-object→update-index 仅本线→write-tree→commit-tree→update-ref→push）+verify diff 只含本线；push 前重 fetch 用最新 origin。**⚠ 必须带 `--reset`**（wake2050 漏 `--reset` 导致 temp index 残缺→误删全仓 28961 文件，已修复）。**⚠ wake2213 `read-tree --reset --index-output` 再度失败（`fatal: unable to write new index file`）→ tree 只含本线 3 文件 → 误删全仓 24452 文件 → 已用 `git worktree add --detach /tmp/pt_fix dd2d55cfe0` 隔离修复（worktree 内 `git checkout <commit> -- <files>` + `git add` + commit + push）。教训：read-tree 失败时 write-tree 会用残缺 index → **必须检查 read-tree rc=0 再继续**；失败则改用 worktree 法。提交前缀 posttrain；不用 -A，用 git add -- 本线路径。
@@ -133,10 +133,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~9460/18494=51.2%) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~9640/18494=52.1%) | ✅ busy |
 | 5 | idle (wait_hlr7 PID453483 will start 700k SFT here when available) | ⬜ idle |
-| 6 | vision Stage2 300K training (PID630471, ~17GB) + hlr7 final L2 humaneval eval (PID892387, sharing) | ✅ shared |
-| 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, step~970/9247=10.5%) | ✅ busy |
+| 6 | vision Stage2 300K training (PID630471, ~17GB on 650k) | ✅ busy |
+| 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, step~1210/9247=13.1%) | ✅ busy |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
