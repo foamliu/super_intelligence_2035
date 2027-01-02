@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-03 00:50 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime ~1h15m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17。posttrain loop PID 3884662 **存活**·GPU4=100%/30GB·GPU5=41%/4.9GB（**未停**）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 122000/300K=40.7%·2.9 s/s·loss 0.12-1.78 正常·LR 1.29e-5·ETA~Jan 3 18:00。GPU6=79%/25GB。inbox 无 vision 新令。
+
 > 📌 01-03 02:05 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h30m·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·GPU4=100%/30GB·GPU5=4.9GB（**未停**）。⚠️ posttrain SFT coldstart PID 751293 占用 GPU7（35GB·8h24m）—— vision 分配 GPU 但按用户令「不动 posttrain 进程/GPU」只记不修。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 120950/300K=40.3%·2.9 s/s·loss 0.01-2.4 正常·LR 1.30e-5·ETA~Jan 3 19:00。inbox 无 vision 新令。
 
 > 📌 01-03 01:37 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检 relay-17 PID 979519·ppid=1·etime ~2h·`.last_run_id.17`=380·hostname=s0pgpuap12（非 *17，但 tag=17 正确·无多余 tag 文件）。posttrain loop PID 3884662 **存活**·GPU4=30GB（**未停**·2ep step10500/lr4e5 step2000·最近提交 23:54 wake3971）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 114000/300K=38%·ETA~Jan 3 18:00。inbox 无 vision 新令。
