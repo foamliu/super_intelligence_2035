@@ -3,8 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [12:1x] **wake3901 · hlr7 step6500 L2 6/6=34.33% DONE(overfitting vs step6000 35.33%) · 2 SFT step7130 healthy · relay alive · 700k 未到 · no new orders**: hlr7 step6500 L2 6/6 DONE(gsm8k=33 math=27 he=27 mbpp=29 bbh=59 mmlu=31 → 34.33%, −1.0pp vs step6000=35.33%, bbh 62→59/gsm8k 35→33/math 29→27 全降, overfitting 确认; summary JSON written); 2ep SFT step7130/18494(38.6%) GPU4=100% ETA~Jan3 20:00; hlr7 SFT step7130/9247(77.1%) GPU5=100% ETA~18:40; GPU6 free(L2 eval done); relay v2 alive(PID248192 last_run_id=384); vision.17 活; 700k ckpt 未到(latest=650k pretrain ETA~Jan3); wait_hlr7 PID453483 waiting(hlr7 done~18:40→triggers final L2 eval GPU6→then 700k/fallback SFT); **下轮**: hlr7 SFT done~18:40→wait script→hlr7 final L2+700k/fallback SFT; 2ep done~Jan3. **BEST remains 1ep=37.5%**.
+> [12:19] **wake3902 · 心跳 · 2 SFT step7000 healthy · wait_hlr7 alive · relay alive · 700k 未到 · no new orders**: hlr7 SFT step7000/9247(75.7%) GPU5=99% ETA~20:00; 2ep SFT step7000/18494(37.9%) GPU4=100% ETA~Jan3 21:00; GPU6 free; wait_hlr7 PID453483 alive(08:29起, waiting hlr7 done→final L2 eval GPU6→700k/fallback SFT); relay v2 alive(PID248192 last_run_id=384); vision.17 活(GPU7=42%); 700k 未到(latest=650k Dec30); inbox 无 posttrain 令(RUN384 TARGET:12); **下轮**: hlr7 done~20:00→wait script triggers final L2 eval+700k/fallback SFT; 2ep done~Jan3. **BEST remains 1ep=37.5%**.
 
+> 📦 wake3901(12:1x · hlr7 step6500 L2 6/6=34.33% DONE · 2 SFT step7130 healthy · 已归档): hlr7 step6500 6/6=34.33%(overfitting confirmed vs step6000=35.33%); 2ep step7130 GPU4 ETA~Jan3; hlr7 step7130 GPU5 ETA~18:40; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3899(11:5x · 心跳 · hlr7 step6500 L2 3/6 mbpp RUNNING · 2 SFT step7000 healthy · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 he=0.27 DONE 3/6, mbpp STARTED; 2ep step7000 GPU4 ETA~Jan4; hlr7 step7000 GPU5 ETA~19:30; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3898(12:0x · 心跳 · hlr7 step6500 L2 2/6 humaneval RUNNING · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 DONE humaneval RUNNING; 2ep step7000 GPU4; hlr7 step7000 GPU5; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3894(11:01 · hlr7 step6000 L2 6/6=35.33% + step6500 eval started + heartbeat · 已归档): hlr7 step6000 6/6=35.33%; 2ep step6000 6/6=34.5%(过拟合); step6500 L2 started GPU6; 2 SFT healthy; relay v2 活; 700k 未到; no new orders。
@@ -131,9 +132,9 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step7040/18494=38.1%) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step7000/18494=37.9%) | ✅ busy |
 | 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step7000/9247=75.7%) | ✅ busy |
-| 6 | **hlr7 step6500 L2 eval**(PID555075/564320, 2/6 done: gsm8k=33% math=27%, humaneval RUNNING) | ✅ busy |
+| 6 | free (hlr7 step6500 L2 eval DONE) | ⬜ free |
 | 7 | vision MLLM training (99%) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
