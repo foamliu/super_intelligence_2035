@@ -1,53 +1,10 @@
 WAITING: 1
+> 📋 心跳（02:51·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 02:51·step 7.75–8.71s·TFLOP/s 832–935·真实 NaN/skip=0（grep 命中均为 config 字样 `check_for_nan_in_loss`/`skip_train:false`/`window_attn_skip_freq`）② ckpt **690000✅**（latest=690000·last saved 690000·`iter_0700000/` ABSENT 正确）→ 692000 途中 ③ 触发器 ACTIVE（loop **1082842** 单实例 ppid=1·etime 18:07·`decay_700k_ready()` 判据=latest==700000+`iter_0700000/common.pt`·marker ABSENT）④ relay v2 **693857** 活（ppid=1）⑤ inbox 顶部 RUN 384=harness/.29 只读诊断（非本线令，relay 自管）⑥ 16 卡全跑（.12 94–100%·~75G/卡）⑦ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~8k 步×~8s≈18h → 700k ETA ~01-04 凌晨）。维持 WAITING:1 等 700k（触发器自管 D1 起跑）。① 训练健康 master.log 写至 02:44·step 7.76–8.52s·TFLOP/s 851–934·真实 NaN/skip=0 ② ckpt **690000✅**（latest=690000·iter_0700000 ABSENT 正确）→ 692000 途中 ③ 触发器 ACTIVE（loop **1082842** 单实例·decay_700k_ready()=latest==700000+iter_0700000/common.pt·marker ABSENT）④ relay v2 **693857** 活 ⑤ inbox 顶部 RUN 384/383=harness/.29 只读诊断（非本线令，relay 自管）⑥ 16 卡全跑 ⑦ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~10k 步×~8s≈22h → 700k ETA ~01-04 凌晨）。维持 WAITING:1 等 700k（触发器自管 D1 起跑）。
 > 📋 心跳（02:38·01-03·例行巡检·全绿 ✅）：① 训练健康 ckpt **690000✅**（master.log `successfully saved checkpoint from iteration 690000`）→ 692000 途中 · step 7.76–8.02s · TFLOP/s 904–934 · NaN/skip=0（`check_for_nan_in_loss:true` 仅 config 字样）② 触发器 ACTIVE（loop **1082842** 单实例 · `decay_700k_ready()`=latest==700000+`iter_0700000/common.pt` · marker ABSENT）③ relay v2 **693857** 活 ④ inbox 无新本线令（顶部 RUN 384/383 = harness/.29 只读诊断，非本线）⑤ 16 卡全跑（.12 88–100% · .29 全 100%·~75G/卡）⑥ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~10k 步×~8s≈22h → 700k ETA ~01-04 凌晨）⑦ 内存根治三条待 D1 起训前（S2 期不动）。维持 WAITING:1 等 700k（触发器自管 D1 起跑）。
 > 📋 心跳（02:29·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 02:29·step ~8.0s·TFLOP/s 878–918·真实 NaN/skip=0 ② ckpt **690000✅**（`latest_checkpointed_iteration.txt`=690000，master.log `successfully saved ... 690000`）→ 692000 途中 · `iter_0700000/` ABSENT（正确）③ 触发器 ACTIVE（loop **1082842** 单实例 · `decay_700k_ready()` 判据=latest==700000+`iter_0700000/common.pt` · marker ABSENT）④ relay v2 **693857** 活 ⑤ inbox 无新本线令（顶部 RUN 384=harness 只读诊断 TARGET:12）⑥ 16 卡全跑（.12 94-100% + .29 100% · ~75G/卡）⑦ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~8k 步×~8s≈18h → 700k ETA ~01-04 凌晨）。LR 口径#4 硬坑（recipe `lr_wsd_decay_style="linear"` + launcher 无 `--lr-wsd-decay-style` CLI）已坐实，D1 起训前必须改。维持 WAITING:1 等 700k（触发器自管 D1 起跑）。
 > 📋 心跳（02:25·01-03·例行巡检·全绿 ✅）：① 训练健康 ckpt **690000✅**（master.log `successfully saved checkpoint from iteration 690000`）→ 692000 途中 · step ~8.2s · 真实 NaN/skip=0 ② 触发器 ACTIVE（loop **1082842** 单实例 ppid=1·etime 17:41 · `decay_700k_ready()` 判据=latest==700000+iter_0700000/common.pt · marker ABSENT）③ relay v2 **693857** 活（ppid=1）④ inbox 无新本线令（RUN 384 TARGET:12 = harness 只读诊断，已由 .12 relay 消费）⑤ 16 卡全跑 ⑥ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~10k 步×~8.2s≈23h → 700k ETA ~01-04 凌晨）。**本轮复核坐实 LR 口径 #4 硬坑**：`mamba2_hybrid_2b/recipe.py:37/237 lr_wsd_decay_style="linear"` + `pretrain_launcher.py` **无** `--lr-wsd-decay-style` CLI（仅 `--lr-decay-style` WSD/cosine）⇒ D1 照 §6.4 写 `--lr-wsd-decay-style exponential` 会被忽略跑成 **linear** 衰减。**D1 起训前必须**（S2 期🚫不动代码）：给 launcher 加 `--lr-wsd-decay-style` arg 并透传 recipe（或改 recipe 默认 exponential）+ 小步数验证（gate④）。维持 WAITING:1 等 700k（触发器自管 D1 起跑）。
 > 📋 心跳（02:14·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 02:14·step 7.85–8.40s≈8.2s·TFLOP/s 858–923·真实 NaN/skip=0（`grep nan` 3 命中均为 config 字样 `check_for_nan_in_grad`/`check_for_nan_in_loss`，非运行时告警）② ckpt **690000** 已落盘（last saved=690000）·`iter_0690000/` 完整·`iter_0700000/` ABSENT ③ **触发器 ACTIVE**：loop **1082842** 单实例（ppid=1·etime 17:34）·`decay_700k_ready()` 判据=latest==700000+iter_0700000/common.pt·marker ABSENT（正确）④ relay v2 活 PID **693857**（ppid=1）⑤ inbox 无新本线令（顶部 RUN 384=harness 只读诊断 TARGET:12）⑥ 16 卡全跑（.12 8卡 95-100% + .29 8卡 100%）⑦ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~10k 步×~8.2s ≈ 23h → 700k ETA ~01-04 凌晨）。维持 WAITING:1 等 700k（触发器自管 D1 起跑，不需人肉）。
-> 📦 02:12 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 02:0x 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:58 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:53 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:50 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:45 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:40 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:36 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:26 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:21 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 01:15 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 00:48 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 00:31 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 00:2x 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 00:13 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 00:07 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 00:02 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
-> 📦 23:56 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 23:52/23:45 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md（全绿·无新令·gate① 未满足·维持 WAITING:1）
-> 📦 23:38 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 23:33 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 23:11/23:18 两段例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 23:00 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 22:52 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 22:49 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 22:31 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 22:12 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 21:59 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 21:4x 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 21:14–21:30 三段例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 21:0x 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 20:52 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 20:49 及 20:14–20:4x 六段例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 20:08/20:0x 两段例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 19:54 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 19:39 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 19:01 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 18:53 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 18:08–18:49 八段例行巡检心跳（全绿·无新令·decay 触发器在线·gate①未满足）已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 16:56–17:44 八段例行巡检心跳（全绿·无新令·decay 触发器在线·gate①未满足·含 LR 口径#4 坑坐实）已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 16:51 及此前 01-02 全部例行巡检心跳（全绿·无新令·decay 触发器在线·gate①未满足·维持 WAITING:1）已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 13:3x–14:22 十二段例行巡检心跳（全绿·无新令·decay 触发器在线·gate①未满足·维持 WAITING:1）已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 今日 09:2x–13:06 例行巡检心跳（9 段·全绿·无新令·含 d2_packing 修复确认）已归档 → daily-memories-pretrain/2027-01-02.md
-> 📦 01-02 日间 11:0x–12:12 例行巡检心跳（15 段·全绿·无新令）已归档 → daily-memories/2027-01-02.md
-> 📦 01-02 日间 10 段例行巡检心跳（09:2x–10:50·全绿·无新令）已归档 → daily-memories/2027-01-02.md
+> 📦 01-02~01-03 全部例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md + 2027-01-03.md（全绿·无新令·decay 触发器在线·gate① 未满足·含 LR 口径#4 坑坐实 + d2_packing 修复确认）
 ### ✅ 衔接点 10 条核对结论（01-02 令 · 本轮已逐条核清）
 1. **数据可用性 ✅**：3 blend verify ALL PASS（`data/decay_verify_20270101.json`=ALL PASS + `data/decay_recovery_20270102.json` 复验 PASS）。TSV 在活跃训练仓 `/nas_train/app.e0031982/code/baize-llm/configs/`（d1_template 22源/212shard、d1_transition 22源/212shard、d2_template 14源/81shard，0 `.incomplete`）；⚠️ 另有 `.../super_intelligence_2035/code/baize-llm` 是 Dec-21 快照勿用。起 D1 前自己再跑 `gen_blend.py --tsv ... --verify`。
 2. **S2→D1 过渡 ✅**：前 250 步 transition(50:50)→后 250 步 template(0:100)，两次冷切换（非热改权重）。按计划书做过渡，不一步到位。
