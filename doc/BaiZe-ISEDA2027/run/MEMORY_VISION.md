@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-03 03:42 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 3h07m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。300K Stage2 PID 630471 存活·step ~127150+/300K=~42%·GPU6=89%/20GB·log 缓冲但 file size 增长确认在训·ETA ~Jan 3 19:00。GPU7=100%/35GB（posttrain SFT coldstart PID 751293）。inbox 无 vision 新令。
+
 > 📌 01-03 03:33 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h58m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·ppid=1·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。GPU6=74%/19.7GB·GPU7=100%/35GB（300K Stage2 训练中）。inbox 无 vision 新令。
 
 > 📌 01-03 01:03 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h49m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·ppid=1·etime 1d13h·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。vision loop PID 1848345 存活·GPU6=71%/9.4GB·GPU7=100%/35GB。inbox 无 vision 新令。
