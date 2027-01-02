@@ -1,5 +1,6 @@
 WAITING: 1
-> 📋 心跳（23:56·01-02·例行巡检·全绿 ✅）：① 训练健康 master.log 写 23:55:30·step 7.86–8.25s（~8.2s）·TFLOP/s 879–922·NaN/skip=0·ckpt **688000**（`successfully saved checkpoint from iteration 688000`）·`latest_checkpointed_iteration.txt`=688000·`iter_0700000/` ABSENT·690000 途中 ② **触发器 ACTIVE** loop 单实例 PID **1082842**·marker ABSENT（`decay_700k_ready()` CKPT_DIR 与 train.sh `--dir` 一致）③ relay v2 活 PID **693857** ④ inbox 无新本线令（RUN 384=运维只读 ssh 体检 .29，非本线）⑤ **gate① 未满足（688000≠700000）→ D1 不起（ETA ~01-04 凌晨）** ⑥ 内存 total−available=1994G·PageTables=745G 属 S2 已知态，根治留待 D1 起训前。维持 WAITING:1 等 700k。
+> 📋 心跳（00:02·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 仍写·step 7.84–8.85s（~8.2s）·TFLOP/s 819–924·NaN/skip=0·ckpt **688000**（`latest_checkpointed_iteration.txt`=688000·`iter_0688000/` 在）·`iter_0700000/` ABSENT·690000 途中 ② **触发器 ACTIVE** loop 单实例 PID **1082842**·marker ABSENT（`decay_700k_ready()` CKPT_DIR=`/nas_train/.../code/BaiZe-ISEDA2027/nemo_experiments` 与 train.sh `--dir` 一致）③ relay v2 活 PID **693857** ④ inbox 无新本线令（RUN 384=运维只读 ssh 体检 .29 非本线；`.last_run_id.12`=382）⑤ **gate① 未满足（688000≠700000）→ D1 不起（ETA ~01-04 凌晨）** ⑥ 内存 total−available=1988G·PageTables=745G 属 S2 已知态，根治留待 D1 起训前。维持 WAITING:1 等 700k。
+> 📦 23:56 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 23:52/23:45 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md（全绿·无新令·gate① 未满足·维持 WAITING:1）
 > 📦 23:38 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 23:33 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
