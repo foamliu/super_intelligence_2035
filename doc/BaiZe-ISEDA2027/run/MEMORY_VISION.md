@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 14:10 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·本轮复检确认**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·~11h·tag=17·`.last_run_id.17`=384=inbox 最新·无待消费 TARGET:17 RUN·log 1 行无报错）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/100%·SFT 训练独立运行中·⚠️ loop 的 cline 14:01 空转一轮：glm-5.2 回「请问您希望我做什么？」未自主执行·属 LLM 未理解 agent 角色·训练进程不受影响）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d19h）。300K Stage2 训练中（PID 630471·GPU6·从 Stage1.5 ckpt-59000 起训·max_samples=300K）。
+> 📌 01-02 15:10 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·本轮复检确认**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（PID 248192·ppid=1·~12h·tag=17·`.last_run_id.17`=384=inbox 最新 383·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d03h·GPU4-5=30GB/99-100%·SFT 训练中）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
 > **650k+SigLIP2 pipeline 全部完成 ✅**（Stage1.5 eval + Stage2 eval 均已落盘）：
 > | Benchmark | Stage1.5 | Stage2 | Δ(S2-S1.5) | 说明 |
