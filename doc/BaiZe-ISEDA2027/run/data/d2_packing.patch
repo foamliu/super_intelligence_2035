@@ -1,6 +1,8 @@
+diff --git a/mamba2_hybrid_2b/recipe.py b/mamba2_hybrid_2b/recipe.py
+index 5c67fc0..3d34c0f 100644
 --- a/mamba2_hybrid_2b/recipe.py
 +++ b/mamba2_hybrid_2b/recipe.py
-@@ -265,6 +265,10 @@
+@@ -261,6 +261,10 @@ def pretrain_config(
      finetune: bool = False,
      # Override checkpoint load directory (for loading weights from a different run)
      load_dir: Optional[str] = None,
@@ -11,7 +13,7 @@
  ) -> ConfigContainer:
      """Create a pre-training configuration for the Mamba Hybrid ~2B model."""
      base_output_dir = dir if dir is not None else os.path.join(os.getcwd(), "nemo_experiments")
-@@ -375,9 +379,9 @@
+@@ -370,9 +374,9 @@ def pretrain_config(
          ),
          dataset=GPTDatasetConfig(
              random_seed=seed,
@@ -24,23 +26,25 @@
              sequence_length=seq_length,
              num_dataset_builder_threads=1,
              blend=blend,
+diff --git a/pretrain_launcher.py b/pretrain_launcher.py
+index 59061ed..c4b926b 100644
 --- a/pretrain_launcher.py
 +++ b/pretrain_launcher.py
-@@ -176,6 +176,13 @@
-         recompute_num_layers=args.recompute_num_layers if args.recompute_num_layers and args.recompute_num_layers > 0 else None,
-         finetune=args.finetune,
-         load_dir=args.load_dir,
-+        # D2 packing flags（仅显式开启时透传，避免 minicpm5/xmodel recipe 收到未知 kwarg）
-+        if any(getattr(args, f, False) for f in ("reset_position_ids", "reset_attention_mask", "eod_mask_loss")):
-+            call_kwargs.update(
-+                reset_position_ids=args.reset_position_ids,
-+                reset_attention_mask=args.reset_attention_mask,
-+                eod_mask_loss=args.eod_mask_loss,
-+            )
-         # perf optimization knobs
-         enable_cuda_graph=args.enable_cuda_graph,
-         fp8_recipe=args.fp8_recipe,
-@@ -272,6 +279,13 @@
+@@ -191,6 +191,13 @@ def build_config(args, pretrain_config_fn):
+         apply_rope_fusion=args.apply_rope_fusion,
+         overlap_param_gather_with_optimizer_step=args.overlap_param_gather_with_optimizer_step,
+     )
++    # D2 packing flags（仅显式开启时透传，避免 minicpm5/xmodel recipe 收到未知 kwarg）
++    if any(getattr(args, f, False) for f in ("reset_position_ids", "reset_attention_mask", "eod_mask_loss")):
++        call_kwargs.update(
++            reset_position_ids=args.reset_position_ids,
++            reset_attention_mask=args.reset_attention_mask,
++            eod_mask_loss=args.eod_mask_loss,
++        )
+     # RoPE theta (ABF). 仅在显式传入时透传——mamba2 recipe 接受 rotary_base；
+     # minicpm5/xmodel 把 rotary_base 烤进各自 provider 默认（不传 ⇒ 不受影响）。
+     if getattr(args, "rotary_base", None) is not None:
+@@ -268,6 +275,13 @@ def main() -> None:
      p.add_argument("--load-dir", default=None,
                     help="Override checkpoint load directory (for loading weights from a different run, "
                          "e.g. loading stable phase weights into a decay phase run).")
