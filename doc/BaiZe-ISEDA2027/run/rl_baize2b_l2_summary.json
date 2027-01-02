@@ -505,5 +505,16 @@
     "l2_avg": 34.33,
     "n_done": 6,
     "note": "hlr7 (lr=7e-5) step6500 — overfitting vs step6000=35.33% (-1.0pp). bbh 62→59, gsm8k 35→33. No further hlr7 steps needed."
+  },
+  "sft_balanced_295k_600k_hlr7_final": {
+    "gsm8k": 0.38,
+    "math": 0.28,
+    "humaneval": 0.25,
+    "mbpp": 0.29,
+    "bbh": null,
+    "mmlu": null,
+    "l2_avg": null,
+    "n_done": 4,
+    "note": "hlr7 final ckpt L2 — 4/6 done (bbh RUNNING PID911807, mmlu pending). Partial avg(4)=30.0%. wait_hlr7 PID453483 will auto-continue."
   }
 }
