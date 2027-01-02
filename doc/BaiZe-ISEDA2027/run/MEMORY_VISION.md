@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-02 21:10 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检确认状态不变。relay-17 PID 674323·ppid=1·etime 6h47m·tag=17·`.last_run_id.17`=384·无待消费。posttrain loop PID 3884662·ppid=1·etime 1d09h·**未停**·GPU4=30GB·GPU5=idle。vision loop PID 1848345 活跃·GPU6=69%/18GB·GPU7=100%/35GB。inbox 无 vision 新令。
+
 > 📌 01-02 21:05 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检确认状态不变。relay-17 PID 674323·ppid=1·etime 6h42m·tag=17·`.last_run_id.17`=384·无待消费。posttrain loop PID 3884662·**未停**·GPU4=100%/30GB·GPU5=idle(4MB)。vision loop PID 1848345 活跃·GPU6=87%/17GB·GPU7=100%/35GB。inbox 无 vision 新令。
 
 > 📌 01-02 20:51 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检确认状态不变。relay-17 PID 674323·ppid=1·etime 6h37m·tag=17·`.last_run_id.17`=384·无待消费。posttrain loop PID 3884662·**未停**·GPU4=100%/30GB·GPU5=idle。vision loop PID 1848345 活跃·GPU6=70%/10GB·GPU7=100%/35GB。inbox 无 vision 新令。
