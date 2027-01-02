@@ -3,7 +3,8 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [09:25] **wake3883 · 心跳 · 2 SFT step~6450 healthy · step6000 2ep 4/6 done bbh RUNNING(PID486605 8min) · hlr7 70% ETA~19:15 · relay v2 alive · both watchers alive · 700k 未到(today=ETA day) · no new orders**: loop PID3884662 活; 2ep SFT step~6450/18494(35%) GPU4=100%; hlr7 SFT step~6450/9247(70%) GPU5=100% ETA~19:15; step6000 2ep L2: gsm8k=31/math=29/he=29/mbpp=22 DONE, bbh RUNNING(PID486605 elapsed 8min, dir empty), mmlu pending; relay v2 PID248192 活(ppid=1); watcher PID453483(hlr7→700k) alive + PID413725(step6000 L2) alive; GPU7=80%(vision SigLIP2 Stage2 650k); 700k ckpt 未到(latest=650k, today=pretrain ETA day Jan2); git 1 behind(pretrain auto-commit, harness uncommitted changes block merge—skip); inbox no new posttrain orders(RUN383/384 target .29/.12). **下轮**: step6000 2ep bbh+mmlu done(~10:30)→6/6 summary; hlr7 done~19:15→GPU5 free→watcher 700k check; 2ep done~Jan4. **step6000 2ep 4/6 avg=27.75% < step4000 37.33% < step5000 35.0% 过拟合持续恶化**. **BEST remains 1ep=37.5% / 2ep-step4000=37.33%**.
+> [09:35] **wake3884 · 心跳 · 2 SFT step~6450 healthy · step6000 2ep 5/6 done bbh=66% mmlu RUNNING · hlr7 70% ETA~19:15 · relay v2 alive · watcher alive · 700k 未到(pretrain 684k) · no new orders**: loop PID3884662 活(21h31m); 2ep SFT step6450/18494(35%) GPU4=100% loss=0.49 12.6s/step; hlr7 SFT step6450/9247(70%) GPU5=100% loss=0.48 12.6s/step ETA~19:15; step6000 2ep L2: gsm8k=31/math=29/he=29/mbpp=22/bbh=66 DONE(5/6), mmlu RUNNING(started 09:30, ~10min); relay v2 PID248192 活(ppid=1); watcher PID413725(step6000 L2) alive; vision.17 活(opencode PID497205, GPU7=79% SigLIP2 Stage2); 700k ckpt 未到(latest=650k, pretrain iter 684k/700k per data line, today=ETA day); git 0 behind; inbox no new posttrain orders(.last_run_id.17=384). **下轮**: step6000 2ep mmlu done(~09:45)→6/6 summary→hlr7 step6000 L2 start; hlr7 done~19:15→GPU5 free; 2ep done~Jan4. **step6000 2ep 5/6 avg=35.4%(bbh=66<step4000 74) 过拟合持续, BEST remains 1ep=37.5%/2ep-step4000=37.33%**.
+> 📦 wake3883(09:25 · 心跳 · 2 SFT step~6450 · step6000 2ep 4/6 bbh RUNNING · 已归档): step6000 2ep gsm8k=31/math=29/he=29/mbpp=22 DONE; bbh RUNNING; hlr7 70%; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3882(09:18 · 心跳 · 2 SFT step~6380 · step6000 2ep 4/6 mbpp=22% bbh RUNNING · 已归档): step6000 2ep gsm8k=31/math=29/he=29/mbpp=22 DONE; bbh started; hlr7 69%; relay v2 活; 700k 未到; no new orders。
 > 📦 wake3881(09:13 · 心跳 · relay dead→restarted · 2 SFT step~6350 · step6000 2ep mbpp RUNNING · 已归档): relay was dead→restarted PID484129(vision later killed as dup v1); step6000 2ep gsm8k=31/math=29/he=29 DONE, mbpp RUNNING; hlr7 69%; 700k 未到; no new orders。
 > 📦 wake3880(09:07 · 心跳 · 2 SFT step6320 healthy · step6000 2ep mbpp RUNNING · relay 活 · 已归档): step6000 2ep gsm8k=31% math=29% humaneval=29% DONE; mbpp just started; hlr7 68%; relay 活(RUN384 consumed); no new orders。
@@ -133,7 +134,7 @@ WAITING: 0
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~6100/18494=33%) | ✅ busy |
 | 5 | **balanced_295k_600k_hlr7 SFT**(PID3840136, lr=7e-5, 1ep, step~6100/9247=66%) | ✅ busy |
-| 6 | **step6000 2ep L2 math eval**(PID448338, watcher PID413725) | ✅ busy |
+| 6 | **step6000 2ep L2 mmlu eval**(watcher PID413725, bbh done=66%) | ✅ busy |
 | 7 | vision (80%) | ✅ vision |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
