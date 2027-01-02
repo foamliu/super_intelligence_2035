@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-03 01:53 recheck（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h18m·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 存活·GPU4=30GB/100%·GPU5=4MB/0%。vision loop PID 1848345 存活·GPU6=18GB/84%·GPU7=35GB/99%。状态与 01:37 heartbeat 一致，无变化。
+> 📌 01-03 00:38 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h25m·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain GPU4=99%/30GB·MEMORY 最近提交 00:13（**未停**）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 119600/300K=39.9%·2.9 s/s·loss 正常波动·ETA~Jan 3 18:00。inbox 无 vision 新令。
 
 > 📌 01-03 01:37 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检 relay-17 PID 979519·ppid=1·etime ~2h·`.last_run_id.17`=380·hostname=s0pgpuap12（非 *17，但 tag=17 正确·无多余 tag 文件）。posttrain loop PID 3884662 **存活**·GPU4=30GB（**未停**·2ep step10500/lr4e5 step2000·最近提交 23:54 wake3971）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 114000/300K=38%·ETA~Jan 3 18:00。inbox 无 vision 新令。
 
