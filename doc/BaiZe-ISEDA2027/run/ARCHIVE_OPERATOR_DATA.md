@@ -3209,3 +3209,14 @@ R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain 误以
 ---
 
 > 📦 **第3542–3548轮例行巡检原文（均「全绿」复核，无状态变化）已归档**。要点：同口径——11:4x 令交付态连续复核全绿（d2_packing.patch sha256 `490a309c...` 与 verify JSON 一致 · 训练仓 `git apply --check` rc=0 · /tmp 隔离 apply + py_compile 双 PASS rc=0/0 · if 块在 launcher:196 = dict 收尾 `)` 后 · 默认 False 兼容）· 3 blend TSV 逐源 prop_sum=1.000000（d1_template 22 源 / d1_transition_50_50 22 源 / d2_template 14 源，无回退）· inbox 无 data 新令（.last_run_id=366；RUN 384/383 均 ops relay 只读诊断 TARGET 12/29）· relay v2 693857 / data loop 394873 / pretrain loop 1082842 ppid=1 健康 · pretrain 双机 torchrun mamba2 700k 活（.29 ssh worker 1995247 在）· data 0 后台 I/O · disk 90/81/40–84 · load 25.8–27.7。
+
+## 📦 归档 2027-01-02 · 旧心跳块（第3215–3387轮原文，第3284/3387轮重要事件）
+
+> ✅ **第3284轮 · 01-01 09:5x · 🔴 执行 12-28 令「decay D1+D2 数据就绪终检 + 收尾补齐」· 4 项全交付**：
+> **① D1/D2 blend 终检 = 3/3 PASS**：`blend_d1_template` 212 shard/22 源 · `blend_d1_transition_50_50` 212 shard/22 源 · `blend_d2_template` 81 shard/14 源，weight_sum 全 =1.000000，0 缺 shard、0 `.incomplete`。交付 `run/data/decay_verify_20270101.json`（+3 个 `decay_verify_<blend>.json`）。
+> **② multihop/nolima 已闭环（无需 API）**：两 stub 早已模板化（`generate_synthetic_retrieval.py`），已生成+分词入 `blend_d2` synth_retrieval = 636,215,500 tok / 9000 docs / 25 文件 = 5 任务×5 长度（含 multihop/nolima 各 1800 行）。无 TODO(BLOCKED)。
+> **③ D2 packing 复核**：EOD tokenizer 就位（`tokenizer_eod` eod_id=129280）；`mamba2_hybrid_2b/recipe.py:378-380` 仍硬编码 False、launcher 无 flag ⇒ **起 D2 前必须 apply patch**。**发现旧 `d2_packing.patch` 损坏**（`git apply --check` 报 corrupt patch at line 13）→ 已重生成可干净 apply 版（`git apply --check` PASS，2 文件 +21/−3，含 minicpm5/xmodel guard）。
+> **④ 交接包**：`run/data/blendswitch/DECAY_SWITCH_RUNBOOK.md`（1 页：3 blend 路径 / S2→D1 前 250 步 50:50→后 250 步 0:100 二值切换 / D1→D2 切换点 / epoch 口径 / verify 结果 / .idx mmap 不影响 data 产物）。
+> 纪律：全程只读 gen_blend + 纯 CPU；未改 pretrain 文件（仅重写本线 patch 文件）；未碰训练。数字全追 `decay_verify_*.json` + `.json`/`.done`/tokenize.log。设 WAITING:0。
+
+> ✅ **第3387轮 · 01-02 00:2x · 🔴 发现并修复 decay blend 配置回退**：`git fetch` 后 HEAD==origin/main（rev-list 0/0）。inbox 顶部 RUN 384/383/382/381 均 ops relay 只读诊断（TARGET 12/29），非 data 任务（`.last_run_id`=**366** 未变）。**本轮巡检发现 configs/ 两个 decay blend 被回退**：① `blend_d1_transition_50_50.tsv` **丢失**（01-01 09:46 verify PASS 后消失）；② `blend_d2_template.tsv` 被回退成 **11 源/33 shard 旧草稿**（非 01-01 verify 的 14 源/81 shard 版，亦与计划书 §4.3 不符）。**均已由 git 已提交的 verify JSON 逐源重建并重验 PASS**：transition 22源/212shard · d2 14源/81shard · d1 22源/212shard，weight_sum 全=1.0 · 0 blocked · 0 incomplete。交付 `run/data/decay_recovery_20270102.json`（可追溯源=已 git 提交的 `decay_verify_blend_*.json`）。例行：data loop **394873** ppid=1 · relay **693857** ppid=1 单实例 · pretrain loop **3848902** ppid=1 活（双机 torchrun mamba2 700k）· data 0 后台 I/O · disk 90/81/40。设 WAITING:0。
