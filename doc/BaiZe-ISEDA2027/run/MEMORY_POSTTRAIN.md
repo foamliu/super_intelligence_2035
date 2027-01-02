@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [22:3x] **wake3967 · heartbeat · 2ep 54.9% step10150 · lr4e5 18.6% step1720 · wait_hlr7 check 18/36 · 700k NOT YET · no new orders**: 2ep GPU4 step10150/18494=54.9%(epoch2/2) loss~0.24 12.6s/step ETA~Jan4 03:40 ckpt@10000(21:57); lr4e5 GPU7 step1720/9247=18.6%(epoch1/1) loss~0.92 12.6s/step ETA~Jan4 01:00 ckpt@1500(21:43); relay PID979519 alive(ops_relay_v2); wait_hlr7 PID453483 alive(check18/36 for 700k, fallback 600k lr3e5 if not by ~02:38); posttrain_loop PID3884662 alive; GPU4=100%/30GB GPU7=99%/35GB GPU5=idle; **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; hlr7 final L2 6/6 DONE=36.0%; no L2 evals running; **下轮**: 2ep→DONE(~Jan4)→final L2 eval; lr4e5 continue; 700k→wait_hlr7 auto-start 700k SFT on GPU5(or fallback 600k lr3e5); **BEST remains balanced_295k_600k_1ep=37.5%**(target=58.5% MiniCPM5-2B).
+> [22:4x] **wake3968 · heartbeat · 2ep 55.1% step10200 · lr4e5 19.0% step1760 · lr4e5 step1500 L2 eval STARTED on GPU5 · 700k NOT YET · no new orders**: 2ep GPU4 step10200/18494=55.1%(epoch2/2) loss~0.50 12.6s/step ETA~Jan4 03:40 ckpt@10000(21:57); lr4e5 GPU7 step1760/9247=19.0%(epoch1/1) loss~0.59 12.6s/step ETA~Jan4 01:00 ckpt@1500(21:43); relay alive(ops_relay_v2 @22:07); wait_hlr7 PID453483 alive(check18/36 for 700k); posttrain_loop PID3884662 alive; GPU4=98%/30GB GPU7=100%/35GB GPU5=lr4e5_step1500_L2_eval_running; **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; hlr7 final L2 6/6 DONE=36.0%; **lr4e5 step1500 L2 eval 1/6 GSM8K RUNNING on GPU5**(PID998504, model loaded @22:48); **下轮**: 2ep→DONE(~Jan4)→final L2 eval; lr4e5 continue + step1500 L2 eval→DONE→aggregate; 700k→wait_hlr7 auto-start 700k SFT on GPU5(or fallback 600k lr3e5); **BEST remains balanced_295k_600k_1ep=37.5%**(target=58.5% MiniCPM5-2B).
 
-> 📦 wake3961~3965(21:30~22:1x · heartbeat · 已归档): 2ep 53.3→54.4%; lr4e5 15.5→17.6%; relay v2 alive+deldup; wait_hlr7 check 12→16/36; 700k 未到; no new orders。
+> 📦 wake3961~3967(21:30~22:3x · heartbeat · 已归档): 2ep 53.3→54.9%; lr4e5 15.5→18.6%; relay v2 alive+deldup; wait_hlr7 check 12→18/36; 700k 未到; no new orders。
 > 📦 wake3948~3957(19:3x~20:4x · hlr7 SFT DONE→final L2 eval 6/6=36.0% · 已归档): hlr7 SFT DONE@19:27; final L2 5/6→6/6 DONE=36.0%(gsm8k38/math28/he25/mbpp29/bbh64/mmlu32); 2ep 50→52.4%; lr4e5 9→13.5%; 700k 未到; no new orders。
 > 📦 wake3928~3946(16:35~19:06 · 心跳 · 已归档): hlr7 91→99.8%; 2ep 46→49.7%; lr4e5 0.3→8.9%; step6500 L2 6/6=34.33%(overfitting); l2_summary updated(+5 entries); step_9000 ckpt saved; wait_hlr7 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3899(11:5x · 心跳 · hlr7 step6500 L2 3/6 mbpp RUNNING · 2 SFT step7000 healthy · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 he=0.27 DONE 3/6, mbpp STARTED; 2ep step7000 GPU4 ETA~Jan4; hlr7 step7000 GPU5 ETA~19:30; relay v2 活; 700k 未到; no new orders。
@@ -135,7 +135,7 @@ WAITING: 0
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
 | 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~9810/18494=53.0%) | ✅ busy |
-| 5 | idle (wait_hlr7 PID453483 will start 700k SFT here when available) | ⬜ idle |
+| 5 | **lr4e5 step1500 L2 eval** (PID998504, GSM8K running, model loaded @22:48) | ✅ busy |
 | 6 | vision Stage2 300K training (PID630471, ~12GB on 650k) | ✅ busy |
 | 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, step~1380/9247=14.9%) | ✅ busy |
 
