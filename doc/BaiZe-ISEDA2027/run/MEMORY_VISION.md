@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 11:40 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime ~8h·tag=17·`.last_run_id.17`=384·inbox max=328·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·GPU4-5=100%/30GB）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 pipeline：Stage2 训练完成 ✅（checkpoint-142187·11:17 落盘）→ 13-benchmark eval 启动中**（PID 567517·eval_rice.py·正在跑 AI2D·eval_results_stage2/ 待出分）。GPU6=posttrain L2 math eval（PID 564320·借用）·GPU7=idle。inbox 无 vision 新令。
+> 📌 01-02 11:48 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：ops relay-17 v2 健康（PID 248192·ppid=1·etime 8h34m·tag=17·`.last_run_id.17`=384·无待消费 .17 RUN）。posttrain loop 活跃（PID 3884662·GPU4-5=99-100%/30GB）。vision loop 活跃（PID 1848345）。**650k+SigLIP2 pipeline：Stage2 训练完成 ✅（checkpoint-142187）→ 13-benchmark eval 运行中**（PID 567517·etime 23m·eval_rice.py·cuda:0/GPU6·13 benchmarks×max_samples=100·待出分）。GPU7=idle。inbox 无 vision 新令。
 
 > 🚀 opencode session 2027-01-01 23:30 · **eval `vqa_match` bug 修复 ✅（InfoVQA 0%→17%·SigLIP2 Stage2 avg 24.99%→25.60%·+0.62pp·同时移除 MME/OCRBench/DocVQA 假阳性）**。
 > ① **Bug 根因**：模型在短答 benchmark 上生成正确答案后不输出 EOS，继续生成解释文本（如 `10Short answer required.`）。旧 `vqa_match` 的 word-level 匹配无法匹配此类回复 → InfoVQA 全部判错（0%）。
