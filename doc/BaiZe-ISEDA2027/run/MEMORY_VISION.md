@@ -1,22 +1,6 @@
 WAITING: 0
 
-> 📌 01-03 01:27 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 1h52m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。vision loop PID 1848345 存活。300K Stage2 PID 630471·step 128850/300K=43%·2.9 s/s·loss 0.09-2.6·LR 1.22e-5·ETA~Jan 3 18:00。inbox 无 vision 新令。
-
-> 📌 01-03 03:42 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 3h07m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。300K Stage2 PID 630471 存活·step ~127150+/300K=~42%·GPU6=89%/20GB·log 缓冲但 file size 增长确认在训·ETA ~Jan 3 19:00。GPU7=100%/35GB（posttrain SFT coldstart PID 751293）。inbox 无 vision 新令。
-
-> 📌 01-03 03:33 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h58m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·ppid=1·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。GPU6=74%/19.7GB·GPU7=100%/35GB（300K Stage2 训练中）。inbox 无 vision 新令。
-
-> 📌 01-03 01:03 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h49m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·ppid=1·etime 1d13h·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。vision loop PID 1848345 存活·GPU6=71%/9.4GB·GPU7=100%/35GB。inbox 无 vision 新令。
-
-> 📌 01-03 02:16 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h41m·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·ppid=1·etime 1d12h51m·GPU4=100%/30GB·GPU5=4MB idle（**未停**）。vision loop PID 1848345 存活·GPU6=67%/17.6GB·GPU7=100%/35GB。inbox 无 vision 新令。
-
-> 📌 01-03 02:05 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h30m·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·GPU4=100%/30GB·GPU5=4.9GB（**未停**）。⚠️ posttrain SFT coldstart PID 751293 占用 GPU7（35GB·8h24m）—— vision 分配 GPU 但按用户令「不动 posttrain 进程/GPU」只记不修。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 120950/300K=40.3%·2.9 s/s·loss 0.01-2.4 正常·LR 1.30e-5·ETA~Jan 3 19:00。inbox 无 vision 新令。
-
-> 📌 01-03 01:37 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检 relay-17 PID 979519·ppid=1·etime ~2h·`.last_run_id.17`=380·hostname=s0pgpuap12（非 *17，但 tag=17 正确·无多余 tag 文件）。posttrain loop PID 3884662 **存活**·GPU4=30GB（**未停**·2ep step10500/lr4e5 step2000·最近提交 23:54 wake3971）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 114000/300K=38%·ETA~Jan 3 18:00。inbox 无 vision 新令。
-
-> 📌 01-03 00:15 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime ~1h55m·`.last_run_id.17`=380·inbox max=384（TARGET:17 无待消费·384=TARGET:12 已由 .12 relay 执行）。posttrain loop PID 3884662 **存活**·GPU4=92%/30GB（**未停**）。vision loop PID 1848345 存活·300K Stage2 PID 630471·step 114000/300K=38%·2.9 s/s·loss ~0.5-1.0·ETA~Jan 3 18:00。inbox 无 vision 新令。
-
-> 📌 01-02 23:57 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：**三次复检 relay-17 健康** — PID 979519·ppid=1·etime ~1h41m·`.last_run_id.17`=384=inbox max·无待消费。**5 线全活（git 提交 23:45–23:54）**：pretrain 23:45（ckpt 688000）、data 23:5x（wake3685）、harness 23:52（TB4.0/ADB/DeepSWE）、posttrain 23:54（wake3971·2ep step10000 56.3%·GPU4=100%/30GB·GPU5=4.9GB/40%·PID 3884662·1d11h）、vision PID 1848345。⚠️ **infra**：SSH .17→.12/.29 均超时（网络分区），不影响 loop（走 NFS+git）；.12 relay `.last_run_id.12`=382 mtime Jan 1 17:59（疑似 stale，但 pretrain/data loop 经 git 确认存活）。inbox 无 vision 新令。
+> 📌 01-03 01:36 heartbeat（ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 2h·tag=17·`.last_run_id.17`=380·inbox max=384（381-384 均 TARGET:12/29·无待消费 TARGET:17）。posttrain loop PID 3884662 **存活**·ppid=1·etime 1d13h·GPU4=99%/30GB·GPU5=100%/29GB（**未停**·均活跃）。vision loop PID 1848345 存活。300K Stage2 PID 630471·step 130450/300K=43.5%·2.9 s/s·loss 0.03-2.87·LR 1.20e-5·ckpt-130000·ETA~Jan 3 18:00。GPU6=100%/27.5GB（300K 训练）·GPU7=100%/35GB（posttrain SFT coldstart PID 751293·按用户令不动）。inbox 无 vision 新令。
 
 > 📌 01-02 14:15 首次确认全貌（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
