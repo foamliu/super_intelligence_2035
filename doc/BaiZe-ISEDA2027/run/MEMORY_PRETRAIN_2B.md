@@ -1,5 +1,6 @@
 WAITING: 1
-> 📋 心跳（23:33·01-02·例行巡检·全绿 ✅）：① 训练健康 master.log 仍写（23:31）·step 8.19–9.41s（~8.5s）·TFLOP/s 770–885·NaN/skip=**0**·ckpt **688000**（`latest_checkpointed_iteration.txt`=688000·`iter_0700000/` ABSENT·next 690000 途中）·两机 16 卡全跑 ② **触发器 ACTIVE** loop 单实例 PID **1082842**·marker ABSENT·本轮复验判据健壮（`latest_checkpointed_iteration.txt` 在 common.pt/train_state 之后落盘=最终 commit 步，`==700000` 即完整；`common.pt` 为冗余保险）③ relay v2 活 PID **693857** ④ inbox RUN 384=运维只读 ssh 体检（非本线令）⑤ **gate① 未满足（688000≠700000）→ D1 不起（ETA ~01-04 凌晨）**⑥ `git apply --check d2_packing.patch` 本轮在训练仓复验 rc=0。⚠️ 内存 total−available=1994G·PageTables=710G 属 S2 已知态（32 worker），内存根治按 12-25 令 B 留待 D1 起训前。维持 WAITING:1 等 700k。
+> 📋 心跳（23:38·01-02·例行巡检·全绿 ✅）：① 训练健康 master.log 仍写（23:38:54）·step 7.89–9.73s（~8.5s）·TFLOP/s 745–919·NaN/skip=**0**·ckpt **688000**（`latest_checkpointed_iteration.txt`=688000·`iter_0690000/` ABSENT·690000 途中）·两机 16 卡全跑（rank0 `.12` torchrun PID 2003902 + rank1 `.29`）② **触发器 ACTIVE** loop 单实例 PID **1082842**·marker ABSENT·判据健壮 ③ relay v2 活 PID **693857** ④ inbox RUN 384=运维只读 ssh 体检（TARGET12→.29 看 harness，非本线令）⑤ **gate① 未满足（688000≠700000）→ D1 不起（ETA ~01-04 凌晨）**⑥ 内存 total−available≈1993G·PageTables≈710G 属 S2 已知态（32 worker），根治留待 D1 起训前。维持 WAITING:1 等 700k。
+> 📦 23:33 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 23:11/23:18 两段例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 23:00 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
 > 📦 22:52 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-02.md
