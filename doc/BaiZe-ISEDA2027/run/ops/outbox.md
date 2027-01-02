@@ -14419,3 +14419,36 @@ load1=191.53
 ssh_rc=255
 ssh: connect to host 10.239.2.29 port 22: Connection timed out
 ```
+
+---
+
+## RUN_ID 384 · 2027-01-03 01:50:49 · host=s0pgpuap12 · exit=0
+
+**Command**
+```bash
+cd /nas_train/app.e0031982/code/super_intelligence_2035 2>/dev/null || true
+echo "== now =="; hostname; date '+%F %T'; awk '{print "load1="$1}' /proc/loadavg
+echo "== .12 relay =="; pgrep -af "[o]ps_relay_v2.sh" | sed -n '1,2p'
+echo "== .12 loops =="; pgrep -af "[b]aize_pretrain_loop.sh" | sed -n '1,1p'; pgrep -af "[b]aize_data_loop.sh" | sed -n '1,1p'
+echo "== master.log =="; stat -c '%y' /tmp/baize_s1_baize2b_master.log 2>/dev/null; tail -2 /tmp/baize_s1_baize2b_master.log 2>/dev/null | sed -n '1,2p'
+echo "== .29 via ssh =="
+SNAP=/tmp/x29_snap_$(date +%m%d_%H%M).txt
+ssh -n -o StrictHostKeyChecking=no -o ConnectTimeout=8 -o BatchMode=yes 10.239.2.29 'hostname; date "+%F %T"; uptime; echo "--harness-loop--"; pgrep -af "[b]aize_harness_loop.sh" | sed -n "1,3p"; echo "--harness-relay--"; pgrep -af "[o]ps_relay_v2.sh" | sed -n "1,3p"; echo "--opencode--"; pgrep -af "[o]pencode run" | sed -n "1,3p"; echo "--log--"; ls -l --time-style=+%m-%d_%H:%M /tmp/baize_harness_loop.log 2>/dev/null; tail -8 /tmp/baize_harness_loop.log 2>/dev/null | sed "s/[[:cntrl:]]//g"' > "$SNAP" 2>&1
+echo "ssh_rc=$?"
+sed -n '1,60p' "$SNAP" | sed 's/[[:cntrl:]]//g'
+```
+
+**Output**
+```
+== now ==
+s0pgpuap12
+2027-01-03 01:50:49
+load1=189.80
+== .12 relay ==
+979519 bash doc/BaiZe-ISEDA2027/run/ops_relay_v2.sh
+== .12 loops ==
+== master.log ==
+== .29 via ssh ==
+ssh_rc=255
+ssh: connect to host 10.239.2.29 port 22: Connection timed out
+```
