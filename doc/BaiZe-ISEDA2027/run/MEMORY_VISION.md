@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 20:50 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h28m·tag=17·`.last_run_id.17`=384=inbox max·无待消费。posttrain loop PID 3884662·ppid=1·etime 1d08h39m·**未停**·GPU4=100%/30GB。GPU6=66%/21GB·GPU7=98%/35GB。inbox 无 vision 新令。
+> 📌 01-02 20:47 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h32m·tag=17·`.last_run_id.17`=384=inbox max·无待消费。posttrain loop PID 3884662·ppid=1·etime 1d08h44m·**未停**·GPU4=100%/30GB。300K Stage2 step 77900/300K=26%·2.9 s/s·loss~0.02-1.0·ckpt-76000 最新·ETA ~Jan 3 18:00。GPU6=86%/15GB·GPU7=100%/35GB。inbox 无 vision 新令。
 
 > 📌 01-02 20:34 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h21m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·ppid=1·etime 1d08h31m·**未停**·GPU4=100%/30GB·GPU5=idle。vision loop PID 1848345·ppid=1·活跃·GPU6=97%/16GB·GPU7=98%/35GB。inbox 无 vision 新令。
 
