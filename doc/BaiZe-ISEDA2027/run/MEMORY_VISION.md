@@ -1,6 +1,6 @@
 WAITING: 0
 
-> 📌 01-03 02:50 heartbeat（用户令 01-01·ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 4h35m·tag=17·`.last_run_id.17`=`384`·已追上 inbox（最新 383）·无待消费。posttrain loop PID 3884662 **存活**·GPU4-5=100%/30GB。vision loop PID 1848345 存活。300K Stage2 PID 630471·ckpt-140000（02:27 落盘）·step~140K/300K=46.7%·~3.0 s/s·GPU6=71%/20GB·GPU7=100%/35GB·ETA ~17:15 今日。**RUN 384 诊断**：`.12` pretrain/data loop 缺失·`.29` SSH 超时（只记不修·非本线职责）。inbox 无 vision 新令。
+> 📌 01-03 02:57 heartbeat（用户令 01-01·ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 979519·ppid=1·etime 4h44m·tag=17·`.last_run_id.17`=`384`=inbox 最新·无待消费 TARGET:17 RUN。posttrain loop PID 3884662 **存活**·GPU4-5=100%/30GB。vision loop PID 1848345 存活。300K Stage2 PID 630471·ckpt-140000（02:27 落盘）·step~140K/300K=46.7%·~3.0 s/s·GPU6=71%/20GB·GPU7=100%/35GB·ETA ~17:15 今日。**RUN 384 诊断**：`.12` pretrain/data loop 缺失·`.29` SSH 超时（只记不修·非本线职责）。inbox 无 vision 新令。
 
 > 📌 01-02 14:15 首次确认全貌（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
