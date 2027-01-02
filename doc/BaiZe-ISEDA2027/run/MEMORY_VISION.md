@@ -1,22 +1,6 @@
 WAITING: 0
 
-> 📌 01-02 21:10 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检确认状态不变。relay-17 PID 674323·ppid=1·etime 6h47m·tag=17·`.last_run_id.17`=384·无待消费。posttrain loop PID 3884662·ppid=1·etime 1d09h·**未停**·GPU4=30GB·GPU5=idle。vision loop PID 1848345 活跃·GPU6=69%/18GB·GPU7=100%/35GB。inbox 无 vision 新令。
-
-> 📌 01-02 21:05 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检确认状态不变。relay-17 PID 674323·ppid=1·etime 6h42m·tag=17·`.last_run_id.17`=384·无待消费。posttrain loop PID 3884662·**未停**·GPU4=100%/30GB·GPU5=idle(4MB)。vision loop PID 1848345 活跃·GPU6=87%/17GB·GPU7=100%/35GB。inbox 无 vision 新令。
-
-> 📌 01-02 20:51 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：复检确认状态不变。relay-17 PID 674323·ppid=1·etime 6h37m·tag=17·`.last_run_id.17`=384·无待消费。posttrain loop PID 3884662·**未停**·GPU4=100%/30GB·GPU5=idle。vision loop PID 1848345 活跃·GPU6=70%/10GB·GPU7=100%/35GB。inbox 无 vision 新令。
-
-> 📌 01-02 20:47 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h32m·tag=17·`.last_run_id.17`=384=inbox max·无待消费。posttrain loop PID 3884662·ppid=1·etime 1d08h44m·**未停**·GPU4=100%/30GB。300K Stage2 step 77900/300K=26%·2.9 s/s·loss~0.02-1.0·ckpt-76000 最新·ETA ~Jan 3 18:00。GPU6=86%/15GB·GPU7=100%/35GB。inbox 无 vision 新令。
-
-> 📌 01-02 20:34 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h21m·tag=17·`.last_run_id.17`=384=inbox max·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·ppid=1·etime 1d08h31m·**未停**·GPU4=100%/30GB·GPU5=idle。vision loop PID 1848345·ppid=1·活跃·GPU6=97%/16GB·GPU7=98%/35GB。inbox 无 vision 新令。
-
-> 📌 01-03 01:43 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h00m·HOSTTAG=17·`.last_run_id.17`=384=inbox 最新·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·ppid=1·etime 1d08h·**未停**·GPU4=100%/30GB·GPU5=idle。GPU6=87%/15GB·GPU7=100%/35GB（vision+posttrain 共用）。inbox 无 vision 新令。
-
-> 📌 01-02 20:02 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 5h50m·HOSTTAG=17·`.last_run_id.17`=384·无待消费 TARGET:17 RUN（inbox 最新=384 TARGET:12）。posttrain loop PID 3884662·ppid=1·etime 1d08h·**未停**·GPU4=100%/30GB。vision loop PID 1848345·ppid=1·活跃·GPU6-7=100%。inbox 无 vision 新令。
-
-> 📌 01-02 19:35 heartbeat（用户令 01-01 ops relay 复检·**已闭合 ✅**）：relay-17 PID 674323·ppid=1·etime 5h21m·tag=17·`.last_run_id.17`=384·无待消费 TARGET:17 RUN（inbox 最新=384·TARGET:12）。posttrain loop PID 3884662·ppid=1·etime 1d07h32m·**未停**·活跃训练中（GPU4 PID 3840135 SFT 2ep 1d08h·GPU7 PID 751293 SFT coldstart 3h17m·**注：GPU7 有 posttrain 进程占用 35GB·属 vision GPU 但 task 令只记不修**）。vision loop PID 1848345·ppid=1·etime 10d·活跃。300K Stage2 step 66350/300K=22.1%·2.9 s/s·loss~0.5-3.1·ETA ~Jan 3 18:00·ckpt-66000 最新。inbox 无 vision 新令。
-
-> 📌 01-02 18:38 heartbeat（用户令 01-01 ops relay 复检·**已闭合 ✅**）：relay-17 PID 674323·ppid=1·etime 4h26m·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN。posttrain PID 3884662·ppid=1·etime 1d6h36m·GPU4-5=100%/30GB·**未停**·活跃训练中。300K Stage2 训练中（PID 630471·step 52600/300K=17.5%·2.9 s/s·loss~0.5·ETA ~Jan 3 18:00·ckpt-52000 最新）。GPU7=100%/35GB（aug v2 训练）。inbox 无 vision 新令。所有活跃令已闭合或自主运行中。
+> 📌 01-02 21:10 heartbeat（用户令 01-01 ops relay·**已闭合 ✅**；300K 实验运行中 🔄）：relay-17 PID 674323·ppid=1·etime 6h51m·tag=17·`.last_run_id.17`=384=inbox max·无待消费。posttrain loop PID 3884662·ppid=1·etime 1d09h·**未停**·GPU4=100%/30GB·GPU5=idle。vision loop PID 1848345 活跃·GPU6=87%/15GB·GPU7=100%/35GB（posttrain SFT coldstart PID 751293 占用 GPU7·属 vision GPU 但 task 令只记不修）。300K Stage2 step 81800/300K=27.3%·2.9 s/s·loss~0.4-3.6·ckpt-80000 最新·ETA ~Jan 3 18:00。inbox 无 vision 新令。所有活跃令已闭合或自主运行中。（01-02 14:15~21:10 共 9 轮心跳已合并为本条）
 
 > 📌 01-02 14:15 首次确认全貌（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
