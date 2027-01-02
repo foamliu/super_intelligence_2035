@@ -1,5 +1,8 @@
 WAITING: 1
-> 📋 心跳（01:58·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 01:58·step 7.75–8.23s ≈8.0s·TFLOP/s 881–936·真实 NaN=0（仅 3 处 `check_for_nan_in_grad/loss: true` config 字样）·skip=0 ② ckpt **690000** 已落盘（`latest_checkpointed_iteration.txt`=690000·`iter_0690000/` 完整含 common.pt·`iter_0700000/` ABSENT）③ **触发器 ACTIVE**：loop **1082842** 单实例·`decay_700k_ready()` 判据核验完好（iter_0690000 确有 common.pt → 判据路径/文件命中成立）·marker ABSENT ④ relay v2 活 PID **693857** ⑤ inbox 无新本线令（`.last_run_id.12`=382·`.17`=380·RUN 384 已消费为 harness 只读诊断）⑥ 16 卡全跑（.12 8卡 95–100% + .29 8卡 100%）⑦ **gate① 未满足（690000≠700000）→ D1 不起（剩 ~10k 步 ≈ 23h → 700k ETA ~01-04 凌晨）**。维持 WAITING:1 等 700k（触发器自管 D1 起跑，不需人肉）。
+> 📋 心跳（02:14·01-03·例行巡检·全绿 ✅）：① 训练健康 master.log 写至 02:14·step 7.85–8.40s≈8.2s·TFLOP/s 858–923·真实 NaN/skip=0（`grep nan` 3 命中均为 config 字样 `check_for_nan_in_grad`/`check_for_nan_in_loss`，非运行时告警）② ckpt **690000** 已落盘（last saved=690000）·`iter_0690000/` 完整·`iter_0700000/` ABSENT ③ **触发器 ACTIVE**：loop **1082842** 单实例（ppid=1·etime 17:34）·`decay_700k_ready()` 判据=latest==700000+iter_0700000/common.pt·marker ABSENT（正确）④ relay v2 活 PID **693857**（ppid=1）⑤ inbox 无新本线令（顶部 RUN 384=harness 只读诊断 TARGET:12）⑥ 16 卡全跑（.12 8卡 95-100% + .29 8卡 100%）⑦ **gate① 未满足（690000≠700000）→ D1 不起**（剩 ~10k 步×~8.2s ≈ 23h → 700k ETA ~01-04 凌晨）。维持 WAITING:1 等 700k（触发器自管 D1 起跑，不需人肉）。
+> 📦 02:12 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
+> 📦 02:0x 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
+> 📦 01:58 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
 > 📦 01:53 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
 > 📦 01:50 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
 > 📦 01:45 例行巡检心跳已归档 → daily-memories-pretrain/2027-01-03.md
