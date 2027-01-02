@@ -1,5 +1,66 @@
 # BAIZE_PRETRAIN_2B_TASK.md
 
+> ## 🔴 用户令 · 2027-01-02（新增 · 最高优先）— **stable 阶段 700k 落盘后，自动启动 decay（D1→D2）；先把与 data 的衔接核清**
+>
+> **用户原话**：「安排 pretrain 在 stable 阶段 700k 落盘后自动启动 decay，你来跟 pretrain 沟通一下看是否有问题。data 应该已经写了 decay 数据的完整说明，你来看看二者之间是否衔接通畅」
+>
+> ### 0. 先看 data 交的什么（不用再找，路径已核）
+>
+> - **交接包（1 页必读）**：`run/data/blendswitch/DECAY_SWITCH_RUNBOOK.md`
+> - **计划书（训练参数权威口径）**：`run/DECAY_D1D2_PLAN.md`（§3.4 D1 参数 / §4.2 D2 阶梯 / §4.5 D2 参数 / §6 LR schedule / §9.1 时间线）
+> - **数据验收证据**：`run/data/decay_verify_20270101.json`（ALL PASS）+ `decay_verify_blend_{d1_template,d1_transition_50_50,d2_template}.json`（逐源 shards/prop/tokens）
+> - **D2 packing 补丁**：`run/data/d2_packing.patch`（+ `run/data/D2_PACKING_ANALYSIS.md` 说明）
+> - **三个 blend TSV**（在 `code/baize-llm/configs/`）：`blend_d1_template.tsv`（212 shard / 22 源）· `blend_d1_transition_50_50.tsv`（212 / 22）· `blend_d2_template.tsv`（81 / 14），weight_sum 全 = 1.000000，0 `.incomplete`
+>
+> ### 1. 要做的事：**700k 落盘即自动进入 decay，不要人肉等令**
+>
+> **机制硬要求（这是本令的核心）**：在 `baize_pretrain_loop.sh` / 你现有 watcher 里加一个 **decay 自动触发器**：
+> 判据 = `checkpoints/latest_checkpointed_iteration.txt` == **700000** 且 `iter_0700000/` 目录落盘完整（+ 训练进程已正常收尾/可停），
+> 触发后按 §3 的顺序**自动**执行 D1 启动（不用等下一轮人肉巡检、不用等用户再说一次）。
+> **前置 gate 未满足时不许起跑**（见 §4），写 MEMORY 说清卡在哪一条。
+>
+> ### 2. 衔接点逐条核对（data 的交付 ↔ 你要做的）— 逐条给「✅ 通 / ⚠️ 有坑 / ❌ 不通」结论
+>
+> | # | 衔接点 | data 侧交付 | 你要做的 |
+> |---:|---|---|---|
+> | 1 | **数据可用性** | 3 个 blend `gen_blend --verify` 全 PASS（01-01；01-02 又修复了一次回退并复验，见 `decay_recovery_20270102.json`） | 起 D1 前**自己再跑一遍** `gen_blend.py --tsv ... --verify`（只读），确认非空 |
+> | 2 | **S2→D1 过渡** | runbook §2：**前 250 步 50:50**（`blend_d1_transition_50_50.tsv`）→ **后 250 步 0:100**（`blend_d1_template.tsv`），二值切换（blend_switcher.py，`--blend-hot-switch` 默认关） | 这是**两次冷切换**（不是热改权重）：D1 从 700k ckpt `--load-dir` 起，前 250 步用 transition TSV，到 250 步再重启换 template TSV。⚠️ 若你打算「一步到位直接用 blend_d1_template.tsv（不做过渡）」，必须在 MEMORY 写理由并回报用户（计划书 §3.4 与 runbook §2 都要求做过渡） |
+> | 3 | **D1 训练参数** | 计划书 §3.4：seq **16384** · GBS **256** · DP/CP 16/1 · FP8 tensorwise · token **200B** · **47,700 步** · save-interval 2000 · 预估 ~99h | 照 §3.4 配；`--lr-decay-style WSD` `--lr-wsd-decay-style exponential` `--lr-decay-iters 47700` `--lr 1e-3` `--min-lr 1e-5`（§6.4） |
+> | 4 | **LR 口径** | §6.2：**Megatron 实际公式** `coeff = 2×0.5^ratio − 1`，`lr(s)=min_lr+coeff×(peak−min_lr)`，不是纯指数（pretrain #3791 曾纠过） | 用 Megatron CLI 让框架算，别自己写公式；**起 D1 前用小步数验证 WSD decay 配置**（§6.4 末尾 ⚠️ + 11.6 item 16 还是 ⏳） |
+> | 5 | **D1→D2 切换** | runbook §3：D1 跑完（47,700 步 / LR 到 1e-5）→ 直接换 `blend_d2_template.tsv` | D2 起训前**必须** `git apply run/data/d2_packing.patch`（§5） |
+> | 6 | **D2 packing（硬 gate）** | runbook §5：`recipe.py` 仍硬编码 `reset_attention_mask/reset_position_ids/eod_mask_loss=False`，patch 已修成可干净 apply | **D2 前 apply patch** + env `BAIZE_RESET_POSITION_IDS=1` / `BAIZE_RESET_ATTENTION_MASK=1` / `BAIZE_EOD_MASK_LOSS=1`（或传 `--reset-position-ids` 等）；⚠️ D2-4/5（256K/512K）需 `--no-create-attention-mask-in-dataloader` |
+> | 7 | **D2 阶梯与参数** | §4.2 / §4.5：D2-1 32K(CP2,GBS256)→64K(CP4,128)→128K(CP8,64)→256K(CP16,32,BF16)→512K(CP16,16,BF16)→YaRN 1M（512K,CP16,16,`lr 5e-6`）；**合计 37.5B / ~4,472 步** | 逐级换 `--seq-length`/CP/GBS，**blend 不变**；每级先 20–50 步冒烟（§4.2 ⚠️）；D2 LR 恒定 1e-5（YaRN 5e-6） |
+> | 8 | **`.idx` mmap 内存根治（⚠️ 与你冲突的可能）** | runbook §7：**对 data 产物无影响，data 无需重产**（`.idx` 格式/字节不变，只改读取方式） | 你 12-25 令 B 那三条改造（`np.load(mmap_mode='r')` / mmap 按需收缩 / num_workers 4→2）**必须在 D1 起训前落地**，否则 32 worker 的 620G 页表 + 1.5TB anon 会原样带进 decay（S2 期因不能重启没做）→ 起训判据：`total−available<500G`、`PageTables<50G`、50 步冒烟 step<8.5s |
+> | 9 | **老 env 不要用** | runbook §2 末尾：`configs/decay.env` / `longctx.env` 是**旧设计**（blend_decay.tsv · 20k 步 · 83.9B） | 🚫 不要直接套用旧 env；按 §3.4/§4.5 新配 |
+> | 10 | **eval 节奏** | 计划书 §3.5/§4.7（D1/D2 评测方案）；L1/L2 autoq 现跑在 `.29`（整万 ckpt） | D1/D2 的 ckpt 是否沿用 `.29` 的整万 autoq（D1 只有 47,700 步 = 不再有整万 kpt），**要明确**：建议在 D1 关键节点（如 10k/20k/30k/40k/47.7k）另配评测，别依赖整万 autoq |
+>
+> ### 3. 启动顺序（照此执行，逐条留痕）
+>
+> **Step 0（可现在做，只读）**：`git apply --check run/data/d2_packing.patch`（确认能干净 apply，别真 apply 到 S2 正在跑的代码上——**S2 训练期 🚫 不改代码**，D2 前再 apply）。
+> **Step 1（700k 落盘时）**：① 确认 `latest_checkpointed_iteration.txt`=700000 且 `iter_0700000/` 完整 ② 停 S2 训练（两节点） ③ 按 12-25 令 B 落地内存根治三条（D1 起训前必须） ④ 配 D1 env（§3.4）⑤ 起 D1（`--load-dir` 指向 700k；前 250 步 `blend_d1_transition_50_50.tsv`）⑥ 50 步冒烟看 step time <8.5s、0 NaN。
+> **Step 2（D1 第 250 步）**：重启换 `blend_d1_template.tsv`（0:100）→ 走完 47,700 步。
+> **Step 3（D1 结束）**：`git apply run/data/d2_packing.patch` + D2 env（三个 `BAIZE_*` flag）→ 起 D2-1（32K）→ 按 §4.2 逐级。
+> **Step 4**：D2-6 YaRN（512K + `lr 5e-6`）。
+>
+> ### 4. 前置 gate（任一未满足 ⇒ 不许起 D1，写 MEMORY 说卡在哪）
+>
+> 1. **700k ckpt 落盘且完整**（`latest_checkpointed_iteration.txt`==700000）
+> 2. **三个 blend `gen_blend --verify` 仍 PASS**（起训前自己复跑一遍）
+> 3. **内存根治三条已落地**（12-25 令 B；判据 `total−available<500G`、`PageTables<50G`）
+> 4. **WSD decay 配置小步数验证通过**（§6.4 ⚠️；50 步冒烟）
+> 5. **D1 env 配好**（按 §3.4 新配，🚫 不用旧 `decay.env`）
+> 6. **（D2 前）d2_packing.patch 可干净 apply + 三个 `BAIZE_*` flag 通**（§5）
+>
+> ### 5. 边界
+>
+> - 🚫 **S2 训练期不改代码/不重启**（内存根治只在 D1 起训前做；700k 之前什么都别动）。
+> - 🚫 不碰 posttrain/vision/harness 的进程；🚫 不 reset/clean 共享工作树。
+> - ✅ 起 D1 后**立刻**在 `MEMORY_PRETRAIN_2B.md` 顶部记一行（「D1 已起：PID/step 0/ckpt 700k/前 250 步 transition」），并回报用户。
+>
+> **WAITING: 0**（现在就能做的：① 读 `DECAY_SWITCH_RUNBOOK.md` + `DECAY_D1D2_PLAN.md` §3.4/§4.2/§4.5/§6 ② `git apply --check run/data/d2_packing.patch` ③ 把本令的「衔接点 10 条」逐条核出结论写回 MEMORY ④ 在 loop/watcher 里装好 700k→自动 D1 的触发器。**真正起 D1 要等 700k 落盘（ETA ~01-04 凌晨）+ §4 的 6 条 gate**）。
+>
+> ---
+
 > ## 🔴 用户令 · 2026-12-25 · eval 迁 `.29`（已执行）+ 内存根治方案（S3/Decay 待办）
 >
 > ### A. eval 已迁 `.29`（ops 已执行，pretrain 知晓即可，不必再动）
