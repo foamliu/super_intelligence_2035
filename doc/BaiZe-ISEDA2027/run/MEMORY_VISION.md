@@ -1,14 +1,8 @@
 WAITING: 0
 
-> 📌 01-02 15:45 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·七次确认状态一致**）：relay PID 674323·ppid=1·etime 1h33m·tag=17·`.last_run_id.17`=384·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·ppid=1·1d03h43m·GPU4-5=100%/30GB·SFT 训练中·**未停**。300K Stage2 PID 630471·GPU6 100%/16GB·GPU7 idle。无需操作。
+> 📌 01-02 15:55 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**）：relay PID 674323·ppid=1·etime 1h43m·tag=17·`.last_run_id.17`=384=最新 inbox·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·1d03h53m·GPU4-5=100%/30GB·SFT 训练中·**未停**。vision loop PID 1848345·9d21h。300K Stage2 PID 630471·GPU6=83%/24GB·GPU7 idle。无 bad tag 文件。无需操作。（此前 14:15~15:45 共 7 轮复检均状态一致，已合并。）
 
-> 📌 01-02 15:15 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·五次确认状态一致**）：relay PID 674323·ppid=1·etime 1h02m·tag=17·`.last_run_id.17`=384=最新 inbox·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·1d03h·GPU4-5=100%/30GB·SFT 训练中·**未停**。vision loop PID 1848345·9d20h。300K Stage2 PID 630471·GPU6 58%/19GB·step 20400/300K=6.8%·2.8 s/s·loss ~1.6·ETA ~Jan 3 19:00·ckpt-20000 最新。GPU7 idle。无 bad tag 文件。无需操作。
-
-> 📌 01-02 14:50 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅·三次确认状态一致**）：relay PID 674323·ppid=1·etime 35min·`.last_run_id.17`=384·alive·log 正常轮询。posttrain loop PID 3884662·1d02h·子进程 opencode PID 693216 active(5min)·GPU4-5=100%/30GB·SFT 训练中·**未停**。300K Stage2 PID 630471·GPU6 61%·GPU7 idle。无 bad tag 文件。无需操作。
-
-> 📌 01-02 14:38 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅·二次确认状态一致**）：relay PID 674323·ppid=1·etime 22min·`.last_run_id.17`=384·alive。posttrain loop PID 3884662·1d02h·opencode wake PID 688035 active·GPU4-5=100%/30GB·**未停**。300K Stage2 PID 630471·GPU6 65%·GPU7 idle。无需操作。
-
-> 📌 01-02 14:15 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
+> 📌 01-02 14:15 首次确认全貌（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
 > **650k+SigLIP2 pipeline 全部完成 ✅**（Stage1.5 eval + Stage2 eval 均已落盘）：
 > | Benchmark | Stage1.5 | Stage2 | Δ(S2-S1.5) | 说明 |
