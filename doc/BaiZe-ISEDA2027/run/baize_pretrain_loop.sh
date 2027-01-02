@@ -46,6 +46,19 @@ SLEEP_WAIT=120                  # 有异步阻塞任务时的唤醒间隔：2 �
 MEMORY="$SCRIPT_DIR/MEMORY_PRETRAIN_2B.md"
 LAST_PUSH="/tmp/baize_pretrain_last_push"
 
+# ── decay 自动触发器（2027-01-02 用户令：stable 700k 落盘后自动启动 D1）──
+# 判据：latest_checkpointed_iteration.txt==700000 且 iter_0700000/common.pt 已落盘（=保存完整）。
+# 命中后仅踢一脚（写 marker 防止每轮重复注入），真正的 D1 启动步骤由 opencode 按
+# BAIZE_PRETRAIN_2B_TASK.md 顶部 01-02 令（Step 1~4 + 6 条 gate）执行。
+CKPT_DIR="/nas_train/app.e0031982/code/BaiZe-ISEDA2027/nemo_experiments/baize2b/checkpoints"
+DECAY_MARKER="/tmp/baize_pretrain_decay_triggered"
+
+decay_700k_ready() {
+    [ "$(cat "$CKPT_DIR/latest_checkpointed_iteration.txt" 2>/dev/null)" = "700000" ] || return 1
+    [ -f "$CKPT_DIR/iter_0700000/common.pt" ] || return 1
+    return 0
+}
+
 # WAITING 判定：只认**行首**的 WAITING 字段；文件不存在时按"等待"处理（省 token）
 waiting_is_1() {
     [ -f "$MEMORY" ] || return 0
@@ -142,7 +155,12 @@ CARD
         card="${card//__TS__/$(date '+%F %T')}"
         card="${card//__BUDGET__/$budget_min}"
         card="${card//__TIMEOUT__/$AGENT_TIMEOUT}"
-        prompt="$(< "$TASK_MD")${card}"
+        decay_note=""
+        if decay_700k_ready && [ ! -f "$DECAY_MARKER" ]; then
+            touch "$DECAY_MARKER"
+            decay_note="🔴🔴 [DECAY 自动触发器] 700k ckpt 已落盘完整（latest_checkpointed_iteration.txt==700000 + iter_0700000/common.pt 就位）。立即按 BAIZE_PRETRAIN_2B_TASK.md 顶部 01-02 用户令执行 decay D1 启动（Step 1~4，先过 6 条 gate），不要只做心跳。"
+        fi
+        prompt="${decay_note}$(< "$TASK_MD")${card}"
         # 🚫 剥代理环境变量：内网网关 agi-gateway.cxmt.com 不该走外网代理。
         #    ⚠️ 只作用于本行 opencode；loop 自身 git push 仍保留 proxy（外网仍需代理）。
         cd "$CWD" && env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY \
