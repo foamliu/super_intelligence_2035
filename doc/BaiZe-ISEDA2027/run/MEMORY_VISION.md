@@ -1,5 +1,7 @@
 WAITING: 0
 
+> 📌 01-02 15:40 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·六次确认状态一致**）：relay PID 674323·ppid=1·etime 1h25m·tag=17·`.last_run_id.17`=384·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·1d03h·GPU4-5=100%/30GB·SFT 训练中·**未停**。300K Stage2 PID 630471·GPU6 78%/19GB·step ~20K/300K·ETA ~Jan 3 19:00。GPU7 idle。无需操作。
+
 > 📌 01-02 15:15 heartbeat（用户令 01-01·拉 ops relay·**已闭合 ✅·五次确认状态一致**）：relay PID 674323·ppid=1·etime 1h02m·tag=17·`.last_run_id.17`=384=最新 inbox·无待消费 TARGET:17 RUN。posttrain loop PID 3884662·1d03h·GPU4-5=100%/30GB·SFT 训练中·**未停**。vision loop PID 1848345·9d20h。300K Stage2 PID 630471·GPU6 58%/19GB·step 20400/300K=6.8%·2.8 s/s·loss ~1.6·ETA ~Jan 3 19:00·ckpt-20000 最新。GPU7 idle。无 bad tag 文件。无需操作。
 
 > 📌 01-02 14:50 recheck（用户令 01-01·拉 ops relay·**已闭合 ✅·三次确认状态一致**）：relay PID 674323·ppid=1·etime 35min·`.last_run_id.17`=384·alive·log 正常轮询。posttrain loop PID 3884662·1d02h·子进程 opencode PID 693216 active(5min)·GPU4-5=100%/30GB·SFT 训练中·**未停**。300K Stage2 PID 630471·GPU6 61%·GPU7 idle。无 bad tag 文件。无需操作。
