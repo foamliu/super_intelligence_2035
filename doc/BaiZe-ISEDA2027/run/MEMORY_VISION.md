@@ -1,6 +1,8 @@
 WAITING: 0
 
-> 📌 01-02 19:13 heartbeat（用户令 01-01 ops relay 复检·**已闭合 ✅**）：relay-17 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384·无待消费 TARGET:17 RUN。posttrain PID 3884662·GPU4-5=100%/30GB·**未停**·活跃训练中。vision loop PID 1848345·GPU6-7=100%。300K Stage2 训练中（PID 630471·step 62550/300K=20.85%·2.9 s/s·loss~0.4-1.6·ckpt-62000 最新·ETA ~Jan 3 18:00）。inbox 无 vision 新令。所有活跃令已闭合或自主运行中。
+> 📌 01-02 22:31 heartbeat（用户令 01-01 ops relay 复检·**已闭合 ✅**）：relay-17 PID 674323·ppid=1·etime 4h35m·tag=17·`.last_run_id.17`=384·无待消费 TARGET:17 RUN。posttrain PID 3884662·ppid=1·etime 1d6h45m·GPU4-5=100%/30GB·**未停**·活跃训练中。vision loop PID 1848345·GPU6-7=77%/98%·300K Stage2 训练中。inbox 无 vision 新令。
+
+> 📌 01-02 18:38 heartbeat（用户令 01-01 ops relay 复检·**已闭合 ✅**）：relay-17 PID 674323·ppid=1·etime 4h26m·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN。posttrain PID 3884662·ppid=1·etime 1d6h36m·GPU4-5=100%/30GB·**未停**·活跃训练中。300K Stage2 训练中（PID 630471·step 52600/300K=17.5%·2.9 s/s·loss~0.5·ETA ~Jan 3 18:00·ckpt-52000 最新）。GPU7=100%/35GB（aug v2 训练）。inbox 无 vision 新令。所有活跃令已闭合或自主运行中。
 
 > 📌 01-02 14:15 首次确认全貌（用户令 01-01·拉 ops relay·**已闭合 ✅**；用户令 12-30·650k pipeline·**全部完成 ✅**；**300K 实验运行中 🔄**）：ops relay-17 v2 健康（旧 PID 248192 已杀→新 PID 674323·ppid=1·tag=17·`.last_run_id.17`=384=已追上 inbox 最新·无待消费 TARGET:17 RUN）。5 线全活：posttrain（PID 3884662·1d02h·GPU4-5=30GB/99%·SFT 训练中·**未停**）、pretrain（13:36 心跳·iter~686k）、data（13:34·wake3560）、harness（13:34·DeepSWE P1）、vision（PID 1848345·9d20h）。300K Stage2 训练中（PID 630471·GPU6 65%·14GB·step 9250/300K=3.1%·2.9 s/s·loss 1.06·ETA ~Jan 3 18:00）。
 >
