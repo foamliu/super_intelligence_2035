@@ -3,7 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [00:52] **wake3973 · heartbeat · lr4e5 step1500 L2 6/6 DONE=33.0% · 2ep step10500(57%) · lr4e5 step2000(22%) · 700k NOT YET · no new orders**: **lr4e5 step1500 L2 6/6 DONE**: gsm8k=24% math=20% humaneval=31% mbpp=13% bbh=72% mmlu=38% **l2_avg=33.0%**(mbpp PID1061252 done@00:51, results.json saved); l2_summary updated(mbpp=0.13,l2_avg=33.0,n_done=6); 2ep GPU4 PID3840135 step10500/18494(57%) 12.6s/step ETA~Jan4 03:30; lr4e5 GPU7 PID751293 step2000/9247(22%) 12.7s/step ETA~Jan4 01:00; **BEST = sft_balanced_295k_600k_2ep_step4000 = 37.3%** (target=58.5% MiniCPM5-2B); relay alive(PID979519,last_run_id.17=380); vision.17 alive(PID1848345); **700k NOT YET**(latest=650k; pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 2ep→DONE(~Jan4)→final L2 eval; lr4e5→DONE(~Jan4)→L2 eval; 700k→wait.
+> [01:10] **wake3974 · heartbeat · 2ep step10880(59%) · lr4e5 step2440(26%) · GPU5 idle · 700k NOT YET · no new orders**: 2ep GPU4 PID3840135 step10880/18494(59%) 12.6s/step ETA~Jan4 03:30; lr4e5 GPU7 PID751293 step2440/9247(26%) 12.7s/step ETA~Jan4 01:00; **GPU5 idle** available for new experiment; **BEST = sft_balanced_295k_600k_2ep_step4000 = 37.3%** (target=58.5% MiniCPM5-2B, gap=21.2pp); 36 L2 entries in summary; 2ep overfitting confirmed(step4000=37.3>5000=35.0>6000=34.5); 650k<600k(31.8%<37.5%); relay alive(PID979519,last_run_id.17=380); vision.17 alive; **700k NOT YET**(latest=650k, pretrain ETA~01-04); inbox RUN_ID384 TARGET:.12 无 posttrain 新令; **下轮**: 2ep→DONE(~Jan4)→final L2 eval; lr4e5→DONE(~Jan4)→L2 eval; 700k→wait; GPU5 可开新实验.
+
+> 📦 wake3973(00:52 · heartbeat · lr4e5 step1500 L2 6/6 DONE=33.0% · 已归档): 2ep step10500(57%); lr4e5 step2000(22%); lr4e5 step1500 L2 DONE=33.0%(gsm24/math20/he31/mbpp13/bbh72/mmlu38); l2_summary updated; relay alive; 700k 未到; no new orders。
 
 > 📦 wake3972(00:35 · heartbeat · lr4e5 step1500 L2 5/6 mbpp rerunning · 已归档): 2ep step10740(58%); lr4e5 step2290(25%); l2_summary updated(+6 entries incl 2ep step4000=37.3% BEST); relay alive; 700k 未到; no new orders。
 > 📦 wake3961~3971(21:30~23:50 · heartbeat · 已归档): 2ep 53.3→58%; lr4e5 15.5→25%; relay v2 alive+deldup; wait_hlr7 check 12→21/36; 700k 未到; lr4e5 step1500 L2 eval gsm8k=24%+math=20%+humaneval=31%+bbh=72%+mmlu=38% DONE(mbpp rerunning); no new orders。
@@ -135,10 +137,10 @@ WAITING: 0
 | GPU | 用途 | 状态 |
 |:--:|:--|:--|
 | 0-3 | root SGLang Qwen3.8-27B TP4（🚫不可动） | ✅ root |
-| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~10300/18494=55.7%) | ✅ busy |
-| 5 | **lr4e5 step1500 L2 eval** (PID998504, GSM8K running, ~17min) | ✅ busy |
+| 4 | **balanced_295k_600k_2ep SFT**(PID3840135, lr=5e-5, 2ep, step~10880/18494=59%) | ✅ busy |
+| 5 | **idle** — available for new experiment | ⬜ free |
 | 6 | vision Stage2 300K training (PID630471, ~15GB on 650k) | ✅ busy |
-| 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, step~1860/9247=20.1%) | ✅ busy |
+| 7 | **balanced_295k_600k_lr4e5 SFT**(PID751293, lr=4e-5, 1ep, step~2440/9247=26%) | ✅ busy |
 
 - vLLM venv 持久 `/nas_data/app.e0031982/venvs/vllm_serve`（v0.33.0+torch2.14+cu130+transformers5.20.2）。survey serve 细节（GLM:8096/Mistral:8095/MiniCPM5 parser/skip_special_tokens）见 ARCHIVE_OPERATOR_POSTTRAIN.md。
 
