@@ -50,7 +50,7 @@ python code/baize-llm/scripts/gen_blend.py --tsv code/baize-llm/configs/<blend>.
 
 - **EOD 已就位**：tokenizer = `$BAIZE_TRAIN_CODE/data/tokenizer_eod`（eod_token `<|endoftext|>` eod_id=129280，vocab 129281），长文档 `.bin/.idx` 已按文档间 EOD 分隔。
 - **隔离开关当前未开**：`mamba2_hybrid_2b/recipe.py:378-380` 仍硬编码 `reset_attention_mask/reset_position_ids/eod_mask_loss=False`；`pretrain_launcher.py` 无对应 CLI。
-- **应用方式**：`git apply run/data/d2_packing.patch`（**已修复为可干净 apply**，`git apply --check` PASS；旧版损坏已替换）。D2 env 再设 `BAIZE_RESET_POSITION_IDS=1`、`BAIZE_RESET_ATTENTION_MASK=1`、`BAIZE_EOD_MASK_LOSS=1`（或直接传 `--reset-position-ids --reset-attention-mask --eod-mask-loss`）。
+- **应用方式**：`git apply run/data/d2_packing.patch`（**01-02 已复验可干净 apply**：`git apply --check` rc=0 + /tmp 隔离 `py_compile` 双 PASS；sha256 `490a309c...`，证据链见 `run/data/d2_packing_verify_20270102.json`）。D2 env 再设 `BAIZE_RESET_POSITION_IDS=1`、`BAIZE_RESET_ATTENTION_MASK=1`、`BAIZE_EOD_MASK_LOSS=1`（或直接传 `--reset-position-ids --reset-attention-mask --eod-mask-loss`）。
 - 注意：patch 用**显式开启才透传**的 guard，minicpm5/xmodel recipe 不受影响；D2-4/5（256K/512K）因显存需加 `--no-create-attention-mask-in-dataloader`（见 `run/data/D2_PACKING_ANALYSIS.md` §6）。
 
 ## 6. synth_retrieval 补齐状态（原「待 API」已闭环）

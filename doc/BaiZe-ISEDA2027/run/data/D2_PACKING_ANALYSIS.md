@@ -67,6 +67,22 @@ export BAIZE_RESET_ATTENTION_MASK=1
 export BAIZE_EOD_MASK_LOSS=1
 ```
 
+### 4.5 补丁版本与验证（2027-01-02 更新）
+
+**版本/SHA**：`run/data/d2_packing.patch`（3154B），sha256 `490a309c6043f15b02aaa22956325024807863b3e7230a888f85a25a091a3300`。
+当前版 = pretrain 11:33 抢修版（commit `6cd7624a2e`），data 线 01-02 11:4x 正式复核接管。
+
+**修法（修前 → 修后）**：旧版（`37dcb6487b` / 2804B）把
+`if any(getattr(args,f,False) for f in (...)): call_kwargs.update(...)` 块插进 `call_kwargs = dict(...)` 构造器**内部**
+（`load_dir=...` 与 `# perf knobs` 之间）→ apply 后 `pretrain_launcher.py` **SyntaxError（line 180）**。
+修法 = 把该 if 块移到 `call_kwargs = dict(...)` 收尾 `)` **之后**、`# RoPE theta` guard 之前（对齐既有 `rotary_base` guard 模式）。
+
+**验证结论（证据链见 `run/data/d2_packing_verify_20270102.json`）**：
+- 修前：`py_compile pretrain_launcher.py` rc=1（SyntaxError line 180）；`recipe.py` rc=0。
+- 修后：训练仓 `git apply --check` rc=0（clean）；/tmp 隔离 apply + `py_compile` 两文件 **双 PASS**（rc=0/0）。
+- 逻辑复核：3 flag 贯通 `args → call_kwargs → pretrain_config() → GPTDatasetConfig`；if 块在 dict 构造器外；默认 False ⇒ `call_kwargs` 不变（minicpm5/xmodel 不受影响，minicpm5 recipe `reset_position_ids=False` 仍硬编码但收不到这些 kwarg）。
+- 训练仓未提交改动（FP8 custom：recipe.py 12-07 03:53 / launcher 12-05 20:50）对齐结论：patch 上下文与**现实文件**对齐，`git apply --check` rc=0、apply 时 1–5 行 offset 均成功（fuzzy 匹配）。
+
 ## 5. Mamba-2 SSM 状态考量
 
 - SSM 不使用 position IDs → `reset_position_ids` 只影响 4 层全注意力

@@ -1,0 +1,60 @@
+{
+  "verify_id": "d2_packing_verify_20270102",
+  "timestamp": "2027-01-02T11:4x+08:00",
+  "task": "用户令 01-02 11:4x — data 线接管并复核 d2_packing.patch 语法硬伤（pretrain 实测问题）",
+  "patch_file": "run/data/d2_packing.patch",
+  "patch_sha256_current": "490a309c6043f15b02aaa22956325024807863b3e7230a888f85a25a091a3300",
+  "patch_bytes_current": 3154,
+  "patch_sha256_pre_fix": "87809b1a6f4258dd7f895142766bc504da760a4b82757fbf1e980d28672f1cdf",
+  "patch_bytes_pre_fix": 2804,
+  "fix_commit": "6cd7624a2e",
+  "pre_fix_commit": "37dcb6487b",
+  "training_repo": "/nas_train/app.e0031982/code/BaiZe-ISEDA2027",
+  "training_repo_files": {
+    "pretrain_launcher.py": {
+      "mtime": "2026-12-05 20:50",
+      "uncommitted": true
+    },
+    "mamba2_hybrid_2b/recipe.py": {
+      "mtime": "2026-12-07 03:53",
+      "uncommitted": true
+    }
+  },
+  "evidence_chain": {
+    "pre_fix": {
+      "patch_apply_text": "PASS (text-level, both files patched)",
+      "py_compile_pretrain_launcher": {
+        "rc": 1,
+        "error": "SyntaxError: invalid syntax — 'if any(getattr(args, f, False) ...)' block inserted inside call_kwargs = dict(...) constructor, pretrain_launcher.py line 180"
+      },
+      "py_compile_recipe": {
+        "rc": 0
+      }
+    },
+    "current": {
+      "git_apply_check_real_repo_rc": 0,
+      "patch_apply_offset": {
+        "recipe_hunk1": "line 265 (offset 4)",
+        "recipe_hunk2": "line 379 (offset 5)",
+        "launcher_hunk1": "line 192 (offset 1)",
+        "launcher_hunk2": "line 279 (offset 4)"
+      },
+      "py_compile_pretrain_launcher": {
+        "rc": 0
+      },
+      "py_compile_recipe": {
+        "rc": 0
+      }
+    }
+  },
+  "logic_review": {
+    "arg_propagation": "PASS — --reset-position-ids/--reset-attention-mask/--eod-mask-loss (store_true) -> args.reset_* -> call_kwargs.update(...) -> pretrain_config_fn(**call_kwargs) -> mamba2_hybrid_2b.recipe.pretrain_config(reset_*=...) -> GPTDatasetConfig(reset_*=...)",
+    "if_block_position": "PASS — if-block placed AFTER the closing ')' of call_kwargs = dict(...) constructor (launcher line 195), before '# RoPE theta' guard, aligning with existing rotary_base guard pattern",
+    "default_backward_compat": "PASS — guard 'if any(getattr(args, f, False) for f in (...))' ensures default (no flags) leaves call_kwargs unchanged; minicpm5/xmodel recipe (no such kwargs, e.g. minicpm5_2b/recipe.py:144 hardcodes reset_position_ids=False) never receives them",
+    "recipe_switches_default_false": "PASS — mamba2_hybrid_2b/recipe.py pretrain_config() adds reset_position_ids/reset_attention_mask/eod_mask_loss (default False) wired into GPTDatasetConfig",
+    "arch_mapping": "PASS — pretrain_launcher.py:315 --arch mamba2 -> from mamba2_hybrid_2b.recipe import pretrain_config (accepts the 3 new params)"
+  },
+  "training_repo_alignment_conclusion": "PASS — training repo files carry uncommitted FP8 custom changes (recipe.py mtime 12-07 03:53, launcher mtime 12-05 20:50); patch context aligns with the REAL (uncommitted) files: git apply --check rc=0, /tmp apply succeeded with 1-5 line offsets (fuzzy-matched by context, no reject)",
+  "conclusion": "PASS — patch applies cleanly (git apply --check rc=0), py_compile double PASS, if-block outside dict constructor, default-False backward compatible. D2 起训前可直接 git apply run/data/d2_packing.patch",
+  "note_to_pretrain": "无需再改 patch；D2 起训前 git apply 后对两文件跑一次 python3 -m py_compile 复核（与 FP8 未提交改动共存），再设 BAIZE_RESET_POSITION_IDS=1 / BAIZE_RESET_ATTENTION_MASK=1 / BAIZE_EOD_MASK_LOSS=1（或传 --reset-position-ids --reset-attention-mask --eod-mask-loss）"
+}
