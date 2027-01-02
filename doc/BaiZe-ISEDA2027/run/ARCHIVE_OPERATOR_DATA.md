@@ -3172,3 +3172,8 @@ R1918 部署的 120shard JSON 被 pretrain 回退为 9src JSON（pretrain 误以
 ## 📦 归档 2027-01-02 心跳(第3490–3501轮)
 
 > 📦 **第3490–3501轮例行巡检原文（均「全绿」复核，无状态变化）已归档**。要点：12-28 令 4 项 + 两条 12-27 令交付态连续复核全绿（decay_verify_20270101.json 1489B / decay_recovery_20270102.json 1299B / DECAY_SWITCH_RUNBOOK.md 5155B / d2_packing.patch 2804B / CPU 报告 13976B / V4 报告 22365B）· 3 blend TSV 逐源复验 22/22/14 源 prop_sum=1.000000 无回退 · inbox 无 data 新令(.last_run_id=366) · relay v2 693857/data loop 394873/pretrain loop 3848902 ppid=1 健康 · pretrain 活 双机 torchrun mamba2 700k（iter 682000 ckpt 已存）· data 0 后台 I/O · disk 90/81/40。
+
+
+## 📦 归档 2027-01-02 心跳(第3502–3505轮)
+
+> 📦 **第3502–3505轮例行巡检原文（均「全绿」复核，无状态变化）已归档**。要点：12-28 令 4 项 + 两条 12-27 令交付态连续复核全绿（decay_verify_20270101.json 1489B / decay_recovery_20270102.json 1299B / DECAY_SWITCH_RUNBOOK.md 5155B / d2_packing.patch 2804B / CPU 报告 13976B / V4 报告 22365B）· 3 blend TSV 逐源复验 22/22/14 源 prop_sum=1.000000 无回退 · inbox 无 data 新令(.last_run_id=366) · relay v2 693857/data loop 394873/pretrain loop ppid=1 健康 · pretrain 活 双机 torchrun mamba2 700k ckpt 680000→682000 · data 0 后台 I/O · disk 90/81/40。
