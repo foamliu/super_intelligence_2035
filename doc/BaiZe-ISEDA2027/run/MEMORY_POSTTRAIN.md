@@ -3,9 +3,9 @@
 > ⭐ 本文件每次唤醒被全文读进 cline 上下文 ⇒ ≤32KB；超限滚动到 `daily-memories-posttrain/`。
 > `WAITING:` 只在顶部出现一次；正文/流水/快照里不得再出现以 `WAITING:` 开头的行。
 
-> [14:52] **wake3916 · 心跳 · 2 SFT healthy(hlr7 step7500/9247=81% ETA~19:25 / 2ep step7500/18494=40% ETA~Jan4) · wait scripts alive · relay alive · 700k ETA Jan4 · no new orders**: hlr7 GPU5=100% PID3840136; 2ep GPU4=100% PID3840135; step6000_watcher DEAD(OK); wait_hlr7 PID453483 alive(6.4h); wait_gpu6_lr4e5 PID632021 alive(1.8h); relay v2 alive(PID674323 last_run_id=384); loop PID3884662 alive(1d2h); GPU6=16.8GB vision 100%; GPU7=idle; 700k 未到(latest=650k pretrain ETA~Jan4); inbox empty; **下轮**: hlr7 done~19:25→wait scripts trigger ①hlr7 final L2 eval GPU6 ②700k/fallback lr3e5 SFT GPU5 ③lr4e5 SFT GPU6(after GPU6 free); **BEST remains 1ep=37.5%**(target=58.5%).
+> [14:58] **wake3917 · 心跳 · 2 SFT healthy(hlr7 step7990/9247=86% ETA~19:22 / 2ep step7990/18494=43% ETA~Jan4) · wait scripts alive · relay alive · 700k ETA Jan4 · no new orders**: hlr7 GPU5=99% PID3840136 12.6s/step loss~0.47 lr=3.5e-6(decay); 2ep GPU4=100% PID3840135 12.6s/step loss~0.47 lr=3.3e-5; wait_hlr7 PID453483 alive(6.5h); wait_gpu6_lr4e5 PID632021 alive(1.9h); relay v2 alive(PID674323 last_run_id=384); loop PID3884662 alive(1d2h); GPU6=21.7GB vision 82%; GPU7=idle; 700k 未到(latest=650k pretrain ETA~Jan4); inbox empty(无 posttrain 令); **下轮**: hlr7 done~19:22→wait scripts trigger ①hlr7 final L2 eval GPU6 ②700k/fallback lr3e5 SFT GPU5 ③lr4e5 SFT GPU6(after GPU6 free); **BEST remains 1ep=37.5%**(target=58.5%).
 
-> 📦 wake3908~3915(13:33~14:43 · 心跳 · 2 SFT healthy step7580→7920 · 已归档): hlr7 step6500 L2 6/6=34.33%(overfitting); 2 SFT step7580→7920; relay alive; 700k 未到; no new orders。
+> 📦 wake3908~3916(13:33~14:52 · 心跳 · 2 SFT healthy step7580→7990 · 已归档): hlr7 step6500 L2 6/6=34.33%(overfitting confirmed); 2 SFT step7580→7990; relay alive; 700k 未到; no new orders。
 
 > 📦 wake3907(13:26 · 心跳 · 2 SFT healthy(hlr7 step7540 / 2ep step7540) · 已归档): hlr7 step7540/9247; 2ep step7540/18494; step6000_watcher DEAD(done); wait_hlr7 alive(4.9h); wait_gpu6_lr4e5 alive; relay alive; 700k 未到; no new orders。
 > 📦 wake3899(11:5x · 心跳 · hlr7 step6500 L2 3/6 mbpp RUNNING · 2 SFT step7000 healthy · 已归档): hlr7 step6500 gsm8k=0.33 math=0.27 he=0.27 DONE 3/6, mbpp STARTED; 2ep step7000 GPU4 ETA~Jan4; hlr7 step7000 GPU5 ETA~19:30; relay v2 活; 700k 未到; no new orders。
